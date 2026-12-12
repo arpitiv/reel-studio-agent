@@ -1,5 +1,5 @@
 {
-  "version": "3.3.0",
+  "version": "3.3.1",
   "team": {
     "founder_name": "Arpit",
     "aira": {
@@ -60,26 +60,24 @@
       "template": "unturned_suspense",
       "narrator_mode": "single",
       "ai_label": true,
-      "art_style": "Cinematic dark-academia aesthetic, moody lighting, dramatic book bindings, immersive object-focused storytelling with no human faces",
-      "niche": "Bestselling Novels and Literary Adaptations Explainers",
-      "character_bible": "Focus on iconic symbolic objects from famous books, vintage stationery, mysterious letters, and suspenseful architectural scale models",
+      "art_style": "2D flat-vector Indian comic book illustration, bold dark ink outlines, cel-shaded moody teal and amber night lighting, crisp graphic novel aesthetic",
+      "niche": "Real-World Indian Suspense, Scam Traps, Betrayal & Logical Detective Twists",
+      "character_bible": "Aarav, 18-year-old Indian college boy with short messy curly black hair, clean-shaven face, clear bare unobstructed eyes, warm brown skin, wearing a dark olive-green pullover hoodie.",
       "voices": {
         "speaker_a": "hi-IN-MadhurNeural",
         "speaker_b": "hi-IN-SwaraNeural"
       },
       "weekly_topics": [
-        "Two States Relationship Drama Breakdown",
-        "Five Point Someone Campus Secrets",
-        "The White Tiger Dark Ascent",
-        "Half Girlfriend Unspoken Truths",
-        "Revolution 2020 Corruption Exposed",
-        "One Indian Girl Workplace Thriller",
-        "Five Mistakes of My Life Analysis"
+        "Real-World UPI / Phone Scam Twist",
+        "Hostel / College Betrayal Clue Twist",
+        "CCTV / Photo Detail That Exposed A Lie",
+        "Train / Travel Real-Life Danger Twist",
+        "Family Secret / Old Receipt Moral Twist",
+        "Interview / Career Dark Psychology Twist",
+        "28-Second Moral Dilemma Thriller"
       ],
       "competitor_yt_channels": [],
-      "custom_topic_queue": [
-        "Two States Book Adaptation Deep Dive"
-      ],
+      "custom_topic_queue": [],
       "promo_callout": "",
       "drive_folder_secret": "DRIVE_FOLDER_BRAND_1",
       "secret_prefix": "BRAND_1",
