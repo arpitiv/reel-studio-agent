@@ -1,0 +1,45 @@
+name: Agent 2 - Daily Pulse & Weekly Competitor Analyst
+
+on:
+  schedule:
+    - cron: '0 4 * * *'   # 9:30 AM IST daily pulse (stuck-views detector)
+    - cron: '30 4 * * 0'  # 10:00 AM IST every Sunday (weekly competitor & Reddit strategy)
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'daily or weekly'
+        required: true
+        default: 'weekly'
+
+permissions:
+  contents: write
+
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -q requests
+
+      - name: Run Agent 2 (Analyst & Optimizer)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          META_SYSTEM_USER_TOKEN: ${{ secrets.META_SYSTEM_USER_TOKEN }}
+          YT_API_KEY: ${{ secrets.YT_API_KEY }}
+        run: |
+          MODE="${{ github.event.inputs.mode }}"
+          if [ -z "$MODE" ]; then
+            if [ "${{ github.event.schedule }}" = "30 4 * * 0" ]; then MODE="weekly"; else MODE="daily"; fi
+          fi
+          python3 agents/agent2_analyst.py --mode "$MODE"
+
+      - name: Commit Insights & Metrics
+        run: |
+          git config user.name "Reel Studio Analyst"
+          git config user.email "analyst@reelstudio.local"
+          git add data/insights.json data/history.json
+          git diff --cached --quiet || git commit -m "chore(agent2): update analytics & insights"
+          git push

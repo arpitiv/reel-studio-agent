@@ -1,0 +1,215 @@
+import json
+import os
+import time
+import requests
+from google.oauth2 import service_account
+from google.oauth2.credentials import Credentials
+from googleapiclient.discovery import build
+from googleapiclient.http import MediaFileUpload, MediaInMemoryUpload
+
+
+def upload_to_drive(mp4_path: str, caption_text: str, base_title: str, folder_id: str) -> dict:
+    sa_raw = os.environ.get("GOOGLE_SERVICE_ACCOUNT_JSON", "").strip()
+    if not sa_raw or not folder_id:
+        return {"status": "skipped", "reason": "Missing GOOGLE_SERVICE_ACCOUNT_JSON or folder_id"}
+
+    sa_info = json.loads(sa_raw)
+    creds = service_account.Credentials.from_service_account_info(
+        sa_info, scopes=["https://www.googleapis.com/auth/drive.file"]
+    )
+    service = build("drive", "v3", credentials=creds, cache_discovery=False)
+
+    mp4_meta = {"name": f"{base_title}.mp4", "parents": [folder_id]}
+    media = MediaFileUpload(mp4_path, mimetype="video/mp4", resumable=True)
+    uploaded_vid = service.files().create(
+        body=mp4_meta, media_body=media, fields="id, webViewLink", supportsAllDrives=True
+    ).execute()
+
+    txt_meta = {"name": f"{base_title}_caption.txt", "parents": [folder_id]}
+    txt_media = MediaInMemoryUpload(caption_text.encode("utf-8"), mimetype="text/plain")
+    service.files().create(
+        body=txt_meta, media_body=txt_media, fields="id", supportsAllDrives=True
+    ).execute()
+
+    return {
+        "status": "ok",
+        "file_id": uploaded_vid.get("id"),
+        "link": uploaded_vid.get("webViewLink"),
+    }
+
+
+def upload_temp_github_release(mp4_path: str, tag_name: str) -> dict:
+    token = os.environ.get("GITHUB_TOKEN", "").strip()
+    repo = os.environ.get("GITHUB_REPOSITORY", "").strip()
+    if not token or not repo:
+        return {"status": "error", "reason": "Missing GITHUB_TOKEN or GITHUB_REPOSITORY"}
+
+    headers = {"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"}
+    rel_resp = requests.post(
+        f"https://api.github.com/repos/{repo}/releases",
+        headers=headers,
+        json={"tag_name": tag_name, "name": tag_name, "prerelease": True, "draft": False},
+        timeout=30,
+    )
+    if rel_resp.status_code not in (200, 201):
+        return {"status": "error", "reason": f"Release create failed: {rel_resp.text[:200]}"}
+
+    rel = rel_resp.json()
+    upload_url = rel["upload_url"].split("{")[0]
+    filename = os.path.basename(mp4_path)
+    with open(mp4_path, "rb") as f:
+        up_resp = requests.post(
+            f"{upload_url}?name={filename}",
+            headers={
+                "Authorization": f"Bearer {token}",
+                "Content-Type": "video/mp4",
+            },
+            data=f.read(),
+            timeout=120,
+        )
+    if up_resp.status_code not in (200, 201):
+        return {"status": "error", "reason": f"Asset upload failed: {up_resp.text[:200]}"}
+
+    asset = up_resp.json()
+    return {
+        "status": "ok",
+        "release_id": rel["id"],
+        "tag_name": tag_name,
+        "download_url": asset["browser_download_url"],
+    }
+
+
+def delete_temp_github_release(release_id: int, tag_name: str):
+    token = os.environ.get("GITHUB_TOKEN", "").strip()
+    repo = os.environ.get("GITHUB_REPOSITORY", "").strip()
+    if not token or not repo:
+        return
+    headers = {"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"}
+    try:
+        requests.delete(f"https://api.github.com/repos/{repo}/releases/{release_id}", headers=headers, timeout=20)
+        requests.delete(f"https://api.github.com/repos/{repo}/git/refs/tags/{tag_name}", headers=headers, timeout=20)
+    except Exception:
+        pass
+
+
+def publish_instagram_reel(video_url: str, caption: str, ig_user_id: str, meta_token: str) -> dict:
+    if not ig_user_id or not meta_token or not video_url:
+        return {"status": "skipped", "reason": "Missing IG credentials or public video_url"}
+
+    base = "https://graph.facebook.com/v21.0"
+    create = requests.post(
+        f"{base}/{ig_user_id}/media",
+        data={
+            "media_type": "REELS",
+            "video_url": video_url,
+            "caption": caption[:2100],
+            "share_to_feed": "true",
+            "access_token": meta_token,
+        },
+        timeout=45,
+    ).json()
+
+    creation_id = create.get("id")
+    if not creation_id:
+        return {"status": "error", "reason": f"IG container failed: {create}"}
+
+    # Poll until container finishes processing
+    for _ in range(24):
+        time.sleep(5)
+        st = requests.get(
+            f"{base}/{creation_id}",
+            params={"fields": "status_code,status", "access_token": meta_token},
+            timeout=20,
+        ).json()
+        code = st.get("status_code")
+        if code == "FINISHED":
+            break
+        if code in ("ERROR", "EXPIRED"):
+            return {"status": "error", "reason": f"IG processing failed: {st}"}
+
+    pub = requests.post(
+        f"{base}/{ig_user_id}/media_publish",
+        data={"creation_id": creation_id, "access_token": meta_token},
+        timeout=45,
+    ).json()
+
+    if "id" in pub:
+        return {"status": "ok", "media_id": pub["id"]}
+    return {"status": "error", "reason": f"IG publish failed: {pub}"}
+
+
+def publish_facebook_reel(video_url: str, description: str, fb_page_id: str, meta_token: str) -> dict:
+    if not fb_page_id or not meta_token or not video_url:
+        return {"status": "skipped", "reason": "Missing FB Page credentials or video_url"}
+
+    base = "https://graph.facebook.com/v21.0"
+    start = requests.post(
+        f"{base}/{fb_page_id}/video_reels",
+        data={"upload_phase": "start", "access_token": meta_token},
+        timeout=30,
+    ).json()
+    video_id = start.get("video_id")
+    upload_url = start.get("upload_url")
+    if not video_id or not upload_url:
+        return {"status": "error", "reason": f"FB start failed: {start}"}
+
+    up = requests.post(
+        upload_url,
+        headers={"Authorization": f"OAuth {meta_token}", "file_url": video_url},
+        timeout=90,
+    ).json()
+    if not up.get("success"):
+        return {"status": "error", "reason": f"FB upload failed: {up}"}
+
+    fin = requests.post(
+        f"{base}/{fb_page_id}/video_reels",
+        data={
+            "upload_phase": "finish",
+            "video_id": video_id,
+            "video_state": "PUBLISHED",
+            "description": description[:2100],
+            "access_token": meta_token,
+        },
+        timeout=45,
+    ).json()
+    if fin.get("success") or fin.get("post_id"):
+        return {"status": "ok", "video_id": video_id, "post_id": fin.get("post_id")}
+    return {"status": "error", "reason": f"FB finish failed: {fin}"}
+
+
+def publish_youtube_short(
+    mp4_path: str, title: str, description: str, tags: list, client_id: str, client_secret: str, refresh_token: str
+) -> dict:
+    if not (client_id and client_secret and refresh_token):
+        return {"status": "skipped", "reason": "Missing YouTube OAuth credentials"}
+
+    creds = Credentials(
+        token=None,
+        refresh_token=refresh_token,
+        token_uri="https://oauth2.googleapis.com/token",
+        client_id=client_id,
+        client_secret=client_secret,
+        scopes=["https://www.googleapis.com/auth/youtube.upload"],
+    )
+    yt = build("youtube", "v3", credentials=creds, cache_discovery=False)
+
+    clean_title = title.strip()[:90]
+    if "#shorts" not in clean_title.lower():
+        clean_title = f"{clean_title} #Shorts"[:100]
+
+    body = {
+        "snippet": {
+            "title": clean_title,
+            "description": description[:4800],
+            "tags": (tags or [])[:12],
+            "categoryId": "24",
+        },
+        "status": {
+            "privacyStatus": "public",
+            "selfDeclaredMadeForKids": False,
+        },
+    }
+    media = MediaFileUpload(mp4_path, mimetype="video/mp4", chunksize=-1, resumable=True)
+    req = yt.videos().insert(part="snippet,status", body=body, media_body=media)
+    resp = req.execute()
+    return {"status": "ok", "video_id": resp.get("id")}

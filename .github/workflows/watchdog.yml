@@ -1,0 +1,33 @@
+name: Agent 3 - Daily Health Watchdog
+
+on:
+  schedule:
+    - cron: '30 14 * * *' # 8:00 PM IST daily (2 hrs after Creator)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  watchdog:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -q requests
+
+      - name: Run Agent 3 (Health Watchdog)
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python3 agents/agent3_watchdog.py
+
+      - name: Commit Health Report
+        run: |
+          git config user.name "Reel Studio Watchdog"
+          git config user.email "watchdog@reelstudio.local"
+          git add data/health.json
+          git diff --cached --quiet || git commit -m "chore(agent3): update health status"
+          git push

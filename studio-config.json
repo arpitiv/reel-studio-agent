@@ -1,0 +1,116 @@
+{
+  "version": "1.0.0",
+  "global": {
+    "gemini_model": "gemini-2.5-flash",
+    "image_fallback_order": ["cloudflare", "huggingface", "pollinations"],
+    "max_jitter_minutes": 14,
+    "stuck_views_threshold": 500,
+    "stuck_views_streak": 5,
+    "default_bgm_volume": 0.14,
+    "keep_history_limit": 1200
+  },
+  "brands": [
+    {
+      "id": "brand_1_suspense",
+      "name": "Unturned Suspense IN",
+      "enabled": true,
+      "language": "hinglish",
+      "target_region": "IN",
+      "template": "unturned_suspense",
+      "niche": "Suspense, Mystery, Dark Psychology & Twist Stories",
+      "character_bible": "Aarav, 18-year-old Indian boy with messy curly black hair, warm brown skin, olive-green hoodie; clean minimalist flat-vector 2D Indian comic style, moody teal and amber lighting, bold ink outlines, no text in image.",
+      "voices": {
+        "speaker_a": "hi-IN-MadhurNeural",
+        "speaker_b": "hi-IN-SwaraNeural"
+      },
+      "weekly_topics": [
+        "Psychological Thriller Part 1 (Cliffhanger)",
+        "Psychological Thriller Part 2 (Continuation)",
+        "Late Night Uncanny Call Mystery",
+        "Dark Psychology Betrayal / Office Twist",
+        "Money & Greed Moral Twist",
+        "Real-World Viral Mystery / Tech Twist",
+        "25-Second Shock Ending Dilemma"
+      ],
+      "competitor_yt_channels": [],
+      "custom_topic_queue": [],
+      "promo_callout": "",
+      "drive_folder_secret": "DRIVE_FOLDER_BRAND_1",
+      "secret_prefix": "BRAND_1",
+      "platforms": {
+        "drive": true,
+        "instagram": false,
+        "facebook": false,
+        "youtube": false
+      }
+    },
+    {
+      "id": "brand_2_paradox",
+      "name": "Mohalla Money & Exam",
+      "enabled": false,
+      "language": "hinglish",
+      "target_region": "IN",
+      "template": "mohalla_paradox",
+      "niche": "Indian Student/JEE Reality, Middle-Class Money Math, Business Tricks & Wisdom Twists",
+      "character_bible": "Recurring Indian duo: Sharma Ji (50yo middle-class Indian father with spectacles, mustache, cream half-sleeve shirt) and Aarav (17yo Indian student in t-shirt/hoodie); warm 2D Indian comic illustration style, expressive faces, clean ink outlines, no text in image.",
+      "voices": {
+        "speaker_a": "hi-IN-MadhurNeural",
+        "speaker_b": "en-IN-PrabhatNeural"
+      },
+      "weekly_topics": [
+        "Papa vs JEE / Exam Percentile Paradox",
+        "Middle-Class Money Trap (FD vs SIP vs Inflation)",
+        "Smart Indian Business / Shopkeeper Math Trick",
+        "Coaching & College Placement Reality Check",
+        "Indian Folk / Ancient Wisdom Twist (3-Word Hook)",
+        "Trending Indian News / Student Debate Story",
+        "Salary vs Side-Hustle Reality Dilemma"
+      ],
+      "competitor_yt_channels": [],
+      "custom_topic_queue": [],
+      "promo_callout": "",
+      "drive_folder_secret": "DRIVE_FOLDER_BRAND_2",
+      "secret_prefix": "BRAND_2",
+      "platforms": {
+        "drive": true,
+        "instagram": false,
+        "facebook": false,
+        "youtube": false
+      }
+    },
+    {
+      "id": "brand_3_global",
+      "name": "Curiosity Pulse Global",
+      "enabled": false,
+      "language": "english",
+      "target_region": "US",
+      "template": "zack_rapid",
+      "niche": "Rapid-Cut Psychology, Bizarre True-Style Facts, Business Twists & Survival Dilemmas",
+      "character_bible": "Clean modern semi-flat 2D editorial vector illustration, vibrant cinematic contrast lighting, bold expressive silhouettes and close-ups, crisp graphic storytelling style, no text in image.",
+      "voices": {
+        "speaker_a": "en-US-AndrewNeural",
+        "speaker_b": "en-US-AvaNeural"
+      },
+      "weekly_topics": [
+        "Bizarre Human Psychology Trick",
+        "Hidden Business Strategy That Made Billions",
+        "What Happens If... (Rapid Survival Twist)",
+        "Dark Manipulation Tactic & How To Spot It",
+        "Money Paradox Nobody Teaches In School",
+        "Trending Global Tech / Science Mystery",
+        "24-Second Moral Dilemma Loop"
+      ],
+      "competitor_yt_channels": [],
+      "custom_topic_queue": [],
+      "promo_callout": "",
+      "drive_folder_secret": "DRIVE_FOLDER_BRAND_3",
+      "secret_prefix": "BRAND_3",
+      "platforms": {
+        "drive": true,
+        "instagram": false,
+        "facebook": false,
+        "youtube": false
+      }
+    }
+  ]
+}

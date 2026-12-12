@@ -1,0 +1,89 @@
+name: Agent 1 - Daily Creator & Publisher
+
+on:
+  schedule:
+    - cron: '30 12 * * *' # 6:00 PM IST daily
+  workflow_dispatch:
+    inputs:
+      brand_id:
+        description: 'Specific brand_id (leave empty for all enabled)'
+        required: false
+        default: ''
+      custom_topic:
+        description: 'Optional custom topic override'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+jobs:
+  create-and-publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install FFmpeg & Fonts
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-noto-core fonts-dejavu-core
+
+      - name: Install Python Dependencies
+        run: pip install -q -r requirements.txt
+
+      - name: Run Agent 1 (Creator & Publisher)
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          HF_API_TOKEN: ${{ secrets.HF_API_TOKEN }}
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+          DRIVE_FOLDER_DEFAULT: ${{ secrets.DRIVE_FOLDER_DEFAULT }}
+          DRIVE_FOLDER_BRAND_1: ${{ secrets.DRIVE_FOLDER_BRAND_1 }}
+          DRIVE_FOLDER_BRAND_2: ${{ secrets.DRIVE_FOLDER_BRAND_2 }}
+          DRIVE_FOLDER_BRAND_3: ${{ secrets.DRIVE_FOLDER_BRAND_3 }}
+          DRIVE_FOLDER_BRAND_4: ${{ secrets.DRIVE_FOLDER_BRAND_4 }}
+          DRIVE_FOLDER_BRAND_5: ${{ secrets.DRIVE_FOLDER_BRAND_5 }}
+          DRIVE_FOLDER_BRAND_6: ${{ secrets.DRIVE_FOLDER_BRAND_6 }}
+          META_SYSTEM_USER_TOKEN: ${{ secrets.META_SYSTEM_USER_TOKEN }}
+          BRAND_1_IG_USER_ID: ${{ secrets.BRAND_1_IG_USER_ID }}
+          BRAND_1_FB_PAGE_ID: ${{ secrets.BRAND_1_FB_PAGE_ID }}
+          BRAND_1_YT_REFRESH_TOKEN: ${{ secrets.BRAND_1_YT_REFRESH_TOKEN }}
+          BRAND_2_IG_USER_ID: ${{ secrets.BRAND_2_IG_USER_ID }}
+          BRAND_2_FB_PAGE_ID: ${{ secrets.BRAND_2_FB_PAGE_ID }}
+          BRAND_2_YT_REFRESH_TOKEN: ${{ secrets.BRAND_2_YT_REFRESH_TOKEN }}
+          BRAND_3_IG_USER_ID: ${{ secrets.BRAND_3_IG_USER_ID }}
+          BRAND_3_FB_PAGE_ID: ${{ secrets.BRAND_3_FB_PAGE_ID }}
+          BRAND_3_YT_REFRESH_TOKEN: ${{ secrets.BRAND_3_YT_REFRESH_TOKEN }}
+          BRAND_4_IG_USER_ID: ${{ secrets.BRAND_4_IG_USER_ID }}
+          BRAND_4_FB_PAGE_ID: ${{ secrets.BRAND_4_FB_PAGE_ID }}
+          BRAND_4_YT_REFRESH_TOKEN: ${{ secrets.BRAND_4_YT_REFRESH_TOKEN }}
+          BRAND_5_IG_USER_ID: ${{ secrets.BRAND_5_IG_USER_ID }}
+          BRAND_5_FB_PAGE_ID: ${{ secrets.BRAND_5_FB_PAGE_ID }}
+          BRAND_5_YT_REFRESH_TOKEN: ${{ secrets.BRAND_5_YT_REFRESH_TOKEN }}
+          BRAND_6_IG_USER_ID: ${{ secrets.BRAND_6_IG_USER_ID }}
+          BRAND_6_FB_PAGE_ID: ${{ secrets.BRAND_6_FB_PAGE_ID }}
+          BRAND_6_YT_REFRESH_TOKEN: ${{ secrets.BRAND_6_YT_REFRESH_TOKEN }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: |
+          ARGS=""
+          if [ -n "${{ github.event.inputs.brand_id }}" ]; then ARGS="$ARGS --brand ${{ github.event.inputs.brand_id }}"; fi
+          if [ -n "${{ github.event.inputs.custom_topic }}" ]; then ARGS="$ARGS --topic \"${{ github.event.inputs.custom_topic }}\""; fi
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then ARGS="$ARGS --now"; fi
+          eval python3 agents/agent1_creator.py $ARGS
+
+      - name: Commit History & Keep Repo Active (Prevents 60-Day Pause)
+        run: |
+          git config user.name "Reel Studio Bot"
+          git config user.email "bot@reelstudio.local"
+          git add data/history.json studio-config.json
+          git diff --cached --quiet || git commit -m "chore(agent1): update reel history"
+          git push
