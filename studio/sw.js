@@ -1,4 +1,4 @@
-const CACHE = 'aira-studio-os-v3-0';
+const CACHE = 'aira-studio-os-v3-1';
 const ASSETS = [
   './',
   './index.html',
@@ -7,6 +7,7 @@ const ASSETS = [
   './icon-192.png',
   './icon-512.png',
   './avatars/kael.jpg',
+  './avatars/lyra.jpg',
   './avatars/soren.jpg',
   './avatars/orion.jpg'
 ];

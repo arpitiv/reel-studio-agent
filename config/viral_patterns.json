@@ -1,0 +1,39 @@
+{
+  "version": "3.1",
+  "rules": {
+    "banned_tropes": [
+      "clone",
+      "duplicate",
+      "already dead",
+      "ghost",
+      "supernatural curse",
+      "it was a dream",
+      "hallucination",
+      "random sci-fi laser",
+      "unexplained stalker with no motive"
+    ],
+    "scroll_stop_hooks": [
+      "Immediate specific number/timestamp shock (e.g. '₹47,000 kat gaye, par OTP mere phone pe aaya hi nahi!')",
+      "Contradictory physical evidence (e.g. 'Usne bola woh Delhi me hai, par uski photo ke sheeshe me mera hi shehar tha!')",
+      "Relatable Indian daily-life trap (UPI, hostel, exam result, railway ticket, family property, CCTV receipt)"
+    ],
+    "interaction_triggers": [
+      {
+        "type": "moral_split",
+        "pattern": "End with a sharp 50/50 dilemma where half the audience chooses A and half chooses B (e.g. 'Tum hote toh best friend ko bachate ya sach bol dete?')"
+      },
+      {
+        "type": "rewatch_clue",
+        "pattern": "Plant one concrete visual/spoken detail in beats 2-4 that exposes the liar in beat 9 so viewers rewind to verify it."
+      },
+      {
+        "type": "smart_math_challenge",
+        "pattern": "Reveal a counter-intuitive money/exam/business math trick and ask viewers if they fell for the trap."
+      },
+      {
+        "type": "spot_the_lie",
+        "pattern": "Give 2 clues early and ask viewers at the end: 'Tumne kis second par jhoot pakda?'"
+      }
+    ]
+  }
+}

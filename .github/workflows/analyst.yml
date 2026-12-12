@@ -2,8 +2,8 @@ name: Agent 2 - Daily Pulse & Weekly Competitor Analyst
 
 on:
   schedule:
-    - cron: '0 4 * * *'   # 9:30 AM IST daily pulse (stuck-views detector)
-    - cron: '30 4 * * 0'  # 10:00 AM IST every Sunday (weekly competitor & Reddit strategy)
+    - cron: '0 4 * * *'   # 9:30 AM IST daily pulse (stuck-views + YouTube/Reddit intel)
+    - cron: '30 4 * * 0'  # 10:00 AM IST every Sunday (weekly competitor & CEO Board Report)
   workflow_dispatch:
     inputs:
       mode:
@@ -24,7 +24,7 @@ jobs:
           python-version: '3.11'
       - run: pip install -q requests
 
-      - name: Run Agent 2 (Analyst & Optimizer)
+      - name: Run Soren (Data & Growth Analyst)
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           META_SYSTEM_USER_TOKEN: ${{ secrets.META_SYSTEM_USER_TOKEN }}
@@ -41,10 +41,10 @@ jobs:
           fi
           python3 agents/agent2_analyst.py --mode "$MODE"
 
-      - name: Commit Insights & Metrics
+      - name: Commit Insights, Intel Brief & Metrics
         run: |
-          git config user.name "Reel Studio Analyst"
+          git config user.name "Soren Studio Analyst"
           git config user.email "analyst@reelstudio.local"
-          git add data/insights.json data/history.json
-          git diff --cached --quiet || git commit -m "chore(agent2): update analytics & insights"
+          git add data/insights.json data/intel_brief.json data/history.json 2>/dev/null || true
+          git diff --cached --quiet || git commit -m "chore(soren): update YouTube/Reddit intel & analytics"
           git push

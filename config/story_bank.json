@@ -1,0 +1,203 @@
+{
+  "version": "3.1",
+  "blueprints": {
+    "brand_1_suspense": [
+      {
+        "id": "sus_01",
+        "hook": "₹85,000 UPI se ud gaye — par mera phone toh lock tha!",
+        "setup": "Hostel room me raat 11 baje bank SMS aata hai ki ₹85,000 transfer ho gaye. Phone poora din sirf study table par rakha tha.",
+        "clue": "UPI statement me beneficiary ka naam unknown tha, par transfer time exactly 10:14 PM tha — jab roommate ne mera phone sirf 'hotspot password' dekhne ke liye 20 second manga tha.",
+        "twist": "Roommate ne hotspot nahi khola tha — usne 2 din pehle mere UPI PIN ka reflection mere chashme/window me dekh liya tha, aur 20 second me apne bhai ke account me ₹85K bhej kar SMS delete kar diya.",
+        "debate": "Tum hote toh roommate ko turant police ke hawale karte ya uske parents ko call karte?"
+      },
+      {
+        "id": "sus_02",
+        "hook": "Best friend ne bola woh exam me fail ho gaya — par uski marksheet me ek galti thi!",
+        "setup": "JEE/Board result ke din mera sabse close dost rote hue aaya aur bola uske sirf 62% aaye hain, taaki main bhi drop le lu uske saath.",
+        "clue": "Uske phone screenshot me total marks 310 dikh rahe the, par upar corner me battery 98% thi aur Wi-Fi icon gayab tha — aur HTML inspect font thoda alag tha.",
+        "twist": "Maine official website par uska roll number daala toh uske 96.4% aaye the! Woh nahi chahta tha ki main usse aage nikal jau ya uske saath same college chhod du — usne fake screenshot banaya tha.",
+        "debate": "Aise dost ko maaf karoge ya hamesha ke liye block?"
+      },
+      {
+        "id": "sus_03",
+        "hook": "Papa ke purane wallet me ek aisi raseed mili jisne sab badal diya!",
+        "setup": "Almari saaf karte waqt mujhe 12 saal purani ek gold shop ki receipt mili jisme ₹2.4 lakh ka sona khareeda gaya tha — par ghar me woh gehne kabhi the hi nahi.",
+        "clue": "Receipt par date wahi thi jis din hamare chacha ne apni nayi dukaan kholi thi, aur signature papa ke the.",
+        "twist": "Papa ne kabhi kisi ko bataya nahi ki unhone apna poora savings chacha ki dukaan bachane ke liye gira diya tha — aur aaj wahi chacha har family function me papa ko 'gareeb' bol kar taana maarte hain.",
+        "debate": "Kya mujhe ye raseed family WhatsApp group me daal deni chahiye ya chup rehna chahiye?"
+      },
+      {
+        "id": "sus_04",
+        "hook": "Train me samne wale uncle ne chai di — par maine glass dekhte hi alarm kheench diya!",
+        "setup": "Raat ki sleeper train me ek polite uncle ne sabko biscuit aur chai offer ki aur mujhse mere shehar aur bag ke baare me pucha.",
+        "clue": "Unhone 4 paper cups nikale, sabko chai di, par khud wahi cup uthaya jiske neeche unhone chhota sa pen dot lagaya tha — aur khud sirf ek ghoont peene ka natak kiya.",
+        "twist": "Baaki teeno cups me neend ki dawai mili thi; woh ek real train-robbery gang ke spotter the. Mere shor machate hi RPF aayi aur unke bag se 6 chori ke phones nikle.",
+        "debate": "Kya tumne kabhi train me kisi anjaan se khana liya hai?"
+      },
+      {
+        "id": "sus_05",
+        "hook": "CCTV me chori karne wala koi aur tha — par police ne mujhe kyun pakda?",
+        "setup": "Coaching ke locker se ₹40,000 gayab hue. CCTV me ek ladka meri exact olive hoodie pehne dikh raha tha.",
+        "clue": "Sabne mujhe chor maan liya, par maine video zoom kiya — us ladke ne watch LEFT haath me pehni thi, jabki main hamesha RIGHT haath me pehnta hoon aur meri left wrist par 2 inch ka chot ka nishaan hai.",
+        "twist": "Mera senior jisne subah mujhse 'thand lag rahi hai' bol kar 10 minute ke liye meri hoodie maangi thi, asli chor wahi nikla.",
+        "debate": "Kya tum itni chhoti detail notice kar paate?"
+      },
+      {
+        "id": "sus_06",
+        "hook": "Unknown number se call aaya: 'Tumhara parcel neeche hai' — par maine kuch order nahi kiya!",
+        "setup": "Delivery boy ne bola ₹2,499 COD parcel hai aur agar cancel karna hai toh phone par aaya 6-digit OTP bata do.",
+        "clue": "Maine SMS dhyan se padha — upar Amazon ya Flipkart nahi, balki 'WhatsApp Verification Code' likha tha.",
+        "twist": "Woh delivery boy nahi tha; woh mera WhatsApp hijack karke mere contacts se emergency ke naam par paise maangne wala scammer tha. Ek second ki dhyan ne poori family ko bacha liya.",
+        "debate": "Kitne log bina SMS padhe OTP de dete hain? Comment me batao."
+      },
+      {
+        "id": "sus_07",
+        "hook": "Makan malik ne rent aadha kar diya — par room me ek ajeeb cheez thi!",
+        "setup": "Kota me ek naya PG room ₹4,500 me mil gaya jabki baaki sab ₹9,000 le rahe the. Room bilkul chamak raha tha.",
+        "clue": "Raat ko light band karne par phone camera se dekha toh AC ke vent ke andar ek chhota sa violet infrared dot chamak raha tha.",
+        "twist": "Woh sasta room trap tha — wahan hidden pinhole camera laga hua tha. Maine turant video record karke police bulayi aur PG seal ho gaya.",
+        "debate": "Naye hotel ya PG me jaane par kya tum camera check karte ho?"
+      },
+      {
+        "id": "sus_08",
+        "hook": "Interview me HR ne mujhe sirf 1 cup paani diya — aur usi se reject kar diya!",
+        "setup": "Mera technical interview 10/10 gaya tha, saare coding sawaal sahi the, phir bhi next day rejection mail aa gaya.",
+        "clue": "HR ne jaan-boojh kar mere liye gande table par ek khaali glass rakha tha aur ek receptionist se maine thoda rude tone me baat ki thi.",
+        "twist": "Woh receptionist hi company ki co-founder thi jo har candidate ka real behaviour test karti hai jab usse lagta hai koi dekh nahi raha.",
+        "debate": "Kya interview me skills se zyada behaviour matter karta hai?"
+      },
+      {
+        "id": "sus_09",
+        "hook": "Mere naam par 3 credit cards chal rahe the — jabki mera bank account bhi nahi tha!",
+        "setup": "Pehli baar scholarship ke liye PAN check karwaya toh CIBIL score 410 dikha raha tha aur ₹3.2 lakh ka loan overdue tha.",
+        "clue": "Loan address me wahi cyber cafe ka pin code tha jahan maine 2 saal pehle ₹20 me Aadhaar photocopy karwayi thi.",
+        "twist": "Cyber cafe wale ne meri extra Aadhaar + PAN copy rakh li thi aur fake SIM nikal kar mere naam par instant loans le liye the — bina masked Aadhaar use kiye photocopy dena bhari pad gaya.",
+        "debate": "Kya tum photocopy dete waqt uspe purpose aur date likhte ho?"
+      },
+      {
+        "id": "sus_10",
+        "hook": "Ghar me chori hui, par chor ne sirf ek purani diary churai — ₹50,000 cash chhod diya!",
+        "setup": "Hum shaadi se wapas aaye toh almari khuli thi, cash aur gold untouched tha, bas dada ji ki purani diary gayab thi.",
+        "clue": "Bahar ka taala toota nahi tha — chaabi se khola gaya tha, aur kitchen me sirf 1 cup chai bani thi jisme adrak nahi thi.",
+        "twist": "Humare ek rishtedaar ne 10 saal pehle dada ji se ₹8 lakh udhaar liye the jiska sign uss diary me tha — woh chori nahi, saboot mitane aaye the. Par dada ji ne uss page ki photo pehle hi bank locker me rakhi thi.",
+        "debate": "Aise rishtedaar ko sabke samne expose karoge ya court notice bhejoge?"
+      },
+      {
+        "id": "sus_11",
+        "hook": "Library me roz wahi ladka meri seat par baitha milta — par ek din uski notebook khuli reh gayi!",
+        "setup": "3 mahine se ek shant ladka har subah 6 baje meri exact corner seat le leta tha aur kabhi kisi se baat nahi karta tha.",
+        "clue": "Ek din woh washroom gaya toh uski khuli notebook par JEE ke notes nahi, balki har roz ka time-table tha: 'Aarav enters 6:15, leaves bag at 8:40'.",
+        "twist": "Woh koi stalker nahi tha — woh library ke locker chor ko pakadne ke liye CCTV blind-spot se sabka timing note kar raha tha kyunki pichle hafte uska laptop wahi se chori hua tha.",
+        "debate": "Pehle dekhte hi tum kya samajhte — stalker ya detective?"
+      },
+      {
+        "id": "sus_12",
+        "hook": "Dukaan wale ne mujhe ₹500 ka note wapas kiya aur bola 'ye nakli hai' — par maine use pakad liya!",
+        "setup": "Maine medical store par ₹500 ka note diya. Dukaan wale ne counter ke neeche haath le jaakar 2 second me bola ye nakli hai, doosra do.",
+        "clue": "Mere note ka serial number last me '786' tha kyunki maine subah ATM se nikaalte hi notice kiya tha — par jo note usne wapas diya uske last me '412' tha.",
+        "twist": "Woh sleight-of-hand scam kar raha tha — asli note neeche rakh kar apna nakli note customer ko pakda deta tha. Serial number bolte hi uske paseene chhoot gaye.",
+        "debate": "Kya tum kabhi note dete waqt uska number ya nishaan dekhte ho?"
+      }
+    ],
+    "brand_2_paradox": [
+      {
+        "id": "moh_01",
+        "hook": "Papa bole FD safe hai — par 10 saal ka math dekh kar hosh ud gaye!",
+        "setup": "Sharma Ji ₹1 lakh FD me 6.5% par daalte hain aur Aarav ko bolte hain stock market jua hai.",
+        "clue": "Aarav inflation (7%) aur tax (20%) minus karke dikhata hai — FD me ₹1 lakh ki real buying power 10 saal baad ₹92,000 reh jati hai.",
+        "twist": "Safe dikhne wala FD actually guaranteed slow loss hai jabki boring Nifty 50 index SIP 12% par ₹3.1 lakh banata hai.",
+        "debate": "Tum kiske side ho — Papa ki FD safety ya Aarav ka Index SIP?"
+      },
+      {
+        "id": "moh_02",
+        "hook": "99 percentile laakar bhi JEE me top IIT kyun nahi milti?",
+        "setup": "Sharma Ji khush ho jate hain ki padosi ke bete ke 98 percentile aaye hain, toh IIT pakka hai.",
+        "clue": "Aarav calculator nikalta hai: 14 lakh students me 98 percentile matlab ~28,000 rank — aur top IITs ki CS seats 1,000 ke andar khatam ho jati hain.",
+        "twist": "98% school me topper hota hai, par JEE me 98 percentile aur 99.5 percentile ke beech 21,000 bacchon ka farq hota hai.",
+        "debate": "Kya JEE ka competition fair hai ya skill-based admission hona chahiye?"
+      },
+      {
+        "id": "moh_03",
+        "hook": "₹10 ka samosa bechne wala mahine ka ₹1.8 lakh kaise kamata hai?",
+        "setup": "Aarav bolta hai MBA karke ₹50,000 ki job milegi, tabhi Sharma Ji nukkad ke samosa wale ka math dikhate hain.",
+        "clue": "Cost ₹3.50 per samosa, selling price ₹12, daily 700 pieces = ₹5,950 daily profit — zero corporate tax overhead.",
+        "twist": "High-volume, low-cost, daily cash business har mahine ₹1.78 lakh net profit deta hai — degree nahi, unit economics paisa banati hai.",
+        "debate": "₹60K ki corporate job loge ya ₹1.5L ka apna food stall?"
+      },
+      {
+        "id": "moh_04",
+        "hook": "Zero-Cost EMI par iPhone lena sabse bada middle-class trap hai!",
+        "setup": "Aarav ₹70,000 ka phone 'No-Cost EMI' par lene jaata hai kyunki interest ₹0 dikh raha tha.",
+        "clue": "Sharma Ji bill zoom karte hain: processing fee + GST on interest + 5% instant cash discount jo EMI lene par gayab ho gaya.",
+        "twist": "Jo phone cash me ₹66,500 ka tha, woh 'Zero-Cost EMI' par ₹72,400 ka pada — bank ne interest ko discount ke naam par chhupa diya.",
+        "debate": "Kya tumne kabhi No-Cost EMI par koi gadget liya hai?"
+      },
+      {
+        "id": "moh_05",
+        "hook": "₹10 lakh ka package — par haath me sirf ₹62,000 kyun aaye?",
+        "setup": "Padosi ke bete ka 10 LPA package laga aur mohalle me mithai bat gayi.",
+        "clue": "Aarav CTC breakdown dikhata hai: ₹1.2L variable bonus, ₹1L PF, ₹80K joining retention, aur ₹60K tax.",
+        "twist": "CTC (Cost to Company) salary nahi hoti — 10 LPA me actual monthly in-hand sirf ₹62K–₹66K aata hai.",
+        "debate": "Companies ko CTC ke bajay seedha in-hand salary likhni chahiye — haan ya na?"
+      },
+      {
+        "id": "moh_06",
+        "hook": "Petrol pump par ₹100 ya ₹500 ka petrol kabhi mat dalwana!",
+        "setup": "Sharma Ji hamesha exact ₹500 ka petrol bharwate the, par mileage kam aa rahi thi.",
+        "clue": "Aarav batata hai kuch rigged meters round figures (₹100, ₹200, ₹500) par preset shortcut se 3–5% kam fuel daalte hain.",
+        "twist": "Hamesha odd amount jaise ₹530 ya ₹270 ka petrol bolna aur zero check karna — cheat chip round presets par kaam karti hai.",
+        "debate": "Tum petrol round figure me dalwate ho ya odd amount me?"
+      }
+    ],
+    "brand_3_global": [
+      {
+        "id": "glo_01",
+        "hook": "Why casinos have zero clocks and zero windows!",
+        "setup": "A tourist walks into a Las Vegas casino for 30 minutes and walks out 7 hours later broke.",
+        "clue": "Every maze-like carpet pattern leads away from exits, oxygen is kept cool, and no natural light ever enters.",
+        "twist": "Casinos engineer 'temporal disorientation' — when your brain loses track of time, impulse spending jumps by over 40%.",
+        "debate": "Should casinos legally be forced to put clocks on the walls?"
+      },
+      {
+        "id": "glo_02",
+        "hook": "The $1.50 hot dog trick that made Costco billions!",
+        "setup": "Inflation tripled food prices over 40 years, yet Costco's hot dog combo stayed $1.50 since 1985.",
+        "clue": "When a former CEO suggested raising the price, founder Jim Sinegal literally threatened him to keep it at $1.50.",
+        "twist": "It is a psychological 'loss leader' — shoppers trust Costco's fairness so deeply that they pay $65/year memberships, generating over $4.5 billion in pure profit.",
+        "debate": "Smartest marketing move in history or crazy risk?"
+      },
+      {
+        "id": "glo_03",
+        "hook": "Why airplane windows are NEVER square!",
+        "setup": "In the 1950s, the world's first commercial jetliner, the De Havilland Comet, mysteriously broke apart mid-air.",
+        "clue": "Engineers tested the fuselage underwater and saw cracks starting exclusively at the sharp 90-degree window corners.",
+        "twist": "Sharp corners concentrate 3x cabin pressure stress; switching to rounded oval windows distributes pressure evenly and saved modern aviation.",
+        "debate": "Did you know this engineering reason before today?"
+      },
+      {
+        "id": "glo_04",
+        "hook": "The Ben Franklin Effect: how to make an enemy like you!",
+        "setup": "A rival politician hated Benjamin Franklin, so Franklin did something bizarre — he asked to borrow a rare book from him.",
+        "clue": "Instead of doing the rival a favor, Franklin got the rival to do HIM a small favor.",
+        "twist": "Because of cognitive dissonance, the human brain justifies doing someone a favor by deciding 'I must actually like this person.'",
+        "debate": "Would you try this psychology trick on someone who dislikes you?"
+      },
+      {
+        "id": "glo_05",
+        "hook": "Why grocery stores put milk at the VERY back!",
+        "setup": "You walk into a supermarket for just one carton of milk and leave with $45 worth of snacks.",
+        "clue": "Notice the layout: bread, eggs, and milk are always placed in the farthest back corners.",
+        "twist": "Supermarkets force you to walk past the highest-margin impulse aisles twice — over 60% of cart items were never on your list.",
+        "debate": "Be honest — can you ever leave a store with ONLY the one item you came for?"
+      },
+      {
+        "id": "glo_06",
+        "hook": "Why McDonald's straws are wider than normal straws!",
+        "setup": "Everyone swears McDonald's Sprite and Coke taste crisper than store-bought bottles.",
+        "clue": "They pre-chill the syrup in stainless steel tanks, add extra carbonation, and engineer a slightly wider straw diameter.",
+        "twist": "The wider straw hits more taste buds on your tongue simultaneously, making the fizz feel noticeably sharper.",
+        "debate": "Does McDonald's Coke actually taste better, or is it placebo?"
+      }
+    ]
+  }
+}

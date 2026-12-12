@@ -64,24 +64,23 @@ html, body {
   font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
   font-size: 14px; line-height: 1.45; -webkit-font-smoothing: antialiased;
 }
-body { padding-bottom: 84px; min-height: 100vh; }
+body { padding-bottom: 80px; min-height: 100vh; }
 
-/* Header (never clips on narrow phones) */
+/* Header */
 header {
   position: sticky; top: 0; z-index: 40;
   background: color-mix(in srgb, var(--bg) 88%, transparent);
   backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
   border-bottom: 1px solid var(--border);
-  padding: 10px 14px;
+  padding: 9px 14px;
   display: flex; align-items: center; justify-content: space-between; gap: 8px;
 }
 .brand-lockup { display: flex; align-items: center; gap: 9px; min-width: 0; flex: 1; }
-.aira-logo { width: 26px; height: 26px; flex-shrink: 0; }
-.brand-title { font-weight: 700; font-size: 14px; letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.aira-logo { width: 25px; height: 25px; flex-shrink: 0; }
+.brand-title { font-weight: 700; font-size: 13.5px; letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .brand-sub { font-size: 10px; color: var(--text-3); letter-spacing: .06em; text-transform: uppercase; display: block; margin-top: -1px; }
 .header-actions { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
 
-/* Status Pill */
 .status-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--amber); display: inline-block; flex-shrink: 0; }
 .status-dot.ok { background: var(--green); box-shadow: 0 0 8px var(--green); }
 .status-dot.err { background: var(--red); }
@@ -108,10 +107,10 @@ button.sm { padding: 6px 10px; font-size: 11.5px; border-radius: 8px; }
 button svg { width: 15px; height: 15px; flex-shrink: 0; }
 
 @media (max-width: 440px) {
-  header { padding: 9px 10px; gap: 6px; }
+  header { padding: 8px 10px; gap: 6px; }
   .brand-sub { display: none; }
-  .brand-title { font-size: 12.5px; letter-spacing: .03em; }
-  .aira-logo { width: 23px; height: 23px; }
+  .brand-title { font-size: 12.5px; }
+  .aira-logo { width: 22px; height: 22px; }
   .conn-pill { padding: 4px 8px; font-size: 10.5px; }
   button.icon-btn { width: 30px; height: 30px; }
   .header-actions { gap: 4px; }
@@ -131,32 +130,49 @@ label.field-lbl {
 }
 
 /* Layout */
-main { max-width: 960px; margin: 0 auto; padding: 14px; }
-.tab-view { display: none; animation: fadeIn .18s ease; }
+main { max-width: 960px; margin: 0 auto; padding: 12px; }
+.tab-view { display: none; animation: fadeIn .16s ease; }
 .tab-view.active { display: block; }
-@keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: none; } }
 
 .card {
   background: var(--surface); border: 1px solid var(--border);
-  border-radius: var(--radius); padding: 14px; margin-bottom: 12px;
+  border-radius: var(--radius); padding: 13px; margin-bottom: 10px;
 }
-.card-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
-.card-title { font-size: 12.5px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--text-2); display: flex; align-items: center; gap: 7px; margin: 0; }
-.card-title svg { width: 15px; height: 15px; }
+.card-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 9px; }
+.card-title { font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--text-2); display: flex; align-items: center; gap: 7px; margin: 0; }
+.card-title svg { width: 14px; height: 14px; }
 
 .row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .between { justify-content: space-between; }
 .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 12px; }
-@media (min-width: 680px) { .kpi-grid { grid-template-columns: repeat(4, 1fr); } }
 
-.kpi {
-  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
-  padding: 13px 14px;
+/* Compact 1-Row Stat Strip (Studio Tab Declutter) */
+.stat-strip {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 10px 6px; margin-bottom: 10px;
+  text-align: center;
 }
-.kpi-lbl { font-size: 11px; font-weight: 600; color: var(--text-3); text-transform: uppercase; letter-spacing: .05em; }
-.kpi-val { font-size: 22px; font-weight: 700; letter-spacing: -.02em; margin-top: 4px; font-variant-numeric: tabular-nums; }
-.kpi-sub { font-size: 11.5px; color: var(--text-2); margin-top: 3px; display: flex; align-items: center; gap: 5px; }
+.st-item { border-right: 1px solid var(--border); padding: 0 4px; }
+.st-item:last-child { border-right: none; }
+.st-val { font-size: 15.5px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.2; }
+.st-lbl { font-size: 9.5px; font-weight: 600; color: var(--text-3); text-transform: uppercase; letter-spacing: .05em; margin-top: 2px; }
+
+/* Slim 1-Line Live Pipeline Bar (Library Tab Declutter) */
+.pipe-bar {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; padding: 9px 12px; margin-bottom: 10px;
+}
+.pipe-bar.running { border-color: var(--blue); background: color-mix(in srgb, var(--blue) 7%, var(--surface)); }
+.pipe-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); flex-shrink: 0; }
+.pipe-bar.running .pipe-dot { background: var(--blue); animation: pulseDot 1.2s infinite; }
+@keyframes pulseDot { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: .4; transform: scale(1.3); } }
+.run-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 7px 9px; border-radius: 9px; border: 1px solid var(--border);
+  background: var(--surface-2); margin-top: 6px; font-size: 11.5px;
+}
 
 /* Badges & Pills */
 .pill {
@@ -186,73 +202,65 @@ main { max-width: 960px; margin: 0 auto; padding: 14px; }
 /* Brand Card */
 .brand-card {
   background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
-  padding: 14px; margin-bottom: 10px;
+  padding: 13px; margin-bottom: 10px;
 }
 .brand-card.paused { opacity: .68; }
-.brand-name { font-size: 15.5px; font-weight: 700; margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.brand-meta { font-size: 12px; color: var(--text-3); margin-top: 2px; }
+.brand-name { font-size: 15px; font-weight: 700; margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.brand-meta { font-size: 11.5px; color: var(--text-3); margin-top: 2px; }
 .brand-stats {
   display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
   background: var(--surface-2); border: 1px solid var(--border);
-  border-radius: var(--radius-sm); padding: 8px; margin: 10px 0;
+  border-radius: var(--radius-sm); padding: 7px; margin: 9px 0;
   text-align: center;
 }
-.bs-v { font-size: 13.5px; font-weight: 700; font-variant-numeric: tabular-nums; }
-.bs-l { font-size: 10px; color: var(--text-3); text-transform: uppercase; letter-spacing: .04em; }
+.bs-v { font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.bs-l { font-size: 9.5px; color: var(--text-3); text-transform: uppercase; letter-spacing: .04em; }
 .topic-preview {
-  font-size: 12px; color: var(--text-2); padding: 7px 10px;
+  font-size: 12px; color: var(--text-2); padding: 6px 9px;
   border-left: 2px solid var(--border-strong); background: var(--surface-2);
-  border-radius: 0 8px 8px 0; margin: 8px 0 10px;
+  border-radius: 0 8px 8px 0; margin: 7px 0 9px;
 }
 
-/* Library Pipeline Status & Reel Card */
-.run-row {
-  display: flex; align-items: center; justify-content: space-between; gap: 8px;
-  padding: 8px 10px; border-radius: 10px; border: 1px solid var(--border);
-  background: var(--surface-2); margin-bottom: 6px; font-size: 12px;
-}
-.run-row:last-child { margin-bottom: 0; }
+/* Library Reel Card */
 .reel-card {
   background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
-  padding: 13px 14px; margin-bottom: 10px;
+  padding: 13px; margin-bottom: 10px;
 }
-.reel-title { font-size: 14.5px; font-weight: 700; margin: 0 0 4px; }
-.reel-hook { font-size: 12px; color: var(--text-2); margin: 4px 0 8px; }
+.reel-title { font-size: 14.5px; font-weight: 700; margin: 0 0 3px; }
+.reel-hook { font-size: 12px; color: var(--text-2); margin: 4px 0 7px; }
 .reel-err {
   font-size: 11.5px; color: var(--red); background: var(--red-bg);
   padding: 8px 10px; border-radius: 8px; margin-top: 8px; word-break: break-word;
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
-/* Boardroom v3.0 CEO Hierarchy */
+/* Boardroom v3.1 (Compact CEO + AIRA + 2x2 4-Director Grid) */
 .meet-stage {
   background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
-  padding: 12px; margin-bottom: 12px;
+  padding: 11px; margin-bottom: 10px;
 }
 .ceo-hero {
-  position: relative; border-radius: 13px; border: 1px solid var(--border-strong);
-  background: radial-gradient(circle at 50% 25%, color-mix(in srgb, var(--accent) 7%, var(--surface-2)), var(--surface-2));
-  min-height: 128px; overflow: hidden; display: flex; align-items: center; gap: 14px;
-  padding: 14px; margin-bottom: 10px; cursor: pointer; transition: border-color .2s, box-shadow .2s;
+  position: relative; border-radius: 12px; border: 1px solid var(--border-strong);
+  background: radial-gradient(circle at 50% 25%, color-mix(in srgb, var(--accent) 6%, var(--surface-2)), var(--surface-2));
+  min-height: 92px; overflow: hidden; display: flex; align-items: center; gap: 12px;
+  padding: 11px 13px; margin-bottom: 8px; cursor: pointer; transition: border-color .2s;
 }
 .ceo-hero.speaking { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
-.ceo-hero video {
-  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1);
-}
+.ceo-hero video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); }
 .ceo-badge-avatar {
-  width: 58px; height: 58px; border-radius: 50%; flex-shrink: 0;
+  width: 48px; height: 48px; border-radius: 50%; flex-shrink: 0;
   border: 1.5px solid var(--border-strong); background: var(--bg);
-  display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px; letter-spacing: .06em;
+  display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px; letter-spacing: .06em;
 }
 .meet-lead {
   position: relative; border-radius: 12px; border: 1px solid var(--border-strong);
-  background: var(--surface-2); padding: 12px 14px; display: flex; align-items: center; gap: 13px;
-  margin-bottom: 10px; cursor: pointer; transition: border-color .2s, box-shadow .2s;
+  background: var(--surface-2); padding: 10px 13px; display: flex; align-items: center; gap: 12px;
+  margin-bottom: 8px; cursor: pointer; transition: border-color .2s, box-shadow .2s;
 }
-.meet-lead.speaking { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent), 0 0 22px color-mix(in srgb, var(--accent) 18%, transparent); }
+.meet-lead.speaking { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent), 0 0 20px color-mix(in srgb, var(--accent) 18%, transparent); }
 .meet-lead.selected { border-color: var(--accent); }
 .aira-orb-wrap {
-  width: 52px; height: 52px; border-radius: 50%; flex-shrink: 0;
+  width: 46px; height: 46px; border-radius: 50%; flex-shrink: 0;
   border: 1px solid var(--border-strong); background: var(--bg);
   display: flex; align-items: center; justify-content: center; position: relative;
 }
@@ -260,61 +268,58 @@ main { max-width: 960px; margin: 0 auto; padding: 14px; }
   content: ""; position: absolute; inset: -5px; border-radius: 50%;
   border: 1.5px solid var(--accent); opacity: 0; transform: scale(.92);
 }
-.speaking .aira-orb-wrap::after { animation: pulseRing 1.35s infinite ease-out; }
+.speaking .aira-orb-wrap::after { animation: pulseRing 1.3s infinite ease-out; }
 @keyframes pulseRing { 0% { opacity: .68; transform: scale(.94); } 100% { opacity: 0; transform: scale(1.24); } }
 
-.meet-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.meet-grid-4 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; }
+@media (min-width: 640px) { .meet-grid-4 { grid-template-columns: repeat(4, 1fr); } }
 .meet-tile {
-  position: relative; border-radius: 12px; border: 1px solid var(--border);
-  background: var(--surface-2); min-height: 112px; overflow: hidden;
-  display: flex; flex-direction: column; align-items: center; justify-content: center;
-  padding: 10px 6px; text-align: center; transition: border-color .2s, box-shadow .2s;
-  cursor: pointer;
+  position: relative; border-radius: 11px; border: 1px solid var(--border);
+  background: var(--surface-2); padding: 9px 10px; display: flex; align-items: center; gap: 9px;
+  transition: border-color .2s, box-shadow .2s; cursor: pointer;
 }
 .meet-tile.speaking { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
 .meet-tile.selected { border-color: var(--accent); background: var(--surface-3); }
 .tile-avatar-wrap {
-  position: relative; width: 48px; height: 48px; border-radius: 50%;
-  border: 1.5px solid var(--border-strong); background: var(--bg); margin-bottom: 6px;
+  position: relative; width: 40px; height: 40px; border-radius: 50%; flex-shrink: 0;
+  border: 1.5px solid var(--border-strong); background: var(--bg);
 }
-.tile-avatar-wrap img {
-  width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block;
-}
+.tile-avatar-wrap img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; }
 .tile-avatar-wrap::after {
-  content: ""; position: absolute; inset: -5px; border-radius: 50%;
+  content: ""; position: absolute; inset: -4px; border-radius: 50%;
   border: 1.5px solid var(--accent); opacity: 0;
 }
 .meet-tile.speaking .tile-avatar-wrap::after { animation: pulseRing 1.3s infinite ease-out; }
-.tile-name { font-size: 12px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
-.tile-role { font-size: 10px; color: var(--text-3); line-height: 1.25; }
+.tile-name { font-size: 12.5px; font-weight: 700; line-height: 1.2; }
+.tile-role { font-size: 10px; color: var(--text-3); line-height: 1.2; margin-top: 1px; }
 .tile-badge {
   position: absolute; top: 6px; right: 6px; font-size: 8.5px; font-weight: 700;
-  letter-spacing: .04em; text-transform: uppercase; padding: 2px 5px;
+  letter-spacing: .04em; text-transform: uppercase; padding: 1.5px 5px;
   border-radius: 5px; background: color-mix(in srgb, var(--bg) 85%, transparent);
   border: 1px solid var(--border); color: var(--text-2); z-index: 2;
 }
 .cam-overlay {
-  position: absolute; left: 10px; bottom: 9px; z-index: 2;
-  background: rgba(5,5,7,.75); color: #fff; font-size: 11px; font-weight: 600;
-  padding: 3px 8px; border-radius: 6px; backdrop-filter: blur(6px);
+  position: absolute; left: 10px; bottom: 8px; z-index: 2;
+  background: rgba(5,5,7,.75); color: #fff; font-size: 10.5px; font-weight: 600;
+  padding: 2px 8px; border-radius: 6px; backdrop-filter: blur(6px);
 }
 
 .subtitle-bar {
-  display: flex; align-items: center; justify-content: space-between; gap: 10px;
-  padding: 9px 12px; border-radius: 10px; border: 1px solid var(--border);
-  background: var(--surface-2); margin-top: 10px;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 8px 10px; border-radius: 10px; border: 1px solid var(--border);
+  background: var(--surface-2); margin-top: 8px;
 }
 .subtitle-text {
-  font-size: 12.5px; color: var(--text-2); flex: 1; min-width: 0;
+  font-size: 12px; color: var(--text-2); flex: 1; min-width: 0;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
 
 .meet-dock {
   display: flex; align-items: center; justify-content: center; gap: 10px;
-  padding: 12px 0 4px;
+  padding: 10px 0 2px;
 }
 .dock-btn {
-  width: 44px; height: 44px; border-radius: 50%; padding: 0;
+  width: 42px; height: 42px; border-radius: 50%; padding: 0;
   border: 1px solid var(--border-strong); background: var(--surface-2);
 }
 .dock-btn.on { background: var(--accent); color: var(--accent-inv); border-color: var(--accent); }
@@ -341,12 +346,12 @@ main { max-width: 960px; margin: 0 auto; padding: 14px; }
   background: var(--bg); color: var(--text); padding: 8px; border-radius: 8px;
 }
 
-/* Engine Drawers */
+/* Engine Auto-Close Accordion Drawers */
 details.drawer { padding: 0; overflow: hidden; }
 details.drawer > summary {
-  list-style: none; cursor: pointer; padding: 14px;
+  list-style: none; cursor: pointer; padding: 13px 14px;
   display: flex; align-items: center; justify-content: space-between; gap: 10px;
-  font-size: 13px; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; color: var(--text);
+  font-size: 12.5px; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; color: var(--text);
 }
 details.drawer > summary::-webkit-details-marker { display: none; }
 details.drawer > summary .chev { transition: transform .2s ease; color: var(--text-3); }
@@ -403,17 +408,17 @@ nav.bottom-nav {
 
 /* Toast */
 #toast {
-  position: fixed; top: 64px; left: 50%; transform: translateX(-50%) translateY(-14px);
+  position: fixed; top: 60px; left: 50%; transform: translateX(-50%) translateY(-14px);
   z-index: 140; background: var(--accent); color: var(--accent-inv);
-  padding: 9px 16px; border-radius: 999px; font-size: 12.5px; font-weight: 600;
+  padding: 8px 15px; border-radius: 999px; font-size: 12px; font-weight: 600;
   opacity: 0; pointer-events: none; transition: .2s ease; box-shadow: var(--shadow);
   max-width: 90vw; text-align: center;
 }
 #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
 .mute { color: var(--text-3); font-size: 12px; }
-.seg { display: inline-flex; gap: 4px; background: var(--surface-2); padding: 3px; border-radius: 10px; border: 1px solid var(--border); overflow-x: auto; max-width: 100%; }
-.seg button { border: none; background: transparent; padding: 6px 10px; font-size: 11.5px; color: var(--text-2); border-radius: 7px; white-space: nowrap; }
+.seg { display: inline-flex; gap: 3px; background: var(--surface-2); padding: 3px; border-radius: 10px; border: 1px solid var(--border); overflow-x: auto; max-width: 100%; }
+.seg button { border: none; background: transparent; padding: 5px 9px; font-size: 11px; color: var(--text-2); border-radius: 7px; white-space: nowrap; }
 .seg button.active { background: var(--accent); color: var(--accent-inv); }
 </style>
 </head>
@@ -450,7 +455,7 @@ nav.bottom-nav {
     </svg>
     <div style="min-width:0">
       <div class="brand-title">AIRA Studio</div>
-      <span class="brand-sub">Autonomous Media OS · v3.0</span>
+      <span class="brand-sub">Autonomous Media OS · v3.1</span>
     </div>
   </div>
   <div class="header-actions">
@@ -481,84 +486,56 @@ nav.bottom-nav {
     </div>
   </div>
 
-  <!-- TAB 1: STUDIO OVERVIEW & 18-CHANNEL NETWORK -->
+  <!-- TAB 1: STUDIO OVERVIEW (COMPACT TOP STAT STRIP + BRANDS IMMEDIATELY VISIBLE) -->
   <section id="tab-studio" class="tab-view active">
-    <div class="kpi-grid">
-      <div class="kpi">
-        <div class="kpi-lbl">Network Views</div>
-        <div class="kpi-val" id="kViews">0</div>
-        <div class="kpi-sub" id="kGrowth">Syncing network...</div>
-      </div>
-      <div class="kpi">
-        <div class="kpi-lbl">Reels Produced</div>
-        <div class="kpi-val" id="kReels">0</div>
-        <div class="kpi-sub" id="kAvg">Avg 0 views/reel</div>
-      </div>
-      <div class="kpi">
-        <div class="kpi-lbl">Active Channels</div>
-        <div class="kpi-val" id="kChannels">0 / 18</div>
-        <div class="kpi-sub" id="kBrands">0 active brands</div>
-      </div>
-      <div class="kpi">
-        <div class="kpi-lbl">System Health</div>
-        <div class="kpi-val" id="kHealth" style="font-size:18px;margin-top:7px">READY</div>
-        <div class="kpi-sub" id="kHealthSub">Watchdog idle</div>
-      </div>
+    <div class="stat-strip">
+      <div class="st-item"><div class="st-val" id="kViews">0</div><div class="st-lbl">Views</div></div>
+      <div class="st-item"><div class="st-val" id="kReels">0</div><div class="st-lbl">Reels</div></div>
+      <div class="st-item"><div class="st-val" id="kChannels">0/18</div><div class="st-lbl">Channels</div></div>
+      <div class="st-item"><div class="st-val" id="kHealth" style="font-size:12.5px;padding-top:2px">READY</div><div class="st-lbl">Health</div></div>
     </div>
 
-    <div class="card">
-      <div class="card-head">
-        <h2 class="card-title">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-          Executive Controls
-        </h2>
-        <span class="pill" id="topBrandPill">Top Brand: —</span>
-      </div>
-      <div class="row">
+    <div class="card" style="padding:11px 13px">
+      <div class="row between" style="gap:6px">
         <button class="pri sm" onclick="triggerWorkflow('daily_creator.yml',{})">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-          Generate All Enabled
+          Generate All
         </button>
-        <button class="sm" onclick="openBrandEditor(-1)">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-          New Brand
-        </button>
-        <button class="sm ghost" onclick="triggerWorkflow('analyst.yml',{mode:'daily'})">Run Analyst</button>
-        <button class="sm ghost" onclick="triggerWorkflow('watchdog.yml',{test_alert:'false'})">Run Watchdog</button>
+        <div class="row" style="gap:6px">
+          <button class="sm" onclick="openBrandEditor(-1)">+ Brand</button>
+          <button class="sm ghost" onclick="triggerWorkflow('analyst.yml',{mode:'daily'})">Intel</button>
+          <button class="sm ghost" onclick="triggerWorkflow('watchdog.yml',{test_alert:'false'})">Health</button>
+        </div>
       </div>
     </div>
 
     <div id="brandList"></div>
   </section>
 
-  <!-- TAB 2: LIBRARY (LIVE PIPELINE STATUS + VIDEOS) -->
+  <!-- TAB 2: LIBRARY (SLIM 1-LINE LIVE PIPELINE BAR + REELS) -->
   <section id="tab-library" class="tab-view">
-    <div class="card">
-      <div class="card-head">
-        <h2 class="card-title">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-          Live Pipeline Status
-        </h2>
-        <button class="sm ghost" onclick="fetchPipelineRuns()">Check Status</button>
+    <div class="pipe-bar" id="pipeBar">
+      <div class="row between" style="flex-wrap:nowrap">
+        <div class="row" style="flex-wrap:nowrap;min-width:0;flex:1">
+          <span class="pipe-dot" id="pipeDot"></span>
+          <div style="font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" id="pipeSummary">Pipeline Idle · Tap Refresh to check</div>
+        </div>
+        <div class="row" style="gap:5px;flex-shrink:0">
+          <button class="sm ghost" style="padding:4px 8px;font-size:11px" onclick="togglePipeHistory()">Runs</button>
+          <button class="sm ghost" style="padding:4px 8px;font-size:11px" onclick="fetchPipelineRuns()">Check</button>
+        </div>
       </div>
-      <div id="pipelineList"><div class="mute">Connect repo to view live GitHub Actions rendering progress.</div></div>
+      <div id="pipelineHistory" style="display:none;margin-top:6px"></div>
     </div>
 
-    <div class="card">
-      <div class="card-head">
-        <h2 class="card-title">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="2"/><polygon points="10 9 15 12 10 15 10 9"/></svg>
-          Production Library
-        </h2>
-        <button class="sm ghost" onclick="syncAll()">Refresh</button>
-      </div>
+    <div class="card" style="padding:11px 13px">
       <div class="row between">
         <div class="seg" id="libStatusSeg">
           <button class="active" onclick="setLibFilter('all',this)">All</button>
           <button onclick="setLibFilter('ok',this)">Ready</button>
           <button onclick="setLibFilter('err',this)">Failed</button>
         </div>
-        <select id="libBrandFilter" style="width:auto;padding:6px 10px;font-size:12px" onchange="renderLibrary()">
+        <select id="libBrandFilter" style="width:auto;padding:5px 9px;font-size:11.5px" onchange="renderLibrary()">
           <option value="all">All Brands</option>
         </select>
       </div>
@@ -566,33 +543,25 @@ nav.bottom-nav {
     <div id="libraryList"></div>
   </section>
 
-  <!-- TAB 3: LIVE VIDEO-CALL BOARDROOM (CEO HIERARCHY) -->
+  <!-- TAB 3: LIVE EXECUTIVE BOARDROOM (CEO + AIRA + 4 DIRECTORS) -->
   <section id="tab-boardroom" class="tab-view">
     <div class="meet-stage">
-      <div class="card-head" style="margin-bottom:8px">
-        <h2 class="card-title">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
-          Executive Boardroom
-        </h2>
-        <span class="pill ok" id="meetLivePill">LIVE SYNC</span>
-      </div>
-
-      <!-- 1. TOP HERO TILE: FOUNDER & CEO -->
+      <!-- 1. FOUNDER & CEO -->
       <div class="ceo-hero" id="tile-ceo" onclick="toggleCamera()">
         <span class="tile-badge" id="st-ceo">CAM OFF</span>
         <video id="ceoCam" autoplay playsinline muted style="display:none"></video>
         <div class="ceo-badge-avatar" id="ceoAvatar">CEO</div>
         <div style="flex:1;min-width:0" id="ceoInfoBlock">
-          <div style="font-size:15.5px;font-weight:700" id="ceoName">Arpit · Founder &amp; CEO</div>
-          <div class="mute" id="ceoRole">Tap anywhere on this stage to turn on front camera</div>
+          <div style="font-size:14.5px;font-weight:700" id="ceoName">Arpit · Founder &amp; CEO</div>
+          <div class="mute" id="ceoRole" style="font-size:11.5px">Tap stage to turn on front camera</div>
         </div>
         <span class="cam-overlay" id="camOverlay" style="display:none">Arpit · Founder &amp; CEO</span>
       </div>
 
-      <!-- 2. SECOND ROW: AIRA CHIEF OF STAFF -->
+      <!-- 2. AIRA CHIEF OF STAFF -->
       <div class="meet-lead selected" id="tile-aira" onclick="setMeetTarget('aira')">
         <div class="aira-orb-wrap">
-          <svg style="width:30px;height:30px" viewBox="0 0 512 512">
+          <svg style="width:27px;height:27px" viewBox="0 0 512 512">
             <g fill="none" stroke="currentColor" stroke-linecap="round">
               <circle cx="256" cy="256" r="142" stroke-width="18" opacity="0.28"/>
               <ellipse cx="256" cy="256" rx="164" ry="72" transform="rotate(-32 256 256)" stroke-width="22"/>
@@ -603,43 +572,45 @@ nav.bottom-nav {
           </svg>
         </div>
         <div style="flex:1;min-width:0">
-          <div style="font-size:14.5px;font-weight:700">AIRA · Chief of Staff</div>
-          <div class="mute">Founder's Right Hand · Overseeing all 3 agents</div>
-          <div class="row" style="margin-top:5px">
+          <div style="font-size:14px;font-weight:700">AIRA · Chief of Staff</div>
+          <div class="row" style="margin-top:3px;gap:5px">
             <span class="pill ok" id="st-aira">ONLINE</span>
             <span class="pill" id="meetScopeLabel">1-on-1 · AIRA</span>
           </div>
         </div>
       </div>
 
-      <!-- 3. BOTTOM 3-COLUMN ROW: EXECUTION AGENTS -->
-      <div class="meet-grid-3">
+      <!-- 3. 2x2 EXECUTIVE DIRECTORS GRID -->
+      <div class="meet-grid-4">
         <div class="meet-tile" id="tile-a1" onclick="setMeetTarget('agent1')">
           <span class="tile-badge" id="st-a1">READY</span>
           <div class="tile-avatar-wrap"><img id="img-a1" src="avatars/kael.jpg" alt="Kael"></div>
-          <div class="tile-name" id="name-a1">Kael</div>
-          <div class="tile-role" id="role-a1">Creative Director</div>
+          <div style="min-width:0"><div class="tile-name" id="name-a1">Kael</div><div class="tile-role" id="role-a1">Story Director</div></div>
+        </div>
+        <div class="meet-tile" id="tile-a4" onclick="setMeetTarget('agent4')">
+          <span class="tile-badge" id="st-a4">READY</span>
+          <div class="tile-avatar-wrap"><img id="img-a4" src="avatars/lyra.jpg" alt="Lyra"></div>
+          <div style="min-width:0"><div class="tile-name" id="name-a4">Lyra</div><div class="tile-role" id="role-a4">Visual &amp; Audio</div></div>
         </div>
         <div class="meet-tile" id="tile-a2" onclick="setMeetTarget('agent2')">
           <span class="tile-badge" id="st-a2">READY</span>
           <div class="tile-avatar-wrap"><img id="img-a2" src="avatars/soren.jpg" alt="Soren"></div>
-          <div class="tile-name" id="name-a2">Soren</div>
-          <div class="tile-role" id="role-a2">Growth Analyst</div>
+          <div style="min-width:0"><div class="tile-name" id="name-a2">Soren</div><div class="tile-role" id="role-a2">Data Analyst</div></div>
         </div>
         <div class="meet-tile" id="tile-a3" onclick="setMeetTarget('agent3')">
           <span class="tile-badge" id="st-a3">READY</span>
           <div class="tile-avatar-wrap"><img id="img-a3" src="avatars/orion.jpg" alt="Orion"></div>
-          <div class="tile-name" id="name-a3">Orion</div>
-          <div class="tile-role" id="role-a3">Systems Watchdog</div>
+          <div style="min-width:0"><div class="tile-name" id="name-a3">Orion</div><div class="tile-role" id="role-a3">Watchdog</div></div>
         </div>
       </div>
 
       <!-- SCOPE SELECTOR -->
-      <div class="row" style="margin-top:10px;justify-content:center">
+      <div class="row" style="margin-top:9px;justify-content:center">
         <div class="seg" id="meetSeg">
           <button class="active" data-t="aira" onclick="setMeetTarget('aira')">AIRA</button>
-          <button data-t="all" onclick="setMeetTarget('all')">Boardroom</button>
+          <button data-t="all" onclick="setMeetTarget('all')">Council</button>
           <button data-t="agent1" id="seg-a1" onclick="setMeetTarget('agent1')">Kael</button>
+          <button data-t="agent4" id="seg-a4" onclick="setMeetTarget('agent4')">Lyra</button>
           <button data-t="agent2" id="seg-a2" onclick="setMeetTarget('agent2')">Soren</button>
           <button data-t="agent3" id="seg-a3" onclick="setMeetTarget('agent3')">Orion</button>
         </div>
@@ -661,30 +632,30 @@ nav.bottom-nav {
         </button>
       </div>
 
-      <!-- 1-LINE LIVE SUBTITLE BAR + TRANSCRIPT DRAWER TRIGGER -->
+      <!-- 1-LINE LIVE SUBTITLE BAR -->
       <div class="subtitle-bar">
-        <div class="subtitle-text" id="liveSubtitle">AIRA: Studio online hai Arpit. Koi order ho toh mic dabao ya likho.</div>
-        <button class="sm ghost" onclick="openModal('transcriptModal')">Transcript</button>
+        <div class="subtitle-text" id="liveSubtitle">AIRA: Haan Arpit, main online hoon — batao aaj kya karna hai?</div>
+        <button class="sm ghost" style="padding:4px 8px;font-size:11px" onclick="openModal('transcriptModal')">Transcript</button>
       </div>
 
-      <div class="row" style="margin-top:10px;flex-wrap:nowrap">
-        <input id="chatInput" placeholder="Give executive order or ask AIRA..." onkeydown="if(event.key==='Enter')sendBoardroom()">
+      <div class="row" style="margin-top:8px;flex-wrap:nowrap">
+        <input id="chatInput" placeholder="Speak or type order for AIRA & team..." onkeydown="if(event.key==='Enter')sendBoardroom()">
         <button class="pri" onclick="sendBoardroom()">Send</button>
       </div>
     </div>
   </section>
 
-  <!-- TAB 4: ENGINE (4 CLEAN COLLAPSIBLE DRAWERS) -->
+  <!-- TAB 4: ENGINE (AUTO-CLOSE ACCORDION DRAWERS) -->
   <section id="tab-engine" class="tab-view">
-    <details class="card drawer" open>
+    <details class="card drawer" name="engineAcc">
       <summary>
         <span>AI Engine &amp; Models</span>
         <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
       </summary>
       <div class="drawer-body">
         <div class="grid2">
-          <div><label class="field-lbl">Primary Gemini Model</label><input id="gModel" value="gemini-3.5-flash-lite"></div>
-          <div><label class="field-lbl">Fallback Models (CSV)</label><input id="gFallbackModels" value="gemini-3.8-flash"></div>
+          <div><label class="field-lbl">Primary Story Model</label><input id="gModel" value="gemini-3.8-flash"></div>
+          <div><label class="field-lbl">Fallback Models (CSV)</label><input id="gFallbackModels" value="gemini-3.5-flash-lite"></div>
         </div>
         <label class="field-lbl">Image Fallback Order</label>
         <input id="gFallback" value="cloudflare, huggingface, pollinations">
@@ -700,49 +671,55 @@ nav.bottom-nav {
       </div>
     </details>
 
-    <details class="card drawer">
+    <details class="card drawer" name="engineAcc">
       <summary>
-        <span>Team &amp; Boardroom Identity</span>
+        <span>Team &amp; Boardroom Identity (5 Members)</span>
         <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
       </summary>
       <div class="drawer-body">
-        <p class="mute" style="margin:0 0 8px">Rename agents, switch Gemini voices, or upload custom local portraits anytime.</p>
         <div class="grid2">
           <div><label class="field-lbl">Founder Name</label><input id="tFounder" value="Arpit"></div>
           <div><label class="field-lbl">AIRA Voice</label>
-            <select id="tAiraVoice"><option value="Aoede">Aoede (AIRA Default)</option><option value="Kore">Kore</option><option value="Leda">Leda</option><option value="Zephyr">Zephyr</option></select>
+            <select id="tAiraVoice"><option value="Aoede">Aoede (AIRA Sweet)</option><option value="Kore">Kore</option><option value="Leda">Leda</option><option value="Zephyr">Zephyr</option></select>
           </div>
         </div>
         <div class="grid2">
-          <div><label class="field-lbl">Agent 1 Name</label><input id="tA1Name" value="Kael"></div>
-          <div><label class="field-lbl">Agent 1 Voice</label>
-            <select id="tA1Voice"><option value="Puck">Puck (Energetic)</option><option value="Charon">Charon</option><option value="Orus">Orus</option><option value="Kore">Kore (Female)</option><option value="Aoede">Aoede (Female)</option></select>
+          <div><label class="field-lbl">Story Director (A1)</label><input id="tA1Name" value="Kael"></div>
+          <div><label class="field-lbl">A1 Voice</label>
+            <select id="tA1Voice"><option value="Puck">Puck</option><option value="Charon">Charon</option><option value="Orus">Orus</option><option value="Kore">Kore</option></select>
           </div>
         </div>
         <div class="grid2">
-          <div><label class="field-lbl">Agent 2 Name</label><input id="tA2Name" value="Soren"></div>
-          <div><label class="field-lbl">Agent 2 Voice</label>
-            <select id="tA2Voice"><option value="Charon">Charon (Deep Strategist)</option><option value="Puck">Puck</option><option value="Orus">Orus</option><option value="Kore">Kore (Female)</option><option value="Leda">Leda (Female)</option></select>
+          <div><label class="field-lbl">Visual &amp; Audio (A4)</label><input id="tA4Name" value="Lyra"></div>
+          <div><label class="field-lbl">A4 Voice</label>
+            <select id="tA4Voice"><option value="Kore">Kore</option><option value="Leda">Leda</option><option value="Zephyr">Zephyr</option><option value="Puck">Puck</option></select>
           </div>
         </div>
         <div class="grid2">
-          <div><label class="field-lbl">Agent 3 Name</label><input id="tA3Name" value="Orion"></div>
-          <div><label class="field-lbl">Agent 3 Voice</label>
-            <select id="tA3Voice"><option value="Orus">Orus (Authoritative)</option><option value="Charon">Charon</option><option value="Puck">Puck</option><option value="Kore">Kore (Female)</option><option value="Zephyr">Zephyr (Female)</option></select>
+          <div><label class="field-lbl">Data Analyst (A2)</label><input id="tA2Name" value="Soren"></div>
+          <div><label class="field-lbl">A2 Voice</label>
+            <select id="tA2Voice"><option value="Charon">Charon</option><option value="Puck">Puck</option><option value="Orus">Orus</option><option value="Leda">Leda</option></select>
           </div>
         </div>
-        <label class="field-lbl">Optional Local Custom Photos (Stored on Device Only)</label>
+        <div class="grid2">
+          <div><label class="field-lbl">Watchdog (A3)</label><input id="tA3Name" value="Orion"></div>
+          <div><label class="field-lbl">A3 Voice</label>
+            <select id="tA3Voice"><option value="Orus">Orus</option><option value="Charon">Charon</option><option value="Puck">Puck</option><option value="Kore">Kore</option></select>
+          </div>
+        </div>
+        <label class="field-lbl">Optional Local Custom Portraits (Device-Only)</label>
         <div class="row">
-          <label class="sm pill" style="cursor:pointer">A1 Photo<input type="file" accept="image/*" style="display:none" onchange="uploadLocalAvatar('agent1',this)"></label>
-          <label class="sm pill" style="cursor:pointer">A2 Photo<input type="file" accept="image/*" style="display:none" onchange="uploadLocalAvatar('agent2',this)"></label>
-          <label class="sm pill" style="cursor:pointer">A3 Photo<input type="file" accept="image/*" style="display:none" onchange="uploadLocalAvatar('agent3',this)"></label>
-          <button class="sm ghost" onclick="resetLocalAvatars()">Reset Portraits</button>
+          <label class="sm pill" style="cursor:pointer">Kael<input type="file" accept="image/*" style="display:none" onchange="uploadLocalAvatar('agent1',this)"></label>
+          <label class="sm pill" style="cursor:pointer">Lyra<input type="file" accept="image/*" style="display:none" onchange="uploadLocalAvatar('agent4',this)"></label>
+          <label class="sm pill" style="cursor:pointer">Soren<input type="file" accept="image/*" style="display:none" onchange="uploadLocalAvatar('agent2',this)"></label>
+          <label class="sm pill" style="cursor:pointer">Orion<input type="file" accept="image/*" style="display:none" onchange="uploadLocalAvatar('agent3',this)"></label>
+          <button class="sm ghost" onclick="resetLocalAvatars()">Reset</button>
         </div>
-        <button class="pri" style="width:100%;margin-top:12px" onclick="saveTeamSettings()">Save Team Identity to GitHub</button>
+        <button class="pri" style="width:100%;margin-top:12px" onclick="saveTeamSettings()">Save Team Identity</button>
       </div>
     </details>
 
-    <details class="card drawer">
+    <details class="card drawer" name="engineAcc">
       <summary>
         <span>Viral Psychology Rulebook (psychology.md)</span>
         <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
@@ -753,9 +730,9 @@ nav.bottom-nav {
       </div>
     </details>
 
-    <details class="card drawer">
+    <details class="card drawer" name="engineAcc">
       <summary>
-        <span>Watchdog, Reports &amp; Security Vault</span>
+        <span>Watchdog, Mistakes Notebook &amp; Vault</span>
         <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
       </summary>
       <div class="drawer-body">
@@ -764,6 +741,7 @@ nav.bottom-nav {
           <span class="pill" id="alertStatusPill">—</span>
         </div>
         <div id="watchdogReport" class="mute" style="margin-bottom:8px">Sync repo to load Watchdog diagnostics.</div>
+        <div id="mistakesSummary" class="mute" style="margin-bottom:10px"></div>
         <div id="insightsReport" class="mute" style="margin-bottom:12px"></div>
         <div class="row" style="margin-bottom:14px">
           <button class="sm pri" onclick="triggerWorkflow('watchdog.yml',{test_alert:'true'})">Send Test Alert</button>
@@ -815,7 +793,7 @@ nav.bottom-nav {
     <div class="chat-feed" id="chatFeed">
       <div class="msg">
         <div class="msg-sender">AIRA · Chief of Staff</div>
-        Studio online hai Arpit. Pucho: "Aaj network ka kya status hai?", "Kaunsa agent fail hua?", ya "Brand 1 par Kota suspense hooks tight karo".
+        Haan Arpit, main online hoon. Kael, Lyra, Soren aur Orion sab ready hain — batao aaj kya karna hai?
       </div>
     </div>
   </div>
@@ -825,14 +803,14 @@ nav.bottom-nav {
 <div id="connectModal" class="modal" onclick="if(event.target===this)closeModal('connectModal')">
   <div class="sheet">
     <div class="card-head"><h2 class="card-title">Connect Private GitHub Repo</h2><button class="sm ghost" onclick="closeModal('connectModal')">Close</button></div>
-    <p class="mute" style="margin:0 0 8px">Stored strictly inside your device browser storage. Never sent to any third-party server.</p>
+    <p class="mute" style="margin:0 0 8px">Stored strictly inside your device browser storage.</p>
     <label class="field-lbl">GitHub Repository (owner/repo)</label>
     <input id="cRepo" placeholder="arpitiv/reel-studio-agent">
     <label class="field-lbl">Branch</label>
     <input id="cBranch" value="main">
-    <label class="field-lbl">GitHub Token (Classic repo+workflow OR Fine-grained Contents+Actions R/W)</label>
+    <label class="field-lbl">GitHub Token</label>
     <input id="cGhPat" type="password" placeholder="ghp_... or github_pat_...">
-    <label class="field-lbl">Gemini API Key (for AIRA Chief of Staff &amp; Native Voice)</label>
+    <label class="field-lbl">Gemini API Key (AIRA &amp; Native Audio)</label>
     <input id="cGemini" type="password" placeholder="AQ.Ab8... or AIza...">
     <button class="pri" style="width:100%;margin-top:14px" onclick="saveCreds()">Save &amp; Sync Studio</button>
   </div>
@@ -853,18 +831,20 @@ nav.bottom-nav {
         <select id="bmLang"><option value="hinglish">Hinglish (India)</option><option value="hindi">Hindi (Devanagari)</option><option value="english">English (Global)</option></select>
       </div>
       <div>
-        <label class="field-lbl">Viral Template</label>
-        <select id="bmTpl">
-          <option value="unturned_suspense">Unturned Flat-2D + Hook</option>
-          <option value="mohalla_paradox">Mohalla Duo + Paradox</option>
-          <option value="storybook">Storybook Cliffhanger</option>
-          <option value="zack_rapid">Zack-D Rapid Curiosity</option>
-        </select>
+        <label class="field-lbl">Narrator Mode</label>
+        <select id="bmNarr"><option value="single">Single Narrator (Consistent)</option><option value="duo">2-Speaker Dialogue</option></select>
       </div>
     </div>
+    <label class="field-lbl">Viral Template</label>
+    <select id="bmTpl">
+      <option value="unturned_suspense">Unturned Flat-2D + Hook</option>
+      <option value="mohalla_paradox">Mohalla Duo + Paradox</option>
+      <option value="storybook">Storybook Cliffhanger</option>
+      <option value="zack_rapid">Zack-D Rapid Curiosity</option>
+    </select>
     <label class="field-lbl">Niche / Content Focus</label>
     <input id="bmNiche" placeholder="Suspense, Money Math, JEE Reality...">
-    <label class="field-lbl">Character Bible (Visual Consistency)</label>
+    <label class="field-lbl">Character Bible (Visual Continuity Lock)</label>
     <textarea id="bmChar"></textarea>
     <div class="grid2">
       <div><label class="field-lbl">Speaker A Voice</label><input id="bmVA" value="hi-IN-MadhurNeural"></div>
@@ -873,7 +853,7 @@ nav.bottom-nav {
     <label class="field-lbl">Weekly Rotating Topics (1 per line)</label>
     <textarea id="bmTopics"></textarea>
     <label class="field-lbl">Priority Topic Queue (runs next!)</label>
-    <textarea id="bmQueue" placeholder="Kota hostel 2AM real twist..."></textarea>
+    <textarea id="bmQueue" placeholder="Real-world twist seed..."></textarea>
     <label class="field-lbl">Competitor YouTube Channel IDs (CSV)</label>
     <input id="bmComp" placeholder="UCxxxxxx, UCyyyyyy">
     <label class="field-lbl">Subtle Promo Callout (optional)</label>
@@ -899,7 +879,7 @@ nav.bottom-nav {
     <div class="card-head"><h2 class="card-title" id="ideaTitle">Drop Priority Idea</h2><button class="sm ghost" onclick="closeModal('ideaModal')">Close</button></div>
     <input type="hidden" id="ideaIdx">
     <label class="field-lbl">Real Incident / Custom Topic</label>
-    <textarea id="ideaText" placeholder="Write a sharp story seed — Kael will turn it into a viral 2-speaker Reel next!"></textarea>
+    <textarea id="ideaText" placeholder="Write a real-world story seed — Kael & AIRA Council will craft 3 sharp angles!"></textarea>
     <div class="row" style="margin-top:12px">
       <button class="pri" style="flex:1" onclick="submitIdea(false)">Add to Queue</button>
       <button style="flex:1" onclick="submitIdea(true)">Queue &amp; Generate Now</button>
@@ -925,9 +905,10 @@ nav.bottom-nav {
 const DEFAULT_TEAM = {
   founder_name: 'Arpit',
   aira: { name: 'AIRA', role: 'Chief of Staff', voice: 'Aoede' },
-  agent1: { name: 'Kael', role: 'Creative Director', voice: 'Puck', avatar: 'avatars/kael.jpg' },
-  agent2: { name: 'Soren', role: 'Growth Analyst', voice: 'Charon', avatar: 'avatars/soren.jpg' },
-  agent3: { name: 'Orion', role: 'Systems Watchdog', voice: 'Orus', avatar: 'avatars/orion.jpg' },
+  agent1: { name: 'Kael', role: 'Story Director', voice: 'Puck', avatar: 'avatars/kael.jpg' },
+  agent4: { name: 'Lyra', role: 'Visual & Audio', voice: 'Kore', avatar: 'avatars/lyra.jpg' },
+  agent2: { name: 'Soren', role: 'Data Analyst', voice: 'Charon', avatar: 'avatars/soren.jpg' },
+  agent3: { name: 'Orion', role: 'Watchdog', voice: 'Orus', avatar: 'avatars/orion.jpg' },
 };
 
 const S = {
@@ -942,6 +923,7 @@ const S = {
   history: { reels: [] },
   insights: { brand_insights: {}, network_summary: {} },
   health: {},
+  mistakes: { lessons: [] },
   meetTarget: 'aira',
   speakerOn: true,
   camStream: null,
@@ -951,7 +933,8 @@ const S = {
   pinMode: 'unlock',
   pinFirst: '',
   playerBlobUrl: null,
-  currentAudio: null,
+  audioCtx: null,
+  currentSource: null,
   pollTimer: null,
   wasRunning: false,
 };
@@ -962,26 +945,36 @@ function getTeam() {
     founder_name: t.founder_name || DEFAULT_TEAM.founder_name,
     aira: { ...DEFAULT_TEAM.aira, ...(t.aira || {}) },
     agent1: { ...DEFAULT_TEAM.agent1, ...(t.agent1 || {}) },
+    agent4: { ...DEFAULT_TEAM.agent4, ...(t.agent4 || {}) },
     agent2: { ...DEFAULT_TEAM.agent2, ...(t.agent2 || {}) },
     agent3: { ...DEFAULT_TEAM.agent3, ...(t.agent3 || {}) },
   };
 }
 
-// Theme init
+// Unlock AudioContext immediately on user gesture (fixes Android Chrome autoplay block!)
+function unlockAudio() {
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    if (!S.audioCtx) S.audioCtx = new AC();
+    if (S.audioCtx.state === 'suspended') S.audioCtx.resume();
+  } catch {}
+}
+
+// Theme
 function applyTheme(t) {
   S.theme = t;
   document.documentElement.setAttribute('data-theme', t);
   document.getElementById('metaTheme').setAttribute('content', t === 'dark' ? '#050507' : '#F6F6F8');
   localStorage.setItem('rs_theme', t);
 }
-function toggleTheme() { applyTheme(S.theme === 'dark' ? 'light' : 'dark'); toast(S.theme === 'dark' ? 'Obsidian Dark active' : 'Clean Light active'); }
+function toggleTheme() { applyTheme(S.theme === 'dark' ? 'light' : 'dark'); toast(S.theme === 'dark' ? 'Obsidian Dark' : 'Clean Light'); }
 applyTheme(S.theme);
 
-// PWA registration & install prompt
+// PWA
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
 window.addEventListener('beforeinstallprompt', (e) => {
-  e.preventDefault();
-  S.deferredInstall = e;
+  e.preventDefault(); S.deferredInstall = e;
   document.getElementById('installBar').style.display = 'block';
 });
 async function installPWA() {
@@ -992,13 +985,11 @@ async function installPWA() {
   document.getElementById('installBar').style.display = 'none';
 }
 
-// Toast & Modals
+// Helpers
 function toast(msg) {
   const el = document.getElementById('toast');
-  el.textContent = msg;
-  el.classList.add('show');
-  clearTimeout(el._t);
-  el._t = setTimeout(() => el.classList.remove('show'), 2800);
+  el.textContent = msg; el.classList.add('show');
+  clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('show'), 2600);
 }
 function openModal(id) { document.getElementById(id).classList.add('open'); }
 function closeModal(id) { document.getElementById(id).classList.remove('open'); }
@@ -1010,20 +1001,30 @@ function fmtNum(n) {
   return String(n);
 }
 
+// Auto-Close Engine Accordion (works across all mobile browsers)
+function bindAccordion() {
+  const drawers = document.querySelectorAll('details.drawer');
+  drawers.forEach((d) => {
+    d.addEventListener('toggle', () => {
+      if (d.open) {
+        drawers.forEach((other) => { if (other !== d && other.open) other.open = false; });
+      }
+    });
+  });
+}
+
 // SHA-256 Passcode Vault
 async function sha256(str) {
   const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
   return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, '0')).join('');
 }
 function buildKeypad() {
-  const kp = document.getElementById('keypad');
   const keys = ['1','2','3','4','5','6','7','8','9','CLR','0','OK'];
-  kp.innerHTML = keys.map((k) => `<button class="key-btn" onclick="pressPin('${k}')">${k}</button>`).join('');
+  document.getElementById('keypad').innerHTML = keys.map((k) => `<button class="key-btn" onclick="pressPin('${k}')">${k}</button>`).join('');
   renderPinDots();
 }
 function renderPinDots() {
-  const el = document.getElementById('pinDots');
-  el.innerHTML = [0,1,2,3,4,5].map((i) => `<span class="pin-dot ${i < S.pinBuffer.length ? 'filled' : ''}"></span>`).join('');
+  document.getElementById('pinDots').innerHTML = [0,1,2,3,4,5].map((i) => `<span class="pin-dot ${i < S.pinBuffer.length ? 'filled' : ''}"></span>`).join('');
 }
 function openLockScreen(mode = 'unlock', hint = 'Enter Studio Passcode to unlock') {
   S.pinMode = mode; S.pinBuffer = ''; S.pinFirst = '';
@@ -1032,55 +1033,29 @@ function openLockScreen(mode = 'unlock', hint = 'Enter Studio Passcode to unlock
   document.getElementById('lockScreen').classList.add('open');
 }
 function openPinSetup() { openLockScreen('set1', 'Enter new 4–6 digit Passcode, then tap OK'); }
-function lockStudioNow() {
-  if (!S.pinHash) { openPinSetup(); return; }
-  openLockScreen('unlock', 'Studio locked · Enter Passcode');
-}
-function removePasscode() {
-  S.pinHash = '';
-  localStorage.removeItem('rs_pin_hash');
-  toast('Studio Passcode disabled');
-}
+function lockStudioNow() { if (!S.pinHash) return openPinSetup(); openLockScreen('unlock', 'Studio locked · Enter Passcode'); }
+function removePasscode() { S.pinHash = ''; localStorage.removeItem('rs_pin_hash'); toast('Studio Passcode disabled'); }
 async function pressPin(k) {
   if (k === 'CLR') { S.pinBuffer = S.pinBuffer.slice(0, -1); renderPinDots(); return; }
   if (k === 'OK') {
     if (S.pinBuffer.length < 4) return toast('Enter at least 4 digits');
     if (S.pinMode === 'unlock') {
-      const h = await sha256(S.pinBuffer);
-      if (h === S.pinHash) {
-        document.getElementById('lockScreen').classList.remove('open');
-        toast('AIRA Studio unlocked');
-      } else {
-        S.pinBuffer = ''; renderPinDots();
-        document.getElementById('lockHint').textContent = 'Incorrect passcode — try again';
-      }
+      if (await sha256(S.pinBuffer) === S.pinHash) { document.getElementById('lockScreen').classList.remove('open'); toast('AIRA Studio unlocked'); }
+      else { S.pinBuffer = ''; renderPinDots(); document.getElementById('lockHint').textContent = 'Incorrect passcode'; }
     } else if (S.pinMode === 'set1') {
       S.pinFirst = S.pinBuffer; S.pinBuffer = ''; S.pinMode = 'set2';
-      document.getElementById('lockHint').textContent = 'Confirm Passcode and tap OK';
-      renderPinDots();
+      document.getElementById('lockHint').textContent = 'Confirm Passcode and tap OK'; renderPinDots();
     } else if (S.pinMode === 'set2') {
-      if (S.pinBuffer !== S.pinFirst) {
-        S.pinBuffer = ''; S.pinMode = 'set1';
-        document.getElementById('lockHint').textContent = 'Passcodes did not match — re-enter';
-        renderPinDots();
-        return;
-      }
-      S.pinHash = await sha256(S.pinBuffer);
-      localStorage.setItem('rs_pin_hash', S.pinHash);
-      document.getElementById('lockScreen').classList.remove('open');
-      toast('Passcode Vault enabled');
+      if (S.pinBuffer !== S.pinFirst) { S.pinBuffer = ''; S.pinMode = 'set1'; document.getElementById('lockHint').textContent = 'Mismatch — re-enter'; renderPinDots(); return; }
+      S.pinHash = await sha256(S.pinBuffer); localStorage.setItem('rs_pin_hash', S.pinHash);
+      document.getElementById('lockScreen').classList.remove('open'); toast('Passcode Vault enabled');
     }
     return;
   }
   if (S.pinBuffer.length < 6) {
-    S.pinBuffer += k;
-    renderPinDots();
-    if (S.pinMode === 'unlock' && S.pinBuffer.length >= 4) {
-      const h = await sha256(S.pinBuffer);
-      if (h === S.pinHash) {
-        document.getElementById('lockScreen').classList.remove('open');
-        toast('AIRA Studio unlocked');
-      }
+    S.pinBuffer += k; renderPinDots();
+    if (S.pinMode === 'unlock' && S.pinBuffer.length >= 4 && await sha256(S.pinBuffer) === S.pinHash) {
+      document.getElementById('lockScreen').classList.remove('open'); toast('AIRA Studio unlocked');
     }
   }
 }
@@ -1099,11 +1074,7 @@ async function ghFetch(path, opts = {}) {
   if (!S.repo || !S.pat) throw new Error('Connect GitHub Repo first');
   const r = await fetch(`https://api.github.com/repos/${S.repo}${path}`, {
     ...opts,
-    headers: {
-      Authorization: `Bearer ${S.pat}`,
-      Accept: 'application/vnd.github+json',
-      ...(opts.headers || {}),
-    },
+    headers: { Authorization: `Bearer ${S.pat}`, Accept: 'application/vnd.github+json', ...(opts.headers || {}) },
   });
   if (!r.ok) throw new Error(`GitHub ${r.status}: ${(await r.text()).slice(0, 140)}`);
   return r.status === 204 ? {} : r.json();
@@ -1114,8 +1085,7 @@ function b64Decode(b64) {
 }
 function b64Encode(str) {
   const bytes = new TextEncoder().encode(str);
-  let bin = '';
-  bytes.forEach((b) => (bin += String.fromCharCode(b)));
+  let bin = ''; bytes.forEach((b) => (bin += String.fromCharCode(b)));
   return btoa(bin);
 }
 async function readRepoFile(path) {
@@ -1137,59 +1107,59 @@ async function triggerWorkflow(workflowFile, inputs) {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ ref: S.branch, inputs: inputs || {} }),
     });
-    toast(`Dispatched ${workflowFile.replace('.yml', '')} — tracking live in Library`);
+    toast(`Started ${workflowFile.replace('.yml', '')} — tracking in Library`);
     setTimeout(fetchPipelineRuns, 2000);
   } catch (e) { toast(e.message); }
 }
 
-// Live GitHub Actions Pipeline Status Tracker
+// Slim 1-Line Live Pipeline Status
+function togglePipeHistory() {
+  const el = document.getElementById('pipelineHistory');
+  el.style.display = el.style.display === 'none' ? 'block' : 'none';
+}
+
 async function fetchPipelineRuns() {
   if (!S.repo || !S.pat) return;
-  const el = document.getElementById('pipelineList');
+  const bar = document.getElementById('pipeBar');
+  const sum = document.getElementById('pipeSummary');
+  const hist = document.getElementById('pipelineHistory');
   clearTimeout(S.pollTimer);
   try {
-    const data = await ghFetch('/actions/runs?per_page=4');
+    const data = await ghFetch('/actions/runs?per_page=5');
     const runs = data.workflow_runs || [];
-    if (!runs.length) {
-      el.innerHTML = '<div class="mute">No workflow runs recorded yet.</div>';
-      return;
-    }
-    const anyActive = runs.some((r) => r.status === 'queued' || r.status === 'in_progress');
-    if (S.wasRunning && !anyActive) {
-      syncAll();
-    }
-    S.wasRunning = anyActive;
+    if (!runs.length) { sum.textContent = 'Pipeline Idle · No runs yet'; return; }
 
-    el.innerHTML = runs.map((r) => {
-      const st = r.status;
-      const conc = r.conclusion;
-      let pillCls = 'warn', label = st.toUpperCase();
-      if (st === 'completed') {
-        pillCls = conc === 'success' ? 'ok' : 'err';
-        label = (conc || 'DONE').toUpperCase();
-      } else if (st === 'in_progress') {
-        pillCls = 'info';
-        label = 'RENDERING...';
-      }
-      const when = (r.updated_at || r.created_at || '').slice(5, 16).replace('T', ' ');
+    const active = runs.find((r) => r.status === 'queued' || r.status === 'in_progress');
+    if (S.wasRunning && !active) syncAll();
+    S.wasRunning = !!active;
+
+    if (active) {
+      bar.classList.add('running');
+      sum.textContent = `RENDERING LIVE: ${active.name} (#${active.run_number})`;
+      S.pollTimer = setTimeout(fetchPipelineRuns, 12000);
+    } else {
+      bar.classList.remove('running');
+      const latest = runs[0];
+      const ok = latest.conclusion === 'success';
+      const when = (latest.updated_at || '').slice(11, 16);
+      document.getElementById('pipeDot').style.background = ok ? 'var(--green)' : 'var(--red)';
+      sum.textContent = `Pipeline Idle · Last: ${ok ? 'OK' : (latest.conclusion || 'DONE').toUpperCase()} (${when} UTC)`;
+    }
+
+    hist.innerHTML = runs.slice(0, 4).map((r) => {
+      const cls = r.status !== 'completed' ? 'info' : (r.conclusion === 'success' ? 'ok' : 'err');
+      const lbl = r.status !== 'completed' ? 'RUNNING' : (r.conclusion || 'DONE').toUpperCase();
       return `<div class="run-row">
-        <div style="min-width:0;flex:1">
-          <div style="font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(r.name)}</div>
-          <div class="mute" style="font-size:11px">${esc(when)} UTC · #${r.run_number}</div>
-        </div>
-        <span class="pill ${pillCls}">${label}</span>
+        <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(r.name)} #${r.run_number}</span>
+        <span class="pill ${cls}">${lbl}</span>
       </div>`;
     }).join('');
-
-    if (anyActive) {
-      S.pollTimer = setTimeout(fetchPipelineRuns, 12000);
-    }
   } catch (e) {
-    el.innerHTML = `<div class="mute">Status check unavailable: ${esc(e.message)}</div>`;
+    sum.textContent = `Status check failed`;
   }
 }
 
-// Credentials & Full Sync
+// Credentials & Sync
 function saveCreds() {
   S.repo = document.getElementById('cRepo').value.trim();
   S.branch = document.getElementById('cBranch').value.trim() || 'main';
@@ -1206,24 +1176,23 @@ function saveCreds() {
 async function syncAll() {
   const dot = document.getElementById('connDot');
   const lbl = document.getElementById('connLabel');
-  if (!S.repo || !S.pat) {
-    dot.className = 'status-dot'; lbl.textContent = 'Connect';
-    return;
-  }
+  if (!S.repo || !S.pat) { dot.className = 'status-dot'; lbl.textContent = 'Connect'; return; }
   lbl.textContent = 'Syncing...';
   try {
-    const [cfg, psy, hist, ins, hlt] = await Promise.all([
+    const [cfg, psy, hist, ins, hlt, nb] = await Promise.all([
       readRepoFile('studio-config.json'),
       readRepoFile('psychology.md').catch(() => ({ text: '', sha: '' })),
       readRepoFile('data/history.json').catch(() => ({ text: '{"reels":[]}' })),
       readRepoFile('data/insights.json').catch(() => ({ text: '{"brand_insights":{},"network_summary":{}}' })),
       readRepoFile('data/health.json').catch(() => ({ text: '{}' })),
+      readRepoFile('data/mistakes_notebook.json').catch(() => ({ text: '{"lessons":[]}' })),
     ]);
     S.config = JSON.parse(cfg.text); S.configSha = cfg.sha;
     S.psych = psy.text; S.psychSha = psy.sha;
     S.history = JSON.parse(hist.text);
     S.insights = JSON.parse(ins.text);
     S.health = JSON.parse(hlt.text);
+    S.mistakes = JSON.parse(nb.text);
     dot.className = 'status-dot ok'; lbl.textContent = 'Live';
     renderAll();
     fetchPipelineRuns();
@@ -1234,7 +1203,6 @@ async function syncAll() {
   }
 }
 
-// Render Studio Overview
 function renderAll() {
   renderKPIs();
   renderBrands();
@@ -1247,8 +1215,7 @@ function renderTeamUI() {
   const t = getTeam();
   document.getElementById('ceoName').textContent = `${t.founder_name} · Founder & CEO`;
   document.getElementById('camOverlay').textContent = `${t.founder_name} · Founder & CEO`;
-  ['agent1', 'agent2', 'agent3'].forEach((k, idx) => {
-    const n = idx + 1;
+  [['agent1', '1'], ['agent4', '4'], ['agent2', '2'], ['agent3', '3']].forEach(([k, n]) => {
     const ag = t[k];
     document.getElementById(`name-a${n}`).textContent = ag.name;
     document.getElementById(`role-a${n}`).textContent = ag.role;
@@ -1264,41 +1231,24 @@ function renderKPIs() {
   let activeCh = 0;
   enabledBrands.forEach((b) => {
     const p = b.platforms || {};
-    if (p.instagram) activeCh++;
-    if (p.facebook) activeCh++;
-    if (p.youtube) activeCh++;
+    if (p.instagram) activeCh++; if (p.facebook) activeCh++; if (p.youtube) activeCh++;
   });
   const okReels = (S.history?.reels || []).filter((r) => !r.error);
   const net = S.insights?.network_summary || {};
-  const totalViews = net.total_views || 0;
-  const g7 = net.growth_pct_7d || 0;
-
-  document.getElementById('kViews').textContent = fmtNum(totalViews);
-  document.getElementById('kGrowth').innerHTML = totalViews > 0
-    ? `<span class="pill ${g7 >= 0 ? 'ok' : 'err'}">${g7 >= 0 ? '+' : ''}${g7}% 7d</span>`
-    : 'Connect IG/FB/YT for views';
+  document.getElementById('kViews').textContent = fmtNum(net.total_views || 0);
   document.getElementById('kReels').textContent = String(okReels.length);
-  document.getElementById('kAvg').textContent = net.avg_views_per_reel ? `Avg ${fmtNum(net.avg_views_per_reel)}/reel` : 'Vault + Drive ready';
-  document.getElementById('kChannels').textContent = `${activeCh} / 18`;
-  document.getElementById('kBrands').textContent = `${enabledBrands.length} of ${brands.length} brands active`;
-
+  document.getElementById('kChannels').textContent = `${activeCh}/18`;
   const hSt = S.health?.overall_status || 'READY';
   const hEl = document.getElementById('kHealth');
   hEl.textContent = hSt;
   hEl.style.color = hSt === 'HEALTHY' ? 'var(--green)' : (hSt === 'ALERT' ? 'var(--red)' : 'var(--text)');
-  document.getElementById('kHealthSub').textContent = S.health?.last_check
-    ? `Checked ${S.health.last_check.slice(5, 16).replace('T', ' ')}`
-    : 'Watchdog ready';
-
-  const topB = brands.find((b) => b.id === net.top_brand_id);
-  document.getElementById('topBrandPill').textContent = topB ? `Top Brand: ${topB.name}` : `Brands: ${brands.length}`;
 }
 
 function renderBrands() {
   const list = document.getElementById('brandList');
   const brands = S.config?.brands || [];
   if (!brands.length) {
-    list.innerHTML = `<div class="card"><div class="mute">Connect your Private GitHub Repo to load and control up to 6 brands (18 channels).</div></div>`;
+    list.innerHTML = `<div class="card"><div class="mute">Connect your Private GitHub Repo to manage up to 6 brands (18 channels).</div></div>`;
     return;
   }
   const bIns = S.insights?.brand_insights || {};
@@ -1313,19 +1263,19 @@ function renderBrands() {
       <div class="row between" style="align-items:center;flex-wrap:nowrap;gap:10px">
         <div style="flex:1;min-width:0">
           <h3 class="brand-name">${esc(b.name)}</h3>
-          <div class="brand-meta">${esc(b.id)} · ${esc(b.language)} · ${esc(b.template)}</div>
+          <div class="brand-meta">${esc(b.id)} · ${esc(b.language)} · ${esc(b.narrator_mode || 'single')}</div>
         </div>
         <label class="toggle" title="Enable / Pause Brand">
           <input type="checkbox" ${b.enabled ? 'checked' : ''} onchange="toggleBrand(${i}, this.checked)">
           <span class="toggle-track"></span>
         </label>
       </div>
-      <div class="row" style="margin-top:8px">
+      <div class="row" style="margin-top:7px">
         <span class="pill ok">Vault</span>
         ${p.drive ? '<span class="pill info">Drive</span>' : ''}
-        ${p.instagram ? '<span class="pill ok">IG Reels</span>' : '<span class="pill">IG Off</span>'}
-        ${p.facebook ? '<span class="pill ok">FB Reels</span>' : '<span class="pill">FB Off</span>'}
-        ${p.youtube ? '<span class="pill ok">YT Shorts</span>' : '<span class="pill">YT Off</span>'}
+        ${p.instagram ? '<span class="pill ok">IG</span>' : '<span class="pill">IG Off</span>'}
+        ${p.facebook ? '<span class="pill ok">FB</span>' : '<span class="pill">FB Off</span>'}
+        ${p.youtube ? '<span class="pill ok">YT</span>' : '<span class="pill">YT Off</span>'}
         ${ins.recovery_mode ? '<span class="pill warn">24s Recovery</span>' : ''}
       </div>
       <div class="brand-stats">
@@ -1354,14 +1304,13 @@ async function toggleBrand(idx, enabled) {
   S.config.brands[idx].enabled = enabled;
   try {
     S.configSha = await writeRepoFile('studio-config.json', JSON.stringify(S.config, null, 2) + '\n', S.configSha, `chore(studio): ${enabled ? 'enable' : 'pause'} ${S.config.brands[idx].id}`);
-    renderKPIs(); renderBrands();
-    toast(enabled ? 'Brand enabled' : 'Brand paused');
+    renderKPIs(); renderBrands(); toast(enabled ? 'Brand enabled' : 'Brand paused');
   } catch (e) { toast(e.message); syncAll(); }
 }
 
 async function deleteBrand(idx) {
   const b = S.config.brands[idx];
-  if (!confirm(`Delete brand "${b.name}" from studio-config.json?`)) return;
+  if (!confirm(`Delete brand "${b.name}"?`)) return;
   S.config.brands.splice(idx, 1);
   try {
     S.configSha = await writeRepoFile('studio-config.json', JSON.stringify(S.config, null, 2) + '\n', S.configSha, `chore(studio): remove ${b.id}`);
@@ -1372,7 +1321,7 @@ async function deleteBrand(idx) {
 function openBrandEditor(idx) {
   const b = idx >= 0 ? S.config.brands[idx] : {
     id: `brand_${(S.config?.brands?.length || 0) + 1}_new`,
-    name: '', enabled: true, language: 'hinglish', template: 'unturned_suspense',
+    name: '', enabled: true, language: 'hinglish', narrator_mode: 'single', template: 'unturned_suspense',
     niche: '', character_bible: '',
     voices: { speaker_a: 'hi-IN-MadhurNeural', speaker_b: 'hi-IN-SwaraNeural' },
     weekly_topics: [], custom_topic_queue: [], competitor_yt_channels: [],
@@ -1384,6 +1333,7 @@ function openBrandEditor(idx) {
   document.getElementById('bmId').value = b.id || '';
   document.getElementById('bmName').value = b.name || '';
   document.getElementById('bmLang').value = b.language || 'hinglish';
+  document.getElementById('bmNarr').value = b.narrator_mode || 'single';
   document.getElementById('bmTpl').value = b.template || 'unturned_suspense';
   document.getElementById('bmNiche').value = b.niche || '';
   document.getElementById('bmChar').value = b.character_bible || '';
@@ -1410,6 +1360,7 @@ async function saveBrandModal() {
     enabled: idx >= 0 ? S.config.brands[idx].enabled : true,
     language: document.getElementById('bmLang').value,
     target_region: document.getElementById('bmLang').value === 'english' ? 'GLOBAL' : 'IN',
+    narrator_mode: document.getElementById('bmNarr').value,
     template: document.getElementById('bmTpl').value,
     niche: document.getElementById('bmNiche').value.trim(),
     character_bible: document.getElementById('bmChar').value.trim(),
@@ -1430,7 +1381,7 @@ async function saveBrandModal() {
   if (idx >= 0) S.config.brands[idx] = obj; else S.config.brands.push(obj);
   try {
     S.configSha = await writeRepoFile('studio-config.json', JSON.stringify(S.config, null, 2) + '\n', S.configSha, `chore(studio): save brand ${obj.id}`);
-    closeModal('brandModal'); renderAll(); toast('Brand saved to GitHub');
+    closeModal('brandModal'); renderAll(); toast('Brand saved');
   } catch (e) { toast(e.message); }
 }
 
@@ -1453,7 +1404,7 @@ async function submitIdea(runNow) {
   b.custom_topic_queue = [txt, ...(b.custom_topic_queue || [])];
   try {
     S.configSha = await writeRepoFile('studio-config.json', JSON.stringify(S.config, null, 2) + '\n', S.configSha, `chore(studio): queue idea for ${b.id}`);
-    closeModal('ideaModal'); renderBrands(); toast('Idea queued for next run');
+    closeModal('ideaModal'); renderBrands(); toast('Idea queued');
   } catch (e) { toast(e.message); }
 }
 
@@ -1473,7 +1424,7 @@ function renderLibrary() {
   if (bFilt && bFilt !== 'all') reels = reels.filter((r) => r.brand_id === bFilt);
 
   if (!reels.length) {
-    el.innerHTML = `<div class="card"><div class="mute">No matching reels yet. Tap "Generate Now" on any brand to render your first Reel into the Private Vault.</div></div>`;
+    el.innerHTML = `<div class="card"><div class="mute">No matching reels yet. Tap "Generate Now" on any brand.</div></div>`;
     return;
   }
 
@@ -1496,20 +1447,20 @@ function renderLibrary() {
         <span class="pill ${r.error ? 'err' : 'ok'}">${r.error ? 'Failed' : 'Ready'}</span>
       </div>
       ${r.hook ? `<div class="reel-hook"><strong>Hook:</strong> ${esc(r.hook)}</div>` : ''}
-      ${!r.error ? `<div class="row" style="margin:8px 0">
-        ${r.quality_score ? `<span class="pill info">AIRA ${r.quality_score}/10</span>` : ''}
-        ${vault.status === 'ok' ? '<span class="pill ok">Private Vault</span>' : ''}
+      ${!r.error ? `<div class="row" style="margin:7px 0">
+        ${r.quality_score ? `<span class="pill info">Script ${r.quality_score}/10</span>` : ''}
+        ${r.visual_score ? `<span class="pill info">Visual ${r.visual_score}/10</span>` : ''}
+        ${vault.status === 'ok' ? '<span class="pill ok">Vault</span>' : ''}
         ${drive.status === 'ok' ? '<span class="pill info">Drive</span>' : ''}
-        ${pub.instagram?.status === 'ok' ? '<span class="pill ok">IG Live</span>' : ''}
-        ${pub.facebook?.status === 'ok' ? '<span class="pill ok">FB Live</span>' : ''}
-        ${pub.youtube?.status === 'ok' ? '<span class="pill ok">YT Live</span>' : ''}
+        ${pub.instagram?.status === 'ok' ? '<span class="pill ok">IG</span>' : ''}
+        ${pub.facebook?.status === 'ok' ? '<span class="pill ok">FB</span>' : ''}
+        ${pub.youtube?.status === 'ok' ? '<span class="pill ok">YT</span>' : ''}
       </div>
       <div class="row">
-        ${vault.asset_api_url ? `<button class="pri sm" onclick="playVaultVideo('${safeIdx}')">Play Video</button>` : ''}
-        ${vault.asset_api_url ? `<button class="sm" onclick="downloadVaultVideo('${safeIdx}')">Download MP4</button>` : ''}
-        <button class="sm ghost" onclick="copyText(window._libCache['${safeIdx}'].title,'Title copied')">Copy Title</button>
-        <button class="sm ghost" onclick="copyText(window._libCache['${safeIdx}'].caption,'Caption & hashtags copied')">Copy Caption</button>
-        ${drive.link ? `<a class="pill info" style="text-decoration:none;padding:6px 10px" href="${esc(drive.link)}" target="_blank">Open Drive</a>` : ''}
+        ${vault.asset_api_url ? `<button class="pri sm" onclick="playVaultVideo('${safeIdx}')">Play</button>` : ''}
+        ${vault.asset_api_url ? `<button class="sm" onclick="downloadVaultVideo('${safeIdx}')">Download</button>` : ''}
+        <button class="sm ghost" onclick="copyText(window._libCache['${safeIdx}'].title,'Title copied')">Title</button>
+        <button class="sm ghost" onclick="copyText(window._libCache['${safeIdx}'].caption,'Caption copied')">Caption</button>
       </div>` : `<div class="reel-err">${esc(r.error)}</div>`}
     </div>`;
   }).join('');
@@ -1517,7 +1468,7 @@ function renderLibrary() {
 
 async function copyText(txt, label) {
   try { await navigator.clipboard.writeText(txt); toast(label || 'Copied'); }
-  catch { toast('Copy failed — select manually'); }
+  catch { toast('Copy failed'); }
 }
 
 async function fetchVaultBlob(vault) {
@@ -1532,11 +1483,7 @@ async function fetchVaultBlob(vault) {
 async function playVaultVideo(key) {
   const item = window._libCache[key];
   if (!item?.vault) return toast('No vault video found');
-  if (!item.vault.blob_sha && item.vault.download_url) {
-    toast('Opening GitHub Vault download...');
-    window.open(item.vault.download_url, '_blank');
-    return;
-  }
+  if (!item.vault.blob_sha && item.vault.download_url) { window.open(item.vault.download_url, '_blank'); return; }
   document.getElementById('playerTitle').textContent = item.title;
   document.getElementById('playerStatus').textContent = 'Loading MP4 from Private Vault...';
   const vid = document.getElementById('reelPlayer');
@@ -1545,44 +1492,29 @@ async function playVaultVideo(key) {
   openModal('playerModal');
   try {
     const blob = await fetchVaultBlob(item.vault);
-    if (!blob) throw new Error('Legacy release — use direct link');
+    if (!blob) throw new Error('Use direct link');
     if (S.playerBlobUrl) URL.revokeObjectURL(S.playerBlobUrl);
     S.playerBlobUrl = URL.createObjectURL(blob);
-    vid.src = S.playerBlobUrl;
-    vid.style.display = 'block';
-    dl.href = S.playerBlobUrl;
-    dl.download = item.vault.filename || 'reel.mp4';
-    dl.style.display = 'inline-flex';
+    vid.src = S.playerBlobUrl; vid.style.display = 'block';
+    dl.href = S.playerBlobUrl; dl.download = item.vault.filename || 'reel.mp4'; dl.style.display = 'inline-flex';
     document.getElementById('playerStatus').textContent = 'Ready · Private Vault Stream';
     vid.play().catch(() => {});
   } catch (e) {
-    document.getElementById('playerStatus').textContent = `Stream fallback: ${e.message}`;
-    if (item.vault.download_url) {
-      dl.href = item.vault.download_url; dl.target = '_blank';
-      dl.textContent = 'Open on GitHub'; dl.style.display = 'inline-flex';
-    }
+    document.getElementById('playerStatus').textContent = e.message;
   }
 }
 
 async function downloadVaultVideo(key) {
   const item = window._libCache[key];
   if (!item?.vault) return;
-  if (!item.vault.blob_sha && item.vault.download_url) {
-    window.open(item.vault.download_url, '_blank');
-    return;
-  }
   toast('Downloading MP4...');
   try {
     const blob = await fetchVaultBlob(item.vault);
     const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url; a.download = item.vault.filename || 'reel.mp4';
+    const a = document.createElement('a'); a.href = url; a.download = item.vault.filename || 'reel.mp4';
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 10000);
-  } catch (e) {
-    if (item.vault.download_url) window.open(item.vault.download_url, '_blank');
-    else toast(e.message);
-  }
+  } catch (e) { toast(e.message); }
 }
 
 function closeVideoPlayer() {
@@ -1591,11 +1523,11 @@ function closeVideoPlayer() {
   closeModal('playerModal');
 }
 
-// Engine & Team Drawers
+// Engine Tab
 function renderEngine() {
   const g = S.config?.global || {};
-  document.getElementById('gModel').value = g.gemini_model || 'gemini-3.5-flash-lite';
-  document.getElementById('gFallbackModels').value = (g.gemini_fallback_models || ['gemini-3.8-flash']).join(', ');
+  document.getElementById('gModel').value = g.gemini_model || 'gemini-3.8-flash';
+  document.getElementById('gFallbackModels').value = (g.gemini_fallback_models || ['gemini-3.5-flash-lite']).join(', ');
   document.getElementById('gFallback').value = (g.image_fallback_order || ['cloudflare', 'huggingface', 'pollinations']).join(', ');
   document.getElementById('gJitter').value = g.max_jitter_minutes ?? 14;
   document.getElementById('gBgm').value = g.default_bgm_volume ?? 0.14;
@@ -1608,6 +1540,8 @@ function renderEngine() {
   document.getElementById('tAiraVoice').value = t.aira.voice;
   document.getElementById('tA1Name').value = t.agent1.name;
   document.getElementById('tA1Voice').value = t.agent1.voice;
+  document.getElementById('tA4Name').value = t.agent4.name;
+  document.getElementById('tA4Voice').value = t.agent4.voice;
   document.getElementById('tA2Name').value = t.agent2.name;
   document.getElementById('tA2Voice').value = t.agent2.voice;
   document.getElementById('tA3Name').value = t.agent3.name;
@@ -1621,17 +1555,22 @@ function renderEngine() {
   const alerts = S.health?.alerts || [];
   document.getElementById('watchdogReport').innerHTML = alerts.length
     ? alerts.map((a) => `<div class="reel-err">${esc(a)}</div>`).join('')
-    : `All enabled pipelines clean · Last check: ${esc((S.health?.last_check || 'Not run yet').slice(0, 16).replace('T', ' '))}`;
+    : `All pipelines clean · Last check: ${esc((S.health?.last_check || 'Not run yet').slice(0, 16).replace('T', ' '))}`;
 
-  const seeds = (S.insights?.trending_seeds || []).slice(0, 4);
+  const lessons = (S.mistakes?.lessons || []).slice(-3);
+  document.getElementById('mistakesSummary').innerHTML = lessons.length
+    ? `<strong>Mistakes Notebook (${(S.mistakes?.lessons || []).length} lessons):</strong> ` + lessons.map((l) => `[${esc(l.agent)}] ${esc(l.lesson.slice(0, 65))}`).join(' · ')
+    : 'Mistakes Notebook clean (0 logged errors so far).';
+
+  const seeds = (S.insights?.trending_seeds || []).slice(0, 3);
   document.getElementById('insightsReport').innerHTML = seeds.length
-    ? `<strong>Trending Seeds:</strong> ` + seeds.map((s) => `${esc(s.source)}: ${esc(s.title.slice(0, 50))}`).join(' · ')
-    : `Run ${t.agent2.name} (Weekly CEO Report) to pull live Reddit & YouTube competitor trends.`;
+    ? `<strong>Live Intel Seeds:</strong> ` + seeds.map((s) => `${esc(s.source)}: ${esc(s.title.slice(0, 48))}`).join(' · ')
+    : `Run Soren (Weekly CEO Report) to pull live YouTube + Reddit intel.`;
 }
 
 async function saveGlobalSettings() {
   if (!S.config) return toast('Sync repo first');
-  S.config.global.gemini_model = document.getElementById('gModel').value.trim() || 'gemini-3.5-flash-lite';
+  S.config.global.gemini_model = document.getElementById('gModel').value.trim() || 'gemini-3.8-flash';
   S.config.global.gemini_fallback_models = document.getElementById('gFallbackModels').value.split(',').map((s) => s.trim()).filter(Boolean);
   S.config.global.image_fallback_order = document.getElementById('gFallback').value.split(',').map((s) => s.trim()).filter(Boolean);
   S.config.global.max_jitter_minutes = parseInt(document.getElementById('gJitter').value, 10) || 14;
@@ -1651,13 +1590,13 @@ async function saveTeamSettings() {
     founder_name: document.getElementById('tFounder').value.trim() || 'Arpit',
     aira: { ...cur.aira, voice: document.getElementById('tAiraVoice').value },
     agent1: { ...cur.agent1, name: document.getElementById('tA1Name').value.trim() || 'Kael', voice: document.getElementById('tA1Voice').value },
+    agent4: { ...cur.agent4, name: document.getElementById('tA4Name').value.trim() || 'Lyra', voice: document.getElementById('tA4Voice').value },
     agent2: { ...cur.agent2, name: document.getElementById('tA2Name').value.trim() || 'Soren', voice: document.getElementById('tA2Voice').value },
     agent3: { ...cur.agent3, name: document.getElementById('tA3Name').value.trim() || 'Orion', voice: document.getElementById('tA3Voice').value },
   };
   try {
     S.configSha = await writeRepoFile('studio-config.json', JSON.stringify(S.config, null, 2) + '\n', S.configSha, 'chore(studio): update team identity');
-    renderTeamUI();
-    toast('Team identity updated');
+    renderTeamUI(); toast('Team identity saved');
   } catch (e) { toast(e.message); }
 }
 
@@ -1665,68 +1604,59 @@ function uploadLocalAvatar(agentKey, input) {
   const f = input.files && input.files[0];
   if (!f) return;
   const r = new FileReader();
-  r.onload = () => {
-    localStorage.setItem(`rs_avatar_${agentKey}`, r.result);
-    renderTeamUI();
-    toast('Local portrait updated');
-  };
+  r.onload = () => { localStorage.setItem(`rs_avatar_${agentKey}`, r.result); renderTeamUI(); toast('Local portrait updated'); };
   r.readAsDataURL(f);
 }
-
 function resetLocalAvatars() {
-  ['agent1', 'agent2', 'agent3'].forEach((k) => localStorage.removeItem(`rs_avatar_${k}`));
-  renderTeamUI();
-  toast('Default studio portraits restored');
+  ['agent1', 'agent4', 'agent2', 'agent3'].forEach((k) => localStorage.removeItem(`rs_avatar_${k}`));
+  renderTeamUI(); toast('Default portraits restored');
 }
-
 async function savePsychology() {
   const txt = document.getElementById('psychEditor').value;
   try {
-    S.psychSha = await writeRepoFile('psychology.md', txt, S.psychSha, 'chore(studio): update viral psychology rulebook');
+    S.psychSha = await writeRepoFile('psychology.md', txt, S.psychSha, 'chore(studio): update psychology rulebook');
     S.psych = txt; toast('Psychology rulebook saved');
   } catch (e) { toast(e.message); }
 }
 
-// 1-Tap Bridge to Main AIRA App
 async function openInAiraBridge() {
   const net = S.insights?.network_summary || {};
   const brands = (S.config?.brands || []).map((b) => `${b.name}(${b.enabled ? 'ON' : 'OFF'})`).join(', ');
-  const alerts = (S.health?.alerts || []).join('; ') || 'None';
-  const brief = `[AIRA Studio OS Executive Brief]\nTotal Network Views: ${net.total_views || 0} (7d Growth: ${net.growth_pct_7d || 0}%)\nReels Rendered: ${net.total_reels_rendered || 0}\nBrands: ${brands}\nWatchdog Alerts: ${alerts}\nLet's discuss strategy, growth, and next actions as my Chief of Staff.`;
-  await copyText(brief, 'Executive Brief copied — opening AIRA...');
+  const brief = `[AIRA Studio OS Brief]\nViews: ${net.total_views || 0} | Reels: ${net.total_reels_rendered || 0}\nBrands: ${brands}\nMistakes Logged: ${(S.mistakes?.lessons || []).length}`;
+  await copyText(brief, 'Brief copied — opening AIRA...');
   window.open('https://aira-ai-9cd.pages.dev', '_blank');
 }
 
 // ==========================================
-// EXECUTIVE VIDEO-CALL BOARDROOM v3.0
+// EXECUTIVE BOARDROOM v3.1 (UNLOCKED AUDIO + SWEET AIRA)
 // ==========================================
 function setMeetTarget(t) {
+  unlockAudio();
   S.meetTarget = t;
   const team = getTeam();
   document.querySelectorAll('#meetSeg button').forEach((b) => b.classList.toggle('active', b.dataset.t === t));
   const labels = {
     aira: '1-on-1 · AIRA',
-    all: 'Full Boardroom (All 4)',
+    all: 'Full Council (All 5)',
     agent1: `1-on-1 · ${team.agent1.name}`,
+    agent4: `1-on-1 · ${team.agent4.name}`,
     agent2: `1-on-1 · ${team.agent2.name}`,
     agent3: `1-on-1 · ${team.agent3.name}`,
   };
   document.getElementById('meetScopeLabel').textContent = labels[t];
-  ['tile-aira', 'tile-a1', 'tile-a2', 'tile-a3'].forEach((id) => document.getElementById(id).classList.remove('selected'));
-  if (t === 'aira') document.getElementById('tile-aira').classList.add('selected');
-  if (t === 'agent1') document.getElementById('tile-a1').classList.add('selected');
-  if (t === 'agent2') document.getElementById('tile-a2').classList.add('selected');
-  if (t === 'agent3') document.getElementById('tile-a3').classList.add('selected');
+  ['tile-aira', 'tile-a1', 'tile-a4', 'tile-a2', 'tile-a3'].forEach((id) => document.getElementById(id).classList.remove('selected'));
+  const map = { aira: 'tile-aira', agent1: 'tile-a1', agent4: 'tile-a4', agent2: 'tile-a2', agent3: 'tile-a3' };
+  if (map[t]) document.getElementById(map[t]).classList.add('selected');
 }
 
-function setSpeakingTile(who, active) {
-  const map = { aira: ['tile-aira','st-aira'], agent1: ['tile-a1','st-a1'], agent2: ['tile-a2','st-a2'], agent3: ['tile-a3','st-a3'] };
+function setSpeakingTile(who, active, stateTxt) {
+  const map = { aira: ['tile-aira','st-aira'], agent1: ['tile-a1','st-a1'], agent4: ['tile-a4','st-a4'], agent2: ['tile-a2','st-a2'], agent3: ['tile-a3','st-a3'] };
   Object.entries(map).forEach(([k, [tid, sid]]) => {
     const el = document.getElementById(tid);
     const st = document.getElementById(sid);
     if (k === who && active) {
       el.classList.add('speaking');
-      st.textContent = 'SPEAKING';
+      st.textContent = stateTxt || 'SPEAKING';
     } else {
       el.classList.remove('speaking');
       st.textContent = k === 'aira' ? 'ONLINE' : 'READY';
@@ -1739,58 +1669,55 @@ async function toggleCamera() {
   const btn = document.getElementById('camBtn');
   if (S.camStream) {
     S.camStream.getTracks().forEach((tr) => tr.stop());
-    S.camStream = null;
-    vid.srcObject = null; vid.style.display = 'none';
+    S.camStream = null; vid.srcObject = null; vid.style.display = 'none';
     document.getElementById('ceoAvatar').style.display = 'flex';
     document.getElementById('ceoInfoBlock').style.display = 'block';
     document.getElementById('camOverlay').style.display = 'none';
     document.getElementById('st-ceo').textContent = 'CAM OFF';
-    btn.classList.remove('on');
-    return;
+    btn.classList.remove('on'); return;
   }
   try {
     S.camStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' }, audio: false });
-    vid.srcObject = S.camStream;
-    vid.style.display = 'block';
+    vid.srcObject = S.camStream; vid.style.display = 'block';
     document.getElementById('ceoAvatar').style.display = 'none';
     document.getElementById('ceoInfoBlock').style.display = 'none';
     document.getElementById('camOverlay').style.display = 'block';
     document.getElementById('st-ceo').textContent = 'LIVE CAM';
     btn.classList.add('on');
-  } catch {
-    toast('Camera permission denied — using Founder badge');
-  }
+  } catch { toast('Camera permission denied'); }
 }
 
 function stopCurrentAudio() {
-  if (S.currentAudio) {
-    S.currentAudio.pause();
-    S.currentAudio = null;
+  if (S.currentSource) {
+    try { S.currentSource.stop(); } catch {}
+    S.currentSource = null;
   }
   if (window.speechSynthesis) speechSynthesis.cancel();
 }
 
 function toggleSpeaker() {
+  unlockAudio();
   S.speakerOn = !S.speakerOn;
   document.getElementById('spkBtn').classList.toggle('on', S.speakerOn);
   if (!S.speakerOn) stopCurrentAudio();
-  toast(S.speakerOn ? 'Gemini Native Voice ON' : 'Boardroom voice muted');
+  toast(S.speakerOn ? 'Native Voice ON' : 'Voice muted');
 }
 
 function endBoardroomCall() {
   stopCurrentAudio();
   if (S.camStream) toggleCamera();
   setSpeakingTile('', false);
-  toast('Boardroom call ended');
+  toast('Call ended');
 }
 
 function clearBoardroom() {
   const t = getTeam();
-  document.getElementById('chatFeed').innerHTML = `<div class="msg"><div class="msg-sender">AIRA · Chief of Staff</div>Meeting reset. Ready for your next executive order, ${esc(t.founder_name)}.</div>`;
-  document.getElementById('liveSubtitle').textContent = `AIRA: Ready for your next executive order, ${t.founder_name}.`;
+  document.getElementById('chatFeed').innerHTML = `<div class="msg"><div class="msg-sender">AIRA · Chief of Staff</div>Meeting reset, ${esc(t.founder_name)}. Batao kya order hai?</div>`;
+  document.getElementById('liveSubtitle').textContent = `AIRA: Meeting reset, ${t.founder_name}.`;
 }
 
 function startVoiceInput() {
+  unlockAudio();
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   if (!SR) return toast('Voice input not supported in this browser');
   const rec = new SR();
@@ -1798,6 +1725,7 @@ function startVoiceInput() {
   const btn = document.getElementById('micBtn');
   btn.classList.add('on');
   document.getElementById('tile-ceo').classList.add('speaking');
+  document.getElementById('liveSubtitle').textContent = 'Listening...';
   rec.onresult = (e) => {
     document.getElementById('chatInput').value = e.results[0][0].transcript;
     sendBoardroom();
@@ -1807,87 +1735,80 @@ function startVoiceInput() {
   rec.start();
 }
 
-function pcm24kToWavBlob(base64Pcm) {
+function pcm24kToArrayBuffer(base64Pcm) {
   const bin = atob(base64Pcm);
   const pcmLen = bin.length;
   const buf = new ArrayBuffer(44 + pcmLen);
   const view = new DataView(buf);
   const writeStr = (off, s) => { for (let i = 0; i < s.length; i++) view.setUint8(off + i, s.charCodeAt(i)); };
-  writeStr(0, 'RIFF');
-  view.setUint32(4, 36 + pcmLen, true);
-  writeStr(8, 'WAVE');
-  writeStr(12, 'fmt ');
-  view.setUint32(16, 16, true);
-  view.setUint16(20, 1, true);
-  view.setUint16(22, 1, true);
-  view.setUint32(24, 24000, true);
-  view.setUint32(28, 48000, true);
-  view.setUint16(32, 2, true);
-  view.setUint16(34, 16, true);
-  writeStr(36, 'data');
-  view.setUint32(40, pcmLen, true);
+  writeStr(0, 'RIFF'); view.setUint32(4, 36 + pcmLen, true); writeStr(8, 'WAVE'); writeStr(12, 'fmt ');
+  view.setUint32(16, 16, true); view.setUint16(20, 1, true); view.setUint16(22, 1, true);
+  view.setUint32(24, 24000, true); view.setUint32(28, 48000, true); view.setUint16(32, 2, true); view.setUint16(34, 16, true);
+  writeStr(36, 'data'); view.setUint32(40, pcmLen, true);
   const out = new Uint8Array(buf, 44);
   for (let i = 0; i < pcmLen; i++) out[i] = bin.charCodeAt(i);
-  return new Blob([buf], { type: 'audio/wav' });
+  return buf;
 }
 
 async function speakLine(text, who) {
   if (!S.speakerOn) { setSpeakingTile(who, false); return; }
   stopCurrentAudio();
-  const clean = text.replace(/<config_patch>[\s\S]*?<\/config_patch>/g, '').replace(/[*#`]/g, '').trim().slice(0, 380);
+  const clean = text.replace(/<config_patch>[\s\S]*?<\/config_patch>/g, '').replace(/[*#`]/g, '').trim().slice(0, 320);
   if (!clean) { setSpeakingTile(who, false); return; }
 
   const t = getTeam();
-  const voiceMap = { aira: t.aira.voice, agent1: t.agent1.voice, agent2: t.agent2.voice, agent3: t.agent3.voice };
+  const voiceMap = { aira: t.aira.voice, agent1: t.agent1.voice, agent4: t.agent4.voice, agent2: t.agent2.voice, agent3: t.agent3.voice };
   const voiceName = voiceMap[who] || 'Aoede';
+  const styleCue = who === 'aira'
+    ? 'Speak in a sweet, warm, friendly, natural Indian conversational Hinglish voice like a caring right-hand partner (no intro, only speak the line): '
+    : 'Speak clearly and naturally in warm Indian conversational Hinglish (no intro, only speak the line): ';
 
   if (S.gemini) {
-    try {
-      setSpeakingTile(who, true);
-      const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent', {
-        method: 'POST',
-        headers: { 'x-goog-api-key': S.gemini, 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          contents: [{ parts: [{ text: `Speak warmly, naturally, and concisely in Indian English/Hinglish executive tone (only speak the line, no intro): ${clean}` }] }],
-          generationConfig: {
-            responseModalities: ['AUDIO'],
-            speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName } } },
-          },
-        }),
-      });
-      if (r.ok) {
-        const data = await r.json();
-        const parts = data.candidates?.[0]?.content?.parts || [];
-        const audioPart = parts.find((p) => p.inlineData?.data);
-        if (audioPart) {
-          const wavBlob = pcm24kToWavBlob(audioPart.inlineData.data);
-          const url = URL.createObjectURL(wavBlob);
-          const audio = new Audio(url);
-          S.currentAudio = audio;
-          audio.onended = () => { setSpeakingTile(who, false); URL.revokeObjectURL(url); };
-          audio.onerror = () => { setSpeakingTile(who, false); URL.revokeObjectURL(url); };
-          await audio.play();
-          return;
+    setSpeakingTile(who, true, 'VOICE...');
+    for (let attempt = 0; attempt < 2; attempt++) {
+      try {
+        const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent', {
+          method: 'POST',
+          headers: { 'x-goog-api-key': S.gemini, 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: styleCue + clean }] }],
+            generationConfig: {
+              responseModalities: ['AUDIO'],
+              speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName } } },
+            },
+          }),
+        });
+        if (r.ok) {
+          const data = await r.json();
+          const audioPart = (data.candidates?.[0]?.content?.parts || []).find((p) => p.inlineData?.data);
+          if (audioPart) {
+            const wavBuf = pcm24kToArrayBuffer(audioPart.inlineData.data);
+            unlockAudio();
+            if (S.audioCtx) {
+              const decoded = await S.audioCtx.decodeAudioData(wavBuf);
+              const src = S.audioCtx.createBufferSource();
+              src.buffer = decoded;
+              src.connect(S.audioCtx.destination);
+              S.currentSource = src;
+              setSpeakingTile(who, true, 'SPEAKING');
+              src.onended = () => setSpeakingTile(who, false);
+              src.start(0);
+              return;
+            }
+          }
         }
-      }
-    } catch {}
+      } catch {}
+    }
   }
-
-  // Fallback to browser TTS if Gemini Audio unavailable
-  if (!window.speechSynthesis) { setSpeakingTile(who, false); return; }
-  const u = new SpeechSynthesisUtterance(clean);
-  u.lang = 'en-IN';
-  u.rate = 1.04; u.pitch = who === 'aira' ? 1.08 : 0.96;
-  u.onstart = () => setSpeakingTile(who, true);
-  u.onend = () => setSpeakingTile(who, false);
-  speechSynthesis.speak(u);
+  setSpeakingTile(who, false);
+  toast('Voice busy — read reply in Transcript');
 }
 
 async function callBoardroomGemini(prompt) {
-  const models = [S.config?.global?.gemini_model || 'gemini-3.5-flash-lite', ...(S.config?.global?.gemini_fallback_models || ['gemini-3.8-flash'])];
-  const uniq = [...new Set(models.filter(Boolean))];
+  // Fast low-latency model first for instant realtime Boardroom feel
+  const models = ['gemini-3.5-flash-lite', 'gemini-3.8-flash'];
   let lastErr = '';
-  for (const m of uniq) {
+  for (const m of models) {
     const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`, {
       method: 'POST',
       headers: { 'x-goog-api-key': S.gemini, 'Content-Type': 'application/json' },
@@ -1895,7 +1816,7 @@ async function callBoardroomGemini(prompt) {
     });
     if (r.ok) {
       const data = await r.json();
-      return data.candidates?.[0]?.content?.parts?.[0]?.text || 'No response.';
+      return data.candidates?.[0]?.content?.parts?.[0]?.text || 'Ready hoon.';
     }
     lastErr = `${m} HTTP ${r.status}`;
   }
@@ -1903,6 +1824,7 @@ async function callBoardroomGemini(prompt) {
 }
 
 async function sendBoardroom() {
+  unlockAudio();
   const inp = document.getElementById('chatInput');
   const q = inp.value.trim();
   if (!q) return;
@@ -1915,28 +1837,30 @@ async function sendBoardroom() {
   feed.scrollTop = feed.scrollHeight;
 
   const activeSpeaker = S.meetTarget === 'all' ? 'aira' : S.meetTarget;
-  setSpeakingTile(activeSpeaker, true);
+  setSpeakingTile(activeSpeaker, true, 'THINKING');
   document.getElementById('liveSubtitle').textContent = 'Thinking...';
 
   const roleDesc = {
-    aira: `You are AIRA, ${t.founder_name}'s sharp, warm, fiercely loyal Chief of Staff (Right Hand) overseeing his entire 18-channel AI media studio. Speak like a real human co-founder in crisp Hinglish/English — zero robotic phrasing, concise (2-3 sentences max unless asked for details).`,
-    all: `Moderate a crisp live Boardroom standup with AIRA (Chief of Staff leading), ${t.agent1.name} (Creative Director), ${t.agent2.name} (Growth Analyst), and ${t.agent3.name} (Systems Watchdog). Keep each speaker to 1 punchy sentence in natural Hinglish.`,
-    agent1: `You are ${t.agent1.name} (Creative Director) reporting directly to Founder ${t.founder_name} in crisp, energetic Hinglish.`,
-    agent2: `You are ${t.agent2.name} (Growth & Viral Analyst) reporting directly to Founder ${t.founder_name} with real grounded numbers in crisp Hinglish.`,
-    agent3: `You are ${t.agent3.name} (Systems Watchdog) reporting directly to Founder ${t.founder_name} on pipeline health, errors, and uptime in crisp Hinglish.`,
+    aira: `You are AIRA, ${t.founder_name}'s sweet, warm, smart Chief of Staff & Right Hand. Reply in warm, natural, friendly Indian Hinglish (STRICTLY 1-2 short conversational sentences so voice plays instantly!).`,
+    all: `Reply as AIRA summarizing Kael (Story), Lyra (Visuals), Soren (Data), and Orion (Watchdog) in 2-3 ultra-short natural Hinglish sentences.`,
+    agent1: `You are ${t.agent1.name} (Story Director) replying to ${t.founder_name} in 1-2 sharp Hinglish sentences.`,
+    agent4: `You are ${t.agent4.name} (Visual & Audio Director) replying to ${t.founder_name} in 1-2 crisp Hinglish sentences.`,
+    agent2: `You are ${t.agent2.name} (Data & Growth Analyst) replying to ${t.founder_name} with grounded numbers in 1-2 Hinglish sentences.`,
+    agent3: `You are ${t.agent3.name} (Systems Watchdog) replying to ${t.founder_name} on pipeline health in 1-2 Hinglish sentences.`,
   }[S.meetTarget];
 
   const ctx = {
-    brands: (S.config?.brands || []).map((b) => ({ id: b.id, name: b.name, enabled: b.enabled, platforms: b.platforms, queue: b.custom_topic_queue })),
-    network_summary: S.insights?.network_summary || {},
-    health: S.health || {},
-    recent_reels: (S.history?.reels || []).slice(-6).map((r) => ({ brand: r.brand_id, title: r.title, quality: r.quality_score || null, error: r.error || null, views: r.metrics?.views ?? null })),
+    brands: (S.config?.brands || []).map((b) => ({ id: b.id, name: b.name, enabled: b.enabled, queue: b.custom_topic_queue })),
+    network: S.insights?.network_summary || {},
+    health: S.health?.overall_status || 'READY',
+    mistakes_count: (S.mistakes?.lessons || []).length,
+    recent_reels: (S.history?.reels || []).slice(-4).map((r) => ({ title: r.title, script: r.quality_score, visual: r.visual_score, error: r.error || null })),
   };
 
   const prompt = `${roleDesc}
-LIVE STUDIO STATE (grounded truth — never invent fake views): ${JSON.stringify(ctx)}
-FOUNDER ORDER / QUESTION: ${q}
-If the founder is giving an order that modifies studio-config.json (e.g., enabling/pausing a brand, adding a topic to custom_topic_queue, changing gemini_model), append a valid JSON block inside <config_patch>{"action":"...","brand_id":"...","patch":{...}}</config_patch> so the founder can approve and apply it with 1 tap. Keep response concise and executive.`;
+LIVE STUDIO DATA: ${JSON.stringify(ctx)}
+FOUNDER SAID: ${q}
+If the founder orders a config change (enable/pause brand, queue topic), append <config_patch>{"brand_id":"...","patch":{...}}</config_patch>. Keep spoken text short & natural (no bullet lists or markdown stars).`;
 
   try {
     const reply = await callBoardroomGemini(prompt);
@@ -1944,19 +1868,20 @@ If the founder is giving an order that modifies studio-config.json (e.g., enabli
     const visibleText = reply.replace(/<config_patch>[\s\S]*?<\/config_patch>/g, '').trim();
     const senderLabel = {
       aira: 'AIRA · Chief of Staff',
-      all: 'Executive Boardroom',
-      agent1: `${t.agent1.name} · ${t.agent1.role}`,
-      agent2: `${t.agent2.name} · ${t.agent2.role}`,
-      agent3: `${t.agent3.name} · ${t.agent3.role}`,
+      all: 'Executive Council',
+      agent1: `${t.agent1.name} · Story`,
+      agent4: `${t.agent4.name} · Visuals`,
+      agent2: `${t.agent2.name} · Analyst`,
+      agent3: `${t.agent3.name} · Watchdog`,
     }[S.meetTarget];
-    const shortName = { aira: 'AIRA', all: 'Boardroom', agent1: t.agent1.name, agent2: t.agent2.name, agent3: t.agent3.name }[S.meetTarget];
+    const shortName = { aira: 'AIRA', all: 'AIRA', agent1: t.agent1.name, agent4: t.agent4.name, agent2: t.agent2.name, agent3: t.agent3.name }[S.meetTarget];
 
     let patchHtml = '';
     if (patchMatch) {
       const pid = 'p_' + Date.now();
       window._patches = window._patches || {};
       window._patches[pid] = patchMatch[1].trim();
-      patchHtml = `<div class="patch-card"><strong>Executive Patch Ready</strong><pre>${esc(patchMatch[1].trim())}</pre><button class="pri sm" onclick="applyPatch('${pid}')">Approve &amp; Apply to Repo</button></div>`;
+      patchHtml = `<div class="patch-card"><strong>Executive Patch Ready</strong><pre>${esc(patchMatch[1].trim())}</pre><button class="pri sm" onclick="applyPatch('${pid}')">Approve &amp; Apply</button></div>`;
       openModal('transcriptModal');
     }
     feed.innerHTML += `<div class="msg"><div class="msg-sender">${esc(senderLabel)}</div>${esc(visibleText)}${patchHtml}</div>`;
@@ -1975,18 +1900,19 @@ async function applyPatch(pid) {
     const p = JSON.parse(window._patches[pid]);
     if (p.brand_id) {
       const b = S.config.brands.find((x) => x.id === p.brand_id);
-      if (!b) throw new Error('Brand not found: ' + p.brand_id);
+      if (!b) throw new Error('Brand not found');
       Object.assign(b, p.patch || {});
     } else if (p.patch) {
       Object.assign(S.config.global, p.patch);
     }
     S.configSha = await writeRepoFile('studio-config.json', JSON.stringify(S.config, null, 2) + '\n', S.configSha, 'chore(boardroom): apply executive order');
-    renderAll(); toast('Executive order applied to GitHub');
+    renderAll(); toast('Executive order applied');
   } catch (e) { toast('Patch failed: ' + e.message); }
 }
 
-// Init on load
+// Init
 window.addEventListener('DOMContentLoaded', () => {
+  bindAccordion();
   document.getElementById('cRepo').value = S.repo;
   document.getElementById('cBranch').value = S.branch;
   document.getElementById('cGhPat').value = S.pat;

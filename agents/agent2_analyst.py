@@ -5,6 +5,7 @@ import os
 import sys
 import time
 import xml.etree.ElementTree as ET
+from collections import Counter
 from pathlib import Path
 
 import requests
@@ -28,7 +29,7 @@ def call_gemini_resilient(prompt: str, primary_model: str, fallback_models=None)
     if not api_key:
         raise RuntimeError("Missing GEMINI_API_KEY")
     models = []
-    for m in [primary_model] + (fallback_models or ["gemini-3.5-flash-lite", "gemini-3.8-flash"]):
+    for m in [primary_model] + (fallback_models or ["gemini-3.8-flash", "gemini-3.5-flash-lite"]):
         m = (m or "").strip()
         if m and m not in models:
             models.append(m)
@@ -121,21 +122,96 @@ def fetch_yt_metrics(video_id: str, yt_api_key: str) -> dict:
         return {}
 
 
+def fetch_youtube_free_intel(yt_api_key: str) -> dict:
+    """Pull free YouTube Trending (IN + US) & niche viral Shorts titles + trending tags."""
+    out = {"trending_in": [], "trending_us": [], "niche_shorts": [], "trending_tags": []}
+    if not yt_api_key:
+        return out
+    tag_counter = Counter()
+
+    for region, key_name in (("IN", "trending_in"), ("US", "trending_us")):
+        try:
+            r = requests.get(
+                "https://www.googleapis.com/youtube/v3/videos",
+                params={"part": "snippet,statistics", "chart": "mostPopular", "regionCode": region, "maxResults": 12, "key": yt_api_key},
+                timeout=20,
+            )
+            if r.status_code == 200:
+                for it in r.json().get("items", []):
+                    sn = it.get("snippet", {})
+                    st = it.get("statistics", {})
+                    tags = [t.strip().lower() for t in (sn.get("tags") or [])[:8] if len(t.strip()) <= 28]
+                    for tg in tags:
+                        tag_counter[tg] += 1
+                    out[key_name].append({
+                        "title": sn.get("title", "")[:120],
+                        "views": int(st.get("viewCount", 0)),
+                        "comments": int(st.get("commentCount", 0)),
+                        "tags": tags[:5],
+                    })
+        except Exception:
+            pass
+
+    for q in ("hindi suspense twist story shorts", "middle class money math india shorts", "psychology trick twist shorts"):
+        try:
+            r = requests.get(
+                "https://www.googleapis.com/youtube/v3/search",
+                params={"part": "snippet", "q": q, "type": "video", "videoDuration": "short", "order": "viewCount", "maxResults": 4, "key": yt_api_key},
+                timeout=20,
+            )
+            if r.status_code == 200:
+                for it in r.json().get("items", []):
+                    sn = it.get("snippet", {})
+                    if sn.get("title"):
+                        out["niche_shorts"].append({"query": q, "title": sn["title"][:120], "channel": sn.get("channelTitle", "")[:40]})
+        except Exception:
+            pass
+
+    out["trending_tags"] = [t for t, _ in tag_counter.most_common(20)]
+    return out
+
+
+def fetch_google_news_rss(region: str = "IN") -> list:
+    seeds = []
+    url = (
+        "https://news.google.com/rss?hl=en-IN&gl=IN&ceid=IN:en"
+        if region == "IN"
+        else "https://news.google.com/rss?hl=en-US&gl=US&ceid=US:en"
+    )
+    try:
+        r = requests.get(url, timeout=15, headers={"User-Agent": "AIRAStudioIntel/3.1"})
+        if r.status_code == 200:
+            root = ET.fromstring(r.text)
+            for item in root.findall(".//item")[:8]:
+                t = item.find("title")
+                if t is not None and t.text:
+                    seeds.append({"source": f"GoogleNews-{region}", "title": t.text.strip()[:140]})
+    except Exception:
+        pass
+    return seeds
+
+
 def fetch_reddit_trends() -> list:
     seeds = []
-    subs = ["JEENEETards", "IndianTeenagers", "IndiaInvestments", "AskReddit"]
-    headers = {"User-Agent": "AIRAStudioResearchBot/2.0"}
+    subs = ["LegalAdviceIndia", "IndiaInvestments", "IndianTeenagers", "JEENEETards", "AmItheAsshole", "TwoSentenceHorror"]
+    headers = {"User-Agent": "AIRAStudioIntelBot/3.1"}
     for sub in subs:
         try:
-            r = requests.get(f"https://www.reddit.com/r/{sub}/top.json?t=week&limit=5", headers=headers, timeout=15)
+            r = requests.get(f"https://www.reddit.com/r/{sub}/top.json?t=week&limit=4", headers=headers, timeout=15)
             if r.status_code == 200:
                 for post in r.json().get("data", {}).get("children", []):
                     d = post.get("data", {})
                     if d.get("title"):
-                        seeds.append({"source": f"r/{sub}", "title": d["title"][:140], "score": d.get("score", 0)})
+                        seeds.append({
+                            "source": f"r/{sub}",
+                            "title": d["title"][:140],
+                            "score": d.get("score", 0),
+                            "comments": d.get("num_comments", 0),
+                        })
         except Exception:
             pass
-    return seeds[:15]
+    seeds.sort(key=lambda x: x.get("comments", 0), reverse=True)
+    return seeds[:18]
 
 
 def fetch_competitor_yt_rss(channel_ids: list) -> list:
@@ -158,13 +234,45 @@ def fetch_competitor_yt_rss(channel_ids: list) -> list:
     return titles
 
 
+def build_team_intel_brief(config: dict, insights: dict) -> dict:
+    """Soren compiles a unified intelligence brief for Kael, Lyra, and AIRA."""
+    yt_key = os.environ.get("YT_API_KEY", "").strip()
+    yt_intel = fetch_youtube_free_intel(yt_key)
+    reddit = fetch_reddit_trends()
+    news_in = fetch_google_news_rss("IN")
+    mistakes = load_json(ROOT / "data/mistakes_notebook.json", {"lessons": []}).get("lessons", [])[-15:]
+
+    brief = {
+        "updated_at": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+        "youtube_api_active": bool(yt_key),
+        "youtube_trending_in": yt_intel["trending_in"][:8],
+        "youtube_trending_us": yt_intel["trending_us"][:6],
+        "youtube_niche_shorts": yt_intel["niche_shorts"][:10],
+        "trending_tags": yt_intel["trending_tags"] or ["shorts", "hindi", "story", "suspense", "twist", "viral", "india", "facts"],
+        "reddit_high_interaction": reddit[:12],
+        "google_news_in": news_in[:6],
+        "recent_mistakes_summary": [m.get("lesson", "") for m in mistakes[-10:]],
+        "brand_directives": {
+            bid: {
+                "recovery_mode": bi.get("recovery_mode", False),
+                "winning_patterns": bi.get("winning_patterns", []),
+                "weak_patterns": bi.get("weak_patterns", []),
+                "next_week_guidance": bi.get("next_week_guidance", ""),
+            }
+            for bid, bi in (insights.get("brand_insights") or {}).items()
+        },
+    }
+    save_json(ROOT / "data/intel_brief.json", brief)
+    insights["trending_seeds"] = (reddit[:8] + news_in[:4])
+    return brief
+
+
 def run_daily_pulse(config: dict, history: dict, insights: dict):
     yt_key = os.environ.get("YT_API_KEY", "").strip()
     meta_default = os.environ.get("META_SYSTEM_USER_TOKEN", "").strip()
     threshold = int(config["global"].get("stuck_views_threshold", 500))
     streak_need = int(config["global"].get("stuck_views_streak", 5))
 
-    # Update metrics on last 60 reels
     for reel in history.get("reels", [])[-60:]:
         if reel.get("error"):
             continue
@@ -192,13 +300,8 @@ def run_daily_pulse(config: dict, history: dict, insights: dict):
     cutoff_14d = now - datetime.timedelta(days=14)
 
     all_reels = [r for r in history.get("reels", []) if not r.get("error")]
-    total_views = 0
-    total_likes = 0
-    total_comments = 0
-    views_7d = 0
-    views_prev_7d = 0
+    total_views = total_likes = total_comments = views_7d = views_prev_7d = 0
     top_reel = {"title": "", "brand_id": "", "views": 0}
-
     b_ins = insights.setdefault("brand_insights", {})
     top_brand = {"id": "", "views": 0}
 
@@ -214,8 +317,7 @@ def run_daily_pulse(config: dict, history: dict, insights: dict):
         b_fb = sum((r["metrics"].get("fb_views") or 0) for r in measured)
         b_yt = sum((r["metrics"].get("yt_views") or 0) for r in measured)
 
-        b_7d = 0
-        b_prev_7d = 0
+        b_7d = b_prev_7d = 0
         for r in measured:
             try:
                 ts = datetime.datetime.fromisoformat(r["timestamp"].replace("Z", "+00:00"))
@@ -234,12 +336,10 @@ def run_daily_pulse(config: dict, history: dict, insights: dict):
         total_comments += sum((r["metrics"].get("comments") or 0) for r in measured)
         views_7d += b_7d
         views_prev_7d += b_prev_7d
-
         if b_total_views > top_brand["views"]:
             top_brand = {"id": bid, "views": b_total_views}
 
         growth_pct = round(((b_7d - b_prev_7d) / b_prev_7d) * 100, 1) if b_prev_7d > 0 else (100.0 if b_7d > 0 else 0.0)
-
         cur = b_ins.setdefault(bid, {})
         cur["recovery_mode"] = stuck
         cur["reels_count"] = len(b_reels)
@@ -252,8 +352,7 @@ def run_daily_pulse(config: dict, history: dict, insights: dict):
         cur["recent_avg_views"] = round(sum(r["metrics"]["views"] for r in measured[-10:]) / len(measured[-10:]), 1) if measured else 0
         cur["recovery_reason"] = (
             f"Last {streak_need} reels under {threshold} views -> switching to 24s high-loop hook shock mode."
-            if stuck
-            else ""
+            if stuck else ""
         )
 
     net_growth = round(((views_7d - views_prev_7d) / views_prev_7d) * 100, 1) if views_prev_7d > 0 else (100.0 if views_7d > 0 else 0.0)
@@ -270,13 +369,14 @@ def run_daily_pulse(config: dict, history: dict, insights: dict):
         "top_reel": top_reel,
     }
     insights["last_daily_pulse"] = now.isoformat()
+    build_team_intel_brief(config, insights)
 
 
 def run_weekly_strategy(config: dict, history: dict, insights: dict):
     api_key = os.environ.get("GEMINI_API_KEY", "").strip()
-    model = config["global"].get("gemini_model", "gemini-3.5-flash-lite")
-    fallbacks = config["global"].get("gemini_fallback_models", ["gemini-3.5-flash-lite", "gemini-3.8-flash"])
-    insights["trending_seeds"] = fetch_reddit_trends()
+    model = config["global"].get("gemini_model", "gemini-3.8-flash")
+    fallbacks = config["global"].get("gemini_fallback_models", ["gemini-3.5-flash-lite"])
+    brief = load_json(ROOT / "data/intel_brief.json", {})
 
     if not api_key:
         insights["last_weekly_analysis"] = datetime.datetime.now(datetime.timezone.utc).isoformat()
@@ -287,30 +387,33 @@ def run_weekly_strategy(config: dict, history: dict, insights: dict):
         bid = b["id"]
         comp_titles = fetch_competitor_yt_rss(b.get("competitor_yt_channels", []))
         recent = [
-            {"title": r.get("title"), "topic": r.get("topic"), "views": (r.get("metrics") or {}).get("views")}
+            {"title": r.get("title"), "topic": r.get("topic"), "quality": r.get("quality_score"), "views": (r.get("metrics") or {}).get("views")}
             for r in history.get("reels", []) if r.get("brand_id") == bid and not r.get("error")
         ][-14:]
 
-        prompt = f"""You are Agent 2 (Weekly Viral Algorithm & Competitor Analyst) for brand '{b['name']}' ({b['niche']}).
+        prompt = f"""You are Soren (Data & Growth Analyst) for '{b['name']}' ({b['niche']}).
 OUR LAST 14 REELS: {json.dumps(recent, ensure_ascii=False)}
+YOUTUBE TRENDING & NICHE SHORTS: {json.dumps((brief.get('youtube_niche_shorts') or [])[:6] + (brief.get('youtube_trending_in') or [])[:4], ensure_ascii=False)}
 COMPETITOR RECENT TITLES: {json.dumps(comp_titles, ensure_ascii=False)}
-TRENDING HUMAN DEBATES (Reddit): {json.dumps(insights['trending_seeds'][:8], ensure_ascii=False)}
-RECOVERY MODE ACTIVE: {b_ins.get(bid, {}).get('recovery_mode', False)}
+REDDIT HIGH-COMMENT DEBATES: {json.dumps((brief.get('reddit_high_interaction') or [])[:6], ensure_ascii=False)}
+PAST MISTAKES NOTEBOOK: {json.dumps(brief.get('recent_mistakes_summary', []), ensure_ascii=False)}
 
 Return ONLY valid JSON:
 {{
-  "winning_patterns": ["2-3 concise patterns that performed or are trending best"],
-  "weak_patterns": ["1-2 things to avoid next week"],
-  "next_week_guidance": "2-sentence sharp creative directive for Agent 1",
-  "suggested_hooks": ["3 high-curiosity 4-word hooks for next week"]
+  "winning_patterns": ["2-3 concise patterns that drive comments, shares & retention"],
+  "weak_patterns": ["1-2 things Kael and Lyra must avoid next week"],
+  "next_week_guidance": "2-sentence sharp creative & visual directive for Kael and Lyra",
+  "suggested_hooks": ["3 high-curiosity 4-word hooks for next week"],
+  "recommended_tags": ["6-8 high-reach hashtags/tags matching current YouTube & IG trends"]
 }}"""
         try:
             parsed = call_gemini_resilient(prompt, model, fallbacks)
             b_ins.setdefault(bid, {}).update(parsed)
         except Exception as exc:
-            print(f"[ANALYST WARN] Weekly Gemini failed for {bid}: {exc}")
+            print(f"[SOREN WARN] Weekly Gemini failed for {bid}: {exc}")
 
     insights["last_weekly_analysis"] = datetime.datetime.now(datetime.timezone.utc).isoformat()
+    build_team_intel_brief(config, insights)
 
 
 def check_and_send_milestones(config: dict, history: dict, insights: dict):
@@ -365,15 +468,15 @@ def send_weekly_ceo_report(config: dict, insights: dict):
         bi = b_ins.get(b["id"]) or {}
         win = (bi.get("winning_patterns") or ["Gathering initial baseline"])[0]
         weak = (bi.get("weak_patterns") or ["None flagged"])[0]
-        guide = bi.get("next_week_guidance") or "Maintain 4-act twist consistency."
+        guide = bi.get("next_week_guidance") or "Maintain real-world logical twists."
         rec = "RECOVERY 24s ACTIVE" if bi.get("recovery_mode") else "STANDARD 4-ACT"
         items.append(f"{b['name']} [{rec}] — Observed: {win} | Avoided: {weak} | Action: {guide}")
 
     tg, plain = format_ceo_dispatch(
         "Weekly CEO Board Report (Sunday Strategy)",
-        "SOREN ANALYTICS & NEXT-WEEK ACTION PLAN",
+        "SOREN YOUTUBE + REDDIT INTEL & ACTION PLAN",
         items,
-        "Reddit & competitor seeds updated for Kael's upcoming week.",
+        "Intel Brief updated for Kael, Lyra, and AIRA.",
     )
     send_telegram(tg)
     send_email_alert("AIRA Studio OS · Weekly CEO Board Report", plain)
@@ -396,7 +499,7 @@ def main():
 
     save_json(ROOT / "data/history.json", history)
     save_json(ROOT / "data/insights.json", insights)
-    print(f"[ANALYST DONE] mode={args.mode}")
+    print(f"[SOREN DONE] mode={args.mode}")
 
 
 if __name__ == "__main__":
