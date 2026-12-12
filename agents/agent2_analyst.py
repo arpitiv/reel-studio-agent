@@ -2,6 +2,7 @@ import argparse
 import datetime
 import json
 import os
+import sys
 import time
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -9,6 +10,8 @@ from pathlib import Path
 import requests
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "agents"))
+from agent3_watchdog import format_ceo_dispatch, send_email_alert, send_telegram
 
 
 def load_json(path: Path, default):
@@ -310,6 +313,72 @@ Return ONLY valid JSON:
     insights["last_weekly_analysis"] = datetime.datetime.now(datetime.timezone.utc).isoformat()
 
 
+def check_and_send_milestones(config: dict, history: dict, insights: dict):
+    thresholds = [1000, 5000, 10000, 50000, 100000, 500000, 1000000]
+    notified = set(insights.setdefault("milestones_notified", []))
+    unlocked = []
+    brand_map = {b["id"]: b["name"] for b in config.get("brands", [])}
+
+    for bid, b_data in (insights.get("brand_insights") or {}).items():
+        v = int(b_data.get("total_views") or 0)
+        for t in thresholds:
+            key = f"brand:{bid}:{t}"
+            if v >= t and key not in notified:
+                notified.add(key)
+                unlocked.append(f"Brand Milestone: {brand_map.get(bid, bid)} crossed {t:,} total views (now {v:,})")
+
+    for r in history.get("reels", []):
+        if r.get("error"):
+            continue
+        v = (r.get("metrics") or {}).get("views")
+        if not isinstance(v, int):
+            continue
+        slug = (r.get("title") or "reel")[:24]
+        for t in thresholds:
+            key = f"reel:{r.get('brand_id')}:{slug}:{t}"
+            if v >= t and key not in notified:
+                notified.add(key)
+                unlocked.append(f"Reel Hit {t:,} Views: '{r.get('title')}' ({brand_map.get(r.get('brand_id'), '')})")
+
+    insights["milestones_notified"] = sorted(notified)[-500:]
+    if unlocked:
+        tg, plain = format_ceo_dispatch(
+            "Achievement & Milestone Unlocked",
+            f"{len(unlocked)} NEW MILESTONE(S)",
+            unlocked[:10],
+            "Soren (Growth Analyst) logged this achievement in your network analytics.",
+        )
+        send_telegram(tg)
+        send_email_alert("AIRA Studio OS · Milestone Unlocked", plain)
+
+
+def send_weekly_ceo_report(config: dict, insights: dict):
+    net = insights.get("network_summary") or {}
+    b_ins = insights.get("brand_insights") or {}
+    items = [
+        f"Network 7d Views: {net.get('views_last_7d', 0):,} ({net.get('growth_pct_7d', 0):+.1f}% vs prev 7d)",
+        f"Total Rendered Reels: {net.get('total_reels_rendered', 0)} · Avg Views/Reel: {net.get('avg_views_per_reel', 0)}",
+    ]
+    for b in config.get("brands", []):
+        if not b.get("enabled"):
+            continue
+        bi = b_ins.get(b["id"]) or {}
+        win = (bi.get("winning_patterns") or ["Gathering initial baseline"])[0]
+        weak = (bi.get("weak_patterns") or ["None flagged"])[0]
+        guide = bi.get("next_week_guidance") or "Maintain 4-act twist consistency."
+        rec = "RECOVERY 24s ACTIVE" if bi.get("recovery_mode") else "STANDARD 4-ACT"
+        items.append(f"{b['name']} [{rec}] — Observed: {win} | Avoided: {weak} | Action: {guide}")
+
+    tg, plain = format_ceo_dispatch(
+        "Weekly CEO Board Report (Sunday Strategy)",
+        "SOREN ANALYTICS & NEXT-WEEK ACTION PLAN",
+        items,
+        "Reddit & competitor seeds updated for Kael's upcoming week.",
+    )
+    send_telegram(tg)
+    send_email_alert("AIRA Studio OS · Weekly CEO Board Report", plain)
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--mode", choices=["daily", "weekly"], default="daily")
@@ -320,8 +389,10 @@ def main():
     insights = load_json(ROOT / "data/insights.json", {"brand_insights": {}})
 
     run_daily_pulse(config, history, insights)
+    check_and_send_milestones(config, history, insights)
     if args.mode == "weekly":
         run_weekly_strategy(config, history, insights)
+        send_weekly_ceo_report(config, insights)
 
     save_json(ROOT / "data/history.json", history)
     save_json(ROOT / "data/insights.json", insights)

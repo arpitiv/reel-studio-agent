@@ -66,30 +66,29 @@ html, body {
 }
 body { padding-bottom: 84px; min-height: 100vh; }
 
-/* Header */
+/* Header (never clips on narrow phones) */
 header {
   position: sticky; top: 0; z-index: 40;
-  background: color-mix(in srgb, var(--bg) 86%, transparent);
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
   backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
   border-bottom: 1px solid var(--border);
   padding: 10px 14px;
   display: flex; align-items: center; justify-content: space-between; gap: 8px;
 }
-.brand-lockup { display: flex; align-items: center; gap: 10px; min-width: 0; }
-.aira-logo { width: 28px; height: 28px; flex-shrink: 0; }
-.brand-title { font-weight: 700; font-size: 14.5px; letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; }
-.brand-sub { font-size: 10.5px; color: var(--text-3); letter-spacing: .06em; text-transform: uppercase; display: block; margin-top: -1px; }
-@media (max-width: 480px) { .brand-sub { display: none; } .brand-title { font-size: 13.5px; } header { padding: 10px 10px; } }
-.header-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+.brand-lockup { display: flex; align-items: center; gap: 9px; min-width: 0; flex: 1; }
+.aira-logo { width: 26px; height: 26px; flex-shrink: 0; }
+.brand-title { font-weight: 700; font-size: 14px; letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.brand-sub { font-size: 10px; color: var(--text-3); letter-spacing: .06em; text-transform: uppercase; display: block; margin-top: -1px; }
+.header-actions { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
 
 /* Status Pill */
-.status-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--amber); display: inline-block; }
+.status-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--amber); display: inline-block; flex-shrink: 0; }
 .status-dot.ok { background: var(--green); box-shadow: 0 0 8px var(--green); }
 .status-dot.err { background: var(--red); }
 .conn-pill {
-  display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px;
+  display: inline-flex; align-items: center; gap: 5px; padding: 5px 9px;
   border-radius: 999px; border: 1px solid var(--border); background: var(--surface);
-  font-size: 11.5px; font-weight: 600; color: var(--text-2); cursor: pointer;
+  font-size: 11px; font-weight: 600; color: var(--text-2); cursor: pointer; white-space: nowrap;
 }
 
 /* Buttons & Inputs */
@@ -104,9 +103,19 @@ button:active { transform: scale(.97); }
 button.pri { background: var(--accent); color: var(--accent-inv); border-color: var(--accent); }
 button.ghost { background: transparent; border-color: var(--border); color: var(--text-2); }
 button.danger { background: var(--red-bg); color: var(--red); border-color: color-mix(in srgb, var(--red) 35%, transparent); }
-button.icon-btn { width: 34px; height: 34px; padding: 0; border-radius: 10px; background: var(--surface); }
+button.icon-btn { width: 32px; height: 32px; padding: 0; border-radius: 9px; background: var(--surface); }
 button.sm { padding: 6px 10px; font-size: 11.5px; border-radius: 8px; }
 button svg { width: 15px; height: 15px; flex-shrink: 0; }
+
+@media (max-width: 440px) {
+  header { padding: 9px 10px; gap: 6px; }
+  .brand-sub { display: none; }
+  .brand-title { font-size: 12.5px; letter-spacing: .03em; }
+  .aira-logo { width: 23px; height: 23px; }
+  .conn-pill { padding: 4px 8px; font-size: 10.5px; }
+  button.icon-btn { width: 30px; height: 30px; }
+  .header-actions { gap: 4px; }
+}
 
 input, textarea, select {
   width: 100%; background: var(--surface-2); color: var(--text);
@@ -132,7 +141,7 @@ main { max-width: 960px; margin: 0 auto; padding: 14px; }
   border-radius: var(--radius); padding: 14px; margin-bottom: 12px;
 }
 .card-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
-.card-title { font-size: 13px; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; color: var(--text-2); display: flex; align-items: center; gap: 7px; margin: 0; }
+.card-title { font-size: 12.5px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--text-2); display: flex; align-items: center; gap: 7px; margin: 0; }
 .card-title svg { width: 15px; height: 15px; }
 
 .row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
@@ -180,7 +189,7 @@ main { max-width: 960px; margin: 0 auto; padding: 14px; }
   padding: 14px; margin-bottom: 10px;
 }
 .brand-card.paused { opacity: .68; }
-.brand-name { font-size: 15.5px; font-weight: 700; margin: 0; }
+.brand-name { font-size: 15.5px; font-weight: 700; margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .brand-meta { font-size: 12px; color: var(--text-3); margin-top: 2px; }
 .brand-stats {
   display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
@@ -196,7 +205,13 @@ main { max-width: 960px; margin: 0 auto; padding: 14px; }
   border-radius: 0 8px 8px 0; margin: 8px 0 10px;
 }
 
-/* Library Reel Card */
+/* Library Pipeline Status & Reel Card */
+.run-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 8px 10px; border-radius: 10px; border: 1px solid var(--border);
+  background: var(--surface-2); margin-bottom: 6px; font-size: 12px;
+}
+.run-row:last-child { margin-bottom: 0; }
 .reel-card {
   background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
   padding: 13px 14px; margin-bottom: 10px;
@@ -209,71 +224,94 @@ main { max-width: 960px; margin: 0 auto; padding: 14px; }
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
-/* Boardroom Video Call Stage */
+/* Boardroom v3.0 CEO Hierarchy */
 .meet-stage {
   background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
   padding: 12px; margin-bottom: 12px;
 }
+.ceo-hero {
+  position: relative; border-radius: 13px; border: 1px solid var(--border-strong);
+  background: radial-gradient(circle at 50% 25%, color-mix(in srgb, var(--accent) 7%, var(--surface-2)), var(--surface-2));
+  min-height: 128px; overflow: hidden; display: flex; align-items: center; gap: 14px;
+  padding: 14px; margin-bottom: 10px; cursor: pointer; transition: border-color .2s, box-shadow .2s;
+}
+.ceo-hero.speaking { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.ceo-hero video {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1);
+}
+.ceo-badge-avatar {
+  width: 58px; height: 58px; border-radius: 50%; flex-shrink: 0;
+  border: 1.5px solid var(--border-strong); background: var(--bg);
+  display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px; letter-spacing: .06em;
+}
 .meet-lead {
   position: relative; border-radius: 12px; border: 1px solid var(--border-strong);
-  background: radial-gradient(circle at 50% 35%, color-mix(in srgb, var(--accent) 8%, var(--surface-2)), var(--surface-2));
-  padding: 18px 14px; display: flex; align-items: center; gap: 16px; margin-bottom: 10px;
-  transition: border-color .2s, box-shadow .2s;
+  background: var(--surface-2); padding: 12px 14px; display: flex; align-items: center; gap: 13px;
+  margin-bottom: 10px; cursor: pointer; transition: border-color .2s, box-shadow .2s;
 }
-.meet-lead.speaking { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent), 0 0 24px color-mix(in srgb, var(--accent) 18%, transparent); }
+.meet-lead.speaking { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent), 0 0 22px color-mix(in srgb, var(--accent) 18%, transparent); }
+.meet-lead.selected { border-color: var(--accent); }
 .aira-orb-wrap {
-  width: 66px; height: 66px; border-radius: 50%; flex-shrink: 0;
+  width: 52px; height: 52px; border-radius: 50%; flex-shrink: 0;
   border: 1px solid var(--border-strong); background: var(--bg);
   display: flex; align-items: center; justify-content: center; position: relative;
 }
 .aira-orb-wrap::after {
-  content: ""; position: absolute; inset: -6px; border-radius: 50%;
-  border: 1.5px solid var(--accent); opacity: 0; transform: scale(.9);
+  content: ""; position: absolute; inset: -5px; border-radius: 50%;
+  border: 1.5px solid var(--accent); opacity: 0; transform: scale(.92);
 }
-.speaking .aira-orb-wrap::after { animation: pulseRing 1.4s infinite ease-out; }
-@keyframes pulseRing { 0% { opacity: .65; transform: scale(.94); } 100% { opacity: 0; transform: scale(1.24); } }
+.speaking .aira-orb-wrap::after { animation: pulseRing 1.35s infinite ease-out; }
+@keyframes pulseRing { 0% { opacity: .68; transform: scale(.94); } 100% { opacity: 0; transform: scale(1.24); } }
 
-.meet-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.meet-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 .meet-tile {
   position: relative; border-radius: 12px; border: 1px solid var(--border);
   background: var(--surface-2); min-height: 112px; overflow: hidden;
   display: flex; flex-direction: column; align-items: center; justify-content: center;
-  padding: 12px 10px; text-align: center; transition: border-color .2s, box-shadow .2s;
+  padding: 10px 6px; text-align: center; transition: border-color .2s, box-shadow .2s;
   cursor: pointer;
 }
 .meet-tile.speaking { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
-.meet-tile.selected { border-color: var(--accent); }
-.tile-avatar {
-  width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--border-strong);
-  background: var(--bg); display: flex; align-items: center; justify-content: center;
-  margin-bottom: 7px; font-weight: 700; font-size: 13px; letter-spacing: .04em; position: relative;
+.meet-tile.selected { border-color: var(--accent); background: var(--surface-3); }
+.tile-avatar-wrap {
+  position: relative; width: 48px; height: 48px; border-radius: 50%;
+  border: 1.5px solid var(--border-strong); background: var(--bg); margin-bottom: 6px;
 }
-.tile-avatar::after {
+.tile-avatar-wrap img {
+  width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block;
+}
+.tile-avatar-wrap::after {
   content: ""; position: absolute; inset: -5px; border-radius: 50%;
   border: 1.5px solid var(--accent); opacity: 0;
 }
-.meet-tile.speaking .tile-avatar::after { animation: pulseRing 1.3s infinite ease-out; }
-.tile-name { font-size: 12px; font-weight: 700; }
-.tile-role { font-size: 10.5px; color: var(--text-3); }
+.meet-tile.speaking .tile-avatar-wrap::after { animation: pulseRing 1.3s infinite ease-out; }
+.tile-name { font-size: 12px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.tile-role { font-size: 10px; color: var(--text-3); line-height: 1.25; }
 .tile-badge {
-  position: absolute; top: 7px; right: 7px; font-size: 9.5px; font-weight: 700;
-  letter-spacing: .05em; text-transform: uppercase; padding: 2px 6px;
-  border-radius: 6px; background: color-mix(in srgb, var(--bg) 82%, transparent);
-  border: 1px solid var(--border); color: var(--text-2);
-}
-.meet-tile video {
-  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
-  transform: scaleX(-1);
+  position: absolute; top: 6px; right: 6px; font-size: 8.5px; font-weight: 700;
+  letter-spacing: .04em; text-transform: uppercase; padding: 2px 5px;
+  border-radius: 5px; background: color-mix(in srgb, var(--bg) 85%, transparent);
+  border: 1px solid var(--border); color: var(--text-2); z-index: 2;
 }
 .cam-overlay {
-  position: absolute; left: 8px; bottom: 7px; z-index: 2;
-  background: rgba(5,5,7,.72); color: #fff; font-size: 10.5px; font-weight: 600;
-  padding: 2px 7px; border-radius: 6px; backdrop-filter: blur(6px);
+  position: absolute; left: 10px; bottom: 9px; z-index: 2;
+  background: rgba(5,5,7,.75); color: #fff; font-size: 11px; font-weight: 600;
+  padding: 3px 8px; border-radius: 6px; backdrop-filter: blur(6px);
+}
+
+.subtitle-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 9px 12px; border-radius: 10px; border: 1px solid var(--border);
+  background: var(--surface-2); margin-top: 10px;
+}
+.subtitle-text {
+  font-size: 12.5px; color: var(--text-2); flex: 1; min-width: 0;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
 
 .meet-dock {
   display: flex; align-items: center; justify-content: center; gap: 10px;
-  padding: 10px 0 4px;
+  padding: 12px 0 4px;
 }
 .dock-btn {
   width: 44px; height: 44px; border-radius: 50%; padding: 0;
@@ -283,8 +321,8 @@ main { max-width: 960px; margin: 0 auto; padding: 14px; }
 .dock-btn.end { background: var(--red); color: #fff; border-color: var(--red); }
 
 .chat-feed {
-  max-height: 290px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px;
-  padding: 8px 0;
+  max-height: 54vh; overflow-y: auto; display: flex; flex-direction: column; gap: 8px;
+  padding: 6px 0;
 }
 .msg {
   padding: 10px 12px; border-radius: 12px; font-size: 13px; line-height: 1.5;
@@ -302,6 +340,19 @@ main { max-width: 960px; margin: 0 auto; padding: 14px; }
   margin: 6px 0; font-size: 11px; overflow-x: auto; max-height: 130px;
   background: var(--bg); color: var(--text); padding: 8px; border-radius: 8px;
 }
+
+/* Engine Drawers */
+details.drawer { padding: 0; overflow: hidden; }
+details.drawer > summary {
+  list-style: none; cursor: pointer; padding: 14px;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  font-size: 13px; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; color: var(--text);
+}
+details.drawer > summary::-webkit-details-marker { display: none; }
+details.drawer > summary .chev { transition: transform .2s ease; color: var(--text-3); }
+details.drawer[open] > summary { border-bottom: 1px solid var(--border); }
+details.drawer[open] > summary .chev { transform: rotate(180deg); }
+.drawer-body { padding: 14px; }
 
 /* Bottom Navigation */
 nav.bottom-nav {
@@ -397,9 +448,9 @@ nav.bottom-nav {
       <circle cx="256" cy="256" r="34" fill="currentColor"/>
       <circle cx="386" cy="176" r="14" fill="currentColor"/>
     </svg>
-    <div>
+    <div style="min-width:0">
       <div class="brand-title">AIRA Studio</div>
-      <span class="brand-sub">Autonomous Media OS</span>
+      <span class="brand-sub">Autonomous Media OS · v3.0</span>
     </div>
   </div>
   <div class="header-actions">
@@ -429,6 +480,7 @@ nav.bottom-nav {
       <button class="pri sm" onclick="installPWA()">Install App</button>
     </div>
   </div>
+
   <!-- TAB 1: STUDIO OVERVIEW & 18-CHANNEL NETWORK -->
   <section id="tab-studio" class="tab-view active">
     <div class="kpi-grid">
@@ -479,8 +531,19 @@ nav.bottom-nav {
     <div id="brandList"></div>
   </section>
 
-  <!-- TAB 2: LIBRARY (VIDEOS, TITLES & CAPTIONS) -->
+  <!-- TAB 2: LIBRARY (LIVE PIPELINE STATUS + VIDEOS) -->
   <section id="tab-library" class="tab-view">
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          Live Pipeline Status
+        </h2>
+        <button class="sm ghost" onclick="fetchPipelineRuns()">Check Status</button>
+      </div>
+      <div id="pipelineList"><div class="mute">Connect repo to view live GitHub Actions rendering progress.</div></div>
+    </div>
+
     <div class="card">
       <div class="card-head">
         <h2 class="card-title">
@@ -503,7 +566,7 @@ nav.bottom-nav {
     <div id="libraryList"></div>
   </section>
 
-  <!-- TAB 3: LIVE VIDEO-CALL BOARDROOM (AIRA CHIEF OF STAFF + 3 AGENTS) -->
+  <!-- TAB 3: LIVE VIDEO-CALL BOARDROOM (CEO HIERARCHY) -->
   <section id="tab-boardroom" class="tab-view">
     <div class="meet-stage">
       <div class="card-head" style="margin-bottom:8px">
@@ -514,10 +577,22 @@ nav.bottom-nav {
         <span class="pill ok" id="meetLivePill">LIVE SYNC</span>
       </div>
 
-      <!-- AIRA CHIEF OF STAFF LEAD TILE -->
-      <div class="meet-lead" id="tile-aira" onclick="setMeetTarget('aira')">
+      <!-- 1. TOP HERO TILE: FOUNDER & CEO -->
+      <div class="ceo-hero" id="tile-ceo" onclick="toggleCamera()">
+        <span class="tile-badge" id="st-ceo">CAM OFF</span>
+        <video id="ceoCam" autoplay playsinline muted style="display:none"></video>
+        <div class="ceo-badge-avatar" id="ceoAvatar">CEO</div>
+        <div style="flex:1;min-width:0" id="ceoInfoBlock">
+          <div style="font-size:15.5px;font-weight:700" id="ceoName">Arpit · Founder &amp; CEO</div>
+          <div class="mute" id="ceoRole">Tap anywhere on this stage to turn on front camera</div>
+        </div>
+        <span class="cam-overlay" id="camOverlay" style="display:none">Arpit · Founder &amp; CEO</span>
+      </div>
+
+      <!-- 2. SECOND ROW: AIRA CHIEF OF STAFF -->
+      <div class="meet-lead selected" id="tile-aira" onclick="setMeetTarget('aira')">
         <div class="aira-orb-wrap">
-          <svg style="width:36px;height:36px" viewBox="0 0 512 512">
+          <svg style="width:30px;height:30px" viewBox="0 0 512 512">
             <g fill="none" stroke="currentColor" stroke-linecap="round">
               <circle cx="256" cy="256" r="142" stroke-width="18" opacity="0.28"/>
               <ellipse cx="256" cy="256" rx="164" ry="72" transform="rotate(-32 256 256)" stroke-width="22"/>
@@ -528,53 +603,45 @@ nav.bottom-nav {
           </svg>
         </div>
         <div style="flex:1;min-width:0">
-          <div style="font-size:15px;font-weight:700">AIRA · Chief of Staff</div>
-          <div class="mute">Founder's Right Hand · Overseeing all 3 agents &amp; 18 channels</div>
-          <div class="row" style="margin-top:6px">
+          <div style="font-size:14.5px;font-weight:700">AIRA · Chief of Staff</div>
+          <div class="mute">Founder's Right Hand · Overseeing all 3 agents</div>
+          <div class="row" style="margin-top:5px">
             <span class="pill ok" id="st-aira">ONLINE</span>
-            <span class="pill" id="meetScopeLabel">Mode: 1-on-1 with AIRA</span>
+            <span class="pill" id="meetScopeLabel">1-on-1 · AIRA</span>
           </div>
         </div>
       </div>
 
-      <!-- 2x2 PARTICIPANT GRID -->
-      <div class="meet-grid">
+      <!-- 3. BOTTOM 3-COLUMN ROW: EXECUTION AGENTS -->
+      <div class="meet-grid-3">
         <div class="meet-tile" id="tile-a1" onclick="setMeetTarget('agent1')">
           <span class="tile-badge" id="st-a1">READY</span>
-          <div class="tile-avatar">A1</div>
-          <div class="tile-name">Agent 1</div>
-          <div class="tile-role">Creative Director</div>
+          <div class="tile-avatar-wrap"><img id="img-a1" src="avatars/kael.jpg" alt="Kael"></div>
+          <div class="tile-name" id="name-a1">Kael</div>
+          <div class="tile-role" id="role-a1">Creative Director</div>
         </div>
         <div class="meet-tile" id="tile-a2" onclick="setMeetTarget('agent2')">
           <span class="tile-badge" id="st-a2">READY</span>
-          <div class="tile-avatar">A2</div>
-          <div class="tile-name">Agent 2</div>
-          <div class="tile-role">Growth Analyst</div>
+          <div class="tile-avatar-wrap"><img id="img-a2" src="avatars/soren.jpg" alt="Soren"></div>
+          <div class="tile-name" id="name-a2">Soren</div>
+          <div class="tile-role" id="role-a2">Growth Analyst</div>
         </div>
         <div class="meet-tile" id="tile-a3" onclick="setMeetTarget('agent3')">
           <span class="tile-badge" id="st-a3">READY</span>
-          <div class="tile-avatar">A3</div>
-          <div class="tile-name">Agent 3</div>
-          <div class="tile-role">Systems Watchdog</div>
-        </div>
-        <div class="meet-tile" id="tile-ceo" onclick="toggleCamera()">
-          <span class="tile-badge" id="st-ceo">CAM OFF</span>
-          <video id="ceoCam" autoplay playsinline muted style="display:none"></video>
-          <div class="tile-avatar" id="ceoAvatar">CEO</div>
-          <div class="tile-name" id="ceoName">Arpit</div>
-          <div class="tile-role" id="ceoRole">Founder · Tap for Cam</div>
-          <span class="cam-overlay" id="camOverlay" style="display:none">Arpit · Founder</span>
+          <div class="tile-avatar-wrap"><img id="img-a3" src="avatars/orion.jpg" alt="Orion"></div>
+          <div class="tile-name" id="name-a3">Orion</div>
+          <div class="tile-role" id="role-a3">Systems Watchdog</div>
         </div>
       </div>
 
       <!-- SCOPE SELECTOR -->
       <div class="row" style="margin-top:10px;justify-content:center">
         <div class="seg" id="meetSeg">
-          <button class="active" data-t="aira" onclick="setMeetTarget('aira')">AIRA (1-on-1)</button>
-          <button data-t="all" onclick="setMeetTarget('all')">Full Boardroom</button>
-          <button data-t="agent1" onclick="setMeetTarget('agent1')">Agent 1</button>
-          <button data-t="agent2" onclick="setMeetTarget('agent2')">Agent 2</button>
-          <button data-t="agent3" onclick="setMeetTarget('agent3')">Agent 3</button>
+          <button class="active" data-t="aira" onclick="setMeetTarget('aira')">AIRA</button>
+          <button data-t="all" onclick="setMeetTarget('all')">Boardroom</button>
+          <button data-t="agent1" id="seg-a1" onclick="setMeetTarget('agent1')">Kael</button>
+          <button data-t="agent2" id="seg-a2" onclick="setMeetTarget('agent2')">Soren</button>
+          <button data-t="agent3" id="seg-a3" onclick="setMeetTarget('agent3')">Orion</button>
         </div>
       </div>
 
@@ -589,89 +656,129 @@ nav.bottom-nav {
         <button class="dock-btn on" id="spkBtn" onclick="toggleSpeaker()" title="Toggle Voice Playback">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
         </button>
-        <button class="dock-btn end" onclick="endBoardroomCall()" title="End Call & Clear Speech">
+        <button class="dock-btn end" onclick="endBoardroomCall()" title="End Call & Stop Audio">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.68 13.31a16 16 0 0 0 3.41 2.6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7 2 2 0 0 1 1.72 2v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.42 19.42 0 0 1-3.33-2.67m-2.67-3.34a19.79 19.79 0 0 1-3.07-8.63A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91"/></svg>
         </button>
       </div>
-    </div>
 
-    <!-- LIVE TRANSCRIPT & ORDERS -->
-    <div class="card">
-      <div class="card-head">
-        <h2 class="card-title">Live Meeting Transcript</h2>
-        <button class="sm ghost" onclick="clearBoardroom()">Clear</button>
+      <!-- 1-LINE LIVE SUBTITLE BAR + TRANSCRIPT DRAWER TRIGGER -->
+      <div class="subtitle-bar">
+        <div class="subtitle-text" id="liveSubtitle">AIRA: Studio online hai Arpit. Koi order ho toh mic dabao ya likho.</div>
+        <button class="sm ghost" onclick="openModal('transcriptModal')">Transcript</button>
       </div>
-      <div class="chat-feed" id="chatFeed">
-        <div class="msg">
-          <div class="msg-sender">AIRA · Chief of Staff</div>
-          Studio online hai Arpit. Pucho: "Aaj network ka kya status hai?", "Kaunsa agent fail hua?", ya "Brand 1 par Kota suspense hooks tight karo". Main sab agents monitor kar rahi hoon.
-        </div>
-      </div>
-      <div class="row" style="margin-top:8px;flex-wrap:nowrap">
+
+      <div class="row" style="margin-top:10px;flex-wrap:nowrap">
         <input id="chatInput" placeholder="Give executive order or ask AIRA..." onkeydown="if(event.key==='Enter')sendBoardroom()">
         <button class="pri" onclick="sendBoardroom()">Send</button>
       </div>
     </div>
   </section>
 
-  <!-- TAB 4: ENGINE, WATCHDOG, ALERTS & SECURITY VAULT -->
+  <!-- TAB 4: ENGINE (4 CLEAN COLLAPSIBLE DRAWERS) -->
   <section id="tab-engine" class="tab-view">
-    <div class="card">
-      <div class="card-head">
-        <h2 class="card-title">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-          AI Engine Configuration
-        </h2>
+    <details class="card drawer" open>
+      <summary>
+        <span>AI Engine &amp; Models</span>
+        <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </summary>
+      <div class="drawer-body">
+        <div class="grid2">
+          <div><label class="field-lbl">Primary Gemini Model</label><input id="gModel" value="gemini-3.5-flash-lite"></div>
+          <div><label class="field-lbl">Fallback Models (CSV)</label><input id="gFallbackModels" value="gemini-3.8-flash"></div>
+        </div>
+        <label class="field-lbl">Image Fallback Order</label>
+        <input id="gFallback" value="cloudflare, huggingface, pollinations">
+        <div class="grid2">
+          <div><label class="field-lbl">Publish Jitter (mins)</label><input id="gJitter" type="number" value="14"></div>
+          <div><label class="field-lbl">BGM Volume (0.05–0.30)</label><input id="gBgm" type="number" step="0.01" value="0.14"></div>
+        </div>
+        <div class="grid2">
+          <div><label class="field-lbl">Stuck Views Threshold</label><input id="gStuckThr" type="number" value="500"></div>
+          <div><label class="field-lbl">Stuck Streak (Reels)</label><input id="gStuckStr" type="number" value="5"></div>
+        </div>
+        <button class="pri" style="width:100%;margin-top:12px" onclick="saveGlobalSettings()">Save Engine Config to GitHub</button>
       </div>
-      <div class="grid2">
-        <div><label class="field-lbl">Primary Gemini Model</label><input id="gModel" value="gemini-3.5-flash-lite"></div>
-        <div><label class="field-lbl">Fallback Models (CSV)</label><input id="gFallbackModels" value="gemini-3.8-flash"></div>
-      </div>
-      <label class="field-lbl">Image Fallback Order</label>
-      <input id="gFallback" value="cloudflare, huggingface, pollinations">
-      <div class="grid2">
-        <div><label class="field-lbl">Publish Jitter (mins)</label><input id="gJitter" type="number" value="14"></div>
-        <div><label class="field-lbl">BGM Volume (0.05–0.30)</label><input id="gBgm" type="number" step="0.01" value="0.14"></div>
-      </div>
-      <div class="grid2">
-        <div><label class="field-lbl">Stuck Views Threshold</label><input id="gStuckThr" type="number" value="500"></div>
-        <div><label class="field-lbl">Stuck Streak (Reels)</label><input id="gStuckStr" type="number" value="5"></div>
-      </div>
-      <button class="pri" style="width:100%;margin-top:12px" onclick="saveGlobalSettings()">Save Engine Config to GitHub</button>
-    </div>
+    </details>
 
-    <div class="card">
-      <div class="card-head">
-        <h2 class="card-title">Viral Psychology Rulebook (psychology.md)</h2>
+    <details class="card drawer">
+      <summary>
+        <span>Team &amp; Boardroom Identity</span>
+        <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </summary>
+      <div class="drawer-body">
+        <p class="mute" style="margin:0 0 8px">Rename agents, switch Gemini voices, or upload custom local portraits anytime.</p>
+        <div class="grid2">
+          <div><label class="field-lbl">Founder Name</label><input id="tFounder" value="Arpit"></div>
+          <div><label class="field-lbl">AIRA Voice</label>
+            <select id="tAiraVoice"><option value="Aoede">Aoede (AIRA Default)</option><option value="Kore">Kore</option><option value="Leda">Leda</option><option value="Zephyr">Zephyr</option></select>
+          </div>
+        </div>
+        <div class="grid2">
+          <div><label class="field-lbl">Agent 1 Name</label><input id="tA1Name" value="Kael"></div>
+          <div><label class="field-lbl">Agent 1 Voice</label>
+            <select id="tA1Voice"><option value="Puck">Puck (Energetic)</option><option value="Charon">Charon</option><option value="Orus">Orus</option><option value="Kore">Kore (Female)</option><option value="Aoede">Aoede (Female)</option></select>
+          </div>
+        </div>
+        <div class="grid2">
+          <div><label class="field-lbl">Agent 2 Name</label><input id="tA2Name" value="Soren"></div>
+          <div><label class="field-lbl">Agent 2 Voice</label>
+            <select id="tA2Voice"><option value="Charon">Charon (Deep Strategist)</option><option value="Puck">Puck</option><option value="Orus">Orus</option><option value="Kore">Kore (Female)</option><option value="Leda">Leda (Female)</option></select>
+          </div>
+        </div>
+        <div class="grid2">
+          <div><label class="field-lbl">Agent 3 Name</label><input id="tA3Name" value="Orion"></div>
+          <div><label class="field-lbl">Agent 3 Voice</label>
+            <select id="tA3Voice"><option value="Orus">Orus (Authoritative)</option><option value="Charon">Charon</option><option value="Puck">Puck</option><option value="Kore">Kore (Female)</option><option value="Zephyr">Zephyr (Female)</option></select>
+          </div>
+        </div>
+        <label class="field-lbl">Optional Local Custom Photos (Stored on Device Only)</label>
+        <div class="row">
+          <label class="sm pill" style="cursor:pointer">A1 Photo<input type="file" accept="image/*" style="display:none" onchange="uploadLocalAvatar('agent1',this)"></label>
+          <label class="sm pill" style="cursor:pointer">A2 Photo<input type="file" accept="image/*" style="display:none" onchange="uploadLocalAvatar('agent2',this)"></label>
+          <label class="sm pill" style="cursor:pointer">A3 Photo<input type="file" accept="image/*" style="display:none" onchange="uploadLocalAvatar('agent3',this)"></label>
+          <button class="sm ghost" onclick="resetLocalAvatars()">Reset Portraits</button>
+        </div>
+        <button class="pri" style="width:100%;margin-top:12px" onclick="saveTeamSettings()">Save Team Identity to GitHub</button>
       </div>
-      <textarea id="psychEditor" style="min-height:170px"></textarea>
-      <button style="width:100%;margin-top:10px" onclick="savePsychology()">Save Psychology Rules</button>
-    </div>
+    </details>
 
-    <div class="card">
-      <div class="card-head">
-        <h2 class="card-title">Proactive Alerts &amp; Watchdog</h2>
-        <span class="pill" id="alertStatusPill">—</span>
+    <details class="card drawer">
+      <summary>
+        <span>Viral Psychology Rulebook (psychology.md)</span>
+        <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </summary>
+      <div class="drawer-body">
+        <textarea id="psychEditor" style="min-height:190px"></textarea>
+        <button class="pri" style="width:100%;margin-top:10px" onclick="savePsychology()">Save Psychology Rules</button>
       </div>
-      <div id="watchdogReport" class="mute" style="margin-bottom:10px">Sync repo to load Watchdog diagnostics.</div>
-      <div id="insightsReport" class="mute" style="margin-bottom:12px"></div>
-      <div class="row">
-        <button class="sm pri" onclick="triggerWorkflow('watchdog.yml',{test_alert:'true'})">Send Test Alert (Telegram / Email)</button>
-        <button class="sm" onclick="triggerWorkflow('analyst.yml',{mode:'weekly'})">Run Weekly Strategy</button>
-      </div>
-    </div>
+    </details>
 
-    <div class="card">
-      <div class="card-head">
-        <h2 class="card-title">Security Vault &amp; Passcode</h2>
+    <details class="card drawer">
+      <summary>
+        <span>Watchdog, Reports &amp; Security Vault</span>
+        <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </summary>
+      <div class="drawer-body">
+        <div class="row between" style="margin-bottom:8px">
+          <strong style="font-size:12px">PROACTIVE ALERTS</strong>
+          <span class="pill" id="alertStatusPill">—</span>
+        </div>
+        <div id="watchdogReport" class="mute" style="margin-bottom:8px">Sync repo to load Watchdog diagnostics.</div>
+        <div id="insightsReport" class="mute" style="margin-bottom:12px"></div>
+        <div class="row" style="margin-bottom:14px">
+          <button class="sm pri" onclick="triggerWorkflow('watchdog.yml',{test_alert:'true'})">Send Test Alert</button>
+          <button class="sm" onclick="triggerWorkflow('analyst.yml',{mode:'weekly'})">Run Weekly CEO Report</button>
+        </div>
+        <div style="border-top:1px solid var(--border);padding-top:12px">
+          <strong style="font-size:12px;display:block;margin-bottom:6px">SECURITY VAULT &amp; PASSCODE</strong>
+          <div class="row">
+            <button class="sm pri" onclick="openPinSetup()">Set / Change PIN</button>
+            <button class="sm ghost" onclick="removePasscode()">Disable PIN</button>
+            <button class="sm" onclick="openModal('connectModal')">Edit API Keys</button>
+          </div>
+        </div>
       </div>
-      <p class="mute" style="margin:0 0 10px">Lock AIRA Studio OS on this device with a 4–6 digit PIN (SHA-256 hashed locally).</p>
-      <div class="row">
-        <button class="sm pri" onclick="openPinSetup()">Set / Change Passcode</button>
-        <button class="sm ghost" onclick="removePasscode()">Disable Passcode</button>
-        <button class="sm" onclick="openModal('connectModal')">Edit API Keys</button>
-      </div>
-    </div>
+    </details>
   </section>
 </main>
 
@@ -695,6 +802,25 @@ nav.bottom-nav {
   </button>
 </nav>
 
+<!-- TRANSCRIPT SLIDE-UP DRAWER MODAL -->
+<div id="transcriptModal" class="modal" onclick="if(event.target===this)closeModal('transcriptModal')">
+  <div class="sheet">
+    <div class="card-head">
+      <h2 class="card-title">Live Meeting Transcript</h2>
+      <div class="row">
+        <button class="sm ghost" onclick="clearBoardroom()">Clear</button>
+        <button class="sm ghost" onclick="closeModal('transcriptModal')">Close</button>
+      </div>
+    </div>
+    <div class="chat-feed" id="chatFeed">
+      <div class="msg">
+        <div class="msg-sender">AIRA · Chief of Staff</div>
+        Studio online hai Arpit. Pucho: "Aaj network ka kya status hai?", "Kaunsa agent fail hua?", ya "Brand 1 par Kota suspense hooks tight karo".
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- CONNECT MODAL -->
 <div id="connectModal" class="modal" onclick="if(event.target===this)closeModal('connectModal')">
   <div class="sheet">
@@ -706,7 +832,7 @@ nav.bottom-nav {
     <input id="cBranch" value="main">
     <label class="field-lbl">GitHub Token (Classic repo+workflow OR Fine-grained Contents+Actions R/W)</label>
     <input id="cGhPat" type="password" placeholder="ghp_... or github_pat_...">
-    <label class="field-lbl">Gemini API Key (for AIRA Chief of Staff &amp; Boardroom)</label>
+    <label class="field-lbl">Gemini API Key (for AIRA Chief of Staff &amp; Native Voice)</label>
     <input id="cGemini" type="password" placeholder="AQ.Ab8... or AIza...">
     <button class="pri" style="width:100%;margin-top:14px" onclick="saveCreds()">Save &amp; Sync Studio</button>
   </div>
@@ -773,7 +899,7 @@ nav.bottom-nav {
     <div class="card-head"><h2 class="card-title" id="ideaTitle">Drop Priority Idea</h2><button class="sm ghost" onclick="closeModal('ideaModal')">Close</button></div>
     <input type="hidden" id="ideaIdx">
     <label class="field-lbl">Real Incident / Custom Topic</label>
-    <textarea id="ideaText" placeholder="Write a sharp story seed — Agent 1 will turn it into a viral 2-speaker Reel next!"></textarea>
+    <textarea id="ideaText" placeholder="Write a sharp story seed — Kael will turn it into a viral 2-speaker Reel next!"></textarea>
     <div class="row" style="margin-top:12px">
       <button class="pri" style="flex:1" onclick="submitIdea(false)">Add to Queue</button>
       <button style="flex:1" onclick="submitIdea(true)">Queue &amp; Generate Now</button>
@@ -796,6 +922,14 @@ nav.bottom-nav {
 <div id="toast"></div>
 
 <script>
+const DEFAULT_TEAM = {
+  founder_name: 'Arpit',
+  aira: { name: 'AIRA', role: 'Chief of Staff', voice: 'Aoede' },
+  agent1: { name: 'Kael', role: 'Creative Director', voice: 'Puck', avatar: 'avatars/kael.jpg' },
+  agent2: { name: 'Soren', role: 'Growth Analyst', voice: 'Charon', avatar: 'avatars/soren.jpg' },
+  agent3: { name: 'Orion', role: 'Systems Watchdog', voice: 'Orus', avatar: 'avatars/orion.jpg' },
+};
+
 const S = {
   repo: localStorage.getItem('rs_repo') || '',
   branch: localStorage.getItem('rs_branch') || 'main',
@@ -814,10 +948,24 @@ const S = {
   libFilter: 'all',
   deferredInstall: null,
   pinBuffer: '',
-  pinMode: 'unlock', // unlock | set1 | set2
+  pinMode: 'unlock',
   pinFirst: '',
   playerBlobUrl: null,
+  currentAudio: null,
+  pollTimer: null,
+  wasRunning: false,
 };
+
+function getTeam() {
+  const t = S.config?.team || {};
+  return {
+    founder_name: t.founder_name || DEFAULT_TEAM.founder_name,
+    aira: { ...DEFAULT_TEAM.aira, ...(t.aira || {}) },
+    agent1: { ...DEFAULT_TEAM.agent1, ...(t.agent1 || {}) },
+    agent2: { ...DEFAULT_TEAM.agent2, ...(t.agent2 || {}) },
+    agent3: { ...DEFAULT_TEAM.agent3, ...(t.agent3 || {}) },
+  };
+}
 
 // Theme init
 function applyTheme(t) {
@@ -943,6 +1091,7 @@ function switchTab(name, btn) {
   document.getElementById('tab-' + name).classList.add('active');
   document.querySelectorAll('.nav-item').forEach((b) => b.classList.remove('active'));
   if (btn) btn.classList.add('active');
+  if (name === 'library' && S.repo && S.pat) fetchPipelineRuns();
 }
 
 // GitHub REST API
@@ -988,8 +1137,56 @@ async function triggerWorkflow(workflowFile, inputs) {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ ref: S.branch, inputs: inputs || {} }),
     });
-    toast(`Dispatched ${workflowFile.replace('.yml', '')}`);
+    toast(`Dispatched ${workflowFile.replace('.yml', '')} — tracking live in Library`);
+    setTimeout(fetchPipelineRuns, 2000);
   } catch (e) { toast(e.message); }
+}
+
+// Live GitHub Actions Pipeline Status Tracker
+async function fetchPipelineRuns() {
+  if (!S.repo || !S.pat) return;
+  const el = document.getElementById('pipelineList');
+  clearTimeout(S.pollTimer);
+  try {
+    const data = await ghFetch('/actions/runs?per_page=4');
+    const runs = data.workflow_runs || [];
+    if (!runs.length) {
+      el.innerHTML = '<div class="mute">No workflow runs recorded yet.</div>';
+      return;
+    }
+    const anyActive = runs.some((r) => r.status === 'queued' || r.status === 'in_progress');
+    if (S.wasRunning && !anyActive) {
+      syncAll();
+    }
+    S.wasRunning = anyActive;
+
+    el.innerHTML = runs.map((r) => {
+      const st = r.status;
+      const conc = r.conclusion;
+      let pillCls = 'warn', label = st.toUpperCase();
+      if (st === 'completed') {
+        pillCls = conc === 'success' ? 'ok' : 'err';
+        label = (conc || 'DONE').toUpperCase();
+      } else if (st === 'in_progress') {
+        pillCls = 'info';
+        label = 'RENDERING...';
+      }
+      const when = (r.updated_at || r.created_at || '').slice(5, 16).replace('T', ' ');
+      return `<div class="run-row">
+        <div style="min-width:0;flex:1">
+          <div style="font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(r.name)}</div>
+          <div class="mute" style="font-size:11px">${esc(when)} UTC · #${r.run_number}</div>
+        </div>
+        <span class="pill ${pillCls}">${label}</span>
+      </div>`;
+    }).join('');
+
+    if (anyActive) {
+      S.pollTimer = setTimeout(fetchPipelineRuns, 12000);
+    }
+  } catch (e) {
+    el.innerHTML = `<div class="mute">Status check unavailable: ${esc(e.message)}</div>`;
+  }
 }
 
 // Credentials & Full Sync
@@ -1029,6 +1226,7 @@ async function syncAll() {
     S.health = JSON.parse(hlt.text);
     dot.className = 'status-dot ok'; lbl.textContent = 'Live';
     renderAll();
+    fetchPipelineRuns();
     toast('Studio synced');
   } catch (e) {
     dot.className = 'status-dot err'; lbl.textContent = 'Error';
@@ -1041,7 +1239,23 @@ function renderAll() {
   renderKPIs();
   renderBrands();
   renderLibrary();
+  renderTeamUI();
   renderEngine();
+}
+
+function renderTeamUI() {
+  const t = getTeam();
+  document.getElementById('ceoName').textContent = `${t.founder_name} · Founder & CEO`;
+  document.getElementById('camOverlay').textContent = `${t.founder_name} · Founder & CEO`;
+  ['agent1', 'agent2', 'agent3'].forEach((k, idx) => {
+    const n = idx + 1;
+    const ag = t[k];
+    document.getElementById(`name-a${n}`).textContent = ag.name;
+    document.getElementById(`role-a${n}`).textContent = ag.role;
+    document.getElementById(`seg-a${n}`).textContent = ag.name;
+    const localImg = localStorage.getItem(`rs_avatar_${k}`);
+    document.getElementById(`img-a${n}`).src = localImg || ag.avatar || `avatars/${k}.jpg`;
+  });
 }
 
 function renderKPIs() {
@@ -1096,8 +1310,8 @@ function renderBrands() {
     const bCount = okReels.filter((r) => r.brand_id === b.id).length;
     const nextTopic = (b.custom_topic_queue && b.custom_topic_queue[0]) || (b.weekly_topics && b.weekly_topics[0]) || 'Auto topic';
     return `<div class="brand-card ${b.enabled ? '' : 'paused'}">
-      <div class="row between" style="align-items:flex-start">
-        <div>
+      <div class="row between" style="align-items:center;flex-wrap:nowrap;gap:10px">
+        <div style="flex:1;min-width:0">
           <h3 class="brand-name">${esc(b.name)}</h3>
           <div class="brand-meta">${esc(b.id)} · ${esc(b.language)} · ${esc(b.template)}</div>
         </div>
@@ -1112,7 +1326,7 @@ function renderBrands() {
         ${p.instagram ? '<span class="pill ok">IG Reels</span>' : '<span class="pill">IG Off</span>'}
         ${p.facebook ? '<span class="pill ok">FB Reels</span>' : '<span class="pill">FB Off</span>'}
         ${p.youtube ? '<span class="pill ok">YT Shorts</span>' : '<span class="pill">YT Off</span>'}
-        ${ins.recovery_mode ? '<span class="pill warn">24s Recovery Active</span>' : ''}
+        ${ins.recovery_mode ? '<span class="pill warn">24s Recovery</span>' : ''}
       </div>
       <div class="brand-stats">
         <div><div class="bs-v">${fmtNum(ins.total_views || 0)}</div><div class="bs-l">Views</div></div>
@@ -1130,7 +1344,6 @@ function renderBrands() {
     </div>`;
   }).join('');
 
-  // Populate Library brand filter
   const sel = document.getElementById('libBrandFilter');
   const cur = sel.value;
   sel.innerHTML = `<option value="all">All Brands</option>` + brands.map((b) => `<option value="${esc(b.id)}">${esc(b.name)}</option>`).join('');
@@ -1244,7 +1457,7 @@ async function submitIdea(runNow) {
   } catch (e) { toast(e.message); }
 }
 
-// Library Tab (Titles, Captions & In-App Video Player)
+// Library Tab
 function setLibFilter(f, btn) {
   S.libFilter = f;
   document.querySelectorAll('#libStatusSeg button').forEach((b) => b.classList.remove('active'));
@@ -1284,6 +1497,7 @@ function renderLibrary() {
       </div>
       ${r.hook ? `<div class="reel-hook"><strong>Hook:</strong> ${esc(r.hook)}</div>` : ''}
       ${!r.error ? `<div class="row" style="margin:8px 0">
+        ${r.quality_score ? `<span class="pill info">AIRA ${r.quality_score}/10</span>` : ''}
         ${vault.status === 'ok' ? '<span class="pill ok">Private Vault</span>' : ''}
         ${drive.status === 'ok' ? '<span class="pill info">Drive</span>' : ''}
         ${pub.instagram?.status === 'ok' ? '<span class="pill ok">IG Live</span>' : ''}
@@ -1377,7 +1591,7 @@ function closeVideoPlayer() {
   closeModal('playerModal');
 }
 
-// Engine & Watchdog Tab
+// Engine & Team Drawers
 function renderEngine() {
   const g = S.config?.global || {};
   document.getElementById('gModel').value = g.gemini_model || 'gemini-3.5-flash-lite';
@@ -1389,9 +1603,19 @@ function renderEngine() {
   document.getElementById('gStuckStr').value = g.stuck_views_streak ?? 5;
   document.getElementById('psychEditor').value = S.psych || '';
 
+  const t = getTeam();
+  document.getElementById('tFounder').value = t.founder_name;
+  document.getElementById('tAiraVoice').value = t.aira.voice;
+  document.getElementById('tA1Name').value = t.agent1.name;
+  document.getElementById('tA1Voice').value = t.agent1.voice;
+  document.getElementById('tA2Name').value = t.agent2.name;
+  document.getElementById('tA2Voice').value = t.agent2.voice;
+  document.getElementById('tA3Name').value = t.agent3.name;
+  document.getElementById('tA3Voice').value = t.agent3.voice;
+
   const ch = S.health?.alert_channels || {};
   const pill = document.getElementById('alertStatusPill');
-  pill.textContent = (ch.telegram_configured || ch.email_configured) ? 'ALERTS ACTIVE' : 'SETUP TELEGRAM / EMAIL';
+  pill.textContent = (ch.telegram_configured || ch.email_configured) ? 'ALERTS ACTIVE' : 'SETUP TELEGRAM';
   pill.className = 'pill ' + ((ch.telegram_configured || ch.email_configured) ? 'ok' : 'warn');
 
   const alerts = S.health?.alerts || [];
@@ -1402,7 +1626,7 @@ function renderEngine() {
   const seeds = (S.insights?.trending_seeds || []).slice(0, 4);
   document.getElementById('insightsReport').innerHTML = seeds.length
     ? `<strong>Trending Seeds:</strong> ` + seeds.map((s) => `${esc(s.source)}: ${esc(s.title.slice(0, 50))}`).join(' · ')
-    : 'Run Agent 2 (Weekly Strategy) to pull live Reddit & YouTube competitor trends.';
+    : `Run ${t.agent2.name} (Weekly CEO Report) to pull live Reddit & YouTube competitor trends.`;
 }
 
 async function saveGlobalSettings() {
@@ -1418,6 +1642,41 @@ async function saveGlobalSettings() {
     S.configSha = await writeRepoFile('studio-config.json', JSON.stringify(S.config, null, 2) + '\n', S.configSha, 'chore(studio): update engine config');
     toast('Engine config saved');
   } catch (e) { toast(e.message); }
+}
+
+async function saveTeamSettings() {
+  if (!S.config) return toast('Sync repo first');
+  const cur = getTeam();
+  S.config.team = {
+    founder_name: document.getElementById('tFounder').value.trim() || 'Arpit',
+    aira: { ...cur.aira, voice: document.getElementById('tAiraVoice').value },
+    agent1: { ...cur.agent1, name: document.getElementById('tA1Name').value.trim() || 'Kael', voice: document.getElementById('tA1Voice').value },
+    agent2: { ...cur.agent2, name: document.getElementById('tA2Name').value.trim() || 'Soren', voice: document.getElementById('tA2Voice').value },
+    agent3: { ...cur.agent3, name: document.getElementById('tA3Name').value.trim() || 'Orion', voice: document.getElementById('tA3Voice').value },
+  };
+  try {
+    S.configSha = await writeRepoFile('studio-config.json', JSON.stringify(S.config, null, 2) + '\n', S.configSha, 'chore(studio): update team identity');
+    renderTeamUI();
+    toast('Team identity updated');
+  } catch (e) { toast(e.message); }
+}
+
+function uploadLocalAvatar(agentKey, input) {
+  const f = input.files && input.files[0];
+  if (!f) return;
+  const r = new FileReader();
+  r.onload = () => {
+    localStorage.setItem(`rs_avatar_${agentKey}`, r.result);
+    renderTeamUI();
+    toast('Local portrait updated');
+  };
+  r.readAsDataURL(f);
+}
+
+function resetLocalAvatars() {
+  ['agent1', 'agent2', 'agent3'].forEach((k) => localStorage.removeItem(`rs_avatar_${k}`));
+  renderTeamUI();
+  toast('Default studio portraits restored');
 }
 
 async function savePsychology() {
@@ -1439,19 +1698,20 @@ async function openInAiraBridge() {
 }
 
 // ==========================================
-// EXECUTIVE VIDEO-CALL BOARDROOM (AIRA + 3 AGENTS)
+// EXECUTIVE VIDEO-CALL BOARDROOM v3.0
 // ==========================================
 function setMeetTarget(t) {
   S.meetTarget = t;
+  const team = getTeam();
   document.querySelectorAll('#meetSeg button').forEach((b) => b.classList.toggle('active', b.dataset.t === t));
   const labels = {
-    aira: '1-on-1 with AIRA',
+    aira: '1-on-1 · AIRA',
     all: 'Full Boardroom (All 4)',
-    agent1: '1-on-1 · Agent 1',
-    agent2: '1-on-1 · Agent 2',
-    agent3: '1-on-1 · Agent 3',
+    agent1: `1-on-1 · ${team.agent1.name}`,
+    agent2: `1-on-1 · ${team.agent2.name}`,
+    agent3: `1-on-1 · ${team.agent3.name}`,
   };
-  document.getElementById('meetScopeLabel').textContent = 'Mode: ' + labels[t];
+  document.getElementById('meetScopeLabel').textContent = labels[t];
   ['tile-aira', 'tile-a1', 'tile-a2', 'tile-a3'].forEach((id) => document.getElementById(id).classList.remove('selected'));
   if (t === 'aira') document.getElementById('tile-aira').classList.add('selected');
   if (t === 'agent1') document.getElementById('tile-a1').classList.add('selected');
@@ -1482,8 +1742,7 @@ async function toggleCamera() {
     S.camStream = null;
     vid.srcObject = null; vid.style.display = 'none';
     document.getElementById('ceoAvatar').style.display = 'flex';
-    document.getElementById('ceoName').style.display = 'block';
-    document.getElementById('ceoRole').style.display = 'block';
+    document.getElementById('ceoInfoBlock').style.display = 'block';
     document.getElementById('camOverlay').style.display = 'none';
     document.getElementById('st-ceo').textContent = 'CAM OFF';
     btn.classList.remove('on');
@@ -1494,32 +1753,41 @@ async function toggleCamera() {
     vid.srcObject = S.camStream;
     vid.style.display = 'block';
     document.getElementById('ceoAvatar').style.display = 'none';
-    document.getElementById('ceoName').style.display = 'none';
-    document.getElementById('ceoRole').style.display = 'none';
+    document.getElementById('ceoInfoBlock').style.display = 'none';
     document.getElementById('camOverlay').style.display = 'block';
     document.getElementById('st-ceo').textContent = 'LIVE CAM';
     btn.classList.add('on');
   } catch {
-    toast('Camera permission denied — using Founder avatar');
+    toast('Camera permission denied — using Founder badge');
   }
+}
+
+function stopCurrentAudio() {
+  if (S.currentAudio) {
+    S.currentAudio.pause();
+    S.currentAudio = null;
+  }
+  if (window.speechSynthesis) speechSynthesis.cancel();
 }
 
 function toggleSpeaker() {
   S.speakerOn = !S.speakerOn;
   document.getElementById('spkBtn').classList.toggle('on', S.speakerOn);
-  if (!S.speakerOn && window.speechSynthesis) speechSynthesis.cancel();
-  toast(S.speakerOn ? 'Boardroom voice ON' : 'Boardroom voice muted');
+  if (!S.speakerOn) stopCurrentAudio();
+  toast(S.speakerOn ? 'Gemini Native Voice ON' : 'Boardroom voice muted');
 }
 
 function endBoardroomCall() {
-  if (window.speechSynthesis) speechSynthesis.cancel();
+  stopCurrentAudio();
   if (S.camStream) toggleCamera();
   setSpeakingTile('', false);
   toast('Boardroom call ended');
 }
 
 function clearBoardroom() {
-  document.getElementById('chatFeed').innerHTML = `<div class="msg"><div class="msg-sender">AIRA · Chief of Staff</div>Meeting reset. Ready for your next executive order, Arpit.</div>`;
+  const t = getTeam();
+  document.getElementById('chatFeed').innerHTML = `<div class="msg"><div class="msg-sender">AIRA · Chief of Staff</div>Meeting reset. Ready for your next executive order, ${esc(t.founder_name)}.</div>`;
+  document.getElementById('liveSubtitle').textContent = `AIRA: Ready for your next executive order, ${t.founder_name}.`;
 }
 
 function startVoiceInput() {
@@ -1539,14 +1807,77 @@ function startVoiceInput() {
   rec.start();
 }
 
-function speakLine(text, who) {
-  if (!S.speakerOn || !window.speechSynthesis) return;
-  speechSynthesis.cancel();
-  const clean = text.replace(/<config_patch>[\s\S]*?<\/config_patch>/g, '').replace(/[*#`]/g, '').slice(0, 420);
+function pcm24kToWavBlob(base64Pcm) {
+  const bin = atob(base64Pcm);
+  const pcmLen = bin.length;
+  const buf = new ArrayBuffer(44 + pcmLen);
+  const view = new DataView(buf);
+  const writeStr = (off, s) => { for (let i = 0; i < s.length; i++) view.setUint8(off + i, s.charCodeAt(i)); };
+  writeStr(0, 'RIFF');
+  view.setUint32(4, 36 + pcmLen, true);
+  writeStr(8, 'WAVE');
+  writeStr(12, 'fmt ');
+  view.setUint32(16, 16, true);
+  view.setUint16(20, 1, true);
+  view.setUint16(22, 1, true);
+  view.setUint32(24, 24000, true);
+  view.setUint32(28, 48000, true);
+  view.setUint16(32, 2, true);
+  view.setUint16(34, 16, true);
+  writeStr(36, 'data');
+  view.setUint32(40, pcmLen, true);
+  const out = new Uint8Array(buf, 44);
+  for (let i = 0; i < pcmLen; i++) out[i] = bin.charCodeAt(i);
+  return new Blob([buf], { type: 'audio/wav' });
+}
+
+async function speakLine(text, who) {
+  if (!S.speakerOn) { setSpeakingTile(who, false); return; }
+  stopCurrentAudio();
+  const clean = text.replace(/<config_patch>[\s\S]*?<\/config_patch>/g, '').replace(/[*#`]/g, '').trim().slice(0, 380);
+  if (!clean) { setSpeakingTile(who, false); return; }
+
+  const t = getTeam();
+  const voiceMap = { aira: t.aira.voice, agent1: t.agent1.voice, agent2: t.agent2.voice, agent3: t.agent3.voice };
+  const voiceName = voiceMap[who] || 'Aoede';
+
+  if (S.gemini) {
+    try {
+      setSpeakingTile(who, true);
+      const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent', {
+        method: 'POST',
+        headers: { 'x-goog-api-key': S.gemini, 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: `Speak warmly, naturally, and concisely in Indian English/Hinglish executive tone (only speak the line, no intro): ${clean}` }] }],
+          generationConfig: {
+            responseModalities: ['AUDIO'],
+            speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName } } },
+          },
+        }),
+      });
+      if (r.ok) {
+        const data = await r.json();
+        const parts = data.candidates?.[0]?.content?.parts || [];
+        const audioPart = parts.find((p) => p.inlineData?.data);
+        if (audioPart) {
+          const wavBlob = pcm24kToWavBlob(audioPart.inlineData.data);
+          const url = URL.createObjectURL(wavBlob);
+          const audio = new Audio(url);
+          S.currentAudio = audio;
+          audio.onended = () => { setSpeakingTile(who, false); URL.revokeObjectURL(url); };
+          audio.onerror = () => { setSpeakingTile(who, false); URL.revokeObjectURL(url); };
+          await audio.play();
+          return;
+        }
+      }
+    } catch {}
+  }
+
+  // Fallback to browser TTS if Gemini Audio unavailable
+  if (!window.speechSynthesis) { setSpeakingTile(who, false); return; }
   const u = new SpeechSynthesisUtterance(clean);
   u.lang = 'en-IN';
-  const tuning = { aira: [1.05, 1.08], agent1: [1.02, 0.94], agent2: [1.06, 1.0], agent3: [0.98, 0.88] }[who] || [1.04, 1.05];
-  u.rate = tuning[0]; u.pitch = tuning[1];
+  u.rate = 1.04; u.pitch = who === 'aira' ? 1.08 : 0.96;
   u.onstart = () => setSpeakingTile(who, true);
   u.onend = () => setSpeakingTile(who, false);
   speechSynthesis.speak(u);
@@ -1578,26 +1909,28 @@ async function sendBoardroom() {
   if (!S.gemini) { openModal('connectModal'); return toast('Add Gemini API Key in Connect first'); }
   inp.value = '';
 
+  const t = getTeam();
   const feed = document.getElementById('chatFeed');
-  feed.innerHTML += `<div class="msg user"><div class="msg-sender">Arpit · Founder</div>${esc(q)}</div>`;
+  feed.innerHTML += `<div class="msg user"><div class="msg-sender">${esc(t.founder_name)} · Founder</div>${esc(q)}</div>`;
   feed.scrollTop = feed.scrollHeight;
 
   const activeSpeaker = S.meetTarget === 'all' ? 'aira' : S.meetTarget;
   setSpeakingTile(activeSpeaker, true);
+  document.getElementById('liveSubtitle').textContent = 'Thinking...';
 
   const roleDesc = {
-    aira: 'You are AIRA, Arpit\'s sharp, loyal Chief of Staff (Right Hand) overseeing his entire 18-channel AI media studio. Speak in warm, crisp Hinglish/English like a real Co-Founder: give clear stats, call out which agent slipped up, and advise decisively.',
-    all: 'Moderate a crisp live Boardroom standup with AIRA (Chief of Staff leading), [Agent 1 · Creator], [Agent 2 · Analyst], and [Agent 3 · Watchdog]. Keep each speaker to 1–2 punchy sentences in natural Hinglish.',
-    agent1: 'You are Agent 1 (Creative Director) reporting directly to Founder Arpit in crisp Hinglish.',
-    agent2: 'You are Agent 2 (Growth & Viral Analyst) reporting directly to Founder Arpit with real numbers in crisp Hinglish.',
-    agent3: 'You are Agent 3 (Systems Watchdog) reporting directly to Founder Arpit on errors, tokens, and uptime in crisp Hinglish.',
+    aira: `You are AIRA, ${t.founder_name}'s sharp, warm, fiercely loyal Chief of Staff (Right Hand) overseeing his entire 18-channel AI media studio. Speak like a real human co-founder in crisp Hinglish/English — zero robotic phrasing, concise (2-3 sentences max unless asked for details).`,
+    all: `Moderate a crisp live Boardroom standup with AIRA (Chief of Staff leading), ${t.agent1.name} (Creative Director), ${t.agent2.name} (Growth Analyst), and ${t.agent3.name} (Systems Watchdog). Keep each speaker to 1 punchy sentence in natural Hinglish.`,
+    agent1: `You are ${t.agent1.name} (Creative Director) reporting directly to Founder ${t.founder_name} in crisp, energetic Hinglish.`,
+    agent2: `You are ${t.agent2.name} (Growth & Viral Analyst) reporting directly to Founder ${t.founder_name} with real grounded numbers in crisp Hinglish.`,
+    agent3: `You are ${t.agent3.name} (Systems Watchdog) reporting directly to Founder ${t.founder_name} on pipeline health, errors, and uptime in crisp Hinglish.`,
   }[S.meetTarget];
 
   const ctx = {
     brands: (S.config?.brands || []).map((b) => ({ id: b.id, name: b.name, enabled: b.enabled, platforms: b.platforms, queue: b.custom_topic_queue })),
     network_summary: S.insights?.network_summary || {},
     health: S.health || {},
-    recent_reels: (S.history?.reels || []).slice(-6).map((r) => ({ brand: r.brand_id, title: r.title, error: r.error || null, views: r.metrics?.views ?? null })),
+    recent_reels: (S.history?.reels || []).slice(-6).map((r) => ({ brand: r.brand_id, title: r.title, quality: r.quality_score || null, error: r.error || null, views: r.metrics?.views ?? null })),
   };
 
   const prompt = `${roleDesc}
@@ -1609,7 +1942,14 @@ If the founder is giving an order that modifies studio-config.json (e.g., enabli
     const reply = await callBoardroomGemini(prompt);
     const patchMatch = reply.match(/<config_patch>([\s\S]*?)<\/config_patch>/);
     const visibleText = reply.replace(/<config_patch>[\s\S]*?<\/config_patch>/g, '').trim();
-    const senderLabel = { aira: 'AIRA · Chief of Staff', all: 'Executive Boardroom', agent1: 'Agent 1 · Creator', agent2: 'Agent 2 · Analyst', agent3: 'Agent 3 · Watchdog' }[S.meetTarget];
+    const senderLabel = {
+      aira: 'AIRA · Chief of Staff',
+      all: 'Executive Boardroom',
+      agent1: `${t.agent1.name} · ${t.agent1.role}`,
+      agent2: `${t.agent2.name} · ${t.agent2.role}`,
+      agent3: `${t.agent3.name} · ${t.agent3.role}`,
+    }[S.meetTarget];
+    const shortName = { aira: 'AIRA', all: 'Boardroom', agent1: t.agent1.name, agent2: t.agent2.name, agent3: t.agent3.name }[S.meetTarget];
 
     let patchHtml = '';
     if (patchMatch) {
@@ -1617,12 +1957,15 @@ If the founder is giving an order that modifies studio-config.json (e.g., enabli
       window._patches = window._patches || {};
       window._patches[pid] = patchMatch[1].trim();
       patchHtml = `<div class="patch-card"><strong>Executive Patch Ready</strong><pre>${esc(patchMatch[1].trim())}</pre><button class="pri sm" onclick="applyPatch('${pid}')">Approve &amp; Apply to Repo</button></div>`;
+      openModal('transcriptModal');
     }
-    feed.innerHTML += `<div class="msg"><div class="msg-sender">${senderLabel}</div>${esc(visibleText)}${patchHtml}</div>`;
+    feed.innerHTML += `<div class="msg"><div class="msg-sender">${esc(senderLabel)}</div>${esc(visibleText)}${patchHtml}</div>`;
     feed.scrollTop = feed.scrollHeight;
+    document.getElementById('liveSubtitle').textContent = `${shortName}: ${visibleText.replace(/\s+/g, ' ')}`;
     speakLine(visibleText, activeSpeaker);
   } catch (e) {
     setSpeakingTile(activeSpeaker, false);
+    document.getElementById('liveSubtitle').textContent = `Error: ${e.message}`;
     feed.innerHTML += `<div class="msg"><div class="msg-sender">System</div>Boardroom error: ${esc(e.message)}</div>`;
   }
 }
@@ -1648,6 +1991,7 @@ window.addEventListener('DOMContentLoaded', () => {
   document.getElementById('cBranch').value = S.branch;
   document.getElementById('cGhPat').value = S.pat;
   document.getElementById('cGemini').value = S.gemini;
+  renderTeamUI();
   if (S.pinHash) openLockScreen('unlock', 'Enter Studio Passcode to unlock');
   if (S.repo && S.pat) syncAll();
 });

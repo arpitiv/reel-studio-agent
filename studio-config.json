@@ -1,7 +1,36 @@
 {
-  "version": "2.0.0",
+  "version": "3.0.0",
+  "team": {
+    "founder_name": "Arpit",
+    "aira": {
+      "name": "AIRA",
+      "role": "Chief of Staff",
+      "voice": "Aoede"
+    },
+    "agent1": {
+      "name": "Kael",
+      "role": "Creative Director",
+      "voice": "Puck",
+      "avatar": "avatars/kael.jpg"
+    },
+    "agent2": {
+      "name": "Soren",
+      "role": "Growth Analyst",
+      "voice": "Charon",
+      "avatar": "avatars/soren.jpg"
+    },
+    "agent3": {
+      "name": "Orion",
+      "role": "Systems Watchdog",
+      "voice": "Orus",
+      "avatar": "avatars/orion.jpg"
+    }
+  },
   "global": {
     "gemini_model": "gemini-3.5-flash-lite",
+    "gemini_fallback_models": [
+      "gemini-3.8-flash"
+    ],
     "image_fallback_order": [
       "cloudflare",
       "huggingface",
@@ -11,10 +40,7 @@
     "stuck_views_threshold": 500,
     "stuck_views_streak": 5,
     "default_bgm_volume": 0.14,
-    "keep_history_limit": 1200,
-    "gemini_fallback_models": [
-      "gemini-3.8-flash"
-    ]
+    "keep_history_limit": 1200
   },
   "brands": [
     {

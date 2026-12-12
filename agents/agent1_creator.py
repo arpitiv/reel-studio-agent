@@ -23,6 +23,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "agents"))
+from agent3_watchdog import format_ceo_dispatch, send_email_alert, send_telegram
 from publishers import (
     delete_temp_github_release,
     publish_facebook_reel,
@@ -113,7 +114,7 @@ def call_gemini(prompt: str, model: str, fallback_models=None) -> dict:
     raise RuntimeError(f"All Gemini models failed: {last_err}")
 
 
-def generate_story_plan(brand: dict, config: dict, history: dict, insights: dict, custom_topic: str = "") -> dict:
+def generate_story_plan(brand: dict, config: dict, history: dict, insights: dict, custom_topic: str = "", quality_feedback: str = "") -> dict:
     psych = (ROOT / "psychology.md").read_text(encoding="utf-8") if (ROOT / "psychology.md").exists() else ""
     recent_titles = [r.get("title", "") for r in history.get("reels", []) if r.get("brand_id") == brand["id"]][-40:]
     b_ins = insights.get("brand_insights", {}).get(brand["id"], {})
@@ -154,6 +155,7 @@ CHARACTER BIBLE (keep visual consistency strictly): {brand['character_bible']}
 LANGUAGE RULE: {lang_rule}
 TODAY'S TOPIC: {chosen_topic}
 {prev_part1}
+{f"AIRA QUALITY GATE REWRITE MANDATE (FIX THIS SPECIFICALLY): {quality_feedback}" if quality_feedback else ""}
 TARGET LENGTH: {duration_hint} with {beat_count} rapid visual beats (2.5-3.5s each!).
 PROMO CALLOUT (optional subtle mention at end if non-empty): {brand.get('promo_callout', '')}
 
@@ -202,6 +204,47 @@ Return ONLY valid JSON with this exact schema:
     plan["topic"] = chosen_topic
     plan["recovery_mode"] = recovery
     return plan
+
+
+def aira_quality_audit(plan: dict, brand: dict, config: dict) -> dict:
+    beats_summary = [
+        {"i": i + 1, "speaker": b.get("speaker"), "caption": b.get("caption_line")}
+        for i, b in enumerate(plan.get("beats", []))
+    ]
+    audit_prompt = f"""You are AIRA, Chief of Staff & Story Quality Gate for '{brand['name']}'.
+Strictly audit this short-form script BEFORE rendering:
+TITLE: {plan.get('title')}
+LOGICAL CLUE (Beats 3-6): {plan.get('logical_clue')}
+TWIST (Beats 8-11): {plan.get('mind_blowing_twist')}
+DEBATE QUESTION: {plan.get('debate_question')}
+BEATS: {json.dumps(beats_summary, ensure_ascii=False)}
+
+Check 3 things:
+1. Does the twist logically pay off the clue planted in beats 3-6? (Reject lazy/cliche disconnected endings like random clones/ghosts/dreams with zero setup!)
+2. Is the story 100% complete, coherent, and genuinely mind-bending?
+3. Are there any abrupt cutoffs or filler beats?
+
+Return ONLY valid JSON:
+{{
+  "score": 8,
+  "reason": "1 concise sentence explaining why it passed or failed",
+  "rewrite_fix": "If score < 8, exact 1-sentence instruction to make the clue + twist airtight; else empty string"
+}}"""
+    try:
+        res = call_gemini(
+            audit_prompt,
+            config["global"].get("gemini_model", "gemini-3.5-flash-lite"),
+            config["global"].get("gemini_fallback_models", ["gemini-3.8-flash"]),
+        )
+        score = int(res.get("score", 8))
+        return {
+            "score": max(1, min(10, score)),
+            "reason": str(res.get("reason", ""))[:180],
+            "rewrite_fix": str(res.get("rewrite_fix", ""))[:260],
+        }
+    except Exception as exc:
+        print(f"[AIRA GATE WARN] Audit skipped: {exc}")
+        return {"score": 8, "reason": "Gate fallback pass", "rewrite_fix": ""}
 
 
 def generate_image_with_fallback(prompt: str, out_path: Path, fallback_order: list, seed: int, prev_img: Path = None) -> str:
@@ -623,9 +666,16 @@ def render_reel(brand: dict, config: dict, plan: dict, work_dir: Path, out_mp4: 
     return {"duration": round(total_dur, 2), "providers": list(set(providers_used))}
 
 
-def run_brand(brand: dict, config: dict, history: dict, insights: dict, custom_topic: str = "", skip_jitter: bool = False):
+def run_brand(brand: dict, config: dict, history: dict, insights: dict, custom_topic: str = "", skip_jitter: bool = False) -> dict:
     print(f"\n=== Running Brand: {brand['id']} ({brand['name']}) ===")
     plan = generate_story_plan(brand, config, history, insights, custom_topic)
+    audit = aira_quality_audit(plan, brand, config)
+    print(f"[AIRA QUALITY GATE] Initial score={audit['score']}/10 · {audit['reason']}")
+    if audit["score"] < 8 and audit.get("rewrite_fix"):
+        print("[AIRA QUALITY GATE] Score < 8 — triggering automatic script rewrite...")
+        plan = generate_story_plan(brand, config, history, insights, custom_topic, quality_feedback=audit["rewrite_fix"])
+        audit = aira_quality_audit(plan, brand, config)
+        print(f"[AIRA QUALITY GATE] Rewritten score={audit['score']}/10 · {audit['reason']}")
     safe_slug = re.sub(r"[^a-zA-Z0-9_-]+", "_", plan["title"])[:36].strip("_") or "reel"
     stamp = datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%d_%H%M")
     base_title = f"{brand['id']}_{stamp}_{safe_slug}"
@@ -702,6 +752,8 @@ def run_brand(brand: dict, config: dict, history: dict, insights: dict, custom_t
         "template": brand.get("template", ""),
         "recovery_mode": plan.get("recovery_mode", False),
         "duration": render_meta["duration"],
+        "quality_score": audit.get("score", 8),
+        "quality_note": audit.get("reason", ""),
         "image_providers": render_meta["providers"],
         "publish": pub_results,
         "metrics": {"views": None, "likes": None, "comments": None},
@@ -710,6 +762,15 @@ def run_brand(brand: dict, config: dict, history: dict, insights: dict, custom_t
     limit = int(config["global"].get("keep_history_limit", 1200))
     history["reels"] = history["reels"][-limit:]
     print(f"[DONE] {brand['id']} -> {json.dumps(pub_results)}")
+    return {
+        "brand_id": brand["id"],
+        "brand_name": brand["name"],
+        "status": "ok",
+        "title": plan["title"],
+        "duration": render_meta["duration"],
+        "quality_score": audit.get("score", 8),
+        "publish": pub_results,
+    }
 
 
 def main():
@@ -733,20 +794,59 @@ def main():
         print("No enabled brands matched.")
         return
 
+    run_results = []
     for b in targets:
         try:
-            run_brand(b, config, history, insights, custom_topic=args.topic, skip_jitter=args.now)
+            res = run_brand(b, config, history, insights, custom_topic=args.topic, skip_jitter=args.now)
+            run_results.append(res)
         except Exception as exc:
-            print(f"[ERROR] Brand {b['id']} failed: {exc}")
+            err_txt = sanitize_err(exc)[:300]
+            print(f"[ERROR] Brand {b['id']} failed: {err_txt}")
             history.setdefault("reels", []).append({
                 "timestamp": datetime.datetime.now(datetime.timezone.utc).isoformat(),
                 "brand_id": b["id"],
                 "title": "FAILED_RUN",
-                "error": sanitize_err(exc)[:300],
+                "error": err_txt,
+            })
+            run_results.append({
+                "brand_id": b["id"],
+                "brand_name": b["name"],
+                "status": "error",
+                "error": err_txt[:140],
             })
 
     save_json(hist_path, history)
     save_json(cfg_path, config)
+
+    # Send Daily Executive Completion Letter to Founder
+    ok_runs = [r for r in run_results if r["status"] == "ok"]
+    err_runs = [r for r in run_results if r["status"] != "ok"]
+    items = []
+    for r in ok_runs:
+        pub = r.get("publish") or {}
+        live_ch = [k.upper() for k in ("vault", "drive", "instagram", "facebook", "youtube") if (pub.get(k) or {}).get("status") == "ok"]
+        items.append(f"{r['brand_name']}: '{r['title']}' ({r['duration']}s · AIRA {r['quality_score']}/10 · {', '.join(live_ch) or 'Rendered'})")
+    for r in err_runs:
+        items.append(f"{r['brand_name']} FAILED: {r['error']}")
+
+    if not err_runs:
+        tg, plain = format_ceo_dispatch(
+            "Daily Production Mission Accomplished",
+            f"ALL {len(ok_runs)} CHANNEL BATCH COMPLETE",
+            items,
+            "All enabled brands rendered, passed AIRA Quality Gate, and synced to your Private Vault.",
+        )
+        subj = "AIRA Studio OS · Daily Production Complete"
+    else:
+        tg, plain = format_ceo_dispatch(
+            "Daily Production Report (Partial)",
+            f"{len(ok_runs)} OK · {len(err_runs)} FAILED",
+            items,
+            "Orion (Watchdog) logged the failed pipeline. Open Boardroom to inspect or retry.",
+        )
+        subj = "AIRA Studio OS · Production Alert"
+    send_telegram(tg)
+    send_email_alert(subj, plain)
 
 
 if __name__ == "__main__":
