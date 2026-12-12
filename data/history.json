@@ -1,3 +1,47 @@
 {
-  "reels": []
+  "reels": [
+    {
+      "timestamp": "2026-12-12T14:09:31.715404+00:00",
+      "brand_id": "brand_1_suspense",
+      "title": "Smartwatch Ke Raste Hacker Ghar Aa Gaya!",
+      "hook": "Bhai, raat ke do baje tera smartwatch active kyu hai?",
+      "caption": "Agar tumhara apna fitness tracker kisi aur ka pulse dikhane lage, toh tum kya karoge? Real-world tech horror! Batao comments mein. #TechMystery #DarkPsychology #UnturnedSuspense #SmartwatchHack #ThrillerStories",
+      "tags": [
+        "shorts",
+        "story",
+        "viral",
+        "techmystery",
+        "suspense"
+      ],
+      "topic": "Real-World Viral Mystery / Tech Twist",
+      "summary": "Aarav's smartwatch starts showing his own heart rate from an unknown location inside his locked bedroom.",
+      "template": "unturned_suspense",
+      "recovery_mode": false,
+      "duration": 35.44,
+      "image_providers": [
+        "pollinations",
+        "fallback_solid"
+      ],
+      "publish": {
+        "vault": {
+          "status": "ok",
+          "asset_id": 870362753,
+          "blob_sha": "14166a7ce35fe67e8ca748d1d8785e3cd3eec3fc",
+          "filename": "brand_1_suspense_20261212_1352_Smartwatch_Ke_Raste_Hacker_Ghar_Aa_G.mp4",
+          "asset_api_url": "https://api.github.com/repos/arpitiv/reel-studio-agent/releases/assets/870362753",
+          "download_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/reels-vault/brand_1_suspense_20261212_1352_Smartwatch_Ke_Raste_Hacker_Ghar_Aa_G.mp4",
+          "size_bytes": 4177125
+        },
+        "drive": {
+          "status": "skipped",
+          "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy."
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
+    }
+  ]
 }
