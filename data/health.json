@@ -1,6 +1,24 @@
 {
-  "last_check": null,
-  "overall_status": "READY",
+  "last_check": "2026-12-12T15:32:28.187307+00:00",
+  "overall_status": "HEALTHY",
   "alerts": [],
-  "brand_status": {}
+  "brand_status": {
+    "brand_1_suspense": {
+      "status": "HEALTHY",
+      "last_run_hours_ago": 0.6,
+      "last_title": "Meri Smartwatch Ne Meri Maut Record Kar Li!",
+      "recovery_mode": false,
+      "publish_errors": []
+    },
+    "brand_2_paradox": {
+      "status": "PAUSED"
+    },
+    "brand_3_global": {
+      "status": "PAUSED"
+    }
+  },
+  "alert_channels": {
+    "telegram_configured": true,
+    "email_configured": false
+  }
 }
