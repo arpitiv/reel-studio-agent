@@ -1,0 +1,22 @@
+{
+  "lessons": [
+    {
+      "timestamp": "2026-12-12T18:38",
+      "agent": "Lyra",
+      "brand_id": "brand_1_suspense",
+      "lesson": "Visual drift on beat #4: Character is wearing glasses contrary to character bible."
+    },
+    {
+      "timestamp": "2026-12-12T18:38",
+      "agent": "Lyra",
+      "brand_id": "brand_1_suspense",
+      "lesson": "Visual drift on beat #6: Character appears wearing eyeglasses."
+    },
+    {
+      "timestamp": "2026-12-12T18:38",
+      "agent": "Lyra",
+      "brand_id": "brand_1_suspense",
+      "lesson": "Visual drift on beat #11: Character incorrectly includes glasses."
+    }
+  ]
+}

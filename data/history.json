@@ -87,6 +87,57 @@
         "likes": null,
         "comments": null
       }
+    },
+    {
+      "timestamp": "2026-12-12T18:42:34.651503+00:00",
+      "brand_id": "brand_1_suspense",
+      "blueprint_id": "sus_01",
+      "title": "Locked Phone Se 85 Hazaar Chori Ho Gaye!",
+      "hook": "₹85,000 ACCOUNT SE GAYAB LOCKED PHONE KA RAAZ",
+      "caption": "Mere locked phone se ₹85,000 bina kisi notification ke gayab ho gaye! Par sachai SMS ke trash bin me chhupi thi... Agar tumhari jagah tumhara roommate pakda jata, toh use seedha police ke hawale karte ya pehle uske parents ko call lagate? #UPIScam #HostelLifeStory #RealLifeSuspense #IndianBetrayalStory #ScamAlertIndia #UnturnedSuspense",
+      "tags": [
+        "UPIScam",
+        "HostelLifeStory",
+        "RealLifeSuspense",
+        "IndianBetrayalStory",
+        "ScamAlertIndia",
+        "CrimeStoriesHindi",
+        "UnturnedSuspense"
+      ],
+      "topic": "Locked Phone Se 85 Hazaar Chori Ho Gaye!",
+      "summary": "Raat bhar locked pade phone se ₹85,000 gayab ho gaye, jiska raaz SMS trash bin aur balcony ke kanch me chhupe ek dhokhe me nikla.",
+      "template": "unturned_suspense",
+      "recovery_mode": false,
+      "duration": 51.05,
+      "quality_score": 8,
+      "visual_score": 5,
+      "visual_fixes": 3,
+      "aira_verdict": "Pitch 1 wins unanimously because everyday UPI fraud combined with hostel roommate betrayal creates maximum visceral dread, clean physical evidence (SMS trash + reflection clue), and an irresistible 50/50 moral debate in the comments.",
+      "image_providers": [
+        "cloudflare_flux",
+        "pollinations",
+        "reuse_prev_crop"
+      ],
+      "publish": {
+        "vault": {
+          "status": "ok",
+          "asset_id": 871329532,
+          "blob_sha": "ac2e914ac0437c015e5c82efcc26241238c940db",
+          "filename": "brand_1_suspense_20261212_1834_Locked_Phone_Se_85_Hazaar_Chori_Ho_G.mp4",
+          "asset_api_url": "https://api.github.com/repos/arpitiv/reel-studio-agent/releases/assets/871329532",
+          "download_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/reels-vault/brand_1_suspense_20261212_1834_Locked_Phone_Se_85_Hazaar_Chori_Ho_G.mp4",
+          "size_bytes": 18279017
+        },
+        "drive": {
+          "status": "skipped",
+          "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy."
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
     }
   ]
 }
