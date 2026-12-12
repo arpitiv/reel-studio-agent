@@ -61,23 +61,26 @@
       "narrator_mode": "single",
       "ai_label": true,
       "art_style": "2D flat-vector Indian comic book illustration, bold dark ink outlines, cel-shaded moody teal and amber night lighting, crisp graphic novel aesthetic",
-      "niche": "Famous Book Lessons & Secret Summaries",
+      "niche": "Chetan Bhagat style thrilling book stories in multi-episode series",
       "character_bible": "Aarav, 18-year-old Indian college boy with short messy curly black hair, clean-shaven face, clear bare unobstructed eyes, warm brown skin, wearing a dark olive-green pullover hoodie.",
       "voices": {
         "speaker_a": "hi-IN-MadhurNeural",
         "speaker_b": "hi-IN-SwaraNeural"
       },
       "weekly_topics": [
-        "Atomic Habits Secret Chapter",
-        "Rich Dad Poor Dad Reality Check",
-        "Psychology of Money Hidden Truth",
-        "Deep Work Focus Hack",
-        "Think and Grow Rich Trap",
-        "How to Win Friends Dark Art",
-        "Subconscious Mind Power"
+        "The 3 Mistakes of My Life suspense",
+        "Half Girlfriend untold twists",
+        "Five Point Someone campus drama",
+        "2 States family clash",
+        "One Indian Girl corporate mystery",
+        "Revolution 2020 secrets",
+        "What Young India Wants drama"
       ],
       "competitor_yt_channels": [],
-      "custom_topic_queue": [],
+      "custom_topic_queue": [
+        "Half Girlfriend Episode 1: College Secret",
+        "Half Girlfriend Episode 2: The Turning Point"
+      ],
       "promo_callout": "",
       "drive_folder_secret": "DRIVE_FOLDER_BRAND_1",
       "secret_prefix": "BRAND_1",
