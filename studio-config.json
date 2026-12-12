@@ -61,20 +61,20 @@
       "narrator_mode": "single",
       "ai_label": true,
       "art_style": "2D flat-vector Indian comic book illustration, bold dark ink outlines, cel-shaded moody teal and amber night lighting, crisp graphic novel aesthetic",
-      "niche": "Real-World Indian Suspense, Scam Traps, Betrayal & Logical Detective Twists",
+      "niche": "Famous literary masterpieces adapted into high-retention, serialized book breakdowns with cliffhangers",
       "character_bible": "Aarav, 18-year-old Indian college boy with short messy curly black hair, clean-shaven face, clear bare unobstructed eyes, warm brown skin, wearing a dark olive-green pullover hoodie.",
       "voices": {
         "speaker_a": "hi-IN-MadhurNeural",
         "speaker_b": "hi-IN-SwaraNeural"
       },
       "weekly_topics": [
-        "Real-World UPI / Phone Scam Twist",
-        "Hostel / College Betrayal Clue Twist",
-        "CCTV / Photo Detail That Exposed A Lie",
-        "Train / Travel Real-Life Danger Twist",
-        "Family Secret / Old Receipt Moral Twist",
-        "Interview / Career Dark Psychology Twist",
-        "28-Second Moral Dilemma Thriller"
+        "The Psychology of Money Lessons",
+        "Atomic Habits Deep Dive",
+        "Rich Dad Poor Dad Secrets",
+        "Think and Grow Rich Insights",
+        "48 Laws of Power Breakdown",
+        "Man's Search for Meaning",
+        "The Alchemist Journey"
       ],
       "competitor_yt_channels": [],
       "custom_topic_queue": [],
@@ -87,7 +87,7 @@
         "facebook": false,
         "youtube": false
       },
-      "content_mode": "standalone"
+      "content_mode": "serialized_drama"
     },
     {
       "id": "brand_2_paradox",
