@@ -1,3 +1,46 @@
 {
-  "reels": []
+  "reels": [
+    {
+      "timestamp": "2026-12-12T14:36:35.796756+00:00",
+      "brand_id": "brand_1_suspense",
+      "title": "Meri Smartwatch Ne Mera Bhoot Dekh Liya",
+      "hook": "MY WATCH SAID I WAS RUNNING ALONE",
+      "caption": "Agar tumhari band watch tumhara heartbeat dikhaye toh kya karoge? Batao comments mein! #UnturnedSuspense #TechMystery #DarkPsychology #HorrorStories #HindiHorror",
+      "tags": [
+        "shorts",
+        "story",
+        "viral",
+        "techmystery",
+        "suspense"
+      ],
+      "topic": "Real-World Viral Mystery / Tech Twist",
+      "summary": "Aarav's smartwatch detects his heart rate and movement in an empty room while he is standing outside.",
+      "template": "unturned_suspense",
+      "recovery_mode": false,
+      "duration": 23.24,
+      "image_providers": [
+        "cloudflare_flux"
+      ],
+      "publish": {
+        "vault": {
+          "status": "ok",
+          "asset_id": 870455912,
+          "blob_sha": "4dbb08ef4401ac7ae286c6be2a17044720d61576",
+          "filename": "brand_1_suspense_20261212_1431_Meri_Smartwatch_Ne_Mera_Bhoot_Dekh_L.mp4",
+          "asset_api_url": "https://api.github.com/repos/arpitiv/reel-studio-agent/releases/assets/870455912",
+          "download_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/reels-vault/brand_1_suspense_20261212_1431_Meri_Smartwatch_Ne_Mera_Bhoot_Dekh_L.mp4",
+          "size_bytes": 8520082
+        },
+        "drive": {
+          "status": "skipped",
+          "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy."
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
+    }
+  ]
 }
