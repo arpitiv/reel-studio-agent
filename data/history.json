@@ -42,6 +42,51 @@
         "likes": null,
         "comments": null
       }
+    },
+    {
+      "timestamp": "2026-12-12T15:50:33.857864+00:00",
+      "brand_id": "brand_1_suspense",
+      "title": "Roommate Ki Location Tracker Ka Sach",
+      "hook": "MERA PHONE TRACK HO RAHA THA!",
+      "caption": "Aarav ne jab apna phone check kiya, toh uske hosh ud gaye! Roommate uski har movement track kar raha tha. Agar roommate tumhari location track kare, toh pehle phone format karoge ya police complaint? #Suspense #DarkPsychology #Mystery #TwistStory #HostelLife #TechMystery",
+      "tags": [
+        "shorts",
+        "story",
+        "viral",
+        "suspense",
+        "mystery"
+      ],
+      "topic": "Real-World Viral Mystery / Tech Twist",
+      "summary": "Aarav discovers his roommate has been tracking his exact phone location, leading to a chilling realization about who is really locked inside the room.",
+      "template": "unturned_suspense",
+      "recovery_mode": false,
+      "duration": 28.08,
+      "quality_score": 5,
+      "quality_note": "The twist introduces a random clone which fails to logically pay off the GPS tracker clue in the beats.",
+      "image_providers": [
+        "cloudflare_flux",
+        "pollinations"
+      ],
+      "publish": {
+        "vault": {
+          "status": "ok",
+          "asset_id": 870721371,
+          "blob_sha": "4b33f28e51bac2fab4e27abfb115f5b075fd3f99",
+          "filename": "brand_1_suspense_20261212_1547_Roommate_Ki_Location_Tracker_Ka_Sach.mp4",
+          "asset_api_url": "https://api.github.com/repos/arpitiv/reel-studio-agent/releases/assets/870721371",
+          "download_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/reels-vault/brand_1_suspense_20261212_1547_Roommate_Ki_Location_Tracker_Ka_Sach.mp4",
+          "size_bytes": 10088502
+        },
+        "drive": {
+          "status": "skipped",
+          "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy."
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
     }
   ]
 }
