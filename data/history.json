@@ -1,3 +1,10 @@
 {
-  "reels": []
+  "reels": [
+    {
+      "timestamp": "2026-12-12T11:45:26.158026+00:00",
+      "brand_id": "brand_1_suspense",
+      "title": "FAILED_RUN",
+      "error": "404 Client Error: Not Found for url: https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=AQ.Ab8RN6KM4ZbbF0vPAxOR7iKQCRhuaCtpT6dDr1VUHgjI1rz_3g"
+    }
+  ]
 }

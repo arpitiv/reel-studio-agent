@@ -2,7 +2,11 @@
   "version": "1.0.0",
   "global": {
     "gemini_model": "gemini-2.5-flash",
-    "image_fallback_order": ["cloudflare", "huggingface", "pollinations"],
+    "image_fallback_order": [
+      "cloudflare",
+      "huggingface",
+      "pollinations"
+    ],
     "max_jitter_minutes": 14,
     "stuck_views_threshold": 500,
     "stuck_views_streak": 5,
