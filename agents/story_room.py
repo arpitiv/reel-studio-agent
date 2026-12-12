@@ -122,6 +122,72 @@ def _load_playbook_excerpt() -> dict:
     }
 
 
+COPYRIGHT_SHIELD_RULE = (
+    "STRICT COPYRIGHT SHIELD (ZERO STRIKE GUARANTEE): "
+    "NEVER copy verbatim dialogue, exact scenes, character names, or scene-by-scene plots from copyrighted modern novels "
+    "(e.g. Chetan Bhagat's 2 States, Half Girlfriend) or paid story apps (Pocket FM, Pratilipi, Kuku FM). "
+    "You MAY use universal emotional tropes (inter-state love vs parents, small-town college struggle, secret heir, hostel mystery) "
+    "to write 100% ORIGINAL plots & characters, OR create transformative book commentary/lessons crediting the book, "
+    "OR adapt 100% Public Domain classics (Premchand, Tagore, Panchatantra, Vikram-Betaal, Sherlock Holmes)."
+)
+
+
+def load_series_state(brand_id: str) -> dict:
+    """Load ongoing multi-episode series continuity memory for a serialized_drama brand."""
+    all_state = load_json(ROOT / "data/series_state.json", {"series": {}})
+    st = (all_state.get("series") or {}).get(brand_id) or {}
+    if not st or int(st.get("current_episode", 0)) >= int(st.get("total_episodes", 10)):
+        return {
+            "active": False,
+            "series_title": "",
+            "season": int(st.get("season", 0)) + 1 if st else 1,
+            "next_episode": 1,
+            "total_episodes": 10,
+            "premise": "",
+            "cast_bible": "",
+            "last_cliffhanger": "",
+            "episode_recaps": [],
+        }
+    return {
+        "active": True,
+        "series_title": st.get("series_title", ""),
+        "season": int(st.get("season", 1)),
+        "next_episode": int(st.get("current_episode", 0)) + 1,
+        "total_episodes": int(st.get("total_episodes", 10)),
+        "premise": st.get("premise", ""),
+        "cast_bible": st.get("cast_bible", ""),
+        "last_cliffhanger": st.get("last_cliffhanger", ""),
+        "episode_recaps": (st.get("episode_recaps") or [])[-3:],
+    }
+
+
+def advance_series_state(brand: dict, plan: dict):
+    """Persist episode continuity after a serialized_drama episode successfully renders."""
+    if brand.get("content_mode") != "serialized_drama":
+        return
+    meta = plan.get("series_meta") or {}
+    if not meta:
+        return
+    path = ROOT / "data/series_state.json"
+    all_state = load_json(path, {"series": {}})
+    cur = (all_state.get("series") or {}).get(brand["id"]) or {}
+    ep_num = int(meta.get("episode_number", 1))
+    recaps = list(cur.get("episode_recaps") or []) if ep_num > 1 else []
+    recaps.append(f"Ep {ep_num}: {plan.get('summary', '')[:160]}")
+    all_state.setdefault("series", {})[brand["id"]] = {
+        "series_title": meta.get("series_title") or cur.get("series_title") or plan.get("title", "Original Series"),
+        "season": int(meta.get("season", cur.get("season", 1))),
+        "current_episode": ep_num,
+        "total_episodes": int(meta.get("total_episodes", 10)),
+        "premise": meta.get("premise") or cur.get("premise") or "",
+        "cast_bible": meta.get("cast_bible") or cur.get("cast_bible") or brand.get("character_bible", ""),
+        "last_cliffhanger": meta.get("cliffhanger") or plan.get("mind_blowing_twist", ""),
+        "episode_recaps": recaps[-10:],
+        "updated_at": datetime.datetime.now(datetime.timezone.utc).isoformat()[:16],
+    }
+    save_json(path, all_state)
+
+
 def run_boardroom_council(brand: dict, config: dict, history: dict, insights: dict, custom_topic: str = "") -> dict:
     """
     Stage 1 & 2: Kael pitches 3 real-world grounded story concepts using Soren's Intel + Reference Playbook + Story Bank.
@@ -138,8 +204,37 @@ def run_boardroom_council(brand: dict, config: dict, history: dict, insights: di
     blueprints = _pick_unused_blueprints(brand, history, count=3)
     queued = brand.get("custom_topic_queue") or []
     forced_topic = custom_topic.strip() or (queued[0] if queued else "")
+    content_mode = brand.get("content_mode", "standalone")
+    series_state = load_series_state(brand["id"]) if content_mode == "serialized_drama" else None
+
+    mode_directive = ""
+    if content_mode == "serialized_drama":
+        if series_state and series_state.get("active"):
+            mode_directive = (
+                f"SERIALIZED DRAMA MODE (CONTINUING EPISODE {series_state['next_episode']}/{series_state['total_episodes']} "
+                f"of '{series_state['series_title']}' Season {series_state['season']}): "
+                f"Premise: {series_state['premise']} | Cast: {series_state['cast_bible']} | "
+                f"Recent Recaps: {json.dumps(series_state['episode_recaps'], ensure_ascii=False)} | "
+                f"MUST PICK UP DIRECTLY FROM LAST CLIFFHANGER: {series_state['last_cliffhanger']}. "
+                f"All 3 pitches must be 3 gripping directions for Episode {series_state['next_episode']} ending on a sharp new cliffhanger (or finale twist if Ep 10)."
+            )
+        else:
+            mode_directive = (
+                f"SERIALIZED DRAMA MODE (BRAND NEW SEASON {series_state['season']} — EPISODE 1/{series_state['total_episodes']}): "
+                f"Pitch 3 100% ORIGINAL Indian serialized drama Episode-1 concepts inspired by high-retention romance/college/family/thriller tropes "
+                f"(zero copying of any copyrighted novel or app!). Must introduce the recurring cast cleanly and end on an irresistible 'Part 2 ke liye follow karo' cliffhanger."
+            )
+    elif content_mode == "book_breakdown":
+        mode_directive = (
+            "BOOK BREAKDOWN & LESSONS MODE (100% COPYRIGHT SAFE): "
+            "Pitch 3 high-save 35-second Hinglish visual explainers based on famous non-fiction lessons (Atomic Habits, Psychology of Money, 48 Laws of Power, Chanakya Neeti), "
+            "honest named book reviews/commentary, or 100% Public Domain Indian classics (Premchand, Tagore, Vikram-Betaal) using original analogies & visuals."
+        )
 
     prompt = f"""You are chairing the AIRA Studio OS Executive Story Council for brand '{brand['name']}' ({brand['niche']}).
+CONTENT MODE: {content_mode.upper()}
+{mode_directive}
+{COPYRIGHT_SHIELD_RULE}
 MEMBERS PRESENT:
 - Kael (Story Director): Pitches 3 airtight, 100% REAL-WORLD grounded concepts with visually filmable physical clues.
 - Soren (Data & Growth Analyst): Judges Scroll-Stop Hook & User Interaction (will real viewers comment, argue, share?).
@@ -206,6 +301,8 @@ Return ONLY valid JSON:
         "pitches_count": len(pitches),
         "aira_verdict": res.get("aira_verdict", "Approved by AIRA Supreme Council."),
         "selected_tags": res.get("selected_tags") or ["shorts", "story", "twist", "viral"],
+        "content_mode": content_mode,
+        "series_state": series_state,
     }
 
 
@@ -221,6 +318,19 @@ def _write_screenplay(brand: dict, config: dict, insights: dict, council: dict, 
     art_style = brand.get("art_style") or "2D flat-vector Indian comic book illustration, bold dark ink outlines, cel-shaded moody teal and amber night lighting"
     char_bible = _clean_positive_visual_text(brand.get("character_bible", ""))
     winner = council["winner"]
+    content_mode = council.get("content_mode", brand.get("content_mode", "standalone"))
+    series_state = council.get("series_state")
+    series_instruction = ""
+    if content_mode == "serialized_drama" and series_state:
+        ep_no = series_state.get("next_episode", 1)
+        tot_ep = series_state.get("total_episodes", 10)
+        s_title = series_state.get("series_title") or winner.get("headline", "Original Series")
+        series_instruction = (
+            f"SERIALIZED EPISODE RULE: This is EPISODE {ep_no} of {tot_ep} (Season {series_state.get('season', 1)}). "
+            f"Series Title: '{s_title}'. Set 'pill_tag' to 'EPISODE {ep_no}/{tot_ep}'. "
+            + (f"Start beat 1 directly continuing from: {series_state.get('last_cliffhanger')}. " if ep_no > 1 else "Establish the hook and main characters instantly in beats 1-3. ")
+            + ("End on a huge Season Finale resolution!" if ep_no >= tot_ep else f"End the final beat on a gripping cliffhanger + 'Episode {ep_no + 1} ke liye follow karo!'")
+        )
 
     speaker_rule = (
         "STRICT SINGLE-NARRATOR LOCK: Use ONLY 'speaker_a' (Male First-Person Narrator) for ALL beats! NEVER introduce speaker_b."
@@ -245,6 +355,8 @@ def _write_screenplay(brand: dict, config: dict, insights: dict, council: dict, 
     prompt = f"""You are Kael (Story Director) collaborating with Lyra (Visual Director) to write a FAST-CUT CINEMA screenplay approved by AIRA for '{brand['name']}'.
 APPROVED COUNCIL BLUEPRINT (FOLLOW THIS EXACT CLUE & TWIST — DO NOT DRIFT):
 {json.dumps(winner, ensure_ascii=False)}
+{series_instruction}
+{COPYRIGHT_SHIELD_RULE}
 
 LOCKED ART STYLE (SINGLE MEDIUM ONLY — NEVER MIX REALISTIC & CARTOON):
 {art_style}
@@ -290,6 +402,15 @@ Return ONLY valid JSON:
     "header": "Fictional header (e.g. AEGIS BANK ALERT — NEVER real bank!)",
     "value": "Short concrete value"
   }},
+  "series_meta": {{
+    "series_title": "Series name (only for serialized_drama, else empty string)",
+    "season": 1,
+    "episode_number": 1,
+    "total_episodes": 10,
+    "premise": "1-sentence original series premise",
+    "cast_bible": "Locked visual appearance of main characters",
+    "cliffhanger": "Exact unresolved cliffhanger for next episode"
+  }},
   "bgm_mood": "suspense | comic_tense | dark_pulse",
   "caption": "Engaging social caption ending with the debate question + 6 relevant hashtags",
   "tags": {json.dumps(council.get('selected_tags', ['shorts', 'story', 'twist']))},
@@ -316,6 +437,14 @@ Return ONLY valid JSON:
         "aira_verdict": council["aira_verdict"],
         "winner_scores": winner.get("scores", {}),
     }
+    if content_mode == "serialized_drama" and series_state:
+        sm = plan.get("series_meta") or {}
+        sm["season"] = series_state.get("season", 1)
+        sm["episode_number"] = series_state.get("next_episode", 1)
+        sm["total_episodes"] = series_state.get("total_episodes", 10)
+        if series_state.get("series_title"):
+            sm["series_title"] = series_state["series_title"]
+        plan["series_meta"] = sm
 
     # Enforce single-narrator speaker lock & clean negative prompt tokens in code too
     for b in plan.get("beats", []):
@@ -354,6 +483,7 @@ Score 1-10 on EACH:
 - logic_score: Does the twist 100% logically pay off the clue? (SCORE <= 4 if ANY clone/duplicate/ghost/dream/disconnected ending!)
 - pacing_visual_score: Are there 12-16 fast beats with varied shot types (wide/object/over-shoulder/environment) and NO back-to-back face close-ups? (SCORE <= 6 if mostly talking headshots or < 11 beats!)
 - interaction_score: Will real humans comment, argue, or share?
+- copyright_safe (boolean): MUST be false if the script copies verbatim scenes, dialogues, character names, or exact plots from copyrighted modern novels (2 States, Half Girlfriend, etc.) or paid story apps (Pocket FM, Pratilipi). Original trope-inspired stories, honest book commentary/lessons, and Public Domain classics are true.
 
 Return ONLY valid JSON:
 {{
@@ -362,6 +492,7 @@ Return ONLY valid JSON:
   "pacing_visual_score": 9,
   "interaction_score": 9,
   "rewatch_score": 8,
+  "copyright_safe": true,
   "overall_score": 9,
   "approved": true,
   "reason": "1 sharp sentence explaining verdict",
@@ -369,14 +500,18 @@ Return ONLY valid JSON:
 }}"""
     res = call_gemini_json(prompt, model, fallbacks, temperature=0.25)
     overall = int(res.get("overall_score", 7))
+    copyright_safe = bool(res.get("copyright_safe", True))
+    if not copyright_safe:
+        overall = min(overall, 4)
     return {
         "hook_score": int(res.get("hook_score", overall)),
         "logic_score": int(res.get("logic_score", overall)),
         "pacing_visual_score": int(res.get("pacing_visual_score", overall)),
         "interaction_score": int(res.get("interaction_score", overall)),
         "rewatch_score": int(res.get("rewatch_score", overall)),
+        "copyright_safe": copyright_safe,
         "overall_score": max(1, min(10, overall)),
-        "approved": overall >= 8,
+        "approved": copyright_safe and overall >= 8,
         "reason": str(res.get("reason", ""))[:200],
         "rewrite_fix": str(res.get("rewrite_fix", ""))[:260],
     }

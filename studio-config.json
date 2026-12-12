@@ -1,5 +1,5 @@
 {
-  "version": "3.2.2",
+  "version": "3.3.0",
   "team": {
     "founder_name": "Arpit",
     "aira": {
@@ -10,7 +10,7 @@
     "agent1": {
       "name": "Kael",
       "role": "Story Director",
-      "voice": "Puck",
+      "voice": "Enceladus",
       "avatar": "avatars/kael.jpg"
     },
     "agent4": {
@@ -88,7 +88,8 @@
         "instagram": false,
         "facebook": false,
         "youtube": false
-      }
+      },
+      "content_mode": "standalone"
     },
     {
       "id": "brand_2_paradox",
@@ -125,7 +126,8 @@
         "instagram": false,
         "facebook": false,
         "youtube": false
-      }
+      },
+      "content_mode": "standalone"
     },
     {
       "id": "brand_3_global",
@@ -157,6 +159,45 @@
       "promo_callout": "",
       "drive_folder_secret": "DRIVE_FOLDER_BRAND_3",
       "secret_prefix": "BRAND_3",
+      "platforms": {
+        "drive": true,
+        "instagram": false,
+        "facebook": false,
+        "youtube": false
+      },
+      "content_mode": "standalone"
+    },
+    {
+      "id": "brand_4_series",
+      "name": "Dil & Drama Series IN",
+      "enabled": false,
+      "language": "hinglish",
+      "target_region": "IN",
+      "template": "unturned_suspense",
+      "content_mode": "serialized_drama",
+      "narrator_mode": "single",
+      "ai_label": true,
+      "art_style": "2D Indian webtoon graphic novel illustration, clean crisp dark ink outlines, warm romantic golden-hour and moody twilight cel-shading, expressive modern manhwa aesthetic",
+      "niche": "100% Original Indian College Romance, Inter-State Family Drama, Secret Identity & Cliffhanger Serialized Stories (Zero Copyright Risk)",
+      "character_bible": "Kabir (21yo Indian engineering student, wavy black hair, clean-shaven, clear bare unobstructed eyes, warm tan skin, maroon college jacket over white tee) and Meera (20yo South Indian architecture student, long dark braided hair, warm expressive eyes, pastel yellow kurti with silver jhumkas).",
+      "voices": {
+        "speaker_a": "hi-IN-MadhurNeural",
+        "speaker_b": "hi-IN-SwaraNeural"
+      },
+      "weekly_topics": [
+        "North-South College Romance vs Strict Parents (Original Series)",
+        "Small-Town Hindi-Medium Boy in Elite Delhi Campus (Original Series)",
+        "Secret Billionaire Heir Living in a Boys Hostel (Original Series)",
+        "Best Friend's Hidden Confession Before Graduation (Original Series)",
+        "Arranged Marriage Meeting With an Old College Rival (Original Series)",
+        "Midnight Library Note That Changed Two Lives (Original Series)",
+        "Public Domain Classic Retold in Modern India"
+      ],
+      "competitor_yt_channels": [],
+      "custom_topic_queue": [],
+      "promo_callout": "",
+      "drive_folder_secret": "DRIVE_FOLDER_BRAND_4",
+      "secret_prefix": "BRAND_4",
       "platforms": {
         "drive": true,
         "instagram": false,

@@ -7,12 +7,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "agents"))
 from agent3_watchdog import format_ceo_dispatch, send_email_alert, send_telegram
-from story_room import create_approved_script, load_json, sanitize_err, save_json
+from story_room import advance_series_state, create_approved_script, load_json, sanitize_err, save_json
 from video_producer import produce_and_publish
 
 
 def run_brand(brand: dict, config: dict, history: dict, insights: dict, custom_topic: str = "", skip_jitter: bool = False) -> dict:
-    print(f"\n=== [AIRA STUDIO OS v3.2] Brand: {brand['id']} ({brand['name']}) ===")
+    print(f"\n=== [AIRA STUDIO OS v3.3] Brand: {brand['id']} ({brand['name']}) ===")
     # Department 1: Story Room (Kael + Soren Intel + Playbook + Board Council Vote + AIRA Hard >=8/10 Gate)
     plan = create_approved_script(brand, config, history, insights, custom_topic)
 
@@ -23,6 +23,7 @@ def run_brand(brand: dict, config: dict, history: dict, insights: dict, custom_t
 
     if not custom_topic and brand.get("custom_topic_queue"):
         brand["custom_topic_queue"].pop(0)
+    advance_series_state(brand, plan)
 
     audit = plan.get("aira_audit") or {}
     first_hook = (

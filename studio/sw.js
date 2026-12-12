@@ -1,4 +1,4 @@
-const CACHE = 'aira-studio-os-v3-2-2';
+const CACHE = 'aira-studio-os-v3-3-0';
 const ASSETS = [
   './',
   './index.html',
