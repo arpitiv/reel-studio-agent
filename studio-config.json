@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "global": {
-    "gemini_model": "gemini-2.5-flash",
+    "gemini_model": "gemini-3.8-flash",
     "image_fallback_order": [
       "cloudflare",
       "huggingface",
