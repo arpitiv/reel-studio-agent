@@ -8,34 +8,134 @@ from googleapiclient.discovery import build
 from googleapiclient.http import MediaFileUpload, MediaInMemoryUpload
 
 
-def upload_to_drive(mp4_path: str, caption_text: str, base_title: str, folder_id: str) -> dict:
-    sa_raw = os.environ.get("GOOGLE_SERVICE_ACCOUNT_JSON", "").strip()
-    if not sa_raw or not folder_id:
-        return {"status": "skipped", "reason": "Missing GOOGLE_SERVICE_ACCOUNT_JSON or folder_id"}
+def upload_to_github_vault(mp4_path: str, caption_text: str, base_title: str, max_assets: int = 60) -> dict:
+    """Uploads rendered Reel MP4 to a persistent private GitHub Release ('reels-vault')
+    so AIRA Studio OS can stream/download it directly with zero extra cost or OAuth expiry."""
+    token = os.environ.get("GITHUB_TOKEN", "").strip()
+    repo = os.environ.get("GITHUB_REPOSITORY", "").strip()
+    if not token or not repo:
+        return {"status": "skipped", "reason": "Missing GITHUB_TOKEN or GITHUB_REPOSITORY"}
 
-    sa_info = json.loads(sa_raw)
-    creds = service_account.Credentials.from_service_account_info(
-        sa_info, scopes=["https://www.googleapis.com/auth/drive.file"]
-    )
-    service = build("drive", "v3", credentials=creds, cache_discovery=False)
+    headers = {"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"}
+    tag = "reels-vault"
 
-    mp4_meta = {"name": f"{base_title}.mp4", "parents": [folder_id]}
-    media = MediaFileUpload(mp4_path, mimetype="video/mp4", resumable=True)
-    uploaded_vid = service.files().create(
-        body=mp4_meta, media_body=media, fields="id, webViewLink", supportsAllDrives=True
-    ).execute()
+    # Find or create persistent vault release
+    rel_resp = requests.get(f"https://api.github.com/repos/{repo}/releases/tags/{tag}", headers=headers, timeout=25)
+    if rel_resp.status_code == 200:
+        rel = rel_resp.json()
+    else:
+        create_resp = requests.post(
+            f"https://api.github.com/repos/{repo}/releases",
+            headers=headers,
+            json={
+                "tag_name": tag,
+                "name": "AIRA Studio Reels Vault",
+                "body": "Private storage for rendered Reels (managed automatically by Agent 1).",
+                "prerelease": True,
+                "draft": False,
+            },
+            timeout=25,
+        )
+        if create_resp.status_code not in (200, 201):
+            return {"status": "error", "reason": f"Vault release create failed: {create_resp.text[:180]}"}
+        rel = create_resp.json()
 
-    txt_meta = {"name": f"{base_title}_caption.txt", "parents": [folder_id]}
-    txt_media = MediaInMemoryUpload(caption_text.encode("utf-8"), mimetype="text/plain")
-    service.files().create(
-        body=txt_meta, media_body=txt_media, fields="id", supportsAllDrives=True
-    ).execute()
+    # Auto-prune oldest assets beyond max_assets to keep repo tidy over 1-3 years
+    existing_assets = rel.get("assets") or []
+    if len(existing_assets) >= max_assets:
+        existing_assets_sorted = sorted(existing_assets, key=lambda a: a.get("created_at", ""))
+        for old in existing_assets_sorted[: max(1, len(existing_assets) - max_assets + 1)]:
+            try:
+                requests.delete(
+                    f"https://api.github.com/repos/{repo}/releases/assets/{old['id']}",
+                    headers=headers,
+                    timeout=15,
+                )
+            except Exception:
+                pass
 
+    upload_url = rel["upload_url"].split("{")[0]
+    filename = f"{base_title}.mp4"
+    with open(mp4_path, "rb") as f:
+        up_resp = requests.post(
+            f"{upload_url}?name={filename}",
+            headers={"Authorization": f"Bearer {token}", "Content-Type": "video/mp4"},
+            data=f.read(),
+            timeout=180,
+        )
+    if up_resp.status_code not in (200, 201):
+        return {"status": "error", "reason": f"Vault upload failed: {up_resp.text[:180]}"}
+
+    asset = up_resp.json()
     return {
         "status": "ok",
-        "file_id": uploaded_vid.get("id"),
-        "link": uploaded_vid.get("webViewLink"),
+        "asset_id": asset.get("id"),
+        "filename": filename,
+        "asset_api_url": asset.get("url"),
+        "download_url": asset.get("browser_download_url"),
+        "size_bytes": asset.get("size", 0),
     }
+
+
+def upload_to_drive(mp4_path: str, caption_text: str, base_title: str, folder_id: str) -> dict:
+    """Uploads to Google Drive via personal OAuth Refresh Token (recommended — uses 15 GB Gmail quota)
+    or Service Account (for Workspace Shared Drives). Never crashes the pipeline on SA quota error."""
+    if not folder_id:
+        return {"status": "skipped", "reason": "No Drive folder_id configured"}
+
+    creds = None
+    client_id = os.environ.get("DRIVE_CLIENT_ID", "").strip() or os.environ.get("YT_CLIENT_ID", "").strip()
+    client_secret = os.environ.get("DRIVE_CLIENT_SECRET", "").strip() or os.environ.get("YT_CLIENT_SECRET", "").strip()
+    refresh_token = os.environ.get("DRIVE_REFRESH_TOKEN", "").strip()
+
+    if client_id and client_secret and refresh_token:
+        creds = Credentials(
+            token=None,
+            refresh_token=refresh_token,
+            token_uri="https://oauth2.googleapis.com/token",
+            client_id=client_id,
+            client_secret=client_secret,
+            scopes=["https://www.googleapis.com/auth/drive.file"],
+        )
+    else:
+        sa_raw = os.environ.get("GOOGLE_SERVICE_ACCOUNT_JSON", "").strip()
+        if not sa_raw:
+            return {"status": "skipped", "reason": "Drive OAuth not configured (using Private GitHub Vault)"}
+        try:
+            sa_info = json.loads(sa_raw)
+            creds = service_account.Credentials.from_service_account_info(
+                sa_info, scopes=["https://www.googleapis.com/auth/drive.file"]
+            )
+        except Exception as exc:
+            return {"status": "skipped", "reason": f"Invalid Service Account JSON: {str(exc)[:100]}"}
+
+    try:
+        service = build("drive", "v3", credentials=creds, cache_discovery=False)
+        mp4_meta = {"name": f"{base_title}.mp4", "parents": [folder_id]}
+        media = MediaFileUpload(mp4_path, mimetype="video/mp4", resumable=True)
+        uploaded_vid = service.files().create(
+            body=mp4_meta, media_body=media, fields="id, webViewLink", supportsAllDrives=True
+        ).execute()
+
+        txt_meta = {"name": f"{base_title}_caption.txt", "parents": [folder_id]}
+        txt_media = MediaInMemoryUpload(caption_text.encode("utf-8"), mimetype="text/plain")
+        service.files().create(
+            body=txt_meta, media_body=txt_media, fields="id", supportsAllDrives=True
+        ).execute()
+
+        return {
+            "status": "ok",
+            "file_id": uploaded_vid.get("id"),
+            "link": uploaded_vid.get("webViewLink"),
+        }
+    except Exception as exc:
+        msg = str(exc)
+        if "storage quota" in msg.lower() or "storageQuotaExceeded" in msg:
+            return {
+                "status": "skipped",
+                "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy.",
+            }
+        return {"status": "error", "reason": msg[:200]}
 
 
 def upload_temp_github_release(mp4_path: str, tag_name: str) -> dict:
@@ -60,10 +160,7 @@ def upload_temp_github_release(mp4_path: str, tag_name: str) -> dict:
     with open(mp4_path, "rb") as f:
         up_resp = requests.post(
             f"{upload_url}?name={filename}",
-            headers={
-                "Authorization": f"Bearer {token}",
-                "Content-Type": "video/mp4",
-            },
+            headers={"Authorization": f"Bearer {token}", "Content-Type": "video/mp4"},
             data=f.read(),
             timeout=120,
         )
@@ -113,7 +210,6 @@ def publish_instagram_reel(video_url: str, caption: str, ig_user_id: str, meta_t
     if not creation_id:
         return {"status": "error", "reason": f"IG container failed: {create}"}
 
-    # Poll until container finishes processing
     for _ in range(24):
         time.sleep(5)
         st = requests.get(

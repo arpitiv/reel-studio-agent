@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0",
+  "version": "2.0.0",
   "global": {
     "gemini_model": "gemini-3.5-flash-lite",
     "image_fallback_order": [
@@ -11,7 +11,10 @@
     "stuck_views_threshold": 500,
     "stuck_views_streak": 5,
     "default_bgm_volume": 0.14,
-    "keep_history_limit": 1200
+    "keep_history_limit": 1200,
+    "gemini_fallback_models": [
+      "gemini-3.8-flash"
+    ]
   },
   "brands": [
     {

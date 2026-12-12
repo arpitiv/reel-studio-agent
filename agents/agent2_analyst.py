@@ -2,6 +2,7 @@ import argparse
 import datetime
 import json
 import os
+import time
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
@@ -19,6 +20,46 @@ def save_json(path: Path, data):
     path.write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")
 
 
+def call_gemini_resilient(prompt: str, primary_model: str, fallback_models=None) -> dict:
+    api_key = os.environ.get("GEMINI_API_KEY", "").strip()
+    if not api_key:
+        raise RuntimeError("Missing GEMINI_API_KEY")
+    models = []
+    for m in [primary_model] + (fallback_models or ["gemini-3.5-flash-lite", "gemini-3.8-flash"]):
+        m = (m or "").strip()
+        if m and m not in models:
+            models.append(m)
+
+    last_err = None
+    for m in models:
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent"
+        headers = {"x-goog-api-key": api_key, "Content-Type": "application/json"}
+        payload = {
+            "contents": [{"parts": [{"text": prompt}]}],
+            "generationConfig": {"responseMimeType": "application/json"},
+        }
+        for attempt, wait_s in enumerate((10, 25, 45), start=1):
+            try:
+                resp = requests.post(url, headers=headers, json=payload, timeout=75)
+                if resp.status_code in (429, 500, 502, 503, 504):
+                    last_err = f"{m} HTTP {resp.status_code}"
+                    if attempt < 3:
+                        time.sleep(wait_s)
+                        continue
+                    break
+                if resp.status_code == 404:
+                    last_err = f"{m} HTTP 404"
+                    break
+                resp.raise_for_status()
+                txt = resp.json()["candidates"][0]["content"]["parts"][0]["text"]
+                return json.loads(txt[txt.find("{") : txt.rfind("}") + 1])
+            except Exception as exc:
+                last_err = f"{m}: {str(exc)[:140]}"
+                if attempt < 3:
+                    time.sleep(wait_s)
+    raise RuntimeError(f"All Gemini models failed: {last_err}")
+
+
 def fetch_ig_metrics(media_id: str, meta_token: str) -> dict:
     if not media_id or not meta_token:
         return {}
@@ -31,9 +72,26 @@ def fetch_ig_metrics(media_id: str, meta_token: str) -> dict:
         views = None
         for item in r.get("insights", {}).get("data", []):
             if item.get("name") in ("plays", "reach") and item.get("values"):
-                views = item["values"][0].get("value")
+                views = int(item["values"][0].get("value", 0))
                 break
-        return {"views": views, "likes": r.get("like_count"), "comments": r.get("comments_count")}
+        return {"views": views, "likes": r.get("like_count") or 0, "comments": r.get("comments_count") or 0}
+    except Exception:
+        return {}
+
+
+def fetch_fb_metrics(video_id: str, meta_token: str) -> dict:
+    if not video_id or not meta_token:
+        return {}
+    try:
+        r = requests.get(
+            f"https://graph.facebook.com/v21.0/{video_id}",
+            params={"fields": "views,likes.summary(true),comments.summary(true)", "access_token": meta_token},
+            timeout=20,
+        ).json()
+        views = r.get("views")
+        likes = (r.get("likes") or {}).get("summary", {}).get("total_count", 0)
+        comments = (r.get("comments") or {}).get("summary", {}).get("total_count", 0)
+        return {"views": int(views) if views is not None else None, "likes": likes, "comments": comments}
     except Exception:
         return {}
 
@@ -63,7 +121,7 @@ def fetch_yt_metrics(video_id: str, yt_api_key: str) -> dict:
 def fetch_reddit_trends() -> list:
     seeds = []
     subs = ["JEENEETards", "IndianTeenagers", "IndiaInvestments", "AskReddit"]
-    headers = {"User-Agent": "ReelStudioResearchBot/1.0"}
+    headers = {"User-Agent": "AIRAStudioResearchBot/2.0"}
     for sub in subs:
         try:
             r = requests.get(f"https://www.reddit.com/r/{sub}/top.json?t=week&limit=5", headers=headers, timeout=15)
@@ -103,44 +161,118 @@ def run_daily_pulse(config: dict, history: dict, insights: dict):
     threshold = int(config["global"].get("stuck_views_threshold", 500))
     streak_need = int(config["global"].get("stuck_views_streak", 5))
 
-    # Update metrics on last 30 reels
-    for reel in history.get("reels", [])[-30:]:
+    # Update metrics on last 60 reels
+    for reel in history.get("reels", [])[-60:]:
+        if reel.get("error"):
+            continue
         pub = reel.get("publish") or {}
         ig_id = (pub.get("instagram") or {}).get("media_id")
+        fb_id = (pub.get("facebook") or {}).get("video_id")
         yt_id = (pub.get("youtube") or {}).get("video_id")
         m_ig = fetch_ig_metrics(ig_id, meta_default) if ig_id else {}
+        m_fb = fetch_fb_metrics(fb_id, meta_default) if fb_id else {}
         m_yt = fetch_yt_metrics(yt_id, yt_key) if yt_id else {}
-        best_views = max([v for v in [m_ig.get("views"), m_yt.get("views")] if isinstance(v, int)] or [None])
-        if best_views is not None:
+
+        vals = [v for v in [m_ig.get("views"), m_fb.get("views"), m_yt.get("views")] if isinstance(v, int)]
+        if vals:
             reel["metrics"] = {
-                "views": best_views,
-                "ig_views": m_ig.get("views"),
-                "yt_views": m_yt.get("views"),
-                "likes": (m_ig.get("likes") or 0) + (m_yt.get("likes") or 0),
-                "comments": (m_ig.get("comments") or 0) + (m_yt.get("comments") or 0),
+                "views": sum(vals),
+                "ig_views": m_ig.get("views") or 0,
+                "fb_views": m_fb.get("views") or 0,
+                "yt_views": m_yt.get("views") or 0,
+                "likes": (m_ig.get("likes") or 0) + (m_fb.get("likes") or 0) + (m_yt.get("likes") or 0),
+                "comments": (m_ig.get("comments") or 0) + (m_fb.get("comments") or 0) + (m_yt.get("comments") or 0),
             }
 
-    # Stuck-Views Detector per brand
+    now = datetime.datetime.now(datetime.timezone.utc)
+    cutoff_7d = now - datetime.timedelta(days=7)
+    cutoff_14d = now - datetime.timedelta(days=14)
+
+    all_reels = [r for r in history.get("reels", []) if not r.get("error")]
+    total_views = 0
+    total_likes = 0
+    total_comments = 0
+    views_7d = 0
+    views_prev_7d = 0
+    top_reel = {"title": "", "brand_id": "", "views": 0}
+
     b_ins = insights.setdefault("brand_insights", {})
+    top_brand = {"id": "", "views": 0}
+
     for b in config.get("brands", []):
         bid = b["id"]
-        recent = [r for r in history.get("reels", []) if r.get("brand_id") == bid and isinstance((r.get("metrics") or {}).get("views"), int)]
-        last_n = recent[-streak_need:]
+        b_reels = [r for r in all_reels if r.get("brand_id") == bid]
+        measured = [r for r in b_reels if isinstance((r.get("metrics") or {}).get("views"), int)]
+        last_n = measured[-streak_need:]
         stuck = len(last_n) >= streak_need and all(r["metrics"]["views"] < threshold for r in last_n)
+
+        b_total_views = sum(r["metrics"]["views"] for r in measured)
+        b_ig = sum((r["metrics"].get("ig_views") or 0) for r in measured)
+        b_fb = sum((r["metrics"].get("fb_views") or 0) for r in measured)
+        b_yt = sum((r["metrics"].get("yt_views") or 0) for r in measured)
+
+        b_7d = 0
+        b_prev_7d = 0
+        for r in measured:
+            try:
+                ts = datetime.datetime.fromisoformat(r["timestamp"].replace("Z", "+00:00"))
+            except Exception:
+                continue
+            v = r["metrics"]["views"]
+            if ts >= cutoff_7d:
+                b_7d += v
+            elif ts >= cutoff_14d:
+                b_prev_7d += v
+            if v > top_reel["views"]:
+                top_reel = {"title": r.get("title", ""), "brand_id": bid, "views": v}
+
+        total_views += b_total_views
+        total_likes += sum((r["metrics"].get("likes") or 0) for r in measured)
+        total_comments += sum((r["metrics"].get("comments") or 0) for r in measured)
+        views_7d += b_7d
+        views_prev_7d += b_prev_7d
+
+        if b_total_views > top_brand["views"]:
+            top_brand = {"id": bid, "views": b_total_views}
+
+        growth_pct = round(((b_7d - b_prev_7d) / b_prev_7d) * 100, 1) if b_prev_7d > 0 else (100.0 if b_7d > 0 else 0.0)
+
         cur = b_ins.setdefault(bid, {})
         cur["recovery_mode"] = stuck
-        cur["recent_avg_views"] = round(sum(r["metrics"]["views"] for r in recent[-10:]) / len(recent[-10:]), 1) if recent else 0
-        if stuck:
-            cur["recovery_reason"] = f"Last {streak_need} reels under {threshold} views -> switching to 24s high-loop hook shock mode."
-        else:
-            cur["recovery_reason"] = ""
+        cur["reels_count"] = len(b_reels)
+        cur["total_views"] = b_total_views
+        cur["ig_views"] = b_ig
+        cur["fb_views"] = b_fb
+        cur["yt_views"] = b_yt
+        cur["views_7d"] = b_7d
+        cur["growth_pct_7d"] = growth_pct
+        cur["recent_avg_views"] = round(sum(r["metrics"]["views"] for r in measured[-10:]) / len(measured[-10:]), 1) if measured else 0
+        cur["recovery_reason"] = (
+            f"Last {streak_need} reels under {threshold} views -> switching to 24s high-loop hook shock mode."
+            if stuck
+            else ""
+        )
 
-    insights["last_daily_pulse"] = datetime.datetime.now(datetime.timezone.utc).isoformat()
+    net_growth = round(((views_7d - views_prev_7d) / views_prev_7d) * 100, 1) if views_prev_7d > 0 else (100.0 if views_7d > 0 else 0.0)
+    measured_all = [r for r in all_reels if isinstance((r.get("metrics") or {}).get("views"), int)]
+    insights["network_summary"] = {
+        "total_reels_rendered": len(all_reels),
+        "total_views": total_views,
+        "total_likes": total_likes,
+        "total_comments": total_comments,
+        "views_last_7d": views_7d,
+        "growth_pct_7d": net_growth,
+        "avg_views_per_reel": round(total_views / len(measured_all), 1) if measured_all else 0,
+        "top_brand_id": top_brand["id"],
+        "top_reel": top_reel,
+    }
+    insights["last_daily_pulse"] = now.isoformat()
 
 
 def run_weekly_strategy(config: dict, history: dict, insights: dict):
     api_key = os.environ.get("GEMINI_API_KEY", "").strip()
-    model = config["global"].get("gemini_model", "gemini-2.5-flash")
+    model = config["global"].get("gemini_model", "gemini-3.5-flash-lite")
+    fallbacks = config["global"].get("gemini_fallback_models", ["gemini-3.5-flash-lite", "gemini-3.8-flash"])
     insights["trending_seeds"] = fetch_reddit_trends()
 
     if not api_key:
@@ -153,7 +285,7 @@ def run_weekly_strategy(config: dict, history: dict, insights: dict):
         comp_titles = fetch_competitor_yt_rss(b.get("competitor_yt_channels", []))
         recent = [
             {"title": r.get("title"), "topic": r.get("topic"), "views": (r.get("metrics") or {}).get("views")}
-            for r in history.get("reels", []) if r.get("brand_id") == bid
+            for r in history.get("reels", []) if r.get("brand_id") == bid and not r.get("error")
         ][-14:]
 
         prompt = f"""You are Agent 2 (Weekly Viral Algorithm & Competitor Analyst) for brand '{b['name']}' ({b['niche']}).
@@ -170,13 +302,7 @@ Return ONLY valid JSON:
   "suggested_hooks": ["3 high-curiosity 4-word hooks for next week"]
 }}"""
         try:
-            resp = requests.post(
-                f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}",
-                json={"contents": [{"parts": [{"text": prompt}]}], "generationConfig": {"responseMimeType": "application/json"}},
-                timeout=60,
-            )
-            txt = resp.json()["candidates"][0]["content"]["parts"][0]["text"]
-            parsed = json.loads(txt[txt.find("{") : txt.rfind("}") + 1])
+            parsed = call_gemini_resilient(prompt, model, fallbacks)
             b_ins.setdefault(bid, {}).update(parsed)
         except Exception as exc:
             print(f"[ANALYST WARN] Weekly Gemini failed for {bid}: {exc}")

@@ -30,6 +30,7 @@ from publishers import (
     publish_youtube_short,
     upload_temp_github_release,
     upload_to_drive,
+    upload_to_github_vault,
 )
 
 W, H, FPS = 1080, 1920, 30
@@ -64,20 +65,52 @@ def find_font(bold=True, devanagari=False):
     return "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 
 
-def call_gemini(prompt: str, model: str) -> dict:
+def sanitize_err(text: str) -> str:
+    return re.sub(r'key=[^&\s"\']+', "key=REDACTED", str(text))
+
+
+def call_gemini(prompt: str, model: str, fallback_models=None) -> dict:
     api_key = os.environ.get("GEMINI_API_KEY", "").strip()
     if not api_key:
         raise RuntimeError("Missing GEMINI_API_KEY secret.")
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}"
+    candidates = []
+    for m in [model] + (fallback_models or ["gemini-3.5-flash-lite", "gemini-3.8-flash"]):
+        m = (m or "").strip()
+        if m and m not in candidates:
+            candidates.append(m)
+
+    last_err = "Unknown error"
+    headers = {"x-goog-api-key": api_key, "Content-Type": "application/json"}
     payload = {
         "contents": [{"parts": [{"text": prompt}]}],
         "generationConfig": {"temperature": 0.9, "responseMimeType": "application/json"},
     }
-    resp = requests.post(url, json=payload, timeout=90)
-    resp.raise_for_status()
-    txt = resp.json()["candidates"][0]["content"]["parts"][0]["text"]
-    s, e = txt.find("{"), txt.rfind("}")
-    return json.loads(txt[s : e + 1])
+    for m in candidates:
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent"
+        for attempt, wait_s in enumerate((10, 25, 45), start=1):
+            try:
+                resp = requests.post(url, headers=headers, json=payload, timeout=90)
+                if resp.status_code in (429, 500, 502, 503, 504):
+                    last_err = f"{m} HTTP {resp.status_code} (temporary overload)"
+                    print(f"[GEMINI RETRY] {last_err} — attempt {attempt}/3, waiting {wait_s}s...")
+                    if attempt < 3:
+                        time.sleep(wait_s)
+                        continue
+                    break
+                if resp.status_code == 404:
+                    last_err = f"{m} HTTP 404 (model unavailable)"
+                    print(f"[GEMINI FALLBACK] {last_err} — trying next model...")
+                    break
+                resp.raise_for_status()
+                txt = resp.json()["candidates"][0]["content"]["parts"][0]["text"]
+                s, e = txt.find("{"), txt.rfind("}")
+                return json.loads(txt[s : e + 1])
+            except Exception as exc:
+                last_err = sanitize_err(f"{m}: {exc}")[:220]
+                if attempt < 3:
+                    print(f"[GEMINI WARN] {last_err} — retrying in {wait_s}s...")
+                    time.sleep(wait_s)
+    raise RuntimeError(f"All Gemini models failed: {last_err}")
 
 
 def generate_story_plan(brand: dict, config: dict, history: dict, insights: dict, custom_topic: str = "") -> dict:
@@ -156,7 +189,7 @@ Return ONLY valid JSON with this exact schema:
     }}
   ]
 }}"""
-    plan = call_gemini(prompt, config["global"].get("gemini_model", "gemini-2.5-flash"))
+    plan = call_gemini(prompt, config["global"].get("gemini_model", "gemini-3.5-flash-lite"), config["global"].get("gemini_fallback_models", ["gemini-3.5-flash-lite", "gemini-3.8-flash"]))
     plan["topic"] = chosen_topic
     plan["recovery_mode"] = recovery
     return plan
@@ -528,7 +561,10 @@ def run_brand(brand: dict, config: dict, history: dict, insights: dict, custom_t
         pub_results = {}
         caption = plan.get("caption", plan["title"])
 
-        # 1. Google Drive Backup (Always first!)
+        # 0. Private GitHub Reels Vault (Always on — zero extra secrets, streams inside AIRA Studio OS!)
+        pub_results["vault"] = upload_to_github_vault(str(out_mp4), caption, base_title)
+
+        # 1. Optional Google Drive Backup (OAuth Refresh Token or Shared Drive SA)
         if platforms.get("drive", True):
             folder_id = os.environ.get(brand.get("drive_folder_secret", ""), "") or os.environ.get("DRIVE_FOLDER_DEFAULT", "")
             pub_results["drive"] = upload_to_drive(str(out_mp4), caption, base_title, folder_id)
@@ -566,10 +602,16 @@ def run_brand(brand: dict, config: dict, history: dict, insights: dict, custom_t
     if not custom_topic and brand.get("custom_topic_queue"):
         brand["custom_topic_queue"].pop(0)
 
+    first_hook = ""
+    if plan.get("beats"):
+        first_hook = plan["beats"][0].get("hook_banner") or plan["beats"][0].get("line", "")[:80]
     entry = {
         "timestamp": datetime.datetime.now(datetime.timezone.utc).isoformat(),
         "brand_id": brand["id"],
         "title": plan["title"],
+        "hook": first_hook,
+        "caption": caption,
+        "tags": plan.get("tags", []),
         "topic": plan.get("topic", ""),
         "summary": plan.get("summary", ""),
         "template": brand.get("template", ""),
@@ -615,7 +657,7 @@ def main():
                 "timestamp": datetime.datetime.now(datetime.timezone.utc).isoformat(),
                 "brand_id": b["id"],
                 "title": "FAILED_RUN",
-                "error": str(exc)[:300],
+                "error": sanitize_err(exc)[:300],
             })
 
     save_json(hist_path, history)

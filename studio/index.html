@@ -1,660 +1,1632 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" data-theme="dark">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
-<title>Reel Studio · AI Agent Command Center</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" id="metaTheme" content="#050507">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>AIRA Studio OS</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="apple-touch-icon" href="icon-192.png">
 <style>
-:root{
-  --bg:#0b0f19;--card:#131a2a;--card2:#1a2338;--line:#26324d;--txt:#f1f5f9;--mut:#94a3b8;
-  --acc:#f59e0b;--acc2:#fbbf24;--ok:#22c55e;--err:#ef4444;--blue:#38bdf8;
+:root {
+  --bg: #050507;
+  --surface: #0C0C10;
+  --surface-2: #121218;
+  --surface-3: #181822;
+  --border: #1E1E28;
+  --border-strong: #2E2E3D;
+  --text: #F5F5F7;
+  --text-2: #A1A1B0;
+  --text-3: #6C6C7D;
+  --accent: #FFFFFF;
+  --accent-inv: #050507;
+  --green: #22C55E;
+  --green-bg: rgba(34,197,94,.12);
+  --amber: #F59E0B;
+  --amber-bg: rgba(245,158,11,.12);
+  --red: #EF4444;
+  --red-bg: rgba(239,68,68,.12);
+  --blue: #3B82F6;
+  --blue-bg: rgba(59,130,246,.12);
+  --radius: 14px;
+  --radius-sm: 10px;
+  --shadow: 0 12px 32px rgba(0,0,0,.45);
 }
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--txt);padding-bottom:78px}
-header{position:sticky;top:0;z-index:20;background:rgba(11,15,25,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px}
-.brand-title{font-weight:800;font-size:17px;letter-spacing:-.2px;display:flex;align-items:center;gap:8px}
-.badge{font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;background:var(--card2);color:var(--mut);border:1px solid var(--line)}
-.badge.ok{background:rgba(34,197,94,.14);color:#4ade80;border-color:rgba(34,197,94,.35)}
-.badge.warn{background:rgba(245,158,11,.14);color:#fbbf24;border-color:rgba(245,158,11,.35)}
-.badge.err{background:rgba(239,68,68,.14);color:#f87171;border-color:rgba(239,68,68,.35)}
-main{max-width:760px;margin:0 auto;padding:14px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
-.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.between{justify-content:space-between}
-h2{margin:0 0 10px;font-size:16px;font-weight:800}
-h3{margin:0 0 6px;font-size:14px;font-weight:700}
-p,.mute{color:var(--mut);font-size:13px;line-height:1.45;margin:4px 0}
-button{font:inherit;font-weight:700;border:none;border-radius:11px;padding:9px 13px;cursor:pointer;transition:.15s}
-button:active{transform:scale(.97)}
-.btn-pri{background:var(--acc);color:#0b0f19}
-.btn-sec{background:var(--card2);color:var(--txt);border:1px solid var(--line)}
-.btn-ok{background:rgba(34,197,94,.18);color:#4ade80;border:1px solid rgba(34,197,94,.4)}
-.btn-err{background:rgba(239,68,68,.16);color:#f87171;border:1px solid rgba(239,68,68,.35)}
-.btn-sm{padding:6px 10px;font-size:12px;border-radius:9px}
-input,select,textarea{width:100%;background:var(--bg);color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:10px 11px;font:inherit;font-size:13px;margin-top:4px;margin-bottom:10px}
-textarea{min-height:76px;resize:vertical}
-label{display:block;font-size:12px;font-weight:700;color:var(--mut);margin-top:4px}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.pill-row{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
-.tab-view{display:none}
-.tab-view.active{display:block}
-nav{position:fixed;bottom:0;left:0;right:0;z-index:30;background:rgba(11,15,25,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
-nav button{background:none;color:var(--mut);padding:6px 2px;font-size:11px;border-radius:10px;display:flex;flex-direction:column;align-items:center;gap:3px}
-nav button.active{color:var(--acc2);background:rgba(245,158,11,.1)}
-nav button span.ic{font-size:18px}
-.modal{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.72);display:none;align-items:flex-end;justify-content:center}
-.modal.open{display:flex}
-.sheet{background:var(--card);border:1px solid var(--line);border-radius:20px 20px 0 0;width:100%;max-width:740px;max-height:88vh;overflow-y:auto;padding:16px}
-.chat-box{max-height:52vh;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:6px 2px;margin-bottom:10px}
-.msg{padding:10px 12px;border-radius:14px;font-size:13px;line-height:1.5;max-width:92%;white-space:pre-wrap}
-.msg.user{align-self:flex-end;background:var(--acc);color:#0b0f19;font-weight:600}
-.msg.ai{align-self:flex-start;background:var(--card2);border:1px solid var(--line);color:var(--txt)}
-.toast{position:fixed;top:66px;left:50%;transform:translateX(-50%);background:#1e293b;color:#fff;border:1px solid var(--acc);padding:9px 14px;border-radius:999px;font-size:12px;font-weight:700;z-index:90;display:none;max-width:90vw;text-align:center}
-.switch{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;cursor:pointer}
-.switch input{width:auto;margin:0}
+[data-theme="light"] {
+  --bg: #F6F6F8;
+  --surface: #FFFFFF;
+  --surface-2: #F0F0F4;
+  --surface-3: #E6E6EC;
+  --border: #E2E2E9;
+  --border-strong: #CCCCD8;
+  --text: #0A0A0E;
+  --text-2: #525260;
+  --text-3: #7A7A8C;
+  --accent: #0A0A0E;
+  --accent-inv: #FFFFFF;
+  --green: #16A34A;
+  --green-bg: rgba(22,163,74,.10);
+  --amber: #D97706;
+  --amber-bg: rgba(217,119,6,.10);
+  --red: #DC2626;
+  --red-bg: rgba(220,38,38,.10);
+  --blue: #2563EB;
+  --blue-bg: rgba(37,99,235,.10);
+  --shadow: 0 8px 24px rgba(10,10,14,.08);
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body {
+  margin: 0; padding: 0; background: var(--bg); color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+  font-size: 14px; line-height: 1.45; -webkit-font-smoothing: antialiased;
+}
+body { padding-bottom: 84px; min-height: 100vh; }
+
+/* Header */
+header {
+  position: sticky; top: 0; z-index: 40;
+  background: color-mix(in srgb, var(--bg) 86%, transparent);
+  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+  padding: 10px 14px;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+}
+.brand-lockup { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.aira-logo { width: 28px; height: 28px; flex-shrink: 0; }
+.brand-title { font-weight: 700; font-size: 14.5px; letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; }
+.brand-sub { font-size: 10.5px; color: var(--text-3); letter-spacing: .06em; text-transform: uppercase; display: block; margin-top: -1px; }
+.header-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+
+/* Status Pill */
+.status-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--amber); display: inline-block; }
+.status-dot.ok { background: var(--green); box-shadow: 0 0 8px var(--green); }
+.status-dot.err { background: var(--red); }
+.conn-pill {
+  display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px;
+  border-radius: 999px; border: 1px solid var(--border); background: var(--surface);
+  font-size: 11.5px; font-weight: 600; color: var(--text-2); cursor: pointer;
+}
+
+/* Buttons & Inputs */
+button {
+  font-family: inherit; cursor: pointer; border: 1px solid var(--border);
+  background: var(--surface-2); color: var(--text); border-radius: var(--radius-sm);
+  padding: 8px 12px; font-size: 12.5px; font-weight: 600;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  transition: transform .12s ease, background .15s ease, border-color .15s ease;
+}
+button:active { transform: scale(.97); }
+button.pri { background: var(--accent); color: var(--accent-inv); border-color: var(--accent); }
+button.ghost { background: transparent; border-color: var(--border); color: var(--text-2); }
+button.danger { background: var(--red-bg); color: var(--red); border-color: color-mix(in srgb, var(--red) 35%, transparent); }
+button.icon-btn { width: 34px; height: 34px; padding: 0; border-radius: 10px; background: var(--surface); }
+button.sm { padding: 6px 10px; font-size: 11.5px; border-radius: 8px; }
+button svg { width: 15px; height: 15px; flex-shrink: 0; }
+
+input, textarea, select {
+  width: 100%; background: var(--surface-2); color: var(--text);
+  border: 1px solid var(--border); border-radius: var(--radius-sm);
+  padding: 10px 12px; font-family: inherit; font-size: 13.5px; outline: none;
+  transition: border-color .15s ease;
+}
+input:focus, textarea:focus, select:focus { border-color: var(--accent); }
+textarea { min-height: 90px; resize: vertical; line-height: 1.5; }
+label.field-lbl {
+  display: block; font-size: 11px; font-weight: 600; color: var(--text-3);
+  text-transform: uppercase; letter-spacing: .05em; margin: 12px 0 5px;
+}
+
+/* Layout */
+main { max-width: 960px; margin: 0 auto; padding: 14px; }
+.tab-view { display: none; animation: fadeIn .18s ease; }
+.tab-view.active { display: block; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+.card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 14px; margin-bottom: 12px;
+}
+.card-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+.card-title { font-size: 13px; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; color: var(--text-2); display: flex; align-items: center; gap: 7px; margin: 0; }
+.card-title svg { width: 15px; height: 15px; }
+
+.row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.between { justify-content: space-between; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 12px; }
+@media (min-width: 680px) { .kpi-grid { grid-template-columns: repeat(4, 1fr); } }
+
+.kpi {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 13px 14px;
+}
+.kpi-lbl { font-size: 11px; font-weight: 600; color: var(--text-3); text-transform: uppercase; letter-spacing: .05em; }
+.kpi-val { font-size: 22px; font-weight: 700; letter-spacing: -.02em; margin-top: 4px; font-variant-numeric: tabular-nums; }
+.kpi-sub { font-size: 11.5px; color: var(--text-2); margin-top: 3px; display: flex; align-items: center; gap: 5px; }
+
+/* Badges & Pills */
+.pill {
+  display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px;
+  border-radius: 999px; font-size: 11px; font-weight: 600;
+  border: 1px solid var(--border); background: var(--surface-2); color: var(--text-2);
+}
+.pill.ok { color: var(--green); background: var(--green-bg); border-color: color-mix(in srgb, var(--green) 30%, transparent); }
+.pill.warn { color: var(--amber); background: var(--amber-bg); border-color: color-mix(in srgb, var(--amber) 30%, transparent); }
+.pill.err { color: var(--red); background: var(--red-bg); border-color: color-mix(in srgb, var(--red) 30%, transparent); }
+.pill.info { color: var(--blue); background: var(--blue-bg); border-color: color-mix(in srgb, var(--blue) 30%, transparent); }
+
+/* Toggle Switch */
+.toggle { position: relative; display: inline-block; width: 40px; height: 22px; flex-shrink: 0; }
+.toggle input { opacity: 0; width: 0; height: 0; }
+.toggle-track {
+  position: absolute; inset: 0; background: var(--surface-3); border: 1px solid var(--border-strong);
+  border-radius: 999px; transition: .2s; cursor: pointer;
+}
+.toggle-track::before {
+  content: ""; position: absolute; width: 16px; height: 16px; left: 2px; top: 2px;
+  background: var(--text-2); border-radius: 50%; transition: .2s;
+}
+.toggle input:checked + .toggle-track { background: var(--accent); border-color: var(--accent); }
+.toggle input:checked + .toggle-track::before { transform: translateX(18px); background: var(--accent-inv); }
+
+/* Brand Card */
+.brand-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 14px; margin-bottom: 10px;
+}
+.brand-card.paused { opacity: .68; }
+.brand-name { font-size: 15.5px; font-weight: 700; margin: 0; }
+.brand-meta { font-size: 12px; color: var(--text-3); margin-top: 2px; }
+.brand-stats {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
+  background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: var(--radius-sm); padding: 8px; margin: 10px 0;
+  text-align: center;
+}
+.bs-v { font-size: 13.5px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.bs-l { font-size: 10px; color: var(--text-3); text-transform: uppercase; letter-spacing: .04em; }
+.topic-preview {
+  font-size: 12px; color: var(--text-2); padding: 7px 10px;
+  border-left: 2px solid var(--border-strong); background: var(--surface-2);
+  border-radius: 0 8px 8px 0; margin: 8px 0 10px;
+}
+
+/* Library Reel Card */
+.reel-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 13px 14px; margin-bottom: 10px;
+}
+.reel-title { font-size: 14.5px; font-weight: 700; margin: 0 0 4px; }
+.reel-hook { font-size: 12px; color: var(--text-2); margin: 4px 0 8px; }
+.reel-err {
+  font-size: 11.5px; color: var(--red); background: var(--red-bg);
+  padding: 8px 10px; border-radius: 8px; margin-top: 8px; word-break: break-word;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* Boardroom Video Call Stage */
+.meet-stage {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 12px; margin-bottom: 12px;
+}
+.meet-lead {
+  position: relative; border-radius: 12px; border: 1px solid var(--border-strong);
+  background: radial-gradient(circle at 50% 35%, color-mix(in srgb, var(--accent) 8%, var(--surface-2)), var(--surface-2));
+  padding: 18px 14px; display: flex; align-items: center; gap: 16px; margin-bottom: 10px;
+  transition: border-color .2s, box-shadow .2s;
+}
+.meet-lead.speaking { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent), 0 0 24px color-mix(in srgb, var(--accent) 18%, transparent); }
+.aira-orb-wrap {
+  width: 66px; height: 66px; border-radius: 50%; flex-shrink: 0;
+  border: 1px solid var(--border-strong); background: var(--bg);
+  display: flex; align-items: center; justify-content: center; position: relative;
+}
+.aira-orb-wrap::after {
+  content: ""; position: absolute; inset: -6px; border-radius: 50%;
+  border: 1.5px solid var(--accent); opacity: 0; transform: scale(.9);
+}
+.speaking .aira-orb-wrap::after { animation: pulseRing 1.4s infinite ease-out; }
+@keyframes pulseRing { 0% { opacity: .65; transform: scale(.94); } 100% { opacity: 0; transform: scale(1.24); } }
+
+.meet-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.meet-tile {
+  position: relative; border-radius: 12px; border: 1px solid var(--border);
+  background: var(--surface-2); min-height: 112px; overflow: hidden;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 12px 10px; text-align: center; transition: border-color .2s, box-shadow .2s;
+  cursor: pointer;
+}
+.meet-tile.speaking { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.meet-tile.selected { border-color: var(--accent); }
+.tile-avatar {
+  width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--border-strong);
+  background: var(--bg); display: flex; align-items: center; justify-content: center;
+  margin-bottom: 7px; font-weight: 700; font-size: 13px; letter-spacing: .04em; position: relative;
+}
+.tile-avatar::after {
+  content: ""; position: absolute; inset: -5px; border-radius: 50%;
+  border: 1.5px solid var(--accent); opacity: 0;
+}
+.meet-tile.speaking .tile-avatar::after { animation: pulseRing 1.3s infinite ease-out; }
+.tile-name { font-size: 12px; font-weight: 700; }
+.tile-role { font-size: 10.5px; color: var(--text-3); }
+.tile-badge {
+  position: absolute; top: 7px; right: 7px; font-size: 9.5px; font-weight: 700;
+  letter-spacing: .05em; text-transform: uppercase; padding: 2px 6px;
+  border-radius: 6px; background: color-mix(in srgb, var(--bg) 82%, transparent);
+  border: 1px solid var(--border); color: var(--text-2);
+}
+.meet-tile video {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  transform: scaleX(-1);
+}
+.cam-overlay {
+  position: absolute; left: 8px; bottom: 7px; z-index: 2;
+  background: rgba(5,5,7,.72); color: #fff; font-size: 10.5px; font-weight: 600;
+  padding: 2px 7px; border-radius: 6px; backdrop-filter: blur(6px);
+}
+
+.meet-dock {
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  padding: 10px 0 4px;
+}
+.dock-btn {
+  width: 44px; height: 44px; border-radius: 50%; padding: 0;
+  border: 1px solid var(--border-strong); background: var(--surface-2);
+}
+.dock-btn.on { background: var(--accent); color: var(--accent-inv); border-color: var(--accent); }
+.dock-btn.end { background: var(--red); color: #fff; border-color: var(--red); }
+
+.chat-feed {
+  max-height: 290px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px;
+  padding: 8px 0;
+}
+.msg {
+  padding: 10px 12px; border-radius: 12px; font-size: 13px; line-height: 1.5;
+  border: 1px solid var(--border); background: var(--surface-2); max-width: 94%;
+  white-space: pre-wrap;
+}
+.msg.user { align-self: flex-end; background: var(--accent); color: var(--accent-inv); border-color: var(--accent); }
+.msg-sender { font-size: 10.5px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; opacity: .7; margin-bottom: 4px; }
+.patch-card {
+  margin-top: 8px; padding: 10px; border-radius: 10px;
+  border: 1px solid color-mix(in srgb, var(--green) 40%, transparent);
+  background: var(--green-bg);
+}
+.patch-card pre {
+  margin: 6px 0; font-size: 11px; overflow-x: auto; max-height: 130px;
+  background: var(--bg); color: var(--text); padding: 8px; border-radius: 8px;
+}
+
+/* Bottom Navigation */
+nav.bottom-nav {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 40;
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+  border-top: 1px solid var(--border);
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
+}
+.nav-item {
+  border: none; background: transparent; color: var(--text-3);
+  flex-direction: column; gap: 3px; padding: 6px 4px; font-size: 10.5px; font-weight: 600;
+  border-radius: 10px;
+}
+.nav-item svg { width: 19px; height: 19px; }
+.nav-item.active { color: var(--text); background: var(--surface-2); }
+
+/* Modals */
+.modal {
+  position: fixed; inset: 0; z-index: 80; background: rgba(0,0,0,.72);
+  backdrop-filter: blur(6px); display: none; align-items: flex-end; justify-content: center;
+}
+.modal.open { display: flex; }
+@media (min-width: 640px) { .modal { align-items: center; } }
+.sheet {
+  width: 100%; max-width: 560px; max-height: 90vh; overflow-y: auto;
+  background: var(--surface); border: 1px solid var(--border-strong);
+  border-radius: 18px 18px 0 0; padding: 18px 16px 24px; box-shadow: var(--shadow);
+}
+@media (min-width: 640px) { .sheet { border-radius: 18px; } }
+
+/* Lock Screen */
+#lockScreen {
+  position: fixed; inset: 0; z-index: 120; background: var(--bg);
+  display: none; flex-direction: column; align-items: center; justify-content: center;
+  padding: 24px; text-align: center;
+}
+#lockScreen.open { display: flex; }
+.pin-dots { display: flex; gap: 12px; margin: 20px 0 24px; }
+.pin-dot { width: 12px; height: 12px; border-radius: 50%; border: 1.5px solid var(--border-strong); transition: .15s; }
+.pin-dot.filled { background: var(--accent); border-color: var(--accent); }
+.keypad { display: grid; grid-template-columns: repeat(3, 68px); gap: 12px; }
+.key-btn {
+  width: 68px; height: 56px; border-radius: 14px; font-size: 20px; font-weight: 600;
+  background: var(--surface); border: 1px solid var(--border);
+}
+
+/* Toast */
+#toast {
+  position: fixed; top: 64px; left: 50%; transform: translateX(-50%) translateY(-14px);
+  z-index: 140; background: var(--accent); color: var(--accent-inv);
+  padding: 9px 16px; border-radius: 999px; font-size: 12.5px; font-weight: 600;
+  opacity: 0; pointer-events: none; transition: .2s ease; box-shadow: var(--shadow);
+  max-width: 90vw; text-align: center;
+}
+#toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+.mute { color: var(--text-3); font-size: 12px; }
+.seg { display: inline-flex; gap: 4px; background: var(--surface-2); padding: 3px; border-radius: 10px; border: 1px solid var(--border); overflow-x: auto; max-width: 100%; }
+.seg button { border: none; background: transparent; padding: 6px 10px; font-size: 11.5px; color: var(--text-2); border-radius: 7px; white-space: nowrap; }
+.seg button.active { background: var(--accent); color: var(--accent-inv); }
 </style>
 </head>
 <body>
+
+<!-- PASSCODE LOCK SCREEN -->
+<div id="lockScreen">
+  <svg class="aira-logo" style="width:52px;height:52px;margin-bottom:12px" viewBox="0 0 512 512">
+    <g fill="none" stroke="currentColor" stroke-linecap="round">
+      <circle cx="256" cy="256" r="142" stroke-width="18" opacity="0.28"/>
+      <ellipse cx="256" cy="256" rx="164" ry="72" transform="rotate(-32 256 256)" stroke-width="20"/>
+      <ellipse cx="256" cy="256" rx="164" ry="72" transform="rotate(32 256 256)" stroke-width="20"/>
+    </g>
+    <circle cx="256" cy="256" r="34" fill="currentColor"/>
+    <circle cx="386" cy="176" r="14" fill="currentColor"/>
+  </svg>
+  <div style="font-size:15px;font-weight:700;letter-spacing:.08em;text-transform:uppercase">AIRA STUDIO OS</div>
+  <div class="mute" id="lockHint" style="margin-top:4px">Enter Studio Passcode to unlock</div>
+  <div class="pin-dots" id="pinDots"></div>
+  <div class="keypad" id="keypad"></div>
+</div>
+
+<!-- HEADER -->
 <header>
-  <div class="brand-title">🎬 Reel Studio <span id="connBadge" class="badge warn">Not Connected</span></div>
-  <div class="row">
-    <button class="btn-sec btn-sm" onclick="syncAll()">↻ Sync</button>
-    <button class="btn-pri btn-sm" onclick="openConnect()">🔑 Connect</button>
+  <div class="brand-lockup">
+    <svg class="aira-logo" viewBox="0 0 512 512" aria-label="AIRA Logo">
+      <g fill="none" stroke="currentColor" stroke-linecap="round">
+        <circle cx="256" cy="256" r="142" stroke-width="18" opacity="0.28"/>
+        <ellipse cx="256" cy="256" rx="164" ry="72" transform="rotate(-32 256 256)" stroke-width="22"/>
+        <ellipse cx="256" cy="256" rx="164" ry="72" transform="rotate(32 256 256)" stroke-width="22"/>
+      </g>
+      <circle cx="256" cy="256" r="34" fill="currentColor"/>
+      <circle cx="386" cy="176" r="14" fill="currentColor"/>
+    </svg>
+    <div>
+      <div class="brand-title">AIRA Studio</div>
+      <span class="brand-sub">Autonomous Media OS</span>
+    </div>
+  </div>
+  <div class="header-actions">
+    <button id="installBtn" class="sm pri" style="display:none" onclick="installPWA()">Install</button>
+    <div class="conn-pill" onclick="openModal('connectModal')" title="Repo Connection">
+      <span class="status-dot" id="connDot"></span>
+      <span id="connLabel">Connect</span>
+    </div>
+    <button class="icon-btn" onclick="openInAiraBridge()" title="Discuss Studio Brief in Main AIRA App">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+    </button>
+    <button class="icon-btn" onclick="toggleTheme()" title="Switch Dark / Light Theme">
+      <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+    </button>
+    <button class="icon-btn" onclick="lockStudioNow()" title="Lock Studio">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+    </button>
+    <button class="icon-btn" onclick="syncAll()" title="Sync Live Repo Data">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
+    </button>
   </div>
 </header>
 
-<div id="toast" class="toast"></div>
-
 <main>
-  <!-- TAB 1: BRANDS -->
-  <section id="tab-brands" class="tab-view active">
-    <div class="row between" style="margin-bottom:10px">
-      <div>
-        <h2 style="margin:0">Your Brands &amp; Channels</h2>
-        <div class="mute" id="brandSummary">Connect your Private GitHub Repo to manage 1–18 channels.</div>
+  <!-- TAB 1: STUDIO OVERVIEW & 18-CHANNEL NETWORK -->
+  <section id="tab-studio" class="tab-view active">
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="kpi-lbl">Network Views</div>
+        <div class="kpi-val" id="kViews">0</div>
+        <div class="kpi-sub" id="kGrowth">Syncing network...</div>
       </div>
-      <button class="btn-pri btn-sm" onclick="openBrandEditor()">+ Add Brand</button>
+      <div class="kpi">
+        <div class="kpi-lbl">Reels Produced</div>
+        <div class="kpi-val" id="kReels">0</div>
+        <div class="kpi-sub" id="kAvg">Avg 0 views/reel</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-lbl">Active Channels</div>
+        <div class="kpi-val" id="kChannels">0 / 18</div>
+        <div class="kpi-sub" id="kBrands">0 active brands</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-lbl">System Health</div>
+        <div class="kpi-val" id="kHealth" style="font-size:18px;margin-top:7px">READY</div>
+        <div class="kpi-sub" id="kHealthSub">Watchdog idle</div>
+      </div>
     </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          Executive Controls
+        </h2>
+        <span class="pill" id="topBrandPill">Top Brand: —</span>
+      </div>
+      <div class="row">
+        <button class="pri sm" onclick="triggerWorkflow('daily_creator.yml',{})">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          Generate All Enabled
+        </button>
+        <button class="sm" onclick="openBrandEditor(-1)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          New Brand
+        </button>
+        <button class="sm ghost" onclick="triggerWorkflow('analyst.yml',{mode:'daily'})">Run Analyst</button>
+        <button class="sm ghost" onclick="triggerWorkflow('watchdog.yml',{test_alert:'false'})">Run Watchdog</button>
+      </div>
+    </div>
+
     <div id="brandList"></div>
   </section>
 
-  <!-- TAB 2: ENGINE & BRAIN -->
+  <!-- TAB 2: LIBRARY (VIDEOS, TITLES & CAPTIONS) -->
+  <section id="tab-library" class="tab-view">
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="2"/><polygon points="10 9 15 12 10 15 10 9"/></svg>
+          Production Library
+        </h2>
+        <button class="sm ghost" onclick="syncAll()">Refresh</button>
+      </div>
+      <div class="row between">
+        <div class="seg" id="libStatusSeg">
+          <button class="active" onclick="setLibFilter('all',this)">All</button>
+          <button onclick="setLibFilter('ok',this)">Ready</button>
+          <button onclick="setLibFilter('err',this)">Failed</button>
+        </div>
+        <select id="libBrandFilter" style="width:auto;padding:6px 10px;font-size:12px" onchange="renderLibrary()">
+          <option value="all">All Brands</option>
+        </select>
+      </div>
+    </div>
+    <div id="libraryList"></div>
+  </section>
+
+  <!-- TAB 3: LIVE VIDEO-CALL BOARDROOM (AIRA CHIEF OF STAFF + 3 AGENTS) -->
+  <section id="tab-boardroom" class="tab-view">
+    <div class="meet-stage">
+      <div class="card-head" style="margin-bottom:8px">
+        <h2 class="card-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+          Executive Boardroom
+        </h2>
+        <span class="pill ok" id="meetLivePill">LIVE SYNC</span>
+      </div>
+
+      <!-- AIRA CHIEF OF STAFF LEAD TILE -->
+      <div class="meet-lead" id="tile-aira" onclick="setMeetTarget('aira')">
+        <div class="aira-orb-wrap">
+          <svg style="width:36px;height:36px" viewBox="0 0 512 512">
+            <g fill="none" stroke="currentColor" stroke-linecap="round">
+              <circle cx="256" cy="256" r="142" stroke-width="18" opacity="0.28"/>
+              <ellipse cx="256" cy="256" rx="164" ry="72" transform="rotate(-32 256 256)" stroke-width="22"/>
+              <ellipse cx="256" cy="256" rx="164" ry="72" transform="rotate(32 256 256)" stroke-width="22"/>
+            </g>
+            <circle cx="256" cy="256" r="34" fill="currentColor"/>
+            <circle cx="386" cy="176" r="14" fill="currentColor"/>
+          </svg>
+        </div>
+        <div style="flex:1;min-width:0">
+          <div style="font-size:15px;font-weight:700">AIRA · Chief of Staff</div>
+          <div class="mute">Founder's Right Hand · Overseeing all 3 agents &amp; 18 channels</div>
+          <div class="row" style="margin-top:6px">
+            <span class="pill ok" id="st-aira">ONLINE</span>
+            <span class="pill" id="meetScopeLabel">Mode: 1-on-1 with AIRA</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2x2 PARTICIPANT GRID -->
+      <div class="meet-grid">
+        <div class="meet-tile" id="tile-a1" onclick="setMeetTarget('agent1')">
+          <span class="tile-badge" id="st-a1">READY</span>
+          <div class="tile-avatar">A1</div>
+          <div class="tile-name">Agent 1</div>
+          <div class="tile-role">Creative Director</div>
+        </div>
+        <div class="meet-tile" id="tile-a2" onclick="setMeetTarget('agent2')">
+          <span class="tile-badge" id="st-a2">READY</span>
+          <div class="tile-avatar">A2</div>
+          <div class="tile-name">Agent 2</div>
+          <div class="tile-role">Growth Analyst</div>
+        </div>
+        <div class="meet-tile" id="tile-a3" onclick="setMeetTarget('agent3')">
+          <span class="tile-badge" id="st-a3">READY</span>
+          <div class="tile-avatar">A3</div>
+          <div class="tile-name">Agent 3</div>
+          <div class="tile-role">Systems Watchdog</div>
+        </div>
+        <div class="meet-tile" id="tile-ceo" onclick="toggleCamera()">
+          <span class="tile-badge" id="st-ceo">CAM OFF</span>
+          <video id="ceoCam" autoplay playsinline muted style="display:none"></video>
+          <div class="tile-avatar" id="ceoAvatar">CEO</div>
+          <div class="tile-name" id="ceoName">Arpit</div>
+          <div class="tile-role" id="ceoRole">Founder · Tap for Cam</div>
+          <span class="cam-overlay" id="camOverlay" style="display:none">Arpit · Founder</span>
+        </div>
+      </div>
+
+      <!-- SCOPE SELECTOR -->
+      <div class="row" style="margin-top:10px;justify-content:center">
+        <div class="seg" id="meetSeg">
+          <button class="active" data-t="aira" onclick="setMeetTarget('aira')">AIRA (1-on-1)</button>
+          <button data-t="all" onclick="setMeetTarget('all')">Full Boardroom</button>
+          <button data-t="agent1" onclick="setMeetTarget('agent1')">Agent 1</button>
+          <button data-t="agent2" onclick="setMeetTarget('agent2')">Agent 2</button>
+          <button data-t="agent3" onclick="setMeetTarget('agent3')">Agent 3</button>
+        </div>
+      </div>
+
+      <!-- MEET CONTROL DOCK -->
+      <div class="meet-dock">
+        <button class="dock-btn" id="micBtn" onclick="startVoiceInput()" title="Speak Order">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+        </button>
+        <button class="dock-btn" id="camBtn" onclick="toggleCamera()" title="Toggle Local Camera">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+        </button>
+        <button class="dock-btn on" id="spkBtn" onclick="toggleSpeaker()" title="Toggle Voice Playback">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+        </button>
+        <button class="dock-btn end" onclick="endBoardroomCall()" title="End Call & Clear Speech">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.68 13.31a16 16 0 0 0 3.41 2.6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7 2 2 0 0 1 1.72 2v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.42 19.42 0 0 1-3.33-2.67m-2.67-3.34a19.79 19.79 0 0 1-3.07-8.63A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- LIVE TRANSCRIPT & ORDERS -->
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">Live Meeting Transcript</h2>
+        <button class="sm ghost" onclick="clearBoardroom()">Clear</button>
+      </div>
+      <div class="chat-feed" id="chatFeed">
+        <div class="msg">
+          <div class="msg-sender">AIRA · Chief of Staff</div>
+          Studio online hai Arpit. Pucho: "Aaj network ka kya status hai?", "Kaunsa agent fail hua?", ya "Brand 1 par Kota suspense hooks tight karo". Main sab agents monitor kar rahi hoon.
+        </div>
+      </div>
+      <div class="row" style="margin-top:8px;flex-wrap:nowrap">
+        <input id="chatInput" placeholder="Give executive order or ask AIRA..." onkeydown="if(event.key==='Enter')sendBoardroom()">
+        <button class="pri" onclick="sendBoardroom()">Send</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: ENGINE, WATCHDOG, ALERTS & SECURITY VAULT -->
   <section id="tab-engine" class="tab-view">
     <div class="card">
-      <h2>⚙️ Global Engine Settings</h2>
-      <label>Gemini Model</label>
-      <input id="gModel" value="gemini-2.5-flash">
-      <label>Image Fallback Order (comma-separated: cloudflare, huggingface, pollinations)</label>
+      <div class="card-head">
+        <h2 class="card-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          AI Engine Configuration
+        </h2>
+      </div>
+      <div class="grid2">
+        <div><label class="field-lbl">Primary Gemini Model</label><input id="gModel" value="gemini-3.5-flash-lite"></div>
+        <div><label class="field-lbl">Fallback Models (CSV)</label><input id="gFallbackModels" value="gemini-3.8-flash"></div>
+      </div>
+      <label class="field-lbl">Image Fallback Order</label>
       <input id="gFallback" value="cloudflare, huggingface, pollinations">
       <div class="grid2">
-        <div><label>Max Jitter (mins)</label><input id="gJitter" type="number" value="14"></div>
-        <div><label>BGM Volume (0.05–0.30)</label><input id="gBgm" type="number" step="0.01" value="0.14"></div>
+        <div><label class="field-lbl">Publish Jitter (mins)</label><input id="gJitter" type="number" value="14"></div>
+        <div><label class="field-lbl">BGM Volume (0.05–0.30)</label><input id="gBgm" type="number" step="0.01" value="0.14"></div>
       </div>
       <div class="grid2">
-        <div><label>Stuck Views Threshold</label><input id="gStuckThr" type="number" value="500"></div>
-        <div><label>Stuck Streak (Reels)</label><input id="gStuckStr" type="number" value="5"></div>
+        <div><label class="field-lbl">Stuck Views Threshold</label><input id="gStuckThr" type="number" value="500"></div>
+        <div><label class="field-lbl">Stuck Streak (Reels)</label><input id="gStuckStr" type="number" value="5"></div>
       </div>
-      <button class="btn-pri" style="width:100%" onclick="saveGlobalSettings()">💾 Save Global Config to GitHub</button>
+      <button class="pri" style="width:100%;margin-top:12px" onclick="saveGlobalSettings()">Save Engine Config to GitHub</button>
     </div>
 
     <div class="card">
-      <h2>🧠 Agent 1 Psychology Rulebook (psychology.md)</h2>
-      <textarea id="psychEditor" style="min-height:180px"></textarea>
-      <button class="btn-sec" style="width:100%" onclick="savePsychology()">💾 Save Psychology Rules</button>
+      <div class="card-head">
+        <h2 class="card-title">Viral Psychology Rulebook (psychology.md)</h2>
+      </div>
+      <textarea id="psychEditor" style="min-height:170px"></textarea>
+      <button style="width:100%;margin-top:10px" onclick="savePsychology()">Save Psychology Rules</button>
     </div>
 
     <div class="card">
-      <h2>⚡ Manual Agent Triggers</h2>
+      <div class="card-head">
+        <h2 class="card-title">Proactive Alerts &amp; Watchdog</h2>
+        <span class="pill" id="alertStatusPill">—</span>
+      </div>
+      <div id="watchdogReport" class="mute" style="margin-bottom:10px">Sync repo to load Watchdog diagnostics.</div>
+      <div id="insightsReport" class="mute" style="margin-bottom:12px"></div>
       <div class="row">
-        <button class="btn-sec btn-sm" onclick="triggerWorkflow('analyst.yml',{mode:'daily'})">Run Agent 2 (Daily Pulse)</button>
-        <button class="btn-sec btn-sm" onclick="triggerWorkflow('analyst.yml',{mode:'weekly'})">Run Agent 2 (Weekly Strategy)</button>
-        <button class="btn-sec btn-sm" onclick="triggerWorkflow('watchdog.yml',{})">Run Agent 3 (Watchdog)</button>
+        <button class="sm pri" onclick="triggerWorkflow('watchdog.yml',{test_alert:'true'})">Send Test Alert (Telegram / Email)</button>
+        <button class="sm" onclick="triggerWorkflow('analyst.yml',{mode:'weekly'})">Run Weekly Strategy</button>
       </div>
-    </div>
-  </section>
-
-  <!-- TAB 3: PULSE & HEALTH -->
-  <section id="tab-pulse" class="tab-view">
-    <div class="card">
-      <div class="row between">
-        <h2 style="margin:0">🛡️ Agent 3 · Health Watchdog</h2>
-        <span id="healthBadge" class="badge">—</span>
-      </div>
-      <div id="healthBody" class="mute" style="margin-top:8px">Sync repo to load live health report.</div>
     </div>
 
     <div class="card">
-      <h2>📈 Agent 2 · Weekly Analyst &amp; Stuck-Views Recovery</h2>
-      <div id="insightsBody" class="mute">Sync repo to load live insights.</div>
-    </div>
-
-    <div class="card">
-      <h2>🎞️ Recent Rendered Reels (history.json)</h2>
-      <div id="historyBody" class="mute">No reels yet.</div>
-    </div>
-  </section>
-
-  <!-- TAB 4: AGENT BOARDROOM -->
-  <section id="tab-boardroom" class="tab-view">
-    <div class="card">
-      <div class="row between">
-        <div>
-          <h2 style="margin:0">🎙️ Agent Boardroom</h2>
-          <div class="mute">Live meeting grounded in real repo stats &amp; logs.</div>
-        </div>
-        <label class="switch"><input type="checkbox" id="voiceOutToggle"> 🔊 Speak</label>
+      <div class="card-head">
+        <h2 class="card-title">Security Vault &amp; Passcode</h2>
       </div>
-      <div class="pill-row" style="margin-top:10px">
-        <button class="btn-pri btn-sm" id="ag-all" onclick="setAgentMode('all')">All 3 Agents</button>
-        <button class="btn-sec btn-sm" id="ag-creator" onclick="setAgentMode('creator')">Agent 1 · Creator</button>
-        <button class="btn-sec btn-sm" id="ag-analyst" onclick="setAgentMode('analyst')">Agent 2 · Analyst</button>
-        <button class="btn-sec btn-sm" id="ag-watchdog" onclick="setAgentMode('watchdog')">Agent 3 · Watchdog</button>
-      </div>
-      <div id="chatBox" class="chat-box">
-        <div class="msg ai">Boardroom ready hai bhai! Sync ke baad pucho: "Is hafte kaunsa channel stuck hai?", "Page 2 par JEE + Money hooks strong karo", ya koi bhi naya order do.</div>
-      </div>
-      <div id="pendingPatchBox" style="display:none;margin-bottom:10px" class="card">
-        <h3>📋 Proposed Config Update</h3>
-        <pre id="patchPreview" style="font-size:11px;overflow:auto;max-height:140px;background:var(--bg);padding:8px;border-radius:8px"></pre>
-        <div class="row">
-          <button class="btn-ok btn-sm" onclick="applyPendingPatch()">✅ Approve &amp; Apply to GitHub</button>
-          <button class="btn-sec btn-sm" onclick="clearPendingPatch()">Dismiss</button>
-        </div>
-      </div>
-      <div class="row" style="flex-wrap:nowrap">
-        <button class="btn-sec" onclick="startVoiceInput()" title="Speak">🎤</button>
-        <input id="chatInput" placeholder="Give orders or ask your agents..." style="margin:0" onkeydown="if(event.key==='Enter')sendBoardroom()">
-        <button class="btn-pri" onclick="sendBoardroom()">Send</button>
+      <p class="mute" style="margin:0 0 10px">Lock AIRA Studio OS on this device with a 4–6 digit PIN (SHA-256 hashed locally).</p>
+      <div class="row">
+        <button class="sm pri" onclick="openPinSetup()">Set / Change Passcode</button>
+        <button class="sm ghost" onclick="removePasscode()">Disable Passcode</button>
+        <button class="sm" onclick="openModal('connectModal')">Edit API Keys</button>
       </div>
     </div>
   </section>
 </main>
 
-<nav>
-  <button class="active" onclick="switchTab('brands',this)"><span class="ic">🎬</span>Brands</button>
-  <button onclick="switchTab('engine',this)"><span class="ic">⚙️</span>Engine</button>
-  <button onclick="switchTab('pulse',this)"><span class="ic">📊</span>Pulse</button>
-  <button onclick="switchTab('boardroom',this)"><span class="ic">🎙️</span>Boardroom</button>
+<!-- BOTTOM NAV -->
+<nav class="bottom-nav">
+  <button class="nav-item active" data-tab="studio" onclick="switchTab('studio',this)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+    Studio
+  </button>
+  <button class="nav-item" data-tab="library" onclick="switchTab('library',this)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="2"/><polygon points="10 9 15 12 10 15 10 9"/></svg>
+    Library
+  </button>
+  <button class="nav-item" data-tab="boardroom" onclick="switchTab('boardroom',this)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+    Boardroom
+  </button>
+  <button class="nav-item" data-tab="engine" onclick="switchTab('engine',this)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M4.93 4.93l2.12 2.12m9.9 9.9 2.12 2.12M2 12h3m14 0h3M4.93 19.07l2.12-2.12m9.9-9.9 2.12-2.12"/></svg>
+    Engine
+  </button>
 </nav>
 
 <!-- CONNECT MODAL -->
-<div id="connectModal" class="modal" onclick="if(event.target===this)this.classList.remove('open')">
+<div id="connectModal" class="modal" onclick="if(event.target===this)closeModal('connectModal')">
   <div class="sheet">
-    <h2>🔑 Connect Private GitHub Repo</h2>
-    <p class="mute">Keys stay 100% inside your phone's local browser storage — never sent to any third-party server.</p>
-    <label>GitHub Repository (owner/repo)</label>
-    <input id="cRepo" placeholder="username/reel-studio-agent">
-    <label>Branch</label>
+    <div class="card-head"><h2 class="card-title">Connect Private GitHub Repo</h2><button class="sm ghost" onclick="closeModal('connectModal')">Close</button></div>
+    <p class="mute" style="margin:0 0 8px">Stored strictly inside your device browser storage. Never sent to any third-party server.</p>
+    <label class="field-lbl">GitHub Repository (owner/repo)</label>
+    <input id="cRepo" placeholder="arpitiv/reel-studio-agent">
+    <label class="field-lbl">Branch</label>
     <input id="cBranch" value="main">
-    <label>GitHub Fine-Grained Token (Contents + Actions R/W)</label>
-    <input id="cGhPat" type="password" placeholder="github_pat_...">
-    <label>Gemini API Key (for Boardroom Meetings)</label>
-    <input id="cGemini" type="password" placeholder="AIza...">
-    <div class="row">
-      <button class="btn-pri" style="flex:1" onclick="saveCreds()">Save &amp; Sync</button>
-      <button class="btn-sec" onclick="document.getElementById('connectModal').classList.remove('open')">Cancel</button>
-    </div>
+    <label class="field-lbl">GitHub Token (Classic repo+workflow OR Fine-grained Contents+Actions R/W)</label>
+    <input id="cGhPat" type="password" placeholder="ghp_... or github_pat_...">
+    <label class="field-lbl">Gemini API Key (for AIRA Chief of Staff &amp; Boardroom)</label>
+    <input id="cGemini" type="password" placeholder="AQ.Ab8... or AIza...">
+    <button class="pri" style="width:100%;margin-top:14px" onclick="saveCreds()">Save &amp; Sync Studio</button>
   </div>
 </div>
 
 <!-- BRAND EDITOR MODAL -->
-<div id="brandModal" class="modal" onclick="if(event.target===this)this.classList.remove('open')">
+<div id="brandModal" class="modal" onclick="if(event.target===this)closeModal('brandModal')">
   <div class="sheet">
-    <h2 id="bmTitle">Edit Brand</h2>
+    <div class="card-head"><h2 class="card-title" id="bmTitle">Configure Brand</h2><button class="sm ghost" onclick="closeModal('brandModal')">Close</button></div>
     <input type="hidden" id="bmIdx">
     <div class="grid2">
-      <div><label>Brand ID (no spaces)</label><input id="bmId" placeholder="brand_4_tech"></div>
-      <div><label>Display Name</label><input id="bmName" placeholder="Tech Twists IN"></div>
+      <div><label class="field-lbl">Brand ID</label><input id="bmId" placeholder="brand_4_tech"></div>
+      <div><label class="field-lbl">Display Name</label><input id="bmName" placeholder="Tech Twists IN"></div>
     </div>
     <div class="grid2">
       <div>
-        <label>Language</label>
-        <select id="bmLang"><option value="hinglish">Hinglish (India)</option><option value="hindi">Hindi (Devanagari)</option><option value="english">English (Worldwide)</option></select>
+        <label class="field-lbl">Language</label>
+        <select id="bmLang"><option value="hinglish">Hinglish (India)</option><option value="hindi">Hindi (Devanagari)</option><option value="english">English (Global)</option></select>
       </div>
       <div>
-        <label>Viral Template</label>
+        <label class="field-lbl">Viral Template</label>
         <select id="bmTpl">
           <option value="unturned_suspense">Unturned Flat-2D + Hook</option>
-          <option value="mohalla_paradox">Mohalla Duo + Number Paradox</option>
+          <option value="mohalla_paradox">Mohalla Duo + Paradox</option>
           <option value="storybook">Storybook Cliffhanger</option>
           <option value="zack_rapid">Zack-D Rapid Curiosity</option>
         </select>
       </div>
     </div>
-    <label>Niche / Content Focus</label>
-    <input id="bmNiche" placeholder="Suspense, Money Math, JEE Paradox...">
-    <label>Character Bible (Locked Visual Consistency)</label>
+    <label class="field-lbl">Niche / Content Focus</label>
+    <input id="bmNiche" placeholder="Suspense, Money Math, JEE Reality...">
+    <label class="field-lbl">Character Bible (Visual Consistency)</label>
     <textarea id="bmChar"></textarea>
     <div class="grid2">
-      <div><label>Speaker A Voice (edge-tts)</label><input id="bmVA" value="hi-IN-MadhurNeural"></div>
-      <div><label>Speaker B Voice (edge-tts)</label><input id="bmVB" value="hi-IN-SwaraNeural"></div>
+      <div><label class="field-lbl">Speaker A Voice</label><input id="bmVA" value="hi-IN-MadhurNeural"></div>
+      <div><label class="field-lbl">Speaker B Voice</label><input id="bmVB" value="hi-IN-SwaraNeural"></div>
     </div>
-    <label>Weekly Rotating Topics (1 per line)</label>
+    <label class="field-lbl">Weekly Rotating Topics (1 per line)</label>
     <textarea id="bmTopics"></textarea>
-    <label>Drop Real Ideas / Priority Queue (1 per line — runs next!)</label>
-    <textarea id="bmQueue" placeholder="Kota hostel 2AM real incident..."></textarea>
-    <label>Competitor YouTube Channel IDs (comma-separated)</label>
+    <label class="field-lbl">Priority Topic Queue (runs next!)</label>
+    <textarea id="bmQueue" placeholder="Kota hostel 2AM real twist..."></textarea>
+    <label class="field-lbl">Competitor YouTube Channel IDs (CSV)</label>
     <input id="bmComp" placeholder="UCxxxxxx, UCyyyyyy">
-    <label>Optional Subtle Promo Callout (e.g. Butterfly/AIRA bio mention)</label>
-    <input id="bmPromo" placeholder="Leave blank for pure organic stories">
+    <label class="field-lbl">Subtle Promo Callout (optional)</label>
+    <input id="bmPromo" placeholder="Leave blank for pure organic">
     <div class="grid2">
-      <div><label>Drive Folder Secret Name</label><input id="bmDriveSec" placeholder="DRIVE_FOLDER_BRAND_1"></div>
-      <div><label>Social Secret Prefix</label><input id="bmPrefix" placeholder="BRAND_1"></div>
+      <div><label class="field-lbl">Drive Folder Secret</label><input id="bmDriveSec" placeholder="DRIVE_FOLDER_BRAND_1"></div>
+      <div><label class="field-lbl">Social Secret Prefix</label><input id="bmPrefix" placeholder="BRAND_1"></div>
     </div>
-    <label>Active Platforms</label>
-    <div class="pill-row">
-      <label class="switch"><input type="checkbox" id="bmPDrive" checked> Drive</label>
-      <label class="switch"><input type="checkbox" id="bmPIG"> IG Reels</label>
-      <label class="switch"><input type="checkbox" id="bmPFB"> FB Reels</label>
-      <label class="switch"><input type="checkbox" id="bmPYT"> YT Shorts</label>
+    <label class="field-lbl">Distribution Channels</label>
+    <div class="row" style="margin:6px 0 14px">
+      <label class="pill"><input type="checkbox" id="bmPDrive" checked style="width:auto;margin:0"> Drive</label>
+      <label class="pill"><input type="checkbox" id="bmPIG" style="width:auto;margin:0"> IG Reels</label>
+      <label class="pill"><input type="checkbox" id="bmPFB" style="width:auto;margin:0"> FB Reels</label>
+      <label class="pill"><input type="checkbox" id="bmPYT" style="width:auto;margin:0"> YT Shorts</label>
     </div>
+    <button class="pri" style="width:100%" onclick="saveBrandModal()">Save Brand to GitHub</button>
+  </div>
+</div>
+
+<!-- QUICK DROP IDEA MODAL -->
+<div id="ideaModal" class="modal" onclick="if(event.target===this)closeModal('ideaModal')">
+  <div class="sheet">
+    <div class="card-head"><h2 class="card-title" id="ideaTitle">Drop Priority Idea</h2><button class="sm ghost" onclick="closeModal('ideaModal')">Close</button></div>
+    <input type="hidden" id="ideaIdx">
+    <label class="field-lbl">Real Incident / Custom Topic</label>
+    <textarea id="ideaText" placeholder="Write a sharp story seed — Agent 1 will turn it into a viral 2-speaker Reel next!"></textarea>
     <div class="row" style="margin-top:12px">
-      <button class="btn-pri" style="flex:1" onclick="saveBrandFromModal()">💾 Save Brand to GitHub</button>
-      <button class="btn-err btn-sm" id="bmDelBtn" onclick="deleteBrandFromModal()">Delete</button>
-      <button class="btn-sec btn-sm" onclick="document.getElementById('brandModal').classList.remove('open')">Close</button>
+      <button class="pri" style="flex:1" onclick="submitIdea(false)">Add to Queue</button>
+      <button style="flex:1" onclick="submitIdea(true)">Queue &amp; Generate Now</button>
     </div>
   </div>
 </div>
 
+<!-- IN-APP VIDEO PLAYER MODAL -->
+<div id="playerModal" class="modal" onclick="if(event.target===this)closeVideoPlayer()">
+  <div class="sheet" style="max-width:420px;text-align:center">
+    <div class="card-head"><h2 class="card-title" id="playerTitle">Reel Preview</h2><button class="sm ghost" onclick="closeVideoPlayer()">Close</button></div>
+    <div id="playerStatus" class="mute" style="margin-bottom:8px">Fetching video from Private Vault...</div>
+    <video id="reelPlayer" controls playsinline style="width:100%;max-height:66vh;border-radius:12px;background:#000;display:none"></video>
+    <div class="row" style="margin-top:10px;justify-content:center">
+      <a id="playerDl" class="pill ok" style="text-decoration:none;padding:8px 14px;display:none" download>Download MP4</a>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
 <script>
-const ST = {
-  creds: JSON.parse(localStorage.getItem("rs_creds") || "{}"),
-  config: null, configSha: null,
-  psych: "", psychSha: null,
+const S = {
+  repo: localStorage.getItem('rs_repo') || '',
+  branch: localStorage.getItem('rs_branch') || 'main',
+  pat: localStorage.getItem('rs_pat') || '',
+  gemini: localStorage.getItem('rs_gemini') || '',
+  theme: localStorage.getItem('rs_theme') || 'dark',
+  pinHash: localStorage.getItem('rs_pin_hash') || '',
+  config: null, configSha: '',
+  psych: '', psychSha: '',
   history: { reels: [] },
-  insights: { brand_insights: {} },
-  health: { overall_status: "UNKNOWN", alerts: [], brand_status: {} },
-  agentMode: "all",
-  chatLog: [],
-  pendingPatch: null
+  insights: { brand_insights: {}, network_summary: {} },
+  health: {},
+  meetTarget: 'aira',
+  speakerOn: true,
+  camStream: null,
+  libFilter: 'all',
+  deferredInstall: null,
+  pinBuffer: '',
+  pinMode: 'unlock', // unlock | set1 | set2
+  pinFirst: '',
+  playerBlobUrl: null,
 };
 
-function toast(msg){
-  const t = document.getElementById("toast");
-  t.textContent = msg; t.style.display = "block";
-  clearTimeout(window._tt); window._tt = setTimeout(()=>t.style.display="none", 3200);
+// Theme init
+function applyTheme(t) {
+  S.theme = t;
+  document.documentElement.setAttribute('data-theme', t);
+  document.getElementById('metaTheme').setAttribute('content', t === 'dark' ? '#050507' : '#F6F6F8');
+  localStorage.setItem('rs_theme', t);
+}
+function toggleTheme() { applyTheme(S.theme === 'dark' ? 'light' : 'dark'); toast(S.theme === 'dark' ? 'Obsidian Dark active' : 'Clean Light active'); }
+applyTheme(S.theme);
+
+// PWA registration & install prompt
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  S.deferredInstall = e;
+  document.getElementById('installBtn').style.display = 'inline-flex';
+});
+async function installPWA() {
+  if (!S.deferredInstall) return;
+  S.deferredInstall.prompt();
+  await S.deferredInstall.userChoice;
+  S.deferredInstall = null;
+  document.getElementById('installBtn').style.display = 'none';
 }
 
-function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-
-function switchTab(id, btn){
-  document.querySelectorAll(".tab-view").forEach(el=>el.classList.remove("active"));
-  document.getElementById("tab-"+id).classList.add("active");
-  document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
-  if(btn) btn.classList.add("active");
+// Toast & Modals
+function toast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(el._t);
+  el._t = setTimeout(() => el.classList.remove('show'), 2800);
+}
+function openModal(id) { document.getElementById(id).classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+function esc(s) { return String(s || '').replace(/[&<>"']/g, (m) => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m])); }
+function fmtNum(n) {
+  n = Number(n || 0);
+  if (n >= 1e6) return (n / 1e6).toFixed(1) + 'M';
+  if (n >= 1e3) return (n / 1e3).toFixed(1) + 'K';
+  return String(n);
 }
 
-function openConnect(){
-  document.getElementById("cRepo").value = ST.creds.repo || "";
-  document.getElementById("cBranch").value = ST.creds.branch || "main";
-  document.getElementById("cGhPat").value = ST.creds.pat || "";
-  document.getElementById("cGemini").value = ST.creds.gemini || "";
-  document.getElementById("connectModal").classList.add("open");
+// SHA-256 Passcode Vault
+async function sha256(str) {
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+  return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+function buildKeypad() {
+  const kp = document.getElementById('keypad');
+  const keys = ['1','2','3','4','5','6','7','8','9','CLR','0','OK'];
+  kp.innerHTML = keys.map((k) => `<button class="key-btn" onclick="pressPin('${k}')">${k}</button>`).join('');
+  renderPinDots();
+}
+function renderPinDots() {
+  const el = document.getElementById('pinDots');
+  el.innerHTML = [0,1,2,3,4,5].map((i) => `<span class="pin-dot ${i < S.pinBuffer.length ? 'filled' : ''}"></span>`).join('');
+}
+function openLockScreen(mode = 'unlock', hint = 'Enter Studio Passcode to unlock') {
+  S.pinMode = mode; S.pinBuffer = ''; S.pinFirst = '';
+  document.getElementById('lockHint').textContent = hint;
+  buildKeypad();
+  document.getElementById('lockScreen').classList.add('open');
+}
+function openPinSetup() { openLockScreen('set1', 'Enter new 4–6 digit Passcode, then tap OK'); }
+function lockStudioNow() {
+  if (!S.pinHash) { openPinSetup(); return; }
+  openLockScreen('unlock', 'Studio locked · Enter Passcode');
+}
+function removePasscode() {
+  S.pinHash = '';
+  localStorage.removeItem('rs_pin_hash');
+  toast('Studio Passcode disabled');
+}
+async function pressPin(k) {
+  if (k === 'CLR') { S.pinBuffer = S.pinBuffer.slice(0, -1); renderPinDots(); return; }
+  if (k === 'OK') {
+    if (S.pinBuffer.length < 4) return toast('Enter at least 4 digits');
+    if (S.pinMode === 'unlock') {
+      const h = await sha256(S.pinBuffer);
+      if (h === S.pinHash) {
+        document.getElementById('lockScreen').classList.remove('open');
+        toast('AIRA Studio unlocked');
+      } else {
+        S.pinBuffer = ''; renderPinDots();
+        document.getElementById('lockHint').textContent = 'Incorrect passcode — try again';
+      }
+    } else if (S.pinMode === 'set1') {
+      S.pinFirst = S.pinBuffer; S.pinBuffer = ''; S.pinMode = 'set2';
+      document.getElementById('lockHint').textContent = 'Confirm Passcode and tap OK';
+      renderPinDots();
+    } else if (S.pinMode === 'set2') {
+      if (S.pinBuffer !== S.pinFirst) {
+        S.pinBuffer = ''; S.pinMode = 'set1';
+        document.getElementById('lockHint').textContent = 'Passcodes did not match — re-enter';
+        renderPinDots();
+        return;
+      }
+      S.pinHash = await sha256(S.pinBuffer);
+      localStorage.setItem('rs_pin_hash', S.pinHash);
+      document.getElementById('lockScreen').classList.remove('open');
+      toast('Passcode Vault enabled');
+    }
+    return;
+  }
+  if (S.pinBuffer.length < 6) {
+    S.pinBuffer += k;
+    renderPinDots();
+    if (S.pinMode === 'unlock' && S.pinBuffer.length >= 4) {
+      const h = await sha256(S.pinBuffer);
+      if (h === S.pinHash) {
+        document.getElementById('lockScreen').classList.remove('open');
+        toast('AIRA Studio unlocked');
+      }
+    }
+  }
 }
 
-function saveCreds(){
-  ST.creds = {
-    repo: document.getElementById("cRepo").value.trim(),
-    branch: document.getElementById("cBranch").value.trim() || "main",
-    pat: document.getElementById("cGhPat").value.trim(),
-    gemini: document.getElementById("cGemini").value.trim()
-  };
-  localStorage.setItem("rs_creds", JSON.stringify(ST.creds));
-  document.getElementById("connectModal").classList.remove("open");
+// Tabs
+function switchTab(name, btn) {
+  document.querySelectorAll('.tab-view').forEach((v) => v.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  document.querySelectorAll('.nav-item').forEach((b) => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+}
+
+// GitHub REST API
+async function ghFetch(path, opts = {}) {
+  if (!S.repo || !S.pat) throw new Error('Connect GitHub Repo first');
+  const r = await fetch(`https://api.github.com/repos/${S.repo}${path}`, {
+    ...opts,
+    headers: {
+      Authorization: `Bearer ${S.pat}`,
+      Accept: 'application/vnd.github+json',
+      ...(opts.headers || {}),
+    },
+  });
+  if (!r.ok) throw new Error(`GitHub ${r.status}: ${(await r.text()).slice(0, 140)}`);
+  return r.status === 204 ? {} : r.json();
+}
+function b64Decode(b64) {
+  const bin = atob(b64.replace(/\n/g, ''));
+  return new TextDecoder().decode(Uint8Array.from(bin, (c) => c.charCodeAt(0)));
+}
+function b64Encode(str) {
+  const bytes = new TextEncoder().encode(str);
+  let bin = '';
+  bytes.forEach((b) => (bin += String.fromCharCode(b)));
+  return btoa(bin);
+}
+async function readRepoFile(path) {
+  const res = await ghFetch(`/contents/${path}?ref=${encodeURIComponent(S.branch)}`);
+  return { text: b64Decode(res.content), sha: res.sha };
+}
+async function writeRepoFile(path, content, sha, message) {
+  const res = await ghFetch(`/contents/${path}`, {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ message, content: b64Encode(content), sha: sha || undefined, branch: S.branch }),
+  });
+  return res.content.sha;
+}
+async function triggerWorkflow(workflowFile, inputs) {
+  try {
+    await ghFetch(`/actions/workflows/${workflowFile}/dispatches`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ref: S.branch, inputs: inputs || {} }),
+    });
+    toast(`Dispatched ${workflowFile.replace('.yml', '')}`);
+  } catch (e) { toast(e.message); }
+}
+
+// Credentials & Full Sync
+function saveCreds() {
+  S.repo = document.getElementById('cRepo').value.trim();
+  S.branch = document.getElementById('cBranch').value.trim() || 'main';
+  S.pat = document.getElementById('cGhPat').value.trim();
+  S.gemini = document.getElementById('cGemini').value.trim();
+  localStorage.setItem('rs_repo', S.repo);
+  localStorage.setItem('rs_branch', S.branch);
+  localStorage.setItem('rs_pat', S.pat);
+  localStorage.setItem('rs_gemini', S.gemini);
+  closeModal('connectModal');
   syncAll();
 }
 
-async function ghGet(path){
-  const {repo, branch, pat} = ST.creds;
-  const r = await fetch(`https://api.github.com/repos/${repo}/contents/${path}?ref=${encodeURIComponent(branch||"main")}`, {
-    headers: { Authorization: `Bearer ${pat}`, Accept: "application/vnd.github+json" }
-  });
-  if(!r.ok) throw new Error(`GitHub GET ${path}: ${r.status}`);
-  const j = await r.json();
-  const decoded = decodeURIComponent(escape(atob(j.content.replace(/\n/g,""))));
-  return { text: decoded, sha: j.sha };
-}
-
-async function ghPut(path, contentText, sha, message){
-  const {repo, branch, pat} = ST.creds;
-  const b64 = btoa(unescape(encodeURIComponent(contentText)));
-  const r = await fetch(`https://api.github.com/repos/${repo}/contents/${path}`, {
-    method: "PUT",
-    headers: { Authorization: `Bearer ${pat}`, Accept: "application/vnd.github+json", "Content-Type": "application/json" },
-    body: JSON.stringify({ message, content: b64, sha, branch: branch || "main" })
-  });
-  if(!r.ok) throw new Error(`GitHub PUT ${path}: ${r.status}`);
-  const j = await r.json();
-  return j.content.sha;
-}
-
-async function triggerWorkflow(file, inputs){
-  if(!ST.creds.repo || !ST.creds.pat) return openConnect();
-  try{
-    const r = await fetch(`https://api.github.com/repos/${ST.creds.repo}/actions/workflows/${file}/dispatches`, {
-      method: "POST",
-      headers: { Authorization: `Bearer ${ST.creds.pat}`, Accept: "application/vnd.github+json", "Content-Type": "application/json" },
-      body: JSON.stringify({ ref: ST.creds.branch || "main", inputs: inputs || {} })
-    });
-    if(r.status === 204) toast("⚡ Triggered " + file + "!");
-    else toast("Trigger failed: " + r.status);
-  }catch(e){ toast("Error: " + e.message); }
-}
-
-async function syncAll(){
-  const badge = document.getElementById("connBadge");
-  if(!ST.creds.repo || !ST.creds.pat){
-    badge.className = "badge warn"; badge.textContent = "Not Connected";
-    renderAll(); return;
+async function syncAll() {
+  const dot = document.getElementById('connDot');
+  const lbl = document.getElementById('connLabel');
+  if (!S.repo || !S.pat) {
+    dot.className = 'status-dot'; lbl.textContent = 'Connect';
+    return;
   }
-  badge.className = "badge"; badge.textContent = "Syncing…";
-  try{
-    const [cfg, psy, hist, ins, hlth] = await Promise.all([
-      ghGet("studio-config.json"),
-      ghGet("psychology.md").catch(()=>({text:"",sha:null})),
-      ghGet("data/history.json").catch(()=>({text:'{"reels":[]}'})),
-      ghGet("data/insights.json").catch(()=>({text:'{"brand_insights":{}}'})),
-      ghGet("data/health.json").catch(()=>({text:'{"overall_status":"READY","alerts":[],"brand_status":{}}'}))
+  lbl.textContent = 'Syncing...';
+  try {
+    const [cfg, psy, hist, ins, hlt] = await Promise.all([
+      readRepoFile('studio-config.json'),
+      readRepoFile('psychology.md').catch(() => ({ text: '', sha: '' })),
+      readRepoFile('data/history.json').catch(() => ({ text: '{"reels":[]}' })),
+      readRepoFile('data/insights.json').catch(() => ({ text: '{"brand_insights":{},"network_summary":{}}' })),
+      readRepoFile('data/health.json').catch(() => ({ text: '{}' })),
     ]);
-    ST.config = JSON.parse(cfg.text); ST.configSha = cfg.sha;
-    ST.psych = psy.text; ST.psychSha = psy.sha;
-    ST.history = JSON.parse(hist.text);
-    ST.insights = JSON.parse(ins.text);
-    ST.health = JSON.parse(hlth.text);
-    badge.className = "badge ok"; badge.textContent = "Connected";
+    S.config = JSON.parse(cfg.text); S.configSha = cfg.sha;
+    S.psych = psy.text; S.psychSha = psy.sha;
+    S.history = JSON.parse(hist.text);
+    S.insights = JSON.parse(ins.text);
+    S.health = JSON.parse(hlt.text);
+    dot.className = 'status-dot ok'; lbl.textContent = 'Live';
     renderAll();
-    toast("Synced with GitHub!");
-  }catch(e){
-    badge.className = "badge err"; badge.textContent = "Sync Failed";
+    toast('Studio synced');
+  } catch (e) {
+    dot.className = 'status-dot err'; lbl.textContent = 'Error';
     toast(e.message);
   }
 }
 
-function renderAll(){
-  const list = document.getElementById("brandList");
-  if(!ST.config){
-    list.innerHTML = `<div class="card"><p>Tap <b>🔑 Connect</b> above to link your Private GitHub Repo.</p></div>`;
+// Render Studio Overview
+function renderAll() {
+  renderKPIs();
+  renderBrands();
+  renderLibrary();
+  renderEngine();
+}
+
+function renderKPIs() {
+  const brands = S.config?.brands || [];
+  const enabledBrands = brands.filter((b) => b.enabled);
+  let activeCh = 0;
+  enabledBrands.forEach((b) => {
+    const p = b.platforms || {};
+    if (p.instagram) activeCh++;
+    if (p.facebook) activeCh++;
+    if (p.youtube) activeCh++;
+  });
+  const okReels = (S.history?.reels || []).filter((r) => !r.error);
+  const net = S.insights?.network_summary || {};
+  const totalViews = net.total_views || 0;
+  const g7 = net.growth_pct_7d || 0;
+
+  document.getElementById('kViews').textContent = fmtNum(totalViews);
+  document.getElementById('kGrowth').innerHTML = totalViews > 0
+    ? `<span class="pill ${g7 >= 0 ? 'ok' : 'err'}">${g7 >= 0 ? '+' : ''}${g7}% 7d</span>`
+    : 'Connect IG/FB/YT for views';
+  document.getElementById('kReels').textContent = String(okReels.length);
+  document.getElementById('kAvg').textContent = net.avg_views_per_reel ? `Avg ${fmtNum(net.avg_views_per_reel)}/reel` : 'Vault + Drive ready';
+  document.getElementById('kChannels').textContent = `${activeCh} / 18`;
+  document.getElementById('kBrands').textContent = `${enabledBrands.length} of ${brands.length} brands active`;
+
+  const hSt = S.health?.overall_status || 'READY';
+  const hEl = document.getElementById('kHealth');
+  hEl.textContent = hSt;
+  hEl.style.color = hSt === 'HEALTHY' ? 'var(--green)' : (hSt === 'ALERT' ? 'var(--red)' : 'var(--text)');
+  document.getElementById('kHealthSub').textContent = S.health?.last_check
+    ? `Checked ${S.health.last_check.slice(5, 16).replace('T', ' ')}`
+    : 'Watchdog ready';
+
+  const topB = brands.find((b) => b.id === net.top_brand_id);
+  document.getElementById('topBrandPill').textContent = topB ? `Top Brand: ${topB.name}` : `Brands: ${brands.length}`;
+}
+
+function renderBrands() {
+  const list = document.getElementById('brandList');
+  const brands = S.config?.brands || [];
+  if (!brands.length) {
+    list.innerHTML = `<div class="card"><div class="mute">Connect your Private GitHub Repo to load and control up to 6 brands (18 channels).</div></div>`;
     return;
   }
-  const brands = ST.config.brands || [];
-  const activeCount = brands.filter(b=>b.enabled).length;
-  const totalCh = brands.reduce((acc,b)=>{
-    const p = b.platforms||{};
-    return acc + (p.instagram?1:0)+(p.facebook?1:0)+(p.youtube?1:0);
-  },0);
-  document.getElementById("brandSummary").textContent = `${brands.length} Brands (${activeCount} active) · ${totalCh} Social Channels + Drive`;
+  const bIns = S.insights?.brand_insights || {};
+  const okReels = (S.history?.reels || []).filter((r) => !r.error);
 
-  list.innerHTML = brands.map((b, idx)=>{
-    const ins = (ST.insights.brand_insights||{})[b.id] || {};
+  list.innerHTML = brands.map((b, i) => {
+    const ins = bIns[b.id] || {};
     const p = b.platforms || {};
-    return `<div class="card">
-      <div class="row between">
+    const bCount = okReels.filter((r) => r.brand_id === b.id).length;
+    const nextTopic = (b.custom_topic_queue && b.custom_topic_queue[0]) || (b.weekly_topics && b.weekly_topics[0]) || 'Auto topic';
+    return `<div class="brand-card ${b.enabled ? '' : 'paused'}">
+      <div class="row between" style="align-items:flex-start">
         <div>
-          <h3>${esc(b.name)} <span class="badge ${b.enabled?'ok':'warn'}">${b.enabled?'ACTIVE':'PAUSED'}</span> ${ins.recovery_mode?'<span class="badge err">RECOVERY 24s</span>':''}</h3>
-          <div class="mute">${esc(b.id)} · ${esc(b.language).toUpperCase()} · ${esc(b.template)}</div>
+          <h3 class="brand-name">${esc(b.name)}</h3>
+          <div class="brand-meta">${esc(b.id)} · ${esc(b.language)} · ${esc(b.template)}</div>
         </div>
-        <button class="btn-sec btn-sm" onclick="toggleBrand(${idx})">${b.enabled?'Pause':'Enable'}</button>
-      </div>
-      <p>${esc(b.niche)}</p>
-      <div class="pill-row">
-        <span class="badge ${p.drive?'ok':''}">Drive</span>
-        <span class="badge ${p.instagram?'ok':''}">IG</span>
-        <span class="badge ${p.facebook?'ok':''}">FB</span>
-        <span class="badge ${p.youtube?'ok':''}">YT Shorts</span>
-        ${ins.recent_avg_views ? `<span class="badge">Avg ${ins.recent_avg_views} views</span>` : ''}
+        <label class="toggle" title="Enable / Pause Brand">
+          <input type="checkbox" ${b.enabled ? 'checked' : ''} onchange="toggleBrand(${i}, this.checked)">
+          <span class="toggle-track"></span>
+        </label>
       </div>
       <div class="row" style="margin-top:8px">
-        <button class="btn-pri btn-sm" onclick="generateNow('${esc(b.id)}')">⚡ Generate Now</button>
-        <button class="btn-sec btn-sm" onclick="openBrandEditor(${idx})">✏️ Edit Brand</button>
+        <span class="pill ok">Vault</span>
+        ${p.drive ? '<span class="pill info">Drive</span>' : ''}
+        ${p.instagram ? '<span class="pill ok">IG Reels</span>' : '<span class="pill">IG Off</span>'}
+        ${p.facebook ? '<span class="pill ok">FB Reels</span>' : '<span class="pill">FB Off</span>'}
+        ${p.youtube ? '<span class="pill ok">YT Shorts</span>' : '<span class="pill">YT Off</span>'}
+        ${ins.recovery_mode ? '<span class="pill warn">24s Recovery Active</span>' : ''}
+      </div>
+      <div class="brand-stats">
+        <div><div class="bs-v">${fmtNum(ins.total_views || 0)}</div><div class="bs-l">Views</div></div>
+        <div><div class="bs-v">${fmtNum(ins.yt_views || 0)}</div><div class="bs-l">YT</div></div>
+        <div><div class="bs-v">${fmtNum((ins.ig_views || 0) + (ins.fb_views || 0))}</div><div class="bs-l">IG+FB</div></div>
+        <div><div class="bs-v">${bCount}</div><div class="bs-l">Reels</div></div>
+      </div>
+      <div class="topic-preview"><strong>Next:</strong> ${esc(nextTopic)}</div>
+      <div class="row">
+        <button class="pri sm" onclick="triggerWorkflow('daily_creator.yml',{brand_id:'${esc(b.id)}'})">Generate Now</button>
+        <button class="sm" onclick="openIdeaModal(${i})">Drop Idea</button>
+        <button class="sm ghost" onclick="openBrandEditor(${i})">Edit</button>
+        <button class="sm danger" onclick="deleteBrand(${i})">Delete</button>
       </div>
     </div>`;
-  }).join("");
+  }).join('');
 
-  // Global settings
-  const g = ST.config.global || {};
-  document.getElementById("gModel").value = g.gemini_model || "gemini-2.5-flash";
-  document.getElementById("gFallback").value = (g.image_fallback_order || []).join(", ");
-  document.getElementById("gJitter").value = g.max_jitter_minutes ?? 14;
-  document.getElementById("gBgm").value = g.default_bgm_volume ?? 0.14;
-  document.getElementById("gStuckThr").value = g.stuck_views_threshold ?? 500;
-  document.getElementById("gStuckStr").value = g.stuck_views_streak ?? 5;
-  document.getElementById("psychEditor").value = ST.psych || "";
-
-  // Pulse & Health
-  const hb = document.getElementById("healthBadge");
-  hb.textContent = ST.health.overall_status || "READY";
-  hb.className = "badge " + (ST.health.overall_status==="HEALTHY"?"ok":ST.health.overall_status==="ALERT"?"err":"warn");
-  document.getElementById("healthBody").innerHTML = (ST.health.alerts||[]).length
-    ? ST.health.alerts.map(a=>`<div style="color:#f87171">⚠️ ${esc(a)}</div>`).join("")
-    : `Last Check: ${esc(ST.health.last_check || "Not run yet")} · All systems clean.`;
-
-  const bi = ST.insights.brand_insights || {};
-  document.getElementById("insightsBody").innerHTML = Object.keys(bi).length
-    ? Object.entries(bi).map(([k,v])=>`<div style="margin-bottom:8px"><b>${esc(k)}</b>: ${esc(v.next_week_guidance || v.recovery_reason || "Collecting initial data…")}</div>`).join("")
-    : "Agent 2 will populate insights after its first daily/weekly run.";
-
-  const reels = (ST.history.reels || []).slice(-10).reverse();
-  document.getElementById("historyBody").innerHTML = reels.length
-    ? reels.map(r=>`<div style="padding:6px 0;border-bottom:1px solid var(--line)"><b>${esc(r.title)}</b> <span class="badge">${esc(r.brand_id)}</span><div class="mute">${esc((r.timestamp||"").slice(0,16).replace("T"," "))} · ${r.duration||0}s ${r.error?`· ❌ ${esc(r.error)}`:""}</div></div>`).join("")
-    : "No reels generated yet.";
+  // Populate Library brand filter
+  const sel = document.getElementById('libBrandFilter');
+  const cur = sel.value;
+  sel.innerHTML = `<option value="all">All Brands</option>` + brands.map((b) => `<option value="${esc(b.id)}">${esc(b.name)}</option>`).join('');
+  sel.value = cur || 'all';
 }
 
-async function commitConfig(msg){
-  ST.configSha = await ghPut("studio-config.json", JSON.stringify(ST.config, null, 2), ST.configSha, msg);
-  renderAll();
-  toast("✅ Saved to GitHub!");
+async function toggleBrand(idx, enabled) {
+  S.config.brands[idx].enabled = enabled;
+  try {
+    S.configSha = await writeRepoFile('studio-config.json', JSON.stringify(S.config, null, 2) + '\n', S.configSha, `chore(studio): ${enabled ? 'enable' : 'pause'} ${S.config.brands[idx].id}`);
+    renderKPIs(); renderBrands();
+    toast(enabled ? 'Brand enabled' : 'Brand paused');
+  } catch (e) { toast(e.message); syncAll(); }
 }
 
-async function toggleBrand(idx){
-  ST.config.brands[idx].enabled = !ST.config.brands[idx].enabled;
-  await commitConfig(`studio: toggle ${ST.config.brands[idx].id}`);
+async function deleteBrand(idx) {
+  const b = S.config.brands[idx];
+  if (!confirm(`Delete brand "${b.name}" from studio-config.json?`)) return;
+  S.config.brands.splice(idx, 1);
+  try {
+    S.configSha = await writeRepoFile('studio-config.json', JSON.stringify(S.config, null, 2) + '\n', S.configSha, `chore(studio): remove ${b.id}`);
+    renderAll(); toast('Brand removed');
+  } catch (e) { toast(e.message); }
 }
 
-function generateNow(brandId){
-  const topic = prompt("Optional custom topic (leave blank for auto schedule):") || "";
-  triggerWorkflow("daily_creator.yml", { brand_id: brandId, custom_topic: topic });
+function openBrandEditor(idx) {
+  const b = idx >= 0 ? S.config.brands[idx] : {
+    id: `brand_${(S.config?.brands?.length || 0) + 1}_new`,
+    name: '', enabled: true, language: 'hinglish', template: 'unturned_suspense',
+    niche: '', character_bible: '',
+    voices: { speaker_a: 'hi-IN-MadhurNeural', speaker_b: 'hi-IN-SwaraNeural' },
+    weekly_topics: [], custom_topic_queue: [], competitor_yt_channels: [],
+    promo_callout: '', drive_folder_secret: 'DRIVE_FOLDER_DEFAULT', secret_prefix: 'BRAND_NEW',
+    platforms: { drive: true, instagram: false, facebook: false, youtube: false },
+  };
+  document.getElementById('bmIdx').value = idx;
+  document.getElementById('bmTitle').textContent = idx >= 0 ? `Edit · ${b.name}` : 'Add New Brand';
+  document.getElementById('bmId').value = b.id || '';
+  document.getElementById('bmName').value = b.name || '';
+  document.getElementById('bmLang').value = b.language || 'hinglish';
+  document.getElementById('bmTpl').value = b.template || 'unturned_suspense';
+  document.getElementById('bmNiche').value = b.niche || '';
+  document.getElementById('bmChar').value = b.character_bible || '';
+  document.getElementById('bmVA').value = b.voices?.speaker_a || 'hi-IN-MadhurNeural';
+  document.getElementById('bmVB').value = b.voices?.speaker_b || 'hi-IN-SwaraNeural';
+  document.getElementById('bmTopics').value = (b.weekly_topics || []).join('\n');
+  document.getElementById('bmQueue').value = (b.custom_topic_queue || []).join('\n');
+  document.getElementById('bmComp').value = (b.competitor_yt_channels || []).join(', ');
+  document.getElementById('bmPromo').value = b.promo_callout || '';
+  document.getElementById('bmDriveSec').value = b.drive_folder_secret || 'DRIVE_FOLDER_DEFAULT';
+  document.getElementById('bmPrefix').value = b.secret_prefix || '';
+  document.getElementById('bmPDrive').checked = b.platforms?.drive !== false;
+  document.getElementById('bmPIG').checked = !!b.platforms?.instagram;
+  document.getElementById('bmPFB').checked = !!b.platforms?.facebook;
+  document.getElementById('bmPYT').checked = !!b.platforms?.youtube;
+  openModal('brandModal');
 }
 
-function openBrandEditor(idx){
-  const isNew = idx === undefined;
-  document.getElementById("bmTitle").textContent = isNew ? "+ Add New Brand" : "Edit Brand";
-  document.getElementById("bmIdx").value = isNew ? "-1" : String(idx);
-  document.getElementById("bmDelBtn").style.display = isNew ? "none" : "inline-block";
-  const b = isNew ? {
-    id: "brand_" + ((ST.config?.brands?.length || 0) + 1),
-    name: "", language: "hinglish", template: "unturned_suspense", niche: "",
-    character_bible: "", voices: { speaker_a: "hi-IN-MadhurNeural", speaker_b: "hi-IN-SwaraNeural" },
-    weekly_topics: [], custom_topic_queue: [], competitor_yt_channels: [], promo_callout: "",
-    drive_folder_secret: "DRIVE_FOLDER_DEFAULT", secret_prefix: "BRAND_4",
-    platforms: { drive: true, instagram: false, facebook: false, youtube: false }, enabled: true
-  } : ST.config.brands[idx];
-
-  document.getElementById("bmId").value = b.id || "";
-  document.getElementById("bmName").value = b.name || "";
-  document.getElementById("bmLang").value = b.language || "hinglish";
-  document.getElementById("bmTpl").value = b.template || "unturned_suspense";
-  document.getElementById("bmNiche").value = b.niche || "";
-  document.getElementById("bmChar").value = b.character_bible || "";
-  document.getElementById("bmVA").value = b.voices?.speaker_a || "hi-IN-MadhurNeural";
-  document.getElementById("bmVB").value = b.voices?.speaker_b || "hi-IN-SwaraNeural";
-  document.getElementById("bmTopics").value = (b.weekly_topics || []).join("\n");
-  document.getElementById("bmQueue").value = (b.custom_topic_queue || []).join("\n");
-  document.getElementById("bmComp").value = (b.competitor_yt_channels || []).join(", ");
-  document.getElementById("bmPromo").value = b.promo_callout || "";
-  document.getElementById("bmDriveSec").value = b.drive_folder_secret || "";
-  document.getElementById("bmPrefix").value = b.secret_prefix || "";
-  document.getElementById("bmPDrive").checked = !!(b.platforms?.drive ?? true);
-  document.getElementById("bmPIG").checked = !!b.platforms?.instagram;
-  document.getElementById("bmPFB").checked = !!b.platforms?.facebook;
-  document.getElementById("bmPYT").checked = !!b.platforms?.youtube;
-  document.getElementById("brandModal").classList.add("open");
-}
-
-async function saveBrandFromModal(){
-  if(!ST.config) return openConnect();
-  const idx = parseInt(document.getElementById("bmIdx").value, 10);
-  const b = {
-    id: document.getElementById("bmId").value.trim().replace(/\s+/g,"_"),
-    name: document.getElementById("bmName").value.trim(),
-    enabled: idx >= 0 ? ST.config.brands[idx].enabled : true,
-    language: document.getElementById("bmLang").value,
-    target_region: document.getElementById("bmLang").value === "english" ? "US" : "IN",
-    template: document.getElementById("bmTpl").value,
-    niche: document.getElementById("bmNiche").value.trim(),
-    character_bible: document.getElementById("bmChar").value.trim(),
-    voices: { speaker_a: document.getElementById("bmVA").value.trim(), speaker_b: document.getElementById("bmVB").value.trim() },
-    weekly_topics: document.getElementById("bmTopics").value.split("\n").map(s=>s.trim()).filter(Boolean),
-    custom_topic_queue: document.getElementById("bmQueue").value.split("\n").map(s=>s.trim()).filter(Boolean),
-    competitor_yt_channels: document.getElementById("bmComp").value.split(",").map(s=>s.trim()).filter(Boolean),
-    promo_callout: document.getElementById("bmPromo").value.trim(),
-    drive_folder_secret: document.getElementById("bmDriveSec").value.trim(),
-    secret_prefix: document.getElementById("bmPrefix").value.trim(),
+async function saveBrandModal() {
+  const idx = parseInt(document.getElementById('bmIdx').value, 10);
+  const obj = {
+    id: document.getElementById('bmId').value.trim().replace(/\s+/g, '_'),
+    name: document.getElementById('bmName').value.trim() || 'Untitled Brand',
+    enabled: idx >= 0 ? S.config.brands[idx].enabled : true,
+    language: document.getElementById('bmLang').value,
+    target_region: document.getElementById('bmLang').value === 'english' ? 'GLOBAL' : 'IN',
+    template: document.getElementById('bmTpl').value,
+    niche: document.getElementById('bmNiche').value.trim(),
+    character_bible: document.getElementById('bmChar').value.trim(),
+    voices: { speaker_a: document.getElementById('bmVA').value.trim(), speaker_b: document.getElementById('bmVB').value.trim() },
+    weekly_topics: document.getElementById('bmTopics').value.split('\n').map((s) => s.trim()).filter(Boolean),
+    custom_topic_queue: document.getElementById('bmQueue').value.split('\n').map((s) => s.trim()).filter(Boolean),
+    competitor_yt_channels: document.getElementById('bmComp').value.split(',').map((s) => s.trim()).filter(Boolean),
+    promo_callout: document.getElementById('bmPromo').value.trim(),
+    drive_folder_secret: document.getElementById('bmDriveSec').value.trim(),
+    secret_prefix: document.getElementById('bmPrefix').value.trim(),
     platforms: {
-      drive: document.getElementById("bmPDrive").checked,
-      instagram: document.getElementById("bmPIG").checked,
-      facebook: document.getElementById("bmPFB").checked,
-      youtube: document.getElementById("bmPYT").checked
+      drive: document.getElementById('bmPDrive').checked,
+      instagram: document.getElementById('bmPIG').checked,
+      facebook: document.getElementById('bmPFB').checked,
+      youtube: document.getElementById('bmPYT').checked,
+    },
+  };
+  if (idx >= 0) S.config.brands[idx] = obj; else S.config.brands.push(obj);
+  try {
+    S.configSha = await writeRepoFile('studio-config.json', JSON.stringify(S.config, null, 2) + '\n', S.configSha, `chore(studio): save brand ${obj.id}`);
+    closeModal('brandModal'); renderAll(); toast('Brand saved to GitHub');
+  } catch (e) { toast(e.message); }
+}
+
+function openIdeaModal(idx) {
+  document.getElementById('ideaIdx').value = idx;
+  document.getElementById('ideaTitle').textContent = `Drop Idea · ${S.config.brands[idx].name}`;
+  document.getElementById('ideaText').value = '';
+  openModal('ideaModal');
+}
+async function submitIdea(runNow) {
+  const idx = parseInt(document.getElementById('ideaIdx').value, 10);
+  const txt = document.getElementById('ideaText').value.trim();
+  if (!txt) return toast('Write a topic first');
+  const b = S.config.brands[idx];
+  if (runNow) {
+    closeModal('ideaModal');
+    await triggerWorkflow('daily_creator.yml', { brand_id: b.id, custom_topic: txt });
+    return;
+  }
+  b.custom_topic_queue = [txt, ...(b.custom_topic_queue || [])];
+  try {
+    S.configSha = await writeRepoFile('studio-config.json', JSON.stringify(S.config, null, 2) + '\n', S.configSha, `chore(studio): queue idea for ${b.id}`);
+    closeModal('ideaModal'); renderBrands(); toast('Idea queued for next run');
+  } catch (e) { toast(e.message); }
+}
+
+// Library Tab (Titles, Captions & In-App Video Player)
+function setLibFilter(f, btn) {
+  S.libFilter = f;
+  document.querySelectorAll('#libStatusSeg button').forEach((b) => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderLibrary();
+}
+function renderLibrary() {
+  const el = document.getElementById('libraryList');
+  const bFilt = document.getElementById('libBrandFilter').value;
+  let reels = [...(S.history?.reels || [])].reverse();
+  if (S.libFilter === 'ok') reels = reels.filter((r) => !r.error);
+  if (S.libFilter === 'err') reels = reels.filter((r) => !!r.error);
+  if (bFilt && bFilt !== 'all') reels = reels.filter((r) => r.brand_id === bFilt);
+
+  if (!reels.length) {
+    el.innerHTML = `<div class="card"><div class="mute">No matching reels yet. Tap "Generate Now" on any brand to render your first Reel into the Private Vault.</div></div>`;
+    return;
+  }
+
+  el.innerHTML = reels.slice(0, 40).map((r, i) => {
+    const pub = r.publish || {};
+    const vault = pub.vault || {};
+    const drive = pub.drive || {};
+    const ts = (r.timestamp || '').slice(0, 16).replace('T', ' ');
+    const fullCaption = [r.caption || r.title, (r.tags || []).map((t) => (t.startsWith('#') ? t : '#' + t)).join(' ')].filter(Boolean).join('\n\n');
+    const safeIdx = `lib_${i}`;
+    window._libCache = window._libCache || {};
+    window._libCache[safeIdx] = { title: r.title || '', caption: fullCaption, vault, drive };
+
+    return `<div class="reel-card">
+      <div class="row between" style="align-items:flex-start">
+        <div style="flex:1;min-width:0">
+          <h3 class="reel-title">${esc(r.title || 'Untitled')}</h3>
+          <div class="mute">${esc(r.brand_id)} · ${esc(ts)} ${r.duration ? `· ${r.duration}s` : ''} ${r.metrics?.views ? `· ${fmtNum(r.metrics.views)} views` : ''}</div>
+        </div>
+        <span class="pill ${r.error ? 'err' : 'ok'}">${r.error ? 'Failed' : 'Ready'}</span>
+      </div>
+      ${r.hook ? `<div class="reel-hook"><strong>Hook:</strong> ${esc(r.hook)}</div>` : ''}
+      ${!r.error ? `<div class="row" style="margin:8px 0">
+        ${vault.status === 'ok' ? '<span class="pill ok">Private Vault</span>' : ''}
+        ${drive.status === 'ok' ? '<span class="pill info">Drive</span>' : ''}
+        ${pub.instagram?.status === 'ok' ? '<span class="pill ok">IG Live</span>' : ''}
+        ${pub.facebook?.status === 'ok' ? '<span class="pill ok">FB Live</span>' : ''}
+        ${pub.youtube?.status === 'ok' ? '<span class="pill ok">YT Live</span>' : ''}
+      </div>
+      <div class="row">
+        ${vault.asset_api_url ? `<button class="pri sm" onclick="playVaultVideo('${safeIdx}')">Play Video</button>` : ''}
+        ${vault.asset_api_url ? `<button class="sm" onclick="downloadVaultVideo('${safeIdx}')">Download MP4</button>` : ''}
+        <button class="sm ghost" onclick="copyText(window._libCache['${safeIdx}'].title,'Title copied')">Copy Title</button>
+        <button class="sm ghost" onclick="copyText(window._libCache['${safeIdx}'].caption,'Caption & hashtags copied')">Copy Caption</button>
+        ${drive.link ? `<a class="pill info" style="text-decoration:none;padding:6px 10px" href="${esc(drive.link)}" target="_blank">Open Drive</a>` : ''}
+      </div>` : `<div class="reel-err">${esc(r.error)}</div>`}
+    </div>`;
+  }).join('');
+}
+
+async function copyText(txt, label) {
+  try { await navigator.clipboard.writeText(txt); toast(label || 'Copied'); }
+  catch { toast('Copy failed — select manually'); }
+}
+
+async function fetchVaultBlob(assetApiUrl) {
+  const r = await fetch(assetApiUrl, {
+    headers: { Authorization: `Bearer ${S.pat}`, Accept: 'application/octet-stream' },
+  });
+  if (!r.ok) throw new Error(`Vault fetch HTTP ${r.status}`);
+  return r.blob();
+}
+
+async function playVaultVideo(key) {
+  const item = window._libCache[key];
+  if (!item?.vault?.asset_api_url) return toast('No vault video found');
+  document.getElementById('playerTitle').textContent = item.title;
+  document.getElementById('playerStatus').textContent = 'Streaming from Private GitHub Vault...';
+  const vid = document.getElementById('reelPlayer');
+  const dl = document.getElementById('playerDl');
+  vid.style.display = 'none'; dl.style.display = 'none';
+  openModal('playerModal');
+  try {
+    const blob = await fetchVaultBlob(item.vault.asset_api_url);
+    if (S.playerBlobUrl) URL.revokeObjectURL(S.playerBlobUrl);
+    S.playerBlobUrl = URL.createObjectURL(blob);
+    vid.src = S.playerBlobUrl;
+    vid.style.display = 'block';
+    dl.href = S.playerBlobUrl;
+    dl.download = item.vault.filename || 'reel.mp4';
+    dl.style.display = 'inline-flex';
+    document.getElementById('playerStatus').textContent = 'Ready · Private Vault Stream';
+    vid.play().catch(() => {});
+  } catch (e) {
+    document.getElementById('playerStatus').textContent = `Could not stream: ${e.message}`;
+  }
+}
+
+async function downloadVaultVideo(key) {
+  const item = window._libCache[key];
+  if (!item?.vault?.asset_api_url) return;
+  toast('Downloading MP4...');
+  try {
+    const blob = await fetchVaultBlob(item.vault.asset_api_url);
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = item.vault.filename || 'reel.mp4';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 10000);
+  } catch (e) { toast(e.message); }
+}
+
+function closeVideoPlayer() {
+  const vid = document.getElementById('reelPlayer');
+  vid.pause(); vid.src = '';
+  closeModal('playerModal');
+}
+
+// Engine & Watchdog Tab
+function renderEngine() {
+  const g = S.config?.global || {};
+  document.getElementById('gModel').value = g.gemini_model || 'gemini-3.5-flash-lite';
+  document.getElementById('gFallbackModels').value = (g.gemini_fallback_models || ['gemini-3.8-flash']).join(', ');
+  document.getElementById('gFallback').value = (g.image_fallback_order || ['cloudflare', 'huggingface', 'pollinations']).join(', ');
+  document.getElementById('gJitter').value = g.max_jitter_minutes ?? 14;
+  document.getElementById('gBgm').value = g.default_bgm_volume ?? 0.14;
+  document.getElementById('gStuckThr').value = g.stuck_views_threshold ?? 500;
+  document.getElementById('gStuckStr').value = g.stuck_views_streak ?? 5;
+  document.getElementById('psychEditor').value = S.psych || '';
+
+  const ch = S.health?.alert_channels || {};
+  const pill = document.getElementById('alertStatusPill');
+  pill.textContent = (ch.telegram_configured || ch.email_configured) ? 'ALERTS ACTIVE' : 'SETUP TELEGRAM / EMAIL';
+  pill.className = 'pill ' + ((ch.telegram_configured || ch.email_configured) ? 'ok' : 'warn');
+
+  const alerts = S.health?.alerts || [];
+  document.getElementById('watchdogReport').innerHTML = alerts.length
+    ? alerts.map((a) => `<div class="reel-err">${esc(a)}</div>`).join('')
+    : `All enabled pipelines clean · Last check: ${esc((S.health?.last_check || 'Not run yet').slice(0, 16).replace('T', ' '))}`;
+
+  const seeds = (S.insights?.trending_seeds || []).slice(0, 4);
+  document.getElementById('insightsReport').innerHTML = seeds.length
+    ? `<strong>Trending Seeds:</strong> ` + seeds.map((s) => `${esc(s.source)}: ${esc(s.title.slice(0, 50))}`).join(' · ')
+    : 'Run Agent 2 (Weekly Strategy) to pull live Reddit & YouTube competitor trends.';
+}
+
+async function saveGlobalSettings() {
+  if (!S.config) return toast('Sync repo first');
+  S.config.global.gemini_model = document.getElementById('gModel').value.trim() || 'gemini-3.5-flash-lite';
+  S.config.global.gemini_fallback_models = document.getElementById('gFallbackModels').value.split(',').map((s) => s.trim()).filter(Boolean);
+  S.config.global.image_fallback_order = document.getElementById('gFallback').value.split(',').map((s) => s.trim()).filter(Boolean);
+  S.config.global.max_jitter_minutes = parseInt(document.getElementById('gJitter').value, 10) || 14;
+  S.config.global.default_bgm_volume = parseFloat(document.getElementById('gBgm').value) || 0.14;
+  S.config.global.stuck_views_threshold = parseInt(document.getElementById('gStuckThr').value, 10) || 500;
+  S.config.global.stuck_views_streak = parseInt(document.getElementById('gStuckStr').value, 10) || 5;
+  try {
+    S.configSha = await writeRepoFile('studio-config.json', JSON.stringify(S.config, null, 2) + '\n', S.configSha, 'chore(studio): update engine config');
+    toast('Engine config saved');
+  } catch (e) { toast(e.message); }
+}
+
+async function savePsychology() {
+  const txt = document.getElementById('psychEditor').value;
+  try {
+    S.psychSha = await writeRepoFile('psychology.md', txt, S.psychSha, 'chore(studio): update viral psychology rulebook');
+    S.psych = txt; toast('Psychology rulebook saved');
+  } catch (e) { toast(e.message); }
+}
+
+// 1-Tap Bridge to Main AIRA App
+async function openInAiraBridge() {
+  const net = S.insights?.network_summary || {};
+  const brands = (S.config?.brands || []).map((b) => `${b.name}(${b.enabled ? 'ON' : 'OFF'})`).join(', ');
+  const alerts = (S.health?.alerts || []).join('; ') || 'None';
+  const brief = `[AIRA Studio OS Executive Brief]\nTotal Network Views: ${net.total_views || 0} (7d Growth: ${net.growth_pct_7d || 0}%)\nReels Rendered: ${net.total_reels_rendered || 0}\nBrands: ${brands}\nWatchdog Alerts: ${alerts}\nLet's discuss strategy, growth, and next actions as my Chief of Staff.`;
+  await copyText(brief, 'Executive Brief copied — opening AIRA...');
+  window.open('https://aira-ai-9cd.pages.dev', '_blank');
+}
+
+// ==========================================
+// EXECUTIVE VIDEO-CALL BOARDROOM (AIRA + 3 AGENTS)
+// ==========================================
+function setMeetTarget(t) {
+  S.meetTarget = t;
+  document.querySelectorAll('#meetSeg button').forEach((b) => b.classList.toggle('active', b.dataset.t === t));
+  const labels = {
+    aira: '1-on-1 with AIRA',
+    all: 'Full Boardroom (All 4)',
+    agent1: '1-on-1 · Agent 1',
+    agent2: '1-on-1 · Agent 2',
+    agent3: '1-on-1 · Agent 3',
+  };
+  document.getElementById('meetScopeLabel').textContent = 'Mode: ' + labels[t];
+  ['tile-aira', 'tile-a1', 'tile-a2', 'tile-a3'].forEach((id) => document.getElementById(id).classList.remove('selected'));
+  if (t === 'aira') document.getElementById('tile-aira').classList.add('selected');
+  if (t === 'agent1') document.getElementById('tile-a1').classList.add('selected');
+  if (t === 'agent2') document.getElementById('tile-a2').classList.add('selected');
+  if (t === 'agent3') document.getElementById('tile-a3').classList.add('selected');
+}
+
+function setSpeakingTile(who, active) {
+  const map = { aira: ['tile-aira','st-aira'], agent1: ['tile-a1','st-a1'], agent2: ['tile-a2','st-a2'], agent3: ['tile-a3','st-a3'] };
+  Object.entries(map).forEach(([k, [tid, sid]]) => {
+    const el = document.getElementById(tid);
+    const st = document.getElementById(sid);
+    if (k === who && active) {
+      el.classList.add('speaking');
+      st.textContent = 'SPEAKING';
+    } else {
+      el.classList.remove('speaking');
+      st.textContent = k === 'aira' ? 'ONLINE' : 'READY';
     }
-  };
-  if(!b.id || !b.name) return toast("Brand ID & Name required");
-  if(idx >= 0) ST.config.brands[idx] = b; else ST.config.brands.push(b);
-  document.getElementById("brandModal").classList.remove("open");
-  await commitConfig(`studio: save brand ${b.id}`);
-}
-
-async function deleteBrandFromModal(){
-  const idx = parseInt(document.getElementById("bmIdx").value, 10);
-  if(idx < 0 || !confirm("Delete this brand from studio-config.json?")) return;
-  const id = ST.config.brands[idx].id;
-  ST.config.brands.splice(idx, 1);
-  document.getElementById("brandModal").classList.remove("open");
-  await commitConfig(`studio: delete brand ${id}`);
-}
-
-async function saveGlobalSettings(){
-  if(!ST.config) return openConnect();
-  ST.config.global = {
-    ...ST.config.global,
-    gemini_model: document.getElementById("gModel").value.trim() || "gemini-2.5-flash",
-    image_fallback_order: document.getElementById("gFallback").value.split(",").map(s=>s.trim()).filter(Boolean),
-    max_jitter_minutes: parseInt(document.getElementById("gJitter").value, 10) || 14,
-    default_bgm_volume: parseFloat(document.getElementById("gBgm").value) || 0.14,
-    stuck_views_threshold: parseInt(document.getElementById("gStuckThr").value, 10) || 500,
-    stuck_views_streak: parseInt(document.getElementById("gStuckStr").value, 10) || 5
-  };
-  await commitConfig("studio: update global engine settings");
-}
-
-async function savePsychology(){
-  if(!ST.creds.repo) return openConnect();
-  const txt = document.getElementById("psychEditor").value;
-  ST.psychSha = await ghPut("psychology.md", txt, ST.psychSha, "studio: update psychology.md");
-  ST.psych = txt;
-  toast("✅ psychology.md updated!");
-}
-
-// === AGENT BOARDROOM ===
-function setAgentMode(m){
-  ST.agentMode = m;
-  ["all","creator","analyst","watchdog"].forEach(k=>{
-    const el = document.getElementById("ag-"+k);
-    el.className = (k===m ? "btn-pri btn-sm" : "btn-sec btn-sm");
   });
 }
 
-function appendMsg(role, text){
-  const box = document.getElementById("chatBox");
-  const d = document.createElement("div");
-  d.className = "msg " + role;
-  d.textContent = text;
-  box.appendChild(d);
-  box.scrollTop = box.scrollHeight;
-}
-
-function startVoiceInput(){
-  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if(!SR) return toast("Voice input not supported in this browser");
-  const rec = new SR();
-  rec.lang = "en-IN";
-  rec.onresult = e => {
-    document.getElementById("chatInput").value = e.results[0][0].transcript;
-    sendBoardroom();
-  };
-  rec.start();
-  toast("🎤 Listening...");
-}
-
-async function sendBoardroom(){
-  const inp = document.getElementById("chatInput");
-  const q = inp.value.trim();
-  if(!q) return;
-  if(!ST.creds.gemini) return openConnect();
-  inp.value = "";
-  appendMsg("user", q);
-  ST.chatLog.push({ role: "user", text: q });
-
-  const roleDesc = {
-    all: "You are holding a concise Hinglish Boardroom Meeting with ALL 3 agents: [Creator], [Analyst], and [Watchdog]. Label each speaker briefly.",
-    creator: "You are Agent 1 (Creator & Viral Script Director) speaking in crisp Hinglish.",
-    analyst: "You are Agent 2 (Algorithm, Competitor & Stuck-Views Analyst) speaking in crisp Hinglish.",
-    watchdog: "You are Agent 3 (System Health & Watchdog Engineer) speaking in crisp Hinglish."
-  }[ST.agentMode];
-
-  const sysPrompt = `${roleDesc}
-You are talking directly to founder Arpit. Always base every claim strictly on the LIVE REPO DATA below — never fabricate stats.
-If Arpit gives a clear order to change studio-config.json (e.g. add a topic, change language/template, pause a brand, change stuck-views threshold), include the FULL updated studio-config.json inside <config_patch>...</config_patch> tags at the very end so he can approve in 1 tap.
-
-LIVE studio-config.json: ${JSON.stringify(ST.config)}
-LIVE health.json: ${JSON.stringify(ST.health)}
-LIVE insights.json: ${JSON.stringify(ST.insights)}
-RECENT 10 REELS: ${JSON.stringify((ST.history.reels||[]).slice(-10))}`;
-
-  try{
-    const model = ST.config?.global?.gemini_model || "gemini-2.5-flash";
-    const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(ST.creds.gemini)}`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        system_instruction: { parts: [{ text: sysPrompt }] },
-        contents: ST.chatLog.slice(-8).map(m=>({ role: m.role==="user"?"user":"model", parts: [{ text: m.text }] }))
-      })
-    });
-    const j = await r.json();
-    let reply = j?.candidates?.[0]?.content?.parts?.[0]?.text || "No response from Gemini.";
-    const match = reply.match(/<config_patch>([\s\S]*?)<\/config_patch>/);
-    if(match){
-      try{
-        ST.pendingPatch = JSON.parse(match[1].trim());
-        document.getElementById("patchPreview").textContent = JSON.stringify(ST.pendingPatch, null, 2);
-        document.getElementById("pendingPatchBox").style.display = "block";
-      }catch{}
-      reply = reply.replace(/<config_patch>[\s\S]*?<\/config_patch>/, "").trim();
-    }
-    appendMsg("ai", reply);
-    ST.chatLog.push({ role: "model", text: reply });
-    if(document.getElementById("voiceOutToggle").checked && window.speechSynthesis){
-      const u = new SpeechSynthesisUtterance(reply.slice(0, 500));
-      u.lang = "en-IN";
-      speechSynthesis.cancel(); speechSynthesis.speak(u);
-    }
-  }catch(e){
-    appendMsg("ai", "Meeting API error: " + e.message);
+async function toggleCamera() {
+  const vid = document.getElementById('ceoCam');
+  const btn = document.getElementById('camBtn');
+  if (S.camStream) {
+    S.camStream.getTracks().forEach((tr) => tr.stop());
+    S.camStream = null;
+    vid.srcObject = null; vid.style.display = 'none';
+    document.getElementById('ceoAvatar').style.display = 'flex';
+    document.getElementById('ceoName').style.display = 'block';
+    document.getElementById('ceoRole').style.display = 'block';
+    document.getElementById('camOverlay').style.display = 'none';
+    document.getElementById('st-ceo').textContent = 'CAM OFF';
+    btn.classList.remove('on');
+    return;
+  }
+  try {
+    S.camStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' }, audio: false });
+    vid.srcObject = S.camStream;
+    vid.style.display = 'block';
+    document.getElementById('ceoAvatar').style.display = 'none';
+    document.getElementById('ceoName').style.display = 'none';
+    document.getElementById('ceoRole').style.display = 'none';
+    document.getElementById('camOverlay').style.display = 'block';
+    document.getElementById('st-ceo').textContent = 'LIVE CAM';
+    btn.classList.add('on');
+  } catch {
+    toast('Camera permission denied — using Founder avatar');
   }
 }
 
-async function applyPendingPatch(){
-  if(!ST.pendingPatch || !ST.configSha) return;
-  ST.config = ST.pendingPatch;
-  clearPendingPatch();
-  await commitConfig("boardroom: applied meeting decision");
+function toggleSpeaker() {
+  S.speakerOn = !S.speakerOn;
+  document.getElementById('spkBtn').classList.toggle('on', S.speakerOn);
+  if (!S.speakerOn && window.speechSynthesis) speechSynthesis.cancel();
+  toast(S.speakerOn ? 'Boardroom voice ON' : 'Boardroom voice muted');
 }
 
-function clearPendingPatch(){
-  ST.pendingPatch = null;
-  document.getElementById("pendingPatchBox").style.display = "none";
+function endBoardroomCall() {
+  if (window.speechSynthesis) speechSynthesis.cancel();
+  if (S.camStream) toggleCamera();
+  setSpeakingTile('', false);
+  toast('Boardroom call ended');
 }
 
-if(ST.creds.repo && ST.creds.pat) syncAll(); else renderAll();
+function clearBoardroom() {
+  document.getElementById('chatFeed').innerHTML = `<div class="msg"><div class="msg-sender">AIRA · Chief of Staff</div>Meeting reset. Ready for your next executive order, Arpit.</div>`;
+}
+
+function startVoiceInput() {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) return toast('Voice input not supported in this browser');
+  const rec = new SR();
+  rec.lang = 'en-IN';
+  const btn = document.getElementById('micBtn');
+  btn.classList.add('on');
+  document.getElementById('tile-ceo').classList.add('speaking');
+  rec.onresult = (e) => {
+    document.getElementById('chatInput').value = e.results[0][0].transcript;
+    sendBoardroom();
+  };
+  rec.onend = () => { btn.classList.remove('on'); document.getElementById('tile-ceo').classList.remove('speaking'); };
+  rec.onerror = () => { btn.classList.remove('on'); document.getElementById('tile-ceo').classList.remove('speaking'); };
+  rec.start();
+}
+
+function speakLine(text, who) {
+  if (!S.speakerOn || !window.speechSynthesis) return;
+  speechSynthesis.cancel();
+  const clean = text.replace(/<config_patch>[\s\S]*?<\/config_patch>/g, '').replace(/[*#`]/g, '').slice(0, 420);
+  const u = new SpeechSynthesisUtterance(clean);
+  u.lang = 'en-IN';
+  const tuning = { aira: [1.05, 1.08], agent1: [1.02, 0.94], agent2: [1.06, 1.0], agent3: [0.98, 0.88] }[who] || [1.04, 1.05];
+  u.rate = tuning[0]; u.pitch = tuning[1];
+  u.onstart = () => setSpeakingTile(who, true);
+  u.onend = () => setSpeakingTile(who, false);
+  speechSynthesis.speak(u);
+}
+
+async function callBoardroomGemini(prompt) {
+  const models = [S.config?.global?.gemini_model || 'gemini-3.5-flash-lite', ...(S.config?.global?.gemini_fallback_models || ['gemini-3.8-flash'])];
+  const uniq = [...new Set(models.filter(Boolean))];
+  let lastErr = '';
+  for (const m of uniq) {
+    const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`, {
+      method: 'POST',
+      headers: { 'x-goog-api-key': S.gemini, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] }),
+    });
+    if (r.ok) {
+      const data = await r.json();
+      return data.candidates?.[0]?.content?.parts?.[0]?.text || 'No response.';
+    }
+    lastErr = `${m} HTTP ${r.status}`;
+  }
+  throw new Error(lastErr || 'Gemini unavailable');
+}
+
+async function sendBoardroom() {
+  const inp = document.getElementById('chatInput');
+  const q = inp.value.trim();
+  if (!q) return;
+  if (!S.gemini) { openModal('connectModal'); return toast('Add Gemini API Key in Connect first'); }
+  inp.value = '';
+
+  const feed = document.getElementById('chatFeed');
+  feed.innerHTML += `<div class="msg user"><div class="msg-sender">Arpit · Founder</div>${esc(q)}</div>`;
+  feed.scrollTop = feed.scrollHeight;
+
+  const activeSpeaker = S.meetTarget === 'all' ? 'aira' : S.meetTarget;
+  setSpeakingTile(activeSpeaker, true);
+
+  const roleDesc = {
+    aira: 'You are AIRA, Arpit\'s sharp, loyal Chief of Staff (Right Hand) overseeing his entire 18-channel AI media studio. Speak in warm, crisp Hinglish/English like a real Co-Founder: give clear stats, call out which agent slipped up, and advise decisively.',
+    all: 'Moderate a crisp live Boardroom standup with AIRA (Chief of Staff leading), [Agent 1 · Creator], [Agent 2 · Analyst], and [Agent 3 · Watchdog]. Keep each speaker to 1–2 punchy sentences in natural Hinglish.',
+    agent1: 'You are Agent 1 (Creative Director) reporting directly to Founder Arpit in crisp Hinglish.',
+    agent2: 'You are Agent 2 (Growth & Viral Analyst) reporting directly to Founder Arpit with real numbers in crisp Hinglish.',
+    agent3: 'You are Agent 3 (Systems Watchdog) reporting directly to Founder Arpit on errors, tokens, and uptime in crisp Hinglish.',
+  }[S.meetTarget];
+
+  const ctx = {
+    brands: (S.config?.brands || []).map((b) => ({ id: b.id, name: b.name, enabled: b.enabled, platforms: b.platforms, queue: b.custom_topic_queue })),
+    network_summary: S.insights?.network_summary || {},
+    health: S.health || {},
+    recent_reels: (S.history?.reels || []).slice(-6).map((r) => ({ brand: r.brand_id, title: r.title, error: r.error || null, views: r.metrics?.views ?? null })),
+  };
+
+  const prompt = `${roleDesc}
+LIVE STUDIO STATE (grounded truth — never invent fake views): ${JSON.stringify(ctx)}
+FOUNDER ORDER / QUESTION: ${q}
+If the founder is giving an order that modifies studio-config.json (e.g., enabling/pausing a brand, adding a topic to custom_topic_queue, changing gemini_model), append a valid JSON block inside <config_patch>{"action":"...","brand_id":"...","patch":{...}}</config_patch> so the founder can approve and apply it with 1 tap. Keep response concise and executive.`;
+
+  try {
+    const reply = await callBoardroomGemini(prompt);
+    const patchMatch = reply.match(/<config_patch>([\s\S]*?)<\/config_patch>/);
+    const visibleText = reply.replace(/<config_patch>[\s\S]*?<\/config_patch>/g, '').trim();
+    const senderLabel = { aira: 'AIRA · Chief of Staff', all: 'Executive Boardroom', agent1: 'Agent 1 · Creator', agent2: 'Agent 2 · Analyst', agent3: 'Agent 3 · Watchdog' }[S.meetTarget];
+
+    let patchHtml = '';
+    if (patchMatch) {
+      const pid = 'p_' + Date.now();
+      window._patches = window._patches || {};
+      window._patches[pid] = patchMatch[1].trim();
+      patchHtml = `<div class="patch-card"><strong>Executive Patch Ready</strong><pre>${esc(patchMatch[1].trim())}</pre><button class="pri sm" onclick="applyPatch('${pid}')">Approve &amp; Apply to Repo</button></div>`;
+    }
+    feed.innerHTML += `<div class="msg"><div class="msg-sender">${senderLabel}</div>${esc(visibleText)}${patchHtml}</div>`;
+    feed.scrollTop = feed.scrollHeight;
+    speakLine(visibleText, activeSpeaker);
+  } catch (e) {
+    setSpeakingTile(activeSpeaker, false);
+    feed.innerHTML += `<div class="msg"><div class="msg-sender">System</div>Boardroom error: ${esc(e.message)}</div>`;
+  }
+}
+
+async function applyPatch(pid) {
+  try {
+    const p = JSON.parse(window._patches[pid]);
+    if (p.brand_id) {
+      const b = S.config.brands.find((x) => x.id === p.brand_id);
+      if (!b) throw new Error('Brand not found: ' + p.brand_id);
+      Object.assign(b, p.patch || {});
+    } else if (p.patch) {
+      Object.assign(S.config.global, p.patch);
+    }
+    S.configSha = await writeRepoFile('studio-config.json', JSON.stringify(S.config, null, 2) + '\n', S.configSha, 'chore(boardroom): apply executive order');
+    renderAll(); toast('Executive order applied to GitHub');
+  } catch (e) { toast('Patch failed: ' + e.message); }
+}
+
+// Init on load
+window.addEventListener('DOMContentLoaded', () => {
+  document.getElementById('cRepo').value = S.repo;
+  document.getElementById('cBranch').value = S.branch;
+  document.getElementById('cGhPat').value = S.pat;
+  document.getElementById('cGemini').value = S.gemini;
+  if (S.pinHash) openLockScreen('unlock', 'Enter Studio Passcode to unlock');
+  if (S.repo && S.pat) syncAll();
+});
 </script>
 </body>
 </html>

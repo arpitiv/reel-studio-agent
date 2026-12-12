@@ -1,6 +1,9 @@
+import argparse
 import datetime
 import json
 import os
+import smtplib
+from email.message import EmailMessage
 from pathlib import Path
 
 import requests
@@ -17,27 +20,67 @@ def save_json(path: Path, data):
     path.write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")
 
 
-def send_telegram(msg: str):
+def send_telegram(msg: str) -> bool:
     tok = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
     chat = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
     if not tok or not chat:
-        return
+        return False
     try:
-        requests.post(
+        r = requests.post(
             f"https://api.telegram.org/bot{tok}/sendMessage",
             json={"chat_id": chat, "text": msg[:3900]},
             timeout=15,
         )
+        return r.status_code == 200
     except Exception:
-        pass
+        return False
+
+
+def send_email_alert(subject: str, body: str) -> bool:
+    to_addr = os.environ.get("ALERT_EMAIL_TO", "").strip()
+    smtp_user = os.environ.get("SMTP_USER", "").strip()
+    smtp_pass = os.environ.get("SMTP_APP_PASSWORD", "").strip()
+    if not (to_addr and smtp_user and smtp_pass):
+        return False
+    try:
+        msg = EmailMessage()
+        msg["Subject"] = subject
+        msg["From"] = smtp_user
+        msg["To"] = to_addr
+        msg.set_content(body)
+        with smtplib.SMTP_SSL("smtp.gmail.com", 465, timeout=20) as smtp:
+            smtp.login(smtp_user, smtp_pass)
+            smtp.send_message(msg)
+        return True
+    except Exception as exc:
+        print(f"[EMAIL WARN] {exc}")
+        return False
+
+
+def dispatch_alert(title: str, body: str) -> dict:
+    tg_ok = send_telegram(f"{title}\n\n{body}")
+    em_ok = send_email_alert(title, body)
+    return {"telegram": tg_ok, "email": em_ok}
 
 
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--test-alert", action="store_true", help="Send a test alert to Telegram/Email")
+    args = parser.parse_args()
+
+    now = datetime.datetime.now(datetime.timezone.utc)
+    if args.test_alert:
+        res = dispatch_alert(
+            "AIRA Studio OS · Test Alert",
+            f"Watchdog alert channel verified at {now.strftime('%Y-%m-%d %H:%M UTC')}. You will be notified immediately if any Reel fails or token expires.",
+        )
+        print(f"[WATCHDOG TEST ALERT] {json.dumps(res)}")
+        return
+
     config = load_json(ROOT / "studio-config.json", {})
     history = load_json(ROOT / "data/history.json", {"reels": []})
     insights = load_json(ROOT / "data/insights.json", {"brand_insights": {}})
 
-    now = datetime.datetime.now(datetime.timezone.utc)
     alerts = []
     brand_status = {}
 
@@ -84,11 +127,15 @@ def main():
         "overall_status": "ALERT" if alerts else "HEALTHY",
         "alerts": alerts,
         "brand_status": brand_status,
+        "alert_channels": {
+            "telegram_configured": bool(os.environ.get("TELEGRAM_BOT_TOKEN") and os.environ.get("TELEGRAM_CHAT_ID")),
+            "email_configured": bool(os.environ.get("ALERT_EMAIL_TO") and os.environ.get("SMTP_USER") and os.environ.get("SMTP_APP_PASSWORD")),
+        },
     }
     save_json(ROOT / "data/health.json", health)
 
     if alerts:
-        send_telegram("⚠️ Reel Studio Watchdog Alert:\n" + "\n".join(alerts))
+        dispatch_alert("AIRA Studio Watchdog Alert", "\n".join(alerts))
     print(f"[WATCHDOG DONE] status={health['overall_status']} alerts={len(alerts)}")
 
 
