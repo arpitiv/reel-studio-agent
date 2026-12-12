@@ -2223,40 +2223,7 @@ async function speakLine(text, who, formalMode = false) {
   const t = getTeam();
   const shortName = { aira: 'AIRA', agent1: t.agent1.name, agent4: t.agent4.name, agent2: t.agent2.name, agent3: t.agent3.name }[who] || 'AIRA';
 
-  // PRIORITY 1: Sarvam AI Bulbul v3 (Ultra-Natural Indian Hinglish, Zero 429)
-  if (S.sarvam) {
-    setSpeakingTile(who, true, 'VOICE...');
-    const sarvamSpeakers = { aira: 'kavya', agent1: 'kabir', agent4: 'priya', agent2: 'shubh', agent3: 'aditya' };
-    try {
-      const sr = await fetch('https://api.sarvam.ai/text-to-speech', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'api-subscription-key': S.sarvam },
-        body: JSON.stringify({
-          text: clean,
-          target_language_code: 'hi-IN',
-          speaker: sarvamSpeakers[who] || 'kavya',
-          model: 'bulbul:v3',
-          pace: 1.0,
-          output_audio_codec: 'mp3',
-        }),
-      });
-      if (sr.ok) {
-        const sdata = await sr.json();
-        const b64 = (sdata.audios && sdata.audios[0]) || '';
-        if (b64) {
-          const url = base64ToBlobUrl(b64, 'audio/mpeg');
-          await playAudioBlobUrl(url, who, shortName, clean, null);
-          return;
-        }
-      } else {
-        console.warn('[Sarvam TTS fallback]', sr.status);
-      }
-    } catch (e) {
-      console.warn('[Sarvam TTS error]', e.message);
-    }
-  }
-
-  // PRIORITY 2: Gemini Native TTS with Automatic 3-Key Rotation
+  // PRIORITY 1: Gemini Native TTS with Automatic 3-Key Rotation (100% Free Daily Reset — saves Sarvam credits!)
   const keys = getGeminiKeys();
   const voiceMap = {
     aira: t.aira.voice || 'Aoede',
@@ -2320,8 +2287,41 @@ async function speakLine(text, who, formalMode = false) {
     return;
   }
 
-  // PRIORITY 3: Clean Un-pitched Emergency Fallback (only when Sarvam + all Gemini keys are exhausted)
-  if (lastErr) toast(`All studio voice keys busy (${lastErr}) — using clean backup voice`);
+  // PRIORITY 2: Sarvam AI Bulbul v3 Backup (Kicks in ONLY when all Gemini keys hit 429 — stretches 93 credits for months!)
+  if (S.sarvam) {
+    setSpeakingTile(who, true, 'BACKUP...');
+    const sarvamSpeakers = { aira: 'kavya', agent1: 'kabir', agent4: 'priya', agent2: 'shubh', agent3: 'aditya' };
+    try {
+      const sr = await fetch('https://api.sarvam.ai/text-to-speech', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'api-subscription-key': S.sarvam },
+        body: JSON.stringify({
+          text: clean,
+          target_language_code: 'hi-IN',
+          speaker: sarvamSpeakers[who] || 'kavya',
+          model: 'bulbul:v3',
+          pace: 1.0,
+          output_audio_codec: 'mp3',
+        }),
+      });
+      if (sr.ok) {
+        const sdata = await sr.json();
+        const b64 = (sdata.audios && sdata.audios[0]) || '';
+        if (b64) {
+          const url = base64ToBlobUrl(b64, 'audio/mpeg');
+          await playAudioBlobUrl(url, who, shortName, clean, null);
+          return;
+        }
+      } else {
+        lastErr = `Sarvam HTTP ${sr.status}`;
+      }
+    } catch (e) {
+      lastErr = e.message || 'sarvam_net';
+    }
+  }
+
+  // PRIORITY 3: Clean Un-pitched Emergency Fallback (only if all Gemini keys + Sarvam are unavailable)
+  if (lastErr) toast(`Voice keys busy (${lastErr}) — using clean backup voice`);
   speakCleanEmergencyFallback(clean, who);
 }
 
