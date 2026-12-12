@@ -1,3 +1,4 @@
+import base64
 import json
 import os
 import time
@@ -8,9 +9,27 @@ from googleapiclient.discovery import build
 from googleapiclient.http import MediaFileUpload, MediaInMemoryUpload
 
 
+def _ensure_media_vault_branch(repo: str, headers: dict, branch: str = "media-vault") -> bool:
+    r = requests.get(f"https://api.github.com/repos/{repo}/git/ref/heads/{branch}", headers=headers, timeout=20)
+    if r.status_code == 200:
+        return True
+    main_ref = requests.get(f"https://api.github.com/repos/{repo}/git/ref/heads/main", headers=headers, timeout=20)
+    if main_ref.status_code != 200:
+        return False
+    sha = main_ref.json()["object"]["sha"]
+    cr = requests.post(
+        f"https://api.github.com/repos/{repo}/git/refs",
+        headers=headers,
+        json={"ref": f"refs/heads/{branch}", "sha": sha},
+        timeout=20,
+    )
+    return cr.status_code in (200, 201)
+
+
 def upload_to_github_vault(mp4_path: str, caption_text: str, base_title: str, max_assets: int = 60) -> dict:
-    """Uploads rendered Reel MP4 to a persistent private GitHub Release ('reels-vault')
-    so AIRA Studio OS can stream/download it directly with zero extra cost or OAuth expiry."""
+    """Uploads rendered Reel MP4 to BOTH:
+    1) Private GitHub Release ('reels-vault') for direct browser download & 2GB capacity
+    2) Dedicated 'media-vault' branch blob (returns blob_sha) for 100% CORS-free in-app streaming in AIRA Studio OS."""
     token = os.environ.get("GITHUB_TOKEN", "").strip()
     repo = os.environ.get("GITHUB_REPOSITORY", "").strip()
     if not token or not repo:
@@ -18,8 +37,10 @@ def upload_to_github_vault(mp4_path: str, caption_text: str, base_title: str, ma
 
     headers = {"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"}
     tag = "reels-vault"
+    filename = f"{base_title}.mp4"
+    mp4_bytes = open(mp4_path, "rb").read()
 
-    # Find or create persistent vault release
+    # 1. Persistent Release Vault
     rel_resp = requests.get(f"https://api.github.com/repos/{repo}/releases/tags/{tag}", headers=headers, timeout=25)
     if rel_resp.status_code == 200:
         rel = rel_resp.json()
@@ -40,7 +61,6 @@ def upload_to_github_vault(mp4_path: str, caption_text: str, base_title: str, ma
             return {"status": "error", "reason": f"Vault release create failed: {create_resp.text[:180]}"}
         rel = create_resp.json()
 
-    # Auto-prune oldest assets beyond max_assets to keep repo tidy over 1-3 years
     existing_assets = rel.get("assets") or []
     if len(existing_assets) >= max_assets:
         existing_assets_sorted = sorted(existing_assets, key=lambda a: a.get("created_at", ""))
@@ -55,21 +75,39 @@ def upload_to_github_vault(mp4_path: str, caption_text: str, base_title: str, ma
                 pass
 
     upload_url = rel["upload_url"].split("{")[0]
-    filename = f"{base_title}.mp4"
-    with open(mp4_path, "rb") as f:
-        up_resp = requests.post(
-            f"{upload_url}?name={filename}",
-            headers={"Authorization": f"Bearer {token}", "Content-Type": "video/mp4"},
-            data=f.read(),
-            timeout=180,
-        )
+    up_resp = requests.post(
+        f"{upload_url}?name={filename}",
+        headers={"Authorization": f"Bearer {token}", "Content-Type": "video/mp4"},
+        data=mp4_bytes,
+        timeout=180,
+    )
     if up_resp.status_code not in (200, 201):
         return {"status": "error", "reason": f"Vault upload failed: {up_resp.text[:180]}"}
-
     asset = up_resp.json()
+
+    # 2. CORS-free Blob copy on dedicated 'media-vault' branch (keeps main lightweight!)
+    blob_sha = ""
+    try:
+        if len(mp4_bytes) <= 25 * 1024 * 1024 and _ensure_media_vault_branch(repo, headers, "media-vault"):
+            put_r = requests.put(
+                f"https://api.github.com/repos/{repo}/contents/reels/{filename}",
+                headers=headers,
+                json={
+                    "message": f"vault: add {filename}",
+                    "content": base64.b64encode(mp4_bytes).decode("ascii"),
+                    "branch": "media-vault",
+                },
+                timeout=120,
+            )
+            if put_r.status_code in (200, 201):
+                blob_sha = put_r.json().get("content", {}).get("sha", "")
+    except Exception:
+        pass
+
     return {
         "status": "ok",
         "asset_id": asset.get("id"),
+        "blob_sha": blob_sha,
         "filename": filename,
         "asset_api_url": asset.get("url"),
         "download_url": asset.get("browser_download_url"),

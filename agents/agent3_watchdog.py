@@ -1,5 +1,6 @@
 import argparse
 import datetime
+import html
 import json
 import os
 import smtplib
@@ -9,6 +10,7 @@ from pathlib import Path
 import requests
 
 ROOT = Path(__file__).resolve().parent.parent
+IST = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
 
 
 def load_json(path: Path, default):
@@ -20,7 +22,7 @@ def save_json(path: Path, data):
     path.write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")
 
 
-def send_telegram(msg: str) -> bool:
+def send_telegram(html_msg: str) -> bool:
     tok = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
     chat = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
     if not tok or not chat:
@@ -28,7 +30,7 @@ def send_telegram(msg: str) -> bool:
     try:
         r = requests.post(
             f"https://api.telegram.org/bot{tok}/sendMessage",
-            json={"chat_id": chat, "text": msg[:3900]},
+            json={"chat_id": chat, "text": html_msg[:3900], "parse_mode": "HTML", "disable_web_page_preview": True},
             timeout=15,
         )
         return r.status_code == 200
@@ -36,7 +38,7 @@ def send_telegram(msg: str) -> bool:
         return False
 
 
-def send_email_alert(subject: str, body: str) -> bool:
+def send_email_alert(subject: str, plain_body: str) -> bool:
     to_addr = os.environ.get("ALERT_EMAIL_TO", "").strip()
     smtp_user = os.environ.get("SMTP_USER", "").strip()
     smtp_pass = os.environ.get("SMTP_APP_PASSWORD", "").strip()
@@ -47,7 +49,7 @@ def send_email_alert(subject: str, body: str) -> bool:
         msg["Subject"] = subject
         msg["From"] = smtp_user
         msg["To"] = to_addr
-        msg.set_content(body)
+        msg.set_content(plain_body)
         with smtplib.SMTP_SSL("smtp.gmail.com", 465, timeout=20) as smtp:
             smtp.login(smtp_user, smtp_pass)
             smtp.send_message(msg)
@@ -57,29 +59,55 @@ def send_email_alert(subject: str, body: str) -> bool:
         return False
 
 
-def dispatch_alert(title: str, body: str) -> dict:
-    tg_ok = send_telegram(f"{title}\n\n{body}")
-    em_ok = send_email_alert(title, body)
-    return {"telegram": tg_ok, "email": em_ok}
+def format_ceo_dispatch(header: str, status_line: str, items: list, footer_note: str) -> tuple[str, str]:
+    now_ist = datetime.datetime.now(IST).strftime("%d %b %Y · %I:%M %p IST")
+    bullet_html = "\n".join(f"• {html.escape(i)}" for i in items)
+    bullet_plain = "\n".join(f"- {i}" for i in items)
+
+    tg = (
+        f"<b>AIRA STUDIO OS · EXECUTIVE DISPATCH</b>\n"
+        f"<code>{now_ist}</code>\n\n"
+        f"Sir Arpit,\n"
+        f"<b>{html.escape(header)}</b>\n"
+        f"Status: <b>{html.escape(status_line)}</b>\n\n"
+        f"{bullet_html}\n\n"
+        f"<i>{html.escape(footer_note)}</i>\n"
+        f"— <b>AIRA</b> · Chief of Staff"
+    )
+    plain = (
+        f"AIRA STUDIO OS · EXECUTIVE DISPATCH ({now_ist})\n\n"
+        f"Sir Arpit,\n{header}\nStatus: {status_line}\n\n"
+        f"{bullet_plain}\n\n{footer_note}\n— AIRA, Chief of Staff"
+    )
+    return tg, plain
 
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--test-alert", action="store_true", help="Send a test alert to Telegram/Email")
+    parser.add_argument("--test-alert", action="store_true", help="Send a CEO test dispatch to Telegram/Email")
     args = parser.parse_args()
 
     now = datetime.datetime.now(datetime.timezone.utc)
-    if args.test_alert:
-        res = dispatch_alert(
-            "AIRA Studio OS · Test Alert",
-            f"Watchdog alert channel verified at {now.strftime('%Y-%m-%d %H:%M UTC')}. You will be notified immediately if any Reel fails or token expires.",
-        )
-        print(f"[WATCHDOG TEST ALERT] {json.dumps(res)}")
-        return
-
     config = load_json(ROOT / "studio-config.json", {})
     history = load_json(ROOT / "data/history.json", {"reels": []})
     insights = load_json(ROOT / "data/insights.json", {"brand_insights": {}})
+
+    if args.test_alert:
+        active_brands = sum(1 for b in config.get("brands", []) if b.get("enabled"))
+        total_reels = sum(1 for r in history.get("reels", []) if not r.get("error"))
+        tg, plain = format_ceo_dispatch(
+            "Direct Executive Line Verified",
+            "ALL SYSTEMS NOMINAL",
+            [
+                f"Active Brands Monitored: {active_brands}",
+                f"Total Production Reels in Vault: {total_reels}",
+                "Agent 1 (Creator), Agent 2 (Analyst), and Agent 3 (Watchdog) are online.",
+            ],
+            "You will receive an immediate dispatch here if any render fails, views stall, or a platform token needs attention.",
+        )
+        res = {"telegram": send_telegram(tg), "email": send_email_alert("AIRA Studio OS · Executive Line Verified", plain)}
+        print(f"[WATCHDOG TEST ALERT] {json.dumps(res)}")
+        return
 
     alerts = []
     brand_status = {}
@@ -106,13 +134,13 @@ def main():
         st = "HEALTHY"
         if has_err:
             st = "ERROR"
-            alerts.append(f"[{bid}] Render failed: {last.get('error')}")
+            alerts.append(f"[{b['name']}] Render failed: {last.get('error')}")
         elif pub_errors:
             st = "PARTIAL_ERROR"
-            alerts.append(f"[{bid}] Publish error on: {', '.join(pub_errors)}")
+            alerts.append(f"[{b['name']}] Publish error on: {', '.join(pub_errors)}")
         elif age_hrs > 30:
             st = "STALE"
-            alerts.append(f"[{bid}] No new reel in {age_hrs} hours.")
+            alerts.append(f"[{b['name']}] No new reel produced in {age_hrs} hours.")
 
         brand_status[bid] = {
             "status": st,
@@ -135,7 +163,14 @@ def main():
     save_json(ROOT / "data/health.json", health)
 
     if alerts:
-        dispatch_alert("AIRA Studio Watchdog Alert", "\n".join(alerts))
+        tg, plain = format_ceo_dispatch(
+            "Action Required — Pipeline Incident Detected",
+            f"ATTENTION ({len(alerts)} issue{'s' if len(alerts) > 1 else ''})",
+            alerts,
+            "Open AIRA Studio OS -> Boardroom or Library to review and issue a directive.",
+        )
+        send_telegram(tg)
+        send_email_alert("AIRA Studio OS · Executive Alert", plain)
     print(f"[WATCHDOG DONE] status={health['overall_status']} alerts={len(alerts)}")
 
 

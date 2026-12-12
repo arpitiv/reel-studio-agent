@@ -79,6 +79,7 @@ header {
 .aira-logo { width: 28px; height: 28px; flex-shrink: 0; }
 .brand-title { font-weight: 700; font-size: 14.5px; letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; }
 .brand-sub { font-size: 10.5px; color: var(--text-3); letter-spacing: .06em; text-transform: uppercase; display: block; margin-top: -1px; }
+@media (max-width: 480px) { .brand-sub { display: none; } .brand-title { font-size: 13.5px; } header { padding: 10px 10px; } }
 .header-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
 
 /* Status Pill */
@@ -402,7 +403,6 @@ nav.bottom-nav {
     </div>
   </div>
   <div class="header-actions">
-    <button id="installBtn" class="sm pri" style="display:none" onclick="installPWA()">Install</button>
     <div class="conn-pill" onclick="openModal('connectModal')" title="Repo Connection">
       <span class="status-dot" id="connDot"></span>
       <span id="connLabel">Connect</span>
@@ -423,6 +423,12 @@ nav.bottom-nav {
 </header>
 
 <main>
+  <div id="installBar" class="card" style="display:none;padding:10px 14px">
+    <div class="row between">
+      <div><strong style="font-size:13px">Install AIRA Studio OS</strong><div class="mute">Add to Home Screen for fullscreen native app feel</div></div>
+      <button class="pri sm" onclick="installPWA()">Install App</button>
+    </div>
+  </div>
   <!-- TAB 1: STUDIO OVERVIEW & 18-CHANNEL NETWORK -->
   <section id="tab-studio" class="tab-view active">
     <div class="kpi-grid">
@@ -828,14 +834,14 @@ if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').ca
 window.addEventListener('beforeinstallprompt', (e) => {
   e.preventDefault();
   S.deferredInstall = e;
-  document.getElementById('installBtn').style.display = 'inline-flex';
+  document.getElementById('installBar').style.display = 'block';
 });
 async function installPWA() {
   if (!S.deferredInstall) return;
   S.deferredInstall.prompt();
   await S.deferredInstall.userChoice;
   S.deferredInstall = null;
-  document.getElementById('installBtn').style.display = 'none';
+  document.getElementById('installBar').style.display = 'none';
 }
 
 // Toast & Modals
@@ -1300,25 +1306,32 @@ async function copyText(txt, label) {
   catch { toast('Copy failed — select manually'); }
 }
 
-async function fetchVaultBlob(assetApiUrl) {
-  const r = await fetch(assetApiUrl, {
-    headers: { Authorization: `Bearer ${S.pat}`, Accept: 'application/octet-stream' },
-  });
-  if (!r.ok) throw new Error(`Vault fetch HTTP ${r.status}`);
-  return r.blob();
+async function fetchVaultBlob(vault) {
+  if (!vault?.blob_sha) return null;
+  const data = await ghFetch(`/git/blobs/${vault.blob_sha}`);
+  const bin = atob((data.content || '').replace(/\s/g, ''));
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return new Blob([bytes], { type: 'video/mp4' });
 }
 
 async function playVaultVideo(key) {
   const item = window._libCache[key];
-  if (!item?.vault?.asset_api_url) return toast('No vault video found');
+  if (!item?.vault) return toast('No vault video found');
+  if (!item.vault.blob_sha && item.vault.download_url) {
+    toast('Opening GitHub Vault download...');
+    window.open(item.vault.download_url, '_blank');
+    return;
+  }
   document.getElementById('playerTitle').textContent = item.title;
-  document.getElementById('playerStatus').textContent = 'Streaming from Private GitHub Vault...';
+  document.getElementById('playerStatus').textContent = 'Loading MP4 from Private Vault...';
   const vid = document.getElementById('reelPlayer');
   const dl = document.getElementById('playerDl');
   vid.style.display = 'none'; dl.style.display = 'none';
   openModal('playerModal');
   try {
-    const blob = await fetchVaultBlob(item.vault.asset_api_url);
+    const blob = await fetchVaultBlob(item.vault);
+    if (!blob) throw new Error('Legacy release — use direct link');
     if (S.playerBlobUrl) URL.revokeObjectURL(S.playerBlobUrl);
     S.playerBlobUrl = URL.createObjectURL(blob);
     vid.src = S.playerBlobUrl;
@@ -1329,22 +1342,33 @@ async function playVaultVideo(key) {
     document.getElementById('playerStatus').textContent = 'Ready · Private Vault Stream';
     vid.play().catch(() => {});
   } catch (e) {
-    document.getElementById('playerStatus').textContent = `Could not stream: ${e.message}`;
+    document.getElementById('playerStatus').textContent = `Stream fallback: ${e.message}`;
+    if (item.vault.download_url) {
+      dl.href = item.vault.download_url; dl.target = '_blank';
+      dl.textContent = 'Open on GitHub'; dl.style.display = 'inline-flex';
+    }
   }
 }
 
 async function downloadVaultVideo(key) {
   const item = window._libCache[key];
-  if (!item?.vault?.asset_api_url) return;
+  if (!item?.vault) return;
+  if (!item.vault.blob_sha && item.vault.download_url) {
+    window.open(item.vault.download_url, '_blank');
+    return;
+  }
   toast('Downloading MP4...');
   try {
-    const blob = await fetchVaultBlob(item.vault.asset_api_url);
+    const blob = await fetchVaultBlob(item.vault);
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url; a.download = item.vault.filename || 'reel.mp4';
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 10000);
-  } catch (e) { toast(e.message); }
+  } catch (e) {
+    if (item.vault.download_url) window.open(item.vault.download_url, '_blank');
+    else toast(e.message);
+  }
 }
 
 function closeVideoPlayer() {
