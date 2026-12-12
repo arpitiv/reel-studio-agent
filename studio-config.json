@@ -42,7 +42,7 @@
       "huggingface",
       "pollinations"
     ],
-    "study_mode": false,
+    "study_mode": true,
     "benchmark_channels": [],
     "max_jitter_minutes": 14,
     "stuck_views_threshold": 500,
