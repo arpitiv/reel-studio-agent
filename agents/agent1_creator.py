@@ -12,11 +12,11 @@ from video_producer import produce_and_publish
 
 
 def run_brand(brand: dict, config: dict, history: dict, insights: dict, custom_topic: str = "", skip_jitter: bool = False) -> dict:
-    print(f"\n=== [AIRA STUDIO OS v3.1] Brand: {brand['id']} ({brand['name']}) ===")
-    # Department 1: Story Room (Kael + Soren Intel + Board Council Vote + AIRA Hard >=8/10 Gate)
+    print(f"\n=== [AIRA STUDIO OS v3.2] Brand: {brand['id']} ({brand['name']}) ===")
+    # Department 1: Story Room (Kael + Soren Intel + Playbook + Board Council Vote + AIRA Hard >=8/10 Gate)
     plan = create_approved_script(brand, config, history, insights, custom_topic)
 
-    # Department 2: Video Producer (Lyra + AIRA Multimodal Vision Auto-Fix + Vault/Social Publish)
+    # Department 2: Video Producer (Lyra Fast-Cut Cinema + Locked Voice/Style + 2-Pass AIRA Vision Gate)
     prod = produce_and_publish(brand, config, plan, skip_jitter=skip_jitter)
     render_meta = prod["render_meta"]
     pub_results = prod["publish"]
@@ -43,24 +43,27 @@ def run_brand(brand: dict, config: dict, history: dict, insights: dict, custom_t
         "template": brand.get("template", ""),
         "recovery_mode": plan.get("recovery_mode", False),
         "duration": render_meta["duration"],
+        "beats_count": render_meta.get("beats_count", len(plan.get("beats", []))),
         "quality_score": audit.get("overall_score", 8),
         "visual_score": render_meta.get("visual_score", 8),
         "visual_fixes": render_meta.get("visual_fixes", 0),
         "aira_verdict": (plan.get("council") or {}).get("aira_verdict", ""),
         "image_providers": render_meta["providers"],
+        "tts_engine": render_meta.get("tts_engine", "gemini"),
         "publish": pub_results,
         "metrics": {"views": None, "likes": None, "comments": None},
     }
     history.setdefault("reels", []).append(entry)
     limit = int(config["global"].get("keep_history_limit", 1200))
     history["reels"] = history["reels"][-limit:]
-    print(f"[DONE] {brand['id']} -> Script {entry['quality_score']}/10 · Visual {entry['visual_score']}/10 · {json.dumps(pub_results)}")
+    print(f"[DONE] {brand['id']} -> Script {entry['quality_score']}/10 · Visual {entry['visual_score']}/10 · {entry['beats_count']} cuts · {json.dumps(pub_results)}")
     return {
         "brand_id": brand["id"],
         "brand_name": brand["name"],
         "status": "ok",
         "title": plan["title"],
         "duration": render_meta["duration"],
+        "beats_count": entry["beats_count"],
         "quality_score": entry["quality_score"],
         "visual_score": entry["visual_score"],
         "visual_fixes": entry["visual_fixes"],
@@ -72,7 +75,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--brand", default="", help="Run a specific brand_id only")
     parser.add_argument("--topic", default="", help="Override topic for manual run")
-    parser.add_argument("--now", action="store_true", help="Skip human jitter delay")
+    parser.add_argument("--now", action="store_true", help="Skip human jitter delay / manual trigger")
     args = parser.parse_args()
 
     cfg_path = ROOT / "studio-config.json"
@@ -82,6 +85,11 @@ def main():
     config = load_json(cfg_path, {})
     history = load_json(hist_path, {"reels": []})
     insights = load_json(ins_path, {"brand_insights": {}})
+
+    # Respect Study Mode on scheduled cron runs (manual --now test runs remain allowed!)
+    if config.get("global", {}).get("study_mode", False) and not args.now:
+        print("[STUDY MODE ACTIVE] Scheduled auto-publish paused while All-5 Team Study is active. Use 'Generate Now' for manual test reels.")
+        return
 
     brands = config.get("brands", [])
     targets = [b for b in brands if b["id"] == args.brand] if args.brand else [b for b in brands if b.get("enabled")]
@@ -118,8 +126,10 @@ def main():
     for r in ok_runs:
         pub = r.get("publish") or {}
         live_ch = [k.upper() for k in ("vault", "drive", "instagram", "facebook", "youtube") if (pub.get(k) or {}).get("status") == "ok"]
-        fix_str = f" · {r['visual_fixes']} visual fix" if r.get("visual_fixes") else ""
-        items.append(f"{r['brand_name']}: '{r['title']}' ({r['duration']}s · Script {r['quality_score']}/10 · Visual {r['visual_score']}/10{fix_str} · {', '.join(live_ch) or 'Vault'})")
+        fix_str = f" · {r['visual_fixes']} fix" if r.get("visual_fixes") else ""
+        items.append(
+            f"{r['brand_name']}: '{r['title']}' ({r['duration']}s · {r['beats_count']} cuts · Script {r['quality_score']}/10 · Visual {r['visual_score']}/10{fix_str} · {', '.join(live_ch) or 'Vault'})"
+        )
     for r in err_runs:
         items.append(f"{r['brand_name']} BLOCKED/FAILED: {r['error']}")
 
@@ -128,7 +138,7 @@ def main():
             "Daily Production Mission Accomplished",
             f"ALL {len(ok_runs)} CHANNEL BATCH APPROVED",
             items,
-            "Boardroom Council + AIRA Script & Vision Gates passed. Ready in your Private Vault.",
+            "Boardroom Council + AIRA Script & 2-Pass Vision Gates passed. Ready in your Private Vault.",
         )
         subj = "AIRA Studio OS · Daily Production Complete"
     else:

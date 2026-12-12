@@ -26,6 +26,14 @@ def sanitize_err(text: str) -> str:
     return re.sub(r'key=[^&\s"\']+', "key=REDACTED", str(text))
 
 
+def _clean_positive_visual_text(text: str) -> str:
+    """Remove negative diffusion triggers like 'NO glasses' that cause FLUX to draw glasses."""
+    s = str(text or "")
+    s = re.sub(r"\b(no|without|zero)\s+(glasses|spectacles|eyewear)\b", "clear bare unobstructed eyes", s, flags=re.I)
+    s = re.sub(r"\b(no|without)\s+(beard|mustache)\b", "clean-shaven face", s, flags=re.I)
+    return s.strip()
+
+
 def log_mistake(agent_name: str, brand_id: str, lesson: str):
     """Record a verified mistake/lesson into data/mistakes_notebook.json so no agent repeats it."""
     nb_path = ROOT / "data/mistakes_notebook.json"
@@ -39,7 +47,7 @@ def log_mistake(agent_name: str, brand_id: str, lesson: str):
         "brand_id": brand_id,
         "lesson": lesson,
     })
-    nb["lessons"] = nb["lessons"][-50:]
+    nb["lessons"] = nb["lessons"][-60:]
     save_json(nb_path, nb)
 
 
@@ -63,7 +71,7 @@ def call_gemini_json(prompt: str, model: str = "gemini-3.8-flash", fallback_mode
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent"
         for attempt, wait_s in enumerate((8, 20, 40), start=1):
             try:
-                resp = requests.post(url, headers=headers, json=payload, timeout=90)
+                resp = requests.post(url, headers=headers, json=payload, timeout=95)
                 if resp.status_code in (429, 500, 502, 503, 504):
                     last_err = f"{m} HTTP {resp.status_code}"
                     if attempt < 3:
@@ -97,15 +105,26 @@ def _pick_unused_blueprints(brand_id: str, history: dict, count: int = 3) -> lis
     return fresh[:count]
 
 
+def _load_playbook_excerpt() -> dict:
+    pb = load_json(ROOT / "data/reference_playbook.json", {})
+    return {
+        "story_rules": (pb.get("story_rules") or [])[-8:],
+        "visual_rules": (pb.get("visual_rules") or [])[-8:],
+        "pacing_rules": (pb.get("pacing_rules") or [])[-6:],
+        "aira_chief_rubric": (pb.get("aira_chief_rubric") or [])[-6:],
+    }
+
+
 def run_boardroom_council(brand: dict, config: dict, history: dict, insights: dict, custom_topic: str = "") -> dict:
     """
-    Stage 1 & 2: Kael pitches 3 real-world grounded story concepts using Soren's YouTube/Reddit Intel + Story Bank.
-    Then Kael, Soren, Lyra vote & AIRA (Chief of Staff) locks the #1 winner.
+    Stage 1 & 2: Kael pitches 3 real-world grounded story concepts using Soren's Intel + Reference Playbook + Story Bank.
+    Kael, Soren, Lyra vote & AIRA (Chief of Staff) locks the #1 winner.
     """
     model = config["global"].get("gemini_model", "gemini-3.8-flash")
     fallbacks = config["global"].get("gemini_fallback_models", ["gemini-3.5-flash-lite"])
     intel = load_json(ROOT / "data/intel_brief.json", {})
     patterns = load_json(ROOT / "config/viral_patterns.json", {}).get("rules", {})
+    playbook = _load_playbook_excerpt()
     mistakes = load_json(ROOT / "data/mistakes_notebook.json", {"lessons": []}).get("lessons", [])[-15:]
     recent_titles = [r.get("title", "") for r in history.get("reels", []) if r.get("brand_id") == brand["id"]][-30:]
 
@@ -115,10 +134,10 @@ def run_boardroom_council(brand: dict, config: dict, history: dict, insights: di
 
     prompt = f"""You are chairing the AIRA Studio OS Executive Story Council for brand '{brand['name']}' ({brand['niche']}).
 MEMBERS PRESENT:
-- Kael (Story Director): Pitches 3 airtight, 100% REAL-WORLD grounded concepts.
+- Kael (Story Director): Pitches 3 airtight, 100% REAL-WORLD grounded concepts with visually filmable physical clues.
 - Soren (Data & Growth Analyst): Judges Scroll-Stop Hook & User Interaction (will real viewers comment, argue, share?).
-- Lyra (Visual & Audio Director): Judges Visualizability & Pacing (can 1 consistent character carry this cleanly?).
-- AIRA (Chief of Staff — Supreme Approver): Reviews all 3 votes + Mistakes Notebook and selects the #1 WINNER.
+- Lyra (Visual & Audio Director): Judges Visualizability & Fast-Cut Shot Variety (can this be told with wide locations, object close-ups, shadows, and reactions — NOT just talking faces?).
+- AIRA (Chief of Staff — Supreme Approver): Reviews all 3 votes + Reference Playbook + Mistakes Notebook and selects the #1 WINNER.
 
 BANNED AI SLOP TROPES (INSTANT VETO — NEVER USE):
 {json.dumps(patterns.get('banned_tropes', []), ensure_ascii=False)}
@@ -126,10 +145,13 @@ BANNED AI SLOP TROPES (INSTANT VETO — NEVER USE):
 INTERACTION TRIGGERS TO USE:
 {json.dumps(patterns.get('interaction_triggers', []), ensure_ascii=False)}
 
+MASTER TEAM PLAYBOOK (FROM STUDY ROUNDTABLES — FOLLOW STRICTLY):
+{json.dumps(playbook, ensure_ascii=False)}
+
 CURATED AIRTIGHT BLUEPRINTS (Kael MUST adapt 2 of these OR build equally logical real-world concepts):
 {json.dumps(blueprints, ensure_ascii=False)}
 
-SOREN'S LIVE INTEL (YouTube Trending + Reddit High-Comment + Google News):
+SOREN'S LIVE INTEL (YouTube Trending + Benchmark Channels + Reddit + Google News):
 YouTube Niche/Trending: {json.dumps((intel.get('youtube_niche_shorts') or [])[:5] + (intel.get('youtube_trending_in') or [])[:4], ensure_ascii=False)}
 Reddit Debates: {json.dumps((intel.get('reddit_high_interaction') or [])[:5], ensure_ascii=False)}
 Trending Tags Pool: {json.dumps((intel.get('trending_tags') or [])[:12], ensure_ascii=False)}
@@ -149,12 +171,12 @@ Return ONLY valid JSON:
       "id": "p1",
       "blueprint_id": "sus_01 or original",
       "headline": "Short title",
-      "hook": "0-3s scroll-stopping opening",
-      "physical_clue": "Concrete real-world physical clue planted in beats 3-5",
+      "hook": "0-2s scroll-stopping opening",
+      "physical_clue": "Concrete real-world physical clue visible on camera",
       "logical_twist": "100% realistic human twist that pays off the clue cleanly (ZERO clones/ghosts/sci-fi!)",
       "interaction_question": "50/50 moral split or rewatch debate question",
-      "scores": {{"kael_story": 9, "soren_interaction": 9, "lyra_visual": 8}},
-      "total_30": 26
+      "scores": {{"kael_story": 9, "soren_interaction": 9, "lyra_visual": 9}},
+      "total_30": 27
     }}
   ],
   "winner_id": "p1",
@@ -181,13 +203,16 @@ def _write_screenplay(brand: dict, config: dict, insights: dict, council: dict, 
     fallbacks = config["global"].get("gemini_fallback_models", ["gemini-3.5-flash-lite"])
     psych = (ROOT / "psychology.md").read_text(encoding="utf-8") if (ROOT / "psychology.md").exists() else ""
     mistakes = load_json(ROOT / "data/mistakes_notebook.json", {"lessons": []}).get("lessons", [])[-12:]
+    playbook = _load_playbook_excerpt()
     b_ins = insights.get("brand_insights", {}).get(brand["id"], {})
     recovery = bool(b_ins.get("recovery_mode", False))
     narrator_mode = brand.get("narrator_mode", "single" if brand.get("template") != "mohalla_paradox" else "duo")
+    art_style = brand.get("art_style") or "2D flat-vector Indian comic book illustration, bold dark ink outlines, cel-shaded moody teal and amber night lighting"
+    char_bible = _clean_positive_visual_text(brand.get("character_bible", ""))
     winner = council["winner"]
 
     speaker_rule = (
-        "STRICT SINGLE-NARRATOR LOCK: Use ONLY 'speaker_a' (Male First-Person Narrator) for ALL beats! NEVER introduce a random speaker_b female voice."
+        "STRICT SINGLE-NARRATOR LOCK: Use ONLY 'speaker_a' (Male First-Person Narrator) for ALL beats! NEVER introduce speaker_b."
         if narrator_mode == "single"
         else "DUO DIALOGUE LOCK: Alternate naturally between speaker_a and speaker_b strictly matching the two characters in Character Bible."
     )
@@ -195,33 +220,48 @@ def _write_screenplay(brand: dict, config: dict, insights: dict, council: dict, 
     lang_rule = {
         "hinglish": (
             "DUAL-SCRIPT RULE: For EVERY beat output: "
-            "(1) 'caption_line' in crisp Roman Hinglish (6-13 words), AND "
-            "(2) 'tts_line' in PURE HINDI DEVANAGARI SCRIPT (transliterate English words cleanly into Devanagari so Hindi voice pronounces every word naturally with zero distortion). "
+            "(1) 'caption_line' in crisp Roman Hinglish (5-9 words — FAST PACED!), AND "
+            "(2) 'tts_line' in PURE HINDI DEVANAGARI SCRIPT (transliterate English words cleanly into Devanagari so Hindi voice pronounces every word naturally). "
             "Male speaker_a ALWAYS uses masculine Hindi verbs (main baitha tha, maine dekha, karunga)."
         ),
-        "hindi": "Write both 'caption_line' and 'tts_line' in natural spoken Hindi Devanagari script.",
-        "english": "Write both 'caption_line' and 'tts_line' in crisp global English.",
-    }.get(brand.get("language", "hinglish"), "Write crisp Hinglish captions with Devanagari tts_line.")
+        "hindi": "Write both 'caption_line' and 'tts_line' in natural spoken Hindi Devanagari script (5-9 words per beat).",
+        "english": "Write both 'caption_line' and 'tts_line' in crisp global English (5-9 words per beat).",
+    }.get(brand.get("language", "hinglish"), "Write crisp Hinglish captions with Devanagari tts_line (5-9 words per beat).")
 
-    beat_count = "7 to 8" if recovery else "9 to 11"
-    duration_hint = "24-28 seconds (RECOVERY PUNCHY)" if recovery else "33-42 seconds (TIGHT 4-ACT TWIST)"
+    beat_count = "11 to 13" if recovery else "14 to 16"
+    duration_hint = "24-28 seconds (ULTRA-FAST RECOVERY CUTS)" if recovery else "30-38 seconds (FAST-CUT CINEMA: 1.8-2.4s PER SHOT!)"
 
-    prompt = f"""You are Kael (Story Director) writing the locked screenplay approved by AIRA for '{brand['name']}'.
+    prompt = f"""You are Kael (Story Director) collaborating with Lyra (Visual Director) to write a FAST-CUT CINEMA screenplay approved by AIRA for '{brand['name']}'.
 APPROVED COUNCIL BLUEPRINT (FOLLOW THIS EXACT CLUE & TWIST — DO NOT DRIFT):
 {json.dumps(winner, ensure_ascii=False)}
 
-CHARACTER BIBLE (STRICT VISUAL LOCK — DO NOT CHANGE FACE/GLASSES/OUTFIT):
-{brand['character_bible']}
+LOCKED ART STYLE (SINGLE MEDIUM ONLY — NEVER MIX REALISTIC & CARTOON):
+{art_style}
+
+FIXED CHARACTER BIBLE (POSITIVE DESCRIPTORS ONLY — NEVER WRITE 'NO GLASSES'):
+{char_bible}
+
+MASTER PLAYBOOK RULES (FROM TEAM STUDY):
+{json.dumps(playbook, ensure_ascii=False)}
 
 {speaker_rule}
 {lang_rule}
-TARGET: {duration_hint} with {beat_count} beats (2.8-3.5s each).
+TARGET PACING: {duration_hint} with {beat_count} SHORT, PUNCHY BEATS (5-9 words each so images cut every 1.8-2.4 seconds!).
+
+MANDATORY CINEMA SHOT-VARIETY RULES (VIOLATION = INSTANT REJECT):
+1. EVERY beat MUST be visually filmable (concrete physical objects, locations, actions — NEVER abstract thoughts).
+2. Rotate 'shot_type' across beats: wide_location, hero_action, object_closeup, over_shoulder, environment_detail, reaction, twist_reveal.
+3. MAXIMUM 3 hero face 'reaction' shots in the ENTIRE video! NEVER place two 'reaction' or face close-ups back-to-back!
+4. At least 60% of shots MUST focus on environment, POV hands, phone screens, clues, reflections, shadows, or physical action — NOT static headshots!
+5. FICTIONAL BRANDS ONLY: NEVER use real bank/company names (HDFC, SBI, ICICI, Axis, Kotak, Paytm, PhonePe, GPay). Use fictional names like 'AEGIS BANK', 'NOVAPAY', or 'APEX BANK'.
+6. NEVER put negative words ('no glasses', 'no text') inside visual_lock_prefix or image_prompt.
+
 PROMO CALLOUT (optional subtle mention if non-empty): {brand.get('promo_callout', '')}
 MISTAKES TO AVOID: {json.dumps([m.get('lesson') for m in mistakes], ensure_ascii=False)}
 {f"AIRA MANDATORY REWRITE FIX (MUST RESOLVE THIS): {feedback}" if feedback else ""}
 
 PSYCHOLOGY RULES:
-{psych[:1400]}
+{psych[:1200]}
 
 Return ONLY valid JSON:
 {{
@@ -230,13 +270,13 @@ Return ONLY valid JSON:
   "logical_clue": "{winner.get('physical_clue', '')}",
   "mind_blowing_twist": "{winner.get('logical_twist', '')}",
   "debate_question": "{winner.get('interaction_question', '')}",
-  "visual_lock_prefix": "Short 18-word exact protagonist appearance lock to prepend to EVERY beat image_prompt (e.g. 'Aarav, 18yo Indian boy, short curly black hair, NO glasses, olive-green hoodie, 2D flat Indian comic art')",
+  "visual_lock_prefix": "Short 16-word positive protagonist appearance anchor matching Character Bible (only used on beats where protagonist appears)",
   "pill_tag": "2-3 word top badge",
   "hook_line1": "MAX 4 WORDS ALL CAPS (white)",
   "hook_line2": "MAX 5 WORDS ALL CAPS (yellow punchline)",
   "ui_card": {{
     "type": "bank_sms | incoming_call | cctv | none",
-    "header": "Short header",
+    "header": "Fictional header (e.g. AEGIS BANK ALERT — NEVER real bank!)",
     "value": "Short concrete value"
   }},
   "bgm_mood": "suspense | comic_tense | dark_pulse",
@@ -245,10 +285,12 @@ Return ONLY valid JSON:
   "beats": [
     {{
       "speaker": "speaker_a",
-      "caption_line": "6-13 words crisp caption",
+      "shot_type": "wide_location | hero_action | object_closeup | over_shoulder | environment_detail | reaction | twist_reveal",
+      "includes_hero": true,
+      "caption_line": "5-9 words crisp punchy caption",
       "tts_line": "Exact same line in pure Devanagari (for hinglish/hindi) or English with expressive punctuation",
-      "image_prompt": "Specific real-world scene action, camera angle, and emotion matching visual_lock_prefix; NO text, NO lasers, NO glowing eyes, NO random new characters",
-      "motion": "zoom_in | zoom_out | pan_right | zoom_in_fast",
+      "image_prompt": "Specific filmable camera angle, physical setting, object/action, and lighting (do NOT repeat art style; describe concrete scene action)",
+      "motion": "zoom_in | zoom_out | pan_right | pan_left | zoom_in_fast",
       "sfx": "none | sms_ding | phone_buzz | boom | clock_tick | whoosh"
     }}
   ]
@@ -258,40 +300,55 @@ Return ONLY valid JSON:
     plan["topic"] = winner.get("headline", "Real-World Twist")
     plan["recovery_mode"] = recovery
     plan["narrator_mode"] = narrator_mode
+    plan["visual_lock_prefix"] = _clean_positive_visual_text(plan.get("visual_lock_prefix") or char_bible)
     plan["council"] = {
         "aira_verdict": council["aira_verdict"],
         "winner_scores": winner.get("scores", {}),
     }
 
-    # Enforce single-narrator speaker lock in code too (zero drift!)
-    if narrator_mode == "single":
-        for b in plan.get("beats", []):
+    # Enforce single-narrator speaker lock & clean negative prompt tokens in code too
+    for b in plan.get("beats", []):
+        if narrator_mode == "single":
             b["speaker"] = "speaker_a"
+        b["image_prompt"] = _clean_positive_visual_text(b.get("image_prompt", ""))
     return plan
 
 
 def _aira_hard_script_gate(plan: dict, brand: dict, config: dict) -> dict:
     model = config["global"].get("gemini_model", "gemini-3.8-flash")
     fallbacks = config["global"].get("gemini_fallback_models", ["gemini-3.5-flash-lite"])
-    beats = [{"i": i + 1, "speaker": b.get("speaker"), "line": b.get("caption_line")} for i, b in enumerate(plan.get("beats", []))]
+    playbook = _load_playbook_excerpt()
+    beats = [
+        {
+            "i": i + 1,
+            "shot": b.get("shot_type", "unknown"),
+            "hero": b.get("includes_hero", True),
+            "line": b.get("caption_line"),
+            "visual": (b.get("image_prompt") or "")[:90],
+        }
+        for i, b in enumerate(plan.get("beats", []))
+    ]
     prompt = f"""You are AIRA, Chief of Staff & Supreme Quality Gate for '{brand['name']}'.
-Audit this screenplay brutally honestly (viewer will swipe in 2s if weak!):
+Audit this fast-cut screenplay brutally honestly (viewer will swipe in 2s if slow, repetitive, or illogical!):
 TITLE: {plan.get('title')}
 CLUE: {plan.get('logical_clue')}
 TWIST: {plan.get('mind_blowing_twist')}
 DEBATE: {plan.get('debate_question')}
-BEATS: {json.dumps(beats, ensure_ascii=False)}
+UI CARD: {json.dumps(plan.get('ui_card') or {}, ensure_ascii=False)}
+PLAYBOOK RUBRIC: {json.dumps(playbook.get('aira_chief_rubric', []), ensure_ascii=False)}
+BEATS ({len(beats)} total): {json.dumps(beats, ensure_ascii=False)}
 
 Score 1-10 on EACH:
 - hook_score: Does beat 1-2 stop the scroll immediately?
 - logic_score: Does the twist 100% logically pay off the clue? (SCORE <= 4 if ANY clone/duplicate/ghost/dream/disconnected ending!)
+- pacing_visual_score: Are there 12-16 fast beats with varied shot types (wide/object/over-shoulder/environment) and NO back-to-back face close-ups? (SCORE <= 6 if mostly talking headshots or < 11 beats!)
 - interaction_score: Will real humans comment, argue, or share?
-- rewatch_score: Does the ending make viewers rewind to verify the clue?
 
 Return ONLY valid JSON:
 {{
   "hook_score": 9,
   "logic_score": 9,
+  "pacing_visual_score": 9,
   "interaction_score": 9,
   "rewatch_score": 8,
   "overall_score": 9,
@@ -304,6 +361,7 @@ Return ONLY valid JSON:
     return {
         "hook_score": int(res.get("hook_score", overall)),
         "logic_score": int(res.get("logic_score", overall)),
+        "pacing_visual_score": int(res.get("pacing_visual_score", overall)),
         "interaction_score": int(res.get("interaction_score", overall)),
         "rewatch_score": int(res.get("rewatch_score", overall)),
         "overall_score": max(1, min(10, overall)),
@@ -314,7 +372,7 @@ Return ONLY valid JSON:
 
 
 def create_approved_script(brand: dict, config: dict, history: dict, insights: dict, custom_topic: str = "") -> dict:
-    """Full Department 1 pipeline: Council Vote -> Screenplay -> AIRA Hard >= 8/10 Gate (max 3 rewrites)."""
+    """Full Department 1 pipeline: Council Vote -> Fast-Cut Screenplay -> AIRA Hard >= 8/10 Gate (max 3 rewrites)."""
     print(f"[STORY ROOM] Convening AIRA × Kael × Soren × Lyra Council for {brand['id']}...")
     council = run_boardroom_council(brand, config, history, insights, custom_topic)
     print(f"[COUNCIL WINNER] {council['winner'].get('headline')} | AIRA: {council['aira_verdict']}")
@@ -326,7 +384,10 @@ def create_approved_script(brand: dict, config: dict, history: dict, insights: d
     for attempt in range(1, 4):
         plan = _write_screenplay(brand, config, insights, council, feedback=feedback)
         audit = _aira_hard_script_gate(plan, brand, config)
-        print(f"[AIRA SCRIPT GATE] Attempt {attempt}/3 -> {audit['overall_score']}/10 (Hook {audit['hook_score']}, Logic {audit['logic_score']}, Interact {audit['interaction_score']}, Rewatch {audit['rewatch_score']}) | {audit['reason']}")
+        print(
+            f"[AIRA SCRIPT GATE] Attempt {attempt}/3 -> {audit['overall_score']}/10 "
+            f"(Hook {audit['hook_score']}, Logic {audit['logic_score']}, VisualPacing {audit['pacing_visual_score']}, Interact {audit['interaction_score']}) | {audit['reason']}"
+        )
         if best_audit is None or audit["overall_score"] > best_audit["overall_score"]:
             best_plan, best_audit = plan, audit
         if audit["approved"]:
@@ -340,17 +401,18 @@ def create_approved_script(brand: dict, config: dict, history: dict, insights: d
         )
 
     best_plan["aira_audit"] = best_audit
-    # Persist approved script record
     ap_path = ROOT / "data/approved_scripts.json"
     ap = load_json(ap_path, {"scripts": []})
     ap.setdefault("scripts", []).append({
         "timestamp": datetime.datetime.now(datetime.timezone.utc).isoformat()[:16],
         "brand_id": brand["id"],
         "title": best_plan.get("title"),
+        "beats_count": len(best_plan.get("beats", [])),
         "overall_score": best_audit["overall_score"],
         "scores": {
             "hook": best_audit["hook_score"],
             "logic": best_audit["logic_score"],
+            "pacing_visual": best_audit["pacing_visual_score"],
             "interaction": best_audit["interaction_score"],
             "rewatch": best_audit["rewatch_score"],
         },

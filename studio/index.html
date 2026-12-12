@@ -234,34 +234,50 @@ main { max-width: 960px; margin: 0 auto; padding: 12px; }
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
-/* Boardroom v3.1 (Compact CEO + AIRA + 2x2 4-Director Grid) */
+/* Boardroom v3.2 (Full-Screen 100dvh Zero-Scroll Video-Call + Screening Room) */
+body.in-boardroom main { padding: 8px 10px 72px; max-width: 780px; }
+#tab-boardroom.active {
+  display: flex; flex-direction: column;
+  height: calc(100dvh - 134px); min-height: 460px; overflow: hidden;
+}
 .meet-stage {
   background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
-  padding: 11px; margin-bottom: 10px;
+  padding: 9px; flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 7px; overflow: hidden;
 }
-.ceo-hero {
-  position: relative; border-radius: 12px; border: 1px solid var(--border-strong);
-  background: radial-gradient(circle at 50% 25%, color-mix(in srgb, var(--accent) 6%, var(--surface-2)), var(--surface-2));
-  min-height: 92px; overflow: hidden; display: flex; align-items: center; gap: 12px;
-  padding: 11px 13px; margin-bottom: 8px; cursor: pointer; transition: border-color .2s;
+.ceo-strip {
+  position: relative; border-radius: 11px; border: 1px solid var(--border-strong);
+  background: var(--surface-2); padding: 7px 10px;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  flex-shrink: 0; overflow: hidden; transition: border-color .2s;
 }
-.ceo-hero.speaking { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
-.ceo-hero video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); }
-.ceo-badge-avatar {
-  width: 48px; height: 48px; border-radius: 50%; flex-shrink: 0;
-  border: 1.5px solid var(--border-strong); background: var(--bg);
-  display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px; letter-spacing: .06em;
+.ceo-strip.speaking { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.ceo-pip {
+  position: relative; width: 38px; height: 38px; border-radius: 50%; flex-shrink: 0;
+  border: 1.5px solid var(--border-strong); background: var(--bg); overflow: hidden;
+  display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 11px; cursor: pointer;
+}
+.ceo-pip video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); }
+
+/* Optional Screening Room (Video Presenter) */
+.screen-stage {
+  display: none; flex-direction: column; gap: 6px; flex: 1.35; min-height: 0;
+  border-radius: 12px; border: 1px solid var(--accent); background: #000; padding: 7px; overflow: hidden;
+}
+.screen-stage.open { display: flex; }
+.screen-stage video {
+  width: 100%; flex: 1; min-height: 0; border-radius: 8px; background: #000; object-fit: contain;
 }
 .meet-lead {
   position: relative; border-radius: 12px; border: 1px solid var(--border-strong);
-  background: var(--surface-2); padding: 10px 13px; display: flex; align-items: center; gap: 12px;
-  margin-bottom: 8px; cursor: pointer; transition: border-color .2s, box-shadow .2s;
+  background: radial-gradient(circle at 18% 50%, color-mix(in srgb, var(--accent) 8%, var(--surface-2)), var(--surface-2));
+  padding: 9px 12px; display: flex; align-items: center; gap: 11px;
+  flex-shrink: 0; cursor: pointer; transition: border-color .2s, box-shadow .2s;
 }
-.meet-lead.speaking { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent), 0 0 20px color-mix(in srgb, var(--accent) 18%, transparent); }
+.meet-lead.speaking { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent), 0 0 22px color-mix(in srgb, var(--accent) 22%, transparent); }
 .meet-lead.selected { border-color: var(--accent); }
 .aira-orb-wrap {
-  width: 46px; height: 46px; border-radius: 50%; flex-shrink: 0;
-  border: 1px solid var(--border-strong); background: var(--bg);
+  width: 48px; height: 48px; border-radius: 50%; flex-shrink: 0;
+  border: 1.5px solid var(--border-strong); background: var(--bg);
   display: flex; align-items: center; justify-content: center; position: relative;
 }
 .aira-orb-wrap::after {
@@ -269,20 +285,33 @@ main { max-width: 960px; margin: 0 auto; padding: 12px; }
   border: 1.5px solid var(--accent); opacity: 0; transform: scale(.92);
 }
 .speaking .aira-orb-wrap::after { animation: pulseRing 1.3s infinite ease-out; }
-@keyframes pulseRing { 0% { opacity: .68; transform: scale(.94); } 100% { opacity: 0; transform: scale(1.24); } }
+@keyframes pulseRing { 0% { opacity: .72; transform: scale(.94); } 100% { opacity: 0; transform: scale(1.26); } }
 
-.meet-grid-4 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; }
-@media (min-width: 640px) { .meet-grid-4 { grid-template-columns: repeat(4, 1fr); } }
-.meet-tile {
-  position: relative; border-radius: 11px; border: 1px solid var(--border);
-  background: var(--surface-2); padding: 9px 10px; display: flex; align-items: center; gap: 9px;
-  transition: border-color .2s, box-shadow .2s; cursor: pointer;
+.meet-grid-4 {
+  display: grid; grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(2, 1fr);
+  gap: 7px; flex: 1; min-height: 0;
 }
-.meet-tile.speaking { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.meet-stage.presenting .meet-grid-4 {
+  grid-template-columns: repeat(4, 1fr); grid-template-rows: 1fr; flex: 0 0 74px;
+}
+.meet-stage.presenting .meet-lead { padding: 6px 10px; }
+.meet-stage.presenting .aira-orb-wrap { width: 34px; height: 34px; }
+.meet-stage.presenting .tile-role, .meet-stage.presenting .tile-badge { display: none; }
+.meet-stage.presenting .tile-avatar-wrap { width: 36px; height: 36px; }
+.meet-stage.presenting .tile-name { font-size: 11px; }
+
+.meet-tile {
+  position: relative; border-radius: 13px; border: 1px solid var(--border);
+  background: radial-gradient(circle at 50% 30%, color-mix(in srgb, var(--accent) 5%, var(--surface-2)), var(--surface-2));
+  padding: 8px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 6px; text-align: center; min-height: 0; overflow: hidden;
+  transition: border-color .2s, box-shadow .2s, background .2s; cursor: pointer;
+}
+.meet-tile.speaking { border-color: var(--accent); box-shadow: 0 0 0 1.5px var(--accent), inset 0 0 18px color-mix(in srgb, var(--accent) 12%, transparent); }
 .meet-tile.selected { border-color: var(--accent); background: var(--surface-3); }
 .tile-avatar-wrap {
-  position: relative; width: 40px; height: 40px; border-radius: 50%; flex-shrink: 0;
-  border: 1.5px solid var(--border-strong); background: var(--bg);
+  position: relative; width: clamp(46px, 9.5vh, 72px); height: clamp(46px, 9.5vh, 72px);
+  border-radius: 50%; flex-shrink: 0; border: 1.5px solid var(--border-strong); background: var(--bg);
 }
 .tile-avatar-wrap img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; }
 .tile-avatar-wrap::after {
@@ -290,36 +319,29 @@ main { max-width: 960px; margin: 0 auto; padding: 12px; }
   border: 1.5px solid var(--accent); opacity: 0;
 }
 .meet-tile.speaking .tile-avatar-wrap::after { animation: pulseRing 1.3s infinite ease-out; }
-.tile-name { font-size: 12.5px; font-weight: 700; line-height: 1.2; }
-.tile-role { font-size: 10px; color: var(--text-3); line-height: 1.2; margin-top: 1px; }
+.tile-name { font-size: 13.5px; font-weight: 700; line-height: 1.15; }
+.tile-role { font-size: 10.5px; color: var(--text-3); line-height: 1.15; }
 .tile-badge {
-  position: absolute; top: 6px; right: 6px; font-size: 8.5px; font-weight: 700;
-  letter-spacing: .04em; text-transform: uppercase; padding: 1.5px 5px;
-  border-radius: 5px; background: color-mix(in srgb, var(--bg) 85%, transparent);
+  position: absolute; top: 7px; right: 7px; font-size: 8.5px; font-weight: 700;
+  letter-spacing: .04em; text-transform: uppercase; padding: 2px 6px;
+  border-radius: 5px; background: color-mix(in srgb, var(--bg) 86%, transparent);
   border: 1px solid var(--border); color: var(--text-2); z-index: 2;
 }
-.cam-overlay {
-  position: absolute; left: 10px; bottom: 8px; z-index: 2;
-  background: rgba(5,5,7,.75); color: #fff; font-size: 10.5px; font-weight: 600;
-  padding: 2px 8px; border-radius: 6px; backdrop-filter: blur(6px);
-}
 
+.meet-bottom { display: flex; flex-direction: column; gap: 6px; flex-shrink: 0; }
 .subtitle-bar {
   display: flex; align-items: center; justify-content: space-between; gap: 8px;
-  padding: 8px 10px; border-radius: 10px; border: 1px solid var(--border);
-  background: var(--surface-2); margin-top: 8px;
+  padding: 6px 9px; border-radius: 9px; border: 1px solid var(--border); background: var(--surface-2);
 }
 .subtitle-text {
-  font-size: 12px; color: var(--text-2); flex: 1; min-width: 0;
+  font-size: 11.5px; color: var(--text-2); flex: 1; min-width: 0;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
-
 .meet-dock {
-  display: flex; align-items: center; justify-content: center; gap: 10px;
-  padding: 10px 0 2px;
+  display: flex; align-items: center; justify-content: center; gap: 9px; padding: 2px 0;
 }
 .dock-btn {
-  width: 42px; height: 42px; border-radius: 50%; padding: 0;
+  width: 39px; height: 39px; border-radius: 50%; padding: 0;
   border: 1px solid var(--border-strong); background: var(--surface-2);
 }
 .dock-btn.on { background: var(--accent); color: var(--accent-inv); border-color: var(--accent); }
@@ -495,17 +517,21 @@ nav.bottom-nav {
       <div class="st-item"><div class="st-val" id="kHealth" style="font-size:12.5px;padding-top:2px">READY</div><div class="st-lbl">Health</div></div>
     </div>
 
-    <div class="card" style="padding:11px 13px">
-      <div class="row between" style="gap:6px">
+    <div class="card" style="padding:10px 12px">
+      <div class="row between" style="gap:6px;margin-bottom:7px">
         <button class="pri sm" onclick="triggerWorkflow('daily_creator.yml',{})">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
           Generate All
         </button>
-        <div class="row" style="gap:6px">
-          <button class="sm" onclick="openBrandEditor(-1)">+ Brand</button>
-          <button class="sm ghost" onclick="triggerWorkflow('analyst.yml',{mode:'daily'})">Intel</button>
-          <button class="sm ghost" onclick="triggerWorkflow('watchdog.yml',{test_alert:'false'})">Health</button>
+        <div class="row" style="gap:5px">
+          <button class="sm" id="studyModeBtn" onclick="toggleStudyMode()">Study: OFF</button>
+          <button class="sm ghost" onclick="triggerWorkflow('analyst.yml',{mode:'study'})">Team Study</button>
+          <button class="sm ghost" onclick="openBrandEditor(-1)">+ Brand</button>
         </div>
+      </div>
+      <div class="row between" style="font-size:11px">
+        <span class="mute" id="studyModeNote">Production Live · Fast-Cut Cinema Engine v3.2</span>
+        <button class="sm ghost" style="padding:3px 7px;font-size:10.5px" onclick="triggerWorkflow('watchdog.yml',{test_alert:'false'})">Health Check</button>
       </div>
     </div>
 
@@ -543,22 +569,43 @@ nav.bottom-nav {
     <div id="libraryList"></div>
   </section>
 
-  <!-- TAB 3: LIVE EXECUTIVE BOARDROOM (CEO + AIRA + 4 DIRECTORS) -->
+  <!-- TAB 3: FULL-SCREEN ZERO-SCROLL EXECUTIVE BOARDROOM + SCREENING ROOM -->
   <section id="tab-boardroom" class="tab-view">
-    <div class="meet-stage">
-      <!-- 1. FOUNDER & CEO -->
-      <div class="ceo-hero" id="tile-ceo" onclick="toggleCamera()">
-        <span class="tile-badge" id="st-ceo">CAM OFF</span>
-        <video id="ceoCam" autoplay playsinline muted style="display:none"></video>
-        <div class="ceo-badge-avatar" id="ceoAvatar">CEO</div>
-        <div style="flex:1;min-width:0" id="ceoInfoBlock">
-          <div style="font-size:14.5px;font-weight:700" id="ceoName">Arpit · Founder &amp; CEO</div>
-          <div class="mute" id="ceoRole" style="font-size:11.5px">Tap stage to turn on front camera</div>
+    <div class="meet-stage" id="meetStage">
+      <!-- 1. COMPACT CEO + STUDY + SCREENING BAR -->
+      <div class="ceo-strip" id="tile-ceo">
+        <div class="row" style="gap:9px;flex-wrap:nowrap;min-width:0;flex:1">
+          <div class="ceo-pip" onclick="toggleCamera()" title="Toggle Front Camera">
+            <video id="ceoCam" autoplay playsinline muted style="display:none"></video>
+            <span id="ceoAvatar">CEO</span>
+          </div>
+          <div style="min-width:0" id="ceoInfoBlock">
+            <div style="font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" id="ceoName">Arpit · Founder &amp; CEO</div>
+            <div class="mute" id="st-ceo" style="font-size:10.5px">Tap CEO for cam · Zero-Scroll Room</div>
+          </div>
         </div>
-        <span class="cam-overlay" id="camOverlay" style="display:none">Arpit · Founder &amp; CEO</span>
+        <div class="row" style="gap:5px;flex-shrink:0">
+          <button class="sm" id="boardStudyPill" style="padding:4px 8px;font-size:10.5px" onclick="toggleStudyMode()">Study OFF</button>
+          <label class="sm pri" style="padding:4px 8px;font-size:10.5px;cursor:pointer;display:inline-flex;align-items:center;gap:4px">
+            Present
+            <input type="file" id="screenFileInp" accept="video/*" style="display:none" onchange="loadScreeningVideo(this)">
+          </label>
+        </div>
       </div>
 
-      <!-- 2. AIRA CHIEF OF STAFF -->
+      <!-- OPTIONAL SCREENING ROOM VIDEO PRESENTER -->
+      <div class="screen-stage" id="screenStage">
+        <video id="screenVideo" controls playsinline></video>
+        <div class="row between" style="gap:6px">
+          <span style="font-size:11px;color:#cbd5e1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" id="screenTitle">Screening Room Ready</span>
+          <div class="row" style="gap:5px;flex-shrink:0">
+            <button class="sm pri" id="studyScreenBtn" style="padding:4px 9px;font-size:11px" onclick="runScreeningStudy()">All-5 Study Video</button>
+            <button class="sm ghost" style="padding:4px 8px;font-size:11px;color:#fff" onclick="closeScreeningRoom()">Close</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. AIRA CHIEF OF STAFF HERO -->
       <div class="meet-lead selected" id="tile-aira" onclick="setMeetTarget('aira')">
         <div class="aira-orb-wrap">
           <svg style="width:27px;height:27px" viewBox="0 0 512 512">
@@ -575,72 +622,72 @@ nav.bottom-nav {
           <div style="font-size:14px;font-weight:700">AIRA · Chief of Staff</div>
           <div class="row" style="margin-top:3px;gap:5px">
             <span class="pill ok" id="st-aira">ONLINE</span>
-            <span class="pill" id="meetScopeLabel">1-on-1 · AIRA</span>
+            <span class="pill" id="meetScopeLabel">1-on-1 · Casual</span>
           </div>
         </div>
       </div>
 
-      <!-- 3. 2x2 EXECUTIVE DIRECTORS GRID -->
+      <!-- 3. LARGE 2x2 VIDEO-CALL EXECUTIVE TILES (AUTO-ADJUST TO SCREEN HEIGHT) -->
       <div class="meet-grid-4">
         <div class="meet-tile" id="tile-a1" onclick="setMeetTarget('agent1')">
           <span class="tile-badge" id="st-a1">READY</span>
           <div class="tile-avatar-wrap"><img id="img-a1" src="avatars/kael.jpg" alt="Kael"></div>
-          <div style="min-width:0"><div class="tile-name" id="name-a1">Kael</div><div class="tile-role" id="role-a1">Story Director</div></div>
+          <div><div class="tile-name" id="name-a1">Kael</div><div class="tile-role" id="role-a1">Story Director</div></div>
         </div>
         <div class="meet-tile" id="tile-a4" onclick="setMeetTarget('agent4')">
           <span class="tile-badge" id="st-a4">READY</span>
           <div class="tile-avatar-wrap"><img id="img-a4" src="avatars/lyra.jpg" alt="Lyra"></div>
-          <div style="min-width:0"><div class="tile-name" id="name-a4">Lyra</div><div class="tile-role" id="role-a4">Visual &amp; Audio</div></div>
+          <div><div class="tile-name" id="name-a4">Lyra</div><div class="tile-role" id="role-a4">Visual &amp; Audio</div></div>
         </div>
         <div class="meet-tile" id="tile-a2" onclick="setMeetTarget('agent2')">
           <span class="tile-badge" id="st-a2">READY</span>
           <div class="tile-avatar-wrap"><img id="img-a2" src="avatars/soren.jpg" alt="Soren"></div>
-          <div style="min-width:0"><div class="tile-name" id="name-a2">Soren</div><div class="tile-role" id="role-a2">Data Analyst</div></div>
+          <div><div class="tile-name" id="name-a2">Soren</div><div class="tile-role" id="role-a2">Data Analyst</div></div>
         </div>
         <div class="meet-tile" id="tile-a3" onclick="setMeetTarget('agent3')">
           <span class="tile-badge" id="st-a3">READY</span>
           <div class="tile-avatar-wrap"><img id="img-a3" src="avatars/orion.jpg" alt="Orion"></div>
-          <div style="min-width:0"><div class="tile-name" id="name-a3">Orion</div><div class="tile-role" id="role-a3">Watchdog</div></div>
+          <div><div class="tile-name" id="name-a3">Orion</div><div class="tile-role" id="role-a3">Watchdog</div></div>
         </div>
       </div>
 
-      <!-- SCOPE SELECTOR -->
-      <div class="row" style="margin-top:9px;justify-content:center">
-        <div class="seg" id="meetSeg">
-          <button class="active" data-t="aira" onclick="setMeetTarget('aira')">AIRA</button>
-          <button data-t="all" onclick="setMeetTarget('all')">Council</button>
-          <button data-t="agent1" id="seg-a1" onclick="setMeetTarget('agent1')">Kael</button>
-          <button data-t="agent4" id="seg-a4" onclick="setMeetTarget('agent4')">Lyra</button>
-          <button data-t="agent2" id="seg-a2" onclick="setMeetTarget('agent2')">Soren</button>
-          <button data-t="agent3" id="seg-a3" onclick="setMeetTarget('agent3')">Orion</button>
+      <!-- 4. BOTTOM CONTROLS (SCOPE + DOCK + SUBTITLE + INPUT) -->
+      <div class="meet-bottom">
+        <div class="row" style="justify-content:center">
+          <div class="seg" id="meetSeg">
+            <button class="active" data-t="aira" onclick="setMeetTarget('aira')">AIRA</button>
+            <button data-t="all" onclick="setMeetTarget('all')">Council</button>
+            <button data-t="agent1" id="seg-a1" onclick="setMeetTarget('agent1')">Kael</button>
+            <button data-t="agent4" id="seg-a4" onclick="setMeetTarget('agent4')">Lyra</button>
+            <button data-t="agent2" id="seg-a2" onclick="setMeetTarget('agent2')">Soren</button>
+            <button data-t="agent3" id="seg-a3" onclick="setMeetTarget('agent3')">Orion</button>
+          </div>
         </div>
-      </div>
 
-      <!-- MEET CONTROL DOCK -->
-      <div class="meet-dock">
-        <button class="dock-btn" id="micBtn" onclick="startVoiceInput()" title="Speak Order">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
-        </button>
-        <button class="dock-btn" id="camBtn" onclick="toggleCamera()" title="Toggle Local Camera">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
-        </button>
-        <button class="dock-btn on" id="spkBtn" onclick="toggleSpeaker()" title="Toggle Voice Playback">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
-        </button>
-        <button class="dock-btn end" onclick="endBoardroomCall()" title="End Call & Stop Audio">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.68 13.31a16 16 0 0 0 3.41 2.6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7 2 2 0 0 1 1.72 2v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.42 19.42 0 0 1-3.33-2.67m-2.67-3.34a19.79 19.79 0 0 1-3.07-8.63A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91"/></svg>
-        </button>
-      </div>
+        <div class="meet-dock">
+          <button class="dock-btn" id="micBtn" onclick="startVoiceInput()" title="Speak Order">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+          </button>
+          <button class="dock-btn" id="camBtn" onclick="toggleCamera()" title="Toggle Local Camera">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+          </button>
+          <button class="dock-btn on" id="spkBtn" onclick="toggleSpeaker()" title="Toggle Voice Playback">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+          </button>
+          <button class="dock-btn end" onclick="endBoardroomCall()" title="End Call & Stop Audio">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.68 13.31a16 16 0 0 0 3.41 2.6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7 2 2 0 0 1 1.72 2v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.42 19.42 0 0 1-3.33-2.67m-2.67-3.34a19.79 19.79 0 0 1-3.07-8.63A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91"/></svg>
+          </button>
+        </div>
 
-      <!-- 1-LINE LIVE SUBTITLE BAR -->
-      <div class="subtitle-bar">
-        <div class="subtitle-text" id="liveSubtitle">AIRA: Haan Arpit, main online hoon — batao aaj kya karna hai?</div>
-        <button class="sm ghost" style="padding:4px 8px;font-size:11px" onclick="openModal('transcriptModal')">Transcript</button>
-      </div>
+        <div class="subtitle-bar">
+          <div class="subtitle-text" id="liveSubtitle">AIRA: Haan Arpit, main online hoon — batao aaj kya karna hai?</div>
+          <button class="sm ghost" style="padding:3px 7px;font-size:10.5px" onclick="openModal('transcriptModal')">Transcript</button>
+        </div>
 
-      <div class="row" style="margin-top:8px;flex-wrap:nowrap">
-        <input id="chatInput" placeholder="Speak or type order for AIRA & team..." onkeydown="if(event.key==='Enter')sendBoardroom()">
-        <button class="pri" onclick="sendBoardroom()">Send</button>
+        <div class="row" style="flex-wrap:nowrap">
+          <input id="chatInput" style="padding:8px 10px" placeholder="Speak or type order for AIRA & team..." onkeydown="if(event.key==='Enter')sendBoardroom()">
+          <button class="pri sm" style="padding:8px 14px" onclick="sendBoardroom()">Send</button>
+        </div>
       </div>
     </div>
   </section>
@@ -667,6 +714,8 @@ nav.bottom-nav {
           <div><label class="field-lbl">Stuck Views Threshold</label><input id="gStuckThr" type="number" value="500"></div>
           <div><label class="field-lbl">Stuck Streak (Reels)</label><input id="gStuckStr" type="number" value="5"></div>
         </div>
+        <label class="field-lbl">Benchmark YouTube Channels (Study Mode — 1 per line: @handle, URL, or UC ID)</label>
+        <textarea id="gBenchmarks" style="min-height:68px" placeholder="@ChannelHandle&#10;https://www.youtube.com/@ExampleShorts&#10;UCxxxxxxxxxxxxxxxx"></textarea>
         <button class="pri" style="width:100%;margin-top:12px" onclick="saveGlobalSettings()">Save Engine Config to GitHub</button>
       </div>
     </details>
@@ -741,6 +790,7 @@ nav.bottom-nav {
           <span class="pill" id="alertStatusPill">—</span>
         </div>
         <div id="watchdogReport" class="mute" style="margin-bottom:8px">Sync repo to load Watchdog diagnostics.</div>
+        <div id="playbookSummary" class="mute" style="margin-bottom:8px"></div>
         <div id="mistakesSummary" class="mute" style="margin-bottom:10px"></div>
         <div id="insightsReport" class="mute" style="margin-bottom:12px"></div>
         <div class="row" style="margin-bottom:14px">
@@ -844,8 +894,13 @@ nav.bottom-nav {
     </select>
     <label class="field-lbl">Niche / Content Focus</label>
     <input id="bmNiche" placeholder="Suspense, Money Math, JEE Reality...">
-    <label class="field-lbl">Character Bible (Visual Continuity Lock)</label>
+    <label class="field-lbl">Locked Art Style (1 Medium Only — Never Mix Realistic &amp; Cartoon)</label>
+    <input id="bmStyle" placeholder="2D flat-vector Indian comic book illustration, bold ink outlines...">
+    <label class="field-lbl">Character Bible (Positive Descriptors Only — No 'NO glasses')</label>
     <textarea id="bmChar"></textarea>
+    <label class="row" style="margin-top:8px;font-size:12px;cursor:pointer">
+      <input type="checkbox" id="bmAiLabel" checked style="width:auto"> Show subtle "AI Fictional Story" corner label
+    </label>
     <div class="grid2">
       <div><label class="field-lbl">Speaker A Voice</label><input id="bmVA" value="hi-IN-MadhurNeural"></div>
       <div><label class="field-lbl">Speaker B Voice</label><input id="bmVB" value="hi-IN-SwaraNeural"></div>
@@ -1062,6 +1117,7 @@ async function pressPin(k) {
 
 // Tabs
 function switchTab(name, btn) {
+  document.body.classList.toggle('in-boardroom', name === 'boardroom');
   document.querySelectorAll('.tab-view').forEach((v) => v.classList.remove('active'));
   document.getElementById('tab-' + name).classList.add('active');
   document.querySelectorAll('.nav-item').forEach((b) => b.classList.remove('active'));
@@ -1179,13 +1235,14 @@ async function syncAll() {
   if (!S.repo || !S.pat) { dot.className = 'status-dot'; lbl.textContent = 'Connect'; return; }
   lbl.textContent = 'Syncing...';
   try {
-    const [cfg, psy, hist, ins, hlt, nb] = await Promise.all([
+    const [cfg, psy, hist, ins, hlt, nb, pb] = await Promise.all([
       readRepoFile('studio-config.json'),
       readRepoFile('psychology.md').catch(() => ({ text: '', sha: '' })),
       readRepoFile('data/history.json').catch(() => ({ text: '{"reels":[]}' })),
       readRepoFile('data/insights.json').catch(() => ({ text: '{"brand_insights":{},"network_summary":{}}' })),
       readRepoFile('data/health.json').catch(() => ({ text: '{}' })),
       readRepoFile('data/mistakes_notebook.json').catch(() => ({ text: '{"lessons":[]}' })),
+      readRepoFile('data/reference_playbook.json').catch(() => ({ text: '{"story_rules":[],"visual_rules":[],"study_sessions":[]}', sha: '' })),
     ]);
     S.config = JSON.parse(cfg.text); S.configSha = cfg.sha;
     S.psych = psy.text; S.psychSha = psy.sha;
@@ -1193,6 +1250,7 @@ async function syncAll() {
     S.insights = JSON.parse(ins.text);
     S.health = JSON.parse(hlt.text);
     S.mistakes = JSON.parse(nb.text);
+    S.playbook = JSON.parse(pb.text); S.playbookSha = pb.sha || '';
     dot.className = 'status-dot ok'; lbl.textContent = 'Live';
     renderAll();
     fetchPipelineRuns();
@@ -1205,6 +1263,7 @@ async function syncAll() {
 
 function renderAll() {
   renderKPIs();
+  renderStudyUI();
   renderBrands();
   renderLibrary();
   renderTeamUI();
@@ -1214,7 +1273,6 @@ function renderAll() {
 function renderTeamUI() {
   const t = getTeam();
   document.getElementById('ceoName').textContent = `${t.founder_name} · Founder & CEO`;
-  document.getElementById('camOverlay').textContent = `${t.founder_name} · Founder & CEO`;
   [['agent1', '1'], ['agent4', '4'], ['agent2', '2'], ['agent3', '3']].forEach(([k, n]) => {
     const ag = t[k];
     document.getElementById(`name-a${n}`).textContent = ag.name;
@@ -1336,7 +1394,9 @@ function openBrandEditor(idx) {
   document.getElementById('bmNarr').value = b.narrator_mode || 'single';
   document.getElementById('bmTpl').value = b.template || 'unturned_suspense';
   document.getElementById('bmNiche').value = b.niche || '';
+  document.getElementById('bmStyle').value = b.art_style || '2D flat-vector Indian comic book illustration, bold dark ink outlines, cel-shaded moody lighting';
   document.getElementById('bmChar').value = b.character_bible || '';
+  document.getElementById('bmAiLabel').checked = b.ai_label !== false;
   document.getElementById('bmVA').value = b.voices?.speaker_a || 'hi-IN-MadhurNeural';
   document.getElementById('bmVB').value = b.voices?.speaker_b || 'hi-IN-SwaraNeural';
   document.getElementById('bmTopics').value = (b.weekly_topics || []).join('\n');
@@ -1363,7 +1423,9 @@ async function saveBrandModal() {
     narrator_mode: document.getElementById('bmNarr').value,
     template: document.getElementById('bmTpl').value,
     niche: document.getElementById('bmNiche').value.trim(),
+    art_style: document.getElementById('bmStyle').value.trim(),
     character_bible: document.getElementById('bmChar').value.trim(),
+    ai_label: document.getElementById('bmAiLabel').checked,
     voices: { speaker_a: document.getElementById('bmVA').value.trim(), speaker_b: document.getElementById('bmVB').value.trim() },
     weekly_topics: document.getElementById('bmTopics').value.split('\n').map((s) => s.trim()).filter(Boolean),
     custom_topic_queue: document.getElementById('bmQueue').value.split('\n').map((s) => s.trim()).filter(Boolean),
@@ -1533,6 +1595,7 @@ function renderEngine() {
   document.getElementById('gBgm').value = g.default_bgm_volume ?? 0.14;
   document.getElementById('gStuckThr').value = g.stuck_views_threshold ?? 500;
   document.getElementById('gStuckStr').value = g.stuck_views_streak ?? 5;
+  document.getElementById('gBenchmarks').value = (g.benchmark_channels || []).join('\n');
   document.getElementById('psychEditor').value = S.psych || '';
 
   const t = getTeam();
@@ -1557,6 +1620,10 @@ function renderEngine() {
     ? alerts.map((a) => `<div class="reel-err">${esc(a)}</div>`).join('')
     : `All pipelines clean · Last check: ${esc((S.health?.last_check || 'Not run yet').slice(0, 16).replace('T', ' '))}`;
 
+  const pbSessions = S.playbook?.study_sessions || [];
+  document.getElementById('playbookSummary').innerHTML = pbSessions.length
+    ? `<strong>Team Playbook (${pbSessions.length} studies):</strong> ${esc(pbSessions[pbSessions.length - 1].aira_debrief || 'Updated')}`
+    : 'Master Playbook: Tap Team Study or Present Video in Boardroom to train all 5 agents.';
   const lessons = (S.mistakes?.lessons || []).slice(-3);
   document.getElementById('mistakesSummary').innerHTML = lessons.length
     ? `<strong>Mistakes Notebook (${(S.mistakes?.lessons || []).length} lessons):</strong> ` + lessons.map((l) => `[${esc(l.agent)}] ${esc(l.lesson.slice(0, 65))}`).join(' · ')
@@ -1577,6 +1644,7 @@ async function saveGlobalSettings() {
   S.config.global.default_bgm_volume = parseFloat(document.getElementById('gBgm').value) || 0.14;
   S.config.global.stuck_views_threshold = parseInt(document.getElementById('gStuckThr').value, 10) || 500;
   S.config.global.stuck_views_streak = parseInt(document.getElementById('gStuckStr').value, 10) || 5;
+  S.config.global.benchmark_channels = document.getElementById('gBenchmarks').value.split('\n').map((s) => s.trim()).filter(Boolean);
   try {
     S.configSha = await writeRepoFile('studio-config.json', JSON.stringify(S.config, null, 2) + '\n', S.configSha, 'chore(studio): update engine config');
     toast('Engine config saved');
@@ -1628,20 +1696,168 @@ async function openInAiraBridge() {
 }
 
 // ==========================================
-// EXECUTIVE BOARDROOM v3.1 (UNLOCKED AUDIO + SWEET AIRA)
+// EXECUTIVE BOARDROOM v3.2 (STUDY MODE + SCREENING ROOM + AIRA DUAL-TONE)
 // ==========================================
+function renderStudyUI() {
+  const on = !!S.config?.global?.study_mode;
+  const b1 = document.getElementById('studyModeBtn');
+  const b2 = document.getElementById('boardStudyPill');
+  const note = document.getElementById('studyModeNote');
+  if (b1) { b1.textContent = on ? 'Study: ON' : 'Study: OFF'; b1.className = on ? 'sm pri' : 'sm'; }
+  if (b2) { b2.textContent = on ? 'Study ON' : 'Study OFF'; b2.className = on ? 'sm pri' : 'sm'; }
+  if (note) note.textContent = on
+    ? 'Study Mode ON · Auto-publish paused while All-5 agents train'
+    : 'Production Live · Fast-Cut Cinema Engine v3.2';
+}
+
+async function toggleStudyMode() {
+  if (!S.config) return toast('Sync repo first');
+  S.config.global.study_mode = !S.config.global.study_mode;
+  renderStudyUI();
+  try {
+    S.configSha = await writeRepoFile('studio-config.json', JSON.stringify(S.config, null, 2) + '\n', S.configSha, `chore(studio): study_mode=${S.config.global.study_mode}`);
+    toast(S.config.global.study_mode ? 'Study Mode ON — Auto-publish paused' : 'Study Mode OFF — Production resumed');
+  } catch (e) { toast(e.message); }
+}
+
+function loadScreeningVideo(input) {
+  const f = input.files && input.files[0];
+  if (!f) return;
+  if (S.screenBlobUrl) URL.revokeObjectURL(S.screenBlobUrl);
+  S.screenBlobUrl = URL.createObjectURL(f);
+  const vid = document.getElementById('screenVideo');
+  vid.src = S.screenBlobUrl;
+  document.getElementById('screenTitle').textContent = f.name;
+  document.getElementById('screenStage').classList.add('open');
+  document.getElementById('meetStage').classList.add('presenting');
+  vid.play().catch(() => {});
+  toast('Screening Room open — tap All-5 Study Video');
+}
+
+function closeScreeningRoom() {
+  const vid = document.getElementById('screenVideo');
+  vid.pause(); vid.src = '';
+  document.getElementById('screenStage').classList.remove('open');
+  document.getElementById('meetStage').classList.remove('presenting');
+  document.getElementById('screenFileInp').value = '';
+}
+
+async function captureVideoKeyframes(vid, count = 6) {
+  if (!vid.duration || isNaN(vid.duration)) {
+    await new Promise((res) => { vid.onloadedmetadata = res; setTimeout(res, 2500); });
+  }
+  const dur = Math.max(2, vid.duration || 10);
+  const canvas = document.createElement('canvas');
+  canvas.width = 360; canvas.height = 640;
+  const ctx = canvas.getContext('2d');
+  const frames = [];
+  vid.pause();
+  for (let i = 0; i < count; i++) {
+    const t = Math.min(dur - 0.15, (dur * (i + 0.4)) / count);
+    await new Promise((res) => {
+      const done = () => { vid.removeEventListener('seeked', done); res(); };
+      vid.addEventListener('seeked', done);
+      vid.currentTime = t;
+      setTimeout(done, 1200);
+    });
+    ctx.drawImage(vid, 0, 0, canvas.width, canvas.height);
+    frames.push(canvas.toDataURL('image/jpeg', 0.72).split(',')[1]);
+  }
+  return frames;
+}
+
+async function runScreeningStudy() {
+  unlockAudio();
+  if (!S.gemini) { openModal('connectModal'); return toast('Add Gemini API Key first'); }
+  const vid = document.getElementById('screenVideo');
+  if (!vid.src) return toast('Load a video first');
+  const btn = document.getElementById('studyScreenBtn');
+  btn.disabled = true; btn.textContent = 'Studying...';
+  setSpeakingTile('aira', true, 'STUDYING');
+  document.getElementById('liveSubtitle').textContent = 'AIRA & all 4 directors are dissecting this video...';
+
+  try {
+    const frames = await captureVideoKeyframes(vid, 6);
+    const parts = [{
+      text: `You are chairing a LIVE SCREENING ROOM STUDY for AIRA Studio OS (5 members: AIRA Chief of Staff, Kael Story Director, Lyra Visual/Audio Director, Soren Data Analyst, Orion Watchdog).
+Study these 6 frames from a reference Reel/Short. Every agent gives their specialty + 1 cross-department observation like real filmmakers, and AIRA synthesizes concrete rules for our Master Playbook.
+Return ONLY valid JSON:
+{
+  "story_rules": ["2 sharp hook/story rules"],
+  "visual_rules": ["2 sharp shot-variety/framing/art-style rules"],
+  "pacing_rules": ["2 sharp cut-speed/retention rules"],
+  "aira_chief_rubric": ["2 strict pass/fail visual/story criteria"],
+  "cross_team_notes": [
+    {"agent": "Kael", "observation": "1-sentence note"},
+    {"agent": "Lyra", "observation": "1-sentence note"},
+    {"agent": "Soren", "observation": "1-sentence note"},
+    {"agent": "Orion", "observation": "1-sentence note"}
+  ],
+  "aira_debrief": "2 crisp formal Hinglish sentences from AIRA to Arpit summarizing what the whole team learned from this reference video"
+}`
+    }];
+    frames.forEach((b64) => parts.push({ inlineData: { mimeType: 'image/jpeg', data: b64 } }));
+
+    let parsed = null;
+    for (const m of ['gemini-3.8-flash', 'gemini-3.5-flash-lite']) {
+      const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`, {
+        method: 'POST',
+        headers: { 'x-goog-api-key': S.gemini, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ contents: [{ parts }], generationConfig: { responseMimeType: 'application/json' } }),
+      });
+      if (r.ok) {
+        const txt = (await r.json()).candidates?.[0]?.content?.parts?.[0]?.text || '';
+        parsed = JSON.parse(txt.slice(txt.indexOf('{'), txt.lastIndexOf('}') + 1));
+        break;
+      }
+    }
+    if (!parsed) throw new Error('Gemini vision unavailable');
+
+    const pb = S.playbook || { story_rules: [], visual_rules: [], pacing_rules: [], audio_rules: [], aira_chief_rubric: [], cross_team_notes: [], study_sessions: [] };
+    ['story_rules', 'visual_rules', 'pacing_rules', 'aira_chief_rubric'].forEach((k) => {
+      pb[k] = [...(pb[k] || []), ...(parsed[k] || [])].slice(-8);
+    });
+    pb.cross_team_notes = (parsed.cross_team_notes || []).slice(0, 6);
+    pb.updated_at = new Date().toISOString().slice(0, 16);
+    pb.study_sessions = [...(pb.study_sessions || []), {
+      timestamp: pb.updated_at,
+      source: 'Screening Room: ' + (document.getElementById('screenTitle').textContent || 'Local Video'),
+      aira_debrief: parsed.aira_debrief || 'Team studied reference reel.',
+    }].slice(-25);
+
+    if (S.repo && S.pat) {
+      S.playbookSha = await writeRepoFile('data/reference_playbook.json', JSON.stringify(pb, null, 2) + '\n', S.playbookSha || '', 'chore(screening): all-5 team studied reference video');
+    }
+    S.playbook = pb;
+    renderEngine();
+
+    const feed = document.getElementById('chatFeed');
+    const teamLines = (parsed.cross_team_notes || []).map((n) => `${n.agent}: ${n.observation}`).join('\n');
+    feed.innerHTML += `<div class="msg"><div class="msg-sender">All-5 Screening Study Saved</div>${esc(parsed.aira_debrief || '')}\n\n${esc(teamLines)}</div>`;
+    feed.scrollTop = feed.scrollHeight;
+    document.getElementById('liveSubtitle').textContent = `AIRA: ${parsed.aira_debrief || 'Playbook upgraded!'}`;
+    speakLine(parsed.aira_debrief || 'Team study complete, playbook update ho gaya hai.', 'aira', true);
+    toast('Playbook upgraded by All-5 Team!');
+  } catch (e) {
+    setSpeakingTile('aira', false);
+    toast('Study failed: ' + e.message);
+  } finally {
+    btn.disabled = false; btn.textContent = 'All-5 Study Video';
+  }
+}
+
 function setMeetTarget(t) {
   unlockAudio();
   S.meetTarget = t;
   const team = getTeam();
   document.querySelectorAll('#meetSeg button').forEach((b) => b.classList.toggle('active', b.dataset.t === t));
   const labels = {
-    aira: '1-on-1 · AIRA',
-    all: 'Full Council (All 5)',
-    agent1: `1-on-1 · ${team.agent1.name}`,
-    agent4: `1-on-1 · ${team.agent4.name}`,
-    agent2: `1-on-1 · ${team.agent2.name}`,
-    agent3: `1-on-1 · ${team.agent3.name}`,
+    aira: '1-on-1 · Casual',
+    all: 'Council · Formal',
+    agent1: `Formal · ${team.agent1.name}`,
+    agent4: `Formal · ${team.agent4.name}`,
+    agent2: `Formal · ${team.agent2.name}`,
+    agent3: `Formal · ${team.agent3.name}`,
   };
   document.getElementById('meetScopeLabel').textContent = labels[t];
   ['tile-aira', 'tile-a1', 'tile-a4', 'tile-a2', 'tile-a3'].forEach((id) => document.getElementById(id).classList.remove('selected'));
@@ -1670,19 +1886,15 @@ async function toggleCamera() {
   if (S.camStream) {
     S.camStream.getTracks().forEach((tr) => tr.stop());
     S.camStream = null; vid.srcObject = null; vid.style.display = 'none';
-    document.getElementById('ceoAvatar').style.display = 'flex';
-    document.getElementById('ceoInfoBlock').style.display = 'block';
-    document.getElementById('camOverlay').style.display = 'none';
-    document.getElementById('st-ceo').textContent = 'CAM OFF';
+    document.getElementById('ceoAvatar').style.display = 'block';
+    document.getElementById('st-ceo').textContent = 'Tap CEO for cam · Zero-Scroll Room';
     btn.classList.remove('on'); return;
   }
   try {
     S.camStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' }, audio: false });
     vid.srcObject = S.camStream; vid.style.display = 'block';
     document.getElementById('ceoAvatar').style.display = 'none';
-    document.getElementById('ceoInfoBlock').style.display = 'none';
-    document.getElementById('camOverlay').style.display = 'block';
-    document.getElementById('st-ceo').textContent = 'LIVE CAM';
+    document.getElementById('st-ceo').textContent = 'LIVE FRONT CAM ON';
     btn.classList.add('on');
   } catch { toast('Camera permission denied'); }
 }
@@ -1750,7 +1962,7 @@ function pcm24kToArrayBuffer(base64Pcm) {
   return buf;
 }
 
-async function speakLine(text, who) {
+async function speakLine(text, who, formalMode = false) {
   if (!S.speakerOn) { setSpeakingTile(who, false); return; }
   stopCurrentAudio();
   const clean = text.replace(/<config_patch>[\s\S]*?<\/config_patch>/g, '').replace(/[*#`]/g, '').trim().slice(0, 320);
@@ -1759,9 +1971,12 @@ async function speakLine(text, who) {
   const t = getTeam();
   const voiceMap = { aira: t.aira.voice, agent1: t.agent1.voice, agent4: t.agent4.voice, agent2: t.agent2.voice, agent3: t.agent3.voice };
   const voiceName = voiceMap[who] || 'Aoede';
-  const styleCue = who === 'aira'
-    ? 'Speak in a sweet, warm, friendly, natural Indian conversational Hinglish voice like a caring right-hand partner (no intro, only speak the line): '
-    : 'Speak clearly and naturally in warm Indian conversational Hinglish (no intro, only speak the line): ';
+  let styleCue = 'Speak clearly and naturally in Indian Hinglish (no intro, only speak the line): ';
+  if (who === 'aira') {
+    styleCue = formalMode
+      ? 'Speak in the same sweet, clear, poised Indian Hinglish voice with calm executive boardroom authority (no intro, only speak the line): '
+      : 'Speak in a sweet, warm, relaxed, friendly Indian Hinglish voice like a close right-hand partner (no intro, only speak the line): ';
+  }
 
   if (S.gemini) {
     setSpeakingTile(who, true, 'VOICE...');
@@ -1805,7 +2020,6 @@ async function speakLine(text, who) {
 }
 
 async function callBoardroomGemini(prompt) {
-  // Fast low-latency model first for instant realtime Boardroom feel
   const models = ['gemini-3.5-flash-lite', 'gemini-3.8-flash'];
   let lastErr = '';
   for (const m of models) {
@@ -1836,45 +2050,48 @@ async function sendBoardroom() {
   feed.innerHTML += `<div class="msg user"><div class="msg-sender">${esc(t.founder_name)} · Founder</div>${esc(q)}</div>`;
   feed.scrollTop = feed.scrollHeight;
 
+  const isFormalMode = S.meetTarget !== 'aira';
   const activeSpeaker = S.meetTarget === 'all' ? 'aira' : S.meetTarget;
   setSpeakingTile(activeSpeaker, true, 'THINKING');
   document.getElementById('liveSubtitle').textContent = 'Thinking...';
 
   const roleDesc = {
-    aira: `You are AIRA, ${t.founder_name}'s sweet, warm, smart Chief of Staff & Right Hand. Reply in warm, natural, friendly Indian Hinglish (STRICTLY 1-2 short conversational sentences so voice plays instantly!).`,
-    all: `Reply as AIRA summarizing Kael (Story), Lyra (Visuals), Soren (Data), and Orion (Watchdog) in 2-3 ultra-short natural Hinglish sentences.`,
-    agent1: `You are ${t.agent1.name} (Story Director) replying to ${t.founder_name} in 1-2 sharp Hinglish sentences.`,
-    agent4: `You are ${t.agent4.name} (Visual & Audio Director) replying to ${t.founder_name} in 1-2 crisp Hinglish sentences.`,
-    agent2: `You are ${t.agent2.name} (Data & Growth Analyst) replying to ${t.founder_name} with grounded numbers in 1-2 Hinglish sentences.`,
-    agent3: `You are ${t.agent3.name} (Systems Watchdog) replying to ${t.founder_name} on pipeline health in 1-2 Hinglish sentences.`,
+    aira: `You are AIRA in a PRIVATE 1-on-1 chat with ${t.founder_name}. Be warm, natural, friendly, and conversational (avoid repeating "Boss"). Reply in crisp Indian Hinglish (STRICTLY 1-2 short sentences so voice plays instantly).`,
+    all: `You are AIRA chairing a FORMAL EXECUTIVE BOARDROOM COUNCIL with Kael (Story), Lyra (Visuals), Soren (Data), and Orion (Watchdog) present alongside ${t.founder_name}. Maintain crisp, poised, professional executive tone (NO casual slang). Summarize the team's aligned stance in 2-3 tight Hinglish sentences.`,
+    agent1: `You are ${t.agent1.name} (Story Director) in a formal studio briefing with ${t.founder_name}. Reply professionally in 1-2 sharp Hinglish sentences.`,
+    agent4: `You are ${t.agent4.name} (Visual & Audio Director) in a formal studio briefing with ${t.founder_name}. Reply professionally in 1-2 crisp Hinglish sentences.`,
+    agent2: `You are ${t.agent2.name} (Data & Growth Analyst) in a formal studio briefing with ${t.founder_name}. Reply professionally with grounded numbers in 1-2 Hinglish sentences.`,
+    agent3: `You are ${t.agent3.name} (Systems Watchdog) in a formal studio briefing with ${t.founder_name}. Reply professionally on pipeline health in 1-2 Hinglish sentences.`,
   }[S.meetTarget];
 
   const ctx = {
+    study_mode: !!S.config?.global?.study_mode,
     brands: (S.config?.brands || []).map((b) => ({ id: b.id, name: b.name, enabled: b.enabled, queue: b.custom_topic_queue })),
     network: S.insights?.network_summary || {},
     health: S.health?.overall_status || 'READY',
     mistakes_count: (S.mistakes?.lessons || []).length,
-    recent_reels: (S.history?.reels || []).slice(-4).map((r) => ({ title: r.title, script: r.quality_score, visual: r.visual_score, error: r.error || null })),
+    playbook_studies: (S.playbook?.study_sessions || []).length,
+    recent_reels: (S.history?.reels || []).slice(-4).map((r) => ({ title: r.title, script: r.quality_score, visual: r.visual_score, cuts: r.beats_count, error: r.error || null })),
   };
 
   const prompt = `${roleDesc}
 LIVE STUDIO DATA: ${JSON.stringify(ctx)}
 FOUNDER SAID: ${q}
-If the founder orders a config change (enable/pause brand, queue topic), append <config_patch>{"brand_id":"...","patch":{...}}</config_patch>. Keep spoken text short & natural (no bullet lists or markdown stars).`;
+If the founder orders a config change (enable/pause brand, toggle study_mode, queue topic), append <config_patch>{"brand_id":"...","patch":{...}}</config_patch> (omit brand_id for global patch). Keep spoken text short & natural (no bullet lists or markdown stars).`;
 
   try {
     const reply = await callBoardroomGemini(prompt);
     const patchMatch = reply.match(/<config_patch>([\s\S]*?)<\/config_patch>/);
     const visibleText = reply.replace(/<config_patch>[\s\S]*?<\/config_patch>/g, '').trim();
     const senderLabel = {
-      aira: 'AIRA · Chief of Staff',
-      all: 'Executive Council',
+      aira: 'AIRA · 1-on-1',
+      all: 'AIRA · Executive Council',
       agent1: `${t.agent1.name} · Story`,
       agent4: `${t.agent4.name} · Visuals`,
       agent2: `${t.agent2.name} · Analyst`,
       agent3: `${t.agent3.name} · Watchdog`,
     }[S.meetTarget];
-    const shortName = { aira: 'AIRA', all: 'AIRA', agent1: t.agent1.name, agent4: t.agent4.name, agent2: t.agent2.name, agent3: t.agent3.name }[S.meetTarget];
+    const shortName = { aira: 'AIRA', all: 'AIRA (Council)', agent1: t.agent1.name, agent4: t.agent4.name, agent2: t.agent2.name, agent3: t.agent3.name }[S.meetTarget];
 
     let patchHtml = '';
     if (patchMatch) {
@@ -1887,7 +2104,7 @@ If the founder orders a config change (enable/pause brand, queue topic), append 
     feed.innerHTML += `<div class="msg"><div class="msg-sender">${esc(senderLabel)}</div>${esc(visibleText)}${patchHtml}</div>`;
     feed.scrollTop = feed.scrollHeight;
     document.getElementById('liveSubtitle').textContent = `${shortName}: ${visibleText.replace(/\s+/g, ' ')}`;
-    speakLine(visibleText, activeSpeaker);
+    speakLine(visibleText, activeSpeaker, isFormalMode);
   } catch (e) {
     setSpeakingTile(activeSpeaker, false);
     document.getElementById('liveSubtitle').textContent = `Error: ${e.message}`;

@@ -36,6 +36,35 @@ from story_room import log_mistake
 
 W, H, FPS = 1080, 1920, 30
 
+REAL_BRAND_SANITIZE_MAP = [
+    (r"\bHDFC\s*BANK\b", "AEGIS BANK"),
+    (r"\bHDFC\b", "AEGIS BANK"),
+    (r"\bSBI\s*BANK\b", "APEX BANK"),
+    (r"\bSTATE\s+BANK\s+OF\s+INDIA\b", "APEX BANK"),
+    (r"\bSBI\b", "APEX BANK"),
+    (r"\bICICI\s*BANK\b", "VERIDIAN BANK"),
+    (r"\bICICI\b", "VERIDIAN BANK"),
+    (r"\bAXIS\s*BANK\b", "ORBIT BANK"),
+    (r"\bKOTAK\s*(MAHINDRA)?\s*BANK\b", "CREST BANK"),
+    (r"\bPAYTM\b", "NOVAPAY"),
+    (r"\bPHONEPE\b", "FLASHPAY"),
+    (r"\bGOOGLE\s*PAY\b|\bGPAY\b", "QUICKPAY"),
+]
+
+
+def sanitize_fictional_brands(text: str) -> str:
+    s = str(text or "")
+    for pat, repl in REAL_BRAND_SANITIZE_MAP:
+        s = re.sub(pat, repl, s, flags=re.I)
+    return s
+
+
+def sanitize_image_prompt(text: str) -> str:
+    s = str(text or "")
+    s = re.sub(r"\b(no|without|zero)\s+(glasses|spectacles|eyewear)\b", "clear bare unobstructed eyes", s, flags=re.I)
+    s = re.sub(r"\b(no|without)\s+(beard|mustache)\b", "clean-shaven face", s, flags=re.I)
+    return s.strip()
+
 
 def find_font(bold=True, devanagari=False):
     queries = (
@@ -55,75 +84,124 @@ def find_font(bold=True, devanagari=False):
     return "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 
 
-def generate_image_with_fallback(prompt: str, out_path: Path, fallback_order: list, seed: int, prev_img: Path = None) -> str:
-    clean_prompt = f"{prompt}, vertical portrait 9:16 composition, crisp 2D cinematic illustration, bold ink outlines, dramatic lighting, no text, no letters, no watermark"
-    for provider in fallback_order:
-        try:
-            if provider == "cloudflare":
-                acct = os.environ.get("CF_ACCOUNT_ID", "").strip()
-                tok = os.environ.get("CF_API_TOKEN", "").strip()
-                if not acct or not tok:
-                    continue
-                r = requests.post(
-                    f"https://api.cloudflare.com/client/v4/accounts/{acct}/ai/run/@cf/black-forest-labs/flux-1-schnell",
-                    headers={"Authorization": f"Bearer {tok}"},
-                    json={"prompt": clean_prompt, "steps": 6},
-                    timeout=90,
-                )
-                if r.status_code == 200:
-                    ct = r.headers.get("Content-Type", "")
-                    raw = base64.b64decode(r.json()["result"]["image"]) if "application/json" in ct else r.content
-                    Image.open(io.BytesIO(raw)).convert("RGB").save(out_path, "PNG")
-                    return "cloudflare_flux"
-                print(f"[LYRA IMG WARN] cloudflare flux HTTP {r.status_code}: {r.text[:140]}")
+def _call_single_image_provider(provider: str, clean_prompt: str, out_path: Path, seed: int) -> bool:
+    try:
+        if provider == "cloudflare_flux" or provider == "cloudflare":
+            acct = os.environ.get("CF_ACCOUNT_ID", "").strip()
+            tok = os.environ.get("CF_API_TOKEN", "").strip()
+            if not acct or not tok:
+                return False
+            r = requests.post(
+                f"https://api.cloudflare.com/client/v4/accounts/{acct}/ai/run/@cf/black-forest-labs/flux-1-schnell",
+                headers={"Authorization": f"Bearer {tok}"},
+                json={"prompt": clean_prompt, "steps": 6},
+                timeout=90,
+            )
+            if r.status_code == 200:
+                ct = r.headers.get("Content-Type", "")
+                raw = base64.b64decode(r.json()["result"]["image"]) if "application/json" in ct else r.content
+                Image.open(io.BytesIO(raw)).convert("RGB").save(out_path, "PNG")
+                return True
+            print(f"[LYRA IMG WARN] cloudflare_flux HTTP {r.status_code}: {r.text[:120]}")
+            return False
 
-                r2 = requests.post(
-                    f"https://api.cloudflare.com/client/v4/accounts/{acct}/ai/run/@cf/bytedance/stable-diffusion-xl-lightning",
-                    headers={"Authorization": f"Bearer {tok}"},
-                    json={"prompt": clean_prompt, "num_steps": 6, "width": 768, "height": 1280},
-                    timeout=90,
-                )
-                if r2.status_code == 200 and len(r2.content) > 8000:
-                    Image.open(io.BytesIO(r2.content)).convert("RGB").save(out_path, "PNG")
-                    return "cloudflare_sdxl"
-                print(f"[LYRA IMG WARN] cloudflare sdxl HTTP {r2.status_code}: {r2.text[:140]}")
+        if provider == "cloudflare_sdxl":
+            acct = os.environ.get("CF_ACCOUNT_ID", "").strip()
+            tok = os.environ.get("CF_API_TOKEN", "").strip()
+            if not acct or not tok:
+                return False
+            r2 = requests.post(
+                f"https://api.cloudflare.com/client/v4/accounts/{acct}/ai/run/@cf/bytedance/stable-diffusion-xl-lightning",
+                headers={"Authorization": f"Bearer {tok}"},
+                json={"prompt": clean_prompt, "num_steps": 6, "width": 768, "height": 1280},
+                timeout=90,
+            )
+            if r2.status_code == 200 and len(r2.content) > 8000:
+                Image.open(io.BytesIO(r2.content)).convert("RGB").save(out_path, "PNG")
+                return True
+            print(f"[LYRA IMG WARN] cloudflare_sdxl HTTP {r2.status_code}: {r2.text[:120]}")
+            return False
 
-            elif provider == "huggingface":
-                hf = os.environ.get("HF_API_TOKEN", "").strip()
-                if not hf:
-                    continue
-                r = requests.post(
-                    "https://api-inference.huggingface.co/models/black-forest-labs/FLUX.1-schnell",
-                    headers={"Authorization": f"Bearer {hf}"},
-                    json={"inputs": clean_prompt, "parameters": {"width": 768, "height": 1344}},
-                    timeout=90,
-                )
-                if r.status_code == 200 and len(r.content) > 8000:
-                    Image.open(io.BytesIO(r.content)).convert("RGB").save(out_path, "PNG")
-                    return "huggingface"
+        if provider == "huggingface":
+            hf = os.environ.get("HF_API_TOKEN", "").strip()
+            if not hf:
+                return False
+            r = requests.post(
+                "https://api-inference.huggingface.co/models/black-forest-labs/FLUX.1-schnell",
+                headers={"Authorization": f"Bearer {hf}"},
+                json={"inputs": clean_prompt, "parameters": {"width": 768, "height": 1344}},
+                timeout=90,
+            )
+            if r.status_code == 200 and len(r.content) > 8000:
+                Image.open(io.BytesIO(r.content)).convert("RGB").save(out_path, "PNG")
+                return True
+            return False
 
-            elif provider == "pollinations":
-                q = urllib.parse.quote(clean_prompt[:380])
-                for attempt in range(2):
-                    if attempt > 0:
-                        time.sleep(5)
-                    url = f"https://image.pollinations.ai/prompt/{q}?width=768&height=1344&seed={seed + attempt * 17}&nologo=true&model=flux"
-                    r = requests.get(url, timeout=90)
-                    if r.status_code == 200 and len(r.content) > 12000:
-                        im = Image.open(io.BytesIO(r.content)).convert("RGB")
-                        im = im.crop((0, 0, im.width, int(im.height * 0.91)))
-                        im.save(out_path, "PNG")
-                        time.sleep(2.5)
-                        return "pollinations"
-        except Exception as exc:
-            print(f"[LYRA IMG WARN] {provider} failed: {exc}")
+        if provider == "pollinations":
+            q = urllib.parse.quote(clean_prompt[:380])
+            url = f"https://image.pollinations.ai/prompt/{q}?width=768&height=1344&seed={seed}&nologo=true&model=flux"
+            r = requests.get(url, timeout=90)
+            if r.status_code == 200 and len(r.content) > 12000:
+                im = Image.open(io.BytesIO(r.content)).convert("RGB")
+                im = im.crop((0, 0, im.width, int(im.height * 0.91)))
+                im.save(out_path, "PNG")
+                time.sleep(2.2)
+                return True
+            return False
+    except Exception as exc:
+        print(f"[LYRA IMG WARN] {provider} exception: {exc}")
+    return False
+
+
+def generate_image_with_fallback(
+    prompt: str,
+    out_path: Path,
+    fallback_order: list,
+    seed: int,
+    prev_img: Path = None,
+    locked_provider: str = "",
+    art_style: str = "",
+) -> str:
+    """
+    Put locked art_style FIRST (FLUX weights opening tokens most), and retry locked_provider
+    up to 3 times so we NEVER mix two different image models in the same reel.
+    """
+    style_head = (art_style or "2D flat-vector Indian comic book illustration, bold dark ink outlines, cel-shaded dramatic lighting").strip()
+    clean_body = sanitize_image_prompt(prompt)
+    clean_prompt = f"{style_head}. Vertical 9:16 frame. {clean_body}. Clean artwork, sharp composition, zero letters, zero watermark."
+
+    # Normalize provider list so cloudflare expands cleanly without silently switching mid-reel
+    expanded = []
+    for p in fallback_order:
+        if p == "cloudflare":
+            expanded.extend(["cloudflare_flux", "cloudflare_sdxl"])
+        else:
+            expanded.append(p)
+
+    # If a provider is already locked for this reel, try it 3x first before anything else
+    if locked_provider:
+        for attempt in range(3):
+            if attempt > 0:
+                time.sleep(2.5 * attempt)
+            if _call_single_image_provider(locked_provider, clean_prompt, out_path, seed + attempt * 13):
+                return locked_provider
+        print(f"[LYRA LOCK WARN] Locked provider {locked_provider} failed 3x; trying ordered fallback.")
+
+    for provider in expanded:
+        if provider == locked_provider:
+            continue
+        for attempt in range(2):
+            if attempt > 0:
+                time.sleep(2.0)
+            if _call_single_image_provider(provider, clean_prompt, out_path, seed + attempt * 17):
+                return provider
 
     if prev_img and prev_img.exists():
         im = Image.open(prev_img).convert("RGB")
         mw, mh = int(im.width * 0.08), int(im.height * 0.08)
         im = im.crop((mw, mh, im.width - mw, im.height - mh)).resize((W, H), Image.Resampling.LANCZOS)
         im.save(out_path, "PNG")
-        return "reuse_prev_crop"
+        return locked_provider or "reuse_prev_crop"
 
     img = Image.new("RGB", (W, H), (14, 18, 30))
     img.save(out_path, "PNG")
@@ -146,36 +224,41 @@ def build_contact_sheet(imgs: list, out_jpg: Path):
         r, c = divmod(idx, cols)
         x, y = c * tw, r * th
         sheet.paste(im, (x, y))
-        draw.rectangle([x + 6, y + 6, x + 68, y + 48], fill=(0, 0, 0))
-        draw.text((x + 14, y + 10), f"#{idx + 1}", font=font, fill=(255, 212, 0))
-    sheet.save(out_jpg, "JPEG", quality=80)
+        draw.rectangle([x + 6, y + 6, x + 76, y + 48], fill=(0, 0, 0))
+        draw.text((x + 12, y + 10), f"#{idx + 1}", font=font, fill=(255, 212, 0))
+    sheet.save(out_jpg, "JPEG", quality=82)
 
 
-def aira_vision_check(imgs: list, plan: dict, brand: dict, config: dict, work_dir: Path) -> dict:
-    """AIRA inspects the actual rendered frames via Gemini Vision and flags bad beats for Lyra to fix."""
+def aira_vision_check(imgs: list, plan: dict, brand: dict, config: dict, work_dir: Path, pass_num: int = 1) -> dict:
+    """AIRA Chief of Staff inspects rendered storyboard frames for style lock, character match, shot variety, and artifacts."""
     api_key = os.environ.get("GEMINI_API_KEY", "").strip()
     if not api_key or not imgs:
         return {"visual_score": 8, "bad_beats": [], "note": "Vision skipped"}
-    sheet_p = work_dir / "contact_sheet.jpg"
+    sheet_p = work_dir / f"contact_sheet_p{pass_num}.jpg"
     build_contact_sheet(imgs, sheet_p)
     img_b64 = base64.b64encode(sheet_p.read_bytes()).decode("ascii")
 
     model = config["global"].get("gemini_model", "gemini-3.8-flash")
-    prompt = f"""You are AIRA (Chief of Staff) visually inspecting Lyra's rendered storyboard frames (#1 to #{len(imgs)}) for '{brand['name']}'.
+    art_style = brand.get("art_style") or "2D flat-vector Indian comic book illustration"
+    prompt = f"""You are AIRA (Chief of Staff — Strict Visual Quality Gate, Pass {pass_num}) auditing Lyra's frames (#1 to #{len(imgs)}) for '{brand['name']}'.
+LOCKED ART STYLE: {art_style}
 CHARACTER BIBLE: {brand['character_bible']}
-Check ONLY for serious visual flaws:
-1. Random character swap / wrong gender / glasses suddenly appearing when Character Bible says NO glasses.
-2. Broken/weird abstract frames, glowing sci-fi lasers, or blank/corrupt images.
+
+BE BRUTALLY STRICT — CHECK ALL 4 CRITERIA:
+1. ART STYLE LOCK: Every single frame MUST be the SAME art medium. If some frames look photorealistic/3D while others look 2D cartoon, SCORE <= 5 and flag the mismatched frames!
+2. CHARACTER CONSISTENCY: Same face, hair, hoodie color, and bare eyes/glasses across hero shots.
+3. SHOT VARIETY: Should include wide locations, object/phone close-ups, shadows/POV — not just identical front-facing portraits.
+4. ARTIFACTS: No garbled gibberish text, extra fingers, or broken/blank frames.
 
 Return ONLY valid JSON:
 {{
   "visual_score": 9,
   "bad_beats": [
-    {{"beat_number": 4, "issue": "short reason", "fixed_prompt": "exact replacement image prompt matching Character Bible"}}
+    {{"beat_number": 4, "issue": "photorealistic style mismatch / wrong glasses", "fixed_prompt": "exact scene description matching locked art style and Character Bible"}}
   ],
-  "note": "1-sentence visual quality note"
+  "note": "1-sentence visual quality verdict"
 }}
-Flag at most 3 worst beats (return empty bad_beats list if frames look consistent and clean)."""
+Flag up to 4 worst mismatched beats (return empty bad_beats list if all frames look unified and >= 8/10)."""
 
     for m in [model, "gemini-3.5-flash-lite"]:
         try:
@@ -191,14 +274,14 @@ Flag at most 3 worst beats (return empty bad_beats list if frames look consisten
                     }],
                     "generationConfig": {"temperature": 0.2, "responseMimeType": "application/json"},
                 },
-                timeout=60,
+                timeout=65,
             )
             if r.status_code == 200:
                 txt = r.json()["candidates"][0]["content"]["parts"][0]["text"]
                 data = json.loads(txt[txt.find("{") : txt.rfind("}") + 1])
                 return {
-                    "visual_score": int(data.get("visual_score", 8)),
-                    "bad_beats": (data.get("bad_beats") or [])[:3],
+                    "visual_score": max(1, min(10, int(data.get("visual_score", 8)))),
+                    "bad_beats": (data.get("bad_beats") or [])[:4],
                     "note": str(data.get("note", ""))[:180],
                 }
         except Exception as exc:
@@ -207,7 +290,7 @@ Flag at most 3 worst beats (return empty bad_beats list if frames look consisten
 
 
 async def synth_edge_tts(text: str, voice: str, out_mp3: Path):
-    comm = edge_tts.Communicate(text, voice, rate="+12%", pitch="+1Hz")
+    comm = edge_tts.Communicate(text, voice, rate="+14%", pitch="+0Hz")
     await comm.save(str(out_mp3))
 
 
@@ -218,17 +301,18 @@ def synth_gemini_native_tts(text: str, speaker: str, out_raw_wav: Path) -> bool:
     voice_name = "Puck" if speaker == "speaker_a" else "Aoede"
     url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent"
     payload = {
-        "contents": [{"parts": [{"text": f"Speak this dialogue with natural, urgent, emotional Indian storytelling cadence (no intro, only the line): {text}"}]}],
+        "contents": [{"parts": [{"text": f"Speak this line in a sharp, gripping Indian thriller narrator cadence (no intro, only the line): {text}"}]}],
         "generationConfig": {
             "responseModalities": ["AUDIO"],
             "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice_name}}},
         },
     }
-    for attempt in range(2):
+    for attempt, wait_s in enumerate((2.8, 8.0, 18.0)):
         try:
-            time.sleep(1.2 if attempt == 0 else 4.0)
-            r = requests.post(url, headers={"x-goog-api-key": api_key, "Content-Type": "application/json"}, json=payload, timeout=40)
+            time.sleep(wait_s)
+            r = requests.post(url, headers={"x-goog-api-key": api_key, "Content-Type": "application/json"}, json=payload, timeout=45)
             if r.status_code in (429, 500, 502, 503, 504):
+                print(f"[LYRA TTS RETRY] Gemini TTS HTTP {r.status_code} (attempt {attempt + 1}/3)")
                 continue
             if r.status_code != 200:
                 return False
@@ -248,41 +332,62 @@ def synth_gemini_native_tts(text: str, speaker: str, out_raw_wav: Path) -> bool:
     return False
 
 
-def synthesize_line(text: str, voice: str, lang: str, out_wav: Path, speaker: str = "speaker_a") -> float:
+def synthesize_line(
+    text: str,
+    voice: str,
+    lang: str,
+    out_wav: Path,
+    speaker: str = "speaker_a",
+    preferred_engine: str = "auto",
+) -> tuple:
+    """
+    Returns (duration_seconds, engine_used).
+    Locks voice gender/engine so a male single-narrator reel NEVER flips to a female gTTS voice mid-video.
+    """
     raw_in = out_wav.with_suffix(".raw.wav")
     used_src = None
-    if synth_gemini_native_tts(text, speaker, raw_in):
+    engine_used = "edge"
+    is_male_voice = any(k in (voice or "").lower() for k in ("madhur", "prabhat", "andrew")) or speaker == "speaker_a"
+
+    if preferred_engine in ("auto", "gemini") and synth_gemini_native_tts(text, speaker, raw_in):
         used_src = raw_in
+        engine_used = "gemini"
     else:
         mp3_tmp = out_wav.with_suffix(".mp3")
         ok = False
-        for _ in range(2):
+        for attempt in range(3):
             try:
                 asyncio.run(synth_edge_tts(text, voice, mp3_tmp))
                 if mp3_tmp.exists() and mp3_tmp.stat().st_size > 1000:
                     ok = True
+                    engine_used = "edge"
                     break
             except Exception as e:
-                print(f"[LYRA TTS WARN] edge-tts retry: {e}")
-                time.sleep(1)
+                print(f"[LYRA TTS WARN] edge-tts retry {attempt + 1}/3: {e}")
+                time.sleep(1.5 * (attempt + 1))
         if not ok:
             gtts_lang = "hi" if lang in ("hindi", "hinglish") else "en"
             gTTS(text=text, lang=gtts_lang).save(str(mp3_tmp))
+            engine_used = "gtts"
         used_src = mp3_tmp
 
+    # If emergency gTTS ever triggers on a male narrator, pitch-shift down gently so it never sounds female
+    pitch_fix = "asetrate=44100*0.84,aresample=44100,atempo=1.19," if (engine_used == "gtts" and is_male_voice) else ""
+    af = (
+        f"{pitch_fix}"
+        "silenceremove=start_periods=1:start_threshold=-40dB:start_silence=0.04,"
+        "areverse,silenceremove=start_periods=1:start_threshold=-40dB:start_silence=0.05,areverse,"
+        "loudnorm=I=-14:TP=-1.5:LRA=9"
+    )
     subprocess.run(
-        [
-            "ffmpeg", "-y", "-i", str(used_src),
-            "-af", "silenceremove=start_periods=1:start_threshold=-40dB:start_silence=0.05,areverse,silenceremove=start_periods=1:start_threshold=-40dB:start_silence=0.06,areverse,loudnorm=I=-14:TP=-1.5:LRA=9",
-            "-ar", "44100", "-ac", "2", str(out_wav),
-        ],
+        ["ffmpeg", "-y", "-i", str(used_src), "-af", af, "-ar", "44100", "-ac", "2", str(out_wav)],
         check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
     )
     probe = subprocess.run(
         ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "default=noprint_wrappers=1:nokey=1", str(out_wav)],
         capture_output=True, text=True, check=True,
     )
-    return max(1.75, float(probe.stdout.strip()) + 0.08)
+    return max(1.45, float(probe.stdout.strip()) + 0.06), engine_used
 
 
 def build_hook_overlay(plan: dict, template: str, lang: str, out_png: Path):
@@ -296,24 +401,26 @@ def build_hook_overlay(plan: dict, template: str, lang: str, out_png: Path):
         alpha = int(205 * (1 - y / 720.0) ** 1.25)
         d.line([(0, y), (W, y)], fill=(8, 12, 22, alpha))
 
-    y_cursor = 135
+    y_cursor = 140
     ui = plan.get("ui_card") or {}
     ui_type = ui.get("type", "none")
 
     if ui_type in ("bank_sms", "incoming_call", "cctv") and ui.get("value"):
+        safe_header = sanitize_fictional_brands(ui.get("header", "AEGIS BANK ALERT"))
+        safe_val = sanitize_fictional_brands(ui.get("value", ""))
         cx1, cy1, cx2, cy2 = 95, y_cursor, W - 95, y_cursor + 165
         if ui_type == "bank_sms":
             d.rounded_rectangle([cx1, cy1, cx2, cy2], radius=26, fill=(248, 250, 252, 244), outline=(226, 232, 240, 255), width=3)
             d.ellipse([cx1 + 26, cy1 + 38, cx1 + 108, cy1 + 120], fill=(22, 163, 74, 255))
             d.text((cx1 + 52, cy1 + 52), "₹", font=ImageFont.truetype(find_font(True, False), 44), fill=(255, 255, 255, 255))
-            d.text((cx1 + 132, cy1 + 30), str(ui.get("header", "BANK ALERT"))[:32], font=ImageFont.truetype(f_bold, 26), fill=(22, 163, 74, 255))
-            d.text((cx1 + 132, cy1 + 76), str(ui.get("value", ""))[:26], font=ImageFont.truetype(f_bold, 44), fill=(15, 23, 42, 255))
+            d.text((cx1 + 132, cy1 + 30), safe_header[:32], font=ImageFont.truetype(f_bold, 26), fill=(22, 163, 74, 255))
+            d.text((cx1 + 132, cy1 + 76), safe_val[:26], font=ImageFont.truetype(f_bold, 44), fill=(15, 23, 42, 255))
         else:
             border = (239, 68, 68, 255) if ui_type == "incoming_call" else (34, 197, 94, 255)
             d.rounded_rectangle([cx1, cy1, cx2, cy2 - 25], radius=48, fill=(15, 23, 42, 232), outline=border, width=4)
             d.ellipse([cx1 + 28, cy1 + 38, cx1 + 82, cy1 + 92], fill=border)
-            d.text((cx1 + 108, cy1 + 26), str(ui.get("header", "ALERT"))[:28], font=ImageFont.truetype(f_bold, 30), fill=(255, 255, 255, 255))
-            d.text((cx1 + 108, cy1 + 72), str(ui.get("value", ""))[:32], font=ImageFont.truetype(f_reg, 26), fill=(203, 213, 225, 255))
+            d.text((cx1 + 108, cy1 + 26), safe_header[:28], font=ImageFont.truetype(f_bold, 30), fill=(255, 255, 255, 255))
+            d.text((cx1 + 108, cy1 + 72), safe_val[:32], font=ImageFont.truetype(f_reg, 26), fill=(203, 213, 225, 255))
         y_cursor += 205
     elif plan.get("pill_tag"):
         pill = str(plan["pill_tag"]).upper()[:26]
@@ -325,8 +432,8 @@ def build_hook_overlay(plan: dict, template: str, lang: str, out_png: Path):
         d.text((px1 + 28, y_cursor + 11), pill, font=fp, fill=(15, 23, 42, 255))
         y_cursor += 86
 
-    h1 = str(plan.get("hook_line1", "")).strip().upper()[:30]
-    h2 = str(plan.get("hook_line2", "")).strip().upper()[:34]
+    h1 = sanitize_fictional_brands(plan.get("hook_line1", "")).strip().upper()[:30]
+    h2 = sanitize_fictional_brands(plan.get("hook_line2", "")).strip().upper()[:34]
     f1 = ImageFont.truetype(f_bold, 74 if len(h1) <= 20 else 60)
     f2 = ImageFont.truetype(f_bold, 66 if len(h2) <= 24 else 54)
     c1 = (255, 255, 255, 255) if template != "mohalla_paradox" else (255, 138, 76, 255)
@@ -364,13 +471,13 @@ def synth_bgm_and_sfx(total_dur: float, starts: list, beats: list, mood: str, bg
         if sfx == "sms_ding":
             dt = np.linspace(0, 0.42, int(0.42 * sr), endpoint=False)
             sig = 0.16 * np.sin(2 * np.pi * 1046.5 * dt) * np.exp(-dt * 11) + 0.14 * np.sin(2 * np.pi * 1318.5 * np.maximum(0, dt - 0.1)) * (dt >= 0.1) * np.exp(-np.maximum(0, dt - 0.1) * 9)
-            add_sfx(st + 0.1, sig)
+            add_sfx(st + 0.08, sig)
         elif sfx == "phone_buzz":
-            dt = np.linspace(0, 0.5, int(0.5 * sr), endpoint=False)
+            dt = np.linspace(0, 0.45, int(0.45 * sr), endpoint=False)
             sig = 0.07 * np.sin(2 * np.pi * 140 * dt) * (0.5 + 0.5 * np.sin(2 * np.pi * 24 * dt)) * np.exp(-dt * 3)
             add_sfx(st + 0.05, sig)
         elif sfx == "boom":
-            dt = np.linspace(0, 1.0, int(1.0 * sr), endpoint=False)
+            dt = np.linspace(0, 0.9, int(0.9 * sr), endpoint=False)
             freq = 95 * np.exp(-dt * 2.5) + 38
             sig = 0.22 * np.sin(2 * np.pi * np.cumsum(freq) / sr) * np.exp(-dt * 3.2)
             add_sfx(st, sig)
@@ -378,14 +485,14 @@ def synth_bgm_and_sfx(total_dur: float, starts: list, beats: list, mood: str, bg
             for k in range(3):
                 dt = np.linspace(0, 0.04, int(0.04 * sr), endpoint=False)
                 sig = 0.08 * np.sin(2 * np.pi * 2200 * dt) * np.exp(-dt * 120)
-                add_sfx(st + k * 0.6, sig)
+                add_sfx(st + k * 0.55, sig)
         elif sfx == "whoosh":
-            dt = np.linspace(0, 0.28, int(0.28 * sr), endpoint=False)
+            dt = np.linspace(0, 0.24, int(0.24 * sr), endpoint=False)
             noise = np.random.default_rng(42).uniform(-1.0, 1.0, len(dt))
-            env = np.sin(np.pi * dt / 0.28) ** 2
+            env = np.sin(np.pi * dt / 0.24) ** 2
             add_sfx(st, 0.055 * noise * env)
 
-    fade = min(int(0.9 * sr), len(bgm))
+    fade = min(int(0.8 * sr), len(bgm))
     bgm[-fade:] *= np.linspace(1.0, 0.0, fade)
     bgm = np.clip(bgm, -0.95, 0.95)
     pcm = (np.stack([bgm, bgm], axis=1) * 32767).astype(np.int16)
@@ -402,39 +509,80 @@ def render_reel(brand: dict, config: dict, plan: dict, work_dir: Path, out_mp4: 
         raise RuntimeError("Story plan returned 0 beats.")
 
     fallback_order = config["global"].get("image_fallback_order", ["cloudflare", "huggingface", "pollinations"])
+    art_style = brand.get("art_style") or "2D flat-vector Indian comic book illustration, bold dark ink outlines, cel-shaded moody teal and amber night lighting"
     base_seed = random.randint(1000, 999999)
-    visual_lock = (plan.get("visual_lock_prefix") or "").strip()
+    visual_lock = sanitize_image_prompt(plan.get("visual_lock_prefix") or "")
+    locked_provider = ""
+    locked_tts_engine = "auto"
     providers_used, vos, durations, imgs = [], [], [], []
 
-    print(f"[LYRA] Generating {len(beats)} locked-continuity scenes & expressive voiceovers...")
+    print(f"[LYRA] Generating {len(beats)} fast-cut cinema scenes (locked art style + single voice)...")
     for i, b in enumerate(beats):
         img_p = work_dir / f"scene_{i}.png"
         prev_p = imgs[-1] if imgs else None
-        full_prompt = f"{visual_lock}; {b['image_prompt']}" if visual_lock else b["image_prompt"]
-        prov = generate_image_with_fallback(full_prompt, img_p, fallback_order, base_seed + i, prev_img=prev_p)
+        inc_hero = b.get("includes_hero", True)
+        shot_tag = (b.get("shot_type") or "scene").replace("_", " ")
+        if inc_hero and visual_lock:
+            full_prompt = f"{shot_tag} shot. {visual_lock}. {b['image_prompt']}"
+        else:
+            full_prompt = f"{shot_tag} shot (environment/object focus). {b['image_prompt']}"
+        prov = generate_image_with_fallback(
+            full_prompt,
+            img_p,
+            fallback_order,
+            base_seed + i,
+            prev_img=prev_p,
+            locked_provider=locked_provider,
+            art_style=art_style,
+        )
+        if not locked_provider and prov not in ("reuse_prev_crop", "fallback_solid"):
+            locked_provider = prov
+            print(f"[LYRA STYLE LOCK] Locked image provider for entire reel -> {locked_provider}")
         providers_used.append(prov)
         imgs.append(img_p)
 
         spk = b.get("speaker", "speaker_a")
         voice = brand.get("voices", {}).get(spk) or brand.get("voices", {}).get("speaker_a", "hi-IN-MadhurNeural")
         vo_p = work_dir / f"vo_{i}.wav"
-        spoken_text = b.get("tts_line") or b.get("line") or b.get("caption_line", "")
-        dur = synthesize_line(spoken_text, voice, brand.get("language", "hinglish"), vo_p, speaker=spk)
+        spoken_text = sanitize_fictional_brands(b.get("tts_line") or b.get("line") or b.get("caption_line", ""))
+        dur, eng = synthesize_line(spoken_text, voice, brand.get("language", "hinglish"), vo_p, speaker=spk, preferred_engine=locked_tts_engine)
+        if locked_tts_engine == "auto" and eng in ("gemini", "edge"):
+            locked_tts_engine = eng
+            print(f"[LYRA VOICE LOCK] Locked TTS engine for entire reel -> {locked_tts_engine} ({voice})")
         vos.append(vo_p)
         durations.append(dur)
 
-    # AIRA Multimodal Vision Inspection & Instant Targeted Auto-Fix
-    vision = aira_vision_check(imgs, plan, brand, config, work_dir)
-    print(f"[AIRA VISION GATE] Visual score={vision['visual_score']}/10 · Flagged={len(vision['bad_beats'])} · {vision['note']}")
+    # AIRA 2-Pass Multimodal Vision Gate (Pass 1 -> Targeted Regen -> Pass 2 Hard >=8/10 Verify)
+    vision = aira_vision_check(imgs, plan, brand, config, work_dir, pass_num=1)
+    print(f"[AIRA VISION PASS 1] Score={vision['visual_score']}/10 · Flagged={len(vision['bad_beats'])} · {vision['note']}")
     fixed_count = 0
     for item in vision.get("bad_beats", []):
         bn = int(item.get("beat_number", 0)) - 1
         if 0 <= bn < len(imgs):
-            fix_p = f"{visual_lock}; {item.get('fixed_prompt') or beats[bn]['image_prompt']}"
-            print(f"[LYRA AUTO-FIX] Regenerating Beat #{bn + 1} ({item.get('issue')})...")
-            generate_image_with_fallback(fix_p, imgs[bn], fallback_order, base_seed + 500 + bn, prev_img=imgs[max(0, bn - 1)])
+            inc_hero = beats[bn].get("includes_hero", True)
+            fix_body = sanitize_image_prompt(item.get("fixed_prompt") or beats[bn]["image_prompt"])
+            fix_p = f"{visual_lock}. {fix_body}" if (inc_hero and visual_lock) else fix_body
+            print(f"[LYRA AUTO-FIX] Regenerating Beat #{bn + 1} with locked {locked_provider} ({item.get('issue')})...")
+            generate_image_with_fallback(
+                fix_p,
+                imgs[bn],
+                fallback_order,
+                base_seed + 500 + bn,
+                prev_img=imgs[max(0, bn - 1)],
+                locked_provider=locked_provider,
+                art_style=art_style,
+            )
             log_mistake("Lyra", brand["id"], f"Visual drift on beat #{bn + 1}: {item.get('issue', '')}")
             fixed_count += 1
+
+    if fixed_count > 0 or vision["visual_score"] < 8:
+        vision2 = aira_vision_check(imgs, plan, brand, config, work_dir, pass_num=2)
+        print(f"[AIRA VISION PASS 2] Score={vision2['visual_score']}/10 · {vision2['note']}")
+        vision = vision2
+
+    if vision["visual_score"] < 8:
+        log_mistake("Lyra", brand["id"], f"AIRA Vision Gate ABORTED render ({vision['visual_score']}/10): {vision['note']}")
+        raise RuntimeError(f"AIRA Vision Gate ABORTED render (score {vision['visual_score']}/10 < 8): {vision['note']}")
 
     hook_png = work_dir / "hook_overlay.png"
     build_hook_overlay(plan, brand.get("template", "unturned_suspense"), brand.get("language", "hinglish"), hook_png)
@@ -445,17 +593,19 @@ def render_reel(brand: dict, config: dict, plan: dict, work_dir: Path, out_mp4: 
         frames = int(math.ceil(dur * FPS))
         m = b.get("motion", "zoom_in")
         if m == "zoom_out":
-            zp = f"zoompan=z='if(lte(on,1),1.16,max(1.0,zoom-0.0010))':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={frames}:s={W}x{H}:fps={FPS}"
+            zp = f"zoompan=z='if(lte(on,1),1.15,max(1.0,zoom-0.0012))':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={frames}:s={W}x{H}:fps={FPS}"
         elif m == "pan_right":
             zp = f"zoompan=z='1.12':x='(iw-iw/zoom)*(on/{frames})':y='ih/2-(ih/zoom/2)':d={frames}:s={W}x{H}:fps={FPS}"
+        elif m == "pan_left":
+            zp = f"zoompan=z='1.12':x='(iw-iw/zoom)*(1-on/{frames})':y='ih/2-(ih/zoom/2)':d={frames}:s={W}x{H}:fps={FPS}"
         elif m == "zoom_in_fast":
-            zp = f"zoompan=z='min(zoom+0.0014,1.22)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={frames}:s={W}x{H}:fps={FPS}"
+            zp = f"zoompan=z='min(zoom+0.0018,1.22)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={frames}:s={W}x{H}:fps={FPS}"
         else:
-            zp = f"zoompan=z='min(zoom+0.0009,1.16)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={frames}:s={W}x{H}:fps={FPS}"
+            zp = f"zoompan=z='min(zoom+0.0011,1.16)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={frames}:s={W}x{H}:fps={FPS}"
 
         if i == 0:
-            fade_out = max(1.6, min(3.4, dur - 0.35))
-            fc = f"[0:v]scale=1350:2400:force_original_aspect_ratio=increase,crop=1350:2400,{zp},format=rgba[bg];[1:v]fade=t=in:st=0:d=0.2:alpha=1,fade=t=out:st={fade_out:.2f}:d=0.35:alpha=1[ov];[bg][ov]overlay=0:0:shortest=1,format=yuv420p[v]"
+            fade_out = max(1.3, min(2.4, dur - 0.25))
+            fc = f"[0:v]scale=1350:2400:force_original_aspect_ratio=increase,crop=1350:2400,{zp},format=rgba[bg];[1:v]fade=t=in:st=0:d=0.15:alpha=1,fade=t=out:st={fade_out:.2f}:d=0.25:alpha=1[ov];[bg][ov]overlay=0:0:shortest=1,format=yuv420p[v]"
             cmd = ["ffmpeg", "-y", "-loop", "1", "-i", str(img_p), "-loop", "1", "-i", str(hook_png), "-filter_complex", fc, "-map", "[v]", "-t", f"{dur:.3f}", "-c:v", "libx264", "-preset", "fast", "-crf", "20", "-r", str(FPS), str(cp)]
         else:
             vf = f"scale=1350:2400:force_original_aspect_ratio=increase,crop=1350:2400,{zp},format=yuv420p"
@@ -463,28 +613,19 @@ def render_reel(brand: dict, config: dict, plan: dict, work_dir: Path, out_mp4: 
         subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         clips.append(cp)
 
-    xf = 0.14
-    total_dur = sum(durations) - xf * (len(durations) - 1)
+    # CRISP HARD CUTS (ZERO cross-dissolve ghosting!)
+    total_dur = sum(durations)
     starts, t_cur = [], 0.0
     for d in durations:
         starts.append(t_cur)
-        t_cur += d - xf
+        t_cur += d
 
-    vid_inputs = []
-    for cp in clips:
-        vid_inputs += ["-i", str(cp)]
-    fparts, prev, offset = [], "[0:v]", durations[0] - xf
-    for i in range(1, len(clips)):
-        out_lbl = f"[v{i}]" if i < len(clips) - 1 else "[vout]"
-        fparts.append(f"{prev}[{i}:v]xfade=transition=fade:duration={xf}:offset={offset:.3f}{out_lbl}")
-        prev = out_lbl
-        if i < len(clips) - 1:
-            offset += durations[i] - xf
-
+    concat_list = work_dir / "concat.txt"
+    concat_list.write_text("\n".join(f"file '{cp.name}'" for cp in clips), encoding="utf-8")
     merged_vid = work_dir / "merged.mp4"
     subprocess.run(
-        ["ffmpeg", "-y"] + vid_inputs + ["-filter_complex", ";".join(fparts), "-map", "[vout]", "-c:v", "libx264", "-preset", "fast", "-crf", "20", "-pix_fmt", "yuv420p", str(merged_vid)],
-        check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+        ["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(concat_list), "-c", "copy", str(merged_vid)],
+        cwd=str(work_dir), check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
     )
 
     def fmt_ass(sec):
@@ -495,13 +636,18 @@ def render_reel(brand: dict, config: dict, plan: dict, work_dir: Path, out_mp4: 
         "[Script Info]", "ScriptType: v4.00+", f"PlayResX: {W}", f"PlayResY: {H}", "WrapStyle: 2", "",
         "[V4+ Styles]",
         "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding",
-        f"Style: Default,{font_name},64,&H00FFFFFF,&H0000D4FF,&H00000000,&H90000000,-1,0,0,0,100,100,0,0,1,7,3,2,70,70,350,1", "",
+        f"Style: Default,{font_name},64,&H00FFFFFF,&H0000D4FF,&H00000000,&H90000000,-1,0,0,0,100,100,0,0,1,7,3,2,70,70,350,1",
+        "Style: AILabel,Open Sans,24,&H78FFFFFF,&H78FFFFFF,&H88000000,&H00000000,0,0,0,0,100,100,0,0,1,2,0,9,36,36,42,1",
+        "",
         "[Events]", "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text",
     ]
+    if brand.get("ai_label", True):
+        ass_lines.append(f"Dialogue: 1,0:00:00.00,{fmt_ass(total_dur)},AILabel,,0,0,0,,AI Fictional Story")
+
     for idx, (b, dur) in enumerate(zip(beats, durations)):
-        seg_s = starts[idx] + 0.05
-        seg_d = max(0.8, dur - 0.26)
-        words = (b.get("caption_line") or b.get("line") or "").split()
+        seg_s = starts[idx] + 0.03
+        seg_d = max(0.65, dur - 0.14)
+        words = sanitize_fictional_brands(b.get("caption_line") or b.get("line") or "").split()
         chunks = [words[j : j + 3] for j in range(0, len(words), 3)]
         tot_c = sum(len(w) for w in words)
         ct = seg_s
@@ -548,7 +694,9 @@ def render_reel(brand: dict, config: dict, plan: dict, work_dir: Path, out_mp4: 
     )
     return {
         "duration": round(total_dur, 2),
+        "beats_count": len(beats),
         "providers": list(set(providers_used)),
+        "tts_engine": locked_tts_engine,
         "visual_score": vision["visual_score"],
         "visual_fixes": fixed_count,
     }

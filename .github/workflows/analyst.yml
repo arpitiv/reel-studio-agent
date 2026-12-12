@@ -1,15 +1,15 @@
-name: Agent 2 - Daily Pulse & Weekly Competitor Analyst
+name: Agent 2 - Daily Pulse, Study Roundtable & Weekly Analyst
 
 on:
   schedule:
-    - cron: '0 4 * * *'   # 9:30 AM IST daily pulse (stuck-views + YouTube/Reddit intel)
+    - cron: '0 4 * * *'   # 9:30 AM IST daily pulse (or All-5 Team Study if Study Mode ON)
     - cron: '30 4 * * 0'  # 10:00 AM IST every Sunday (weekly competitor & CEO Board Report)
   workflow_dispatch:
     inputs:
       mode:
-        description: 'daily or weekly'
+        description: 'daily, study, or weekly'
         required: true
-        default: 'weekly'
+        default: 'study'
 
 permissions:
   contents: write
@@ -24,7 +24,7 @@ jobs:
           python-version: '3.11'
       - run: pip install -q requests
 
-      - name: Run Soren (Data & Growth Analyst)
+      - name: Run Soren & All-5 Team Study Roundtable
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           META_SYSTEM_USER_TOKEN: ${{ secrets.META_SYSTEM_USER_TOKEN }}
@@ -41,10 +41,10 @@ jobs:
           fi
           python3 agents/agent2_analyst.py --mode "$MODE"
 
-      - name: Commit Insights, Intel Brief & Metrics
+      - name: Commit Insights, Intel Brief, Playbook & Metrics
         run: |
           git config user.name "Soren Studio Analyst"
           git config user.email "analyst@reelstudio.local"
-          git add data/insights.json data/intel_brief.json data/history.json 2>/dev/null || true
-          git diff --cached --quiet || git commit -m "chore(soren): update YouTube/Reddit intel & analytics"
+          git add data/insights.json data/intel_brief.json data/reference_playbook.json data/history.json 2>/dev/null || true
+          git diff --cached --quiet || git commit -m "chore(study): update team playbook, intel brief & analytics"
           git push

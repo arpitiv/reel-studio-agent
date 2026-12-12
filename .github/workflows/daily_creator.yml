@@ -93,6 +93,6 @@ jobs:
         run: |
           git config user.name "AIRA Studio Bot"
           git config user.email "bot@reelstudio.local"
-          git add data/history.json data/mistakes_notebook.json data/approved_scripts.json studio-config.json 2>/dev/null || true
+          git add data/history.json data/mistakes_notebook.json data/approved_scripts.json data/reference_playbook.json studio-config.json 2>/dev/null || true
           git diff --cached --quiet || git commit -m "chore(studio): update history, scripts & mistakes notebook"
           git push

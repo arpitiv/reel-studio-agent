@@ -2,6 +2,7 @@ import argparse
 import datetime
 import json
 import os
+import re
 import sys
 import time
 import xml.etree.ElementTree as ET
@@ -44,7 +45,7 @@ def call_gemini_resilient(prompt: str, primary_model: str, fallback_models=None)
         }
         for attempt, wait_s in enumerate((10, 25, 45), start=1):
             try:
-                resp = requests.post(url, headers=headers, json=payload, timeout=75)
+                resp = requests.post(url, headers=headers, json=payload, timeout=85)
                 if resp.status_code in (429, 500, 502, 503, 504):
                     last_err = f"{m} HTTP {resp.status_code}"
                     if attempt < 3:
@@ -122,6 +123,77 @@ def fetch_yt_metrics(video_id: str, yt_api_key: str) -> dict:
         return {}
 
 
+def _resolve_yt_channel_id(entry: str, yt_api_key: str = "") -> str:
+    """Resolve UC... channel ID, @handle, or youtube.com URL into a UC... channel ID."""
+    s = (entry or "").strip()
+    if not s:
+        return ""
+    m_uc = re.search(r"(UC[a-zA-Z0-9_-]{20,})", s)
+    if m_uc:
+        return m_uc.group(1)
+
+    m_handle = re.search(r"@([a-zA-Z0-9_.-]+)", s)
+    handle = m_handle.group(1) if m_handle else (s if "http" not in s and "/" not in s else "")
+    if handle and yt_api_key:
+        try:
+            r = requests.get(
+                "https://www.googleapis.com/youtube/v3/channels",
+                params={"part": "id", "forHandle": handle, "key": yt_api_key},
+                timeout=15,
+            )
+            if r.status_code == 200:
+                items = r.json().get("items") or []
+                if items:
+                    return items[0].get("id", "")
+        except Exception:
+            pass
+
+    # Fallback: resolve channelId from public YouTube channel page meta
+    target_url = s if s.startswith("http") else (f"https://www.youtube.com/@{handle}" if handle else "")
+    if target_url and "youtube.com" in target_url:
+        try:
+            r = requests.get(target_url, timeout=15, headers={"User-Agent": "Mozilla/5.0"})
+            if r.status_code == 200:
+                m = re.search(r'"channelId":"(UC[a-zA-Z0-9_-]{20,})"', r.text)
+                if m:
+                    return m.group(1)
+        except Exception:
+            pass
+    return ""
+
+
+def fetch_benchmark_youtube_channels(channel_entries: list, yt_api_key: str = "") -> list:
+    """Fetch top/recent videos from user-supplied Benchmark YouTube channels (UC IDs, @handles, or URLs)."""
+    results = []
+    seen = set()
+    for raw in (channel_entries or [])[:10]:
+        cid = _resolve_yt_channel_id(raw, yt_api_key)
+        if not cid or cid in seen:
+            continue
+        seen.add(cid)
+        try:
+            r = requests.get(f"https://www.youtube.com/feeds/videos.xml?channel_id={cid}", timeout=15)
+            if r.status_code != 200:
+                continue
+            root = ET.fromstring(r.text)
+            ns = {"a": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/schemas/2015", "media": "http://search.yahoo.com/mrss/"}
+            ch_name = (root.findtext("a:title", default="", namespaces=ns) or raw)[:45]
+            for entry in root.findall("a:entry", ns)[:6]:
+                title = (entry.findtext("a:title", default="", namespaces=ns) or "").strip()
+                vid = (entry.findtext("yt:videoId", default="", namespaces=ns) or "").strip()
+                desc = (entry.findtext("media:group/media:description", default="", namespaces=ns) or "").strip()[:180]
+                if title:
+                    results.append({
+                        "channel": ch_name,
+                        "video_id": vid,
+                        "title": title[:120],
+                        "desc": desc,
+                    })
+        except Exception:
+            pass
+    return results[:24]
+
+
 def fetch_youtube_free_intel(yt_api_key: str) -> dict:
     """Pull free YouTube Trending (IN + US) & niche viral Shorts titles + trending tags."""
     out = {"trending_in": [], "trending_us": [], "niche_shorts": [], "trending_tags": []}
@@ -179,7 +251,7 @@ def fetch_google_news_rss(region: str = "IN") -> list:
         else "https://news.google.com/rss?hl=en-US&gl=US&ceid=US:en"
     )
     try:
-        r = requests.get(url, timeout=15, headers={"User-Agent": "AIRAStudioIntel/3.1"})
+        r = requests.get(url, timeout=15, headers={"User-Agent": "AIRAStudioIntel/3.2"})
         if r.status_code == 200:
             root = ET.fromstring(r.text)
             for item in root.findall(".//item")[:8]:
@@ -194,7 +266,7 @@ def fetch_google_news_rss(region: str = "IN") -> list:
 def fetch_reddit_trends() -> list:
     seeds = []
     subs = ["LegalAdviceIndia", "IndiaInvestments", "IndianTeenagers", "JEENEETards", "AmItheAsshole", "TwoSentenceHorror"]
-    headers = {"User-Agent": "AIRAStudioIntelBot/3.1"}
+    headers = {"User-Agent": "AIRAStudioIntelBot/3.2"}
     for sub in subs:
         try:
             r = requests.get(f"https://www.reddit.com/r/{sub}/top.json?t=week&limit=4", headers=headers, timeout=15)
@@ -215,36 +287,27 @@ def fetch_reddit_trends() -> list:
 
 
 def fetch_competitor_yt_rss(channel_ids: list) -> list:
-    titles = []
-    for cid in (channel_ids or [])[:6]:
-        cid = cid.strip()
-        if not cid:
-            continue
-        try:
-            r = requests.get(f"https://www.youtube.com/feeds/videos.xml?channel_id={cid}", timeout=15)
-            if r.status_code == 200:
-                root = ET.fromstring(r.text)
-                ns = {"a": "http://www.w3.org/2005/Atom"}
-                for entry in root.findall("a:entry", ns)[:5]:
-                    t = entry.find("a:title", ns)
-                    if t is not None and t.text:
-                        titles.append(t.text.strip()[:120])
-        except Exception:
-            pass
-    return titles
+    vids = fetch_benchmark_youtube_channels(channel_ids, os.environ.get("YT_API_KEY", "").strip())
+    return [v["title"] for v in vids]
 
 
 def build_team_intel_brief(config: dict, insights: dict) -> dict:
-    """Soren compiles a unified intelligence brief for Kael, Lyra, and AIRA."""
+    """Soren compiles a unified intelligence brief (Benchmark Channels + YouTube + Reddit + News) for all agents."""
     yt_key = os.environ.get("YT_API_KEY", "").strip()
     yt_intel = fetch_youtube_free_intel(yt_key)
     reddit = fetch_reddit_trends()
     news_in = fetch_google_news_rss("IN")
+
+    bench_list = list(config.get("global", {}).get("benchmark_channels") or [])
+    for b in config.get("brands", []):
+        bench_list.extend(b.get("competitor_yt_channels") or [])
+    bench_videos = fetch_benchmark_youtube_channels(bench_list, yt_key)
     mistakes = load_json(ROOT / "data/mistakes_notebook.json", {"lessons": []}).get("lessons", [])[-15:]
 
     brief = {
         "updated_at": datetime.datetime.now(datetime.timezone.utc).isoformat(),
         "youtube_api_active": bool(yt_key),
+        "benchmark_videos": bench_videos[:20],
         "youtube_trending_in": yt_intel["trending_in"][:8],
         "youtube_trending_us": yt_intel["trending_us"][:6],
         "youtube_niche_shorts": yt_intel["niche_shorts"][:10],
@@ -265,6 +328,109 @@ def build_team_intel_brief(config: dict, insights: dict) -> dict:
     save_json(ROOT / "data/intel_brief.json", brief)
     insights["trending_seeds"] = (reddit[:8] + news_in[:4])
     return brief
+
+
+def run_team_study_roundtable(config: dict, history: dict, insights: dict) -> dict:
+    """
+    ALL-5-AGENT STUDY MODE ROUNDTABLE:
+    Soren + Kael + Lyra + Orion each contribute core + cross-department observations on Benchmark YouTube Channels,
+    Trending Shorts, Reddit debates, and Mistakes Notebook -> AIRA Chief of Staff synthesizes data/reference_playbook.json.
+    """
+    brief = build_team_intel_brief(config, insights)
+    pb_path = ROOT / "data/reference_playbook.json"
+    pb = load_json(pb_path, {
+        "updated_at": "",
+        "story_rules": [],
+        "visual_rules": [],
+        "pacing_rules": [],
+        "audio_rules": [],
+        "aira_chief_rubric": [],
+        "cross_team_notes": [],
+        "study_sessions": [],
+    })
+
+    model = config["global"].get("gemini_model", "gemini-3.8-flash")
+    fallbacks = config["global"].get("gemini_fallback_models", ["gemini-3.5-flash-lite"])
+    recent_reels = [
+        {
+            "title": r.get("title"),
+            "script_score": r.get("quality_score"),
+            "visual_score": r.get("visual_score"),
+            "duration": r.get("duration"),
+            "cuts": r.get("beats_count"),
+        }
+        for r in history.get("reels", []) if not r.get("error")
+    ][-8:]
+
+    prompt = f"""You are chairing an ALL-5-MEMBER EXECUTIVE STUDY ROUNDTABLE for AIRA Studio OS.
+Every agent MUST study the data from their own specialty AND give 1 cross-department observation like a real creative team:
+- Soren (Data & Growth Analyst): Hook patterns, comment triggers, trending tags, packaging.
+- Kael (Story Director): 0-2s scroll-stop hooks, physical clues, logical twists + visual-payoff note for Lyra.
+- Lyra (Visual & Audio Director): 1.8-2.3s fast hard-cuts, shot-variety (wide/object/POV/reaction), single art style lock, voice pacing + script rhythm note for Kael.
+- Orion (Systems Watchdog): Technical consistency rules (FLUX single-provider lock, single-gender voice lock, zero cross-dissolve ghosting, fictional bank names).
+- AIRA (Chief of Staff — Supreme Trainer): Synthesizes ALL 4 directors into an upgraded Master Studio Playbook & Chief Quality Rubric.
+
+BENCHMARK YOUTUBE CHANNELS STUDIED:
+{json.dumps(brief.get('benchmark_videos', [])[:14], ensure_ascii=False)}
+
+YOUTUBE VIRAL SHORTS & TRENDING:
+{json.dumps((brief.get('youtube_niche_shorts') or [])[:6] + (brief.get('youtube_trending_in') or [])[:5], ensure_ascii=False)}
+
+REDDIT HIGH-COMMENT HUMAN DEBATES:
+{json.dumps((brief.get('reddit_high_interaction') or [])[:6], ensure_ascii=False)}
+
+OUR RECENT REELS & MISTAKES NOTEBOOK:
+Reels: {json.dumps(recent_reels, ensure_ascii=False)}
+Mistakes: {json.dumps(brief.get('recent_mistakes_summary', []), ensure_ascii=False)}
+
+EXISTING PLAYBOOK RULES (refine & upgrade, don't duplicate):
+{json.dumps({k: pb.get(k, [])[-5:] for k in ('story_rules', 'visual_rules', 'pacing_rules', 'aira_chief_rubric')}, ensure_ascii=False)}
+
+Return ONLY valid JSON:
+{{
+  "story_rules": ["4-5 concrete, actionable script/hook/twist rules for Kael"],
+  "visual_rules": ["4-5 concrete shot-variety, lighting, art-style lock rules for Lyra"],
+  "pacing_rules": ["3-4 concrete cut-speed (1.8-2.3s), rhythm & retention rules"],
+  "audio_rules": ["2-3 concrete voice emotion, single-voice lock & SFX rules"],
+  "aira_chief_rubric": ["4 sharp pass/fail criteria AIRA enforces before approving any reel"],
+  "cross_team_notes": [
+    {{"agent": "Kael", "observation": "1-sentence cross-team insight for Lyra/Soren"}},
+    {{"agent": "Lyra", "observation": "1-sentence cross-team insight for Kael/Orion"}},
+    {{"agent": "Soren", "observation": "1-sentence growth/retention insight for Kael/Lyra"}},
+    {{"agent": "Orion", "observation": "1-sentence reliability guardrail for Lyra"}}
+  ],
+  "aira_debrief": "2-sentence executive summary from AIRA to Arpit about what the 5-member team learned today"
+}}"""
+
+    res = call_gemini_resilient(prompt, model, fallbacks)
+    now_iso = datetime.datetime.now(datetime.timezone.utc).isoformat()[:16]
+    for key in ("story_rules", "visual_rules", "pacing_rules", "audio_rules", "aira_chief_rubric"):
+        new_items = [str(x).strip()[:200] for x in (res.get(key) or []) if str(x).strip()]
+        if new_items:
+            pb[key] = new_items[:8]
+    if res.get("cross_team_notes"):
+        pb["cross_team_notes"] = res["cross_team_notes"][:6]
+    pb["updated_at"] = now_iso
+    pb.setdefault("study_sessions", []).append({
+        "timestamp": now_iso,
+        "source": f"Auto Roundtable ({len(brief.get('benchmark_videos', []))} benchmark + YT/Reddit)",
+        "aira_debrief": str(res.get("aira_debrief", ""))[:260],
+    })
+    pb["study_sessions"] = pb["study_sessions"][-25:]
+    save_json(pb_path, pb)
+
+    # Notify Founder via Telegram/Email
+    notes_list = [f"{n.get('agent')}: {n.get('observation')}" for n in (res.get("cross_team_notes") or [])[:4]]
+    tg, plain = format_ceo_dispatch(
+        "All-5 Team Study Session Complete",
+        "PLAYBOOK UPGRADED · AIRA × KAEL × LYRA × SOREN × ORION",
+        notes_list or ["Reference Playbook updated from Benchmark Channels & Trending Shorts."],
+        res.get("aira_debrief", "Master Playbook synced for next production run."),
+    )
+    send_telegram(tg)
+    send_email_alert("AIRA Studio OS · Team Study Debrief", plain)
+    print(f"[STUDY ROUNDTABLE DONE] {res.get('aira_debrief', '')}")
+    return pb
 
 
 def run_daily_pulse(config: dict, history: dict, insights: dict):
@@ -387,14 +553,14 @@ def run_weekly_strategy(config: dict, history: dict, insights: dict):
         bid = b["id"]
         comp_titles = fetch_competitor_yt_rss(b.get("competitor_yt_channels", []))
         recent = [
-            {"title": r.get("title"), "topic": r.get("topic"), "quality": r.get("quality_score"), "views": (r.get("metrics") or {}).get("views")}
+            {"title": r.get("title"), "topic": r.get("topic"), "quality": r.get("quality_score"), "visual": r.get("visual_score"), "views": (r.get("metrics") or {}).get("views")}
             for r in history.get("reels", []) if r.get("brand_id") == bid and not r.get("error")
         ][-14:]
 
         prompt = f"""You are Soren (Data & Growth Analyst) for '{b['name']}' ({b['niche']}).
 OUR LAST 14 REELS: {json.dumps(recent, ensure_ascii=False)}
 YOUTUBE TRENDING & NICHE SHORTS: {json.dumps((brief.get('youtube_niche_shorts') or [])[:6] + (brief.get('youtube_trending_in') or [])[:4], ensure_ascii=False)}
-COMPETITOR RECENT TITLES: {json.dumps(comp_titles, ensure_ascii=False)}
+BENCHMARK & COMPETITOR RECENT TITLES: {json.dumps(comp_titles, ensure_ascii=False)}
 REDDIT HIGH-COMMENT DEBATES: {json.dumps((brief.get('reddit_high_interaction') or [])[:6], ensure_ascii=False)}
 PAST MISTAKES NOTEBOOK: {json.dumps(brief.get('recent_mistakes_summary', []), ensure_ascii=False)}
 
@@ -468,15 +634,15 @@ def send_weekly_ceo_report(config: dict, insights: dict):
         bi = b_ins.get(b["id"]) or {}
         win = (bi.get("winning_patterns") or ["Gathering initial baseline"])[0]
         weak = (bi.get("weak_patterns") or ["None flagged"])[0]
-        guide = bi.get("next_week_guidance") or "Maintain real-world logical twists."
-        rec = "RECOVERY 24s ACTIVE" if bi.get("recovery_mode") else "STANDARD 4-ACT"
+        guide = bi.get("next_week_guidance") or "Maintain fast-cut cinema twists."
+        rec = "RECOVERY 24s ACTIVE" if bi.get("recovery_mode") else "FAST-CUT CINEMA"
         items.append(f"{b['name']} [{rec}] — Observed: {win} | Avoided: {weak} | Action: {guide}")
 
     tg, plain = format_ceo_dispatch(
         "Weekly CEO Board Report (Sunday Strategy)",
-        "SOREN YOUTUBE + REDDIT INTEL & ACTION PLAN",
+        "SOREN YOUTUBE + BENCHMARK INTEL & ACTION PLAN",
         items,
-        "Intel Brief updated for Kael, Lyra, and AIRA.",
+        "Intel Brief & Playbook updated for Kael, Lyra, Orion, and AIRA.",
     )
     send_telegram(tg)
     send_email_alert("AIRA Studio OS · Weekly CEO Board Report", plain)
@@ -484,7 +650,7 @@ def send_weekly_ceo_report(config: dict, insights: dict):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--mode", choices=["daily", "weekly"], default="daily")
+    parser.add_argument("--mode", choices=["daily", "study", "weekly"], default="daily")
     args = parser.parse_args()
 
     config = load_json(ROOT / "studio-config.json", {})
@@ -493,13 +659,17 @@ def main():
 
     run_daily_pulse(config, history, insights)
     check_and_send_milestones(config, history, insights)
+
+    if args.mode == "study" or (args.mode == "daily" and config.get("global", {}).get("study_mode", False)):
+        run_team_study_roundtable(config, history, insights)
     if args.mode == "weekly":
+        run_team_study_roundtable(config, history, insights)
         run_weekly_strategy(config, history, insights)
         send_weekly_ceo_report(config, insights)
 
     save_json(ROOT / "data/history.json", history)
     save_json(ROOT / "data/insights.json", insights)
-    print(f"[SOREN DONE] mode={args.mode}")
+    print(f"[SOREN + TEAM DONE] mode={args.mode}")
 
 
 if __name__ == "__main__":

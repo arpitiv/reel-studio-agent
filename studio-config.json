@@ -1,5 +1,5 @@
 {
-  "version": "3.1.0",
+  "version": "3.2.0",
   "team": {
     "founder_name": "Arpit",
     "aira": {
@@ -42,6 +42,8 @@
       "huggingface",
       "pollinations"
     ],
+    "study_mode": false,
+    "benchmark_channels": [],
     "max_jitter_minutes": 14,
     "stuck_views_threshold": 500,
     "stuck_views_streak": 5,
@@ -57,8 +59,10 @@
       "target_region": "IN",
       "template": "unturned_suspense",
       "narrator_mode": "single",
+      "ai_label": true,
+      "art_style": "2D flat-vector Indian comic book illustration, bold dark ink outlines, cel-shaded moody teal and amber night lighting, crisp graphic novel aesthetic",
       "niche": "Real-World Indian Suspense, Scam Traps, Betrayal & Logical Detective Twists",
-      "character_bible": "Aarav, 18-year-old Indian boy with messy short curly black hair, clean-shaven face, NO glasses, warm brown skin, wearing an olive-green pullover hoodie; clean minimalist flat-vector 2D Indian comic style, moody teal and amber lighting, bold ink outlines, no text in image.",
+      "character_bible": "Aarav, 18-year-old Indian college boy with short messy curly black hair, clean-shaven face, clear bare unobstructed eyes, warm brown skin, wearing a dark olive-green pullover hoodie.",
       "voices": {
         "speaker_a": "hi-IN-MadhurNeural",
         "speaker_b": "hi-IN-SwaraNeural"
@@ -92,8 +96,10 @@
       "target_region": "IN",
       "template": "mohalla_paradox",
       "narrator_mode": "duo",
+      "ai_label": true,
+      "art_style": "Warm 2D Indian comic book illustration, clean dark ink outlines, bright expressive editorial colors",
       "niche": "Indian Student/JEE Reality, Middle-Class Money Math, Business Tricks & Wisdom Twists",
-      "character_bible": "Recurring Indian duo: Sharma Ji (50yo middle-class Indian father with thin spectacles, neat mustache, cream half-sleeve shirt) and Aarav (17yo Indian student, no glasses, navy t-shirt); warm 2D Indian comic illustration style, expressive faces, clean ink outlines, no text in image.",
+      "character_bible": "Recurring Indian duo: Sharma Ji (50yo Indian father with thin round spectacles, neat mustache, cream half-sleeve shirt) and Aarav (17yo Indian student, bare unobstructed eyes, navy t-shirt).",
       "voices": {
         "speaker_a": "hi-IN-MadhurNeural",
         "speaker_b": "en-IN-PrabhatNeural"
@@ -127,8 +133,10 @@
       "target_region": "US",
       "template": "zack_rapid",
       "narrator_mode": "single",
+      "ai_label": true,
+      "art_style": "Clean modern semi-flat 2D editorial vector illustration, vibrant cinematic contrast lighting, bold graphic storytelling",
       "niche": "Rapid-Cut Psychology, Hidden Business Strategies, Engineering & Real-World Twists",
-      "character_bible": "Clean modern semi-flat 2D editorial vector illustration, vibrant cinematic contrast lighting, bold expressive close-ups, crisp graphic storytelling style, no text in image.",
+      "character_bible": "Sharp modern visual narrator scenes featuring everyday environments, objects, and expressive graphic characters in clean uniform 2D editorial vector style.",
       "voices": {
         "speaker_a": "en-US-AndrewNeural",
         "speaker_b": "en-US-AvaNeural"
