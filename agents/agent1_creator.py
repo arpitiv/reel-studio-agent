@@ -143,8 +143,8 @@ def generate_story_plan(brand: dict, config: dict, history: dict, insights: dict
         "english": "Write both 'caption_line' and 'tts_line' in crisp, high-retention global English.",
     }.get(brand.get("language", "hinglish"), "Write in natural Indian Hinglish with Devanagari tts_line.")
 
-    beat_count = "6 to 7" if recovery else "8 to 10"
-    duration_hint = "22-26 seconds (RECOVERY ULTRA-PUNCHY LOOP)" if recovery else "32-40 seconds"
+    beat_count = "7 to 8" if recovery else "10 to 12"
+    duration_hint = "24-28 seconds (RECOVERY ULTRA-PUNCHY LOOP)" if recovery else "35-45 seconds (COMPLETE 4-ACT TWIST)"
 
     trending_seeds = insights.get("trending_seeds", [])[:5]
     prompt = f"""You are a viral short-form video director for brand '{brand['name']}'.
@@ -172,7 +172,10 @@ DO NOT REPEAT ANY OF THESE PAST TITLES:
 Return ONLY valid JSON with this exact schema:
 {{
   "title": "Short punchy video title (max 60 chars)",
-  "summary": "1-sentence plot summary for history memory",
+  "summary": "1-sentence plot summary including the exact twist",
+  "logical_clue": "The concrete physical clue planted in beats 3-6",
+  "mind_blowing_twist": "The 100% logical, shocking reveal in beats 8-11 that explains everything cleanly (NO vague/incomplete AI horror!)",
+  "debate_question": "Short sharp question in final beat that makes viewers argue in comments",
   "pill_tag": "Short 2-3 word top badge e.g. JEE PARADOX or NIGHT CALL",
   "hook_line1": "MAX 4 WORDS ALL CAPS (white)",
   "hook_line2": "MAX 5 WORDS ALL CAPS (yellow punchline)",
@@ -189,7 +192,7 @@ Return ONLY valid JSON with this exact schema:
       "speaker": "speaker_a or speaker_b",
       "caption_line": "Short punchy on-screen caption (6-13 words max, natural Hinglish/English)",
       "tts_line": "Exact same line written in PURE DEVANAGARI HINDI for hinglish/hindi brands (or English for english brands) with expressive punctuation (!, ?, ...) for natural voice acting",
-      "image_prompt": "Detailed vertical 9:16 2D illustration matching Character Bible, DISTINCT new camera angle/action/background per beat so every scene visibly changes, rich cinematic lighting, NO text or watermark",
+      "image_prompt": "Grounded real-world Indian 2D comic illustration matching Character Bible, DISTINCT new camera angle/location/expression per beat, natural cinematic lighting, STRICTLY NO sci-fi lasers, NO glowing eyes, NO holograms, NO text or watermark",
       "motion": "zoom_in | zoom_out | pan_right | zoom_in_fast",
       "sfx": "none | sms_ding | phone_buzz | boom | clock_tick | whoosh"
     }}
@@ -301,23 +304,27 @@ def synth_gemini_native_tts(text: str, speaker: str, out_raw_wav: Path) -> bool:
             "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice_name}}},
         },
     }
-    try:
-        r = requests.post(url, headers={"x-goog-api-key": api_key, "Content-Type": "application/json"}, json=payload, timeout=35)
-        if r.status_code != 200:
-            return False
-        parts = r.json()["candidates"][0]["content"]["parts"]
-        for pt in parts:
-            inline = pt.get("inlineData") or {}
-            if inline.get("data"):
-                pcm = base64.b64decode(inline["data"])
-                with wave.open(str(out_raw_wav), "wb") as wf:
-                    wf.setnchannels(1)
-                    wf.setsampwidth(2)
-                    wf.setframerate(24000)
-                    wf.writeframes(pcm)
-                return out_raw_wav.stat().st_size > 2000
-    except Exception:
-        pass
+    for attempt in range(2):
+        try:
+            time.sleep(1.2 if attempt == 0 else 4.0)
+            r = requests.post(url, headers={"x-goog-api-key": api_key, "Content-Type": "application/json"}, json=payload, timeout=40)
+            if r.status_code in (429, 500, 502, 503, 504):
+                continue
+            if r.status_code != 200:
+                return False
+            parts = r.json()["candidates"][0]["content"]["parts"]
+            for pt in parts:
+                inline = pt.get("inlineData") or {}
+                if inline.get("data"):
+                    pcm = base64.b64decode(inline["data"])
+                    with wave.open(str(out_raw_wav), "wb") as wf:
+                        wf.setnchannels(1)
+                        wf.setsampwidth(2)
+                        wf.setframerate(24000)
+                        wf.writeframes(pcm)
+                    return out_raw_wav.stat().st_size > 2000
+        except Exception:
+            pass
     return False
 
 

@@ -1,30 +1,22 @@
-# Viral Human Psychology & Retention Rulebook (Agent 1 Brain)
+# Viral Human Psychology & Retention Rulebook (AIRA Studio Brain v2.3)
 
 1. **ZERO SLOW INTROS (0.0s Conflict Rule):**
-   - NEVER start with "Ek din...", "Raat ke 2 baje...", "Once upon a time...", or "Did you know...".
-   - Start RIGHT IN THE MIDDLE OF SHOCK, PANIC, OR A PARADOX in the very first 1.5 seconds!
-   - Good examples:
-     - "Papa, gaadi mat rokna! Jo tumhare bagal mein baitha hai, woh main nahi hoon!"
-     - "190 marks pe 98 percentile... aur 170 marks pe 99?! Yeh kaisa insaaf hai Papa?"
-     - "Your bank just credited 1 Crore — and gave you 10 seconds to decide."
+   - NEVER start with "Ek din...", "Raat ke 2 baje ek ladka...", "Once upon a time...", or "Did you know...".
+   - Drop straight into a concrete real-world shock, betrayal, or impossible contradiction in the first 1.8 seconds!
 
-2. **2-SPEAKER DIALOGUE > BORING SINGLE NARRATOR:**
-   - Write crisp, natural back-and-forth dialogue between `speaker_a` and `speaker_b` (e.g., Dad vs Son, Caller vs Victim, Boss vs Employee, Skeptic vs Insider).
-   - Keep each line short (6–14 words max) so the pace feels like a fast-cut thriller movie, NOT a slow audiobook.
+2. **MANDATORY 4-ACT LOGICAL STORY ARC (NO AI GIBBERISH!):**
+   - Every single Reel MUST make 100% logical human sense and deliver a genuine "OHHH!!" moment:
+     - **Act 1 · Shock Hook (Beats 1–2, 0–6s):** Immediate real-world conflict (missed call, bank SMS, hostel lock, CCTV timestamp, family secret).
+     - **Act 2 · Physical Clue (Beats 3–6, 6–18s):** Plant ONE concrete, verifiable real-world detail (a jacket color, a reflection, a transaction time, a phone passcode, an alibi gap).
+     - **Act 3 · Mind-Blowing Logical Twist (Beats 7–10, 18–34s):** Connect directly back to the clue with a jaw-dropping reveal that makes the viewer want to REWATCH immediately!
+     - **Act 4 · Debate / Comment Trigger (Last 1–2 Beats, 34–42s):** Close with a sharp moral or logical question ("Agar tum uski jagah hote — police bulate ya chup rehte?") that forces viewers to argue in comments.
+   - **STRICTLY BANNED:** Vague, incomplete, meaningless AI horror endings ("kaun sa version milega?", "kuch ajeeb ho raha hai"). Unless the topic explicitly says "Part 1", ALWAYS resolve the twist cleanly!
 
-3. **FAST 2.5–3.5 SECOND VISUAL CUTS:**
-   - Produce 8 to 10 distinct visual beats per 30–38 second Reel (or 6–7 beats in 24s Recovery Mode).
-   - Vary camera framing on every beat: Extreme Close-Up eyes → Over-the-shoulder phone → Wide dark room → Reaction shock → Symbolic twist shot.
+3. **FAST 2-SPEAKER HUMAN DIALOGUE:**
+   - Crisp back-and-forth (6–13 words per beat, 10–12 beats = 35–45 seconds).
+   - Strict gender grammar lock: `speaker_a` = Male (masculine Hindi verbs), `speaker_b` = Female (feminine Hindi verbs).
+   - Natural everyday Indian Hinglish (`caption_line`) paired with pure Devanagari Hindi (`tts_line`) so voice pronunciation is 100% authentic.
 
-4. **COVER HOOK BANNER (Scroll-Stopper):**
-   - `hook_line1` (max 4 words, ALL CAPS) + `hook_line2` (max 5 words, ALL CAPS, yellow punchline).
-   - Must create an instant **Curiosity Gap** or **Number Paradox** that makes scrolling physically hard.
-
-5. **REAL DEBATE ENDING (Anti-Engagement-Bait):**
-   - Avoid spammy "Comment Part 2" every day (use only on designated Part 1 cliffhangers).
-   - End with a genuine human dilemma question that sparks real debate in comments (e.g., "Agar tum uski jagah hote — 10 Crore lete ya police bulate?").
-
-6. **ORIGINALITY & MONETIZATION SAFETY:**
-   - NEVER use copyrighted cartoon/movie characters (no Doraemon, Oggy, Disney, Marvel).
-   - NEVER repeat any previous story premise from `history.json`.
-   - Keep language authentic, punchy, and emotionally real (zero robotic textbook phrasing).
+4. **GROUNDED INDIAN 2D COMIC VISUALS (NO WEIRD SCI-FI):**
+   - Every beat must show a DISTINCT new camera angle, reaction, or real-world Indian setting (hostel room, car interior, smartwatch on wrist, hallway door, chai tapri, study desk).
+   - NEVER generate glowing laser eyes, floating sci-fi holograms, or distorted text inside images.
