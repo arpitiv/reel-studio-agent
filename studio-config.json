@@ -1,5 +1,5 @@
 {
-  "version": "3.2.1",
+  "version": "3.2.2",
   "team": {
     "founder_name": "Arpit",
     "aira": {
@@ -42,7 +42,7 @@
       "huggingface",
       "pollinations"
     ],
-    "study_mode": true,
+    "study_mode": false,
     "benchmark_channels": [],
     "max_jitter_minutes": 14,
     "stuck_views_threshold": 500,

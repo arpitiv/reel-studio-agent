@@ -956,6 +956,7 @@ nav.bottom-nav {
 
 <div id="toast"></div>
 
+<audio id="ttsPlayer" playsinline style="display:none"></audio>
 <script>
 const DEFAULT_TEAM = {
   founder_name: 'Arpit',
@@ -1006,13 +1007,29 @@ function getTeam() {
   };
 }
 
-// Unlock AudioContext immediately on user gesture (fixes Android Chrome autoplay block!)
+// Unlock AudioContext + HTML5 <audio> + SpeechSynthesis on user gesture (fixes Android Chrome silent playback!)
 function unlockAudio() {
   try {
     const AC = window.AudioContext || window.webkitAudioContext;
-    if (!AC) return;
-    if (!S.audioCtx) S.audioCtx = new AC();
-    if (S.audioCtx.state === 'suspended') S.audioCtx.resume();
+    if (AC) {
+      if (!S.audioCtx) S.audioCtx = new AC();
+      if (S.audioCtx.state === 'suspended') S.audioCtx.resume().catch(() => {});
+    }
+  } catch {}
+  try {
+    const el = document.getElementById('ttsPlayer');
+    if (el && !S.audioElUnlocked) {
+      el.src = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';
+      el.play().then(() => { el.pause(); S.audioElUnlocked = true; }).catch(() => {});
+    }
+  } catch {}
+  try {
+    if (window.speechSynthesis && !S.ttsUnlocked) {
+      const u = new SpeechSynthesisUtterance('');
+      u.volume = 0;
+      speechSynthesis.speak(u);
+      S.ttsUnlocked = true;
+    }
   } catch {}
 }
 
@@ -1904,7 +1921,7 @@ function stopCurrentAudio() {
     try { S.currentSource.stop(); } catch {}
     S.currentSource = null;
   }
-  if (S.currentAudioEl) { try { S.currentAudioEl.pause(); S.currentAudioEl.src = ''; } catch {} S.currentAudioEl = null; }
+  const el = document.getElementById('ttsPlayer'); if (el) { try { el.pause(); } catch {} }
   if (window.speechSynthesis) speechSynthesis.cancel();
 }
 
@@ -1934,7 +1951,7 @@ function stopVoiceInput(autoSend = false) {
   S.micActive = false;
   clearTimeout(S.micSilenceTimer);
   if (S.micRec) {
-    try { S.micRec.onend = null; S.micRec.stop(); } catch {}
+    try { S.micRec.onend = null; S.micRec.onerror = null; S.micRec.stop(); } catch {}
     S.micRec = null;
   }
   const btn = document.getElementById('micBtn');
@@ -1946,68 +1963,81 @@ function stopVoiceInput(autoSend = false) {
 }
 
 function startVoiceInput() {
-  unlockAudio();
+  // Tap again to stop & send immediately
   if (S.micActive) {
     stopVoiceInput(true);
     return;
   }
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if (!SR) return toast('Voice input not supported in this browser — use keyboard mic');
+  if (!SR) {
+    toast('Browser Speech API unavailable — tap text box & use Gboard mic');
+    document.getElementById('chatInput').focus();
+    return;
+  }
 
-  // Stop any playing audio first (Android Chrome kills SpeechRecognition if AudioContext is playing!)
+  // CRITICAL FOR ANDROID CHROME: Stop all audio & DO NOT open AudioContext before SpeechRecognition!
   stopCurrentAudio();
   S.micActive = true;
-  S.micFinalText = '';
   const inp = document.getElementById('chatInput');
   inp.value = '';
   const btn = document.getElementById('micBtn');
   btn.classList.add('on');
   document.getElementById('tile-ceo').classList.add('speaking');
-  document.getElementById('liveSubtitle').textContent = 'Listening... speak freely (tap Mic again to send)';
+  document.getElementById('liveSubtitle').textContent = 'Listening... bolo Arpit';
 
-  const launchRec = () => {
-    if (!S.micActive) return;
-    const rec = new SR();
-    S.micRec = rec;
-    rec.lang = 'en-IN';
-    rec.continuous = true;
-    rec.interimResults = true;
+  const rec = new SR();
+  S.micRec = rec;
+  rec.lang = 'en-IN';
+  rec.continuous = false;       // ONLY reliable mode on Android Chrome
+  rec.interimResults = true;
+  rec.maxAlternatives = 1;
 
-    rec.onresult = (e) => {
-      let interim = '';
-      for (let i = e.resultIndex; i < e.results.length; i++) {
-        const seg = e.results[i][0].transcript;
-        if (e.results[i].isFinal) S.micFinalText += (S.micFinalText ? ' ' : '') + seg.trim();
-        else interim += seg;
-      }
-      const combined = (S.micFinalText + (interim ? ' ' + interim : '')).trim();
-      inp.value = combined;
-      document.getElementById('liveSubtitle').textContent = combined ? `You: ${combined}` : 'Listening...';
-      clearTimeout(S.micSilenceTimer);
-      if (combined) {
-        S.micSilenceTimer = setTimeout(() => {
-          if (S.micActive && inp.value.trim()) stopVoiceInput(true);
-        }, 2600);
-      }
-    };
-
-    rec.onerror = (ev) => {
-      if (ev.error === 'not-allowed' || ev.error === 'service-not-allowed') {
-        stopVoiceInput(false);
-        toast('Mic permission denied — allow Microphone in Chrome settings');
-      }
-    };
-
-    rec.onend = () => {
-      // Auto-restart cleanly if Android Chrome stopped early while user hasn't finished
-      if (S.micActive) {
-        setTimeout(() => { if (S.micActive) launchRec(); }, 180);
-      }
-    };
-
-    try { rec.start(); } catch { stopVoiceInput(false); }
+  let heardAny = false;
+  rec.onresult = (e) => {
+    let transcript = '';
+    for (let i = 0; i < e.results.length; i++) {
+      transcript += e.results[i][0].transcript;
+    }
+    transcript = transcript.trim();
+    if (transcript) {
+      heardAny = true;
+      inp.value = transcript;
+      document.getElementById('liveSubtitle').textContent = `You: ${transcript}`;
+    }
   };
-  launchRec();
+
+  rec.onerror = (ev) => {
+    const code = ev.error || 'unknown';
+    stopVoiceInput(false);
+    if (code === 'not-allowed' || code === 'service-not-allowed') {
+      toast('Mic blocked — Chrome Site Settings me Microphone Allow karo');
+    } else if (code === 'no-speech') {
+      document.getElementById('liveSubtitle').textContent = 'No speech detected — tap Mic and speak clearly';
+    } else if (code !== 'aborted') {
+      toast(`Mic error (${code}) — use keyboard mic`);
+    }
+  };
+
+  rec.onend = () => {
+    const wasActive = S.micActive;
+    S.micActive = false;
+    S.micRec = null;
+    btn.classList.remove('on');
+    document.getElementById('tile-ceo').classList.remove('speaking');
+    const finalTxt = inp.value.trim();
+    if (wasActive && heardAny && finalTxt) {
+      sendBoardroom();
+    } else if (wasActive && !heardAny) {
+      document.getElementById('liveSubtitle').textContent = 'Mic ready — tap Mic and speak clearly';
+    }
+  };
+
+  try {
+    rec.start();
+  } catch (err) {
+    stopVoiceInput(false);
+    toast('Mic start failed: ' + (err.message || err));
+  }
 }
 
 function pcm24kToArrayBuffer(base64Pcm) {
@@ -2032,8 +2062,8 @@ function speakWithBrowserFallback(clean, who, formalMode) {
     const u = new SpeechSynthesisUtterance(clean);
     u.lang = 'hi-IN';
     const isFemale = who === 'aira' || who === 'agent4';
-    u.pitch = isFemale ? (formalMode ? 1.08 : 1.15) : 0.88;
-    u.rate = isFemale ? 1.03 : 1.02;
+    u.pitch = isFemale ? (formalMode ? 1.06 : 1.14) : 0.88;
+    u.rate = 1.02;
     const voices = speechSynthesis.getVoices() || [];
     const pick = voices.find((v) => /hi[-_]IN/i.test(v.lang)) || voices.find((v) => /en[-_]IN/i.test(v.lang));
     if (pick) u.voice = pick;
@@ -2062,58 +2092,64 @@ async function speakLine(text, who, formalMode = false) {
       : 'Speak in a sweet, warm, relaxed, friendly Indian Hinglish voice like a close right-hand partner (no intro, only speak the line): ';
   }
 
+  let geminiErr = '';
   if (S.gemini) {
     setSpeakingTile(who, true, 'VOICE...');
-    for (let attempt = 0; attempt < 2; attempt++) {
-      try {
-        const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent', {
-          method: 'POST',
-          headers: { 'x-goog-api-key': S.gemini, 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            contents: [{ parts: [{ text: styleCue + clean }] }],
-            generationConfig: {
-              responseModalities: ['AUDIO'],
-              speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName } } },
-            },
-          }),
-        });
-        if (r.ok) {
-          const data = await r.json();
-          const audioPart = (data.candidates?.[0]?.content?.parts || []).find((p) => p.inlineData?.data);
-          if (audioPart) {
-            const wavBuf = pcm24kToArrayBuffer(audioPart.inlineData.data);
-            // Try WebAudio first (with await resume!), then HTMLAudioElement fallback
+    try {
+      const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent', {
+        method: 'POST',
+        headers: { 'x-goog-api-key': S.gemini, 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: styleCue + clean }] }],
+          generationConfig: {
+            responseModalities: ['AUDIO'],
+            speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName } } },
+          },
+        }),
+      });
+      if (r.ok) {
+        const data = await r.json();
+        const audioPart = (data.candidates?.[0]?.content?.parts || []).find((p) => p.inlineData?.data);
+        if (audioPart) {
+          const wavBuf = pcm24kToArrayBuffer(audioPart.inlineData.data);
+          // Primary Android-safe playback: Pre-unlocked HTML5 <audio id="ttsPlayer">
+          const el = document.getElementById('ttsPlayer');
+          if (el) {
             try {
-              unlockAudio();
-              if (S.audioCtx && S.audioCtx.state === 'suspended') await S.audioCtx.resume();
-              if (S.audioCtx) {
-                const decoded = await S.audioCtx.decodeAudioData(wavBuf.slice(0));
-                const src = S.audioCtx.createBufferSource();
-                src.buffer = decoded;
-                src.connect(S.audioCtx.destination);
-                S.currentSource = src;
-                setSpeakingTile(who, true, 'SPEAKING');
-                src.onended = () => setSpeakingTile(who, false);
-                src.start(0);
-                return;
-              }
+              if (S.ttsBlobUrl) URL.revokeObjectURL(S.ttsBlobUrl);
+              S.ttsBlobUrl = URL.createObjectURL(new Blob([wavBuf], { type: 'audio/wav' }));
+              el.src = S.ttsBlobUrl;
+              el.onended = () => setSpeakingTile(who, false);
+              el.onerror = () => speakWithBrowserFallback(clean, who, formalMode);
+              setSpeakingTile(who, true, 'SPEAKING');
+              await el.play();
+              return;
             } catch {}
-            // HTML5 Audio fallback for Android WebView/Chrome
-            const blob = new Blob([wavBuf], { type: 'audio/wav' });
-            const url = URL.createObjectURL(blob);
-            const aud = new Audio(url);
-            S.currentAudioEl = aud;
-            setSpeakingTile(who, true, 'SPEAKING');
-            aud.onended = () => { URL.revokeObjectURL(url); setSpeakingTile(who, false); };
-            aud.onerror = () => { URL.revokeObjectURL(url); speakWithBrowserFallback(clean, who, formalMode); };
-            await aud.play();
-            return;
           }
+          // Secondary: WebAudio AudioContext
+          try {
+            if (S.audioCtx && S.audioCtx.state === 'suspended') await S.audioCtx.resume();
+            if (S.audioCtx) {
+              const decoded = await S.audioCtx.decodeAudioData(wavBuf.slice(0));
+              const src = S.audioCtx.createBufferSource();
+              src.buffer = decoded;
+              src.connect(S.audioCtx.destination);
+              S.currentSource = src;
+              setSpeakingTile(who, true, 'SPEAKING');
+              src.onended = () => setSpeakingTile(who, false);
+              src.start(0);
+              return;
+            }
+          } catch {}
         }
-      } catch {}
+      } else {
+        geminiErr = `HTTP ${r.status}`;
+      }
+    } catch (e) {
+      geminiErr = e.message || 'net';
     }
   }
-  // Guaranteed instant voice fallback (never silent!)
+  if (geminiErr) console.warn('[Boardroom TTS fallback]', geminiErr);
   speakWithBrowserFallback(clean, who, formalMode);
 }
 
