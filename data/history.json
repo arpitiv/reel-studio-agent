@@ -1,3 +1,47 @@
 {
-  "reels": []
+  "reels": [
+    {
+      "timestamp": "2026-12-12T14:58:16.151976+00:00",
+      "brand_id": "brand_1_suspense",
+      "title": "Meri Smartwatch Ne Meri Maut Record Kar Li!",
+      "hook": "WATCH DIKHAA RAHI THI MAIN RAAT KO MAR CHUKA THA!",
+      "caption": "Meri smartwatch ne raat ko meri death record kar li thi, jabki main zinda tha! Agar tumhari watch aisa kare, kya karoge? #suspense #mysterious #darkpsychology #hindi #story #twist #trending",
+      "tags": [
+        "shorts",
+        "story",
+        "viral",
+        "suspense",
+        "mystery",
+        "darkpsychology"
+      ],
+      "topic": "Real-World Viral Mystery / Tech Twist",
+      "summary": "Aarav discovers his fitness smartwatch registered his death pulse at 3 AM, exactly when he was fast asleep, leading to a terrifying physical clone revelation.",
+      "template": "unturned_suspense",
+      "recovery_mode": false,
+      "duration": 37.08,
+      "image_providers": [
+        "cloudflare_flux"
+      ],
+      "publish": {
+        "vault": {
+          "status": "ok",
+          "asset_id": 870534890,
+          "blob_sha": "0c36e5a0c3c7522d06414727dc6fea97b2132ae8",
+          "filename": "brand_1_suspense_20261212_1450_Meri_Smartwatch_Ne_Meri_Maut_Record.mp4",
+          "asset_api_url": "https://api.github.com/repos/arpitiv/reel-studio-agent/releases/assets/870534890",
+          "download_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/reels-vault/brand_1_suspense_20261212_1450_Meri_Smartwatch_Ne_Meri_Maut_Record.mp4",
+          "size_bytes": 13907822
+        },
+        "drive": {
+          "status": "skipped",
+          "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy."
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
+    }
+  ]
 }
