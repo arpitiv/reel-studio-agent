@@ -92,7 +92,14 @@ def call_gemini_json(prompt: str, model: str = "gemini-3.8-flash", fallback_mode
     raise RuntimeError(f"All Gemini models failed: {last_err}")
 
 
-def _pick_unused_blueprints(brand_id: str, history: dict, count: int = 3) -> list:
+def _pick_unused_blueprints(brand: dict, history: dict, count: int = 3) -> list:
+    """Only use curated story_bank blueprints if they still match the brand's CURRENT live niche."""
+    brand_id = brand["id"]
+    niche_low = (brand.get("niche") or "").lower()
+    if brand_id == "brand_1_suspense" and not any(k in niche_low for k in ("suspense", "thriller", "detective", "scam", "betrayal")):
+        return []
+    if brand_id == "brand_2_paradox" and not any(k in niche_low for k in ("money", "exam", "jee", "paradox", "business")):
+        return []
     bank = load_json(ROOT / "config/story_bank.json", {}).get("blueprints", {})
     pool = list(bank.get(brand_id) or [])
     if not pool:
@@ -128,7 +135,7 @@ def run_boardroom_council(brand: dict, config: dict, history: dict, insights: di
     mistakes = load_json(ROOT / "data/mistakes_notebook.json", {"lessons": []}).get("lessons", [])[-15:]
     recent_titles = [r.get("title", "") for r in history.get("reels", []) if r.get("brand_id") == brand["id"]][-30:]
 
-    blueprints = _pick_unused_blueprints(brand["id"], history, count=3)
+    blueprints = _pick_unused_blueprints(brand, history, count=3)
     queued = brand.get("custom_topic_queue") or []
     forced_topic = custom_topic.strip() or (queued[0] if queued else "")
 
@@ -148,7 +155,11 @@ INTERACTION TRIGGERS TO USE:
 MASTER TEAM PLAYBOOK (FROM STUDY ROUNDTABLES — FOLLOW STRICTLY):
 {json.dumps(playbook, ensure_ascii=False)}
 
-CURATED AIRTIGHT BLUEPRINTS (Kael MUST adapt 2 of these OR build equally logical real-world concepts):
+BRAND'S LIVE WEEKLY TOPICS & NICHE DIRECTIVE (FOLLOW THIS EXACT NICHE — IGNORE OLD NICHES):
+Niche: {brand.get('niche')}
+Weekly Topics: {json.dumps(brand.get('weekly_topics', []), ensure_ascii=False)}
+SITUATIONAL AUTONOMY RULE: If Soren's live YouTube/Google News/Reddit intel contains a hot breaking or viral real-world topic relevant to this niche, Kael & Soren MUST proactively pitch that timely topic!
+CURATED BLUEPRINTS (only use if non-empty and aligned with current niche):
 {json.dumps(blueprints, ensure_ascii=False)}
 
 SOREN'S LIVE INTEL (YouTube Trending + Benchmark Channels + Reddit + Google News):

@@ -1904,6 +1904,7 @@ function stopCurrentAudio() {
     try { S.currentSource.stop(); } catch {}
     S.currentSource = null;
   }
+  if (S.currentAudioEl) { try { S.currentAudioEl.pause(); S.currentAudioEl.src = ''; } catch {} S.currentAudioEl = null; }
   if (window.speechSynthesis) speechSynthesis.cancel();
 }
 
@@ -1916,6 +1917,7 @@ function toggleSpeaker() {
 }
 
 function endBoardroomCall() {
+  stopVoiceInput(false);
   stopCurrentAudio();
   if (S.camStream) toggleCamera();
   setSpeakingTile('', false);
@@ -1928,23 +1930,84 @@ function clearBoardroom() {
   document.getElementById('liveSubtitle').textContent = `AIRA: Meeting reset, ${t.founder_name}.`;
 }
 
+function stopVoiceInput(autoSend = false) {
+  S.micActive = false;
+  clearTimeout(S.micSilenceTimer);
+  if (S.micRec) {
+    try { S.micRec.onend = null; S.micRec.stop(); } catch {}
+    S.micRec = null;
+  }
+  const btn = document.getElementById('micBtn');
+  if (btn) btn.classList.remove('on');
+  const ceo = document.getElementById('tile-ceo');
+  if (ceo) ceo.classList.remove('speaking');
+  const txt = (document.getElementById('chatInput')?.value || '').trim();
+  if (autoSend && txt) sendBoardroom();
+}
+
 function startVoiceInput() {
   unlockAudio();
+  if (S.micActive) {
+    stopVoiceInput(true);
+    return;
+  }
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if (!SR) return toast('Voice input not supported in this browser');
-  const rec = new SR();
-  rec.lang = 'en-IN';
+  if (!SR) return toast('Voice input not supported in this browser — use keyboard mic');
+
+  // Stop any playing audio first (Android Chrome kills SpeechRecognition if AudioContext is playing!)
+  stopCurrentAudio();
+  S.micActive = true;
+  S.micFinalText = '';
+  const inp = document.getElementById('chatInput');
+  inp.value = '';
   const btn = document.getElementById('micBtn');
   btn.classList.add('on');
   document.getElementById('tile-ceo').classList.add('speaking');
-  document.getElementById('liveSubtitle').textContent = 'Listening...';
-  rec.onresult = (e) => {
-    document.getElementById('chatInput').value = e.results[0][0].transcript;
-    sendBoardroom();
+  document.getElementById('liveSubtitle').textContent = 'Listening... speak freely (tap Mic again to send)';
+
+  const launchRec = () => {
+    if (!S.micActive) return;
+    const rec = new SR();
+    S.micRec = rec;
+    rec.lang = 'en-IN';
+    rec.continuous = true;
+    rec.interimResults = true;
+
+    rec.onresult = (e) => {
+      let interim = '';
+      for (let i = e.resultIndex; i < e.results.length; i++) {
+        const seg = e.results[i][0].transcript;
+        if (e.results[i].isFinal) S.micFinalText += (S.micFinalText ? ' ' : '') + seg.trim();
+        else interim += seg;
+      }
+      const combined = (S.micFinalText + (interim ? ' ' + interim : '')).trim();
+      inp.value = combined;
+      document.getElementById('liveSubtitle').textContent = combined ? `You: ${combined}` : 'Listening...';
+      clearTimeout(S.micSilenceTimer);
+      if (combined) {
+        S.micSilenceTimer = setTimeout(() => {
+          if (S.micActive && inp.value.trim()) stopVoiceInput(true);
+        }, 2600);
+      }
+    };
+
+    rec.onerror = (ev) => {
+      if (ev.error === 'not-allowed' || ev.error === 'service-not-allowed') {
+        stopVoiceInput(false);
+        toast('Mic permission denied — allow Microphone in Chrome settings');
+      }
+    };
+
+    rec.onend = () => {
+      // Auto-restart cleanly if Android Chrome stopped early while user hasn't finished
+      if (S.micActive) {
+        setTimeout(() => { if (S.micActive) launchRec(); }, 180);
+      }
+    };
+
+    try { rec.start(); } catch { stopVoiceInput(false); }
   };
-  rec.onend = () => { btn.classList.remove('on'); document.getElementById('tile-ceo').classList.remove('speaking'); };
-  rec.onerror = () => { btn.classList.remove('on'); document.getElementById('tile-ceo').classList.remove('speaking'); };
-  rec.start();
+  launchRec();
 }
 
 function pcm24kToArrayBuffer(base64Pcm) {
@@ -1960,6 +2023,27 @@ function pcm24kToArrayBuffer(base64Pcm) {
   const out = new Uint8Array(buf, 44);
   for (let i = 0; i < pcmLen; i++) out[i] = bin.charCodeAt(i);
   return buf;
+}
+
+function speakWithBrowserFallback(clean, who, formalMode) {
+  if (!window.speechSynthesis) { setSpeakingTile(who, false); return; }
+  try {
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(clean);
+    u.lang = 'hi-IN';
+    const isFemale = who === 'aira' || who === 'agent4';
+    u.pitch = isFemale ? (formalMode ? 1.08 : 1.15) : 0.88;
+    u.rate = isFemale ? 1.03 : 1.02;
+    const voices = speechSynthesis.getVoices() || [];
+    const pick = voices.find((v) => /hi[-_]IN/i.test(v.lang)) || voices.find((v) => /en[-_]IN/i.test(v.lang));
+    if (pick) u.voice = pick;
+    setSpeakingTile(who, true, 'SPEAKING');
+    u.onend = () => setSpeakingTile(who, false);
+    u.onerror = () => setSpeakingTile(who, false);
+    speechSynthesis.speak(u);
+  } catch {
+    setSpeakingTile(who, false);
+  }
 }
 
 async function speakLine(text, who, formalMode = false) {
@@ -1998,25 +2082,39 @@ async function speakLine(text, who, formalMode = false) {
           const audioPart = (data.candidates?.[0]?.content?.parts || []).find((p) => p.inlineData?.data);
           if (audioPart) {
             const wavBuf = pcm24kToArrayBuffer(audioPart.inlineData.data);
-            unlockAudio();
-            if (S.audioCtx) {
-              const decoded = await S.audioCtx.decodeAudioData(wavBuf);
-              const src = S.audioCtx.createBufferSource();
-              src.buffer = decoded;
-              src.connect(S.audioCtx.destination);
-              S.currentSource = src;
-              setSpeakingTile(who, true, 'SPEAKING');
-              src.onended = () => setSpeakingTile(who, false);
-              src.start(0);
-              return;
-            }
+            // Try WebAudio first (with await resume!), then HTMLAudioElement fallback
+            try {
+              unlockAudio();
+              if (S.audioCtx && S.audioCtx.state === 'suspended') await S.audioCtx.resume();
+              if (S.audioCtx) {
+                const decoded = await S.audioCtx.decodeAudioData(wavBuf.slice(0));
+                const src = S.audioCtx.createBufferSource();
+                src.buffer = decoded;
+                src.connect(S.audioCtx.destination);
+                S.currentSource = src;
+                setSpeakingTile(who, true, 'SPEAKING');
+                src.onended = () => setSpeakingTile(who, false);
+                src.start(0);
+                return;
+              }
+            } catch {}
+            // HTML5 Audio fallback for Android WebView/Chrome
+            const blob = new Blob([wavBuf], { type: 'audio/wav' });
+            const url = URL.createObjectURL(blob);
+            const aud = new Audio(url);
+            S.currentAudioEl = aud;
+            setSpeakingTile(who, true, 'SPEAKING');
+            aud.onended = () => { URL.revokeObjectURL(url); setSpeakingTile(who, false); };
+            aud.onerror = () => { URL.revokeObjectURL(url); speakWithBrowserFallback(clean, who, formalMode); };
+            await aud.play();
+            return;
           }
         }
       } catch {}
     }
   }
-  setSpeakingTile(who, false);
-  toast('Voice busy — read reply in Transcript');
+  // Guaranteed instant voice fallback (never silent!)
+  speakWithBrowserFallback(clean, who, formalMode);
 }
 
 async function callBoardroomGemini(prompt) {
@@ -2077,7 +2175,7 @@ async function sendBoardroom() {
   const prompt = `${roleDesc}
 LIVE STUDIO DATA: ${JSON.stringify(ctx)}
 FOUNDER SAID: ${q}
-If the founder orders a config change (enable/pause brand, toggle study_mode, queue topic), append <config_patch>{"brand_id":"...","patch":{...}}</config_patch> (omit brand_id for global patch). Keep spoken text short & natural (no bullet lists or markdown stars).`;
+FULL EXECUTIVE ACCESS: Whenever the founder orders ANY studio or brand change — including changing a brand's niche/topics (e.g. pivoting Brand 1 to Tech/Defence/Survival/History/Hidden-Codes Explainers), updating art_style, character_bible (use object/scene focus with NO character face if explainer!), weekly_topics (generate 7 crisp rotating topics!), custom_topic_queue, enabling/pausing a brand, toggling study_mode, or adding benchmark_channels — you MUST append a complete, ready-to-apply <config_patch>{"brand_id":"brand_1_suspense","patch":{"niche":"...","art_style":"...","character_bible":"...","weekly_topics":[...],"custom_topic_queue":[...]}}</config_patch> (omit brand_id for global patches like {"patch":{"study_mode":true,"benchmark_channels":[...]}}). Keep spoken text short & natural (no bullet lists or markdown stars).`;
 
   try {
     const reply = await callBoardroomGemini(prompt);
