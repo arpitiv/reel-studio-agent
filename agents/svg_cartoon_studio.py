@@ -877,7 +877,7 @@ def render_svg_cartoon_video(
     chrome = subprocess.Popen(
         [
             chrome_bin, "--headless=new", "--no-sandbox", "--disable-gpu",
-            "--disable-dev-shm-usage", f"--remote-debugging-port={port}",
+            "--disable-dev-shm-usage", "--no-first-run", "--no-default-browser-check", "--remote-debugging-address=127.0.0.1", f"--remote-debugging-port={port}", f"--user-data-dir={work_dir.resolve()}/chrome_cdp_profile",
             f"--window-size={W},{H}", f"file://{html_path.resolve()}",
         ],
         stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
