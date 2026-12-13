@@ -63,22 +63,22 @@
       "content_mode": "serialized_drama",
       "narrator_mode": "duo",
       "ai_label": true,
-      "art_style": "Cinematic 35mm realistic Indian college romance and family drama film still, warm golden-hour and moody twilight lighting, shallow depth of field, cohesive live-action cinematography",
-      "niche": "Funny & Cute Indian College Romance, Flirting Banter & Serialized Book-Style Episodes (Kabir & Meera 2D Animated Duo)",
-      "character_bible": "Kabir (speaker_a, handsome 22-year-old Indian college guy, messy dark hair, light stubble, dark shirt/hoodie — witty, charming, protective) and Meera (speaker_b, graceful 21-year-old Indian college girl, long wavy dark hair, deep burgundy kurta — sharp, expressive, soft-hearted). ALWAYS use the names Kabir and Meera.",
+      "art_style": "Cinematic 35mm film still, warm golden-hour Indian campus lighting, Kodak Vision3 color grading, natural soft film grain, shallow depth of field, photorealistic textures, contemporary Indian indie cinema aesthetic",
+      "niche": "Original Indian campus romantic comedy serialized fiction, witty university canteen banter, relatable exam-season drama, and sweet enemies-to-lovers story arcs",
+      "character_bible": "Kabir: 21-year-old Indian engineering student, tousled dark wavy hair, warm mischievous brown eyes, light facial stubble, wearing an oversized casual flannel shirt over a graphic tee. Meera: 20-year-old Indian literature student, shoulder-length wavy black hai",
       "book_theme": "Chetan Bhagat / Indian college rom-com vibe — Kabir & Meera cute flirting, witty canteen banter, exam tension & serialized love story episodes",
       "voices": {
         "speaker_a": "hi-IN-MadhurNeural",
         "speaker_b": "hi-IN-SwaraNeural"
       },
       "weekly_topics": [
-        "Canteen Chai Flirting & First-Day Seat Fight (Kabir & Meera Ep Series)",
-        "Library Note Passing & Professor Caught Us Moment (Funny Romance)",
-        "Rainy Umbrella Share & Unspoken Crush Confession (College Rom-Com)",
-        "Strict Parents vs Secret College Coffee Date (2 States Vibe)",
-        "Exam Hall Cheat-Sheet Rescue & Cute Teasing (Funny College Drama)",
-        "Hostel Midnight Phone Call & Jealousy Twist (Serialized Romance)",
-        "College Fest Dance Partner Bet & Cliffhanger (Episode Series)"
+        "Episode 1: The Library Desk Claim — Stolen highlighters, whispered taunts, and territory wars during finals week",
+        "Episode 2: Canteen Cutting Chai Treaty — Splitting the last samosa, witty insults, and an accidental lingering glance",
+        "Episode 3: The 2 AM Group Assignment — Hostel terrace breeze, laptop screen glow, and sleepy heart-to-heart confessions",
+        "Episode 4: Annual College Fest Rivalry — Competing debate rounds, green room banter, and unexpected eye contact backstag",
+        "Episode 5: Monsoon Downpour Under the Shed — Stuck waiting out Delhi rain, shared earphones, and old Hindi music",
+        "Episode 6: The Handwritten Exam Note — Secret margin doodles, syllabus panic, and an unspoken crush revealed",
+        "Episode 7: Semester Break Farewell — Train station platform silence, unsaid words, and the promise to text first"
       ],
       "competitor_yt_channels": [],
       "custom_topic_queue": [],
@@ -91,7 +91,7 @@
         "facebook": false,
         "youtube": true
       },
-      "_synced_theme_sig": "Chetan Bhagat style (2 States & Half Girlfriend vibe) — Indian college romance, North-South family clash & emotional full-episode drama||Famous Indian Novel-Inspired Original Full-Episode Romance & Family Drama Series (100% Copyright-Safe Original Cast & Plot)"
+      "_synced_theme_sig": "Chetan Bhagat / Indian college rom-com vibe — Kabir & Meera cute flirting, witty canteen banter, exam tension & serialized love story episodes||Original Indian campus romantic comedy serialized fiction, witty university canteen banter, relatable exam-season drama, and sweet enemies-to-lovers story arcs"
     },
     {
       "id": "brand_2_whatif",

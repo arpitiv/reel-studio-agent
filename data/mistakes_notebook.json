@@ -53,6 +53,12 @@
       "agent": "Kael",
       "brand_id": "brand_3_thriller",
       "lesson": "Script scored 7/10 on 'Watchtower 11: Rule Number 3': The script suffers from a critical character name drift where the narration refers to Kabir while visual prompts specify Sameer, threatening prompt consistency."
+    },
+    {
+      "timestamp": "2026-12-13T15:49",
+      "agent": "AIRA-SELF-HEAL",
+      "brand_id": "brand_1_suspense",
+      "lesson": "Rebuilt the truncated character bible with complete FLUX-optimized realistic attributes and streamlined cinematic 35mm prompt tokens for stable 4-step generation."
     }
   ]
 }

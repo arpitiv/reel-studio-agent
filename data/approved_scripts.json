@@ -87,6 +87,21 @@
         "rewatch": 8
       },
       "aira_verdict": "Pitch 1 delivers an airtight 0-2s survival hook with grounded physical clues (muddy boot tread, radio battery log) and sets up a hyper-engaging 50/50 decision cliffhanger perfectly structured for Season 1 Episode 1 audience retention."
+    },
+    {
+      "timestamp": "2026-12-13T15:44",
+      "brand_id": "brand_1_suspense",
+      "title": "Desk No. 4 Ka Rule",
+      "beats_count": 14,
+      "overall_score": 8,
+      "scores": {
+        "hook": 8,
+        "logic": 9,
+        "pacing_visual": 8,
+        "interaction": 9,
+        "rewatch": 8
+      },
+      "aira_verdict": "P1 perfectly executes the prompt's Episode 1 directive with visceral library tension, realistic tactile props (highlighter roll, notebook doodle), and an organic enemies-to-lovers cliffhanger leading directly into Episode 2."
     }
   ]
 }
