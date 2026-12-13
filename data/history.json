@@ -138,6 +138,58 @@
         "likes": null,
         "comments": null
       }
+    },
+    {
+      "timestamp": "2026-12-13T11:18:13.543492+00:00",
+      "brand_id": "brand_1_suspense",
+      "blueprint_id": "original",
+      "title": "Campus Ka Jhootha Rishta: Ep 1 - Ek Aisa Agreement",
+      "hook": "FEES COUNTER KA KHOOFNAK AGREEMENT",
+      "caption": "Chaar lakh ki fees ke badle azaadi ka sauda! Agar tum Kabir ki jagah hote, toh kya self-respect bachakar degree chhod dete ya contract par sign karte? Comment mein sach batao! #CampusStories #BTechDiaries #CollegeDrama #TwistStory #SuspenseHindi #CampusKaJhoothaRishta",
+      "tags": [
+        "shorts",
+        "hindi",
+        "story",
+        "suspense",
+        "collegelife",
+        "romance",
+        "drama",
+        "india"
+      ],
+      "topic": "Campus Ka Jhootha Rishta: Ep 1 - Ek Aisa Agreement",
+      "summary": "Jab Kabir ki fees counter par Aishwarya ne chaar lakh bhare, Kabir ko laga ye dosti hai, par uske peeche ek khatarnak fake engagement contract tha.",
+      "template": "unturned_suspense",
+      "recovery_mode": false,
+      "duration": 47.43,
+      "beats_count": 14,
+      "quality_score": 9,
+      "visual_score": 9,
+      "visual_fixes": 0,
+      "aira_verdict": "P1 perfectly channels the aspirational collegiate emotional tension of modern Indian youth drama with an airtight fake-relationship contract dilemma that guarantees explosive moral debate and rewatch retention.",
+      "image_providers": [
+        "clip_bank"
+      ],
+      "tts_engine": "gemini",
+      "publish": {
+        "vault": {
+          "status": "ok",
+          "asset_id": 874290342,
+          "blob_sha": "2be49f1a3a54f19d722c367a5fce55154b476111",
+          "filename": "brand_1_suspense_20261213_1108_Campus_Ka_Jhootha_Rishta_Ep_1_-_Ek_A.mp4",
+          "asset_api_url": "https://api.github.com/repos/arpitiv/reel-studio-agent/releases/assets/874290342",
+          "download_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/reels-vault/brand_1_suspense_20261213_1108_Campus_Ka_Jhootha_Rishta_Ep_1_-_Ek_A.mp4",
+          "size_bytes": 22936767
+        },
+        "drive": {
+          "status": "skipped",
+          "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy."
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
     }
   ]
 }
