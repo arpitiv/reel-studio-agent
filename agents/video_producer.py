@@ -163,10 +163,10 @@ def generate_image_with_fallback(
     Put locked art_style FIRST (FLUX weights opening tokens most), and retry locked_provider
     up to 3 times so we NEVER mix two different image models in the same reel.
     """
-    style_head = (art_style or "2D flat-vector Indian comic book illustration, bold dark ink outlines, cel-shaded dramatic lighting").strip()
-    clean_body = sanitize_image_prompt(prompt)
-    frame_hint = "Square 1:1 graphic novel comic panel." if aspect == "1:1" else "Vertical 9:16 frame."
-    clean_prompt = f"{style_head}. {frame_hint} {clean_body}. Clean artwork, sharp composition, zero letters, zero speech bubbles, zero watermark."
+    style_head = (art_style or "2D graphic novel comic panel, bold ink outlines, cinematic lighting").strip()[:140]
+    clean_body = sanitize_image_prompt(prompt)[:220]
+    frame_hint = "Square 1:1 comic panel" if aspect == "1:1" else "Vertical 9:16 frame"
+    clean_prompt = f"{clean_body}. {style_head}, {frame_hint}, zero text, no words, no watermark."
 
     # Normalize provider list so cloudflare expands cleanly without silently switching mid-reel
     expanded = []
@@ -192,7 +192,7 @@ def generate_image_with_fallback(
         for attempt in range(2):
             if attempt > 0:
                 time.sleep(2.0)
-            if _call_single_image_provider(provider, clean_prompt, out_path, seed + attempt * 17):
+            if _call_single_image_provider(provider, clean_prompt, out_path, seed + attempt * 17, aspect=aspect):
                 time.sleep(1.2)
                 return provider
 
@@ -589,7 +589,7 @@ def synthesize_full_script_gemini_tts(beats: list, work_dir: Path, brand: dict):
                             break
             if ok:
                 break
-            print(f"[LYRA 1-CALL TTS] HTTP {r.status_code}, retry {attempt + 1}...")
+            print(f"[LYRA 1-CALL TTS] HTTP {r.status_code}: {r.text[:180]} (retry {attempt + 1})")
             time.sleep(2.5)
         except Exception as exc:
             print(f"[LYRA 1-CALL TTS WARN] {exc}")
@@ -747,14 +747,15 @@ def render_reel(brand: dict, config: dict, plan: dict, work_dir: Path, out_mp4: 
             locked_provider = ""
             beat_bg_paths = []
             providers_used = []
-            char_bible = str(brand.get("character_bible") or "").strip()
-            print(f"[SOREN v6.1] Generating {len(beats)} native 1:1 Square Comic-Cinema panels...")
+            is_serialized_cast = str(brand.get("content_mode") or "") == "serialized_drama"
+            char_bible = str(brand.get("character_bible") or "").strip() if is_serialized_cast else ""
+            print(f"[SOREN v6.2.1] Generating {len(beats)} native 1:1 Square Comic-Cinema story panels...")
             for i, b in enumerate(beats):
                 bg_p = work_dir / f"beat_bg_{i}.png"
                 prev_p = beat_bg_paths[-1] if beat_bg_paths else None
-                raw_scene = sanitize_image_prompt(b.get("image_prompt") or b.get("visual_prompt") or plan.get("topic") or brand.get("name", ""))
-                char_hint = f"Consistent character design: {char_bible}. " if char_bible else ""
-                full_bg_prompt = f"{char_hint}Expressive 2D graphic-novel comic panel with characters naturally integrated into the scene, bold clean ink outlines, dramatic cinema lighting, strictly NO text, NO speech bubbles, NO captions: {raw_scene}"
+                raw_scene = sanitize_image_prompt(b.get("image_prompt") or b.get("visual_prompt") or b.get("caption_line") or plan.get("topic") or brand.get("name", ""))
+                # Put the ACTUAL STORY SCENE first so FLUX draws the whiteboard/receipt/bank/action, not a static portrait!
+                full_bg_prompt = f"{raw_scene}" + (f" (Characters: {char_bible[:95]})" if char_bible else "")
                 prov = generate_image_with_fallback(
                     full_bg_prompt,
                     bg_p,
@@ -769,6 +770,21 @@ def render_reel(brand: dict, config: dict, plan: dict, work_dir: Path, out_mp4: 
                     locked_provider = prov
                 providers_used.append(prov)
                 beat_bg_paths.append(bg_p if (bg_p.exists() and prov != "fallback_solid") else None)
+
+            # ZERO-BLANK GUARANTEE: retry any failed early beat once with a clean safe prompt, then backfill from nearest valid panel
+            for i in range(len(beat_bg_paths)):
+                if beat_bg_paths[i] is None:
+                    bg_p = work_dir / f"beat_bg_{i}.png"
+                    simple_scene = sanitize_image_prompt(beats[i].get("caption_line") or plan.get("topic") or "dramatic cinematic scene")[:140]
+                    prov_r = generate_image_with_fallback(simple_scene, bg_p, fallback_order, base_seed + 500 + i, art_style=art_style, aspect="1:1")
+                    if bg_p.exists() and prov_r != "fallback_solid":
+                        beat_bg_paths[i] = bg_p
+            valid_indices = [idx for idx, p in enumerate(beat_bg_paths) if p is not None]
+            if valid_indices:
+                for i in range(len(beat_bg_paths)):
+                    if beat_bg_paths[i] is None:
+                        nearest = min(valid_indices, key=lambda v: abs(v - i))
+                        beat_bg_paths[i] = beat_bg_paths[nearest]
 
             # Normalize beats cleanly for v5.0 motion_drama_engine
             norm_beats = []
