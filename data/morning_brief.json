@@ -1,0 +1,446 @@
+{
+  "date_ist": "2026-12-14",
+  "generated_at": "2026-12-14T04:01:54.988880+05:30",
+  "brands": {
+    "brand_1_suspense": {
+      "brand_id": "brand_1_suspense",
+      "brand_name": "Kahaani & Books IN",
+      "leads_scanned": 3,
+      "seo_keywords": [
+        "college love story movie",
+        "college love story",
+        "college love story movie hindi",
+        "college love story drama",
+        "college love story chinese drama",
+        "college love story with romance",
+        "hostel storytime",
+        "hostel feelings",
+        "hostel diary",
+        "indian college story"
+      ],
+      "top3": [
+        {
+          "rank": 1,
+          "topic": "Delhi Weather vs Kabir's Secret Hostel Diary Leak",
+          "hook": "Delhi temperature is 45 degrees, par Kabir ke dil ka temperature sirf Meera ke ek text pe freeze kyun ho gaya?",
+          "twist": "Meera doesn't just read his secret hostel diary; she reads out loud that he planned to fail exams just to sit next to her!",
+          "choice_a": "Expose",
+          "choice_b": "Forgive",
+          "seo_tags": [
+            "hostel diary",
+            "hostel feelings",
+            "indian college story"
+          ],
+          "source_note": "google_trends_IN: delhi temperature",
+          "predicted_score": 9.6
+        },
+        {
+          "rank": 2,
+          "topic": "Mumbai Airport Escape & Canteen Seat Fight",
+          "hook": "Mumbai airport pe flight miss hui toh chala, par Kabir ne Meera ka last bench seat kaise hijack kiya?",
+          "twist": "The flight ticket wasn't to Mumbai—it was a fake boarding pass Kabir made just to test if Meera would chase him out of college!",
+          "choice_a": "Runaway",
+          "choice_b": "Slap",
+          "seo_tags": [
+            "college love story",
+            "college love story drama",
+            "indian college story"
+          ],
+          "source_note": "google_trends_IN: mumbai airport",
+          "predicted_score": 9.3
+        },
+        {
+          "rank": 3,
+          "topic": "Fever Temperature Check Gone Wrong in Library",
+          "hook": "104 degree fever mein library ke andar Kabir ne Meera ka haath pakad ke aisi kya baat bol di?",
+          "twist": "The strict librarian didn't catch them for talking—she caught Kabir because his fake medical certificate had Meera's signature on it!",
+          "choice_a": "Bribe",
+          "choice_b": "Confess",
+          "seo_tags": [
+            "college love story movie",
+            "hostel storytime",
+            "indian college story"
+          ],
+          "source_note": "google_trends_IN: temperature",
+          "predicted_score": 9.1
+        }
+      ]
+    },
+    "brand_2_whatif": {
+      "brand_id": "brand_2_whatif",
+      "brand_name": "Kya Hota Agar IN",
+      "leads_scanned": 7,
+      "seo_keywords": [
+        "kya hota agar tum laut ke aa jate",
+        "kya hota agar yah gana papa ke liye hota",
+        "kya hota agar yah gana man ke liye hota",
+        "kya hota agar",
+        "kya hota agar ye gana papa ke liye hota",
+        "kya hota agar yah gana papa ke liye hota song"
+      ],
+      "top3": [
+        {
+          "rank": 1,
+          "topic": "Kya Hota Agar India Mein Cockroach Milk Chai Bikti?",
+          "hook": "Socho agar subah ki chai gay ke doodh se nahi balki cockroach ke doodh se bane toh kya hoga?",
+          "twist": "Scientific research kehti hai iska ek glass saalon ki energy dega, par ise peene ke baad tum cockroach ki tarah hi daudne lagoge!",
+          "choice_a": "Peete",
+          "choice_b": "Ulti",
+          "seo_tags": [
+            "kya hota agar",
+            "kya hota agar yah gana papa ke liye hota",
+            "kya hota agar yah gana man ke liye hota"
+          ],
+          "source_note": "google_news: Cockroaches’ milk wins this year’s Ig Nobel Chemistry prize",
+          "predicted_score": 9.8
+        },
+        {
+          "rank": 2,
+          "topic": "Kya Hota Agar Gujarat Mein Dinosaur Mil Jata?",
+          "hook": "Agar aaj subah Gujarat ke expressway par 50 feet lamba dinosaur nikal aaye toh toll tax kaun dega?",
+          "twist": "Dinosaur ne traffic jam nahi kiya, balki usne local tapri par aakar cutting chai mang li!",
+          "choice_a": "Dosti",
+          "choice_b": "Bhagte",
+          "seo_tags": [
+            "kya hota agar",
+            "kya hota agar tum laut ke aa jate",
+            "kya hota agar yah gana papa ke liye hota song"
+          ],
+          "source_note": "google_news: Gigantic prehistoric snake discovered in India",
+          "predicted_score": 9.5
+        },
+        {
+          "rank": 3,
+          "topic": "Kya Hota Agar Mumbai Airport Par Space Ship Utrata?",
+          "hook": "Agar Mumbai airport par plane ki jagah ek alien mothership land ho jaye, toh cab wala kitna extra surge charge lega?",
+          "twist": "Aliens ne passport nahi manga, unhone bas Local train ki ticket maang li Mumbai darshan ke liye!",
+          "choice_a": "Welcome",
+          "choice_b": "Ban",
+          "seo_tags": [
+            "kya hota agar",
+            "kya hota agar ye gana papa ke liye hota",
+            "kya hota agar yah gana papa ke liye hota"
+          ],
+          "source_note": "google_trends_IN: mumbai airport",
+          "predicted_score": 9.2
+        }
+      ]
+    },
+    "brand_3_thriller": {
+      "brand_id": "brand_3_thriller",
+      "brand_name": "Aage Kya Hoga IN",
+      "leads_scanned": 7,
+      "seo_keywords": [
+        "horror story hindi",
+        "horror story hindi movie",
+        "horror story hindi urdu",
+        "horror story hindi podcast",
+        "horror story hindi animated",
+        "horror story hindi movie with english subtitles",
+        "scary night shift rules",
+        "horror night shift rules",
+        "creepy night shift rules",
+        "scary night shift job rules"
+      ],
+      "top3": [
+        {
+          "rank": 1,
+          "topic": "Last Metro Coach at 11:58 PM: Door Won't Open",
+          "hook": "11:58 PM, Mumbai local train ke doors automatic lock ho gaye, aur bahar platform par sirf saaye khade hain!",
+          "twist": "Announcements mein jo aawaz aa rahi hai, woh kisi aur ki nahi, khud driver ki hai jo pichle saal track par mar chuka tha.",
+          "choice_a": "Chain",
+          "choice_b": "Driver",
+          "seo_tags": [
+            "horror story hindi",
+            "horror story hindi podcast",
+            "scary night shift rules",
+            "horror night shift rules"
+          ],
+          "source_note": "mumbai airport & local transit eerie night trends",
+          "predicted_score": 9.8
+        },
+        {
+          "rank": 2,
+          "topic": "Hostel Room 404: The Knock That Repeats 3 Times",
+          "hook": "Raat ke 3 baj rahe hain, aur hostel ke band darwaze par teeno knocks ek exact dead-man rhythm mein aa rahe hain!",
+          "twist": "Jab peep-hole se dekha toh koi nahi tha, par phone ki flashlight mein wahi purana missing attendance register zameen par mila.",
+          "choice_a": "Open",
+          "choice_b": "Ignore",
+          "seo_tags": [
+            "horror story hindi animated",
+            "creepy night shift rules",
+            "scary night shift job rules",
+            "horror story hindi urdu"
+          ],
+          "source_note": "Gujarat Morbi haunted well mystery trend",
+          "predicted_score": 9.5
+        },
+        {
+          "rank": 3,
+          "topic": "Forest Watchtower 11: 3 Rules for the Night Shift",
+          "hook": "Forest watchtower ki duty ka rule 1: Agar 2 AM ke baad radio par koi roye, toh kabhi jawab mat dena!",
+          "twist": "Radio par rone wali aawaz kisi aur ki nahi, balki watchtower ke pichle guard ki hai jo kal raat hi disappear hua tha.",
+          "choice_a": "Talk",
+          "choice_b": "Mute",
+          "seo_tags": [
+            "horror story hindi movie",
+            "horror story hindi podcast",
+            "scary night shift rules",
+            "horror story hindi"
+          ],
+          "source_note": "Google News mystery blast & forest eerie atmosphere",
+          "predicted_score": 9.3
+        }
+      ]
+    },
+    "brand_4_paisa": {
+      "brand_id": "brand_4_paisa",
+      "brand_name": "Paisa & Dimag IN",
+      "leads_scanned": 7,
+      "seo_keywords": [
+        "upi scam in india",
+        "credit card trap hindi"
+      ],
+      "top3": [
+        {
+          "rank": 1,
+          "topic": "₹500 Ke UPI Se Pura Bank Account Freeze Kaise Hua?",
+          "hook": "Ek ₹500 ki chai ki payment ne Amit ka ₹4 lakh ka bank account instant freeze karwa diya!",
+          "twist": "Scammer ne chori ka paisa Amit ke QR pe bheja tha, aur cyber police ki chain-freeze algorithm ne bina notice ke uska pura account lock kar diya.",
+          "choice_a": "Police",
+          "choice_b": "Bank",
+          "seo_tags": [
+            "upi scam in india",
+            "bank account freeze rule",
+            "upi fraud hindi"
+          ],
+          "source_note": "Google News lead: Can police, banks freeze your whole account over disputed transfer? Here is the law",
+          "predicted_score": 9.6
+        },
+        {
+          "rank": 2,
+          "topic": "Credit Card Minimum Due Trap: ₹50k Ban Gaya ₹1.8 Lakh!",
+          "hook": "Agar aap credit card ka 'Minimum Amount Due' bharte ho, toh aap bank ke legal bandhak ban chuke ho!",
+          "twist": "Minimum due bharne par interest free period khatam ho jata hai aur purane balance plus nayi shopping dono par day-one se 42% annualized interest lagta hai.",
+          "choice_a": "Full",
+          "choice_b": "Minimum",
+          "seo_tags": [
+            "credit card trap hindi",
+            "credit card minimum due trap",
+            "credit card interest math"
+          ],
+          "source_note": "Theme: Credit Card Minimum Due Trap: 36% Interest Math + RBI consumer liability updates",
+          "predicted_score": 9.3
+        },
+        {
+          "rank": 3,
+          "topic": "Fake UPI QR Code: 40 Seconds Me Account Khali Kaise?",
+          "hook": "Dukandar ke QR ke upar chipka ek transparent sticker Amit ke account se ₹85,000 ura le gaya!",
+          "twist": "Yeh normal payment QR nahi balki masked UPI Auto-Pay Mandate tha—ek baar scan aur PIN daalte hi har mahine chupke se paise debit hote rahe.",
+          "choice_a": "Mandate",
+          "choice_b": "Refund",
+          "seo_tags": [
+            "upi scam in india",
+            "fake upi qr code scam",
+            "online fraud rbi rules"
+          ],
+          "source_note": "Google News: Lost money to online fraud? RBI's new rule + Weekly theme: Fake UPI QR Code",
+          "predicted_score": 9.1
+        }
+      ]
+    },
+    "brand_5_cinedecode": {
+      "brand_id": "brand_5_cinedecode",
+      "brand_name": "CineDecode 2D (Movies & Series)",
+      "leads_scanned": 7,
+      "seo_keywords": [
+        "movie story explained hindi",
+        "platform movie ending explained hindi",
+        "prisoners movie ending explained hindi",
+        "hereditary movie ending explained hindi",
+        "obsession movie ending explained hindi",
+        "salute movie ending explained hindi",
+        "from web series hidden details",
+        "octopus web series hidden details",
+        "muthassi web series hidden details"
+      ],
+      "top3": [
+        {
+          "rank": 1,
+          "topic": "Prisoners Movie Ending Explained & 2D Map",
+          "hook": "Wait, did Keller actually survive in the whistle ending?!",
+          "twist": "The 2D blueprint proves Loki heard the whistle, but walked away on purpose!",
+          "choice_a": "Alive",
+          "choice_b": "Dead",
+          "seo_tags": [
+            "prisoners movie ending explained hindi",
+            "movie story explained hindi",
+            "25 Bollywood Mystery Movies To Binge Watch ASAP!"
+          ],
+          "source_note": "Filmfare Mystery Movies List & SEO Keyword",
+          "predicted_score": 9.6
+        },
+        {
+          "rank": 2,
+          "topic": "Hereditary Movie Ending Explained in 2D",
+          "hook": "That final treehouse scene was NOT a cult accident... it was planned from minute one!",
+          "twist": "The mini dollhouse showed Peter's exact death 45 minutes before it happened!",
+          "choice_a": "Paimon",
+          "choice_b": "Chance",
+          "seo_tags": [
+            "hereditary movie ending explained hindi",
+            "movie story explained hindi",
+            "23 Indian Crime Thriller Web Series That Will Keep You Hooked"
+          ],
+          "source_note": "Filmfare Crime Thrillers List & SEO Keyword",
+          "predicted_score": 9.3
+        },
+        {
+          "rank": 3,
+          "topic": "Platform Movie Ending Explained 2D Breakdown",
+          "hook": "Why did the little girl at the end of Platform make zero logical sense?",
+          "twist": "She was never real—she was just the main character's hallucination of hope!",
+          "choice_a": "Real",
+          "choice_b": "Ghost",
+          "seo_tags": [
+            "platform movie ending explained hindi",
+            "movie story explained hindi",
+            "Friday OTT releases this week"
+          ],
+          "source_note": "Google News OTT Releases & SEO Keyword",
+          "predicted_score": 9.1
+        }
+      ]
+    },
+    "brand_6_world_en": {
+      "brand_id": "brand_6_world_en",
+      "brand_name": "How The World Works EN",
+      "leads_scanned": 7,
+      "seo_keywords": [
+        "how skyscrapers work",
+        "how do skyscrapers work",
+        "how skyscraper crane work",
+        "how liquid dampers in skyscrapers work",
+        "how skyscrapers withstand wind",
+        "how does a skyscraper work",
+        "engineering marvels shorts",
+        "how planes fly explained",
+        "how airplanes fly explained",
+        "how airplanes fly explained simply"
+      ],
+      "top3": [
+        {
+          "rank": 1,
+          "topic": "Why Skyscrapers Don't Snap in Half During Earthquakes",
+          "hook": "What happens to your bones at the 80th floor when a magnitude 8 earthquake hits?",
+          "twist": "It's not rigid steel keeping you alive, but a 500-ton swinging pendulum floating right above your head!",
+          "choice_a": "Pendulum",
+          "choice_b": "Flexibility",
+          "seo_tags": [
+            "how skyscrapers work",
+            "how liquid dampers in skyscrapers work",
+            "how skyscrapers withstand wind"
+          ],
+          "source_note": "Google Trends & High-Search SEO Keyword Synergy",
+          "predicted_score": 9.7
+        },
+        {
+          "rank": 2,
+          "topic": "The Insane Engineering Behind the World's Highest Tunnel",
+          "hook": "How do you carve a 14-kilometer hole through frozen rock at 11,500 feet without burying the entire crew alive?",
+          "twist": "They are freezing the mountain walls with liquid nitrogen as they drill to stop the earth from swallowing them!",
+          "choice_a": "Freeze",
+          "choice_b": "Blast",
+          "seo_tags": [
+            "engineering marvels shorts",
+            "how do skyscrapers work",
+            "how skyscrapers work"
+          ],
+          "source_note": "Zojila Tunnel Google News Breakthrough Lead",
+          "predicted_score": 9.5
+        },
+        {
+          "rank": 3,
+          "topic": "How Airplane Wings Bend 25 Feet Without Snapping",
+          "hook": "Look out your window mid-flight: why isn't that wing snapping clean off when it flexes 25 feet upward?",
+          "twist": "The wings are literally hollow fuel tanks designed to act like flexible rubber bands under extreme turbulence!",
+          "choice_a": "Bend",
+          "choice_b": "Snap",
+          "seo_tags": [
+            "how planes fly explained",
+            "how airplanes fly explained",
+            "how airplanes fly explained simply"
+          ],
+          "source_note": "High-Search Airplane SEO Keyword Matrix",
+          "predicted_score": 9.3
+        }
+      ]
+    }
+  },
+  "oauth_health": [
+    {
+      "brand_id": "brand_1_suspense",
+      "brand": "Kahaani & Books IN",
+      "status": "PRODUCTION (Permanent)"
+    },
+    {
+      "brand_id": "brand_2_whatif",
+      "brand": "Kya Hota Agar IN",
+      "status": "PRODUCTION (Permanent)"
+    },
+    {
+      "brand_id": "brand_3_thriller",
+      "brand": "Aage Kya Hoga IN",
+      "status": "PRODUCTION (Permanent)"
+    },
+    {
+      "brand_id": "brand_4_paisa",
+      "brand": "Paisa & Dimag IN",
+      "status": "PRODUCTION (Permanent)"
+    },
+    {
+      "brand_id": "brand_5_cinedecode",
+      "brand": "CineDecode 2D (Movies & Series)",
+      "status": "PRODUCTION (Permanent)"
+    },
+    {
+      "brand_id": "brand_6_world_en",
+      "brand": "How The World Works EN",
+      "status": "PRODUCTION (Permanent)"
+    }
+  ],
+  "system_battery": {
+    "battery_pct": 90,
+    "gemini_keys": [
+      {
+        "slot": 1,
+        "env": "GEMINI_API_KEY",
+        "configured": true,
+        "tail": "...z_3g"
+      },
+      {
+        "slot": 2,
+        "env": "GEMINI_API_KEY_2",
+        "configured": true,
+        "tail": "...2_2Q"
+      },
+      {
+        "slot": 3,
+        "env": "GEMINI_API_KEY_3",
+        "configured": true,
+        "tail": "...MvXQ"
+      }
+    ],
+    "gemini_active_slot": 1,
+    "gemini_configured_count": 3,
+    "yt_api_active": false,
+    "oauth_live_count": 6,
+    "oauth_prod_count": 6,
+    "oauth_total": 6,
+    "telegram_active": true,
+    "render_engine": "Zero-Browser 2D (Pillow+FFmpeg)",
+    "voice_engine": "Edge Podcast Master (hi-IN/en-US)",
+    "seo_sources": "YT Outliers + YT Autocomplete + Reddit + Google Trends/News",
+    "checked_at": "2026-12-14T04:04:08.488315+05:30"
+  }
+}
