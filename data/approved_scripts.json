@@ -57,6 +57,21 @@
         "rewatch": 9
       },
       "aira_verdict": "Pitch 1 perfectly anchors the Season 1 premiere with the exact 'Library Table War' weekly topic, pairing relatable campus exam stakes with crackling Kabir-Meera banter and an irresistible high-retention mid-term cliffhanger."
+    },
+    {
+      "timestamp": "2026-12-13T14:01",
+      "brand_id": "brand_1_suspense",
+      "title": "Episode 1: The Library Table War",
+      "beats_count": 15,
+      "overall_score": 9,
+      "scores": {
+        "hook": 8,
+        "logic": 9,
+        "pacing_visual": 9,
+        "interaction": 9,
+        "rewatch": 8
+      },
+      "aira_verdict": "Pitch 1 wins for capturing the quintessential Indian college rom-com banter and immediate visual tension through the highlighters."
     }
   ]
 }

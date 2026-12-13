@@ -23,6 +23,24 @@
       "agent": "Kael",
       "brand_id": "brand_1_suspense",
       "lesson": "Script scored 5/10 on 'Fake Ring Ka Faisla': The script fails the pacing rubric because it only has 10 beats instead of the required 12-16 fast beats, and logic suffers from character name inconsistency between Aishwarya in the prompt/twist"
+    },
+    {
+      "timestamp": "2026-12-13T13:59",
+      "agent": "Kael",
+      "brand_id": "brand_1_suspense",
+      "lesson": "Script scored 6/10 on 'Episode 1: The Library Table War': The script fails the pacing and visual variety requirements with only 9 beats instead of the mandated 12-16."
+    },
+    {
+      "timestamp": "2026-12-13T14:10",
+      "agent": "AIRA-SELF-HEAL",
+      "brand_id": "brand_1_suspense",
+      "lesson": "AIRA resolved the undefined 'bg' variable truncation and completed the interrupted character description to ensure a cohesive FLUX-native prompt execution."
+    },
+    {
+      "timestamp": "2026-12-13T14:12",
+      "agent": "Kael",
+      "brand_id": "brand_3_thriller",
+      "lesson": "Script scored 7/10 on 'Forest Watchtower 11: The Locked Inside Bolt': Script fails pacing_visual_score because it contains only 10 beats, falling below the mandatory minimum of 11 beats."
     }
   ]
 }

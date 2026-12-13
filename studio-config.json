@@ -63,9 +63,9 @@
       "content_mode": "serialized_drama",
       "narrator_mode": "duo",
       "ai_label": true,
-      "art_style": "Cinematic 35mm realistic Indian film still, warm golden-hour university campus sunlight, rich Kodachrome tones, shallow depth of field, candid rom-com cinematic framing, authentic collegiate textures, natural wind in hair, soft film grain, ",
+      "art_style": "Cinematic 35mm realistic Indian film still, warm golden-hour university campus sunlight, rich Kodachrome tones, shallow depth of field, candid rom-com cinematic framing, authentic collegiate textures, natural wind in hair, soft film grain",
       "niche": "Original Indian college rom-com serials featuring witty canteen banter, exam stress romance, and episodic campus love stories",
-      "character_bible": "Kabir: 21-year-old handsome Indian college student, wavy textured black hair, warm hazel-brown eyes, clean stubble, witty smirk, wearing relaxed half-unbuttoned plaid shirt over white tee, woven bracelet, messenger bag. Meera: 20-year-old vivacious Indian literature student, shou",
+      "character_bible": "Kabir: 21-year-old handsome Indian college student, wavy textured black hair, warm hazel-brown eyes, clean stubble, witty smirk, wearing relaxed half-unbuttoned plaid shirt over white tee, woven bracelet, messenger bag. Meera: 20-year-old vivacious Indian lite",
       "book_theme": "Chetan Bhagat / Indian college rom-com vibe — Kabir & Meera cute flirting, witty canteen banter, exam tension & serialized love story episodes",
       "voices": {
         "speaker_a": "hi-IN-MadhurNeural",
@@ -173,7 +173,8 @@
         "instagram": false,
         "facebook": false,
         "youtube": false
-      }
+      },
+      "_synced_theme_sig": "Interactive Audience-Choice Night-Shift Survival Thriller (Tower 11 / Last Metro / Hostel 404 vibe)||Interactive 2D Suspense, Night-Shift Horror & Audience-Choice Mystery Series (Comment to decide Next Part)"
     },
     {
       "id": "brand_4_paisa",
