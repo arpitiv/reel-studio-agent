@@ -61,18 +61,44 @@ def upload_to_github_vault(mp4_path: str, caption_text: str, base_title: str, ma
             return {"status": "error", "reason": f"Vault release create failed: {create_resp.text[:180]}"}
         rel = create_resp.json()
 
+    import datetime as _dt
     existing_assets = rel.get("assets") or []
-    if len(existing_assets) >= max_assets:
-        existing_assets_sorted = sorted(existing_assets, key=lambda a: a.get("created_at", ""))
-        for old in existing_assets_sorted[: max(1, len(existing_assets) - max_assets + 1)]:
-            try:
-                requests.delete(
-                    f"https://api.github.com/repos/{repo}/releases/assets/{old['id']}",
+    cutoff_utc = _dt.datetime.now(_dt.timezone.utc) - _dt.timedelta(hours=24)
+    to_delete = []
+    for a in existing_assets:
+        cat = str(a.get("created_at") or "").replace("Z", "+00:00")
+        try:
+            if cat and _dt.datetime.fromisoformat(cat) < cutoff_utc:
+                to_delete.append(a)
+        except Exception:
+            pass
+    if len(existing_assets) - len(to_delete) >= max_assets:
+        rem = [a for a in existing_assets if a not in to_delete]
+        rem.sort(key=lambda a: a.get("created_at", ""))
+        to_delete.extend(rem[: max(1, len(rem) - max_assets + 1)])
+    for old in to_delete:
+        try:
+            requests.delete(
+                f"https://api.github.com/repos/{repo}/releases/assets/{old['id']}",
+                headers=headers,
+                timeout=15,
+            )
+            old_name = old.get("name", "")
+            if old_name:
+                b_info = requests.get(
+                    f"https://api.github.com/repos/{repo}/contents/reels/{old_name}?ref=media-vault",
                     headers=headers,
                     timeout=15,
                 )
-            except Exception:
-                pass
+                if b_info.status_code == 200 and b_info.json().get("sha"):
+                    requests.delete(
+                        f"https://api.github.com/repos/{repo}/contents/reels/{old_name}",
+                        headers=headers,
+                        json={"message": f"vault: auto-expire >24h {old_name}", "sha": b_info.json()["sha"], "branch": "media-vault"},
+                        timeout=15,
+                    )
+        except Exception:
+            pass
 
     upload_url = rel["upload_url"].split("{")[0]
     up_resp = requests.post(

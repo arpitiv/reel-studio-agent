@@ -1619,7 +1619,17 @@ function renderLibrary() {
     return;
   }
 
+  const todayStr = new Date().toISOString().slice(0, 10);
+  const yestStr = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+  let lastDay = '';
   el.innerHTML = reels.slice(0, 40).map((r, i) => {
+    const dayKey = (r.timestamp || '').slice(0, 10) || 'Unknown';
+    let dayHdr = '';
+    if (dayKey !== lastDay) {
+      lastDay = dayKey;
+      const dayLbl = dayKey === todayStr ? 'Today · ' + dayKey : (dayKey === yestStr ? 'Yesterday · ' + dayKey : dayKey);
+      dayHdr = `<div style="display:flex;align-items:center;justify-content:space-between;margin:14px 2px 6px;padding:4px 10px;border-left:3px solid var(--acc);font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--txt2)"><span>${esc(dayLbl)}</span><span style="opacity:.6">Auto-clean &gt;24h</span></div>`;
+    }
     const pub = r.publish || {};
     const vault = pub.vault || {};
     const drive = pub.drive || {};
@@ -1629,7 +1639,7 @@ function renderLibrary() {
     window._libCache = window._libCache || {};
     window._libCache[safeIdx] = { title: r.title || '', caption: fullCaption, vault, drive };
 
-    return `<div class="reel-card">
+    return `${dayHdr}<div class="reel-card">
       <div class="row between" style="align-items:flex-start">
         <div style="flex:1;min-width:0">
           <h3 class="reel-title">${esc(r.title || 'Untitled')}</h3>
@@ -2343,12 +2353,16 @@ async function fetchVoiceAudio(text, who, formalMode = false) {
   }
 
   let lastErr = '';
-  // PRIORITY 1: Gemini Native TTS with 0ms Dead-Key 429 Cooldown Skip!
+  // PRIORITY 1: Gemini Native TTS with persistent 4h 429 cooldown + 3.2s fast timeout!
+  const saveCd = () => { try { localStorage.setItem('aira_tts_cd_v1', JSON.stringify(S.ttsCooldownUntil || {})); } catch {} };
   for (const key of keys) {
-    if ((S.ttsCooldownUntil[key] || 0) > now) continue; // 0ms instant skip of exhausted 429 key!
+    if ((S.ttsCooldownUntil[key] || 0) > now) continue; // 0ms instant skip of exhausted 429 key (persists across reloads!)
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 3200);
     try {
       const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent', {
         method: 'POST',
+        signal: ctrl.signal,
         headers: { 'x-goog-api-key': key, 'Content-Type': 'application/json' },
         body: JSON.stringify({
           contents: [{ parts: [{ text: `${styleCue}"${clean}"` }] }],
@@ -2358,6 +2372,7 @@ async function fetchVoiceAudio(text, who, formalMode = false) {
           },
         }),
       });
+      clearTimeout(timer);
       if (r.ok) {
         const data = await r.json();
         const audioPart = (data.candidates?.[0]?.content?.parts || []).find((p) => p.inlineData?.data);
@@ -2368,13 +2383,16 @@ async function fetchVoiceAudio(text, who, formalMode = false) {
       } else {
         lastErr = `HTTP ${r.status}`;
         if (r.status === 429) {
-          S.ttsCooldownUntil[key] = now + 10 * 60 * 1000; // 10-min cooldown so next turns skip in 0ms!
+          S.ttsCooldownUntil[key] = now + 4 * 60 * 60 * 1000; // 4-hour persistent cooldown so reloads skip in 0ms!
+          saveCd();
           continue;
         }
         if (r.status >= 500) continue;
       }
     } catch (e) {
-      lastErr = e.message || 'net';
+      clearTimeout(timer);
+      lastErr = e.name === 'AbortError' ? 'timeout_3s' : (e.message || 'net');
+      if (e.name === 'AbortError' && S.sarvam) break;
     }
   }
 

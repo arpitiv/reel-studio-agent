@@ -1,5 +1,5 @@
 {
-  "version": "4.0.0",
+  "version": "4.1.0",
   "team": {
     "founder_name": "Arpit",
     "aira": {
@@ -217,33 +217,33 @@
       }
     },
     {
-      "id": "brand_5_survive_en",
-      "name": "Survive The Night EN",
+      "id": "brand_5_cinedecode",
+      "name": "CineDecode 2D (Movies & Series)",
       "enabled": false,
       "render_engine": "motion_2d",
       "motion_style": "interactive_thriller",
-      "language": "english",
-      "target_region": "US",
+      "language": "hinglish",
+      "target_region": "IN",
       "template": "zack_rapid",
-      "content_mode": "serialized_drama",
+      "content_mode": "standalone",
       "narrator_mode": "single",
       "ai_label": true,
       "art_style": "Crisp 2D vector interactive survival thriller with HUD telemetry, radio alerts, flashlight reveals, and audience split-screen vote",
-      "niche": "Global English Interactive Survival Mysteries & Audience-Choice Night-Shift Thrillers",
-      "character_bible": "Expressive 2D vector night-shift ranger / investigator facing high-stakes survival dilemmas with interactive audience voting.",
-      "book_theme": "Interactive Audience-Choice Global Survival Thriller Series",
+      "niche": "100% Copyright-Safe 2D Animated Breakdowns, Timelines, Hidden Clues & What-If Alternate Endings of Trending Web-Series (Stranger Things, Money Heist, Dark, Breaking Bad) & Newly Released Indian/Global Movies",
+      "character_bible": "Expressive 2D animated cinema analyst & timeline maps explaining hidden details, character psychology, and ending theories of viral movies and web-series.",
+      "book_theme": "Trending Web-Series & Latest Movie 2D Animated Breakdowns (Auto-Updating via Live Trends)",
       "voices": {
-        "speaker_a": "en-US-AndrewNeural",
-        "speaker_b": "en-US-AvaNeural"
+        "speaker_a": "hi-IN-MadhurNeural",
+        "speaker_b": "hi-IN-SwaraNeural"
       },
       "weekly_topics": [
-        "Fire Lookout Tower 9: 3 Rules After Midnight",
-        "Subway Car 4 Stopped Between Stations: Choose A or B",
-        "Arctic Research Base: Radio Says 10 Checked In, Only 9 Live Here",
-        "Deep-Sea Oil Rig Night Watch: Something Knocked on the Hatch",
-        "Empty Airport Terminal at 3 AM: Gate 14 Keeps Boarding",
-        "Lighthouse Keeper's Logbook: Never Turn Off the Beam",
-        "Mountain Cabin Storm: Two Voices Outside the Door"
+        "Dark Web-Series Timeline Explained in 60 Seconds (2D Map)",
+        "Money Heist: The 1 Hidden Mistake Professor Almost Made",
+        "Stranger Things: What If Eleven Never Opened The Gate?",
+        "Breaking Bad: Exact Moment Walter White Became Heisenberg",
+        "Latest Trending Bollywood / OTT Release: 3 Hidden Clues Everyone Missed",
+        "Mirzapur / Indian Web-Series Character Psychology Breakdown",
+        "Biggest Movie Plot Twist Explained With 2D Blueprint"
       ],
       "competitor_yt_channels": [],
       "custom_topic_queue": [],

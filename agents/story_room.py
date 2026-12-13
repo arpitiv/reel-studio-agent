@@ -52,7 +52,8 @@ def log_mistake(agent_name: str, brand_id: str, lesson: str):
 
 
 def call_gemini_json(prompt: str, model: str = "gemini-3.8-flash", fallback_models=None, temperature: float = 0.85) -> dict:
-    api_key = os.environ.get("GEMINI_API_KEY", "").strip()
+    api_keys = [os.environ.get(k, "").strip() for k in ("GEMINI_API_KEY", "GEMINI_API_KEY_2", "GEMINI_API_KEY_3") if os.environ.get(k, "").strip()]
+    api_key = api_keys[0] if api_keys else ""
     if not api_key:
         raise RuntimeError("Missing GEMINI_API_KEY secret.")
     candidates = []
