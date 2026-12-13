@@ -168,7 +168,7 @@
     {
       "id": "brand_4_series",
       "name": "Dil & Drama Series IN",
-      "enabled": false,
+      "enabled": true,
       "language": "hinglish",
       "target_region": "IN",
       "template": "unturned_suspense",
