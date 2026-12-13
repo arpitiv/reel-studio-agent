@@ -1,5 +1,5 @@
 {
-  "version": "3.6.0",
+  "version": "4.0.0",
   "team": {
     "founder_name": "Arpit",
     "aira": {
@@ -55,14 +55,18 @@
       "id": "brand_1_suspense",
       "name": "Kahaani & Books IN",
       "enabled": true,
+      "render_engine": "clip_bank",
+      "motion_style": "clip_bank",
       "language": "hinglish",
       "target_region": "IN",
       "template": "unturned_suspense",
+      "content_mode": "serialized_drama",
       "narrator_mode": "single",
       "ai_label": true,
       "art_style": "Cinematic 35mm realistic Indian college romance and family drama film still, warm golden-hour and moody twilight lighting, shallow depth of field, cohesive live-action cinematography",
       "niche": "Famous Indian Novel-Inspired Original Full-Episode Romance & Family Drama Series (100% Copyright-Safe Original Cast & Plot)",
       "character_bible": "Kabir (21-year-old Indian college student, wavy black hair, clean-shaven, clear bare unobstructed eyes, maroon casual jacket over white t-shirt) and Meera (20-year-old South Indian college student, long dark braided hair, warm expressive eyes, pastel yellow kurti).",
+      "book_theme": "Chetan Bhagat style (2 States & Half Girlfriend vibe) — Indian college romance, North-South family clash & emotional full-episode drama",
       "voices": {
         "speaker_a": "hi-IN-MadhurNeural",
         "speaker_b": "hi-IN-SwaraNeural"
@@ -87,34 +91,36 @@
         "facebook": false,
         "youtube": false
       },
-      "content_mode": "serialized_drama",
-      "book_theme": "Chetan Bhagat style (2 States & Half Girlfriend vibe) — Indian college romance, North-South family clash & emotional full-episode drama",
       "_synced_theme_sig": "Chetan Bhagat style (2 States & Half Girlfriend vibe) — Indian college romance, North-South family clash & emotional full-episode drama||Famous Indian Novel-Inspired Original Full-Episode Romance & Family Drama Series (100% Copyright-Safe Original Cast & Plot)"
     },
     {
-      "id": "brand_2_paradox",
-      "name": "Mohalla Money & Exam",
+      "id": "brand_2_whatif",
+      "name": "Kya Hota Agar IN",
       "enabled": false,
+      "render_engine": "motion_2d",
+      "motion_style": "what_if_host",
       "language": "hinglish",
       "target_region": "IN",
       "template": "mohalla_paradox",
-      "narrator_mode": "duo",
+      "content_mode": "standalone",
+      "narrator_mode": "single",
       "ai_label": true,
-      "art_style": "Warm 2D Indian comic book illustration, clean dark ink outlines, bright expressive editorial colors",
-      "niche": "Indian Student/JEE Reality, Middle-Class Money Math, Business Tricks & Wisdom Twists",
-      "character_bible": "Recurring Indian duo: Sharma Ji (50yo Indian father with thin round spectacles, neat mustache, cream half-sleeve shirt) and Aarav (17yo Indian student, bare unobstructed eyes, navy t-shirt).",
+      "art_style": "Clean 2D animated Indian mascot explainer with bold yellow top headline and dynamic stat counters",
+      "niche": "Wild Indian What-If Overthinking, Funny Real-Life Science & Absurd Hypothetical Scenarios",
+      "character_bible": "Recurring witty 2D animated Indian mascot host in a blue floral shirt explaining wild hypothetical scenarios with big animated stat cards.",
+      "book_theme": "",
       "voices": {
         "speaker_a": "hi-IN-MadhurNeural",
-        "speaker_b": "en-IN-PrabhatNeural"
+        "speaker_b": "hi-IN-SwaraNeural"
       },
       "weekly_topics": [
-        "Papa vs JEE / Exam Percentile Paradox",
-        "Middle-Class Money Trap (FD vs SIP vs Inflation)",
-        "Smart Indian Business / Shopkeeper Math Trick",
-        "No-Cost EMI & Credit Card Trap Math",
-        "CTC vs In-Hand Salary Reality Check",
-        "Trending Indian Student Debate Story",
-        "Salary vs Side-Hustle Reality Dilemma"
+        "What if all of India made ONE giant Dosa together?",
+        "What if you ate ONLY Golgappe for an entire year?",
+        "What if India banned all board & entrance exams for 5 years?",
+        "What if you opened a Momos stall on the Moon?",
+        "What if every Indian drank Chai from ONE giant cup?",
+        "What if all Indian trains ran at bullet train speed tomorrow?",
+        "What if a live dinosaur was discovered in Gujarat?"
       ],
       "competitor_yt_channels": [],
       "custom_topic_queue": [],
@@ -126,34 +132,36 @@
         "instagram": false,
         "facebook": false,
         "youtube": false
-      },
-      "content_mode": "standalone",
-      "book_theme": ""
+      }
     },
     {
-      "id": "brand_3_global",
-      "name": "Curiosity Pulse Global",
-      "enabled": false,
-      "language": "english",
-      "target_region": "US",
-      "template": "zack_rapid",
+      "id": "brand_3_thriller",
+      "name": "Aage Kya Hoga IN",
+      "enabled": true,
+      "render_engine": "motion_2d",
+      "motion_style": "interactive_thriller",
+      "language": "hinglish",
+      "target_region": "IN",
+      "template": "unturned_suspense",
+      "content_mode": "serialized_drama",
       "narrator_mode": "single",
       "ai_label": true,
-      "art_style": "Clean modern semi-flat 2D editorial vector illustration, vibrant cinematic contrast lighting, bold graphic storytelling",
-      "niche": "Rapid-Cut Psychology, Hidden Business Strategies, Engineering & Real-World Twists",
-      "character_bible": "Sharp modern visual narrator scenes featuring everyday environments, objects, and expressive graphic characters in clean uniform 2D editorial vector style.",
+      "art_style": "Crisp 2D vector interactive thriller animation with night cabin lighting, HUD counters, walkie-talkie alerts, and split-screen audience choice cliffhanger",
+      "niche": "Interactive 2D Suspense, Night-Shift Horror & Audience-Choice Mystery Series (Comment to decide Next Part)",
+      "character_bible": "Sameer (expressive 2D vector night watchman / protagonist in khaki uniform with blinking eyes, sweat drops, and walkie-talkie).",
+      "book_theme": "Interactive Audience-Choice Night-Shift Survival Thriller (Tower 11 / Last Metro / Hostel 404 vibe)",
       "voices": {
-        "speaker_a": "en-US-AndrewNeural",
-        "speaker_b": "en-US-AvaNeural"
+        "speaker_a": "hi-IN-MadhurNeural",
+        "speaker_b": "hi-IN-SwaraNeural"
       },
       "weekly_topics": [
-        "Bizarre Human Psychology Trick",
-        "Hidden Business Strategy That Made Billions",
-        "Engineering Secret That Saves Lives",
-        "Dark Manipulation Tactic & How To Spot It",
-        "Money Paradox Nobody Teaches In School",
-        "Supermarket / Casino Design Secret",
-        "28-Second Moral Dilemma Loop"
+        "Forest Watchtower 11: 3 Rules for the Night Shift",
+        "Last Metro Coach at 11:58 PM: Door Won't Open",
+        "Hostel Room 404: The Knock That Repeats 3 Times",
+        "Highway Dhaba at 2 AM: Why Nobody Looks Outside",
+        "Abandoned Railway Signal Box: Radio Channel 1 Mystery",
+        "Lift Stuck on Floor 13: One Button Works",
+        "Old Library Basement: The Missing Attendance Register"
       ],
       "competitor_yt_channels": [],
       "custom_topic_queue": [],
@@ -165,35 +173,36 @@
         "instagram": false,
         "facebook": false,
         "youtube": false
-      },
-      "content_mode": "standalone",
-      "book_theme": ""
+      }
     },
     {
-      "id": "brand_4_series",
-      "name": "Dil & Drama Series IN",
+      "id": "brand_4_paisa",
+      "name": "Paisa & Dimag IN",
       "enabled": false,
+      "render_engine": "motion_2d",
+      "motion_style": "finance_visual",
       "language": "hinglish",
       "target_region": "IN",
-      "template": "unturned_suspense",
-      "content_mode": "serialized_drama",
+      "template": "mohalla_paradox",
+      "content_mode": "standalone",
       "narrator_mode": "single",
       "ai_label": true,
-      "art_style": "2D Indian webtoon graphic novel illustration, clean crisp dark ink outlines, warm romantic golden-hour and moody twilight cel-shading, expressive modern manhwa aesthetic",
-      "niche": "100% Original Indian College Romance, Inter-State Family Drama, Secret Identity & Cliffhanger Serialized Stories (Zero Copyright Risk)",
-      "character_bible": "Stylized 2D anime webtoon characters: Kabir (young man with wavy black ink hair, cel-shaded face, maroon college jacket over white tee) and Meera (young woman with long braided dark ink hair, pastel yellow kurti with silver jhumkas).",
+      "art_style": "Sleek dark-emerald and gold 2D motion-graphics financial & psychology breakdown with animated counters and warning stamps",
+      "niche": "Indian Money Math, Real-Life UPI/EMI Scam Breakdowns & Everyday Consumer Psychology Tricks",
+      "character_bible": "Sharp 2D animated Indian financial analyst host breaking down hidden money traps and brain tricks with bold rupee stats.",
+      "book_theme": "",
       "voices": {
         "speaker_a": "hi-IN-MadhurNeural",
-        "speaker_b": "hi-IN-SwaraNeural"
+        "speaker_b": "en-IN-PrabhatNeural"
       },
       "weekly_topics": [
-        "North-South College Romance vs Strict Parents (Original Series)",
-        "Small-Town Hindi-Medium Boy in Elite Delhi Campus (Original Series)",
-        "Secret Billionaire Heir Living in a Boys Hostel (Original Series)",
-        "Best Friend's Hidden Confession Before Graduation (Original Series)",
-        "Arranged Marriage Meeting With an Old College Rival (Original Series)",
-        "Midnight Library Note That Changed Two Lives (Original Series)",
-        "Public Domain Classic Retold in Modern India"
+        "How 1 Fake UPI QR Code Empties an Account in 40 Seconds",
+        "No-Cost EMI Hidden Math Trap Explained Visually",
+        "Why Supermarkets Put Milk at the Very Back (Brain Trick)",
+        "₹100/Day Compounding vs ₹1 Lakh Later Math",
+        "CTC vs Real In-Hand Salary Reality Check",
+        "How Airline & Hotel Dynamic Pricing Tricks Your Brain",
+        "Credit Card Minimum Due Trap: 36% Interest Math"
       ],
       "competitor_yt_channels": [],
       "custom_topic_queue": [],
@@ -205,8 +214,89 @@
         "instagram": false,
         "facebook": false,
         "youtube": false
+      }
+    },
+    {
+      "id": "brand_5_survive_en",
+      "name": "Survive The Night EN",
+      "enabled": false,
+      "render_engine": "motion_2d",
+      "motion_style": "interactive_thriller",
+      "language": "english",
+      "target_region": "US",
+      "template": "zack_rapid",
+      "content_mode": "serialized_drama",
+      "narrator_mode": "single",
+      "ai_label": true,
+      "art_style": "Crisp 2D vector interactive survival thriller with HUD telemetry, radio alerts, flashlight reveals, and audience split-screen vote",
+      "niche": "Global English Interactive Survival Mysteries & Audience-Choice Night-Shift Thrillers",
+      "character_bible": "Expressive 2D vector night-shift ranger / investigator facing high-stakes survival dilemmas with interactive audience voting.",
+      "book_theme": "Interactive Audience-Choice Global Survival Thriller Series",
+      "voices": {
+        "speaker_a": "en-US-AndrewNeural",
+        "speaker_b": "en-US-AvaNeural"
       },
-      "book_theme": ""
+      "weekly_topics": [
+        "Fire Lookout Tower 9: 3 Rules After Midnight",
+        "Subway Car 4 Stopped Between Stations: Choose A or B",
+        "Arctic Research Base: Radio Says 10 Checked In, Only 9 Live Here",
+        "Deep-Sea Oil Rig Night Watch: Something Knocked on the Hatch",
+        "Empty Airport Terminal at 3 AM: Gate 14 Keeps Boarding",
+        "Lighthouse Keeper's Logbook: Never Turn Off the Beam",
+        "Mountain Cabin Storm: Two Voices Outside the Door"
+      ],
+      "competitor_yt_channels": [],
+      "custom_topic_queue": [],
+      "promo_callout": "",
+      "drive_folder_secret": "DRIVE_FOLDER_BRAND_5",
+      "secret_prefix": "BRAND_5",
+      "platforms": {
+        "drive": true,
+        "instagram": false,
+        "facebook": false,
+        "youtube": false
+      }
+    },
+    {
+      "id": "brand_6_world_en",
+      "name": "How The World Works EN",
+      "enabled": false,
+      "render_engine": "motion_2d",
+      "motion_style": "engineering_cutaway",
+      "language": "english",
+      "target_region": "US",
+      "template": "zack_rapid",
+      "content_mode": "standalone",
+      "narrator_mode": "single",
+      "ai_label": true,
+      "art_style": "Clean dark-navy 2D animated engineering blueprint & cutaway cross-section with glowing force arrows and live telemetry counters",
+      "niche": "Global English Engineering, Mega-Structures, Dams, Tunnels, Bridges & Everyday Infrastructure Explained Visually",
+      "character_bible": "Clean technical blueprint diagrams, cutaway cross-sections, animated water/air pressure arrows, and real-world engineering metrics.",
+      "book_theme": "",
+      "voices": {
+        "speaker_a": "en-US-AndrewNeural",
+        "speaker_b": "en-US-AvaNeural"
+      },
+      "weekly_topics": [
+        "How Mega Dams Hold Back 40 Billion Tons of Water Without Breaking",
+        "How Underground Metro Tunnels Are Dug Without Collapsing Cities",
+        "How Suspension Bridges Survive Hurricane Winds",
+        "How Traffic Lights Know Your Car Is Waiting",
+        "How Airplane Wings Bend 25 Feet Without Snapping",
+        "How Undersea Internet Cables Carry 99% of Global Data",
+        "How Skyscrapers Stay Standing During Massive Earthquakes"
+      ],
+      "competitor_yt_channels": [],
+      "custom_topic_queue": [],
+      "promo_callout": "",
+      "drive_folder_secret": "DRIVE_FOLDER_BRAND_6",
+      "secret_prefix": "BRAND_6",
+      "platforms": {
+        "drive": true,
+        "instagram": false,
+        "facebook": false,
+        "youtube": false
+      }
     }
   ]
 }

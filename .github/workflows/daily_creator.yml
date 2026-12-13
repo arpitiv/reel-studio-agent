@@ -44,6 +44,7 @@ jobs:
           CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
           CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
           HF_API_TOKEN: ${{ secrets.HF_API_TOKEN }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           ALERT_EMAIL_TO: ${{ secrets.ALERT_EMAIL_TO }}
@@ -93,7 +94,7 @@ jobs:
         run: |
           git config user.name "AIRA Studio Bot"
           git config user.email "bot@reelstudio.local"
-          git add data/history.json data/mistakes_notebook.json data/approved_scripts.json data/reference_playbook.json data/series_state.json studio-config.json 2>/dev/null || true
+          git add data/history.json data/mistakes_notebook.json data/approved_scripts.json data/reference_playbook.json data/series_state.json data/clip_usage.json studio-config.json 2>/dev/null || true
           git diff --cached --quiet || git commit -m "chore(studio): update history, scripts & mistakes notebook"
           git pull --rebase --autostash origin main || true
           git push

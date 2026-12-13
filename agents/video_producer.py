@@ -32,6 +32,8 @@ from publishers import (
     upload_to_drive,
     upload_to_github_vault,
 )
+from clip_bank_engine import render_clip_bank_reel
+from motion_drama_engine import render_motion_drama_video
 from story_room import log_mistake
 
 W, H, FPS = 1080, 1920, 30
@@ -510,6 +512,35 @@ def render_reel(brand: dict, config: dict, plan: dict, work_dir: Path, out_mp4: 
     beats = plan.get("beats") or []
     if not beats:
         raise RuntimeError("Story plan returned 0 beats.")
+
+    render_engine = str(brand.get("render_engine") or "standard").lower()
+    if render_engine in ("motion_2d", "clip_bank"):
+        locked_tts_engine = "auto"
+        vos, durations = [], []
+        print(f"[LYRA {render_engine.upper()}] Synthesizing {len(beats)} locked voiceover lines...")
+        for i, b in enumerate(beats):
+            spk = b.get("speaker", "speaker_a")
+            voice = brand.get("voices", {}).get(spk) or brand.get("voices", {}).get("speaker_a", "hi-IN-MadhurNeural")
+            vo_p = work_dir / f"vo_{i}.wav"
+            spoken_text = sanitize_fictional_brands(b.get("tts_line") or b.get("line") or b.get("caption_line", ""))
+            dur, eng = synthesize_line(spoken_text, voice, brand.get("language", "hinglish"), vo_p, speaker=spk, preferred_engine=locked_tts_engine)
+            if locked_tts_engine == "auto" and eng in ("gemini", "edge"):
+                locked_tts_engine = eng
+            vos.append(vo_p)
+            durations.append(dur)
+
+        if render_engine == "motion_2d":
+            meta = render_motion_drama_video(brand, plan, vos, durations, work_dir, out_mp4)
+            meta["tts_engine"] = locked_tts_engine
+            meta["draft_only"] = False
+            return meta
+
+        if render_engine == "clip_bank":
+            cb_meta = render_clip_bank_reel(brand, plan, vos, durations, work_dir, out_mp4, generate_bgm, build_ass_subtitles)
+            if cb_meta is not None:
+                cb_meta["tts_engine"] = locked_tts_engine
+                cb_meta["draft_only"] = False
+                return cb_meta
 
     fallback_order = config["global"].get("image_fallback_order", ["cloudflare", "huggingface", "pollinations"])
     art_style = brand.get("art_style") or "2D flat-vector Indian comic book illustration, bold dark ink outlines, cel-shaded moody teal and amber night lighting"

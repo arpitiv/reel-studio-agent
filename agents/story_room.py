@@ -395,6 +395,7 @@ Return ONLY valid JSON:
   "mind_blowing_twist": "{winner.get('logical_twist', '')}",
   "debate_question": "{winner.get('interaction_question', '')}",
   "visual_lock_prefix": "Short 16-word positive protagonist appearance anchor matching Character Bible (only used on beats where protagonist appears)",
+  "series_hud": "Short top-left series pill e.g. TOWER 11 · PART 1 or HOW DAMS WORK",
   "pill_tag": "2-3 word top badge",
   "hook_line1": "MAX 4 WORDS ALL CAPS (white)",
   "hook_line2": "MAX 5 WORDS ALL CAPS (yellow punchline)",
@@ -423,8 +424,18 @@ Return ONLY valid JSON:
       "caption_line": "5-9 words crisp punchy caption",
       "tts_line": "Exact same line in pure Devanagari (for hinglish/hindi) or English with expressive punctuation",
       "image_prompt": "Specific filmable camera angle, physical setting, object/action, and lighting (do NOT repeat art style; describe concrete scene action)",
+      "scene_type": "poll_recap | character_scene | hud_alert | prop_zoom | tactical_map | flashlight_reveal | rules_sheet | stat_counter | blueprint_diagram | split_choice",
+      "emotion": "neutral | scared | shocked | angry | thinking",
+      "counter_label": "Optional short HUD counter like DASTAK 1/3 or STEP 2/5",
+      "hud_header": "Optional alert/blueprint header",
+      "hud_text": "Optional short typewriter radio/SMS message",
+      "stamp_text": "Optional punchy 2-3 word badge like WAPAS: 0 or 40M TONS",
+      "choice_a": "Short option A for poll_recap or final split_choice beat",
+      "choice_b": "Short option B for poll_recap or final split_choice beat",
+      "cta_text": "Final beat CTA like COMMENT KARO · PART 2",
+      "broll_keyword": "2-4 English words for real Pexels 4K B-roll (e.g. indian coffee rain window)",
       "motion": "zoom_in | zoom_out | pan_right | pan_left | zoom_in_fast",
-      "sfx": "none | sms_ding | phone_buzz | boom | clock_tick | whoosh"
+      "sfx": "none | knock_thak | radio_static | lock_click | pop_tick | heartbeat | sms_ding | phone_buzz | boom | clock_tick | whoosh"
     }}
   ]
 }}"""
