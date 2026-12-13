@@ -1,6 +1,186 @@
 {
-  "last_daily_pulse": null,
-  "last_weekly_analysis": null,
-  "trending_seeds": [],
-  "brand_insights": {}
+  "last_daily_pulse": "2026-12-13T06:36:28.814473+00:00",
+  "last_weekly_analysis": "2026-12-13T06:39:48.283943+00:00",
+  "trending_seeds": [
+    {
+      "source": "GoogleNews-IN",
+      "title": "Modi, Carney announce India-Canada trade deal and a new era in ties - The Hindu"
+    },
+    {
+      "source": "GoogleNews-IN",
+      "title": "Escaped tiger in India captured alive after search involving drones and elephants - The Guardian"
+    },
+    {
+      "source": "GoogleNews-IN",
+      "title": "US signals substantial conclusion of trade deal; Trump confirms meeting with Modi on sidelines of G20 summit - The New Indian Express"
+    },
+    {
+      "source": "GoogleNews-IN",
+      "title": "Escaped Vandalur tiger recaptured after eight-day search - The Hindu"
+    }
+  ],
+  "brand_insights": {
+    "brand_1_suspense": {
+      "recovery_mode": false,
+      "reels_count": 3,
+      "total_views": 0,
+      "ig_views": 0,
+      "fb_views": 0,
+      "yt_views": 0,
+      "views_7d": 0,
+      "growth_pct_7d": 0.0,
+      "recent_avg_views": 0,
+      "recovery_reason": "",
+      "winning_patterns": [
+        "High-stakes financial and digital security threats driving immediate viewer panic",
+        "Relatable tech-twist setups involving everyday modern accessories",
+        "Urgent first-person narrative hooks that demand instant confirmation"
+      ],
+      "weak_patterns": [
+        "Repeated character visual drift involving unauthorized eyewear accessories"
+      ],
+      "next_week_guidance": "Kael and Lyra must strictly adhere to the character bible to eliminate visual drift, focusing on fast-paced tech-mystery hooks. Maintain high-contrast visual framing on everyday gadgets to maximize immediate viewer retention.",
+      "suggested_hooks": [
+        "Secret chat revealed live",
+        "Hidden camera found inside",
+        "Deleted text exposed everything"
+      ],
+      "recommended_tags": [
+        "TechMystery",
+        "ViralReels",
+        "RomanceDrama",
+        "IndianOriginals",
+        "SuspenseStories",
+        "KahaaniAndBooks",
+        "TrendingReels"
+      ]
+    },
+    "brand_2_paradox": {
+      "recovery_mode": false,
+      "reels_count": 0,
+      "total_views": 0,
+      "ig_views": 0,
+      "fb_views": 0,
+      "yt_views": 0,
+      "views_7d": 0,
+      "growth_pct_7d": 0.0,
+      "recent_avg_views": 0,
+      "recovery_reason": "",
+      "winning_patterns": [
+        "Relatable middle-class budget breakdowns versus JEE coaching hidden costs",
+        "Rapid-fire data reveals contrasting student allowance with market reality",
+        "Visualizing compounding debt or savings using Indian household examples"
+      ],
+      "weak_patterns": [
+        "Character visual drift involving unauthorized eyewear additions",
+        "Complex financial jargon without immediate Indian rupee context"
+      ],
+      "next_week_guidance": "Strictly adhere to the character bible by ensuring zero eyewear additions across all beats. Focus visuals entirely on high-contrast middle-class savings dilemmas and sharp data drops.",
+      "suggested_hooks": [
+        "Your coaching fee lied",
+        "Hidden middle class tax",
+        "JEE vs real wealth"
+      ],
+      "recommended_tags": [
+        "MohallaMoney",
+        "JEEReality",
+        "MiddleClassMoney",
+        "StudentFinance",
+        "IndianEconomy",
+        "WealthWisdom",
+        "DataAnalysis"
+      ]
+    },
+    "brand_3_global": {
+      "recovery_mode": false,
+      "reels_count": 0,
+      "total_views": 0,
+      "ig_views": 0,
+      "fb_views": 0,
+      "yt_views": 0,
+      "views_7d": 0,
+      "growth_pct_7d": 0.0,
+      "recent_avg_views": 0,
+      "recovery_reason": "",
+      "winning_patterns": [
+        "Contrarian psychological twists that immediately challenge common workplace assumptions",
+        "Rapid-cut visual proof backed by hard business data within the first 3 seconds",
+        "High-tension narrative framing using hidden engineering loopholes"
+      ],
+      "weak_patterns": [
+        "Visual drift involving unauthorized character accessories like eyeglasses violating the character bible",
+        "Slow pacing during the mid-video conceptual transition"
+      ],
+      "next_week_guidance": "Kael and Lyra must aggressively lock down character continuity by strictly adhering to the bible, eliminating any unauthorized eyewear drift. Elevate the opening tempo with punchy, high-contrast visual cues that instantly trap viewer attention.",
+      "suggested_hooks": [
+        "They lied to you.",
+        "Your boss hates this.",
+        "Broke every single rule.",
+        "The hidden truth revealed."
+      ],
+      "recommended_tags": [
+        "#psychology",
+        "#businessstrategy",
+        "#engineering",
+        "#growthhacking",
+        "#mindset",
+        "#curiositypulse",
+        "#realworld",
+        "#secrets"
+      ]
+    },
+    "brand_4_series": {
+      "recovery_mode": false,
+      "reels_count": 0,
+      "total_views": 0,
+      "ig_views": 0,
+      "fb_views": 0,
+      "yt_views": 0,
+      "views_7d": 0,
+      "growth_pct_7d": 0.0,
+      "recent_avg_views": 0,
+      "recovery_reason": "",
+      "winning_patterns": [
+        "Inter-state culture clash secrets revealed mid-argument driving high comment volume",
+        "Rapid cliffhanger pacing with zero visual drift on character continuity",
+        "High-stakes family drama setups sparking polarized debate on Reddit"
+      ],
+      "weak_patterns": [
+        "Unintended character accessories like glasses violating the character bible",
+        "Slow narrative burns that hurt early 3-second retention rates"
+      ],
+      "next_week_guidance": "Kael and Lyra must lock down strict character asset sheets to eliminate visual drift, specifically banning glasses. Focus on razor-sharp, high-conflict 4-word hooks that immediately trigger comment debates within the first two seconds.",
+      "suggested_hooks": [
+        "She hid her caste.",
+        "Wrong train, right enemy.",
+        "My fake arranged marriage."
+      ],
+      "recommended_tags": [
+        "IndianCollegeRomance",
+        "DesiDrama",
+        "SecretIdentity",
+        "InterStateLove",
+        "FamilyDrama",
+        "SerializedStories",
+        "ShortsSeries",
+        "Cliffhanger"
+      ]
+    }
+  },
+  "network_summary": {
+    "total_reels_rendered": 3,
+    "total_views": 0,
+    "total_likes": 0,
+    "total_comments": 0,
+    "views_last_7d": 0,
+    "growth_pct_7d": 0.0,
+    "avg_views_per_reel": 0,
+    "top_brand_id": "",
+    "top_reel": {
+      "title": "",
+      "brand_id": "",
+      "views": 0
+    }
+  },
+  "milestones_notified": []
 }

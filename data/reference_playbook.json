@@ -1,0 +1,55 @@
+{
+  "updated_at": "2026-12-13T06:37",
+  "story_rules": [
+    "Design 0-2s scroll-stop hooks featuring high-stakes real-world dilemmas like hidden trackers and smart device anomalies.",
+    "Embed clear physical clues within the first 10 seconds to reward attentive viewers before dropping the logical twist.",
+    "Ensure every script builds psychological tension steadily toward a final revelation without relying on cheap jump scares.",
+    "Incorporate high-comment trigger questions mid-script to drive viewer engagement and debate in the comment section."
+  ],
+  "visual_rules": [
+    "Lock the single art style across all scenes to completely eliminate visual drift and maintain character continuity.",
+    "Enforce strict character bibles to prevent recurring errors like unauthorized eyeglasses appearing mid-sequence.",
+    "Utilize strict shot-variety including wide, object, POV, and reaction frames to keep visual interest exceptionally high.",
+    "Apply unified lighting templates across all beats to maintain atmospheric consistency and professional polish."
+  ],
+  "pacing_rules": [
+    "Maintain a fast hard-cut frequency averaging every 1.8 to 2.3 seconds to prevent viewer drop-off.",
+    "Sync visual cut-points tightly with audio beat drops and dialogue inflection spikes for maximum rhythm impact.",
+    "Eliminate all slow transitions and cross-dissolves to ensure zero ghosting between consecutive shots."
+  ],
+  "audio_rules": [
+    "Enforce a strict single-gender voice lock and consistent vocal emotion profile across the entire duration of the reel.",
+    "Layer immersive, low-frequency sound effects under tension points to heighten perceived stakes without drowning dialogue."
+  ],
+  "aira_chief_rubric": [
+    "Pass/Fail: Are zero visual drifts or unauthorized character accessories present across all generated frames?",
+    "Pass/Fail: Does the opening 0-2 second hook immediately establish high stakes and stop the scroll?",
+    "Pass/Fail: Is the hard-cut rhythm maintained strictly between 1.8 and 2.3 seconds without cross-dissolve ghosting?",
+    "Pass/Fail: Does the audio track utilize a locked single-gender voice with proper tonal consistency?"
+  ],
+  "cross_team_notes": [
+    {
+      "agent": "Kael",
+      "observation": "Lyra, ensure every physical clue I script is given dedicated macro-shot focus so viewers spot the logic instantly."
+    },
+    {
+      "agent": "Lyra",
+      "observation": "Kael, keep your dialogue pacing tight so my 1.8-2.3s hard-cut cadence never feels rushed against the voiceover."
+    },
+    {
+      "agent": "Soren",
+      "observation": "Kael and Lyra, front-load comment triggers in the first 15 seconds alongside the hook to maximize early algorithmic velocity."
+    },
+    {
+      "agent": "Orion",
+      "observation": "Lyra, enforce FLUX single-provider locks rigorously to eradicate the recurring glasses drift error once and for all."
+    }
+  ],
+  "study_sessions": [
+    {
+      "timestamp": "2026-12-13T06:37",
+      "source": "Auto Roundtable (0 benchmark + YT/Reddit)",
+      "aira_debrief": "Arpit, our roundtable successfully resolved the recurring visual drift errors by tightening our art-style and character locks while synchronizing our 1.8-2.3s cutting rhythm with high-stakes hooks. With Orion monitoring technical consistency and Soren driving "
+    }
+  ]
+}
