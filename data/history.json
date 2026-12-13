@@ -379,6 +379,59 @@
         "likes": null,
         "comments": null
       }
+    },
+    {
+      "timestamp": "2026-12-13T19:05:59.082853+00:00",
+      "brand_id": "brand_5_cinedecode",
+      "blueprint_id": "original",
+      "title": "Money Heist: The 1 Hidden Mistake Professor Made",
+      "hook": "ONE FATAL MISTAKE RUINED PROFESSOR PLAN",
+      "caption": "Professor ka plan foolproof tha par ek choti receipt ne sab palat diya! Kya inspector ko mastermind se credit milna chahiye ya ye sirf luck tha? Comment karo: BRAIN ya LUCK? #moneyheist #cinedecode #webseries #breakdown #timeline #suspense",
+      "tags": [
+        "moneyheist",
+        "cinedecode",
+        "webseries",
+        "breakdown",
+        "timeline",
+        "suspense",
+        "twist",
+        "viral"
+      ],
+      "topic": "Money Heist: The 1 Hidden Mistake Professor Almost Made",
+      "summary": "Professor ka plan 100% foolproof nahi tha kyunki ek choti pharmacy receipt ke barcode ne hideout expose kar diya tha.",
+      "template": "zack_rapid",
+      "recovery_mode": false,
+      "duration": 37.9,
+      "beats_count": 14,
+      "quality_score": 9,
+      "visual_score": 3,
+      "visual_fixes": 0,
+      "aira_verdict": "P1 takes the win due to universal Money Heist appeal, an immediate forensic deduction clue (pharmacy barcode), and an explosive 50/50 comment trigger that drives high engagement without touching copyright dialogue.",
+      "image_providers": [
+        "fallback_solid",
+        "pollinations"
+      ],
+      "tts_engine": "edge",
+      "publish": {
+        "vault": {
+          "status": "ok",
+          "asset_id": 875972366,
+          "blob_sha": "26ad31574b3cd83b5dc7ad57a0a0467c18fb3500",
+          "filename": "brand_5_cinedecode_20261213_1900_Money_Heist_The_1_Hidden_Mistake_Pro.mp4",
+          "asset_api_url": "https://api.github.com/repos/arpitiv/reel-studio-agent/releases/assets/875972366",
+          "download_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/reels-vault/brand_5_cinedecode_20261213_1900_Money_Heist_The_1_Hidden_Mistake_Pro.mp4",
+          "size_bytes": 3959842
+        },
+        "drive": {
+          "status": "skipped",
+          "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy."
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
     }
   ]
 }
