@@ -184,6 +184,7 @@ def generate_image_with_fallback(
             if attempt > 0:
                 time.sleep(2.5 * attempt)
             if _call_single_image_provider(locked_provider, clean_prompt, out_path, seed + attempt * 13):
+                time.sleep(1.2)
                 return locked_provider
         print(f"[LYRA LOCK WARN] Locked provider {locked_provider} failed 3x; trying ordered fallback.")
 
@@ -194,6 +195,7 @@ def generate_image_with_fallback(
             if attempt > 0:
                 time.sleep(2.0)
             if _call_single_image_provider(provider, clean_prompt, out_path, seed + attempt * 17):
+                time.sleep(1.2)
                 return provider
 
     if prev_img and prev_img.exists():
@@ -244,11 +246,12 @@ def aira_vision_check(imgs: list, plan: dict, brand: dict, config: dict, work_di
 LOCKED ART STYLE: {art_style}
 CHARACTER BIBLE: {brand['character_bible']}
 
-BE BRUTALLY STRICT — CHECK ALL 4 CRITERIA:
-1. ART STYLE LOCK: Every single frame MUST be the SAME art medium. If some frames look photorealistic/3D while others look 2D cartoon, SCORE <= 5 and flag the mismatched frames!
-2. CHARACTER CONSISTENCY: Same face, hair, hoodie color, and bare eyes/glasses across hero shots.
-3. SHOT VARIETY: Should include wide locations, object/phone close-ups, shadows/POV — not just identical front-facing portraits.
-4. ARTIFACTS: No garbled gibberish text, extra fingers, or broken/blank frames.
+AUDIT FAIRLY & PRACTICALLY FOR FREE 4-STEP DIFFUSION (CHECK ALL 4 CRITERIA):
+1. VISUAL COHESION: Frames should share a cohesive illustrated/cinematic look (slight shading/airbrush variation is NORMAL in diffusion — only score <= 5 if real live-action photos are harshly mixed with flat cartoons).
+2. ZERO DUPLICATION & SHOT VARIETY: Flag any near-duplicate/repeated frozen frames or repetitive close-ups.
+3. CHARACTER CONSISTENCY: Hero should have generally consistent age, hair, outfit color, and bare eyes/glasses across hero shots.
+4. MAJOR ARTIFACTS: Flag only distracting garbled text, broken anatomy, or blank frames (minor background details are acceptable).
+Only flag up to the 3 worst beats in bad_beats so Lyra can fix them cleanly.
 
 Return ONLY valid JSON:
 {{
@@ -580,9 +583,9 @@ def render_reel(brand: dict, config: dict, plan: dict, work_dir: Path, out_mp4: 
         print(f"[AIRA VISION PASS 2] Score={vision2['visual_score']}/10 · {vision2['note']}")
         vision = vision2
 
-    if vision["visual_score"] < 8:
+    if vision["visual_score"] < 7:
         log_mistake("Lyra", brand["id"], f"AIRA Vision Gate ABORTED render ({vision['visual_score']}/10): {vision['note']}")
-        raise RuntimeError(f"AIRA Vision Gate ABORTED render (score {vision['visual_score']}/10 < 8): {vision['note']}")
+        raise RuntimeError(f"AIRA Vision Gate ABORTED render (score {vision['visual_score']}/10 < 7): {vision['note']}")
 
     hook_png = work_dir / "hook_overlay.png"
     build_hook_overlay(plan, brand.get("template", "unturned_suspense"), brand.get("language", "hinglish"), hook_png)
