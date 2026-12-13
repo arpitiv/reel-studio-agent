@@ -542,6 +542,12 @@
       "brand_id": "brand_4_paisa",
       "title": "FAILED_RUN",
       "error": "Chromium CDP target failed to start"
+    },
+    {
+      "timestamp": "2026-12-13T21:05:09.235006+00:00",
+      "brand_id": "brand_6_world_en",
+      "title": "FAILED_RUN",
+      "error": "Chromium CDP target failed to start"
     }
   ]
 }
