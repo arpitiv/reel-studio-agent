@@ -106,6 +106,29 @@ def _mood_color_filter(mood: str) -> str:
     return "eq=contrast=1.05:saturation=1.04"
 
 
+def _build_clip_ass(beats: list, starts: list, durations: list, ass_path: Path, language: str = "hinglish"):
+    def fmt(sec):
+        return f"{int(sec // 3600)}:{int((sec % 3600) // 60):02d}:{sec % 60:05.2f}"
+    font_name = "Noto Sans Devanagari" if language == "hindi" else "Open Sans"
+    lines = [
+        "[Script Info]", "ScriptType: v4.00+", f"PlayResX: {W}", f"PlayResY: {H}", "WrapStyle: 2", "",
+        "[V4+ Styles]",
+        "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding",
+        f"Style: Default,{font_name},62,&H00FFFFFF,&H0000D4FF,&H00000000,&H90000000,-1,0,0,0,100,100,0,0,1,6,2,2,70,70,340,1",
+        "", "[Events]", "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text",
+    ]
+    for st, dur, b in zip(starts, durations, beats):
+        txt = str(b.get("caption_line") or b.get("line") or "").replace("\n", " ").strip()
+        if not txt:
+            continue
+        words = txt.split()
+        chunks = [words[j : j + 4] for j in range(0, len(words), 4)]
+        cd = max(0.4, (dur - 0.1) / max(1, len(chunks)))
+        for ci, ch in enumerate(chunks):
+            lines.append(f"Dialogue: 0,{fmt(st + ci * cd)},{fmt(st + (ci + 1) * cd)},Default,,0,0,0,,{' '.join(ch)}")
+    ass_path.write_text("\n".join(lines), encoding="utf-8")
+
+
 def render_clip_bank_reel(
     brand: dict,
     plan: dict,
@@ -113,8 +136,8 @@ def render_clip_bank_reel(
     durations: list,
     work_dir: Path,
     out_mp4: Path,
-    make_bgm_fn,
-    make_ass_fn,
+    synth_bgm_fn,
+    bgm_vol: float = 0.14,
 ) -> dict:
     """
     Engine A (Brand 1 — Real-Life Video Clip Bank + Live Pexels 4K B-Roll):
@@ -213,10 +236,10 @@ def render_clip_bank_reel(
     total_dur = max(1.0, t0)
 
     bgm_wav = work_dir / "cb_bgm.wav"
-    make_bgm_fn(total_dur, starts, beats, brand.get("template", "unturned_suspense"), bgm_wav)
+    synth_bgm_fn(total_dur, starts, beats, plan.get("bgm_mood", "suspense"), bgm_vol, bgm_wav)
 
     ass_path = work_dir / "cb_subs.ass"
-    make_ass_fn(beats, starts, durations, ass_path, brand.get("language", "hinglish"))
+    _build_clip_ass(beats, starts, durations, ass_path, brand.get("language", "hinglish"))
 
     # Burn captions + mix warm cinema audio
     esc_ass = str(ass_path.resolve()).replace("\\", "/").replace(":", "\\:")

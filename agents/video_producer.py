@@ -536,7 +536,7 @@ def render_reel(brand: dict, config: dict, plan: dict, work_dir: Path, out_mp4: 
             return meta
 
         if render_engine == "clip_bank":
-            cb_meta = render_clip_bank_reel(brand, plan, vos, durations, work_dir, out_mp4, generate_bgm, build_ass_subtitles)
+            cb_meta = render_clip_bank_reel(brand, plan, vos, durations, work_dir, out_mp4, synth_bgm_and_sfx, float(config.get('global', {}).get('default_bgm_volume', 0.14)))
             if cb_meta is not None:
                 cb_meta["tts_engine"] = locked_tts_engine
                 cb_meta["draft_only"] = False
