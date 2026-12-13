@@ -844,16 +844,21 @@ def render_motion_drama_video(
     bgm_wav = work_dir / "motion_bgm.wav"
     generate_motion_sfx_bgm(total_dur, starts, beats, style, bgm_wav)
 
-    # Mix voiceover (warm bass boost) + BGM/SFX
-    final_audio = work_dir / "final_audio.aac"
+    # Compute exact frame count per beat so video & audio durations match to the exact millisecond
+    beat_frames = [max(1, int(round(d * FPS))) for d in durations]
+    exact_video_dur = sum(beat_frames) / float(FPS)
+
+    # Mix voiceover (warm bass boost + apad to exact video length) + BGM/SFX into MP4-safe .m4a
+    final_audio = work_dir / "final_audio.m4a"
     subprocess.run(
         [
             "ffmpeg", "-y",
             "-i", str(merged_vo),
             "-i", str(bgm_wav),
             "-filter_complex",
-            "[0:a]equalizer=f=140:t=q:w=1.2:g=3.5,acompressor=threshold=-16dB:ratio=3:attack=10:release=120[v];"
-            "[1:a]volume=0.85[b];[v][b]amix=inputs=2:duration=first:dropout_transition=1,alimiter=limit=0.95[a]",
+            f"[0:a]apad=whole_dur={exact_video_dur:.3f},atrim=0:{exact_video_dur:.3f},equalizer=f=140:t=q:w=1.2:g=3.5,acompressor=threshold=-16dB:ratio=3:attack=10:release=120[v];"
+            f"[1:a]apad=whole_dur={exact_video_dur:.3f},atrim=0:{exact_video_dur:.3f},volume=0.85[b];"
+            "[v][b]amix=inputs=2:duration=longest:dropout_transition=1,alimiter=limit=0.95[a]",
             "-map", "[a]", "-c:a", "aac", "-b:a", "192k", str(final_audio),
         ],
         check=True,
@@ -861,32 +866,41 @@ def render_motion_drama_video(
         stderr=subprocess.DEVNULL,
     )
 
-    # Pipe 30fps RGB frames directly into FFmpeg (zero temp PNG disk bloat!)
+    # Pipe 30fps RGB frames directly into FFmpeg (no -shortest so stdin NEVER closes early!)
+    err_log = work_dir / "ffmpeg_motion_err.log"
     cmd = [
-        "ffmpeg", "-y",
+        "ffmpeg", "-y", "-loglevel", "error",
         "-f", "rawvideo", "-vcodec", "rawvideo",
         "-s", f"{W}x{H}", "-pix_fmt", "rgb24", "-r", str(FPS),
         "-i", "-",
         "-i", str(final_audio),
+        "-map", "0:v:0", "-map", "1:a:0",
         "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",
-        "-c:a", "copy", "-shortest", "-movflags", "+faststart",
+        "-c:a", "copy", "-movflags", "+faststart",
         str(out_mp4),
     ]
-    proc = subprocess.Popen(cmd, stdin=subprocess.PIPE, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-    try:
-        for b, dur, env in zip(beats, durations, envelopes):
-            n_frames = max(1, int(round(dur * FPS)))
-            for fi in range(n_frames):
-                lt = fi / float(FPS)
-                mv = env[min(fi, len(env) - 1)] if env else 0.3
-                fr = _render_scene_frame(bg, b, lt, dur, mv, style, series_label, hook_headline)
-                proc.stdin.write(fr.tobytes())
-    finally:
-        if proc.stdin:
-            proc.stdin.close()
-        ret = proc.wait()
-        if ret != 0:
-            raise RuntimeError(f"Motion Drama FFmpeg render failed with code {ret}")
+    with open(err_log, "wb") as ef:
+        proc = subprocess.Popen(cmd, stdin=subprocess.PIPE, stdout=subprocess.DEVNULL, stderr=ef)
+        pipe_err = None
+        try:
+            for b, dur, n_frames, env in zip(beats, durations, beat_frames, envelopes):
+                for fi in range(n_frames):
+                    lt = fi / float(FPS)
+                    mv = env[min(fi, len(env) - 1)] if env else 0.3
+                    fr = _render_scene_frame(bg, b, lt, dur, mv, style, series_label, hook_headline)
+                    proc.stdin.write(fr.tobytes())
+        except BrokenPipeError as exc:
+            pipe_err = exc
+        finally:
+            try:
+                if proc.stdin:
+                    proc.stdin.close()
+            except Exception:
+                pass
+            ret = proc.wait()
+        if ret != 0 or pipe_err is not None or not out_mp4.exists() or out_mp4.stat().st_size < 10000:
+            ff_msg = err_log.read_text(encoding="utf-8", errors="ignore").strip()[-300:]
+            raise RuntimeError(f"Motion Drama FFmpeg render failed (code {ret}): {ff_msg or pipe_err}")
 
     return {
         "duration": round(total_dur, 2),

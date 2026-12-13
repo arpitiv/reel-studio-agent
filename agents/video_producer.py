@@ -392,7 +392,16 @@ def synthesize_line(
         ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "default=noprint_wrappers=1:nokey=1", str(out_wav)],
         capture_output=True, text=True, check=True,
     )
-    return max(1.45, float(probe.stdout.strip()) + 0.06), engine_used
+    raw_dur = float(probe.stdout.strip())
+    target_dur = round(max(1.45, raw_dur + 0.06), 3)
+    if target_dur > raw_dur + 0.01:
+        pad_wav = out_wav.with_suffix(".pad.wav")
+        subprocess.run(
+            ["ffmpeg", "-y", "-i", str(out_wav), "-af", f"apad=whole_dur={target_dur:.3f}", "-ar", "44100", "-ac", "2", str(pad_wav)],
+            check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+        )
+        pad_wav.replace(out_wav)
+    return target_dur, engine_used
 
 
 def build_hook_overlay(plan: dict, template: str, lang: str, out_png: Path):

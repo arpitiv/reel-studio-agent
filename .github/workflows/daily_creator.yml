@@ -93,6 +93,7 @@ jobs:
           eval python3 agents/agent1_creator.py $ARGS
 
       - name: Commit History, Mistakes Notebook & Approved Scripts
+        if: always()
         run: |
           git config user.name "AIRA Studio Bot"
           git config user.email "bot@reelstudio.local"

@@ -196,6 +196,8 @@ def main():
         subj = "AIRA Studio OS · Production Alert"
     send_telegram(tg)
     send_email_alert(subj, plain)
+    if err_runs and not ok_runs:
+        sys.exit(1)
 
 
 if __name__ == "__main__":
