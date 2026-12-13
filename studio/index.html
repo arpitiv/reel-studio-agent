@@ -1963,6 +1963,7 @@ function toggleSpeaker() {
 }
 
 function endBoardroomCall() {
+  S.councilRunId = (S.councilRunId || 0) + 1;
   stopVoiceInput(false);
   stopCurrentAudio();
   if (S.camStream) toggleCamera();
@@ -2146,71 +2147,76 @@ function base64ToBlobUrl(b64, mime) {
   return URL.createObjectURL(new Blob([bytes], { type: mime }));
 }
 
-function speakCleanEmergencyFallback(clean, who) {
-  if (!window.speechSynthesis) { setSpeakingTile(who, false); resumeMicIfLocked(); return; }
-  try {
-    speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(clean);
-    u.lang = 'hi-IN';
-    u.pitch = 1.0;  // Zero metallic pitch distortion
-    u.rate = 0.98;
-    const voices = speechSynthesis.getVoices() || [];
-    const pick = voices.find((v) => /google/i.test(v.name) && /hi[-_]IN/i.test(v.lang))
-      || voices.find((v) => /hi[-_]IN/i.test(v.lang))
-      || voices.find((v) => /en[-_]IN/i.test(v.lang));
-    if (pick) u.voice = pick;
-    setSpeakingTile(who, true, 'SPEAKING');
-    u.onend = () => { setSpeakingTile(who, false); resumeMicIfLocked(); };
-    u.onerror = () => { setSpeakingTile(who, false); resumeMicIfLocked(); };
-    speechSynthesis.speak(u);
-  } catch {
+function speakCleanEmergencyFallback(clean, who, skipMicResume = false) {
+  return new Promise((resolve) => {
+    const done = () => { setSpeakingTile(who, false); if (!skipMicResume) resumeMicIfLocked(); resolve(); };
+    if (!window.speechSynthesis) { done(); return; }
+    try {
+      speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(clean);
+      u.lang = 'hi-IN';
+      u.pitch = 1.0;
+      u.rate = 0.98;
+      const voices = speechSynthesis.getVoices() || [];
+      const pick = voices.find((v) => /google/i.test(v.name) && /hi[-_]IN/i.test(v.lang))
+        || voices.find((v) => /hi[-_]IN/i.test(v.lang))
+        || voices.find((v) => /en[-_]IN/i.test(v.lang));
+      if (pick) u.voice = pick;
+      setSpeakingTile(who, true, 'SPEAKING');
+      u.onend = done;
+      u.onerror = done;
+      speechSynthesis.speak(u);
+    } catch {
+      done();
+    }
+  });
+}
+
+function playAudioBlobUrl(blobUrl, who, shortName, clean, wavBufForWebAudio = null, skipMicResume = false) {
+  return new Promise(async (resolve) => {
+    const done = () => { setSpeakingTile(who, false); if (!skipMicResume) resumeMicIfLocked(); resolve(true); };
+    if (S.ttsBlobUrl) URL.revokeObjectURL(S.ttsBlobUrl);
+    S.ttsBlobUrl = blobUrl;
+
+    const el = document.getElementById('ttsPlayer');
+    if (el) {
+      try {
+        el.muted = false;
+        el.volume = 1.0;
+        el.src = S.ttsBlobUrl;
+        el.onended = done;
+        el.onerror = done;
+        setSpeakingTile(who, true, 'SPEAKING');
+        await el.play();
+        return;
+      } catch {}
+    }
+
+    if (wavBufForWebAudio && S.audioCtx) {
+      try {
+        if (S.audioCtx.state === 'suspended') await S.audioCtx.resume();
+        const decoded = await S.audioCtx.decodeAudioData(wavBufForWebAudio.slice(0));
+        const src = S.audioCtx.createBufferSource();
+        src.buffer = decoded;
+        src.connect(S.audioCtx.destination);
+        S.currentSource = src;
+        setSpeakingTile(who, true, 'SPEAKING');
+        src.onended = done;
+        src.start(0);
+        return;
+      } catch {}
+    }
+
     setSpeakingTile(who, false);
-    resumeMicIfLocked();
-  }
+    const sub = document.getElementById('liveSubtitle');
+    sub.innerHTML = `<button class="sec sm" onclick="replayPendingAudio()" style="padding:3px 10px;margin-right:6px;">▶ Hear ${esc(shortName)}</button> ${esc(clean)}`;
+    if (!skipMicResume) resumeMicIfLocked();
+    resolve(true);
+  });
 }
 
-async function playAudioBlobUrl(blobUrl, who, shortName, clean, wavBufForWebAudio = null) {
-  if (S.ttsBlobUrl) URL.revokeObjectURL(S.ttsBlobUrl);
-  S.ttsBlobUrl = blobUrl;
-
-  const el = document.getElementById('ttsPlayer');
-  if (el) {
-    try {
-      el.muted = false;
-      el.volume = 1.0;
-      el.src = S.ttsBlobUrl;
-      el.onended = () => { setSpeakingTile(who, false); resumeMicIfLocked(); };
-      el.onerror = () => { setSpeakingTile(who, false); resumeMicIfLocked(); };
-      setSpeakingTile(who, true, 'SPEAKING');
-      await el.play();
-      return true;
-    } catch {}
-  }
-
-  if (wavBufForWebAudio && S.audioCtx) {
-    try {
-      if (S.audioCtx.state === 'suspended') await S.audioCtx.resume();
-      const decoded = await S.audioCtx.decodeAudioData(wavBufForWebAudio.slice(0));
-      const src = S.audioCtx.createBufferSource();
-      src.buffer = decoded;
-      src.connect(S.audioCtx.destination);
-      S.currentSource = src;
-      setSpeakingTile(who, true, 'SPEAKING');
-      src.onended = () => { setSpeakingTile(who, false); resumeMicIfLocked(); };
-      src.start(0);
-      return true;
-    } catch {}
-  }
-
-  setSpeakingTile(who, false);
-  const sub = document.getElementById('liveSubtitle');
-  sub.innerHTML = `<button class="sec sm" onclick="replayPendingAudio()" style="padding:3px 10px;margin-right:6px;">▶ Hear ${esc(shortName)}</button> ${esc(clean)}`;
-  resumeMicIfLocked();
-  return true;
-}
-
-async function speakLine(text, who, formalMode = false) {
-  if (!S.speakerOn) { setSpeakingTile(who, false); resumeMicIfLocked(); return; }
+async function speakLine(text, who, formalMode = false, skipMicResume = false) {
+  if (!S.speakerOn) { setSpeakingTile(who, false); if (!skipMicResume) resumeMicIfLocked(); return; }
   stopCurrentAudio();
   const clean = text
     .replace(/<config_patch>[\s\S]*?<\/config_patch>/g, '')
@@ -2218,7 +2224,7 @@ async function speakLine(text, who, formalMode = false) {
     .replace(/v(\d+)\.(\d+)(?:\.(\d+))?/gi, 'version $1 point $2')
     .trim()
     .slice(0, 320);
-  if (!clean) { setSpeakingTile(who, false); resumeMicIfLocked(); return; }
+  if (!clean) { setSpeakingTile(who, false); if (!skipMicResume) resumeMicIfLocked(); return; }
 
   const t = getTeam();
   const shortName = { aira: 'AIRA', agent1: t.agent1.name, agent4: t.agent4.name, agent2: t.agent2.name, agent3: t.agent3.name }[who] || 'AIRA';
@@ -2283,7 +2289,7 @@ async function speakLine(text, who, formalMode = false) {
   if (audioB64) {
     const wavBuf = pcm24kToArrayBuffer(audioB64);
     const url = URL.createObjectURL(new Blob([wavBuf], { type: 'audio/wav' }));
-    await playAudioBlobUrl(url, who, shortName, clean, wavBuf);
+    await playAudioBlobUrl(url, who, shortName, clean, wavBuf, skipMicResume);
     return;
   }
 
@@ -2309,7 +2315,7 @@ async function speakLine(text, who, formalMode = false) {
         const b64 = (sdata.audios && sdata.audios[0]) || '';
         if (b64) {
           const url = base64ToBlobUrl(b64, 'audio/mpeg');
-          await playAudioBlobUrl(url, who, shortName, clean, null);
+          await playAudioBlobUrl(url, who, shortName, clean, null, skipMicResume);
           return;
         }
       } else {
@@ -2322,7 +2328,7 @@ async function speakLine(text, who, formalMode = false) {
 
   // PRIORITY 3: Clean Un-pitched Emergency Fallback (only if all Gemini keys + Sarvam are unavailable)
   if (lastErr) toast(`Voice keys busy (${lastErr}) — using clean backup voice`);
-  speakCleanEmergencyFallback(clean, who);
+  await speakCleanEmergencyFallback(clean, who, skipMicResume);
 }
 
 async function callBoardroomGemini(prompt) {
@@ -2361,19 +2367,12 @@ async function sendBoardroom() {
   feed.innerHTML += `<div class="msg user"><div class="msg-sender">${esc(t.founder_name)} · Founder</div>${esc(q)}</div>`;
   feed.scrollTop = feed.scrollHeight;
 
+  S.councilRunId = (S.councilRunId || 0) + 1;
+  const runId = S.councilRunId;
   const isFormalMode = S.meetTarget !== 'aira';
   const activeSpeaker = S.meetTarget === 'all' ? 'aira' : S.meetTarget;
   setSpeakingTile(activeSpeaker, true, 'THINKING');
-  document.getElementById('liveSubtitle').textContent = 'Thinking...';
-
-  const roleDesc = {
-    aira: `You are AIRA in a PRIVATE 1-on-1 chat with ${t.founder_name}. Be warm, natural, friendly, and conversational (avoid repeating "Boss"). Reply in crisp Indian Hinglish (STRICTLY 1-2 short sentences so voice plays instantly).`,
-    all: `You are AIRA chairing a FORMAL EXECUTIVE BOARDROOM COUNCIL with Kael (Story), Lyra (Visuals), Soren (Data), and Orion (Watchdog) present alongside ${t.founder_name}. Maintain crisp, poised, professional executive tone (NO casual slang). Summarize the team's aligned stance in 2-3 tight Hinglish sentences.`,
-    agent1: `You are ${t.agent1.name} (Story Director) in a formal studio briefing with ${t.founder_name}. Reply professionally in 1-2 sharp Hinglish sentences.`,
-    agent4: `You are ${t.agent4.name} (Visual & Audio Director) in a formal studio briefing with ${t.founder_name}. Reply professionally in 1-2 crisp Hinglish sentences.`,
-    agent2: `You are ${t.agent2.name} (Data & Growth Analyst) in a formal studio briefing with ${t.founder_name}. Reply professionally with grounded numbers in 1-2 Hinglish sentences.`,
-    agent3: `You are ${t.agent3.name} (Systems Watchdog) in a formal studio briefing with ${t.founder_name}. Reply professionally on pipeline health in 1-2 Hinglish sentences.`,
-  }[S.meetTarget];
+  document.getElementById('liveSubtitle').textContent = S.meetTarget === 'all' ? 'Council discussing...' : 'Thinking...';
 
   const ctx = {
     study_mode: !!S.config?.global?.study_mode,
@@ -2385,24 +2384,108 @@ async function sendBoardroom() {
     recent_reels: (S.history?.reels || []).slice(-4).map((r) => ({ title: r.title, script: r.quality_score, visual: r.visual_score, cuts: r.beats_count, error: r.error || null })),
   };
 
+  const execPatchRule = `FULL EXECUTIVE ACCESS: Whenever the founder orders ANY studio or brand change — including changing a brand's niche/topics, switching content_mode ("standalone", "serialized_drama" for copyright-safe multi-episode Pocket-FM style cliffhanger series, or "book_breakdown" for copyright-safe book lessons/reviews), enabling/pausing brand_4_series, updating art_style, character_bible, weekly_topics (7 crisp rotating topics), custom_topic_queue, enabling/pausing a brand, toggling study_mode, or adding benchmark_channels — include a complete config_patch object.`;
+
+  // === LIVE MULTI-AGENT COUNCIL ROUNDTABLE (ALL 5 MEMBERS PARTICIPATE!) ===
+  if (S.meetTarget === 'all') {
+    const councilPrompt = `You are orchestrating a LIVE EXECUTIVE BOARDROOM COUNCIL with Founder ${t.founder_name}.
+ALL 5 MEMBERS ARE PRESENT AND PARTICIPATING:
+- "agent1" (${t.agent1.name}, Story Director): story, hooks, series & scripts.
+- "agent4" (${t.agent4.name}, Visual & Audio Director): visuals, FLUX style, pacing & sound.
+- "agent2" (${t.agent2.name}, Growth & Data Analyst): trends, views, retention & benchmarks.
+- "agent3" (${t.agent3.name}, Systems Watchdog): pipeline health, self-healing & reliability.
+- "aira" (AIRA, Chief of Staff): synthesizes the team's inputs and gives the final executive decision.
+
+LIVE STUDIO DATA: ${JSON.stringify(ctx)}
+FOUNDER SAID: ${q}
+${execPatchRule}
+
+Return ONLY valid JSON (no markdown fences) where 3 to 5 members actively speak in order (relevant directors FIRST, and ALWAYS ending with "aira" as the final speaker!). Keep each member's line to 1 crisp, natural, professional Indian Hinglish sentence (max 22 words each so the live voice roundtable flows smoothly!):
+{
+  "turns": [
+    {"who": "agent1", "line": "..."},
+    {"who": "agent4", "line": "..."},
+    {"who": "agent2", "line": "..."},
+    {"who": "agent3", "line": "..."},
+    {"who": "aira", "line": "..."}
+  ],
+  "config_patch": null
+}`;
+    try {
+      const raw = await callBoardroomGemini(councilPrompt);
+      if (S.councilRunId !== runId) return;
+      const s = raw.indexOf('{'), e = raw.lastIndexOf('}');
+      const parsed = (s >= 0 && e > s) ? JSON.parse(raw.slice(s, e + 1)) : { turns: [{ who: 'aira', line: raw }] };
+      const turns = (parsed.turns || []).filter((x) => x && x.line);
+      if (!turns.length) turns.push({ who: 'aira', line: 'Team aligned hai, Arpit.' });
+
+      const nameMap = {
+        aira: 'AIRA · Chief of Staff',
+        agent1: `${t.agent1.name} · Story`,
+        agent4: `${t.agent4.name} · Visuals`,
+        agent2: `${t.agent2.name} · Analyst`,
+        agent3: `${t.agent3.name} · Watchdog`,
+      };
+      const shortMap = { aira: 'AIRA', agent1: t.agent1.name, agent4: t.agent4.name, agent2: t.agent2.name, agent3: t.agent3.name };
+
+      let patchHtml = '';
+      if (parsed.config_patch && typeof parsed.config_patch === 'object') {
+        const pid = 'p_' + Date.now();
+        window._patches = window._patches || {};
+        window._patches[pid] = JSON.stringify(parsed.config_patch, null, 2);
+        patchHtml = `<div class="patch-card"><strong>Executive Patch Ready</strong><pre>${esc(window._patches[pid])}</pre><button class="pri sm" onclick="applyPatch('${pid}')">Approve &amp; Apply</button></div>`;
+      }
+
+      // Speak each member sequentially, lighting up each tile one by one!
+      for (let idx = 0; idx < turns.length; idx++) {
+        if (S.councilRunId !== runId) break;
+        const turn = turns[idx];
+        const who = nameMap[turn.who] ? turn.who : 'aira';
+        const isLast = idx === turns.length - 1;
+        const extraPatch = isLast ? patchHtml : '';
+        feed.innerHTML += `<div class="msg"><div class="msg-sender">${esc(nameMap[who])}</div>${esc(turn.line)}${extraPatch}</div>`;
+        feed.scrollTop = feed.scrollHeight;
+        document.getElementById('liveSubtitle').textContent = `${shortMap[who]}: ${turn.line.replace(/\s+/g, ' ')}`;
+        await speakLine(turn.line, who, true, !isLast);
+      }
+      if (patchHtml && S.councilRunId === runId) openModal('transcriptModal');
+      if (S.councilRunId === runId && !S.speakerOn) resumeMicIfLocked();
+    } catch (e) {
+      setSpeakingTile('aira', false);
+      document.getElementById('liveSubtitle').textContent = `Error: ${e.message}`;
+      feed.innerHTML += `<div class="msg"><div class="msg-sender">System</div>Council error: ${esc(e.message)}</div>`;
+      resumeMicIfLocked();
+    }
+    return;
+  }
+
+  // === 1-ON-1 AIRA OR SINGLE DIRECTOR BRIEFING ===
+  const roleDesc = {
+    aira: `You are AIRA in a PRIVATE 1-on-1 chat with ${t.founder_name}. Be warm, natural, friendly, and conversational (avoid repeating "Boss"). Reply in crisp Indian Hinglish (STRICTLY 1-2 short sentences so voice plays instantly).`,
+    agent1: `You are ${t.agent1.name} (Story Director) in a formal studio briefing with ${t.founder_name}. Reply professionally in 1-2 sharp Hinglish sentences.`,
+    agent4: `You are ${t.agent4.name} (Visual & Audio Director) in a formal studio briefing with ${t.founder_name}. Reply professionally in 1-2 crisp Hinglish sentences.`,
+    agent2: `You are ${t.agent2.name} (Data & Growth Analyst) in a formal studio briefing with ${t.founder_name}. Reply professionally with grounded numbers in 1-2 Hinglish sentences.`,
+    agent3: `You are ${t.agent3.name} (Systems Watchdog) in a formal studio briefing with ${t.founder_name}. Reply professionally on pipeline health in 1-2 Hinglish sentences.`,
+  }[S.meetTarget];
+
   const prompt = `${roleDesc}
 LIVE STUDIO DATA: ${JSON.stringify(ctx)}
 FOUNDER SAID: ${q}
-FULL EXECUTIVE ACCESS: Whenever the founder orders ANY studio or brand change — including changing a brand's niche/topics, switching content_mode ("standalone", "serialized_drama" for copyright-safe multi-episode Pocket-FM style cliffhanger series, or "book_breakdown" for copyright-safe book lessons/reviews), enabling/pausing brand_4_series, updating art_style, character_bible (use object/scene focus with NO character face if explainer!), weekly_topics (generate 7 crisp rotating topics!), custom_topic_queue, enabling/pausing a brand, toggling study_mode, or adding benchmark_channels — you MUST append a complete, ready-to-apply <config_patch>{"brand_id":"brand_1_suspense","patch":{"niche":"...","art_style":"...","character_bible":"...","weekly_topics":[...],"custom_topic_queue":[...]}}</config_patch> (omit brand_id for global patches like {"patch":{"study_mode":true,"benchmark_channels":[...]}}). Keep spoken text short & natural (no bullet lists or markdown stars).`;
+${execPatchRule} Append it wrapped in <config_patch>{"brand_id":"...","patch":{...}}</config_patch> (omit brand_id for global patches). Keep spoken text short & natural (no bullet lists or markdown stars).`;
 
   try {
     const reply = await callBoardroomGemini(prompt);
+    if (S.councilRunId !== runId) return;
     const patchMatch = reply.match(/<config_patch>([\s\S]*?)<\/config_patch>/);
     const visibleText = reply.replace(/<config_patch>[\s\S]*?<\/config_patch>/g, '').trim();
     const senderLabel = {
       aira: 'AIRA · 1-on-1',
-      all: 'AIRA · Executive Council',
       agent1: `${t.agent1.name} · Story`,
       agent4: `${t.agent4.name} · Visuals`,
       agent2: `${t.agent2.name} · Analyst`,
       agent3: `${t.agent3.name} · Watchdog`,
     }[S.meetTarget];
-    const shortName = { aira: 'AIRA', all: 'AIRA (Council)', agent1: t.agent1.name, agent4: t.agent4.name, agent2: t.agent2.name, agent3: t.agent3.name }[S.meetTarget];
+    const shortName = { aira: 'AIRA', agent1: t.agent1.name, agent4: t.agent4.name, agent2: t.agent2.name, agent3: t.agent3.name }[S.meetTarget];
 
     let patchHtml = '';
     if (patchMatch) {
@@ -2415,7 +2498,7 @@ FULL EXECUTIVE ACCESS: Whenever the founder orders ANY studio or brand change �
     feed.innerHTML += `<div class="msg"><div class="msg-sender">${esc(senderLabel)}</div>${esc(visibleText)}${patchHtml}</div>`;
     feed.scrollTop = feed.scrollHeight;
     document.getElementById('liveSubtitle').textContent = `${shortName}: ${visibleText.replace(/\s+/g, ' ')}`;
-    speakLine(visibleText, activeSpeaker, isFormalMode);
+    await speakLine(visibleText, activeSpeaker, isFormalMode, false);
   } catch (e) {
     setSpeakingTile(activeSpeaker, false);
     document.getElementById('liveSubtitle').textContent = `Error: ${e.message}`;

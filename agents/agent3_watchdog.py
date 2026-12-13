@@ -82,6 +82,24 @@ def format_ceo_dispatch(header: str, status_line: str, items: list, footer_note:
     return tg, plain
 
 
+
+def trigger_auto_retry(brand_id: str) -> bool:
+    """Orion Watchdog dispatches 1 clean self-healed retry of daily_creator.yml when today's run failed."""
+    tok = os.environ.get("GITHUB_TOKEN", "").strip()
+    repo = os.environ.get("GITHUB_REPOSITORY", "").strip()
+    if not (tok and repo):
+        return False
+    try:
+        r = requests.post(
+            f"https://api.github.com/repos/{repo}/actions/workflows/daily_creator.yml/dispatches",
+            headers={"Authorization": f"Bearer {tok}", "Accept": "application/vnd.github+json"},
+            json={"ref": "main", "inputs": {"brand_id": brand_id, "custom_topic": ""}},
+            timeout=15,
+        )
+        return r.status_code in (200, 201, 204)
+    except Exception:
+        return False
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--test-alert", action="store_true", help="Send a CEO test dispatch to Telegram/Email")
@@ -150,9 +168,22 @@ def main():
             "publish_errors": pub_errors,
         }
 
+    prev_health = load_json(ROOT / "data/health.json", {})
+    today_str = now.strftime("%Y-%m-%d")
+    retried_today = prev_health.get("auto_retried_date") == today_str
+    auto_retried_brands = []
+    if not retried_today:
+        for bid, info in brand_status.items():
+            if info.get("status") == "ERROR" and info.get("last_run_hours_ago", 99) < 14:
+                if trigger_auto_retry(bid):
+                    auto_retried_brands.append(bid)
+                    alerts.append(f"[ORION AUTO-RETRY] Dispatched 1 clean recovery run for {bid}.")
+
     health = {
         "last_check": now.isoformat(),
         "overall_status": "ALERT" if alerts else "HEALTHY",
+        "auto_retried_date": today_str if auto_retried_brands else prev_health.get("auto_retried_date", ""),
+        "auto_retried_brands": auto_retried_brands,
         "alerts": alerts,
         "brand_status": brand_status,
         "alert_channels": {

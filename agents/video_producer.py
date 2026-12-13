@@ -251,7 +251,7 @@ AUDIT FAIRLY & PRACTICALLY FOR FREE 4-STEP DIFFUSION (CHECK ALL 4 CRITERIA):
 2. ZERO DUPLICATION & SHOT VARIETY: Flag any near-duplicate/repeated frozen frames or repetitive close-ups.
 3. CHARACTER CONSISTENCY: Hero should have generally consistent age, hair, outfit color, and bare eyes/glasses across hero shots.
 4. MAJOR ARTIFACTS: Flag only distracting garbled text, broken anatomy, or blank frames (minor background details are acceptable).
-Only flag up to the 3 worst beats in bad_beats so Lyra can fix them cleanly.
+Flag up to the 6 worst beats in bad_beats so Lyra can auto-heal style or duplication cleanly in one pass.
 
 Return ONLY valid JSON:
 {{
@@ -559,13 +559,19 @@ def render_reel(brand: dict, config: dict, plan: dict, work_dir: Path, out_mp4: 
     vision = aira_vision_check(imgs, plan, brand, config, work_dir, pass_num=1)
     print(f"[AIRA VISION PASS 1] Score={vision['visual_score']}/10 · Flagged={len(vision['bad_beats'])} · {vision['note']}")
     fixed_count = 0
-    for item in vision.get("bad_beats", []):
+    style_clash = any(k in (vision.get("note") or "").lower() for k in ("style", "jump", "vector", "cartoon", "photoreal", "airbrush"))
+    heal_style = (
+        "Cinematic 35mm realistic Indian film still, dramatic moody lighting, cohesive live-action cinematography"
+        if (style_clash and vision["visual_score"] < 7)
+        else art_style
+    )
+    for item in (vision.get("bad_beats") or [])[:6]:
         bn = int(item.get("beat_number", 0)) - 1
         if 0 <= bn < len(imgs):
             inc_hero = beats[bn].get("includes_hero", True)
             fix_body = sanitize_image_prompt(item.get("fixed_prompt") or beats[bn]["image_prompt"])
             fix_p = f"{visual_lock}. {fix_body}" if (inc_hero and visual_lock) else fix_body
-            print(f"[LYRA AUTO-FIX] Regenerating Beat #{bn + 1} with locked {locked_provider} ({item.get('issue')})...")
+            print(f"[LYRA AUTO-HEAL] Regenerating Beat #{bn + 1} with locked {locked_provider} ({item.get('issue')})...")
             generate_image_with_fallback(
                 fix_p,
                 imgs[bn],
@@ -573,7 +579,7 @@ def render_reel(brand: dict, config: dict, plan: dict, work_dir: Path, out_mp4: 
                 base_seed + 500 + bn,
                 prev_img=imgs[max(0, bn - 1)],
                 locked_provider=locked_provider,
-                art_style=art_style,
+                art_style=heal_style,
             )
             log_mistake("Lyra", brand["id"], f"Visual drift on beat #{bn + 1}: {item.get('issue', '')}")
             fixed_count += 1
@@ -583,9 +589,13 @@ def render_reel(brand: dict, config: dict, plan: dict, work_dir: Path, out_mp4: 
         print(f"[AIRA VISION PASS 2] Score={vision2['visual_score']}/10 · {vision2['note']}")
         vision = vision2
 
-    if vision["visual_score"] < 7:
+    draft_only = False
+    if vision["visual_score"] <= 4:
         log_mistake("Lyra", brand["id"], f"AIRA Vision Gate ABORTED render ({vision['visual_score']}/10): {vision['note']}")
-        raise RuntimeError(f"AIRA Vision Gate ABORTED render (score {vision['visual_score']}/10 < 7): {vision['note']}")
+        raise RuntimeError(f"AIRA Vision Gate ABORTED render (score {vision['visual_score']}/10 <= 4): {vision['note']}")
+    elif vision["visual_score"] < 7:
+        draft_only = True
+        print(f"[AIRA SMART DRAFT] Score {vision['visual_score']}/10 -> Saving to Private Vault/Drive as DRAFT only (public social publish skipped).")
 
     hook_png = work_dir / "hook_overlay.png"
     build_hook_overlay(plan, brand.get("template", "unturned_suspense"), brand.get("language", "hinglish"), hook_png)
@@ -702,6 +712,7 @@ def render_reel(brand: dict, config: dict, plan: dict, work_dir: Path, out_mp4: 
         "tts_engine": locked_tts_engine,
         "visual_score": vision["visual_score"],
         "visual_fixes": fixed_count,
+        "draft_only": draft_only,
     }
 
 
@@ -731,6 +742,10 @@ def produce_and_publish(brand: dict, config: dict, plan: dict, skip_jitter: bool
         if platforms.get("drive", True):
             folder_id = os.environ.get(brand.get("drive_folder_secret", ""), "") or os.environ.get("DRIVE_FOLDER_DEFAULT", "")
             pub_results["drive"] = upload_to_drive(str(out_mp4), caption, base_title, folder_id)
+
+        if render_meta.get("draft_only"):
+            pub_results["social_status"] = {"status": "draft_only", "reason": f"Visual score {render_meta['visual_score']}/10 held in Vault for safety"}
+            return {"render_meta": render_meta, "publish": pub_results}
 
         prefix = brand.get("secret_prefix", brand["id"].upper())
         if platforms.get("instagram") or platforms.get("facebook"):

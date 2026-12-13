@@ -7,12 +7,53 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "agents"))
 from agent3_watchdog import format_ceo_dispatch, send_email_alert, send_telegram
-from story_room import advance_series_state, create_approved_script, load_json, sanitize_err, save_json
+from story_room import advance_series_state, call_gemini_json, create_approved_script, load_json, log_mistake, sanitize_err, save_json
 from video_producer import produce_and_publish
 
 
+
+def aira_autonomous_self_heal(brand: dict, config: dict, err_txt: str, history: dict) -> str:
+    """
+    AIRA Chief of Staff Autonomous Self-Healing Power:
+    When a brand hits a style-clash abort or 2 consecutive failures while the founder is offline,
+    AIRA diagnoses the root cause and patches studio-config.json safely for the next run.
+    """
+    recent = [r for r in history.get("reels", []) if r.get("brand_id") == brand["id"]][-3:]
+    consec_errs = sum(1 for r in recent if r.get("error"))
+    is_style_err = any(k in err_txt.lower() for k in ("style", "vector", "cartoon", "photoreal", "duplicat", "vision gate"))
+    if not is_style_err and consec_errs < 2:
+        return ""
+    try:
+        model = config.get("global", {}).get("gemini_model", "gemini-3.8-flash")
+        fallbacks = config.get("global", {}).get("gemini_fallback_models", ["gemini-3.5-flash-lite"])
+        prompt = f"""You are AIRA (Chief of Staff) exercising Autonomous Self-Healing on '{brand['name']}'.
+FAILURE REASON: {err_txt}
+CURRENT ART STYLE: {brand.get('art_style')}
+CURRENT CHARACTER BIBLE: {brand.get('character_bible')}
+
+Diagnose why the free 4-step FLUX image model failed and return a SAFE, FLUX-NATIVE fix so the next run passes >=8/10 without human help.
+Rule: Never mix '2D flat-vector' with realistic human skin/age descriptors. Prefer cohesive 'Cinematic 35mm realistic Indian film still' OR pure stylized anime without photo descriptors.
+Return ONLY valid JSON:
+{{
+  "art_style": "Improved cohesive art_style string",
+  "character_bible": "Improved positive character_bible string aligned with art_style",
+  "heal_summary": "1 crisp sentence explaining what AIRA fixed"
+}}"""
+        fix = call_gemini_json(prompt, model, fallbacks, temperature=0.3)
+        if fix.get("art_style"):
+            brand["art_style"] = str(fix["art_style"]).strip()[:240]
+        if fix.get("character_bible"):
+            brand["character_bible"] = str(fix["character_bible"]).strip()[:260]
+        note = str(fix.get("heal_summary") or "AIRA auto-repaired art_style & character_bible for FLUX stability.")[:180]
+        log_mistake("AIRA-SELF-HEAL", brand["id"], note)
+        print(f"[AIRA AUTONOMOUS SELF-HEAL] {brand['id']}: {note}")
+        return note
+    except Exception as exc:
+        print(f"[AIRA SELF-HEAL WARN] {sanitize_err(exc)[:140]}")
+        return ""
+
 def run_brand(brand: dict, config: dict, history: dict, insights: dict, custom_topic: str = "", skip_jitter: bool = False) -> dict:
-    print(f"\n=== [AIRA STUDIO OS v3.3] Brand: {brand['id']} ({brand['name']}) ===")
+    print(f"\n=== [AIRA STUDIO OS v3.4] Brand: {brand['id']} ({brand['name']}) ===")
     # Department 1: Story Room (Kael + Soren Intel + Playbook + Board Council Vote + AIRA Hard >=8/10 Gate)
     plan = create_approved_script(brand, config, history, insights, custom_topic)
 
@@ -111,11 +152,13 @@ def main():
                 "title": "FAILED_RUN",
                 "error": err_txt,
             })
+            heal_note = aira_autonomous_self_heal(b, config, err_txt, history)
             run_results.append({
                 "brand_id": b["id"],
                 "brand_name": b["name"],
                 "status": "error",
                 "error": err_txt[:150],
+                "heal_note": heal_note,
             })
 
     save_json(hist_path, history)
@@ -132,7 +175,8 @@ def main():
             f"{r['brand_name']}: '{r['title']}' ({r['duration']}s · {r['beats_count']} cuts · Script {r['quality_score']}/10 · Visual {r['visual_score']}/10{fix_str} · {', '.join(live_ch) or 'Vault'})"
         )
     for r in err_runs:
-        items.append(f"{r['brand_name']} BLOCKED/FAILED: {r['error']}")
+        h_str = f" | AIRA AUTO-HEALED: {r['heal_note']}" if r.get("heal_note") else ""
+        items.append(f"{r['brand_name']} BLOCKED/FAILED: {r['error']}{h_str}")
 
     if not err_runs:
         tg, plain = format_ceo_dispatch(

@@ -1,5 +1,5 @@
 {
-  "version": "3.3.3",
+  "version": "3.4.0",
   "team": {
     "founder_name": "Arpit",
     "aira": {
@@ -60,27 +60,24 @@
       "template": "unturned_suspense",
       "narrator_mode": "single",
       "ai_label": true,
-      "art_style": "2D flat-vector Indian comic book illustration, bold dark ink outlines, cel-shaded moody teal and amber night lighting, crisp graphic novel aesthetic",
-      "niche": "Chetan Bhagat style thrilling book stories in multi-episode series",
+      "art_style": "Cinematic 35mm realistic Indian thriller film still, dramatic moody teal and amber night lighting, shallow depth of field, cohesive live-action cinematography",
+      "niche": "Real-World Indian Suspense, Scam Traps, Betrayal & Logical Detective Twists",
       "character_bible": "Aarav, 18-year-old Indian college boy with short messy curly black hair, clean-shaven face, clear bare unobstructed eyes, warm brown skin, wearing a dark olive-green pullover hoodie.",
       "voices": {
         "speaker_a": "hi-IN-MadhurNeural",
         "speaker_b": "hi-IN-SwaraNeural"
       },
       "weekly_topics": [
-        "The 3 Mistakes of My Life suspense",
-        "Half Girlfriend untold twists",
-        "Five Point Someone campus drama",
-        "2 States family clash",
-        "One Indian Girl corporate mystery",
-        "Revolution 2020 secrets",
-        "What Young India Wants drama"
+        "Real-World UPI / Phone Scam Twist",
+        "Hostel / College Betrayal Clue Twist",
+        "CCTV / Photo Detail That Exposed A Lie",
+        "Train / Travel Real-Life Danger Twist",
+        "Family Secret / Old Receipt Moral Twist",
+        "Interview / Career Dark Psychology Twist",
+        "28-Second Moral Dilemma Thriller"
       ],
       "competitor_yt_channels": [],
-      "custom_topic_queue": [
-        "Half Girlfriend Episode 1: College Secret",
-        "Half Girlfriend Episode 2: The Turning Point"
-      ],
+      "custom_topic_queue": [],
       "promo_callout": "",
       "drive_folder_secret": "DRIVE_FOLDER_BRAND_1",
       "secret_prefix": "BRAND_1",
@@ -90,7 +87,7 @@
         "facebook": false,
         "youtube": false
       },
-      "content_mode": "book_breakdown"
+      "content_mode": "standalone"
     },
     {
       "id": "brand_2_paradox",
@@ -180,7 +177,7 @@
       "ai_label": true,
       "art_style": "2D Indian webtoon graphic novel illustration, clean crisp dark ink outlines, warm romantic golden-hour and moody twilight cel-shading, expressive modern manhwa aesthetic",
       "niche": "100% Original Indian College Romance, Inter-State Family Drama, Secret Identity & Cliffhanger Serialized Stories (Zero Copyright Risk)",
-      "character_bible": "Kabir (21yo Indian engineering student, wavy black hair, clean-shaven, clear bare unobstructed eyes, warm tan skin, maroon college jacket over white tee) and Meera (20yo South Indian architecture student, long dark braided hair, warm expressive eyes, pastel yellow kurti with silver jhumkas).",
+      "character_bible": "Stylized 2D anime webtoon characters: Kabir (young man with wavy black ink hair, cel-shaded face, maroon college jacket over white tee) and Meera (young woman with long braided dark ink hair, pastel yellow kurti with silver jhumkas).",
       "voices": {
         "speaker_a": "hi-IN-MadhurNeural",
         "speaker_b": "hi-IN-SwaraNeural"
