@@ -321,6 +321,12 @@
       "brand_id": "brand_1_suspense",
       "title": "FAILED_RUN",
       "error": "('invalid_grant: Bad Request', {'error': 'invalid_grant', 'error_description': 'Bad Request'})"
+    },
+    {
+      "timestamp": "2026-12-13T16:42:36.752521+00:00",
+      "brand_id": "brand_2_whatif",
+      "title": "FAILED_RUN",
+      "error": "'duration'"
     }
   ]
 }

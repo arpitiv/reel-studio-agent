@@ -102,6 +102,21 @@
         "rewatch": 8
       },
       "aira_verdict": "P1 perfectly executes the prompt's Episode 1 directive with visceral library tension, realistic tactile props (highlighter roll, notebook doodle), and an organic enemies-to-lovers cliffhanger leading directly into Episode 2."
+    },
+    {
+      "timestamp": "2026-12-13T16:30",
+      "brand_id": "brand_2_whatif",
+      "title": "Kya Hota Agar Saal Bhar Sirf Golgappe Khate?",
+      "beats_count": 14,
+      "overall_score": 9,
+      "scores": {
+        "hook": 9,
+        "logic": 10,
+        "pacing_visual": 10,
+        "interaction": 10,
+        "rewatch": 9
+      },
+      "aira_verdict": "P1 wins for tapping into the universal obsession with street food, delivering high visual comedy, and driving immediate comment section debate."
     }
   ]
 }
