@@ -1169,6 +1169,7 @@ function switchTab(name, btn) {
 async function ghFetch(path, opts = {}) {
   if (!S.repo || !S.pat) throw new Error('Connect GitHub Repo first');
   const r = await fetch(`https://api.github.com/repos/${S.repo}${path}`, {
+    cache: 'no-store',
     ...opts,
     headers: { Authorization: `Bearer ${S.pat}`, Accept: 'application/vnd.github+json', ...(opts.headers || {}) },
   });
@@ -1185,7 +1186,7 @@ function b64Encode(str) {
   return btoa(bin);
 }
 async function readRepoFile(path) {
-  const res = await ghFetch(`/contents/${path}?ref=${encodeURIComponent(S.branch)}`);
+  const res = await ghFetch(`/contents/${path}?ref=${encodeURIComponent(S.branch)}&_t=${Date.now()}`);
   return { text: b64Decode(res.content), sha: res.sha };
 }
 async function writeRepoFile(path, content, sha, message) {
@@ -1297,6 +1298,27 @@ async function syncAll() {
     S.health = JSON.parse(hlt.text);
     S.mistakes = JSON.parse(nb.text);
     S.playbook = JSON.parse(pb.text); S.playbookSha = pb.sha || '';
+    // Direct Private Vault Release sync: ensure EVERY uploaded .mp4 in aira-vault appears in Library!
+    try {
+      const rel = await ghFetch(`/releases/tags/aira-vault?_t=${Date.now()}`);
+      const assets = (rel && rel.assets) || [];
+      const existingAssets = new Set((S.history.reels || []).map((r) => r.publish?.vault?.asset_id).filter(Boolean));
+      const existingNames = new Set((S.history.reels || []).map((r) => r.publish?.vault?.asset_name).filter(Boolean));
+      for (const a of assets) {
+        if (!a.name || !a.name.endsWith('.mp4')) continue;
+        if (existingAssets.has(a.id) || existingNames.has(a.name)) continue;
+        const cleanTitle = a.name.replace(/\.mp4$/i, '').replace(/^brand_\d+_[a-z]+_\d{8}_\d{4}_?/i, '').replace(/_/g, ' ').trim() || a.name;
+        const bMatch = a.name.match(/^(brand_\d+_[a-z]+)/i);
+        S.history.reels.push({
+          timestamp: a.updated_at || a.created_at || new Date().toISOString(),
+          brand_id: bMatch ? bMatch[1] : 'brand_1_suspense',
+          title: cleanTitle,
+          hook: 'Synced directly from Private Vault',
+          publish: { vault: { status: 'ok', asset_id: a.id, asset_name: a.name, asset_api_url: a.url, browser_url: a.browser_download_url } },
+        });
+      }
+      S.history.reels.sort((x, y) => String(x.timestamp || '').localeCompare(String(y.timestamp || '')));
+    } catch {}
     dot.className = 'status-dot ok'; lbl.textContent = 'Live';
     renderAll();
     fetchPipelineRuns();
@@ -2215,21 +2237,25 @@ function playAudioBlobUrl(blobUrl, who, shortName, clean, wavBufForWebAudio = nu
   });
 }
 
-async function speakLine(text, who, formalMode = false, skipMicResume = false) {
-  if (!S.speakerOn) { setSpeakingTile(who, false); if (!skipMicResume) resumeMicIfLocked(); return; }
-  stopCurrentAudio();
-  const clean = text
+S.ttsCooldownUntil = S.ttsCooldownUntil || {};
+
+function cleanSpokenText(text) {
+  return String(text || '')
     .replace(/<config_patch>[\s\S]*?<\/config_patch>/g, '')
     .replace(/[*#`_~]/g, '')
     .replace(/v(\d+)\.(\d+)(?:\.(\d+))?/gi, 'version $1 point $2')
     .trim()
-    .slice(0, 320);
-  if (!clean) { setSpeakingTile(who, false); if (!skipMicResume) resumeMicIfLocked(); return; }
+    .slice(0, 280);
+}
 
+// Fetch audio (returns { url, wavBuf, clean, shortName, err } without playing yet — enables parallel Council prefetch!)
+async function fetchVoiceAudio(text, who, formalMode = false) {
+  const clean = cleanSpokenText(text);
   const t = getTeam();
   const shortName = { aira: 'AIRA', agent1: t.agent1.name, agent4: t.agent4.name, agent2: t.agent2.name, agent3: t.agent3.name }[who] || 'AIRA';
+  if (!clean) return { url: null, wavBuf: null, clean: '', shortName, err: '' };
 
-  // PRIORITY 1: Gemini Native TTS with Automatic 3-Key Rotation (100% Free Daily Reset — saves Sarvam credits!)
+  const now = Date.now();
   const keys = getGeminiKeys();
   const voiceMap = {
     aira: t.aira.voice || 'Aoede',
@@ -2255,47 +2281,44 @@ async function speakLine(text, who, formalMode = false, skipMicResume = false) {
     styleCue = 'Read aloud in a steady, grounded, natural Indian male voice: ';
   }
 
-  let audioB64 = null;
   let lastErr = '';
-  if (keys.length) {
-    setSpeakingTile(who, true, 'VOICE...');
-    for (const key of keys) {
-      try {
-        const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent', {
-          method: 'POST',
-          headers: { 'x-goog-api-key': key, 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            contents: [{ parts: [{ text: `${styleCue}"${clean}"` }] }],
-            generationConfig: {
-              responseModalities: ['AUDIO'],
-              speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName } } },
-            },
-          }),
-        });
-        if (r.ok) {
-          const data = await r.json();
-          const audioPart = (data.candidates?.[0]?.content?.parts || []).find((p) => p.inlineData?.data);
-          if (audioPart) { audioB64 = audioPart.inlineData.data; break; }
-        } else {
-          lastErr = `HTTP ${r.status}`;
-          if (r.status === 429 || r.status >= 500) continue; // rotate to next Gemini key!
+  // PRIORITY 1: Gemini Native TTS with 0ms Dead-Key 429 Cooldown Skip!
+  for (const key of keys) {
+    if ((S.ttsCooldownUntil[key] || 0) > now) continue; // 0ms instant skip of exhausted 429 key!
+    try {
+      const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent', {
+        method: 'POST',
+        headers: { 'x-goog-api-key': key, 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: `${styleCue}"${clean}"` }] }],
+          generationConfig: {
+            responseModalities: ['AUDIO'],
+            speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName } } },
+          },
+        }),
+      });
+      if (r.ok) {
+        const data = await r.json();
+        const audioPart = (data.candidates?.[0]?.content?.parts || []).find((p) => p.inlineData?.data);
+        if (audioPart) {
+          const wavBuf = pcm24kToArrayBuffer(audioPart.inlineData.data);
+          return { url: URL.createObjectURL(new Blob([wavBuf], { type: 'audio/wav' })), wavBuf, clean, shortName, err: '' };
         }
-      } catch (e) {
-        lastErr = e.message || 'net';
+      } else {
+        lastErr = `HTTP ${r.status}`;
+        if (r.status === 429) {
+          S.ttsCooldownUntil[key] = now + 10 * 60 * 1000; // 10-min cooldown so next turns skip in 0ms!
+          continue;
+        }
+        if (r.status >= 500) continue;
       }
+    } catch (e) {
+      lastErr = e.message || 'net';
     }
   }
 
-  if (audioB64) {
-    const wavBuf = pcm24kToArrayBuffer(audioB64);
-    const url = URL.createObjectURL(new Blob([wavBuf], { type: 'audio/wav' }));
-    await playAudioBlobUrl(url, who, shortName, clean, wavBuf, skipMicResume);
-    return;
-  }
-
-  // PRIORITY 2: Sarvam AI Bulbul v3 Backup (Kicks in ONLY when all Gemini keys hit 429 — stretches 93 credits for months!)
-  if (S.sarvam) {
-    setSpeakingTile(who, true, 'BACKUP...');
+  // PRIORITY 2: Sarvam AI Bulbul v3 Backup (fast mp3!)
+  if (S.sarvam && (S.ttsCooldownUntil['sarvam'] || 0) <= now) {
     const sarvamSpeakers = { aira: 'kavya', agent1: 'kabir', agent4: 'priya', agent2: 'shubh', agent3: 'aditya' };
     try {
       const sr = await fetch('https://api.sarvam.ai/text-to-speech', {
@@ -2306,7 +2329,7 @@ async function speakLine(text, who, formalMode = false, skipMicResume = false) {
           target_language_code: 'hi-IN',
           speaker: sarvamSpeakers[who] || 'kavya',
           model: 'bulbul:v3',
-          pace: 1.0,
+          pace: 1.04,
           output_audio_codec: 'mp3',
         }),
       });
@@ -2314,20 +2337,33 @@ async function speakLine(text, who, formalMode = false, skipMicResume = false) {
         const sdata = await sr.json();
         const b64 = (sdata.audios && sdata.audios[0]) || '';
         if (b64) {
-          const url = base64ToBlobUrl(b64, 'audio/mpeg');
-          await playAudioBlobUrl(url, who, shortName, clean, null, skipMicResume);
-          return;
+          return { url: base64ToBlobUrl(b64, 'audio/mpeg'), wavBuf: null, clean, shortName, err: '' };
         }
       } else {
         lastErr = `Sarvam HTTP ${sr.status}`;
+        if (sr.status === 402 || sr.status === 429) S.ttsCooldownUntil['sarvam'] = now + 10 * 60 * 1000;
       }
     } catch (e) {
       lastErr = e.message || 'sarvam_net';
     }
   }
 
-  // PRIORITY 3: Clean Un-pitched Emergency Fallback (only if all Gemini keys + Sarvam are unavailable)
-  if (lastErr) toast(`Voice keys busy (${lastErr}) — using clean backup voice`);
+  return { url: null, wavBuf: null, clean, shortName, err: lastErr };
+}
+
+async function speakLine(text, who, formalMode = false, skipMicResume = false, prefetchedPromise = null) {
+  if (!S.speakerOn) { setSpeakingTile(who, false); if (!skipMicResume) resumeMicIfLocked(); return; }
+  stopCurrentAudio();
+  const clean = cleanSpokenText(text);
+  if (!clean) { setSpeakingTile(who, false); if (!skipMicResume) resumeMicIfLocked(); return; }
+
+  setSpeakingTile(who, true, 'VOICE...');
+  const res = prefetchedPromise ? await prefetchedPromise : await fetchVoiceAudio(clean, who, formalMode);
+  if (res && res.url) {
+    await playAudioBlobUrl(res.url, who, res.shortName, res.clean, res.wavBuf, skipMicResume);
+    return;
+  }
+  if (res && res.err) toast(`Voice keys busy (${res.err}) — clean backup`);
   await speakCleanEmergencyFallback(clean, who, skipMicResume);
 }
 
@@ -2400,7 +2436,7 @@ LIVE STUDIO DATA: ${JSON.stringify(ctx)}
 FOUNDER SAID: ${q}
 ${execPatchRule}
 
-Return ONLY valid JSON (no markdown fences) where 3 to 5 members actively speak in order (relevant directors FIRST, and ALWAYS ending with "aira" as the final speaker!). Keep each member's line to 1 crisp, natural, professional Indian Hinglish sentence (max 22 words each so the live voice roundtable flows smoothly!):
+Return ONLY valid JSON (no markdown fences) where 3 to 5 members actively speak in order (relevant directors FIRST, and ALWAYS ending with "aira" as the final speaker!). Keep each member's line to 1 crisp, natural, professional Indian Hinglish sentence (max 16 words each so the live voice roundtable is super fast and punchy!):
 {
   "turns": [
     {"who": "agent1", "line": "..."},
@@ -2436,17 +2472,26 @@ Return ONLY valid JSON (no markdown fences) where 3 to 5 members actively speak 
         patchHtml = `<div class="patch-card"><strong>Executive Patch Ready</strong><pre>${esc(window._patches[pid])}</pre><button class="pri sm" onclick="applyPatch('${pid}')">Approve &amp; Apply</button></div>`;
       }
 
-      // Speak each member sequentially, lighting up each tile one by one!
+      // Pipelined Council Playback: prefetch NEXT speaker's audio in background while CURRENT speaker talks (ZERO dead gap!)
+      let nextAudioPromise = S.speakerOn ? fetchVoiceAudio(turns[0].line, nameMap[turns[0].who] ? turns[0].who : 'aira', true) : null;
       for (let idx = 0; idx < turns.length; idx++) {
         if (S.councilRunId !== runId) break;
         const turn = turns[idx];
         const who = nameMap[turn.who] ? turn.who : 'aira';
         const isLast = idx === turns.length - 1;
+        const curAudioPromise = nextAudioPromise;
+        // Kick off next speaker's audio fetch RIGHT NOW in parallel!
+        if (!isLast && S.speakerOn) {
+          const nt = turns[idx + 1];
+          nextAudioPromise = fetchVoiceAudio(nt.line, nameMap[nt.who] ? nt.who : 'aira', true);
+        } else {
+          nextAudioPromise = null;
+        }
         const extraPatch = isLast ? patchHtml : '';
         feed.innerHTML += `<div class="msg"><div class="msg-sender">${esc(nameMap[who])}</div>${esc(turn.line)}${extraPatch}</div>`;
         feed.scrollTop = feed.scrollHeight;
         document.getElementById('liveSubtitle').textContent = `${shortMap[who]}: ${turn.line.replace(/\s+/g, ' ')}`;
-        await speakLine(turn.line, who, true, !isLast);
+        await speakLine(turn.line, who, true, !isLast, curAudioPromise);
       }
       if (patchHtml && S.councilRunId === runId) openModal('transcriptModal');
       if (S.councilRunId === runId && !S.speakerOn) resumeMicIfLocked();
