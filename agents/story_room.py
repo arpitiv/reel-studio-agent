@@ -57,20 +57,23 @@ def call_gemini_json(prompt: str, model: str = "gemini-3.8-flash", fallback_mode
     if not api_key:
         raise RuntimeError("Missing GEMINI_API_KEY secret.")
     candidates = []
-    for m in [model] + (fallback_models or ["gemini-3.8-flash", "gemini-3.5-flash-lite"]):
+    for m in [model] + (fallback_models or ["gemini-3.8-flash", "gemini-3.5-flash-lite"]) + ["gemini-2.5-flash", "gemini-2.5-flash-lite"]:
         m = (m or "").strip()
         if m and m not in candidates:
             candidates.append(m)
 
     last_err = "Unknown error"
-    headers = {"x-goog-api-key": api_key, "Content-Type": "application/json"}
     payload = {
         "contents": [{"parts": [{"text": prompt}]}],
         "generationConfig": {"temperature": temperature, "responseMimeType": "application/json"},
     }
+    key_idx = 0
     for m in candidates:
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent"
-        for attempt, wait_s in enumerate((8, 20, 40), start=1):
+        for attempt, wait_s in enumerate((4, 12, 24), start=1):
+            cur_key = api_keys[key_idx % len(api_keys)]
+            key_idx += 1
+            headers = {"x-goog-api-key": cur_key, "Content-Type": "application/json"}
             try:
                 resp = requests.post(url, headers=headers, json=payload, timeout=95)
                 if resp.status_code in (429, 500, 502, 503, 504):

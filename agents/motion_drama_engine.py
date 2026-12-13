@@ -513,9 +513,7 @@ def draw_character_rig(
     ink = (18, 14, 12, 255)
     lw = max(3, int(7 * s))
 
-    if style == "college_romance":
-        _draw_bg_college_romance(bg)
-    elif style == "what_if_host":
+    if style == "what_if_host":
         skin = (232, 234, 240, 255)
         shirt = (122, 188, 245, 255)
         shirt_accent = (240, 248, 255, 230)
@@ -1023,7 +1021,9 @@ def render_motion_drama_video(
 
     # Pre-render static background once (massive speed boost!)
     bg = Image.new("RGBA", (W, H), (14, 16, 22, 255))
-    if style == "what_if_host":
+    if style == "college_romance":
+        _draw_bg_college_romance(bg)
+    elif style == "what_if_host":
         _draw_bg_whatif(bg)
     elif style == "finance_visual":
         _draw_bg_finance(bg)
