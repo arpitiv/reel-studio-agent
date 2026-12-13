@@ -18,10 +18,12 @@ def aira_autonomous_self_heal(brand: dict, config: dict, err_txt: str, history: 
     When a brand hits a style-clash abort or 2 consecutive failures while the founder is offline,
     AIRA diagnoses the root cause and patches studio-config.json safely for the next run.
     """
-    recent = [r for r in history.get("reels", []) if r.get("brand_id") == brand["id"]][-3:]
-    consec_errs = sum(1 for r in recent if r.get("error"))
-    is_style_err = any(k in err_txt.lower() for k in ("style", "vector", "cartoon", "photoreal", "duplicat", "vision gate"))
-    if not is_style_err and consec_errs < 2:
+    low_err = (err_txt or "").lower()
+    # NEVER rewrite art_style/character_bible on OAuth, token, network, quota, or Python runtime errors!
+    if any(k in low_err for k in ("invalid_grant", "unauthorized", "401", "403", "429", "503", "quota", "token", "credential", "nameerror", "typeerror", "broken pipe", "ffmpeg", "timeout")):
+        return ""
+    is_style_err = any(k in low_err for k in ("style", "vector", "cartoon", "photoreal", "duplicat", "vision gate"))
+    if not is_style_err:
         return ""
     try:
         model = config.get("global", {}).get("gemini_model", "gemini-3.8-flash")

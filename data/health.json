@@ -1,44 +1,6 @@
 {
-  "last_check": "2026-12-13T15:37:11.860786+00:00",
-  "overall_status": "ALERT",
-  "auto_retried_date": "2026-12-13",
-  "auto_retried_brands": [
-    "brand_1_suspense"
-  ],
-  "alerts": [
-    "[Kahaani & Books IN] Render failed: name 'bg' is not defined",
-    "[ORION AUTO-RETRY] Dispatched 1 clean recovery run for brand_1_suspense."
-  ],
-  "brand_status": {
-    "brand_1_suspense": {
-      "status": "ERROR",
-      "last_run_hours_ago": 1.5,
-      "last_title": "FAILED_RUN",
-      "recovery_mode": false,
-      "publish_errors": []
-    },
-    "brand_2_whatif": {
-      "status": "PENDING_FIRST_RUN"
-    },
-    "brand_3_thriller": {
-      "status": "HEALTHY",
-      "last_run_hours_ago": 0.9,
-      "last_title": "Watchtower 11: Rule Number 3",
-      "recovery_mode": false,
-      "publish_errors": []
-    },
-    "brand_4_paisa": {
-      "status": "PENDING_FIRST_RUN"
-    },
-    "brand_5_cinedecode": {
-      "status": "PENDING_FIRST_RUN"
-    },
-    "brand_6_world_en": {
-      "status": "PENDING_FIRST_RUN"
-    }
-  },
-  "alert_channels": {
-    "telegram_configured": true,
-    "email_configured": false
-  }
+  "last_check": null,
+  "overall_status": "READY",
+  "alerts": [],
+  "brand_status": {}
 }

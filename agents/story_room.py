@@ -428,7 +428,8 @@ Return ONLY valid JSON:
       "caption_line": "5-9 words crisp punchy caption",
       "tts_line": "Exact same line in pure Devanagari (for hinglish/hindi) or English with expressive punctuation",
       "image_prompt": "Specific filmable camera angle, physical setting, object/action, and lighting (do NOT repeat art style; describe concrete scene action)",
-      "scene_type": "poll_recap | character_scene | hud_alert | prop_zoom | tactical_map | flashlight_reveal | rules_sheet | stat_counter | blueprint_diagram | split_choice",
+      "shot": "hook_host | full_visual | host_react | closeup_a | closeup_b | two_shot | cta",
+      "callout": "Optional crisp 2-5 word visual headline or stat badge for this scene",
       "emotion": "neutral | scared | shocked | angry | thinking",
       "counter_label": "Optional short HUD counter like DASTAK 1/3 or STEP 2/5",
       "hud_header": "Optional alert/blueprint header",
@@ -439,7 +440,7 @@ Return ONLY valid JSON:
       "cta_text": "Final beat CTA like COMMENT KARO · PART 2",
       "broll_keyword": "2-4 English words for real Pexels 4K B-roll (e.g. indian coffee rain window)",
       "motion": "zoom_in | zoom_out | pan_right | pan_left | zoom_in_fast",
-      "sfx": "none | knock_thak | radio_static | lock_click | pop_tick | heartbeat | sms_ding | phone_buzz | boom | clock_tick | whoosh"
+      "sfx": "whoosh | pop | boom | heartbeat | ding | reveal | riser | chime"
     }}
   ]
 }}"""
