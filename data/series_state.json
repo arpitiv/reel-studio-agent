@@ -3,15 +3,16 @@
     "brand_1_suspense": {
       "series_title": "Campus Ka Jhootha Rishta",
       "season": 1,
-      "current_episode": 1,
+      "current_episode": 2,
       "total_episodes": 10,
-      "premise": "A broke scholarship student signs a fake engagement contract with an ambitious heiress to save his degree, spiraling into campus power games.",
-      "cast_bible": "Kabir (21-year-old Indian student, wavy black hair, clean-shaven, clear bare unobstructed eyes, maroon jacket) and Aishwarya (20-year-old South Indian student, long dark braided hair, warm expressive eyes, pastel yellow kurti)",
-      "last_cliffhanger": "Kabir holds the pen above the contract line as campus bells chime five minutes to expulsion deadline. Episode 2 ke liye follow karo!",
+      "premise": "Expulsion se bachne ke liye Kabir aur wealthy campus topper Aishwarya ek contract relationship me aate hain, jisme college management ke dark financial secrets chhupe hain.",
+      "cast_bible": "Kabir (handsome 22-year-old Indian college student, messy dark hair, light stubble, black shirt) and Aishwarya (graceful 21-year-old Indian college student, long wavy dark hair, deep burgundy kurta).",
+      "last_cliffhanger": "Audit room ka darwaaza bahar se lock ho jata hai aur file par Dean ke signed transactions samne aate hain.",
       "episode_recaps": [
-        "Ep 1: Jab Kabir ki fees counter par Aishwarya ne chaar lakh bhare, Kabir ko laga ye dosti hai, par uske peeche ek khatarnak fake engagement contract tha."
+        "Ep 1: Jab Kabir ki fees counter par Aishwarya ne chaar lakh bhare, Kabir ko laga ye dosti hai, par uske peeche ek khatarnak fake engagement contract tha.",
+        "Ep 2: Fees receipt ke badle Aishwarya ne Kabir ko diamond ring pehna kar campus scholarship scam ke secret audit room me ghusa diya."
       ],
-      "updated_at": "2026-12-13T11:18"
+      "updated_at": "2026-12-13T11:51"
     }
   }
 }

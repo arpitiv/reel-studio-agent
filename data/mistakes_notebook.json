@@ -17,6 +17,12 @@
       "agent": "Lyra",
       "brand_id": "brand_1_suspense",
       "lesson": "Visual drift on beat #11: Character incorrectly includes glasses."
+    },
+    {
+      "timestamp": "2026-12-13T11:42",
+      "agent": "Kael",
+      "brand_id": "brand_1_suspense",
+      "lesson": "Script scored 5/10 on 'Fake Ring Ka Faisla': The script fails the pacing rubric because it only has 10 beats instead of the required 12-16 fast beats, and logic suffers from character name inconsistency between Aishwarya in the prompt/twist"
     }
   ]
 }

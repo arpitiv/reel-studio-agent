@@ -190,6 +190,57 @@
         "likes": null,
         "comments": null
       }
+    },
+    {
+      "timestamp": "2026-12-13T11:51:46.723530+00:00",
+      "brand_id": "brand_1_suspense",
+      "blueprint_id": "original",
+      "title": "Campus Ka Jhootha Rishta: Ep 2 - Fake Ring Ka Faisla",
+      "hook": "DIAMOND RING KA DHOKHA TRUSTEES THEEK PEECHE HAIN!",
+      "caption": "Aishwarya ne Kabir ko itne bade risk me kyu daala? Rewatch Clue: Kya tumne second 5 par notice kiya ki Aishwarya ne ring kiski pocket se nikali thi? #CampusKaJhoothaRishta #CollegeRomance #HindiStories #IndianDrama #SuspenseStory #CampusSecrets",
+      "tags": [
+        "CampusKaJhoothaRishta",
+        "CollegeRomance",
+        "HindiStories",
+        "IndianDrama",
+        "SuspenseStory",
+        "CampusSecrets",
+        "StoryShorts"
+      ],
+      "topic": "Campus Ka Jhootha Rishta: Ep 2 - Fake Ring Ka Faisla",
+      "summary": "Fees receipt ke badle Aishwarya ne Kabir ko diamond ring pehna kar campus scholarship scam ke secret audit room me ghusa diya.",
+      "template": "unturned_suspense",
+      "recovery_mode": false,
+      "duration": 39.63,
+      "beats_count": 14,
+      "quality_score": 9,
+      "visual_score": 9,
+      "visual_fixes": 0,
+      "aira_verdict": "Pitch 2 immediately converts the episode 1 signature cliffhanger into instant high-voltage campus drama, planting a tangible physical ring clue that drives massive curiosity and rewatch comments.",
+      "image_providers": [
+        "clip_bank"
+      ],
+      "tts_engine": "gemini",
+      "publish": {
+        "vault": {
+          "status": "ok",
+          "asset_id": 874397758,
+          "blob_sha": "62f5f18cd0aed3d33d47d2cfe0116dbef77738dd",
+          "filename": "brand_1_suspense_20261213_1144_Campus_Ka_Jhootha_Rishta_Ep_2_-_Fake.mp4",
+          "asset_api_url": "https://api.github.com/repos/arpitiv/reel-studio-agent/releases/assets/874397758",
+          "download_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/reels-vault/brand_1_suspense_20261213_1144_Campus_Ka_Jhootha_Rishta_Ep_2_-_Fake.mp4",
+          "size_bytes": 19982834
+        },
+        "drive": {
+          "status": "skipped",
+          "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy."
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
     }
   ]
 }
