@@ -249,7 +249,7 @@ def build_studio_bgm_sfx_bed(
         kernel = np.ones(win, dtype=np.float32) / win
         v_env = np.convolve(v_pad, kernel, mode="same")
         speech_active = np.clip((v_env - 0.015) / 0.055, 0.0, 1.0)
-        duck_gain = 0.30 - 0.16 * speech_active
+        duck_gain = 0.42 - 0.20 * speech_active
         bed *= duck_gain
     else:
         bed *= 0.18
@@ -277,11 +277,11 @@ def build_studio_bgm_sfx_bed(
         sfx_name = str(bt.get("sfx") or "").strip().lower()
         if idx == 0:
             open_sfx = "boom" if style in ("interactive_thriller", "cinema_decode") else ("chime" if style == "college_romance" else "pop")
-            add_sfx(0.02, get_sfx(open_sfx), 0.46)
+            add_sfx(0.02, get_sfx(open_sfx), 0.58)
         else:
             if not sfx_name:
                 sfx_name = "whoosh" if idx % 2 == 1 else prof["default_sfx"]
-            add_sfx(st, get_sfx(sfx_name), 0.34)
+            add_sfx(st, get_sfx(sfx_name), 0.46)
 
     fi = min(n, int(0.2 * SR))
     fo = min(n, int(0.8 * SR))
@@ -345,21 +345,24 @@ def _prepare_square_panel(bg_path: Path, style: str, beat_idx: int) -> Image.Ima
     return base.resize((target, target), Image.Resampling.BILINEAR)
 
 
-def _apply_square_ken_burns(panel_large: Image.Image, progress: float, beat_idx: int) -> Image.Image:
-    """Subtle, cinema-grade Ken Burns zoom/pan inside the 1080x1080 square viewport."""
+def _apply_square_ken_burns(panel_large: Image.Image, progress: float, beat_idx: int, local_t: float = 0.5) -> Image.Image:
+    """Cinema-edited Ken Burns + crisp 0.24s beat-synced punch-zoom snap-in."""
     lw, lh = panel_large.size
+    # Beat-synced punch-zoom on first 0.24s of every cut (1.07 -> 1.00 ease-out)
+    snap_t = max(0.0, min(1.0, local_t / 0.24))
+    punch = 0.075 * ((1.0 - snap_t) ** 3)
     direction = beat_idx % 4
     if direction == 0:
-        z = 1.0 + 0.07 * progress
+        z = 1.01 + 0.07 * progress + punch
         px, py = 0.50 + 0.025 * (progress - 0.5), 0.50
     elif direction == 1:
-        z = 1.07 - 0.06 * progress
+        z = 1.08 - 0.06 * progress + punch
         px, py = 0.50 - 0.025 * (progress - 0.5), 0.50
     elif direction == 2:
-        z = 1.02 + 0.05 * progress
+        z = 1.02 + 0.05 * progress + punch
         px, py = 0.485 + 0.03 * progress, 0.49 + 0.02 * progress
     else:
-        z = 1.06 - 0.05 * progress
+        z = 1.07 - 0.05 * progress + punch
         px, py = 0.515 - 0.03 * progress, 0.51 - 0.02 * progress
 
     side = min(lw, lh, int(round(lw / z)))
@@ -586,8 +589,9 @@ def _render_frame(
     dur: float,
     total_progress: float,
     style: str,
+    prev_panel_large: Image.Image = None,
 ) -> Image.Image:
-    """v6.1 Square Comic-Cinema Frame (1548.mp4 style)."""
+    """v6.2 Cinema-Edited Square Comic Frame (1548.mp4 style + punch-zoom + crossfade)."""
     global _PANEL_VIGNETTE
     if _PANEL_VIGNETTE is None:
         _PANEL_VIGNETTE = _build_panel_vignette()
@@ -601,8 +605,13 @@ def _render_frame(
     # 2. Paste pre-rendered Serif top cinema header
     frame.paste(top_header, (0, 0))
 
-    # 3. Render & paste 1080x1080 1:1 Square Comic Panel with subtle Ken Burns
-    sq = _apply_square_ken_burns(panel_large, progress, beat_idx).convert("RGBA")
+    # 3. Render 1080x1080 1:1 Square Comic Panel with punch-zoom + 0.22s smooth crossfade
+    sq_rgb = _apply_square_ken_burns(panel_large, progress, beat_idx, local_t=local_t)
+    if prev_panel_large is not None and beat_idx > 0 and local_t < 0.22:
+        alpha = max(0.0, min(1.0, local_t / 0.22))
+        prev_rgb = _apply_square_ken_burns(prev_panel_large, 1.0, beat_idx - 1, local_t=1.0)
+        sq_rgb = Image.blend(prev_rgb, sq_rgb, alpha)
+    sq = sq_rgb.convert("RGBA")
     sq.alpha_composite(_PANEL_VIGNETTE)
     frame.paste(sq.convert("RGB"), (0, PANEL_Y0))
 
@@ -720,6 +729,7 @@ def render_motion_drama_video(
                 durs[b_idx],
                 total_progress,
                 style,
+                prev_panel_large=(square_panels[b_idx - 1] if b_idx > 0 else None),
             )
             proc.stdin.write(img.tobytes())
     finally:

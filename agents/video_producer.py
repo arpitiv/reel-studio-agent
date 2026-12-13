@@ -40,18 +40,10 @@ from story_room import log_mistake
 W, H, FPS = 1080, 1920, 30
 
 REAL_BRAND_SANITIZE_MAP = [
-    (r"\bHDFC\s*BANK\b", "AEGIS BANK"),
-    (r"\bHDFC\b", "AEGIS BANK"),
-    (r"\bSBI\s*BANK\b", "APEX BANK"),
-    (r"\bSTATE\s+BANK\s+OF\s+INDIA\b", "APEX BANK"),
-    (r"\bSBI\b", "APEX BANK"),
-    (r"\bICICI\s*BANK\b", "VERIDIAN BANK"),
-    (r"\bICICI\b", "VERIDIAN BANK"),
-    (r"\bAXIS\s*BANK\b", "ORBIT BANK"),
-    (r"\bKOTAK\s*(MAHINDRA)?\s*BANK\b", "CREST BANK"),
-    (r"\bPAYTM\b", "NOVAPAY"),
-    (r"\bPHONEPE\b", "FLASHPAY"),
-    (r"\bGOOGLE\s*PAY\b|\bGPAY\b", "QUICKPAY"),
+    (r"\bHDFC\s*BANK\b|\bSBI\s*BANK\b|\bICICI\s*BANK\b|\bAXIS\s*BANK\b|\bKOTAK\s*(MAHINDRA)?\s*BANK\b", "bank"),
+    (r"\bSTATE\s+BANK\s+OF\s+INDIA\b", "bank"),
+    (r"\b(HDFC|SBI|ICICI)\b", "bank"),
+    (r"\b(PAYTM|PHONEPE|GOOGLE\s*PAY|GPAY)\b", "UPI app"),
 ]
 
 
@@ -299,7 +291,8 @@ Flag up to 4 worst mismatched beats (return empty bad_beats list if all frames l
 
 
 async def synth_edge_tts(text: str, voice: str, out_mp3: Path):
-    comm = edge_tts.Communicate(text, voice, rate="+14%", pitch="+0Hz")
+    is_male = any(k in (voice or "").lower() for k in ("madhur", "prabhat", "andrew"))
+    comm = edge_tts.Communicate(text, voice, rate="+18%", pitch=("-3Hz" if is_male else "+0Hz"))
     await comm.save(str(out_mp3))
 
 
@@ -542,6 +535,134 @@ def synth_bgm_and_sfx(total_dur: float, starts: list, beats: list, mood: str, bg
         wf.writeframes(pcm.tobytes())
 
 
+
+def synthesize_full_script_gemini_tts(beats: list, work_dir: Path, brand: dict):
+    """
+    v6.2 Breakthrough: Synthesizes the ENTIRE single-narrator script in ONE Gemini Native TTS
+    API call (instead of 15 separate calls that hit the 10 RPM free-tier 429 wall!), then
+    slices cleanly into per-beat WAVs snapped to natural silence valleys between sentences.
+    Returns (vos_list, durations_list) on success, or (None, None) to fall back to Edge-TTS.
+    """
+    keys = _get_gemini_tts_keys()
+    if not keys or not beats:
+        return None, None
+    lines = [sanitize_fictional_brands(b.get("tts_line") or b.get("line") or b.get("caption_line", "")).strip() for b in beats]
+    if not any(lines):
+        return None, None
+
+    full_script = " ... ".join(ln.rstrip(".") + "." for ln in lines if ln)
+    lang = str(brand.get("language") or "hinglish").lower()
+    style = str(brand.get("motion_style") or "").lower()
+    voice_name = "Charon" if style in ("interactive_thriller", "cinema_decode", "finance_visual") else "Puck"
+    if lang == "english":
+        act_prompt = f"Narrate this viral YouTube Short like a charismatic, fast-paced, deeply engaging documentary storyteller (natural human breath, dramatic pauses, rising tension, zero robotic tone, no intro—read only the script): {full_script}"
+    else:
+        act_prompt = f"Narrate this viral Indian Hinglish Reel like a sharp, gripping, natural young Indian storyteller (fast-paced, expressive human cadence, dramatic tension, conversational Delhi/Mumbai Hinglish—NOT a stiff newsreader, no intro—read only the script): {full_script}"
+
+    raw_full = work_dir / "gemini_full_raw.wav"
+    url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent"
+    payload = {
+        "contents": [{"parts": [{"text": act_prompt}]}],
+        "generationConfig": {
+            "responseModalities": ["AUDIO"],
+            "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice_name}}},
+        },
+    }
+    ok = False
+    for attempt in range(min(3, len(keys) + 1)):
+        api_key = keys[attempt % len(keys)]
+        try:
+            r = requests.post(url, headers={"x-goog-api-key": api_key, "Content-Type": "application/json"}, json=payload, timeout=75)
+            if r.status_code == 200:
+                parts = r.json()["candidates"][0]["content"]["parts"]
+                for pt in parts:
+                    inline = pt.get("inlineData") or {}
+                    if inline.get("data"):
+                        pcm = base64.b64decode(inline["data"])
+                        with wave.open(str(raw_full), "wb") as wf:
+                            wf.setnchannels(1)
+                            wf.setsampwidth(2)
+                            wf.setframerate(24000)
+                            wf.writeframes(pcm)
+                        if raw_full.stat().st_size > 12000:
+                            ok = True
+                            break
+            if ok:
+                break
+            print(f"[LYRA 1-CALL TTS] HTTP {r.status_code}, retry {attempt + 1}...")
+            time.sleep(2.5)
+        except Exception as exc:
+            print(f"[LYRA 1-CALL TTS WARN] {exc}")
+            time.sleep(2.0)
+
+    if not ok:
+        return None, None
+
+    # Clean leading/trailing silence & normalize once
+    clean_full = work_dir / "gemini_full_clean.wav"
+    subprocess.run(
+        [
+            "ffmpeg", "-y", "-i", str(raw_full),
+            "-af", "silenceremove=start_periods=1:start_threshold=-40dB:start_silence=0.04,areverse,silenceremove=start_periods=1:start_threshold=-40dB:start_silence=0.05,areverse,loudnorm=I=-14:TP=-1.5:LRA=9",
+            "-ar", "44100", "-ac", "1", str(clean_full),
+        ],
+        check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+    )
+
+    with wave.open(str(clean_full), "rb") as wf:
+        sr = wf.getframerate()
+        pcm_all = np.frombuffer(wf.readframes(wf.getnframes()), dtype=np.int16)
+    total_samples = len(pcm_all)
+    if total_samples < sr * 2:
+        return None, None
+
+    # Compute 20ms RMS energy curve for valley-snapping cut points between sentences
+    hop = int(sr * 0.02)
+    n_hops = max(1, total_samples // hop)
+    rms = np.array([
+        float(np.sqrt(np.mean((pcm_all[i * hop : (i + 1) * hop].astype(np.float32) / 32768.0) ** 2)))
+        for i in range(n_hops)
+    ], dtype=np.float32)
+
+    # Weight each beat by character/word length + punctuation pause
+    weights = []
+    for ln in lines:
+        w = max(4.0, float(len(ln.split())) * 1.0 + ln.count(",") * 0.35 + ln.count("?") * 0.4 + ln.count("!") * 0.4)
+        weights.append(w)
+    w_sum = sum(weights)
+
+    cuts = [0]
+    cum = 0.0
+    for idx in range(len(beats) - 1):
+        cum += weights[idx]
+        est_sec = (cum / w_sum) * (total_samples / float(sr))
+        est_hop = int(est_sec / 0.02)
+        lo = max(cuts[-1] // hop + 20, est_hop - 18)  # +/- 0.36s search window
+        hi = min(n_hops - 20, est_hop + 18)
+        if lo < hi:
+            best_hop = lo + int(np.argmin(rms[lo:hi]))
+        else:
+            best_hop = max(cuts[-1] // hop + 10, min(n_hops - 10, est_hop))
+        cuts.append(best_hop * hop)
+    cuts.append(total_samples)
+
+    vos, durs = [], []
+    for i in range(len(beats)):
+        seg = pcm_all[cuts[i] : cuts[i + 1]]
+        if len(seg) < int(sr * 0.3):
+            seg = np.zeros(int(sr * 1.2), dtype=np.int16)
+        vo_p = work_dir / f"vo_{i}.wav"
+        with wave.open(str(vo_p), "wb") as wf:
+            wf.setnchannels(1)
+            wf.setsampwidth(2)
+            wf.setframerate(sr)
+            wf.writeframes(seg.tobytes())
+        vos.append(vo_p)
+        durs.append(round(len(seg) / float(sr), 3))
+
+    print(f"[LYRA 1-CALL GEMINI TTS] SUCCESS! Human voice ({voice_name}) sliced cleanly across {len(beats)} beats ({total_samples/sr:.1f}s total).")
+    return vos, durs
+
 def render_reel(brand: dict, config: dict, plan: dict, work_dir: Path, out_mp4: Path) -> dict:
     beats = plan.get("beats") or []
     if not beats:
@@ -552,8 +673,17 @@ def render_reel(brand: dict, config: dict, plan: dict, work_dir: Path, out_mp4: 
         narrator_mode = str(brand.get("narrator_mode") or "single").strip().lower()
         locked_tts_engine = "auto"
         vos, durations, engines_used = [], [], []
-        print(f"[LYRA v5.0 {render_engine.upper()}] Synthesizing {len(beats)} strictly locked voiceover lines (mode={narrator_mode})...")
-        for i, b in enumerate(beats):
+        used_single_call = False
+        if narrator_mode != "duo":
+            g_vos, g_durs = synthesize_full_script_gemini_tts(beats, work_dir, brand)
+            if g_vos and g_durs:
+                vos, durations = g_vos, g_durs
+                locked_tts_engine = "gemini_1call"
+                engines_used = ["gemini"] * len(beats)
+                used_single_call = True
+        if not used_single_call:
+            print(f"[LYRA v6.2 {render_engine.upper()}] Synthesizing {len(beats)} strictly locked voiceover lines (mode={narrator_mode})...")
+        for i, b in enumerate(beats if not used_single_call else []):
             spk = b.get("speaker", "speaker_a") if narrator_mode == "duo" else "speaker_a"
             b["speaker"] = spk
             voice = brand.get("voices", {}).get(spk) or brand.get("voices", {}).get("speaker_a", "hi-IN-MadhurNeural")
