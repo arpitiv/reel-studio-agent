@@ -41,6 +41,18 @@
       "agent": "Kael",
       "brand_id": "brand_3_thriller",
       "lesson": "Script scored 7/10 on 'Forest Watchtower 11: The Locked Inside Bolt': Script fails pacing_visual_score because it contains only 10 beats, falling below the mandatory minimum of 11 beats."
+    },
+    {
+      "timestamp": "2026-12-13T14:34",
+      "agent": "Kael",
+      "brand_id": "brand_3_thriller",
+      "lesson": "Script scored 6/10 on 'Watchtower 11: Rule Number 3': The script contains only 7 beats instead of the required 12-16 fast-paced beats and features an unvetted character identity drift between Kabir and Sameer."
+    },
+    {
+      "timestamp": "2026-12-13T14:38",
+      "agent": "Kael",
+      "brand_id": "brand_3_thriller",
+      "lesson": "Script scored 7/10 on 'Watchtower 11: Rule Number 3': The script suffers from a critical character name drift where the narration refers to Kabir while visual prompts specify Sameer, threatening prompt consistency."
     }
   ]
 }

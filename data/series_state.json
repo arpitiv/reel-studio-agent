@@ -1,3 +1,17 @@
 {
-  "series": {}
+  "series": {
+    "brand_3_thriller": {
+      "series_title": "Watchtower 11: Rule Number 3",
+      "season": 1,
+      "current_episode": 1,
+      "total_episodes": 10,
+      "premise": "A night watchman at an isolated forest watchtower receives a chilling radio warning about locked doors and discovers footprints matching his own.",
+      "cast_bible": "Kabir: Expressive 2D vector forest ranger in khaki uniform with walkie-talkie and flashlight.",
+      "last_cliffhanger": "Kabir stands at the crossroads of breaking into the battery room or escaping into the dark jungle.",
+      "episode_recaps": [
+        "Ep 1: Raat ke 1:14 baje radio par khatarnak aawaz aayi aur wooden floor par wet army-boot prints mile jiska sach ek chhupe hue timber smuggler se juda tha."
+      ],
+      "updated_at": "2026-12-13T14:45"
+    }
+  }
 }

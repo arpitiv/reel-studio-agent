@@ -259,6 +259,62 @@
       "brand_id": "brand_3_thriller",
       "title": "FAILED_RUN",
       "error": "All Gemini models failed: gemini-3.5-flash-lite HTTP 503"
+    },
+    {
+      "timestamp": "2026-12-13T14:45:19.916421+00:00",
+      "brand_id": "brand_3_thriller",
+      "blueprint_id": "original",
+      "title": "Watchtower 11: Rule Number 3",
+      "hook": "RAAT KE 1:14 AM RADIO PAR AAYI KHATARNAK CHETAWANI!",
+      "caption": "Raat ke 1:14 baje radio par aayi aawaz aur floor par mile mysterious boot prints! Kabir kya karega? Comment A ya B, Episode 2 ke liye follow karo! #watchtower11 #suspense #mystery #thriller #aagekyahoga #story",
+      "tags": [
+        "shorts",
+        "hindi",
+        "suspense",
+        "story",
+        "twist",
+        "watchtower",
+        "mystery",
+        "aagekyahoga"
+      ],
+      "topic": "Watchtower 11: Rule Number 3",
+      "summary": "Raat ke 1:14 baje radio par khatarnak aawaz aayi aur wooden floor par wet army-boot prints mile jiska sach ek chhupe hue timber smuggler se juda tha.",
+      "template": "unturned_suspense",
+      "recovery_mode": false,
+      "duration": 34.21,
+      "beats_count": 12,
+      "quality_score": 8,
+      "visual_score": 9,
+      "visual_fixes": 0,
+      "aira_verdict": "Pitch 1 delivers an airtight 0-2s survival hook with grounded physical clues (muddy boot tread, radio battery log) and sets up a hyper-engaging 50/50 decision cliffhanger perfectly structured for Season 1 Episode 1 audience retention.",
+      "image_providers": [
+        "motion_2d:interactive_thriller"
+      ],
+      "tts_engine": "edge",
+      "publish": {
+        "vault": {
+          "status": "ok",
+          "asset_id": 875009129,
+          "blob_sha": "a3d94cf1f9c6538b00c8fe86c8fe2e57532f8c88",
+          "filename": "brand_3_thriller_20261213_1440_Watchtower_11_Rule_Number_3.mp4",
+          "asset_api_url": "https://api.github.com/repos/arpitiv/reel-studio-agent/releases/assets/875009129",
+          "download_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/reels-vault/brand_3_thriller_20261213_1440_Watchtower_11_Rule_Number_3.mp4",
+          "size_bytes": 2501180
+        },
+        "drive": {
+          "status": "skipped",
+          "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy."
+        },
+        "youtube": {
+          "status": "ok",
+          "video_id": "tXQuZdhTimU"
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
     }
   ]
 }
