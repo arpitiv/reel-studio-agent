@@ -1,29 +1,24 @@
 #!/usr/bin/env python3
 """
-AIRA Studio OS v7.0 — Dynamic 2D SVG Cartoon Studio (Paper Billions / 1754.mp4 Engine)
---------------------------------------------------------------------------------------
-Zero external image APIs. Zero rate limits. Zero melted faces. 100% 30fps animated 2D SVG:
-  - 12 distinct animated 2D SVG worlds (Kael dynamically assigns per beat, auto-diversified)
-  - 6 brand-isolated 2D cartoon casts with REAL audio-driven WAV RMS lip-sync,
-    natural blinking eyes, 5 expressive moods, and gesturing arms
-  - Pro video editing: whip-pan cuts, impact camera shake, 0.12s flash cuts, pop-up props
-  - Real studio BGM with 0.25s dramatic twist silence-drop + beat-synced SFX
-  - Pure Python stdlib CDP WebSocket + Headless Chromium + FFmpeg (zero pip/npm installs)
+AIRA Studio OS v7.1 — Zero-Browser 2D Cartoon Studio (1-3 Year Bulletproof Engine)
+----------------------------------------------------------------------------------
+Zero Chrome. Zero Chromium CDP. Zero external image APIs. Zero OS-update drift.
+Uses ONLY Pillow + NumPy + FFmpeg raw RGB24 pipe (100% identical on sandbox & GitHub Actions):
+  - 12 distinct animated 2D cartoon worlds (auto-diversified per beat, zero repeats)
+  - 6 brand-isolated 2D cartoon casts with REAL WAV RMS audio-driven lip-sync,
+    natural blinking eyes, 5 expressive moods, and animated gesturing arms
+  - Pro editing: whip-pan scene cuts, impact camera shake, flash cuts, karaoke pill captions
+  - Real studio BGM with 0.28s dramatic twist silence-drop + beat-synced SFX
 """
 
-import base64
-import json
 import math
 import os
 import re
-import socket
-import struct
 import subprocess
-import time
-import urllib.request
 import wave
 from pathlib import Path
 import numpy as np
+from PIL import Image, ImageDraw, ImageFont
 
 W, H = 1080, 1920
 FPS = 30
@@ -51,83 +46,124 @@ VALID_WORLDS = (
 BRAND_THEMES = {
     "college_romance": {
         "bgm": "bgm_romance.mp3",
-        "accent": "#f43f5e",
-        "accent_soft": "#fda4af",
-        "bg_top": "#1f121a",
-        "bg_bot": "#0e0a12",
+        "accent": (244, 63, 94),
+        "accent_soft": (253, 164, 175),
+        "bg_top": (31, 18, 26),
+        "bg_bot": (14, 10, 18),
         "default_sfx": "chime",
         "tag": "KAHAANI & BOOKS",
-        "cast_a": {"shirt": "#2563eb", "hair": "#1c1917", "skin": "#f1c27d", "glasses": False},
-        "cast_b": {"shirt": "#be123c", "hair": "#292524", "skin": "#f5cba7", "glasses": False, "long_hair": True},
+        "cast_a": {"shirt": (37, 99, 235), "hair": (28, 25, 23), "skin": (241, 194, 125), "glasses": False},
+        "cast_b": {"shirt": (190, 18, 60), "hair": (41, 37, 36), "skin": (245, 203, 167), "glasses": False, "long_hair": True},
         "default_worlds": ["campus_library", "cozy_room", "city_street", "phone_alert", "anime_clash"],
         "cta_word": "KABIR OR MEERA",
     },
     "what_if_host": {
         "bgm": "bgm_whatif.mp3",
-        "accent": "#f59e0b",
-        "accent_soft": "#fde68a",
-        "bg_top": "#1c1710",
-        "bg_bot": "#0d0c14",
+        "accent": (245, 158, 11),
+        "accent_soft": (253, 230, 138),
+        "bg_top": (28, 23, 16),
+        "bg_bot": (13, 12, 20),
         "default_sfx": "pop",
         "tag": "KYA HOTA AGAR",
-        "cast_a": {"shirt": "#eab308", "hair": "#1c1917", "skin": "#f1c27d", "glasses": True},
-        "cast_b": {"shirt": "#0ea5e9", "hair": "#292524", "skin": "#e0ac69", "glasses": False},
+        "cast_a": {"shirt": (234, 179, 8), "hair": (28, 25, 23), "skin": (241, 194, 125), "glasses": True},
+        "cast_b": {"shirt": (14, 165, 233), "hair": (41, 37, 36), "skin": (224, 172, 105), "glasses": False},
         "default_worlds": ["cozy_room", "city_street", "world_map", "lab_machine", "news_studio", "anime_clash"],
         "cta_word": "YES OR NO",
     },
     "interactive_thriller": {
         "bgm": "bgm_thriller.mp3",
-        "accent": "#ef4444",
-        "accent_soft": "#fca5a5",
-        "bg_top": "#161115",
-        "bg_bot": "#08090f",
+        "accent": (239, 68, 68),
+        "accent_soft": (252, 165, 165),
+        "bg_top": (22, 17, 21),
+        "bg_bot": (8, 9, 15),
         "default_sfx": "boom",
         "tag": "AAGE KYA HOGA",
-        "cast_a": {"shirt": "#78716c", "hair": "#1c1917", "skin": "#e0ac69", "glasses": False},
-        "cast_b": {"shirt": "#1e293b", "hair": "#0f172a", "skin": "#d6a477", "glasses": False},
+        "cast_a": {"shirt": (120, 113, 108), "hair": (28, 25, 23), "skin": (224, 172, 105), "glasses": False},
+        "cast_b": {"shirt": (30, 41, 59), "hair": (15, 23, 42), "skin": (214, 164, 119), "glasses": False},
         "default_worlds": ["night_forest", "mystery_desk", "phone_alert", "cozy_room", "anime_clash"],
         "cta_word": "A OR B",
     },
     "finance_visual": {
         "bgm": "bgm_finance.mp3",
-        "accent": "#10b981",
-        "accent_soft": "#6ee7b7",
-        "bg_top": "#0d1a16",
-        "bg_bot": "#070d0c",
+        "accent": (16, 185, 129),
+        "accent_soft": (110, 231, 183),
+        "bg_top": (13, 26, 22),
+        "bg_bot": (7, 13, 12),
         "default_sfx": "ding",
         "tag": "PAISA & DIMAG",
-        "cast_a": {"shirt": "#059669", "hair": "#1c1917", "skin": "#f1c27d", "glasses": True},
-        "cast_b": {"shirt": "#dc2626", "hair": "#292524", "skin": "#e0ac69", "glasses": False},
+        "cast_a": {"shirt": (5, 150, 105), "hair": (28, 25, 23), "skin": (241, 194, 125), "glasses": True},
+        "cast_b": {"shirt": (220, 38, 38), "hair": (41, 37, 36), "skin": (224, 172, 105), "glasses": False},
         "default_worlds": ["bank_vault", "phone_alert", "cozy_room", "mystery_desk", "city_street", "anime_clash"],
         "cta_word": "SAFE",
     },
     "cinema_decode": {
         "bgm": "bgm_cinema.mp3",
-        "accent": "#a855f7",
-        "accent_soft": "#d8b4fe",
-        "bg_top": "#191124",
-        "bg_bot": "#0a0812",
+        "accent": (168, 85, 247),
+        "accent_soft": (216, 180, 254),
+        "bg_top": (25, 17, 36),
+        "bg_bot": (10, 8, 18),
         "default_sfx": "reveal",
         "tag": "CINEDECODE 2D",
-        "cast_a": {"shirt": "#6d28d9", "hair": "#1c1917", "skin": "#f1c27d", "glasses": False},
-        "cast_b": {"shirt": "#0f172a", "hair": "#27272a", "skin": "#e5b887", "glasses": True},
+        "cast_a": {"shirt": (109, 40, 217), "hair": (28, 25, 23), "skin": (241, 194, 125), "glasses": False},
+        "cast_b": {"shirt": (15, 23, 42), "hair": (39, 39, 42), "skin": (229, 184, 135), "glasses": True},
         "default_worlds": ["mystery_desk", "cozy_room", "news_studio", "anime_clash", "city_street", "phone_alert"],
         "cta_word": "GENIUS",
     },
     "engineering_cutaway": {
         "bgm": "bgm_engineering.mp3",
-        "accent": "#38bdf8",
-        "accent_soft": "#bae6fd",
-        "bg_top": "#0c1826",
-        "bg_bot": "#060b14",
+        "accent": (56, 189, 248),
+        "accent_soft": (186, 230, 253),
+        "bg_top": (12, 24, 38),
+        "bg_bot": (6, 11, 20),
         "default_sfx": "whoosh",
         "tag": "HOW THE WORLD WORKS",
-        "cast_a": {"shirt": "#0284c7", "hair": "#1e293b", "skin": "#f3c69f", "glasses": True},
-        "cast_b": {"shirt": "#f97316", "hair": "#292524", "skin": "#e5b887", "glasses": False},
+        "cast_a": {"shirt": (2, 132, 199), "hair": (30, 41, 59), "skin": (243, 198, 159), "glasses": True},
+        "cast_b": {"shirt": (249, 115, 22), "hair": (41, 37, 36), "skin": (229, 184, 135), "glasses": False},
         "default_worlds": ["lab_machine", "world_map", "city_street", "news_studio", "anime_clash"],
         "cta_word": "NEXT",
     },
 }
+
+_FONT_CACHE = {}
+
+
+def _find_font_path(bold: bool = True) -> str:
+    candidates = (
+        [
+            "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+            "/usr/share/fonts/truetype/noto/NotoSans-Bold.ttf",
+            "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf",
+        ]
+        if bold
+        else [
+            "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+            "/usr/share/fonts/truetype/noto/NotoSans-Regular.ttf",
+            "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf",
+        ]
+    )
+    for p in candidates:
+        if os.path.exists(p):
+            return p
+    try:
+        q = "DejaVu Sans:style=Bold" if bold else "DejaVu Sans"
+        res = subprocess.run(["fc-match", "-f", "%{file}", q], capture_output=True, text=True, timeout=3)
+        fp = res.stdout.strip()
+        if fp and os.path.exists(fp):
+            return fp
+    except Exception:
+        pass
+    return ""
+
+
+def _font(size: int, bold: bool = True):
+    key = (size, bold)
+    if key not in _FONT_CACHE:
+        p = _find_font_path(bold)
+        try:
+            _FONT_CACHE[key] = ImageFont.truetype(p, size) if p else ImageFont.load_default()
+        except Exception:
+            _FONT_CACHE[key] = ImageFont.load_default()
+    return _FONT_CACHE[key]
 
 
 # ---------------------------------------------------------------------------
@@ -193,7 +229,7 @@ def _build_bgm_sfx(total_dur: float, starts: list, beats: list, style: str, voic
     else:
         bed *= 0.22
 
-    # Dramatic 0.28s BGM silence-drop right before the big twist beat (~60% mark)!
+    # Dramatic 0.28s BGM silence-drop right before the twist beat (~62% mark)
     twist_idx = max(1, int(len(beats) * 0.62))
     if twist_idx < len(starts):
         drop_end = int(starts[twist_idx] * SR)
@@ -246,539 +282,478 @@ def _build_bgm_sfx(total_dur: float, starts: list, beats: list, style: str, voic
 
 
 # ---------------------------------------------------------------------------
-# Smart World & Mood Auto-Inference (Guarantees Every Beat Feels Fresh!)
+# World & Mood Inference (Guarantees Zero Consecutive World Repeats!)
 # ---------------------------------------------------------------------------
 def _infer_world(beat: dict, idx: int, total: int, prev_world: str, theme: dict) -> str:
     if idx == total - 1:
         return "cta_comment"
-    req = str(beat.get("scene_world") or beat.get("world") or "").strip().lower()
-    if req in VALID_WORLDS and req != prev_world:
-        return req
+    explicit = str(beat.get("scene_world") or "").strip().lower()
+    if explicit in VALID_WORLDS and explicit != "cta_comment" and explicit != prev_world:
+        return explicit
 
     txt = f"{beat.get('narration', '')} {beat.get('callout', '')} {beat.get('image_prompt', '')}".lower()
     rules = [
-        ("phone_alert", ("phone", "qr", "sms", "otp", "screen", "app", "upi", "notification", "message", "call")),
-        ("bank_vault", ("bank", "paisa", "rupee", "₹", "emi", "salary", "money", "account", "crore", "lakh", "loan", "credit", "vault", "cash")),
-        ("mystery_desk", ("receipt", "clue", "file", "police", "inspector", "secret", "case", "evidence", "check", "cheque", "register", "note", "book", "page")),
-        ("night_forest", ("forest", "watchtower", "night", "raat", "dark", "horror", "ghost", "shadow", "lantern", "knock", "door", "2 am")),
-        ("campus_library", ("college", "library", "canteen", "exam", "professor", "hostel", "class", "kabir", "meera", "campus", "chai")),
-        ("world_map", ("world", "india", "country", "global", "cable", "ocean", "flight", "train", "map", "city", "shehar", "space", "moon")),
-        ("lab_machine", ("bridge", "dam", "tunnel", "engine", "wing", "machine", "science", "body", "stomach", "hospital", "doctor", "lab", "chemistry")),
-        ("anime_clash", ("vs", "fight", "ego", "monster", "twist", "betray", "trap", "shock", "war", "choice", "decide", "genius")),
-        ("news_studio", ("breaking", "news", "viral", "million", "report", "banned", "government", "rule")),
-        ("city_street", ("street", "market", "shop", "mall", "supermarket", "stall", "road", "highway", "metro")),
+        ("bank_vault", ("bank", "paisa", "rupee", "lakh", "crore", "emi", "loan", "vault", "salary", "tax", "money", "sip")),
+        ("phone_alert", ("phone", "upi", "qr", "otp", "sms", "call", "app", "scam", "alert", "notification", "message")),
+        ("mystery_desk", ("clue", "secret", "proof", "file", "hidden", "truth", "exposed", "twist", "detective", "mistake")),
+        ("anime_clash", ("vs", "battle", "trap", "fight", "shock", "clash", "danger", "never", "rule", "winner")),
+        ("night_forest", ("night", "forest", "tower", "dark", "horror", "ghost", "shadow", "midnight", "knock", "lift")),
+        ("campus_library", ("college", "library", "canteen", "chai", "exam", "professor", "hostel", "crush", "kabir", "meera")),
+        ("world_map", ("india", "world", "earth", "global", "country", "train", "flight", "cable", "ocean", "moon")),
+        ("lab_machine", ("dam", "tunnel", "bridge", "engine", "science", "machine", "brain", "math", "physics", "wing")),
+        ("news_studio", ("breaking", "report", "news", "media", "viral", "banned", "government", "law")),
+        ("city_street", ("street", "city", "traffic", "metro", "car", "shop", "market", "road", "building")),
     ]
-    for world, kws in rules:
-        if world != prev_world and any(kw in txt for kw in kws):
-            return world
+    for w_name, kws in rules:
+        if w_name != prev_world and any(k in txt for k in kws):
+            return w_name
 
-    pool = theme.get("default_worlds") or ["cozy_room", "city_street", "mystery_desk", "anime_clash"]
-    for off in range(len(pool)):
-        cand = pool[(idx + off) % len(pool)]
-        if cand != prev_world:
-            return cand
-    return "cozy_room"
+    pool = [w for w in theme.get("default_worlds", list(VALID_WORLDS[:-1])) if w != prev_world and w != "cta_comment"]
+    return pool[idx % len(pool)] if pool else "cozy_room"
 
 
 def _infer_mood(beat: dict, idx: int, total: int) -> str:
-    req = str(beat.get("mood") or "").strip().lower()
-    if req in ("neutral", "shocked", "angry", "happy", "thinking"):
-        return req
-    txt = f"{beat.get('narration', '')} {beat.get('callout', '')}".lower()
-    if any(k in txt for k in ("shock", "trap", "khaali", "zero", "dead", "mara", "danger", "alert", "caught", "scam", "galti")):
+    explicit = str(beat.get("mood") or beat.get("emotion") or "").strip().lower()
+    if explicit in ("neutral", "shocked", "angry", "happy", "thinking"):
+        return explicit
+    if explicit == "scared":
         return "shocked"
-    if any(k in txt for k in ("ego", "angry", "war", "fight", "monster", "jhoot", "fake")):
-        return "angry"
-    if any(k in txt for k in ("?", "kya", "why", "how", "secret", "raaz", "clue")):
-        return "thinking"
+    if idx == 0 or idx == max(1, int(total * 0.62)):
+        return "shocked"
     if idx == total - 1:
         return "happy"
-    return "neutral"
+    return ("thinking", "neutral", "angry", "happy")[idx % 4]
 
 
 def _clean_title(raw: str, fallback: str) -> str:
-    s = re.sub(r"#\w+", "", str(raw or "")).strip()
-    s = re.sub(r"\s+", " ", s)
-    if len(s) > 48:
-        cut = s[:48].rsplit(" ", 1)[0].rstrip(":,-–—")
-        s = cut if len(cut) >= 12 else s[:48]
-    return s or fallback
+    s = re.sub(r"\s+", " ", str(raw or "")).strip()
+    if not s:
+        return fallback
+    return s[:42] + ("..." if len(s) > 42 else "")
 
 
 # ---------------------------------------------------------------------------
-# Minimal Stdlib CDP WebSocket Client
+# Pure-Python 2D Cartoon Drawing Engine (Crisp Bold-Ink Vector Aesthetics)
 # ---------------------------------------------------------------------------
-class _CDPClient:
-    def __init__(self, ws_url: str):
-        rest = ws_url.replace("ws://", "")
-        hp, path = rest.split("/", 1)
-        h, p = hp.split(":")
-        self.sock = socket.create_connection((h, int(p)), timeout=25)
-        key = base64.b64encode(os.urandom(16)).decode()
-        self.sock.sendall((
-            f"GET /{path} HTTP/1.1\r\nHost: {hp}\r\nUpgrade: websocket\r\n"
-            f"Connection: Upgrade\r\nSec-WebSocket-Key: {key}\r\nSec-WebSocket-Version: 13\r\n\r\n"
-        ).encode())
-        buf = b""
-        while b"\r\n\r\n" not in buf:
-            buf += self.sock.recv(4096)
-        self.buf = buf.split(b"\r\n\r\n", 1)[1]
-        self.mid = 0
-
-    def _rx(self, n: int) -> bytes:
-        while len(self.buf) < n:
-            c = self.sock.recv(65536)
-            if not c:
-                raise EOFError("CDP closed")
-            self.buf += c
-        o, self.buf = self.buf[:n], self.buf[n:]
-        return o
-
-    def _rf(self) -> str:
-        while True:
-            h = self._rx(2)
-            op, L = h[0] & 0x0F, h[1] & 0x7F
-            if L == 126:
-                L = struct.unpack("!H", self._rx(2))[0]
-            elif L == 127:
-                L = struct.unpack("!Q", self._rx(8))[0]
-            p = self._rx(L)
-            if op == 1:
-                return p.decode("utf-8", errors="ignore")
-
-    def call(self, m: str, params: dict = None) -> dict:
-        self.mid += 1
-        d = json.dumps({"id": self.mid, "method": m, "params": params or {}}).encode()
-        mk = os.urandom(4)
-        hdr = bytearray([0x81])
-        L = len(d)
-        if L < 126:
-            hdr.append(0x80 | L)
-        elif L < 65536:
-            hdr.append(0x80 | 126)
-            hdr.extend(struct.pack("!H", L))
-        else:
-            hdr.append(0x80 | 127)
-            hdr.extend(struct.pack("!Q", L))
-        hdr.extend(mk)
-        self.sock.sendall(bytes(hdr) + bytes(b ^ mk[i % 4] for i, b in enumerate(d)))
-        while True:
-            msg = json.loads(self._rf())
-            if msg.get("id") == self.mid:
-                return msg.get("result", {})
-
-    def close(self):
-        try:
-            self.sock.close()
-        except Exception:
-            pass
+INK = (15, 23, 42)
 
 
-def _find_chromium() -> str:
-    for p in ("/usr/bin/chromium", "/usr/bin/chromium-browser", "/usr/bin/google-chrome", "/usr/bin/google-chrome-stable"):
-        if os.path.exists(p):
-            return p
-    raise RuntimeError("Headless Chromium not found")
+def _draw_centered_text(d: ImageDraw.ImageDraw, cx: float, cy: float, text: str, font, fill, stroke_w: int = 0, stroke_fill=INK):
+    if not text:
+        return
+    bb = d.textbbox((0, 0), text, font=font, stroke_width=stroke_w)
+    tw, th = bb[2] - bb[0], bb[3] - bb[1]
+    d.text((cx - tw / 2, cy - th / 2 - bb[1] / 2), text, font=font, fill=fill, stroke_width=stroke_w, stroke_fill=stroke_fill)
 
 
-# ---------------------------------------------------------------------------
-# 12-World Dynamic 2D SVG Cartoon Studio HTML/JS Renderer
-# ---------------------------------------------------------------------------
-STUDIO_HTML = r"""<!DOCTYPE html>
-<html>
-<head>
-<meta charset="utf-8">
-<style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body {
-    width: 1080px; height: 1920px; overflow: hidden;
-    background: #0e0c14;
-    font-family: 'Noto Sans', 'Noto Sans Devanagari', 'DejaVu Sans', sans-serif;
-    color: #fff;
-  }
-  .stage {
-    position: relative; width: 1080px; height: 1920px; overflow: hidden;
-  }
-  .top-header {
-    position: absolute; top: 88px; left: 54px; right: 54px; text-align: center; z-index: 20;
-  }
-  .kicker {
-    display: inline-block; padding: 10px 28px; border-radius: 999px;
-    font-size: 24px; font-weight: 800; letter-spacing: 3px;
-    margin-bottom: 16px;
-  }
-  .title {
-    font-size: 56px; font-weight: 900; line-height: 1.15; color: #fff;
-    text-shadow: 0 6px 24px rgba(0,0,0,0.85);
-  }
-  .tv-frame {
-    position: absolute; top: 332px; left: 40px; width: 1000px; height: 1020px;
-    border-radius: 36px; overflow: hidden;
-    background: #141824;
-    box-shadow: 0 30px 90px rgba(0,0,0,0.78);
-  }
-  .scene-layer {
-    width: 1000px; height: 1020px; transform-origin: center center;
-  }
-  .flash-layer {
-    position: absolute; inset: 0; background: #fff; pointer-events: none; opacity: 0;
-  }
-  .sub-area {
-    position: absolute; bottom: 240px; left: 60px; right: 60px;
-    text-align: center; font-size: 54px; font-weight: 900; line-height: 1.32;
-    text-shadow: 0 6px 22px rgba(0,0,0,0.95);
-    z-index: 20;
-  }
-  .sub-area .w { display: inline-block; margin: 0 6px; padding: 2px 10px; border-radius: 12px; color: #f8fafc; }
-  .sub-area .w.active { color: #fff; transform: scale(1.06); }
-  .prog-track {
-    position: absolute; bottom: 132px; left: 84px; right: 84px; height: 6px;
-    border-radius: 3px; background: rgba(255,255,255,0.14); overflow: hidden;
-  }
-  .prog-fill { height: 100%; }
-</style>
-</head>
-<body>
-<div class="stage" id="stage">
-  <div class="top-header">
-    <div class="kicker" id="kicker"></div>
-    <div class="title" id="title"></div>
-  </div>
-  <div class="tv-frame" id="tvFrame">
-    <div class="scene-layer" id="sceneLayer"></div>
-    <div class="flash-layer" id="flashLayer"></div>
-  </div>
-  <div class="sub-area" id="subArea"></div>
-  <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
-</div>
-<script>
-const CFG = __CFG_JSON__;
-const stage = document.getElementById('stage');
-stage.style.background = `linear-gradient(180deg, ${CFG.bg_top} 0%, ${CFG.bg_bot} 100%)`;
-const kickerEl = document.getElementById('kicker');
-kickerEl.style.border = `2px solid ${CFG.accent}`;
-kickerEl.style.background = `${CFG.accent}24`;
-kickerEl.style.color = CFG.accent_soft;
-document.getElementById('title').textContent = CFG.title;
-const tvFrame = document.getElementById('tvFrame');
-tvFrame.style.border = `5px solid ${CFG.accent}`;
-tvFrame.style.boxShadow = `0 30px 90px rgba(0,0,0,0.78), 0 0 42px ${CFG.accent}44`;
-document.getElementById('progFill').style.background = CFG.accent;
+def _draw_callout_pill(d: ImageDraw.ImageDraw, cx: float, cy: float, text: str, accent: tuple, max_w: int = 720):
+    if not text:
+        return
+    t = text.upper()[:28]
+    f = _font(32, True)
+    bb = d.textbbox((0, 0), t, font=f)
+    pw = min(max_w, max(300, (bb[2] - bb[0]) + 72))
+    ph = 66
+    x1, y1, x2, y2 = cx - pw / 2, cy - ph / 2, cx + pw / 2, cy + ph / 2
+    d.rounded_rectangle([x1 + 4, y1 + 6, x2 + 4, y2 + 6], radius=20, fill=(0, 0, 0))
+    d.rounded_rectangle([x1, y1, x2, y2], radius=20, fill=(15, 23, 42), outline=accent, width=4)
+    _draw_centered_text(d, cx, cy, t, f, (255, 255, 255))
 
-function esc(s) {
-  return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-}
-function easeOutBack(t){ t=Math.max(0,Math.min(1,t)); const c1=1.70158,c3=c1+1; return 1+c3*Math.pow(t-1,3)+c1*Math.pow(t-1,2); }
-function easeOutCubic(t){ t=Math.max(0,Math.min(1,t)); return 1-Math.pow(1-t,3); }
 
-function svgChar(x, y, scale, opts) {
-  const { shirt, hair, skin, glasses, long_hair, mouthOpen, blink, mood, waveAngle, facing } = opts;
-  const flip = facing === 'left' ? -1 : 1;
-  const eyeH = blink ? 2 : (mood === 'shocked' ? 16 : 13);
-  let mouthEl;
-  if (mouthOpen > 0.52) {
-    mouthEl = `<ellipse cx="0" cy="-98" rx="14" ry="12" fill="#450a0a" stroke="#1e1b18" stroke-width="3.5"/><path d="M-8 -93 Q0 -88 8 -93" stroke="#f87171" stroke-width="4" fill="none"/>`;
-  } else if (mouthOpen > 0.20) {
-    mouthEl = `<ellipse cx="0" cy="-98" rx="11" ry="6" fill="#450a0a" stroke="#1e1b18" stroke-width="3.5"/>`;
-  } else if (mood === 'shocked') {
-    mouthEl = `<circle cx="0" cy="-96" r="8" fill="#450a0a" stroke="#1e1b18" stroke-width="3.5"/>`;
-  } else if (mood === 'angry') {
-    mouthEl = `<path d="M-12 -93 Q0 -101 12 -93" stroke="#1e1b18" stroke-width="4" fill="none" stroke-linecap="round"/>`;
-  } else {
-    mouthEl = `<path d="M-12 -98 Q0 -90 12 -98" stroke="#1e1b18" stroke-width="4" fill="none" stroke-linecap="round"/>`;
-  }
-  const browY = mood === 'shocked' ? -138 : -131;
-  const browTilt = mood === 'angry' ? 5 : (mood === 'thinking' ? -3 : 0);
-  const longHairBack = long_hair ? `<rect x="-50" y="-128" width="100" height="72" rx="28" fill="${hair}" stroke="#1e1b18" stroke-width="4"/>` : '';
-  const glassEl = glasses
-    ? `<circle cx="-18" cy="-118" r="15" fill="rgba(255,255,255,0.22)" stroke="#1e1b18" stroke-width="4"/>
-       <circle cx="18" cy="-118" r="15" fill="rgba(255,255,255,0.22)" stroke="#1e1b18" stroke-width="4"/>
-       <line x1="-3" y1="-118" x2="3" y2="-118" stroke="#1e1b18" stroke-width="4"/>`
-    : '';
-  return `
-    <g transform="translate(${x.toFixed(1)},${y.toFixed(1)}) scale(${(scale * flip).toFixed(3)},${scale.toFixed(3)})">
-      <ellipse cx="0" cy="4" rx="54" ry="11" fill="rgba(0,0,0,0.25)"/>
-      <rect x="-25" y="-26" width="18" height="28" rx="8" fill="#1e293b" stroke="#1e1b18" stroke-width="4"/>
-      <rect x="7" y="-26" width="18" height="28" rx="8" fill="#1e293b" stroke="#1e1b18" stroke-width="4"/>
-      ${longHairBack}
-      <rect x="-43" y="-92" width="86" height="74" rx="28" fill="${shirt}" stroke="#1e1b18" stroke-width="4.5"/>
-      <path d="M-14 -90 L0 -68 L14 -90" fill="#fff" stroke="#1e1b18" stroke-width="3.5"/>
-      <g transform="translate(-39,-76) rotate(${(-18 + waveAngle).toFixed(1)})">
-        <rect x="-11" y="0" width="22" height="56" rx="11" fill="${shirt}" stroke="#1e1b18" stroke-width="4"/>
-        <circle cx="0" cy="58" r="11" fill="${skin}" stroke="#1e1b18" stroke-width="4"/>
-      </g>
-      <g transform="translate(39,-76) rotate(${(16 - waveAngle * 0.5).toFixed(1)})">
-        <rect x="-11" y="0" width="22" height="56" rx="11" fill="${shirt}" stroke="#1e1b18" stroke-width="4"/>
-        <circle cx="0" cy="58" r="11" fill="${skin}" stroke="#1e1b18" stroke-width="4"/>
-      </g>
-      <circle cx="0" cy="-124" r="47" fill="${skin}" stroke="#1e1b18" stroke-width="4.5"/>
-      <path d="M-47 -130 C-47 -176, 47 -176, 47 -130 C32 -148, -32 -148, -47 -130 Z" fill="${hair}" stroke="#1e1b18" stroke-width="4"/>
-      <line x1="-26" y1="${browY}" x2="-10" y2="${browY + browTilt}" stroke="#1e1b18" stroke-width="4" stroke-linecap="round"/>
-      <line x1="10" y1="${browY + browTilt}" x2="26" y2="${browY}" stroke="#1e1b18" stroke-width="4" stroke-linecap="round"/>
-      <ellipse cx="-18" cy="-118" rx="6" ry="${(eyeH/2).toFixed(1)}" fill="#1e1b18"/>
-      <ellipse cx="18" cy="-118" rx="6" ry="${(eyeH/2).toFixed(1)}" fill="#1e1b18"/>
-      ${blink ? '' : '<circle cx="-16" cy="-121" r="2.2" fill="#fff"/><circle cx="20" cy="-121" r="2.2" fill="#fff"/>'}
-      ${glassEl}
-      ${mouthEl}
-    </g>`;
-}
+def _draw_character(
+    d: ImageDraw.ImageDraw,
+    cx: float,
+    cy: float,
+    scale: float,
+    cast: dict,
+    mood: str,
+    mouth_open: float,
+    blink: bool,
+    gesture: float,
+):
+    """Crisp bold-ink 2D cartoon character with real WAV RMS lip-sync, blinking, 5 moods & arms."""
+    s = scale
+    shirt = cast["shirt"]
+    hair = cast["hair"]
+    skin = cast["skin"]
+    glasses = bool(cast.get("glasses", False))
+    long_hair = bool(cast.get("long_hair", False))
 
-function renderSub(text, p) {
-  const words = String(text || '').trim().split(/\s+/).filter(Boolean);
-  if (!words.length) return '';
-  const ai = Math.min(words.length - 1, Math.floor(p * words.length));
-  const cs = Math.floor(ai / 5) * 5;
-  const sl = words.slice(cs, cs + 5);
-  const rel = ai - cs;
-  return sl.map((w, i) => `<span class="w ${i===rel?'active':''}" style="${i===rel ? 'background:'+CFG.accent : ''}">${esc(w)}</span>`).join('');
-}
+    # Ground shadow
+    d.ellipse([cx - 58 * s, cy + 78 * s, cx + 58 * s, cy + 104 * s], fill=(0, 0, 0))
 
-window.renderAt = function(bIdx, lt, dur, rms, totalP) {
-  const bt = CFG.beats[bIdx];
-  const p = Math.max(0, Math.min(1, lt / Math.max(0.12, dur)));
-  const pop = easeOutBack(Math.min(1, lt / 0.34));
-  const whip = easeOutCubic(Math.min(1, lt / 0.24));
+    # Legs / shoes
+    d.rounded_rectangle([cx - 28 * s, cy + 56 * s, cx - 6 * s, cy + 92 * s], radius=int(8 * s), fill=(30, 41, 59), outline=INK, width=max(2, int(3.5 * s)))
+    d.rounded_rectangle([cx + 6 * s, cy + 56 * s, cx + 28 * s, cy + 92 * s], radius=int(8 * s), fill=(30, 41, 59), outline=INK, width=max(2, int(3.5 * s)))
 
-  kickerEl.textContent = `${CFG.tag} • ${bt.badge}`;
-  document.getElementById('subArea').innerHTML = renderSub(bt.narration, p);
-  document.getElementById('progFill').style.width = (totalP * 100).toFixed(2) + '%';
+    # Torso (rounded hoodie/shirt)
+    d.rounded_rectangle(
+        [cx - 46 * s, cy - 8 * s, cx + 46 * s, cy + 68 * s],
+        radius=int(24 * s), fill=shirt, outline=INK, width=max(3, int(4 * s)),
+    )
+    # Hoodie zipper/collar accent
+    d.line([(cx, cy + 2 * s), (cx, cy + 62 * s)], fill=INK, width=max(2, int(2.5 * s)))
 
-  // Pro editing: crisp 0.12s flash + whip-pan or impact shake!
-  document.getElementById('flashLayer').style.opacity = lt < 0.12 ? ((1 - lt / 0.12) * 0.38).toFixed(3) : '0';
-  const shake = (bt.mood === 'shocked' || bt.sfx === 'boom') && lt < 0.34 ? Math.sin(lt * 72) * (1 - lt / 0.34) * 14 : 0;
-  const slideX = (bIdx % 2 === 1 ? 1 : -1) * (1 - whip) * 90 + shake;
-  const zoom = 1.0 + 0.04 * p;
-  const sl = document.getElementById('sceneLayer');
-  sl.style.transform = `translate(${slideX.toFixed(1)}px, 0px) scale(${zoom.toFixed(4)})`;
+    # Animated gesturing arms
+    l_dy = math.sin(gesture) * 14 * s
+    r_dy = math.cos(gesture * 1.15) * 14 * s
+    d.line([(cx - 42 * s, cy + 14 * s), (cx - 64 * s, cy + 44 * s + l_dy)], fill=INK, width=max(6, int(13 * s)))
+    d.line([(cx - 42 * s, cy + 14 * s), (cx - 64 * s, cy + 44 * s + l_dy)], fill=shirt, width=max(3, int(7 * s)))
+    d.ellipse([cx - 72 * s, cy + 36 * s + l_dy, cx - 54 * s, cy + 54 * s + l_dy], fill=skin, outline=INK, width=max(2, int(3 * s)))
 
-  const blink = (lt % 2.7) > 2.56;
-  const bob = Math.sin(lt * 5.2) * 6;
-  const wave = Math.sin(lt * 7.2) * (12 + rms * 24);
-  const mouthA = bt.speaker === 'speaker_b' ? 0.08 : Math.min(1, rms * 1.45);
-  const mouthB = bt.speaker === 'speaker_b' ? Math.min(1, rms * 1.45) : 0.08;
-  const cA = Object.assign({}, CFG.cast_a, { mouthOpen: mouthA, blink, mood: bt.mood, waveAngle: wave, facing: 'right' });
-  const cB = Object.assign({}, CFG.cast_b, { mouthOpen: mouthB, blink, mood: bt.mood === 'neutral' ? 'thinking' : bt.mood, waveAngle: -wave * 0.4, facing: 'left' });
-  const callout = esc((bt.callout || '').toUpperCase().slice(0, 26));
-  const w = bt.world;
+    d.line([(cx + 42 * s, cy + 14 * s), (cx + 64 * s, cy + 44 * s + r_dy)], fill=INK, width=max(6, int(13 * s)))
+    d.line([(cx + 42 * s, cy + 14 * s), (cx + 64 * s, cy + 44 * s + r_dy)], fill=shirt, width=max(3, int(7 * s)))
+    d.ellipse([cx + 54 * s, cy + 36 * s + r_dy, cx + 72 * s, cy + 54 * s + r_dy], fill=skin, outline=INK, width=max(2, int(3 * s)))
 
-  let svg = '';
-  if (w === 'cozy_room') {
-    const floatY = Math.sin(lt * 4) * 8;
-    svg = `<svg viewBox="0 0 1000 1020" width="1000" height="1020">
-      <rect width="1000" height="1020" fill="#d9a066"/>
-      <rect y="740" width="1000" height="280" fill="#8b5a2b"/>
-      <line x1="0" y1="740" x2="1000" y2="740" stroke="#3b2313" stroke-width="6"/>
-      <rect x="80" y="120" width="320" height="260" rx="12" fill="#f59e0b" stroke="#3b2313" stroke-width="8"/>
-      <rect x="80" y="240" width="320" height="140" fill="#ea580c"/>
-      <circle cx="240" cy="235" r="46" fill="#fef08a"/>
-      <line x1="240" y1="120" x2="240" y2="380" stroke="#3b2313" stroke-width="7"/>
-      <line x1="80" y1="255" x2="400" y2="255" stroke="#3b2313" stroke-width="7"/>
-      <circle cx="150" cy="540" r="${(115 + floatY).toFixed(1)}" fill="rgba(254,240,138,0.24)"/>
-      <polygon points="105,530 195,530 175,460 125,460" fill="#fef08a" stroke="#3b2313" stroke-width="5"/>
-      <rect x="144" y="530" width="12" height="210" fill="#3b2313"/>
-      <rect x="755" y="280" width="185" height="460" rx="10" fill="#6d4c41" stroke="#3b2313" stroke-width="6"/>
-      <rect x="405" y="610" width="190" height="130" rx="10" fill="#e6c39c" stroke="#3b2313" stroke-width="6"/>
-      ${callout ? `<g transform="translate(500,${(175 + floatY*0.4).toFixed(1)}) scale(${pop.toFixed(3)})"><rect x="-310" y="-44" width="620" height="84" rx="22" fill="#1c1917" stroke="${CFG.accent}" stroke-width="5"/><text x="0" y="12" text-anchor="middle" font-size="34" font-weight="900" fill="#fff">${callout}</text></g>` : ''}
-      ${svgChar(285, 845 + bob, 1.85, cA)}
-      ${svgChar(715, 845 - bob * 0.6, 1.85, cB)}
-    </svg>`;
-  } else if (w === 'city_street') {
-    const cx = (lt * 48) % 1100;
-    svg = `<svg viewBox="0 0 1000 1020" width="1000" height="1020">
-      <rect width="1000" height="1020" fill="#38bdf8"/>
-      <rect y="760" width="1000" height="260" fill="#334155"/>
-      <g transform="translate(${(cx - 100).toFixed(1)}, 115)"><ellipse cx="0" cy="0" rx="80" ry="34" fill="#fff" opacity="0.9"/></g>
-      <g transform="translate(${((cx + 480) % 1100 - 100).toFixed(1)}, 195)"><ellipse cx="0" cy="0" rx="95" ry="38" fill="#fff" opacity="0.85"/></g>
-      <rect x="35" y="340" width="175" height="420" fill="#f59e0b" stroke="#1e293b" stroke-width="6"/>
-      <rect x="220" y="250" width="190" height="510" fill="#10b981" stroke="#1e293b" stroke-width="6"/>
-      <rect x="420" y="385" width="160" height="375" fill="#ec4899" stroke="#1e293b" stroke-width="6"/>
-      <rect x="590" y="280" width="180" height="480" fill="#6366f1" stroke="#1e293b" stroke-width="6"/>
-      <rect x="780" y="360" width="185" height="400" fill="#f97316" stroke="#1e293b" stroke-width="6"/>
-      ${callout ? `<g transform="translate(500, 175) scale(${pop.toFixed(3)})"><rect x="-330" y="-52" width="660" height="100" rx="26" fill="#fff" stroke="#0f172a" stroke-width="6"/><text x="0" y="10" text-anchor="middle" font-size="36" font-weight="900" fill="#0f172a">${callout}</text></g>` : ''}
-      ${svgChar(310, 865 + bob, 1.9, cA)}
-      ${svgChar(700, 865 - bob * 0.5, 1.9, cB)}
-    </svg>`;
-  } else if (w === 'bank_vault') {
-    const rot = (lt * 45) % 360;
-    svg = `<svg viewBox="0 0 1000 1020" width="1000" height="1020">
-      <rect width="1000" height="1020" fill="#06281e"/>
-      <rect y="750" width="1000" height="270" fill="#041712"/>
-      <!-- Glowing Vault Door -->
-      <circle cx="500" cy="400" r="235" fill="#0f3d2e" stroke="#10b981" stroke-width="14"/>
-      <g transform="translate(500,400) rotate(${rot.toFixed(1)})">
-        <line x1="-130" y1="0" x2="130" y2="0" stroke="#34d399" stroke-width="16" stroke-linecap="round"/>
-        <line x1="0" y1="-130" x2="0" y2="130" stroke="#34d399" stroke-width="16" stroke-linecap="round"/>
-        <circle cx="0" cy="0" r="42" fill="#064e3b" stroke="#6ee7b7" stroke-width="10"/>
-      </g>
-      <!-- Floating Rupee Coins -->
-      <circle cx="180" cy="${(260 + Math.sin(lt*4)*18).toFixed(1)}" r="42" fill="#facc15" stroke="#854d0e" stroke-width="6"/>
-      <text x="180" y="${(275 + Math.sin(lt*4)*18).toFixed(1)}" text-anchor="middle" font-size="40" font-weight="900" fill="#713f12">₹</text>
-      <circle cx="820" cy="${(280 + Math.cos(lt*4)*18).toFixed(1)}" r="42" fill="#facc15" stroke="#854d0e" stroke-width="6"/>
-      <text x="820" y="${(295 + Math.cos(lt*4)*18).toFixed(1)}" text-anchor="middle" font-size="40" font-weight="900" fill="#713f12">₹</text>
-      ${callout ? `<g transform="translate(500, 115) scale(${pop.toFixed(3)})"><rect x="-320" y="-42" width="640" height="80" rx="20" fill="#052e16" stroke="#34d399" stroke-width="4"/><text x="0" y="10" text-anchor="middle" font-size="34" font-weight="900" fill="#6ee7b7">${callout}</text></g>` : ''}
-      ${svgChar(500, 895 + bob, 2.0, cA)}
-    </svg>`;
-  } else if (w === 'mystery_desk') {
-    const mx = 640 + Math.sin(lt * 3.6) * 48;
-    const my = 560 + Math.cos(lt * 3.6) * 30;
-    svg = `<svg viewBox="0 0 1000 1020" width="1000" height="1020">
-      <rect width="1000" height="1020" fill="#261f18"/>
-      <g transform="translate(500,510) scale(${(0.90 + 0.10*pop).toFixed(3)}) translate(-500,-510)">
-        <rect x="85" y="180" width="830" height="660" rx="22" fill="#e7d3ad" stroke="#443322" stroke-width="8"/>
-        <line x1="500" y1="180" x2="500" y2="840" stroke="#bfa477" stroke-width="6"/>
-        <rect x="140" y="250" width="305" height="360" fill="#fff" stroke="#333" stroke-width="5"/>
-        <rect x="160" y="270" width="265" height="250" fill="#334155"/>
-        ${svgChar(292, 515, 1.15, cA)}
-        <text x="292" y="575" text-anchor="middle" font-size="28" font-weight="900" fill="#1e1b18">FILE #0${bIdx+1}</text>
-        <text x="540" y="295" font-size="25" font-weight="900" fill="#991b1b">CLASSIFIED CLUE</text>
-        <text x="540" y="365" font-size="36" font-weight="900" fill="#1e1b18">${callout || 'HIDDEN PROOF'}</text>
-        <rect x="540" y="405" width="310" height="14" rx="7" fill="#a89068"/>
-        <rect x="540" y="445" width="260" height="14" rx="7" fill="#a89068"/>
-        <rect x="540" y="485" width="290" height="14" rx="7" fill="#a89068"/>
-        <rect x="540" y="565" width="280" height="72" rx="12" fill="none" stroke="#dc2626" stroke-width="7" transform="rotate(-6 680 600)"/>
-        <text x="680" y="612" text-anchor="middle" font-size="38" font-weight="900" fill="#dc2626" transform="rotate(-6 680 600)">EXPOSED!</text>
-      </g>
-      <g transform="translate(${mx.toFixed(1)}, ${my.toFixed(1)})">
-        <line x1="65" y1="65" x2="155" y2="155" stroke="#1c1917" stroke-width="24" stroke-linecap="round"/>
-        <circle cx="0" cy="0" r="88" fill="rgba(56,189,248,0.22)" stroke="#1c1917" stroke-width="14"/>
-      </g>
-    </svg>`;
-  } else if (w === 'anime_clash') {
-    const fl = Math.sin(lt * 18) > 0.15 ? 1 : 0.65;
-    svg = `<svg viewBox="0 0 1000 1020" width="1000" height="1020">
-      <rect width="500" height="1020" fill="#6d28d9"/>
-      <rect x="500" width="500" height="1020" fill="#be123c"/>
-      <polygon points="0,0 500,510 0,240" fill="rgba(255,255,255,0.10)"/>
-      <polygon points="1000,0 500,510 1000,260" fill="rgba(255,255,255,0.10)"/>
-      ${svgChar(245, 810 + bob, 2.0, cA)}
-      ${svgChar(760, 810 - bob, 2.0, cB)}
-      <polygon points="520,0 440,360 535,380 435,720 530,740 465,1020 555,700 475,680 570,340 490,320" fill="#facc15" opacity="${fl}" stroke="#fff" stroke-width="5"/>
-      <circle cx="500" cy="510" r="76" fill="#0f172a" stroke="#facc15" stroke-width="10"/>
-      <text x="500" y="534" text-anchor="middle" font-size="62" font-weight="900" fill="#facc15">VS</text>
-      ${callout ? `<g transform="translate(500,120) scale(${pop.toFixed(3)})"><rect x="-320" y="-42" width="640" height="80" rx="20" fill="#0f172a" stroke="#facc15" stroke-width="4"/><text x="0" y="10" text-anchor="middle" font-size="34" font-weight="900" fill="#facc15">${callout}</text></g>` : ''}
-    </svg>`;
-  } else if (w === 'phone_alert') {
-    const pulseR = 14 + Math.sin(lt * 10) * 6;
-    svg = `<svg viewBox="0 0 1000 1020" width="1000" height="1020">
-      <rect width="1000" height="1020" fill="#0f172a"/>
-      <circle cx="640" cy="440" r="280" fill="${CFG.accent}22"/>
-      <!-- Smartphone Mockup -->
-      <g transform="translate(460, 120) scale(${(0.92 + 0.08*pop).toFixed(3)})">
-        <rect x="0" y="0" width="420" height="720" rx="48" fill="#1e293b" stroke="#64748b" stroke-width="10"/>
-        <rect x="145" y="24" width="130" height="24" rx="12" fill="#020617"/>
-        <text x="210" y="150" text-anchor="middle" font-size="88" font-weight="900" fill="#fff">09:41</text>
-        <rect x="30" y="220" width="360" height="165" rx="24" fill="#450a0a" stroke="#f87171" stroke-width="5"/>
-        <circle cx="72" cy="264" r="${pulseR.toFixed(1)}" fill="#ef4444"/>
-        <text x="102" y="274" font-size="24" font-weight="900" fill="#fca5a5">LIVE ALERT</text>
-        <text x="210" y="338" text-anchor="middle" font-size="30" font-weight="900" fill="#fff">${callout || 'CHECK SCREEN NOW'}</text>
-        <rect x="40" y="440" width="340" height="78" rx="20" fill="${CFG.accent}"/>
-        <text x="210" y="490" text-anchor="middle" font-size="32" font-weight="900" fill="#020617">TAP TO VERIFY</text>
-      </g>
-      ${svgChar(245, 865 + bob, 1.95, cA)}
-    </svg>`;
-  } else if (w === 'night_forest') {
-    const ff1 = 220 + Math.sin(lt * 3) * 40;
-    const ff2 = 760 + Math.cos(lt * 2.5) * 45;
-    svg = `<svg viewBox="0 0 1000 1020" width="1000" height="1020">
-      <rect width="1000" height="1020" fill="#09101f"/>
-      <circle cx="780" cy="180" r="88" fill="#fef08a" opacity="0.92"/>
-      <!-- Watchtower & Pine Trees -->
-      <polygon points="0,780 140,420 280,780" fill="#0f1d32"/>
-      <polygon points="680,780 840,390 1000,780" fill="#0f1d32"/>
-      <rect x="430" y="270" width="140" height="480" fill="#1e293b" stroke="#475569" stroke-width="5"/>
-      <rect x="458" y="310" width="84" height="76" fill="#fbbf24"/>
-      <rect y="750" width="1000" height="270" fill="#050a14"/>
-      <circle cx="${ff1.toFixed(1)}" cy="460" r="8" fill="#fde047"/>
-      <circle cx="${ff2.toFixed(1)}" cy="520" r="7" fill="#fde047"/>
-      ${callout ? `<g transform="translate(320,160) scale(${pop.toFixed(3)})"><rect x="-250" y="-42" width="500" height="80" rx="20" fill="#450a0a" stroke="#ef4444" stroke-width="4"/><text x="0" y="10" text-anchor="middle" font-size="32" font-weight="900" fill="#fecaca">${callout}</text></g>` : ''}
-      ${svgChar(500, 890 + bob, 1.95, cA)}
-    </svg>`;
-  } else if (w === 'campus_library') {
-    svg = `<svg viewBox="0 0 1000 1020" width="1000" height="1020">
-      <rect width="1000" height="1020" fill="#3b2316"/>
-      <rect y="750" width="1000" height="270" fill="#5c3824"/>
-      <!-- Bookshelves -->
-      <rect x="55" y="160" width="260" height="590" fill="#26150c" stroke="#784b31" stroke-width="6"/>
-      <rect x="685" y="160" width="260" height="590" fill="#26150c" stroke="#784b31" stroke-width="6"/>
-      <rect x="355" y="160" width="290" height="320" rx="14" fill="#fbbf24" stroke="#26150c" stroke-width="8"/>
-      <circle cx="500" cy="310" r="65" fill="#fef3c7" opacity="0.65"/>
-      ${callout ? `<g transform="translate(500,100) scale(${pop.toFixed(3)})"><rect x="-320" y="-40" width="640" height="78" rx="20" fill="#4c0519" stroke="#fb7185" stroke-width="4"/><text x="0" y="10" text-anchor="middle" font-size="33" font-weight="900" fill="#ffe4e6">${callout}</text></g>` : ''}
-      ${svgChar(315, 865 + bob, 1.88, cA)}
-      ${svgChar(685, 865 - bob * 0.5, 1.88, cB)}
-    </svg>`;
-  } else if (w === 'world_map') {
-    const r1 = (lt * 90) % 160;
-    svg = `<svg viewBox="0 0 1000 1020" width="1000" height="1020">
-      <rect width="1000" height="1020" fill="#071324"/>
-      <circle cx="500" cy="450" r="320" fill="#0c2647" stroke="#38bdf8" stroke-width="6"/>
-      <ellipse cx="500" cy="450" rx="160" ry="320" fill="none" stroke="#38bdf855" stroke-width="3"/>
-      <line x1="180" y1="450" x2="820" y2="450" stroke="#38bdf855" stroke-width="3"/>
-      <line x1="220" y1="310" x2="780" y2="310" stroke="#38bdf844" stroke-width="2"/>
-      <line x1="220" y1="590" x2="780" y2="590" stroke="#38bdf844" stroke-width="2"/>
-      <!-- Pulsing Radar Pin -->
-      <circle cx="570" cy="420" r="${(20 + r1).toFixed(1)}" fill="none" stroke="#facc15" stroke-width="5" opacity="${(1 - r1/160).toFixed(2)}"/>
-      <circle cx="570" cy="420" r="16" fill="#ef4444" stroke="#fff" stroke-width="4"/>
-      <path d="M340 370 Q460 240 570 420" fill="none" stroke="#facc15" stroke-width="6" stroke-dasharray="14 10"/>
-      ${callout ? `<g transform="translate(500,110) scale(${pop.toFixed(3)})"><rect x="-320" y="-42" width="640" height="80" rx="20" fill="#0c2647" stroke="#38bdf8" stroke-width="4"/><text x="0" y="10" text-anchor="middle" font-size="34" font-weight="900" fill="#e0f2fe">${callout}</text></g>` : ''}
-      ${svgChar(240, 895 + bob, 1.75, cA)}
-    </svg>`;
-  } else if (w === 'lab_machine') {
-    const g1 = (lt * 70) % 360;
-    const g2 = (-lt * 95) % 360;
-    svg = `<svg viewBox="0 0 1000 1020" width="1000" height="1020">
-      <rect width="1000" height="1020" fill="#0b192c"/>
-      <!-- Blueprint Grid -->
-      <g stroke="#38bdf822" stroke-width="2">
-        <line x1="0" y1="200" x2="1000" y2="200"/><line x1="0" y1="400" x2="1000" y2="400"/><line x1="0" y1="600" x2="1000" y2="600"/>
-        <line x1="250" y1="0" x2="250" y2="1020"/><line x1="500" y1="0" x2="500" y2="1020"/><line x1="750" y1="0" x2="750" y2="1020"/>
-      </g>
-      <g transform="translate(360,390) rotate(${g1.toFixed(1)})">
-        <circle cx="0" cy="0" r="125" fill="#1e3a5f" stroke="#38bdf8" stroke-width="14" stroke-dasharray="28 18"/>
-        <circle cx="0" cy="0" r="46" fill="#0b192c" stroke="#facc15" stroke-width="8"/>
-      </g>
-      <g transform="translate(620,450) rotate(${g2.toFixed(1)})">
-        <circle cx="0" cy="0" r="95" fill="#1e3a5f" stroke="#f59e0b" stroke-width="12" stroke-dasharray="22 16"/>
-        <circle cx="0" cy="0" r="32" fill="#0b192c" stroke="#38bdf8" stroke-width="8"/>
-      </g>
-      ${callout ? `<g transform="translate(500,120) scale(${pop.toFixed(3)})"><rect x="-320" y="-42" width="640" height="80" rx="20" fill="#0f2942" stroke="#38bdf8" stroke-width="4"/><text x="0" y="10" text-anchor="middle" font-size="34" font-weight="900" fill="#bae6fd">${callout}</text></g>` : ''}
-      ${svgChar(500, 900 + bob, 1.85, cA)}
-    </svg>`;
-  } else if (w === 'news_studio') {
-    svg = `<svg viewBox="0 0 1000 1020" width="1000" height="1020">
-      <rect width="1000" height="1020" fill="#14182b"/>
-      <rect x="80" y="130" width="840" height="320" rx="24" fill="#0b0f1e" stroke="#ef4444" stroke-width="6"/>
-      <rect x="80" y="130" width="840" height="72" rx="18" fill="#dc2626"/>
-      <text x="500" y="178" text-anchor="middle" font-size="36" font-weight="900" fill="#fff">🔴 BREAKING REPORT</text>
-      <text x="500" y="330" text-anchor="middle" font-size="52" font-weight="900" fill="#facc15">${callout || 'SHOCKING TRUTH'}</text>
-      ${svgChar(500, 845 + bob, 1.9, cA)}
-      <rect x="110" y="795" width="780" height="145" rx="24" fill="#1e293b" stroke="${CFG.accent}" stroke-width="6"/>
-      <text x="500" y="882" text-anchor="middle" font-size="38" font-weight="900" fill="#fff">${CFG.tag}</text>
-    </svg>`;
-  } else {
-    // cta_comment (1754.mp4 style live typing comment CTA!)
-    const kw = CFG.cta_word || 'COMMENT';
-    const typedLen = Math.min(kw.length, Math.floor(Math.max(0, lt - 0.35) / 0.16));
-    const typed = kw.slice(0, typedLen) + (typedLen < kw.length ? '|' : '');
-    const done = typedLen >= kw.length;
-    svg = `<svg viewBox="0 0 1000 1020" width="1000" height="1020">
-      <rect width="1000" height="1020" fill="#12101d"/>
-      <circle cx="500" cy="360" r="340" fill="${CFG.accent}1f"/>
-      ${svgChar(500, 445 + bob, 1.55, cA)}
-      <text x="500" y="540" text-anchor="middle" font-size="40" font-weight="800" fill="#cbd5e1" letter-spacing="5">COMMENT BELOW</text>
-      <text x="500" y="645" text-anchor="middle" font-size="74" font-weight="900" fill="#facc15">${esc(kw)}</text>
-      <rect x="110" y="705" width="780" height="104" rx="52" fill="#0f172a" stroke="${CFG.accent}" stroke-width="5"/>
-      <text x="165" y="772" font-size="44" font-weight="800" fill="#fff">${esc(typed)}</text>
-      <circle cx="835" cy="757" r="38" fill="${CFG.accent}"/>
-      <text x="835" y="772" text-anchor="middle" font-size="38" font-weight="900" fill="#020617">➤</text>
-      ${done ? `<rect x="260" y="855" width="480" height="74" rx="37" fill="#10b981"/><text x="500" y="904" text-anchor="middle" font-size="34" font-weight="900" fill="#022c22">✓ VOTE RECORDED</text>` : ''}
-    </svg>`;
-  }
-  sl.innerHTML = svg;
-};
-</script>
-</body>
-</html>
-"""
+    # Long hair back layer (if female character)
+    hy = cy - 58 * s
+    if long_hair:
+        d.rounded_rectangle([cx - 56 * s, hy - 34 * s, cx + 56 * s, hy + 68 * s], radius=int(30 * s), fill=hair, outline=INK, width=max(3, int(4 * s)))
+
+    # Head
+    hr = 48 * s
+    d.ellipse([cx - hr, hy - hr, cx + hr, hy + hr], fill=skin, outline=INK, width=max(3, int(4 * s)))
+
+    # Hair cap
+    d.chord([cx - hr - 2 * s, hy - hr - 4 * s, cx + hr + 2 * s, hy + hr * 0.45], start=185, end=355, fill=hair, outline=INK, width=max(3, int(4 * s)))
+
+    # Eyes + Eyebrows
+    ex_l, ex_r, ey = cx - 17 * s, cx + 17 * s, hy - 2 * s
+    if blink:
+        d.line([(ex_l - 8 * s, ey), (ex_l + 8 * s, ey)], fill=INK, width=max(3, int(3.5 * s)))
+        d.line([(ex_r - 8 * s, ey), (ex_r + 8 * s, ey)], fill=INK, width=max(3, int(3.5 * s)))
+    else:
+        er = (9.5 if mood == "shocked" else 7.2) * s
+        d.ellipse([ex_l - er, ey - er, ex_l + er, ey + er], fill=(255, 255, 255), outline=INK, width=max(2, int(2.5 * s)))
+        d.ellipse([ex_r - er, ey - er, ex_r + er, ey + er], fill=(255, 255, 255), outline=INK, width=max(2, int(2.5 * s)))
+        px_off = (3.5 * s) if mood == "thinking" else 0.0
+        pr = 3.8 * s
+        d.ellipse([ex_l - pr + px_off, ey - pr, ex_l + pr + px_off, ey + pr], fill=INK)
+        d.ellipse([ex_r - pr + px_off, ey - pr, ex_r + pr + px_off, ey + pr], fill=INK)
+
+    # Eyebrows by mood
+    by = ey - 14 * s
+    if mood == "angry":
+        d.line([(ex_l - 9 * s, by - 4 * s), (ex_l + 9 * s, by + 4 * s)], fill=INK, width=max(3, int(4 * s)))
+        d.line([(ex_r - 9 * s, by + 4 * s), (ex_r + 9 * s, by - 4 * s)], fill=INK, width=max(3, int(4 * s)))
+    elif mood == "shocked":
+        d.arc([ex_l - 10 * s, by - 10 * s, ex_l + 10 * s, by + 4 * s], 190, 350, fill=INK, width=max(3, int(3.5 * s)))
+        d.arc([ex_r - 10 * s, by - 10 * s, ex_r + 10 * s, by + 4 * s], 190, 350, fill=INK, width=max(3, int(3.5 * s)))
+    else:
+        d.line([(ex_l - 8 * s, by), (ex_l + 8 * s, by)], fill=INK, width=max(2, int(3 * s)))
+        d.line([(ex_r - 8 * s, by), (ex_r + 8 * s, by)], fill=INK, width=max(2, int(3 * s)))
+
+    # Glasses
+    if glasses:
+        gr = 14 * s
+        d.ellipse([ex_l - gr, ey - gr, ex_l + gr, ey + gr], outline=INK, width=max(2, int(3.2 * s)))
+        d.ellipse([ex_r - gr, ey - gr, ex_r + gr, ey + gr], outline=INK, width=max(2, int(3.2 * s)))
+        d.line([(ex_l + gr, ey), (ex_r - gr, ey)], fill=INK, width=max(2, int(3 * s)))
+
+    # Lip-Sync Mouth driven by real WAV RMS!
+    my = hy + 20 * s
+    if mouth_open > 0.12:
+        mh = (5.0 + 13.0 * min(1.0, mouth_open)) * s
+        mw = (11.0 + 5.0 * min(1.0, mouth_open)) * s
+        d.ellipse([cx - mw, my - mh * 0.45, cx + mw, my + mh * 0.65], fill=(153, 27, 27), outline=INK, width=max(2, int(3 * s)))
+        # Tongue highlight
+        d.chord([cx - mw * 0.65, my + mh * 0.05, cx + mw * 0.65, my + mh * 0.65], 0, 180, fill=(244, 63, 94))
+    elif mood == "happy":
+        d.arc([cx - 14 * s, my - 8 * s, cx + 14 * s, my + 12 * s], 10, 170, fill=INK, width=max(3, int(3.5 * s)))
+    elif mood == "shocked":
+        d.ellipse([cx - 8 * s, my - 6 * s, cx + 8 * s, my + 10 * s], fill=(153, 27, 27), outline=INK, width=max(2, int(3 * s)))
+    else:
+        d.line([(cx - 11 * s, my + 2 * s), (cx + 11 * s, my + 2 * s)], fill=INK, width=max(3, int(3.5 * s)))
+
+
+def _render_stage(
+    world: str,
+    theme: dict,
+    beat: dict,
+    lt: float,
+    dur: float,
+    rms: float,
+    cta_word: str,
+) -> Image.Image:
+    """Draws the 1000x1020 animated 2D cartoon world stage."""
+    SW, SH = 1000, 1020
+    img = Image.new("RGB", (SW, SH), (16, 22, 36))
+    d = ImageDraw.Draw(img)
+    accent = theme["accent"]
+    accent_soft = theme["accent_soft"]
+    cA = theme["cast_a"]
+    cB = theme["cast_b"]
+    mood = beat["mood"]
+    callout = beat["callout"]
+    spk = beat["speaker"]
+
+    bob = math.sin(lt * 5.2) * 8.0
+    blink = (lt % 3.4) > 3.26
+    mouth_a = rms if spk != "speaker_b" else 0.0
+    mouth_b = rms if spk == "speaker_b" else 0.0
+    gest_a = lt * (8.0 if mouth_a > 0.15 else 2.2)
+    gest_b = lt * (8.0 if mouth_b > 0.15 else 2.0)
+
+    if world == "phone_alert":
+        d.rectangle([0, 0, SW, SH], fill=(15, 23, 42))
+        d.ellipse([480, 120, 960, 600], fill=(24, 38, 66))
+        # Smartphone frame
+        px1, py1, px2, py2 = 430, 110, 890, 910
+        d.rounded_rectangle([px1, py1, px2, py2], radius=54, fill=(30, 41, 59), outline=(148, 163, 184), width=8)
+        d.rounded_rectangle([px1 + 22, py1 + 26, px2 - 22, py2 - 26], radius=38, fill=(15, 23, 42))
+        _draw_centered_text(d, 660, 245, "09:41", _font(74, True), (255, 255, 255))
+        # Pulsing alert box
+        pulse = int(abs(math.sin(lt * 7.0)) * 4)
+        d.rounded_rectangle([475 - pulse, 340 - pulse, 845 + pulse, 525 + pulse], radius=26, fill=(127, 29, 29), outline=(239, 68, 68), width=5)
+        d.ellipse([505, 372, 535, 402], fill=(239, 68, 68))
+        d.text((550, 372), "LIVE ALERT", font=_font(24, True), fill=(254, 202, 202))
+        _draw_centered_text(d, 660, 455, (callout or "URGENT MESSAGE")[:20], _font(32, True), (255, 255, 255))
+        # Green action pill
+        d.rounded_rectangle([490, 575, 830, 665], radius=24, fill=accent)
+        _draw_centered_text(d, 660, 620, "TAP TO VERIFY", _font(28, True), (15, 23, 42))
+        _draw_character(d, 235, 725 + bob, 1.85, cA, mood, mouth_a, blink, gest_a)
+
+    elif world == "cozy_room":
+        d.rectangle([0, 0, SW, 720], fill=(201, 155, 108))
+        d.rectangle([0, 720, SW, SH], fill=(138, 90, 43))
+        d.line([(0, 720), (SW, 720)], fill=INK, width=5)
+        # Sunset window
+        d.rounded_rectangle([70, 120, 410, 390], radius=14, fill=(234, 88, 12), outline=INK, width=6)
+        d.ellipse([190, 210, 290, 310], fill=(254, 240, 138))
+        d.line([(240, 120), (240, 390)], fill=INK, width=6)
+        d.line([(70, 255), (410, 255)], fill=INK, width=6)
+        # Floor lamp
+        d.line([(145, 510), (145, 725)], fill=INK, width=8)
+        d.polygon([(95, 515), (195, 515), (175, 435), (115, 435)], fill=(253, 224, 71), outline=INK)
+        # Sofa + Door
+        d.rounded_rectangle([410, 580, 610, 725], radius=18, fill=(226, 207, 181), outline=INK, width=5)
+        d.rounded_rectangle([770, 280, 960, 725], radius=10, fill=(120, 79, 52), outline=INK, width=5)
+        _draw_callout_pill(d, 500, 165, callout or theme["tag"], accent)
+        _draw_character(d, 300, 685 + bob, 1.78, cA, mood, mouth_a, blink, gest_a)
+        _draw_character(d, 715, 695 - bob * 0.7, 1.72, cB, "neutral" if spk != "speaker_b" else mood, mouth_b, blink, gest_b)
+
+    elif world == "bank_vault":
+        d.rectangle([0, 0, SW, 730], fill=(7, 46, 36))
+        d.rectangle([0, 730, SW, SH], fill=(4, 28, 22))
+        # Vault circular door
+        vcx, vcy, vr = 500, 435, 245
+        d.ellipse([vcx - vr, vcy - vr, vcx + vr, vcy + vr], fill=(14, 78, 61), outline=accent, width=12)
+        d.ellipse([vcx - vr + 42, vcy - vr + 42, vcx + vr - 42, vcy + vr - 42], outline=accent_soft, width=4)
+        # Rotating handle spokes
+        ang = lt * 1.6
+        for k in range(4):
+            a = ang + k * (math.pi / 2)
+            d.line([(vcx, vcy), (vcx + math.cos(a) * 135, vcy + math.sin(a) * 135)], fill=accent_soft, width=14)
+        d.ellipse([vcx - 36, vcy - 36, vcx + 36, vcy + 36], fill=accent, outline=INK, width=5)
+        # Floating animated coins
+        for cx_c, phase in ((165, 0.0), (835, 1.8)):
+            cy_c = 280 + math.sin(lt * 4.0 + phase) * 26
+            d.ellipse([cx_c - 48, cy_c - 48, cx_c + 48, cy_c + 48], fill=(250, 204, 21), outline=INK, width=5)
+            _draw_centered_text(d, cx_c, cy_c, "Rs", _font(36, True), INK)
+        _draw_callout_pill(d, 500, 115, callout or "MONEY VAULT", accent)
+        _draw_character(d, 500, 745 + bob, 1.85, cA, mood, mouth_a, blink, gest_a)
+
+    elif world == "mystery_desk":
+        d.rectangle([0, 0, SW, SH], fill=(38, 28, 22))
+        # Open case file folder
+        d.rounded_rectangle([75, 190, 925, 845], radius=24, fill=(231, 211, 179), outline=INK, width=6)
+        d.line([(500, 190), (500, 845)], fill=(180, 154, 118), width=5)
+        # Left mugshot card
+        d.rectangle([125, 250, 455, 645], fill=(255, 255, 255), outline=INK, width=5)
+        d.rectangle([148, 275, 432, 555], fill=(203, 213, 225), outline=INK, width=3)
+        _draw_character(d, 290, 445, 1.15, cA, mood, mouth_a, blink, gest_a)
+        _draw_centered_text(d, 290, 598, "FILE #04", _font(30, True), INK)
+        # Right clue notes
+        d.text((545, 260), "CLASSIFIED CLUE", font=_font(26, True), fill=(185, 28, 28))
+        d.text((545, 320), (callout or "HIDDEN TRUTH")[:18], font=_font(36, True), fill=INK)
+        for ly in (395, 445, 495):
+            d.rounded_rectangle([545, ly, 865, ly + 18], radius=9, fill=(180, 154, 118))
+        # Red EXPOSED stamp
+        d.rounded_rectangle([545, 575, 845, 665], radius=14, outline=(220, 38, 38), width=6)
+        _draw_centered_text(d, 695, 620, "EXPOSED!", _font(40, True), (220, 38, 38))
+        # Sweeping magnifying glass
+        mx = 655 + math.sin(lt * 3.0) * 65
+        my = 555 + math.cos(lt * 2.4) * 38
+        d.line([(mx + 62, my + 62), (mx + 145, my + 145)], fill=INK, width=20)
+        d.ellipse([mx - 90, my - 90, mx + 90, my + 90], outline=INK, width=12)
+        d.ellipse([mx - 78, my - 78, mx + 78, my + 78], outline=(56, 189, 248), width=4)
+
+    elif world == "anime_clash":
+        # Split battle background
+        d.polygon([(0, 0), (540, 0), (460, SH), (0, SH)], fill=(109, 40, 217))
+        d.polygon([(540, 0), (SW, 0), (SW, SH), (460, SH)], fill=(190, 18, 60))
+        # Lightning bolt divider
+        bolt = [(540, 0), (475, 330), (565, 360), (455, 690), (535, 720), (460, SH)]
+        d.line(bolt, fill=(250, 204, 21), width=16)
+        # VS badge
+        pulse = int(math.sin(lt * 9.0) * 6)
+        d.ellipse([415 - pulse, 425 - pulse, 585 + pulse, 595 + pulse], fill=(15, 23, 42), outline=(250, 204, 21), width=10)
+        _draw_centered_text(d, 500, 510, "VS", _font(64, True), (250, 204, 21))
+        _draw_callout_pill(d, 500, 120, callout or "BIGGEST CLASH", (250, 204, 21))
+        _draw_character(d, 250, 690 + bob, 1.85, cA, mood, mouth_a, blink, gest_a)
+        _draw_character(d, 750, 690 - bob, 1.85, cB, "angry", mouth_b, blink, gest_b)
+
+    elif world == "city_street":
+        d.rectangle([0, 0, SW, 700], fill=(30, 41, 72))
+        d.rectangle([0, 700, SW, SH], fill=(30, 41, 59))
+        # Moving clouds
+        cx_cl = int((lt * 55) % 1150) - 120
+        d.rounded_rectangle([cx_cl, 110, cx_cl + 210, 165], radius=28, fill=(51, 65, 99))
+        # Skyline buildings
+        for bx, bw, bh in ((40, 175, 420), (245, 210, 500), (490, 190, 390), (710, 240, 470)):
+            d.rectangle([bx, 700 - bh, bx + bw, 700], fill=(15, 23, 42), outline=INK, width=4)
+            for wy in range(700 - bh + 35, 670, 55):
+                for wx in range(bx + 26, bx + bw - 35, 48):
+                    d.rectangle([wx, wy, wx + 24, wy + 30], fill=(250, 204, 21) if (wx + wy) % 3 != 0 else (51, 65, 85))
+        # Road dashed lines
+        for rx in range(40, 980, 150):
+            dx = (rx - int(lt * 120)) % 1050 - 50
+            d.rounded_rectangle([dx, 845, dx + 85, 865], radius=8, fill=(250, 204, 21))
+        _draw_callout_pill(d, 500, 130, callout or theme["tag"], accent)
+        _draw_character(d, 500, 735 + bob, 1.85, cA, mood, mouth_a, blink, gest_a)
+
+    elif world == "night_forest":
+        d.rectangle([0, 0, SW, SH], fill=(8, 13, 24))
+        d.ellipse([720, 95, 870, 245], fill=(226, 232, 240))
+        # Pine trees silhouette
+        for tx in (90, 230, 380, 620, 780, 920):
+            d.polygon([(tx, 340), (tx - 95, 760), (tx + 95, 760)], fill=(15, 32, 39), outline=INK)
+        d.rectangle([0, 740, SW, SH], fill=(12, 22, 30))
+        # Sweeping flashlight beam
+        sway = math.sin(lt * 2.5) * 180
+        d.polygon([(500, 420), (260 + sway, 950), (740 + sway, 950)], fill=(45, 55, 38))
+        _draw_callout_pill(d, 500, 130, callout or "NIGHT SHIFT", (239, 68, 68))
+        _draw_character(d, 500, 745 + bob, 1.85, cA, mood, mouth_a, blink, gest_a)
+
+    elif world == "campus_library":
+        d.rectangle([0, 0, SW, 730], fill=(66, 38, 28))
+        d.rectangle([0, 730, SW, SH], fill=(92, 56, 38))
+        # Bookshelves
+        for sy in (220, 360, 500):
+            d.rectangle([60, sy, 940, sy + 20], fill=(45, 24, 18))
+            colors = [(244, 63, 94), (59, 130, 246), (245, 158, 11), (16, 185, 129), (168, 85, 247)]
+            for idx_b, bx in enumerate(range(85, 890, 48)):
+                bh_b = 75 + (idx_b % 3) * 14
+                d.rectangle([bx, sy - bh_b, bx + 36, sy], fill=colors[idx_b % len(colors)], outline=INK, width=2)
+        _draw_callout_pill(d, 500, 125, callout or "CAMPUS STORY", accent)
+        _draw_character(d, 315, 705 + bob, 1.78, cA, mood, mouth_a, blink, gest_a)
+        _draw_character(d, 695, 705 - bob * 0.7, 1.75, cB, "happy" if spk != "speaker_b" else mood, mouth_b, blink, gest_b)
+
+    elif world == "world_map":
+        d.rectangle([0, 0, SW, SH], fill=(8, 20, 38))
+        # Grid lines
+        for gx in range(100, SW, 100):
+            d.line([(gx, 0), (gx, SH)], fill=(18, 42, 74), width=2)
+        for gy in range(100, SH, 100):
+            d.line([(0, gy), (SW, gy)], fill=(18, 42, 74), width=2)
+        # Radar rings
+        for r in (140, 240, 340):
+            d.ellipse([500 - r, 460 - r, 500 + r, 460 + r], outline=accent, width=3)
+        # Sweeping radar arm
+        ra = lt * 2.2
+        d.line([(500, 460), (500 + math.cos(ra) * 340, 460 + math.sin(ra) * 340)], fill=accent_soft, width=6)
+        # Pulsing hotspot pins
+        pr = 14 + int(abs(math.sin(lt * 6)) * 10)
+        for hx, hy in ((330, 380), (680, 410), (520, 560)):
+            d.ellipse([hx - pr, hy - pr, hx + pr, hy + pr], outline=(250, 204, 21), width=4)
+            d.ellipse([hx - 10, hy - 10, hx + 10, hy + 10], fill=(239, 68, 68))
+        _draw_callout_pill(d, 500, 125, callout or "GLOBAL MAP", accent)
+        _draw_character(d, 500, 755 + bob, 1.80, cA, mood, mouth_a, blink, gest_a)
+
+    elif world == "lab_machine":
+        d.rectangle([0, 0, SW, SH], fill=(10, 24, 42))
+        for gx in range(80, SW, 80):
+            d.line([(gx, 0), (gx, SH)], fill=(18, 46, 78), width=2)
+        for gy in range(80, SH, 80):
+            d.line([(0, gy), (SW, gy)], fill=(18, 46, 78), width=2)
+        # Rotating engineering gears
+        for gcx, gcy, gr, spd in ((310, 420, 125, 1.8), (585, 495, 155, -1.4)):
+            d.ellipse([gcx - gr, gcy - gr, gcx + gr, gcy + gr], fill=(15, 38, 66), outline=accent, width=10)
+            for k in range(8):
+                a = lt * spd + k * (math.pi / 4)
+                tx = gcx + math.cos(a) * (gr + 12)
+                ty = gcy + math.sin(a) * (gr + 12)
+                d.ellipse([tx - 18, ty - 18, tx + 18, ty + 18], fill=accent)
+            d.ellipse([gcx - 36, gcy - 36, gcx + 36, gcy + 36], fill=(10, 24, 42), outline=accent_soft, width=5)
+        _draw_callout_pill(d, 500, 125, callout or "HOW IT WORKS", accent)
+        _draw_character(d, 500, 755 + bob, 1.80, cA, mood, mouth_a, blink, gest_a)
+
+    elif world == "news_studio":
+        d.rectangle([0, 0, SW, SH], fill=(15, 23, 42))
+        d.rounded_rectangle([80, 110, 920, 188], radius=18, fill=(220, 38, 38))
+        _draw_centered_text(d, 500, 149, "LIVE  |  BREAKING REPORT", _font(34, True), (255, 255, 255))
+        _draw_centered_text(d, 500, 300, (callout or "SHOCKING TRUTH")[:22].upper(), _font(52, True), (250, 204, 21))
+        _draw_character(d, 500, 735 + bob, 1.85, cA, mood, mouth_a, blink, gest_a)
+        d.rounded_rectangle([110, 790, 890, 935], radius=24, fill=(30, 41, 59), outline=accent, width=6)
+        _draw_centered_text(d, 500, 862, theme["tag"], _font(38, True), (255, 255, 255))
+
+    else:
+        # cta_comment (1754.mp4 live typing comment CTA!)
+        d.rectangle([0, 0, SW, SH], fill=(18, 16, 29))
+        d.ellipse([180, 40, 820, 680], fill=(28, 36, 46))
+        _draw_character(d, 500, 395 + bob, 1.65, cA, "happy", mouth_a, blink, gest_a)
+        _draw_centered_text(d, 500, 565, "COMMENT BELOW", _font(36, True), (203, 213, 225))
+        _draw_centered_text(d, 500, 650, cta_word[:20], _font(66, True), (250, 204, 21))
+        # Live typing input pill
+        kw = cta_word[:16]
+        typed_len = min(len(kw), int(max(0.0, lt - 0.25) / 0.14))
+        typed = kw[:typed_len] + ("|" if typed_len < len(kw) else "")
+        d.rounded_rectangle([110, 715, 890, 818], radius=50, fill=(15, 23, 42), outline=accent, width=5)
+        d.text((160, 745), typed, font=_font(42, True), fill=(255, 255, 255))
+        d.ellipse([795, 728, 871, 804], fill=accent)
+        _draw_centered_text(d, 833, 766, ">", _font(44, True), (15, 23, 42))
+        if typed_len >= len(kw):
+            d.rounded_rectangle([265, 855, 735, 930], radius=36, fill=(16, 185, 129))
+            _draw_centered_text(d, 500, 892, "VOTE RECORDED", _font(32, True), (2, 44, 34))
+
+    return img
+
+
+def _draw_karaoke_captions(d: ImageDraw.ImageDraw, text: str, progress: float, accent: tuple):
+    words = [w for w in str(text or "").split() if w]
+    if not words:
+        return
+    active_i = min(len(words) - 1, int(max(0.0, min(0.999, progress)) * len(words)))
+    # Group into 4-word chunks so text stays crisp & huge on mobile
+    chunk_idx = active_i // 4
+    chunk = words[chunk_idx * 4 : chunk_idx * 4 + 4]
+    local_active = active_i - chunk_idx * 4
+
+    f = _font(48, True)
+    gap = 18
+    widths = []
+    for w in chunk:
+        bb = d.textbbox((0, 0), w, font=f)
+        widths.append(bb[2] - bb[0])
+    total_w = sum(widths) + gap * (len(chunk) - 1)
+    # Wrap to 2 lines if wider than 940px
+    if total_w > 940 and len(chunk) > 2:
+        lines = [(chunk[:2], widths[:2], 0), (chunk[2:], widths[2:], 2)]
+        ys = [1565, 1645]
+    else:
+        lines = [(chunk, widths, 0)]
+        ys = [1600]
+
+    for (ln_words, ln_ws, base_i), cy in zip(lines, ys):
+        lw = sum(ln_ws) + gap * (len(ln_words) - 1)
+        x = (W - lw) / 2.0
+        for j, (word, ww) in enumerate(zip(ln_words, ln_ws)):
+            is_act = (base_i + j) == local_active
+            if is_act:
+                d.rounded_rectangle([x - 14, cy - 34, x + ww + 14, cy + 36], radius=14, fill=accent)
+                d.text((x, cy - 26), word, font=f, fill=(10, 14, 24))
+            else:
+                d.text((x, cy - 26), word, font=f, fill=(255, 255, 255), stroke_width=4, stroke_fill=(0, 0, 0))
+            x += ww + gap
+
+
+def _build_bg_canvas(bg_top: tuple, bg_bot: tuple) -> Image.Image:
+    y = np.linspace(0.0, 1.0, H, dtype=np.float32)[:, None]
+    r = (bg_top[0] * (1 - y) + bg_bot[0] * y).astype(np.uint8)
+    g = (bg_top[1] * (1 - y) + bg_bot[1] * y).astype(np.uint8)
+    b = (bg_top[2] * (1 - y) + bg_bot[2] * y).astype(np.uint8)
+    arr = np.broadcast_to(np.stack([r, g, b], axis=2), (H, W, 3)).copy()
+    return Image.fromarray(arr, mode="RGB")
 
 
 def render_svg_cartoon_video(
@@ -790,13 +765,14 @@ def render_svg_cartoon_video(
     out_mp4: Path,
 ) -> float:
     """
-    Renders a full 1080x1920 30fps v7.0 Dynamic 2D SVG Cartoon Short with
-    audio-driven lip-sync, 12 animated 2D worlds, and real BGM+SFX.
+    Renders a full 1080x1920 30fps v7.1 Zero-Browser 2D Cartoon Short via pure Pillow + FFmpeg.
+    100% immune to Chrome/Chromium updates and external image API rate limits.
     """
     style = str(brand.get("motion_style") or "what_if_host").strip()
     if style not in BRAND_THEMES:
         style = "what_if_host"
     theme = BRAND_THEMES[style]
+    accent = theme["accent"]
 
     # 1. Load per-beat WAV RMS envelopes & durations
     envelopes, durs, starts = [], [], []
@@ -809,7 +785,7 @@ def render_svg_cartoon_video(
         t_cur += dur
     total_dur = max(1.0, t_cur)
 
-    # 2. Concatenate voice WAVs + mix studio BGM & SFX (with twist silence-drop!)
+    # 2. Concatenate voice WAVs + mix studio BGM & SFX (with 0.28s twist silence-drop)
     v_list = work_dir / "voice_concat.txt"
     v_list.write_text("\n".join(f"file '{Path(wp).resolve()}'" for wp in wav_paths), encoding="utf-8")
     voice_full = work_dir / "voice_full.wav"
@@ -833,7 +809,7 @@ def render_svg_cartoon_video(
         check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
     )
 
-    # 3. Assign varied 2D worlds & expressive moods per beat (zero consecutive repeats!)
+    # 3. Assign varied 2D worlds & expressive moods per beat (zero consecutive repeats)
     norm_beats = []
     prev_world = ""
     n_b = len(beats)
@@ -848,93 +824,92 @@ def render_svg_cartoon_video(
             "sfx": str(bt.get("sfx") or "").strip(),
             "world": w,
             "mood": mood,
-            "badge": f"SCENE {idx + 1}/{n_b}",
+            "badge": f"{theme['tag']} · SCENE {idx + 1}/{n_b}",
         })
 
     opt_a = str(plan.get("option_a") or "").strip()
     opt_b = str(plan.get("option_b") or "").strip()
     cta_word = f"{opt_a[:8]} OR {opt_b[:8]}".upper() if (opt_a and opt_b) else theme["cta_word"]
+    title = _clean_title(plan.get("hook_title") or plan.get("title") or plan.get("topic"), theme["tag"])
+    twist_idx = max(1, int(n_b * 0.62))
 
-    cfg_payload = {
-        "tag": theme["tag"],
-        "title": _clean_title(plan.get("hook_title") or plan.get("title") or plan.get("topic"), theme["tag"]),
-        "accent": theme["accent"],
-        "accent_soft": theme["accent_soft"],
-        "bg_top": theme["bg_top"],
-        "bg_bot": theme["bg_bot"],
-        "cast_a": theme["cast_a"],
-        "cast_b": theme["cast_b"],
-        "cta_word": cta_word,
-        "beats": norm_beats,
-    }
-
-    html_path = work_dir / "svg_studio.html"
-    html_path.write_text(STUDIO_HTML.replace("__CFG_JSON__", json.dumps(cfg_payload, ensure_ascii=False)), encoding="utf-8")
-
-    # 4. Launch Headless Chromium CDP & pipe 30fps JPEG frames cleanly to FFmpeg
-    chrome_bin = _find_chromium()
-    port = 9255 + (os.getpid() % 40)
-    chrome = subprocess.Popen(
+    # 4. Pre-build static gradient backdrop + pipe 30fps raw RGB24 directly to FFmpeg!
+    bg_base = _build_bg_canvas(theme["bg_top"], theme["bg_bot"])
+    ff = subprocess.Popen(
         [
-            chrome_bin, "--headless=new", "--no-sandbox", "--disable-gpu",
-            "--disable-dev-shm-usage", "--no-first-run", "--no-default-browser-check", "--remote-debugging-address=127.0.0.1", f"--remote-debugging-port={port}", f"--user-data-dir={work_dir.resolve()}/chrome_cdp_profile",
-            f"--window-size={W},{H}", f"file://{html_path.resolve()}",
+            "ffmpeg", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24",
+            "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
+            "-i", str(mixed_audio),
+            "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
+            "-pix_fmt", "yuv420p", "-movflags", "+faststart", "-c:a", "copy",
+            str(out_mp4),
         ],
-        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+        stdin=subprocess.PIPE, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE,
     )
-    time.sleep(1.8)
-    try:
-        targets = None
-        for _ in range(10):
-            try:
-                targets = json.loads(urllib.request.urlopen(f"http://127.0.0.1:{port}/json", timeout=3).read().decode())
+
+    total_frames = max(1, int(round(total_dur * FPS)))
+    for f_idx in range(total_frames):
+        t_sec = f_idx / float(FPS)
+        b_idx = n_b - 1
+        for i in range(n_b):
+            if t_sec < starts[i] + durs[i]:
+                b_idx = i
                 break
-            except Exception:
-                time.sleep(0.5)
-        if not targets:
-            raise RuntimeError("Chromium CDP target failed to start")
-        ws_url = next(t["webSocketDebuggerUrl"] for t in targets if t.get("type") == "page")
-        cdp = _CDPClient(ws_url)
-        cdp.call("Emulation.setDeviceMetricsOverride", {"width": W, "height": H, "deviceScaleFactor": 1, "mobile": False})
-        time.sleep(0.25)
+        lt = max(0.0, t_sec - starts[b_idx])
+        bdur = max(0.2, durs[b_idx])
+        env = envelopes[b_idx]
+        rms = float(env[min(len(env) - 1, int(lt * FPS))]) if len(env) else 0.0
+        bt = norm_beats[b_idx]
 
-        ff = subprocess.Popen(
-            [
-                "ffmpeg", "-y", "-f", "image2pipe", "-vcodec", "mjpeg", "-r", str(FPS), "-i", "-",
-                "-i", str(mixed_audio),
-                "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
-                "-pix_fmt", "yuv420p", "-movflags", "+faststart", "-c:a", "copy",
-                str(out_mp4),
-            ],
-            stdin=subprocess.PIPE, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE,
-        )
-        total_frames = max(1, int(round(total_dur * FPS)))
-        for f_idx in range(total_frames):
-            t_sec = f_idx / float(FPS)
-            b_idx = n_b - 1
-            for i in range(n_b):
-                if t_sec < starts[i] + durs[i]:
-                    b_idx = i
-                    break
-            lt = max(0.0, t_sec - starts[b_idx])
-            env = envelopes[b_idx]
-            rms = float(env[min(len(env) - 1, int(lt * FPS))]) if len(env) else 0.0
-            tp = t_sec / max(0.1, total_dur)
-            cdp.call("Runtime.evaluate", {"expression": f"window.renderAt({b_idx}, {lt:.4f}, {durs[b_idx]:.4f}, {rms:.3f}, {tp:.4f})"})
-            jb = base64.b64decode(cdp.call("Page.captureScreenshot", {"format": "jpeg", "quality": 86})["data"])
-            ff.stdin.write(jb)
+        frame = bg_base.copy()
+        d = ImageDraw.Draw(frame)
 
-        ff.stdin.close()
-        err = ff.stderr.read().decode("utf-8", errors="ignore") if ff.stderr else ""
-        ret = ff.wait()
-        cdp.close()
-        if ret != 0:
-            raise RuntimeError(f"FFmpeg v7.0 SVG Cartoon render failed ({ret}): {err[-350:]}")
-    finally:
-        chrome.terminate()
-        try:
-            chrome.wait(timeout=5)
-        except Exception:
-            chrome.kill()
+        # Top brand + scene badge pill
+        badge = bt["badge"]
+        fb = _font(24, True)
+        bbb = d.textbbox((0, 0), badge, font=fb)
+        bw = (bbb[2] - bbb[0]) + 54
+        d.rounded_rectangle([(W - bw) / 2, 72, (W + bw) / 2, 122], radius=25, fill=(18, 28, 36), outline=accent, width=3)
+        _draw_centered_text(d, W / 2, 97, badge, fb, theme["accent_soft"])
+
+        # Top video title
+        _draw_centered_text(d, W / 2, 185, title, _font(44, True), (255, 255, 255))
+
+        # Render 1000x1020 animated stage with whip-pan cut + impact shake on boom/twist
+        stage = _render_stage(bt["world"], theme, bt, lt, bdur, rms, cta_word)
+        sx, sy = 40, 265
+        if lt < 0.16 and b_idx > 0:
+            ease = (1.0 - lt / 0.16) ** 2
+            sx += int(ease * (140 if b_idx % 2 == 0 else -140))
+        if (bt["sfx"] == "boom" or b_idx == twist_idx) and lt < 0.24:
+            amp = (1.0 - lt / 0.24) * 14.0
+            sx += int(math.sin(lt * 75.0) * amp)
+            sy += int(math.cos(lt * 65.0) * amp * 0.7)
+
+        # Stage border + paste
+        d.rounded_rectangle([sx - 4, sy - 4, sx + 1004, sy + 1024], radius=28, outline=accent, width=5)
+        frame.paste(stage, (sx, sy))
+
+        # Subtle 0.08s white flash cut on twist beat
+        if b_idx == twist_idx and lt < 0.08:
+            alpha = 0.28 * (1.0 - lt / 0.08)
+            frame = Image.blend(frame, Image.new("RGB", (W, H), (255, 255, 255)), alpha)
+            d = ImageDraw.Draw(frame)
+
+        # Karaoke active-word captions
+        _draw_karaoke_captions(d, bt["narration"], lt / bdur, accent)
+
+        # Bottom progress bar
+        tp = max(0.0, min(1.0, t_sec / max(0.1, total_dur)))
+        d.rounded_rectangle([70, 1780, W - 70, 1794], radius=7, fill=(30, 41, 59))
+        d.rounded_rectangle([70, 1780, 70 + int((W - 140) * tp), 1794], radius=7, fill=accent)
+
+        ff.stdin.write(frame.tobytes())
+
+    ff.stdin.close()
+    err = ff.stderr.read().decode("utf-8", errors="ignore") if ff.stderr else ""
+    ret = ff.wait()
+    if ret != 0:
+        raise RuntimeError(f"FFmpeg v7.1 Zero-Browser 2D render failed ({ret}): {err[-350:]}")
 
     return round(total_dur, 2)

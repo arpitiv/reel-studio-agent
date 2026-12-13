@@ -97,6 +97,29 @@ def call_gemini_json(prompt: str, model: str = "gemini-3.8-flash", fallback_mode
                 last_err = sanitize_err(f"{m}: {exc}")[:220]
                 if attempt < 3:
                     time.sleep(wait_s)
+    # 1-3 Year Self-Healing: if configured models retired (404), auto-discover latest live flash model
+    if "404" in last_err and api_keys:
+        try:
+            mr = requests.get("https://generativelanguage.googleapis.com/v1beta/models", headers={"x-goog-api-key": api_keys[0]}, timeout=20)
+            if mr.status_code == 200:
+                live_models = [
+                    m.get("name", "").replace("models/", "")
+                    for m in (mr.json().get("models") or [])
+                    if "flash" in m.get("name", "").lower() and "generateContent" in (m.get("supportedGenerationMethods") or [])
+                ]
+                for lm in reversed(live_models[-3:]):
+                    if lm in candidates:
+                        continue
+                    r2 = requests.post(
+                        f"https://generativelanguage.googleapis.com/v1beta/models/{lm}:generateContent",
+                        headers={"x-goog-api-key": api_keys[0], "Content-Type": "application/json"},
+                        json=payload, timeout=95,
+                    )
+                    if r2.status_code == 200:
+                        txt = r2.json()["candidates"][0]["content"]["parts"][0]["text"]
+                        return json.loads(txt[txt.find("{") : txt.rfind("}") + 1])
+        except Exception:
+            pass
     raise RuntimeError(f"All Gemini models failed: {last_err}")
 
 
