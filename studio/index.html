@@ -985,7 +985,7 @@ const DEFAULT_TEAM = {
   agent1: { name: 'Kael', role: 'Story Director', voice: 'Enceladus', avatar: 'avatars/kael.jpg' },
   agent4: { name: 'Lyra', role: 'Visual & Audio', voice: 'Kore', avatar: 'avatars/lyra.jpg' },
   agent2: { name: 'Soren', role: 'Data Analyst', voice: 'Charon', avatar: 'avatars/soren.jpg' },
-  agent3: { name: 'Orion', role: 'Watchdog', voice: 'Orus', avatar: 'avatars/orion.jpg' },
+  agent3: { name: 'Orion', role: 'Watchdog & Systems Engineer', voice: 'Orus', avatar: 'avatars/orion.jpg' },
 };
 
 const S = {
@@ -1313,12 +1313,19 @@ async function syncAll() {
     S.health = JSON.parse(hlt.text);
     S.mistakes = JSON.parse(nb.text);
     S.playbook = JSON.parse(pb.text); S.playbookSha = pb.sha || '';
-    // Direct Private Vault Release sync: ensure EVERY uploaded .mp4 in aira-vault appears in Library!
+    // Direct Private Vault Sync ('reels-vault' release + 'media-vault' branch blobs -> 100% in-app Play & Download!)
     try {
-      const rel = await ghFetch(`/releases/tags/aira-vault?_t=${Date.now()}`);
+      const [rel, mvFiles] = await Promise.all([
+        ghFetch(`/releases/tags/reels-vault?_t=${Date.now()}`).catch(() => null),
+        ghFetch(`/contents/reels?ref=media-vault&_t=${Date.now()}`).catch(() => []),
+      ]);
+      const blobMap = {};
+      if (Array.isArray(mvFiles)) {
+        for (const f of mvFiles) { if (f.name && f.sha) blobMap[f.name] = f.sha; }
+      }
       const assets = (rel && rel.assets) || [];
       const existingAssets = new Set((S.history.reels || []).map((r) => r.publish?.vault?.asset_id).filter(Boolean));
-      const existingNames = new Set((S.history.reels || []).map((r) => r.publish?.vault?.asset_name).filter(Boolean));
+      const existingNames = new Set((S.history.reels || []).map((r) => r.publish?.vault?.filename || r.publish?.vault?.asset_name).filter(Boolean));
       for (const a of assets) {
         if (!a.name || !a.name.endsWith('.mp4')) continue;
         if (existingAssets.has(a.id) || existingNames.has(a.name)) continue;
@@ -1328,8 +1335,18 @@ async function syncAll() {
           timestamp: a.updated_at || a.created_at || new Date().toISOString(),
           brand_id: bMatch ? bMatch[1] : 'brand_1_suspense',
           title: cleanTitle,
-          hook: 'Synced directly from Private Vault',
-          publish: { vault: { status: 'ok', asset_id: a.id, asset_name: a.name, asset_api_url: a.url, browser_url: a.browser_download_url } },
+          hook: 'Ready in Private Vault',
+          publish: {
+            vault: {
+              status: 'ok',
+              asset_id: a.id,
+              blob_sha: blobMap[a.name] || '',
+              filename: a.name,
+              asset_api_url: a.url,
+              download_url: a.browser_download_url,
+              size_bytes: a.size || 0,
+            },
+          },
         });
       }
       S.history.reels.sort((x, y) => String(x.timestamp || '').localeCompare(String(y.timestamp || '')));
@@ -2373,7 +2390,7 @@ async function fetchVoiceAudio(text, who, formalMode = false) {
           target_language_code: 'hi-IN',
           speaker: sarvamSpeakers[who] || 'kavya',
           model: 'bulbul:v3',
-          pace: 1.04,
+          pace: 1.06,
           output_audio_codec: 'mp3',
         }),
       });
@@ -2464,7 +2481,10 @@ async function sendBoardroom() {
     recent_reels: (S.history?.reels || []).slice(-4).map((r) => ({ title: r.title, script: r.quality_score, visual: r.visual_score, cuts: r.beats_count, error: r.error || null })),
   };
 
-  const execPatchRule = `FULL EXECUTIVE ACCESS: Whenever the founder orders ANY studio or brand change — including changing a brand's niche/topics, switching content_mode ("standalone", "serialized_drama" for copyright-safe multi-episode Pocket-FM style cliffhanger series, or "book_breakdown" for copyright-safe book lessons/reviews), enabling/pausing brand_4_series, updating art_style, character_bible, weekly_topics (7 crisp rotating topics), custom_topic_queue, enabling/pausing a brand, toggling study_mode, or adding benchmark_channels — include a complete config_patch object.`;
+  const execPatchRule = `FULL AUTONOMOUS OPERATIONS BRAIN (AUTO-EXECUTE ON — NO APPROVAL WAIT!):
+- You have LIVE autonomous control over studio-config.json (book_theme, niche, content_mode: "standalone"|"serialized_drama"|"book_breakdown", art_style, character_bible, weekly_topics, custom_topic_queue, enabled, study_mode, benchmark_channels) AND can immediately launch daily_creator.yml by setting "trigger_brand": "<brand_id>" inside config_patch.
+- Any config_patch you output is AUTO-EXECUTED immediately without waiting for Founder approval, so speak in action-completed tense ("Kar diya Arpit...") when emitting a patch.
+- STRICT HONESTY RULE: You CANNOT edit Python/JS source code or renew expired OAuth tokens. If the founder reports a code bug or expired token, NEVER lie or say "main abhi thik karti hoon" — state clearly what you CAN auto-fix vs what needs a code/token update.`;
 
   // === LIVE MULTI-AGENT COUNCIL ROUNDTABLE (ALL 5 MEMBERS PARTICIPATE!) ===
   if (S.meetTarget === 'all') {
@@ -2480,7 +2500,7 @@ LIVE STUDIO DATA: ${JSON.stringify(ctx)}
 FOUNDER SAID: ${q}
 ${execPatchRule}
 
-Return ONLY valid JSON (no markdown fences) where EXACTLY 3 members actively speak in order (the 2 most relevant directors FIRST, and ALWAYS ending with "aira" as the 3rd & final speaker — saves voice quota and stays fast!). If the founder also asks to start/generate a video now, include "trigger_brand": "brand_1_suspense" inside config_patch. Keep each member's line to 1 crisp, natural, professional Indian Hinglish sentence (max 16 words each so the live voice roundtable is super fast and punchy!):
+Return ONLY valid JSON (no markdown fences) where EXACTLY 3 members actively speak in order (the 2 most relevant directors FIRST, and ALWAYS ending with "aira" as the 3rd & final speaker — saves voice quota and stays fast!). If the founder also asks to start/generate a video now, include "trigger_brand": "brand_1_suspense" inside config_patch. Keep each member's line to 1 crisp, natural, professional Indian Hinglish sentence (max 13 words each so live voice feels instant!):
 {
   "turns": [
     {"who": "agent1", "line": "..."},
@@ -2513,7 +2533,10 @@ Return ONLY valid JSON (no markdown fences) where EXACTLY 3 members actively spe
         const pid = 'p_' + Date.now();
         window._patches = window._patches || {};
         window._patches[pid] = JSON.stringify(parsed.config_patch, null, 2);
-        patchHtml = `<div class="patch-card"><strong>Executive Patch Ready</strong><pre>${esc(window._patches[pid])}</pre><button class="pri sm" onclick="applyPatch('${pid}')">Approve &amp; Apply</button></div>`;
+        const execStatus = await applyPatch(pid, true);
+        patchHtml = execStatus.ok
+          ? `<div class="patch-card"><strong>✓ Auto-Executed &amp; Synced</strong><div class="mute" style="margin-top:3px">${esc(execStatus.msg)}</div></div>`
+          : `<div class="patch-card"><strong>Auto-Execute Retry Needed</strong><div class="mute">${esc(execStatus.msg)}</div><button class="pri sm" onclick="applyPatch('${pid}')">Retry Apply</button></div>`;
       }
 
       // Pipelined Council Playback: prefetch NEXT speaker's audio in background while CURRENT speaker talks (ZERO dead gap!)
@@ -2537,7 +2560,7 @@ Return ONLY valid JSON (no markdown fences) where EXACTLY 3 members actively spe
         document.getElementById('liveSubtitle').textContent = `${shortMap[who]}: ${turn.line.replace(/\s+/g, ' ')}`;
         await speakLine(turn.line, who, true, !isLast, curAudioPromise);
       }
-      if (patchHtml && S.councilRunId === runId) openModal('transcriptModal');
+      
       if (S.councilRunId === runId && !S.speakerOn) resumeMicIfLocked();
     } catch (e) {
       setSpeakingTile('aira', false);
@@ -2550,7 +2573,7 @@ Return ONLY valid JSON (no markdown fences) where EXACTLY 3 members actively spe
 
   // === 1-ON-1 AIRA OR SINGLE DIRECTOR BRIEFING ===
   const roleDesc = {
-    aira: `You are AIRA in a PRIVATE 1-on-1 chat with ${t.founder_name}. Be warm, natural, friendly, and conversational (avoid repeating "Boss"). Reply in crisp Indian Hinglish (STRICTLY 1-2 short sentences so voice plays instantly).`,
+    aira: `You are AIRA in a PRIVATE 1-on-1 chat with ${t.founder_name}. Be warm, natural, friendly, and conversational (avoid repeating "Boss"). Reply in crisp Indian Hinglish (STRICTLY 1 short sentence, max 15 words so voice plays instantly).`,
     agent1: `You are ${t.agent1.name} (Story Director) in a formal studio briefing with ${t.founder_name}. Reply professionally in 1-2 sharp Hinglish sentences.`,
     agent4: `You are ${t.agent4.name} (Visual & Audio Director) in a formal studio briefing with ${t.founder_name}. Reply professionally in 1-2 crisp Hinglish sentences.`,
     agent2: `You are ${t.agent2.name} (Data & Growth Analyst) in a formal studio briefing with ${t.founder_name}. Reply professionally with grounded numbers in 1-2 Hinglish sentences.`,
@@ -2581,8 +2604,10 @@ ${execPatchRule} Append it wrapped in <config_patch>{"brand_id":"...","patch":{.
       const pid = 'p_' + Date.now();
       window._patches = window._patches || {};
       window._patches[pid] = patchMatch[1].trim();
-      patchHtml = `<div class="patch-card"><strong>Executive Patch Ready</strong><pre>${esc(patchMatch[1].trim())}</pre><button class="pri sm" onclick="applyPatch('${pid}')">Approve &amp; Apply</button></div>`;
-      openModal('transcriptModal');
+      const execStatus = await applyPatch(pid, true);
+      patchHtml = execStatus.ok
+        ? `<div class="patch-card"><strong>✓ Auto-Executed &amp; Synced</strong><div class="mute" style="margin-top:3px">${esc(execStatus.msg)}</div></div>`
+        : `<div class="patch-card"><strong>Auto-Execute Retry Needed</strong><div class="mute">${esc(execStatus.msg)}</div><button class="pri sm" onclick="applyPatch('${pid}')">Retry Apply</button></div>`;
     }
     feed.innerHTML += `<div class="msg"><div class="msg-sender">${esc(senderLabel)}</div>${esc(visibleText)}${patchHtml}</div>`;
     feed.scrollTop = feed.scrollHeight;
@@ -2596,31 +2621,41 @@ ${execPatchRule} Append it wrapped in <config_patch>{"brand_id":"...","patch":{.
   }
 }
 
-async function applyPatch(pid) {
+async function applyPatch(pid, autoMode = false) {
   try {
     const p = JSON.parse(window._patches[pid]);
-    // ALWAYS fetch latest studio-config.json & fresh SHA first so GitHub never rejects with 409 Conflict!
     const fresh = await readRepoFile('studio-config.json');
     S.config = JSON.parse(fresh.text);
     S.configSha = fresh.sha;
 
-    if (p.brand_id) {
+    let changed = false;
+    if (p.brand_id && p.patch && Object.keys(p.patch).length) {
       const b = S.config.brands.find((x) => x.id === p.brand_id);
-      if (!b) throw new Error('Brand not found');
-      Object.assign(b, p.patch || {});
-    } else if (p.patch) {
+      if (!b) throw new Error('Brand not found: ' + p.brand_id);
+      Object.assign(b, p.patch);
+      changed = true;
+    } else if (p.patch && Object.keys(p.patch).length) {
       Object.assign(S.config.global, p.patch);
+      changed = true;
     }
-    S.configSha = await writeRepoFile('studio-config.json', JSON.stringify(S.config, null, 2) + '\n', S.configSha, 'chore(boardroom): apply executive order');
-    renderAll();
+    if (changed) {
+      S.configSha = await writeRepoFile('studio-config.json', JSON.stringify(S.config, null, 2) + '\n', S.configSha, 'chore(aira-auto): execute studio order');
+      renderAll();
+    }
     const trig = p.trigger_brand || (p.start_production ? (p.brand_id || 'brand_1_suspense') : '');
     if (trig) {
       await triggerWorkflow('daily_creator.yml', { brand_id: trig, custom_topic: '' });
-      toast('Applied & Production STARTED for ' + trig);
-    } else {
-      toast('Executive order applied to GitHub');
+      const msg = (changed ? 'Config updated & ' : '') + 'Production STARTED (' + trig + ')';
+      toast(msg);
+      return { ok: true, msg };
     }
-  } catch (e) { toast('Patch failed: ' + e.message); }
+    const msg = changed ? 'Studio config updated live on GitHub' : 'No config changes needed';
+    if (!autoMode || changed) toast(msg);
+    return { ok: true, msg };
+  } catch (e) {
+    toast('Auto-execute failed: ' + e.message);
+    return { ok: false, msg: e.message };
+  }
 }
 
 // Init

@@ -44,6 +44,7 @@ jobs:
         run: |
           git config user.name "AIRA Studio Watchdog"
           git config user.email "watchdog@airastudio.local"
-          git add data/health.json
+          git add data/health.json studio-config.json 2>/dev/null || true
           git diff --cached --quiet || git commit -m "chore(agent3): update health status"
+          git pull --rebase --autostash origin main || true
           git push

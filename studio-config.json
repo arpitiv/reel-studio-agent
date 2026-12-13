@@ -1,5 +1,5 @@
 {
-  "version": "3.5.0",
+  "version": "3.6.0",
   "team": {
     "founder_name": "Arpit",
     "aira": {
@@ -27,7 +27,7 @@
     },
     "agent3": {
       "name": "Orion",
-      "role": "Systems Watchdog",
+      "role": "Watchdog & Systems Engineer",
       "voice": "Orus",
       "avatar": "avatars/orion.jpg"
     }
@@ -87,10 +87,9 @@
         "facebook": false,
         "youtube": false
       },
-      "content_mode": "book_breakdown",
-      "queue": [
-        "Half Girlfriend Episode 1 - Introduction and Meet Riya"
-      ]
+      "content_mode": "serialized_drama",
+      "book_theme": "Chetan Bhagat style (2 States & Half Girlfriend vibe) — Indian college romance, North-South family clash & emotional full-episode drama",
+      "_synced_theme_sig": "Chetan Bhagat style (2 States & Half Girlfriend vibe) — Indian college romance, North-South family clash & emotional full-episode drama||Famous Indian Novel-Inspired Original Full-Episode Romance & Family Drama Series (100% Copyright-Safe Original Cast & Plot)"
     },
     {
       "id": "brand_2_paradox",

@@ -172,12 +172,28 @@ def main():
     today_str = now.strftime("%Y-%m-%d")
     retried_today = prev_health.get("auto_retried_date") == today_str
     auto_retried_brands = []
+    config_mutated = False
     if not retried_today:
         for bid, info in brand_status.items():
             if info.get("status") == "ERROR" and info.get("last_run_hours_ago", 99) < 14:
+                err_low = str((next((r for r in reversed(history.get("reels", [])) if r.get("brand_id") == bid), {}) or {}).get("error", "")).lower()
+                # Auth/token errors cannot be fixed by blind retry — report cleanly!
+                if any(k in err_low for k in ("invalid_grant", "oauth", "401", "unauthorized", "token expired")):
+                    alerts.append(f"[ORION DIAGNOSTIC] {bid} needs fresh platform OAuth token (auto-retry skipped).")
+                    continue
+                # Safe Provider Auto-Rotation if image provider caused failure
+                if any(k in err_low for k in ("cloudflare", "duplicat", "429", "image")):
+                    order = list(config.get("global", {}).get("image_fallback_order") or ["cloudflare", "huggingface", "pollinations"])
+                    if len(order) > 1:
+                        order.append(order.pop(0))
+                        config.setdefault("global", {})["image_fallback_order"] = order
+                        config_mutated = True
+                        alerts.append(f"[ORION SYSTEMS ENGINEER] Rotated image provider order -> {order[0]} first.")
                 if trigger_auto_retry(bid):
                     auto_retried_brands.append(bid)
                     alerts.append(f"[ORION AUTO-RETRY] Dispatched 1 clean recovery run for {bid}.")
+    if config_mutated:
+        save_json(ROOT / "studio-config.json", config)
 
     health = {
         "last_check": now.isoformat(),
