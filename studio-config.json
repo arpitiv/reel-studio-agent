@@ -61,11 +61,11 @@
       "target_region": "IN",
       "template": "unturned_suspense",
       "content_mode": "serialized_drama",
-      "narrator_mode": "single",
+      "narrator_mode": "duo",
       "ai_label": true,
       "art_style": "Cinematic 35mm realistic Indian college romance and family drama film still, warm golden-hour and moody twilight lighting, shallow depth of field, cohesive live-action cinematography",
       "niche": "Famous Indian Novel-Inspired Original Full-Episode Romance & Family Drama Series (100% Copyright-Safe Original Cast & Plot)",
-      "character_bible": "Kabir (21-year-old Indian college student, wavy black hair, clean-shaven, clear bare unobstructed eyes, maroon casual jacket over white t-shirt) and Meera (20-year-old South Indian college student, long dark braided hair, warm expressive eyes, pastel yellow kurti).",
+      "character_bible": "Kabir (speaker_a, handsome 22-year-old Indian college guy, messy dark hair, light stubble, dark shirt/hoodie — witty, charming, protective) and Meera (speaker_b, graceful 21-year-old Indian college girl, long wavy dark hair, deep burgundy kurta — sharp, expressive, soft-hearted). ALWAYS use the names Kabir and Meera.",
       "book_theme": "Chetan Bhagat style (2 States & Half Girlfriend vibe) — Indian college romance, North-South family clash & emotional full-episode drama",
       "voices": {
         "speaker_a": "hi-IN-MadhurNeural",

@@ -299,25 +299,45 @@ async def synth_edge_tts(text: str, voice: str, out_mp3: Path):
     await comm.save(str(out_mp3))
 
 
-def synth_gemini_native_tts(text: str, speaker: str, out_raw_wav: Path) -> bool:
-    api_key = os.environ.get("GEMINI_API_KEY", "").strip()
-    if not api_key:
+_TTS_KEY_IDX = 0
+
+
+def _get_gemini_tts_keys() -> list:
+    keys = []
+    for k in ("GEMINI_API_KEY", "GEMINI_API_KEY_2", "GEMINI_API_KEY_3"):
+        v = os.environ.get(k, "").strip()
+        if v and v not in keys:
+            keys.append(v)
+    return keys
+
+
+def synth_gemini_native_tts(text: str, speaker: str, out_raw_wav: Path, dialogue_style: str = "thriller") -> bool:
+    global _TTS_KEY_IDX
+    keys = _get_gemini_tts_keys()
+    if not keys:
         return False
     voice_name = "Puck" if speaker == "speaker_a" else "Aoede"
+    if dialogue_style == "romance_dialogue":
+        role_hint = "young charming Indian guy (Kabir)" if speaker == "speaker_a" else "young expressive Indian girl (Meera)"
+        prompt_txt = f"Act and speak this Hindi/Hinglish dialogue naturally as a {role_hint} in a romantic Indian college drama (warm, expressive, natural conversational tone, no intro, only the line): {text}"
+    else:
+        prompt_txt = f"Speak this line in a sharp, gripping Indian thriller narrator cadence (no intro, only the line): {text}"
     url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent"
     payload = {
-        "contents": [{"parts": [{"text": f"Speak this line in a sharp, gripping Indian thriller narrator cadence (no intro, only the line): {text}"}]}],
+        "contents": [{"parts": [{"text": prompt_txt}]}],
         "generationConfig": {
             "responseModalities": ["AUDIO"],
             "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice_name}}},
         },
     }
-    for attempt, wait_s in enumerate((2.8, 8.0, 18.0)):
+    for attempt, wait_s in enumerate((1.4, 4.0, 9.0, 15.0)):
+        api_key = keys[_TTS_KEY_IDX % len(keys)]
+        _TTS_KEY_IDX += 1
         try:
             time.sleep(wait_s)
             r = requests.post(url, headers={"x-goog-api-key": api_key, "Content-Type": "application/json"}, json=payload, timeout=45)
             if r.status_code in (429, 500, 502, 503, 504):
-                print(f"[LYRA TTS RETRY] Gemini TTS HTTP {r.status_code} (attempt {attempt + 1}/3)")
+                print(f"[LYRA TTS RETRY] Gemini TTS HTTP {r.status_code} (key #{((_TTS_KEY_IDX - 1) % len(keys)) + 1}, attempt {attempt + 1}/4)")
                 continue
             if r.status_code != 200:
                 return False
@@ -344,6 +364,7 @@ def synthesize_line(
     out_wav: Path,
     speaker: str = "speaker_a",
     preferred_engine: str = "auto",
+    dialogue_style: str = "thriller",
 ) -> tuple:
     """
     Returns (duration_seconds, engine_used).
@@ -354,7 +375,7 @@ def synthesize_line(
     engine_used = "edge"
     is_male_voice = any(k in (voice or "").lower() for k in ("madhur", "prabhat", "andrew")) or speaker == "speaker_a"
 
-    if preferred_engine in ("auto", "gemini") and synth_gemini_native_tts(text, speaker, raw_in):
+    if preferred_engine in ("auto", "gemini") and synth_gemini_native_tts(text, speaker, raw_in, dialogue_style=dialogue_style):
         used_src = raw_in
         engine_used = "gemini"
     else:
@@ -532,7 +553,8 @@ def render_reel(brand: dict, config: dict, plan: dict, work_dir: Path, out_mp4: 
             voice = brand.get("voices", {}).get(spk) or brand.get("voices", {}).get("speaker_a", "hi-IN-MadhurNeural")
             vo_p = work_dir / f"vo_{i}.wav"
             spoken_text = sanitize_fictional_brands(b.get("tts_line") or b.get("line") or b.get("caption_line", ""))
-            dur, eng = synthesize_line(spoken_text, voice, brand.get("language", "hinglish"), vo_p, speaker=spk, preferred_engine=locked_tts_engine)
+            d_style = "romance_dialogue" if (brand.get("narrator_mode") == "duo" or render_engine == "clip_bank") else "thriller"
+            dur, eng = synthesize_line(spoken_text, voice, brand.get("language", "hinglish"), vo_p, speaker=spk, preferred_engine=locked_tts_engine, dialogue_style=d_style)
             if locked_tts_engine == "auto" and eng in ("gemini", "edge"):
                 locked_tts_engine = eng
             vos.append(vo_p)

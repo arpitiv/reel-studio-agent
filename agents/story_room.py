@@ -337,7 +337,7 @@ def _write_screenplay(brand: dict, config: dict, insights: dict, council: dict, 
     speaker_rule = (
         "STRICT SINGLE-NARRATOR LOCK: Use ONLY 'speaker_a' (Male First-Person Narrator) for ALL beats! NEVER introduce speaker_b."
         if narrator_mode == "single"
-        else "DUO DIALOGUE LOCK: Alternate naturally between speaker_a and speaker_b strictly matching the two characters in Character Bible."
+        else "DUO DIALOGUE LOCK (ZERO NARRATOR MONOLOGUE): Write 100% direct spoken back-and-forth dialogue between speaker_a (Kabir, male) and speaker_b (Meera, female)! NO third-person narration and NO past-tense story summary. Make them actually talk, flirt, tease, banter, argue, and confess directly to each other like a real Indian college romance web-series scene (Chetan Bhagat / Haya & Ahsan vibe). Alternate speaker_a and speaker_b naturally on almost every beat, ending on an emotional or dramatic cliffhanger line!"
     )
 
     lang_rule = {
