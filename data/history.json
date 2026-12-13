@@ -484,6 +484,58 @@
         "likes": null,
         "comments": null
       }
+    },
+    {
+      "timestamp": "2026-12-13T20:52:51.379155+00:00",
+      "brand_id": "brand_5_cinedecode",
+      "blueprint_id": "original",
+      "title": "Dark: The Pocket Watch Error That Broke Time",
+      "hook": "DARK WEB SERIES MINUTE 14 BROKE TIME",
+      "caption": "Dark series ka sabse bada mystery reveal Season 1 ke minute 14 mein workbench par chhupa tha! Rewatch challenge: Kya tumne minute 14 ke workbench frame par modern synthetic gasket notice kiya tha ya miss kar diya? #darkseries #netflixdark #easteregg #movietheory #breakdown #mindblown",
+      "tags": [
+        "shorts",
+        "hindi",
+        "darkwebseries",
+        "breakdown",
+        "suspense",
+        "twist",
+        "facts",
+        "viral"
+      ],
+      "topic": "Dark: The Pocket Watch Error That Broke Time",
+      "summary": "Tannhaus unknowingly installed a 1986 vulcanized rubber gasket into a 1953 pocket watch, locking the gears forever through pure mechanical friction.",
+      "template": "zack_rapid",
+      "recovery_mode": false,
+      "duration": 47.87,
+      "beats_count": 15,
+      "quality_score": 9,
+      "visual_score": 10,
+      "visual_fixes": 0,
+      "aira_verdict": "P1 is approved unanimously for delivering an airtight 2D animated technical breakdown of Dark's physical timeline clue with 100% real-world mechanical logic and unmatched rewatch-trigger virality.",
+      "image_providers": [
+        "svg_cartoon_2d_chromium"
+      ],
+      "tts_engine": "edge",
+      "publish": {
+        "vault": {
+          "status": "ok",
+          "asset_id": 876354941,
+          "blob_sha": "944e1e0a5eba74b11cfba22ff6442033094512b2",
+          "filename": "brand_5_cinedecode_20261213_2049_Dark_The_Pocket_Watch_Error_That_Bro.mp4",
+          "asset_api_url": "https://api.github.com/repos/arpitiv/reel-studio-agent/releases/assets/876354941",
+          "download_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/reels-vault/brand_5_cinedecode_20261213_2049_Dark_The_Pocket_Watch_Error_That_Bro.mp4",
+          "size_bytes": 8270845
+        },
+        "drive": {
+          "status": "skipped",
+          "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy."
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
     }
   ]
 }
