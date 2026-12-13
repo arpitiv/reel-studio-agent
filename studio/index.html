@@ -898,8 +898,23 @@ nav.bottom-nav {
       <option value="storybook">Storybook Cliffhanger</option>
       <option value="zack_rapid">Zack-D Rapid Curiosity</option>
     </select>
+    <div class="grid2">
+      <div>
+        <label class="field-lbl">Content Mode</label>
+        <select id="bmMode">
+          <option value="serialized_drama">Full Episode Series (10 Ep)</option>
+          <option value="book_breakdown">Book Lessons / Breakdown</option>
+          <option value="standalone">Standalone Reels</option>
+        </select>
+      </div>
+      <div style="display:flex;align-items:flex-end">
+        <button type="button" class="sec sm" style="width:100%;height:38px" onclick="autoFillBrandFromTheme()">Auto-Fill From Book/Topic</button>
+      </div>
+    </div>
+    <label class="field-lbl">Book / Topic Theme (Change ONLY this — AI updates everything else!)</label>
+    <input id="bmBook" placeholder="e.g. Chetan Bhagat 2 States vibe, Atomic Habits, Indian Defence...">
     <label class="field-lbl">Niche / Content Focus</label>
-    <input id="bmNiche" placeholder="Suspense, Money Math, JEE Reality...">
+    <input id="bmNiche" placeholder="Auto-filled from Book / Topic Theme...">
     <label class="field-lbl">Locked Art Style (1 Medium Only — Never Mix Realistic &amp; Cartoon)</label>
     <input id="bmStyle" placeholder="2D flat-vector Indian comic book illustration, bold ink outlines...">
     <label class="field-lbl">Character Bible (Positive Descriptors Only — No 'NO glasses')</label>
@@ -1461,6 +1476,8 @@ function openBrandEditor(idx) {
   document.getElementById('bmLang').value = b.language || 'hinglish';
   document.getElementById('bmNarr').value = b.narrator_mode || 'single';
   document.getElementById('bmTpl').value = b.template || 'unturned_suspense';
+  document.getElementById('bmMode').value = b.content_mode || 'standalone';
+  document.getElementById('bmBook').value = b.book_theme || '';
   document.getElementById('bmNiche').value = b.niche || '';
   document.getElementById('bmStyle').value = b.art_style || '2D flat-vector Indian comic book illustration, bold dark ink outlines, cel-shaded moody lighting';
   document.getElementById('bmChar').value = b.character_bible || '';
@@ -1480,6 +1497,31 @@ function openBrandEditor(idx) {
   openModal('brandModal');
 }
 
+async function autoFillBrandFromTheme() {
+  const theme = document.getElementById('bmBook').value.trim() || document.getElementById('bmNiche').value.trim();
+  if (!theme) return toast('Enter a Book or Topic Theme first');
+  if (!getGeminiKeys().length) { openModal('connectModal'); return toast('Add Gemini API Key in Live/Connect first'); }
+  toast('AIRA auto-configuring brand from theme...');
+  try {
+    const prompt = `Configure a 100% copyright-safe Indian Reels brand for Book/Topic Theme: "${theme}".
+Never copy verbatim scenes/character names from copyrighted novels; use original characters & tropes.
+Use FLUX-native "Cinematic 35mm realistic Indian film still..." art style so zero 2D-vs-photo clash happens.
+Return ONLY valid JSON:
+{"content_mode":"serialized_drama|book_breakdown|standalone","niche":"...","art_style":"...","character_bible":"...","weekly_topics":["...","...","...","...","...","...","..."]}`;
+    const raw = await callBoardroomGemini(prompt);
+    const s = raw.indexOf('{'), e = raw.lastIndexOf('}');
+    const res = JSON.parse(raw.slice(s, e + 1));
+    if (res.content_mode) document.getElementById('bmMode').value = res.content_mode;
+    if (res.niche) document.getElementById('bmNiche').value = res.niche;
+    if (res.art_style) document.getElementById('bmStyle').value = res.art_style;
+    if (res.character_bible) document.getElementById('bmChar').value = res.character_bible;
+    if (Array.isArray(res.weekly_topics)) document.getElementById('bmTopics').value = res.weekly_topics.join('\n');
+    toast('All fields auto-filled — tap Save Brand!');
+  } catch (err) {
+    toast('Auto-fill error: ' + err.message);
+  }
+}
+
 async function saveBrandModal() {
   const idx = parseInt(document.getElementById('bmIdx').value, 10);
   const obj = {
@@ -1490,6 +1532,8 @@ async function saveBrandModal() {
     target_region: document.getElementById('bmLang').value === 'english' ? 'GLOBAL' : 'IN',
     narrator_mode: document.getElementById('bmNarr').value,
     template: document.getElementById('bmTpl').value,
+    content_mode: document.getElementById('bmMode').value,
+    book_theme: document.getElementById('bmBook').value.trim(),
     niche: document.getElementById('bmNiche').value.trim(),
     art_style: document.getElementById('bmStyle').value.trim(),
     character_bible: document.getElementById('bmChar').value.trim(),
@@ -2436,7 +2480,7 @@ LIVE STUDIO DATA: ${JSON.stringify(ctx)}
 FOUNDER SAID: ${q}
 ${execPatchRule}
 
-Return ONLY valid JSON (no markdown fences) where 3 to 5 members actively speak in order (relevant directors FIRST, and ALWAYS ending with "aira" as the final speaker!). Keep each member's line to 1 crisp, natural, professional Indian Hinglish sentence (max 16 words each so the live voice roundtable is super fast and punchy!):
+Return ONLY valid JSON (no markdown fences) where EXACTLY 3 members actively speak in order (the 2 most relevant directors FIRST, and ALWAYS ending with "aira" as the 3rd & final speaker — saves voice quota and stays fast!). If the founder also asks to start/generate a video now, include "trigger_brand": "brand_1_suspense" inside config_patch. Keep each member's line to 1 crisp, natural, professional Indian Hinglish sentence (max 16 words each so the live voice roundtable is super fast and punchy!):
 {
   "turns": [
     {"who": "agent1", "line": "..."},
@@ -2555,6 +2599,11 @@ ${execPatchRule} Append it wrapped in <config_patch>{"brand_id":"...","patch":{.
 async function applyPatch(pid) {
   try {
     const p = JSON.parse(window._patches[pid]);
+    // ALWAYS fetch latest studio-config.json & fresh SHA first so GitHub never rejects with 409 Conflict!
+    const fresh = await readRepoFile('studio-config.json');
+    S.config = JSON.parse(fresh.text);
+    S.configSha = fresh.sha;
+
     if (p.brand_id) {
       const b = S.config.brands.find((x) => x.id === p.brand_id);
       if (!b) throw new Error('Brand not found');
@@ -2563,7 +2612,14 @@ async function applyPatch(pid) {
       Object.assign(S.config.global, p.patch);
     }
     S.configSha = await writeRepoFile('studio-config.json', JSON.stringify(S.config, null, 2) + '\n', S.configSha, 'chore(boardroom): apply executive order');
-    renderAll(); toast('Executive order applied');
+    renderAll();
+    const trig = p.trigger_brand || (p.start_production ? (p.brand_id || 'brand_1_suspense') : '');
+    if (trig) {
+      await triggerWorkflow('daily_creator.yml', { brand_id: trig, custom_topic: '' });
+      toast('Applied & Production STARTED for ' + trig);
+    } else {
+      toast('Executive order applied to GitHub');
+    }
   } catch (e) { toast('Patch failed: ' + e.message); }
 }
 

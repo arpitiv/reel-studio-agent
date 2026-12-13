@@ -251,6 +251,7 @@ MASTER TEAM PLAYBOOK (FROM STUDY ROUNDTABLES — FOLLOW STRICTLY):
 {json.dumps(playbook, ensure_ascii=False)}
 
 BRAND'S LIVE WEEKLY TOPICS & NICHE DIRECTIVE (FOLLOW THIS EXACT NICHE — IGNORE OLD NICHES):
+Book / Topic Theme: {brand.get('book_theme', '')}
 Niche: {brand.get('niche')}
 Weekly Topics: {json.dumps(brand.get('weekly_topics', []), ensure_ascii=False)}
 SITUATIONAL AUTONOMY RULE: If Soren's live YouTube/Google News/Reddit intel contains a hot breaking or viral real-world topic relevant to this niche, Kael & Soren MUST proactively pitch that timely topic!
@@ -517,8 +518,75 @@ Return ONLY valid JSON:
     }
 
 
+
+def auto_sync_brand_to_topic(brand: dict, config: dict):
+    """
+    Zero-Touch Founder Autonomy:
+    If the Founder changes ONLY `book_theme` or `niche` (e.g. swaps book name to Atomic Habits or Five Point Someone),
+    AIRA + Kael + Lyra automatically update `content_mode`, `art_style` (FLUX-native), `character_bible`,
+    `weekly_topics`, and reset `series_state.json` to Episode 1 of the new theme!
+    """
+    theme = (brand.get("book_theme") or "").strip()
+    niche = (brand.get("niche") or "").strip()
+    sig = f"{theme}||{niche}"
+    prev_sig = brand.get("_synced_theme_sig", "")
+    if not sig.strip("|") or (prev_sig and prev_sig == sig):
+        return
+    if not prev_sig:
+        brand["_synced_theme_sig"] = sig
+        return
+
+    print(f"[AIRA AUTO-ADAPT] Detected new topic/book theme on {brand['id']} -> syncing all brand fields automatically...")
+    model = config.get("global", {}).get("gemini_model", "gemini-3.8-flash")
+    fallbacks = config.get("global", {}).get("gemini_fallback_models", ["gemini-3.5-flash-lite"])
+    prompt = f"""You are AIRA (Chief of Staff) auto-configuring brand '{brand['name']}' because the Founder changed its Book/Topic Theme.
+NEW BOOK / TOPIC THEME: {theme or niche}
+CURRENT NICHE: {niche}
+{COPYRIGHT_SHIELD_RULE}
+
+Generate a complete, cohesive, FLUX-native brand setup so the Founder NEVER has to edit prompts manually:
+- content_mode: "serialized_drama" (if fiction/novel/story book/romance/drama), "book_breakdown" (if non-fiction self-help/finance/psychology book), or "standalone" (if news/tech/explainer).
+- art_style: MUST be FLUX-native single medium (prefer "Cinematic 35mm realistic Indian film still..." with mood matching the theme so zero 2D-vs-photo clash happens!).
+- character_bible: Positive visual descriptors ONLY (original character names, NEVER copyrighted novel names!).
+- weekly_topics: 7 crisp rotating episode/topic angles.
+
+Return ONLY valid JSON:
+{{
+  "content_mode": "serialized_drama",
+  "niche": "Concise copyright-safe niche description",
+  "art_style": "Cohesive FLUX-native art style",
+  "character_bible": "Positive original cast visual anchor",
+  "weekly_topics": ["Topic 1", "Topic 2", "Topic 3", "Topic 4", "Topic 5", "Topic 6", "Topic 7"]
+}}"""
+    try:
+        res = call_gemini_json(prompt, model, fallbacks, temperature=0.4)
+        if res.get("content_mode") in ("serialized_drama", "book_breakdown", "standalone"):
+            brand["content_mode"] = res["content_mode"]
+        if res.get("niche"):
+            brand["niche"] = str(res["niche"]).strip()[:220]
+        if res.get("art_style"):
+            brand["art_style"] = str(res["art_style"]).strip()[:240]
+        if res.get("character_bible"):
+            brand["character_bible"] = _clean_positive_visual_text(str(res["character_bible"]).strip()[:280])
+        if isinstance(res.get("weekly_topics"), list) and len(res["weekly_topics"]) >= 3:
+            brand["weekly_topics"] = [str(x).strip()[:120] for x in res["weekly_topics"][:7]]
+        brand["_synced_theme_sig"] = f"{brand.get('book_theme','')}||{brand.get('niche','')}"
+
+        # Reset series_state.json for this brand so the new book/topic starts fresh at Episode 1!
+        st_path = ROOT / "data/series_state.json"
+        all_st = load_json(st_path, {"series": {}})
+        if brand["id"] in (all_st.get("series") or {}):
+            all_st["series"].pop(brand["id"], None)
+            save_json(st_path, all_st)
+        print(f"[AIRA AUTO-ADAPT DONE] {brand['id']} -> mode={brand['content_mode']}, art_style & cast synced!")
+    except Exception as exc:
+        print(f"[AIRA AUTO-ADAPT WARN] {sanitize_err(exc)[:140]}")
+        brand["_synced_theme_sig"] = sig
+
+
 def create_approved_script(brand: dict, config: dict, history: dict, insights: dict, custom_topic: str = "") -> dict:
     """Full Department 1 pipeline: Council Vote -> Fast-Cut Screenplay -> AIRA Hard >= 8/10 Gate (max 3 rewrites)."""
+    auto_sync_brand_to_topic(brand, config)
     print(f"[STORY ROOM] Convening AIRA × Kael × Soren × Lyra Council for {brand['id']}...")
     council = run_boardroom_council(brand, config, history, insights, custom_topic)
     print(f"[COUNCIL WINNER] {council['winner'].get('headline')} | AIRA: {council['aira_verdict']}")

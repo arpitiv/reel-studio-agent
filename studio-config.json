@@ -1,5 +1,5 @@
 {
-  "version": "3.4.1",
+  "version": "3.5.0",
   "team": {
     "founder_name": "Arpit",
     "aira": {
@@ -53,28 +53,28 @@
   "brands": [
     {
       "id": "brand_1_suspense",
-      "name": "Unturned Suspense IN",
+      "name": "Kahaani & Books IN",
       "enabled": true,
       "language": "hinglish",
       "target_region": "IN",
       "template": "unturned_suspense",
       "narrator_mode": "single",
       "ai_label": true,
-      "art_style": "Cinematic 35mm realistic Indian thriller film still, dramatic moody teal and amber night lighting, shallow depth of field, cohesive live-action cinematography",
-      "niche": "Real-World Indian Suspense, Scam Traps, Betrayal & Logical Detective Twists",
-      "character_bible": "Aarav, 18-year-old Indian college boy with short messy curly black hair, clean-shaven face, clear bare unobstructed eyes, warm brown skin, wearing a dark olive-green pullover hoodie.",
+      "art_style": "Cinematic 35mm realistic Indian college romance and family drama film still, warm golden-hour and moody twilight lighting, shallow depth of field, cohesive live-action cinematography",
+      "niche": "Famous Indian Novel-Inspired Original Full-Episode Romance & Family Drama Series (100% Copyright-Safe Original Cast & Plot)",
+      "character_bible": "Kabir (21-year-old Indian college student, wavy black hair, clean-shaven, clear bare unobstructed eyes, maroon casual jacket over white t-shirt) and Meera (20-year-old South Indian college student, long dark braided hair, warm expressive eyes, pastel yellow kurti).",
       "voices": {
         "speaker_a": "hi-IN-MadhurNeural",
         "speaker_b": "hi-IN-SwaraNeural"
       },
       "weekly_topics": [
-        "Real-World UPI / Phone Scam Twist",
-        "Hostel / College Betrayal Clue Twist",
-        "CCTV / Photo Detail That Exposed A Lie",
-        "Train / Travel Real-Life Danger Twist",
-        "Family Secret / Old Receipt Moral Twist",
-        "Interview / Career Dark Psychology Twist",
-        "28-Second Moral Dilemma Thriller"
+        "North-South College Romance vs Strict Parents (Original Full Episode Series)",
+        "Small-Town Hindi-Medium Boy & Elite Campus Dream (Original Series)",
+        "Library Rain Confession & Unspoken Promise (Original Series)",
+        "Family Dinner Clash Between Two Different Cultures (Original Series)",
+        "Midnight Hostel Decision That Changed Everything (Original Series)",
+        "Train Station Goodbye & Hidden Letter Twist (Original Series)",
+        "Final Exam Week & Career vs Love Dilemma (Original Series)"
       ],
       "competitor_yt_channels": [],
       "custom_topic_queue": [],
@@ -128,7 +128,8 @@
         "facebook": false,
         "youtube": false
       },
-      "content_mode": "standalone"
+      "content_mode": "standalone",
+      "book_theme": ""
     },
     {
       "id": "brand_3_global",
@@ -166,7 +167,8 @@
         "facebook": false,
         "youtube": false
       },
-      "content_mode": "standalone"
+      "content_mode": "standalone",
+      "book_theme": ""
     },
     {
       "id": "brand_4_series",
@@ -204,7 +206,8 @@
         "instagram": false,
         "facebook": false,
         "youtube": false
-      }
+      },
+      "book_theme": ""
     }
   ]
 }
