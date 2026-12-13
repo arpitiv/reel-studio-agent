@@ -327,6 +327,58 @@
       "brand_id": "brand_2_whatif",
       "title": "FAILED_RUN",
       "error": "'duration'"
+    },
+    {
+      "timestamp": "2026-12-13T18:40:41.806781+00:00",
+      "brand_id": "brand_4_paisa",
+      "blueprint_id": "original",
+      "title": "How 1 Fake UPI QR Empties Bank in 40s",
+      "hook": "OLD CYCLE BECHI BALANCE 40 SECONDS ME ZERO!",
+      "caption": "Selling items online? Never enter your UPI PIN to receive money! Tumne kis second par jhoot pakda? #fintech #upiscam #cybercrime #moneytips #fraudalert #smartmoney",
+      "tags": [
+        "shorts",
+        "hindi",
+        "story",
+        "suspense",
+        "twist",
+        "viral",
+        "india",
+        "facts"
+      ],
+      "topic": "How 1 Fake UPI QR Code Empties an Account in 40 Seconds",
+      "summary": "Selling a cycle online turns into a nightmare when a scammer sends a disguised collect request QR code that debits money upon entering the PIN.",
+      "template": "mohalla_paradox",
+      "recovery_mode": false,
+      "duration": 35.99,
+      "beats_count": 14,
+      "quality_score": 9,
+      "visual_score": 10,
+      "visual_fixes": 0,
+      "aira_verdict": "Pitch 1 wins because UPI scam awareness triggers massive shareability and comment debates across Indian audiences vulnerable to digital fraud.",
+      "image_providers": [
+        "chromium_cdp_vector"
+      ],
+      "tts_engine": "edge",
+      "publish": {
+        "vault": {
+          "status": "ok",
+          "asset_id": 875884746,
+          "blob_sha": "3a6be6abcda73554c4f2d9477250a6c36235dc83",
+          "filename": "brand_4_paisa_20261213_1836_How_1_Fake_UPI_QR_Empties_Bank_in_40.mp4",
+          "asset_api_url": "https://api.github.com/repos/arpitiv/reel-studio-agent/releases/assets/875884746",
+          "download_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/reels-vault/brand_4_paisa_20261213_1836_How_1_Fake_UPI_QR_Empties_Bank_in_40.mp4",
+          "size_bytes": 6821123
+        },
+        "drive": {
+          "status": "skipped",
+          "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy."
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
     }
   ]
 }

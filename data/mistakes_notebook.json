@@ -59,6 +59,12 @@
       "agent": "AIRA-SELF-HEAL",
       "brand_id": "brand_1_suspense",
       "lesson": "Rebuilt the truncated character bible with complete FLUX-optimized realistic attributes and streamlined cinematic 35mm prompt tokens for stable 4-step generation."
+    },
+    {
+      "timestamp": "2026-12-13T18:35",
+      "agent": "Kael",
+      "brand_id": "brand_4_paisa",
+      "lesson": "Script scored 5/10 on '40 Second UPI QR Trap': The script contains only 6 beats instead of the required 12-16 fast beats, leading to a failing pacing and visual score."
     }
   ]
 }
