@@ -117,6 +117,66 @@
         "rewatch": 9
       },
       "aira_verdict": "P1 wins for tapping into the universal obsession with street food, delivering high visual comedy, and driving immediate comment section debate."
+    },
+    {
+      "timestamp": "2026-12-13T17:12",
+      "brand_id": "brand_1_suspense",
+      "title": "The Library Stare War: The Secret Note",
+      "beats_count": 15,
+      "overall_score": 9,
+      "scores": {
+        "hook": 9,
+        "logic": 9,
+        "pacing_visual": 9,
+        "interaction": 9,
+        "rewatch": 8
+      },
+      "aira_verdict": "Pitch 1 wins for its electric library tension, grounded physical clue, and a sharp interactive dilemma that guarantees high comment engagement."
+    },
+    {
+      "timestamp": "2026-12-13T17:26",
+      "brand_id": "brand_2_whatif",
+      "title": "365 Din Sirf Golgappe: Day 1 Se ICU Tak",
+      "beats_count": 15,
+      "overall_score": 9,
+      "scores": {
+        "hook": 9,
+        "logic": 9,
+        "pacing_visual": 9,
+        "interaction": 9,
+        "rewatch": 8
+      },
+      "aira_verdict": "Pitch 1 wins unanimously: extreme Indian food obsession combined with shocking, verifiable human biology creates an unbeatable 0-2s hook and massive relatable comment debates."
+    },
+    {
+      "timestamp": "2026-12-13T17:34",
+      "brand_id": "brand_3_thriller",
+      "title": "Watchtower 11: Battery Room Secret",
+      "beats_count": 14,
+      "overall_score": 9,
+      "scores": {
+        "hook": 9,
+        "logic": 9,
+        "pacing_visual": 9,
+        "interaction": 9,
+        "rewatch": 8
+      },
+      "aira_verdict": "P1 is approved as the clear winner because the charging burner phone and inside-cut padlock immediately ground the cliffhanger in grounded real-world procedural intrigue with a fierce 50/50 audience dilemma."
+    },
+    {
+      "timestamp": "2026-12-13T17:43",
+      "brand_id": "brand_4_paisa",
+      "title": "The Peeling QR Code Scam",
+      "beats_count": 15,
+      "overall_score": 9,
+      "scores": {
+        "hook": 9,
+        "logic": 10,
+        "pacing_visual": 9,
+        "interaction": 9,
+        "rewatch": 9
+      },
+      "aira_verdict": "Approved Pitch 1 unanimously because physical visual cues (the misaligned peeling sticker and mismatched VPA handle) provide immediate visceral shock value, driving massive WhatsApp sharing and everyday street vigilance comments."
     }
   ]
 }

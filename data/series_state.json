@@ -3,15 +3,29 @@
     "brand_3_thriller": {
       "series_title": "Watchtower 11: Rule Number 3",
       "season": 1,
+      "current_episode": 2,
+      "total_episodes": 10,
+      "premise": "A lone rookie forest ranger uncovers a deadly syndicate operating from within his isolated Himalayan forest watchtower.",
+      "cast_bible": "Kabir: Alert young Indian forest ranger in crisp khaki uniform with badge and focused dark eyes. Senior Forester: Grizzled veteran forester in worn olive jacket.",
+      "last_cliffhanger": "The burner phone screen lights up with an urgent incoming call as heavy footsteps echo outside the metal door.",
+      "episode_recaps": [
+        "Ep 1: Raat ke 1:14 baje radio par khatarnak aawaz aayi aur wooden floor par wet army-boot prints mile jiska sach ek chhupe hue timber smuggler se juda tha.",
+        "Ep 2: Kabir breaks into Watchtower 11's locked battery room only to discover an active burner phone and evidence that his senior forester is illegally tapping the pow"
+      ],
+      "updated_at": "2026-12-13T17:40"
+    },
+    "brand_1_suspense": {
+      "series_title": "The Library Stare War",
+      "season": 1,
       "current_episode": 1,
       "total_episodes": 10,
-      "premise": "A night watchman at an isolated forest watchtower receives a chilling radio warning about locked doors and discovers footprints matching his own.",
-      "cast_bible": "Kabir: Expressive 2D vector forest ranger in khaki uniform with walkie-talkie and flashlight.",
-      "last_cliffhanger": "Kabir stands at the crossroads of breaking into the battery room or escaping into the dark jungle.",
+      "premise": "Two rival college toppers battle across desk #12 in Delhi University's central library as secret notes and campus mysteries pull them into an unexpected romance.",
+      "cast_bible": "Kabir: 20-year-old Indian engineering student, messy wavy black hair, hazel-brown eyes, faint stubble, flannel over crewneck t-shirt. Meera: 20-year-old Indian literature student, dark eyes, shoulder-length hair tied in a clip, pastel kurti.",
+      "last_cliffhanger": "Kabir grabs Meera's hand beneath desk #12 just as the strict chief librarian steps directly into their study aisle.",
       "episode_recaps": [
-        "Ep 1: Raat ke 1:14 baje radio par khatarnak aawaz aayi aur wooden floor par wet army-boot prints mile jiska sach ek chhupe hue timber smuggler se juda tha."
+        "Ep 1: When Meera finds a handwritten note in her textbook, she confronts Kabir at desk #12, unaware the message carries a risky campus exam leak."
       ],
-      "updated_at": "2026-12-13T14:45"
+      "updated_at": "2026-12-13T17:24"
     }
   }
 }
