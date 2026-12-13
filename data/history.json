@@ -432,6 +432,58 @@
         "likes": null,
         "comments": null
       }
+    },
+    {
+      "timestamp": "2026-12-13T19:44:09.936934+00:00",
+      "brand_id": "brand_5_cinedecode",
+      "blueprint_id": "original",
+      "title": "Breaking Bad: The Exact Second Walt Died",
+      "hook": "WALTER WHITE KAB ASLI MONSTER BANA?",
+      "caption": "Walter White kab monster bana? Check this shocking visual clue! Kya Walt ne pehla crime family ke liye kiya tha, ya sirf apne injured ego ke liye? Comment: FAMILY ya EGO? #breakingbad #webseries #filmbreakdown #walterwhite #suspense #cinedecode",
+      "tags": [
+        "breakingbad",
+        "webseries",
+        "filmbreakdown",
+        "story",
+        "suspense",
+        "hindi",
+        "shorts",
+        "facts"
+      ],
+      "topic": "Breaking Bad: The Exact Second Walter White Died Inside",
+      "summary": "Walter White didn't turn evil for his family or cancer; his transformation happened the moment raw ego rejected Gretchen's legal buyout check.",
+      "template": "zack_rapid",
+      "recovery_mode": false,
+      "duration": 38.04,
+      "beats_count": 15,
+      "quality_score": 9,
+      "visual_score": 3,
+      "visual_fixes": 0,
+      "aira_verdict": "P1 takes the win due to an irresistible ego-vs-family debate hook with universally recognized visual iconography, guaranteeing massive comment warfare and high completion rates.",
+      "image_providers": [
+        "pollinations"
+      ],
+      "tts_engine": "edge",
+      "publish": {
+        "vault": {
+          "status": "ok",
+          "asset_id": 876112724,
+          "blob_sha": "72e39815707664731e756a6bb9e2f3c753878723",
+          "filename": "brand_5_cinedecode_20261213_1936_Breaking_Bad_The_Exact_Second_Walt_D.mp4",
+          "asset_api_url": "https://api.github.com/repos/arpitiv/reel-studio-agent/releases/assets/876112724",
+          "download_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/reels-vault/brand_5_cinedecode_20261213_1936_Breaking_Bad_The_Exact_Second_Walt_D.mp4",
+          "size_bytes": 4467999
+        },
+        "drive": {
+          "status": "skipped",
+          "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy."
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
     }
   ]
 }
