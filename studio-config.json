@@ -87,7 +87,10 @@
         "facebook": false,
         "youtube": false
       },
-      "content_mode": "standalone"
+      "content_mode": "book_breakdown",
+      "queue": [
+        "Half Girlfriend Episode 1 - Introduction and Meet Riya"
+      ]
     },
     {
       "id": "brand_2_paradox",
