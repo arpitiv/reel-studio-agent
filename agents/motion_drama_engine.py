@@ -101,7 +101,32 @@ def generate_motion_sfx_bgm(total_dur: float, starts: list, beats: list, style: 
     n = int(max(1.0, total_dur) * sr)
     t = np.linspace(0, total_dur, n, endpoint=False)
 
-    if style == "what_if_host":
+    if style == "college_romance":
+        # Warm Indian lo-fi romantic acoustic chord progression (Cmaj7 -> Am7 -> Fmaj7 -> G6)
+        chords = [
+            (261.63, 329.63, 392.00, 493.88),
+            (220.00, 261.63, 329.63, 392.00),
+            (174.61, 220.00, 261.63, 329.63),
+            (196.00, 246.94, 293.66, 329.63),
+        ]
+        bgm = np.zeros(n, dtype=np.float64)
+        bar_len = 2.6
+        for i in range(int(total_dur / bar_len) + 1):
+            s0 = int(i * bar_len * sr)
+            s1 = min(n, int((i + 1) * bar_len * sr))
+            if s0 >= n:
+                break
+            lt = np.linspace(0, (s1 - s0) / sr, s1 - s0, endpoint=False)
+            env = np.minimum(1.0, lt / 0.18) * np.exp(-lt * 0.55)
+            f1, f2, f3, f4 = chords[i % len(chords)]
+            chord_sig = (
+                0.022 * np.sin(2 * np.pi * f1 * lt)
+                + 0.017 * np.sin(2 * np.pi * f2 * lt)
+                + 0.014 * np.sin(2 * np.pi * f3 * lt)
+                + 0.010 * np.sin(2 * np.pi * f4 * lt)
+            ) * env
+            bgm[s0:s1] += chord_sig
+    elif style == "what_if_host":
         # Light bouncy investigative pluck & warm synth bed
         bgm = (
             0.032 * np.sin(2 * np.pi * 110.0 * t)
@@ -254,6 +279,176 @@ def _draw_bg_night_cabin(img: Image.Image):
     d.line([(0, 1460), (W, 1460)], fill=(18, 12, 8, 255), width=6)
 
 
+
+def _draw_bg_college_romance(img: Image.Image):
+    """Warm golden-dusk Indian college cafe & fairy-lights backdrop for Kabir & Meera."""
+    arr = np.zeros((H, W, 4), dtype=np.uint8)
+    y = np.linspace(0, 1, H)[:, None]
+    arr[:, :, 0] = (34 + 54 * (1 - y)).astype(np.uint8)
+    arr[:, :, 1] = (20 + 28 * (1 - y)).astype(np.uint8)
+    arr[:, :, 2] = (46 + 44 * y).astype(np.uint8)
+    arr[:, :, 3] = 255
+    img.paste(Image.fromarray(arr, "RGBA"))
+    d = ImageDraw.Draw(img, "RGBA")
+    # Soft warm sunset glow behind the couple
+    for r in range(560, 80, -40):
+        a = int(6 * (1 - r / 580))
+        d.ellipse([W // 2 - r, 880 - r, W // 2 + r, 880 + r], fill=(255, 168, 130, a))
+    # String fairy lights across top
+    d.arc([-60, 180, W + 60, 460], 10, 170, fill=(255, 224, 150, 110), width=4)
+    for fx in range(90, W - 40, 130):
+        fy = int(315 + math.sin((fx / float(W)) * math.pi) * 125)
+        d.ellipse([fx - 26, fy - 26, fx + 26, fy + 26], fill=(255, 215, 120, 42))
+        d.ellipse([fx - 9, fy - 9, fx + 9, fy + 9], fill=(255, 244, 196, 235))
+    # Subtle campus arches & wooden cafe counter at bottom
+    for ax in (160, 540, 920):
+        d.rounded_rectangle([ax - 150, 560, ax + 150, 1400], radius=140, outline=(255, 210, 170, 28), width=6)
+    d.rectangle([0, 1360, W, H], fill=(42, 26, 22, 255))
+    d.rectangle([0, 1360, W, 1378], fill=(92, 58, 42, 255))
+    # Two cute kulhad chai cups on the cafe table
+    for cx in (465, 615):
+        d.polygon([(cx - 26, 1360), (cx + 26, 1360), (cx + 34, 1295), (cx - 34, 1295)], fill=(194, 114, 68, 255), outline=(42, 22, 14, 255))
+        d.ellipse([cx - 34, 1288, cx + 34, 1304], fill=(120, 68, 36, 255), outline=(42, 22, 14, 255))
+
+
+def _draw_heart(d: ImageDraw.ImageDraw, cx: int, cy: int, size: int, color: tuple):
+    r = max(4, size // 2)
+    d.ellipse([cx - size, cy - r, cx, cy + r], fill=color)
+    d.ellipse([cx, cy - r, cx + size, cy + r], fill=color)
+    d.polygon([(cx - size, cy + 2), (cx + size, cy + 2), (cx, cy + int(size * 1.35))], fill=color)
+
+
+def _draw_romance_char(
+    img: Image.Image,
+    cx: int,
+    cy: int,
+    scale: float,
+    is_female: bool,
+    speaking: bool,
+    emotion: str,
+    mouth_open: float,
+    blink: bool,
+    t_sec: float,
+):
+    """Draws cute, expressive 2D Kabir (male) or Meera (female) with live lip-sync."""
+    d = ImageDraw.Draw(img, "RGBA")
+    bob = int(math.sin(t_sec * (4.2 if speaking else 2.2) + (1.4 if is_female else 0.0)) * (7 if speaking else 4) * scale)
+    cy = cy + bob
+    s = scale
+    ink = (26, 18, 20, 255)
+    lw = max(3, int(6 * s))
+    skin = (238, 198, 170, 255) if is_female else (228, 184, 152, 255)
+    hair = (26, 20, 24, 255)
+    outfit = (158, 28, 54, 255) if is_female else (24, 34, 54, 255)
+    accent = (245, 202, 108, 255) if is_female else (148, 184, 232, 255)
+
+    # Active speaker soft spotlight halo
+    if speaking:
+        for rr in (int(220 * s), int(165 * s)):
+            d.ellipse([cx - rr, cy - int(60 * s) - rr, cx + rr, cy - int(60 * s) + rr], fill=(255, 195, 165, 24))
+
+    # Long wavy hair behind Meera's head
+    if is_female:
+        d.rounded_rectangle([cx - int(112 * s), cy - int(150 * s), cx + int(112 * s), cy + int(145 * s)], radius=int(72 * s), fill=hair, outline=ink, width=lw)
+
+    # Shoulders & Torso
+    d.rounded_rectangle([cx - int(112 * s), cy + int(78 * s), cx + int(112 * s), 1372], radius=int(48 * s), fill=outfit, outline=ink, width=lw)
+    if is_female:
+        # Dupatta drape + subtle gold kurta neckline
+        d.polygon([(cx - int(32 * s), cy + int(82 * s)), (cx + int(32 * s), cy + int(82 * s)), (cx, cy + int(152 * s))], fill=skin, outline=accent)
+        d.line([(cx - int(72 * s), cy + int(84 * s)), (cx - int(94 * s), 1365)], fill=(196, 46, 74, 235), width=max(8, int(22 * s)))
+    else:
+        # Open collar casual shirt
+        d.polygon([(cx - int(36 * s), cy + int(80 * s)), (cx + int(36 * s), cy + int(80 * s)), (cx, cy + int(146 * s))], fill=(242, 244, 248, 255), outline=ink)
+
+    # Neck
+    d.rectangle([cx - int(24 * s), cy + int(42 * s), cx + int(24 * s), cy + int(95 * s)], fill=skin, outline=ink, width=max(2, lw - 2))
+
+    # Ears (+ small pearl studs for Meera)
+    for ex in (-1, 1):
+        d.ellipse([cx + ex * int(90 * s) - int(18 * s), cy - int(22 * s), cx + ex * int(90 * s) + int(18 * s), cy + int(22 * s)], fill=skin, outline=ink, width=lw - 1)
+        if is_female:
+            d.ellipse([cx + ex * int(94 * s) - int(6 * s), cy + int(12 * s), cx + ex * int(94 * s) + int(6 * s), cy + int(24 * s)], fill=(255, 245, 225, 255))
+
+    # Head
+    d.rounded_rectangle([cx - int(92 * s), cy - int(140 * s), cx + int(92 * s), cy + int(62 * s)], radius=int(78 * s), fill=skin, outline=ink, width=lw)
+
+    # Cute rosy blush cheeks
+    blush_a = 125 if emotion in ("happy", "flirt", "romance", "shy") or speaking else 75
+    for ex in (-1, 1):
+        d.ellipse([cx + ex * int(54 * s) - int(20 * s), cy + int(2 * s), cx + ex * int(54 * s) + int(20 * s), cy + int(24 * s)], fill=(244, 114, 134, blush_a))
+
+    # Hair bangs / messy top
+    if is_female:
+        d.pieslice([cx - int(98 * s), cy - int(156 * s), cx + int(98 * s), cy - int(24 * s)], 185, 355, fill=hair, outline=ink, width=lw)
+        # Tiny maroon bindi
+        d.ellipse([cx - int(5 * s), cy - int(56 * s), cx + int(5 * s), cy - int(46 * s)], fill=(175, 24, 48, 255))
+    else:
+        d.pieslice([cx - int(98 * s), cy - int(162 * s), cx + int(98 * s), cy - int(36 * s)], 178, 362, fill=hair, outline=ink, width=lw)
+        # Stylish messy hair tufts
+        d.polygon([(cx - int(68 * s), cy - int(112 * s)), (cx - int(32 * s), cy - int(154 * s)), (cx - int(8 * s), cy - int(118 * s))], fill=hair)
+        d.polygon([(cx - int(10 * s), cy - int(116 * s)), (cx + int(30 * s), cy - int(162 * s)), (cx + int(56 * s), cy - int(114 * s))], fill=hair)
+
+    # Eyes (looking slightly toward each other!)
+    gaze = int(6 * s) if not is_female else -int(6 * s)
+    for ex in (-1, 1):
+        ex_c = cx + ex * int(38 * s)
+        ey_c = cy - int(24 * s)
+        if blink:
+            d.arc([ex_c - int(20 * s), ey_c - int(8 * s), ex_c + int(20 * s), ey_c + int(12 * s)], 10, 170, fill=ink, width=lw)
+        else:
+            d.ellipse([ex_c - int(20 * s), ey_c - int(22 * s), ex_c + int(20 * s), ey_c + int(22 * s)], fill=(255, 255, 255, 255), outline=ink, width=lw - 1)
+            d.ellipse([ex_c + gaze - int(10 * s), ey_c - int(10 * s), ex_c + gaze + int(10 * s), ey_c + int(10 * s)], fill=(26, 20, 22, 255))
+            d.ellipse([ex_c + gaze - int(4 * s), ey_c - int(8 * s), ex_c + gaze + int(3 * s), ey_c - int(1 * s)], fill=(255, 255, 255, 240))
+        # Expressive eyebrows
+        brow_lift = -int(6 * s) if emotion in ("shocked", "scared", "flirt") else 0
+        d.line([(ex_c - int(22 * s), ey_c - int(32 * s) + brow_lift), (ex_c + int(22 * s), ey_c - int(34 * s) + brow_lift)], fill=hair, width=max(3, int(6 * s)))
+
+    # Mouth — 100% REAL-TIME AUDIO-RMS LIP-SYNC ONLY WHEN SPEAKING!
+    my = cy + int(28 * s)
+    if speaking and mouth_open > 0.14:
+        mh = max(int(8 * s), int(28 * s * min(1.0, mouth_open)))
+        mw = int(26 * s)
+        d.rounded_rectangle([cx - mw, my - mh // 2, cx + mw, my + mh // 2 + int(4 * s)], radius=int(12 * s), fill=(112, 24, 38, 255), outline=ink, width=lw - 1)
+        if mh > int(14 * s):
+            d.rectangle([cx - mw + int(6 * s), my - mh // 2 + int(2 * s), cx + mw - int(6 * s), my - mh // 2 + int(8 * s)], fill=(255, 255, 255, 240))
+    else:
+        if emotion in ("sad", "scared", "tension", "angry"):
+            d.arc([cx - int(22 * s), my, cx + int(22 * s), my + int(22 * s)], 195, 345, fill=ink, width=lw - 1)
+        else:
+            # Cute warm smile
+            d.arc([cx - int(24 * s), my - int(14 * s), cx + int(24 * s), my + int(16 * s)], 15, 165, fill=ink, width=lw - 1)
+
+
+def _draw_college_romance_duo(frame: Image.Image, d: ImageDraw.ImageDraw, beat: dict, local_t: float, dur: float, mouth_val: float, blink: bool, emotion: str):
+    """Renders Kabir (left) & Meera (right) together with live active-speaker lip-sync & cute floating reactions."""
+    spk = str(beat.get("speaker") or "speaker_a").lower()
+    kabir_speaking = (spk != "speaker_b")
+    meera_speaking = (spk == "speaker_b")
+
+    # Slight scale boost on the character currently speaking
+    k_sc = 1.24 if kabir_speaking else 1.08
+    m_sc = 1.24 if meera_speaking else 1.08
+    _draw_romance_char(frame, 305, 1020, k_sc, False, kabir_speaking, emotion, mouth_val if kabir_speaking else 0.0, blink, local_t)
+    _draw_romance_char(frame, 775, 1020, m_sc, True, meera_speaking, emotion, mouth_val if meera_speaking else 0.0, not blink if (int(local_t * 10) % 41 == 0) else False, local_t)
+
+    # Speaker name pill above active speaker
+    pill_x = 305 if kabir_speaking else 775
+    pill_txt = "KABIR" if kabir_speaking else "MEERA"
+    pill_col = (59, 130, 246, 235) if kabir_speaking else (225, 29, 72, 235)
+    _draw_rounded_rect(d, [pill_x - 108, 690, pill_x + 108, 750], 26, fill=pill_col, outline=(255, 255, 255, 230), width=3)
+    d.text((pill_x, 720), pill_txt, font=get_font(34, True), fill=(255, 255, 255, 255), anchor="mm")
+
+    # Floating cute hearts / sparkles between them on romantic/flirty beats
+    if emotion not in ("angry", "sad", "scared"):
+        for hi in range(3):
+            prog = (local_t * 0.55 + hi * 0.33) % 1.0
+            hx = W // 2 + int(math.sin(prog * 6.28 + hi) * 48)
+            hy = int(860 - prog * 280)
+            alpha = int(210 * (1.0 - abs(prog - 0.5) * 2.0))
+            _draw_heart(d, hx, hy, 18 + hi * 4, (251, 113, 133, max(30, alpha)))
+
+
 def _draw_bg_whatif(img: Image.Image):
     """Vibrant warm dusk / Indian street-sky gradient for What-If mascot brand."""
     arr = np.zeros((H, W, 4), dtype=np.uint8)
@@ -318,7 +513,9 @@ def draw_character_rig(
     ink = (18, 14, 12, 255)
     lw = max(3, int(7 * s))
 
-    if style == "what_if_host":
+    if style == "college_romance":
+        _draw_bg_college_romance(bg)
+    elif style == "what_if_host":
         skin = (232, 234, 240, 255)
         shirt = (122, 188, 245, 255)
         shirt_accent = (240, 248, 255, 230)
@@ -562,6 +759,8 @@ def _render_scene_frame(
     stype = str(beat.get("scene_type") or "character_scene")
     if stype == "blueprint_diagram" and style == "interactive_thriller":
         stype = "tactical_map"
+    if style == "college_romance" and stype not in ("split_choice", "poll_bar"):
+        stype = "romance_duo"
     emotion = str(beat.get("emotion") or "neutral")
     blink = (int(local_t * 10) % 31) in (0, 1)
     hud_counter = str(beat.get("counter_label") or "")
@@ -760,7 +959,9 @@ def _render_scene_frame(
         _draw_rounded_rect(d, [130 - pulse, 1590, 950 + pulse, 1715], 28, fill=(250, 204, 21, 255), outline=(18, 14, 10, 255), width=6)
         d.text((W // 2, 1652), cta, font=get_font(54, True), fill=(18, 14, 10, 255), anchor="mm")
 
-    # 8. DEFAULT CHARACTER SCENE (Expressive close-up / medium shot + optional red stamp)
+    # 8. DEFAULT CHARACTER SCENE (Dual-character Kabir & Meera for college_romance, single rig for other styles)
+    elif style == "college_romance":
+        _draw_college_romance_duo(frame, d, beat, local_t, dur, mouth_val, blink, emotion)
     else:
         sc = 1.65 + 0.12 * ease_out_cubic(p)
         draw_character_rig(frame, W // 2, 1040, sc, style, emotion, mouth_val, blink, local_t, holding="radio" if "radio" in str(beat.get("caption_line", "")).lower() or "wireless" in str(beat.get("caption_line", "")).lower() else "none")
