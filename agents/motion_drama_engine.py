@@ -560,6 +560,8 @@ def _render_scene_frame(
     d = ImageDraw.Draw(frame, "RGBA")
     p = max(0.0, min(1.0, local_t / max(0.2, dur)))
     stype = str(beat.get("scene_type") or "character_scene")
+    if stype == "blueprint_diagram" and style == "interactive_thriller":
+        stype = "tactical_map"
     emotion = str(beat.get("emotion") or "neutral")
     blink = (int(local_t * 10) % 31) in (0, 1)
     hud_counter = str(beat.get("counter_label") or "")
@@ -684,10 +686,15 @@ def _render_scene_frame(
             ]
             for idx, item in enumerate(raw_items[:4]):
                 yy = 550 + idx * 175
-                d.text((175, yy), str(item)[:36], font=get_font(40, True), fill=(210, 38, 38, 255) if idx == 1 else (28, 32, 42, 255))
+                txt = str(item).strip()[:44]
+                f_sz = 38
+                while f_sz > 24 and d.textlength(txt, font=get_font(f_sz, True)) > 730:
+                    f_sz -= 2
+                d.text((175, yy), txt, font=get_font(f_sz, True), fill=(210, 38, 38, 255) if idx == 1 else (28, 32, 42, 255))
                 if idx == 1 and p > 0.35:
-                    uw = int(680 * ease_out_cubic(min(1.0, (p - 0.35) * 2.5)))
-                    d.line([(175, yy + 58), (175 + uw, yy + 58)], fill=(220, 38, 38, 255), width=7)
+                    tw = min(730, int(d.textlength(txt, font=get_font(f_sz, True))))
+                    uw = int(tw * ease_out_cubic(min(1.0, (p - 0.35) * 2.5)))
+                    d.line([(175, yy + f_sz + 14), (175 + uw, yy + f_sz + 14)], fill=(220, 38, 38, 255), width=7)
         elif stype == "blueprint_diagram":
             # Animated Engineering / Finance Cutaway Card
             _draw_rounded_rect(d, [95, 320, 985, 1260], 28, fill=(14, 30, 56, 235), outline=(56, 189, 248, 240), width=5)
@@ -734,12 +741,18 @@ def _render_scene_frame(
         d.rectangle([0, 0, W // 2, H], fill=(16, 36, 68, 245))
         d.rectangle([W // 2, 0, W, H], fill=(56, 32, 22, 245))
         d.line([(W // 2, 0), (W // 2, H)], fill=(255, 255, 255, 190), width=6)
-        opt_a = str(beat.get("choice_a") or "OPTION A").upper()[:16]
-        opt_b = str(beat.get("choice_b") or "OPTION B").upper()[:16]
-        _draw_rounded_rect(d, [70, 360, 470, 485], 26, fill=(37, 99, 235, 255), outline=(255, 255, 255, 230), width=5)
-        d.text((270, 422), opt_a, font=get_font(48, True), fill=(255, 255, 255, 255), anchor="mm")
-        _draw_rounded_rect(d, [610, 360, 1010, 485], 26, fill=(220, 38, 38, 255), outline=(255, 255, 255, 230), width=5)
-        d.text((810, 422), opt_b, font=get_font(48, True), fill=(255, 255, 255, 255), anchor="mm")
+        opt_a = str(beat.get("choice_a") or "OPTION A").upper()[:24]
+        opt_b = str(beat.get("choice_b") or "OPTION B").upper()[:24]
+        _draw_rounded_rect(d, [45, 360, 495, 485], 26, fill=(37, 99, 235, 255), outline=(255, 255, 255, 230), width=5)
+        fa = 42
+        while fa > 22 and d.textlength(opt_a, font=get_font(fa, True)) > 410:
+            fa -= 2
+        d.text((270, 422), opt_a, font=get_font(fa, True), fill=(255, 255, 255, 255), anchor="mm")
+        _draw_rounded_rect(d, [585, 360, 1035, 485], 26, fill=(220, 38, 38, 255), outline=(255, 255, 255, 230), width=5)
+        fb = 42
+        while fb > 22 and d.textlength(opt_b, font=get_font(fb, True)) > 410:
+            fb -= 2
+        d.text((810, 422), opt_b, font=get_font(fb, True), fill=(255, 255, 255, 255), anchor="mm")
         draw_character_rig(frame, 270, 980, 1.05, style, "scared", mouth_val, blink, local_t)
         draw_character_rig(frame, 810, 980, 1.05, style, "shocked", mouth_val, blink, local_t + 0.5)
         pulse = int(6 * math.sin(local_t * 8))
