@@ -815,7 +815,8 @@ def produce_and_publish(brand: dict, config: dict, plan: dict, skip_jitter: bool
             rel = upload_temp_github_release(str(out_mp4), f"tmp-{brand['id']}-{stamp}")
             if rel.get("status") == "ok":
                 if platforms.get("instagram"):
-                    pub_results["instagram"] = publish_instagram_reel(rel["download_url"], caption, os.environ.get(f"{prefix}_IG_USER_ID", ""), meta_token)
+                    ig_tok = os.environ.get(f"{prefix}_IG_ACCESS_TOKEN", "") or meta_token
+                    pub_results["instagram"] = publish_instagram_reel(rel["download_url"], caption, os.environ.get(f"{prefix}_IG_USER_ID", ""), ig_tok)
                 if platforms.get("facebook"):
                     pub_results["facebook"] = publish_facebook_reel(rel["download_url"], caption, os.environ.get(f"{prefix}_FB_PAGE_ID", ""), meta_token)
                 delete_temp_github_release(rel["release_id"], rel["tag_name"])

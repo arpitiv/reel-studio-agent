@@ -63,22 +63,22 @@
       "content_mode": "serialized_drama",
       "narrator_mode": "duo",
       "ai_label": true,
-      "art_style": "Cinematic 35mm realistic Indian film still, warm golden-hour university campus sunlight, rich Kodachrome tones, shallow depth of field, candid rom-com cinematic framing, authentic collegiate textures, natural wind in hair, soft film grain",
-      "niche": "Original Indian college rom-com serials featuring witty canteen banter, exam stress romance, and episodic campus love stories",
-      "character_bible": "Kabir: 21-year-old handsome Indian college student, wavy textured black hair, warm hazel-brown eyes, clean stubble, witty smirk, wearing relaxed half-unbuttoned plaid shirt over white tee, woven bracelet, messenger bag. Meera: 20-year-old vivacious Indian lite",
+      "art_style": "Cinematic 35mm realistic Indian college romance and family drama film still, warm golden-hour and moody twilight lighting, shallow depth of field, cohesive live-action cinematography",
+      "niche": "Funny & Cute Indian College Romance, Flirting Banter & Serialized Book-Style Episodes (Kabir & Meera 2D Animated Duo)",
+      "character_bible": "Kabir (speaker_a, handsome 22-year-old Indian college guy, messy dark hair, light stubble, dark shirt/hoodie — witty, charming, protective) and Meera (speaker_b, graceful 21-year-old Indian college girl, long wavy dark hair, deep burgundy kurta — sharp, expressive, soft-hearted). ALWAYS use the names Kabir and Meera.",
       "book_theme": "Chetan Bhagat / Indian college rom-com vibe — Kabir & Meera cute flirting, witty canteen banter, exam tension & serialized love story episodes",
       "voices": {
         "speaker_a": "hi-IN-MadhurNeural",
         "speaker_b": "hi-IN-SwaraNeural"
       },
       "weekly_topics": [
-        "Episode 1: The Library Table War — Stolen Highlighters and Accidental Eye Contact",
-        "Episode 2: Canteen Chai Diplomacy — Haggling Over the Last Samosa Before Midterms",
-        "Episode 3: The Proxy Roll Call Crisis — Kabir Saves Meera from the Strict HOD",
-        "Episode 4: Rainy Day Verandah Lockdown — One Broken Umbrella and Unspoken Confessions",
-        "Episode 5: Campus Fest Acoustic Night — Accidental Duet and Rising Rumors",
-        "Episode 6: Late-Night Group Study Meltdown — Sticky Notes, Coffee Runs, and Jealous Stares",
-        "Episode 7: The Last Day of Semester — Platform 3 Goodbyes and an Unsent Letter"
+        "Canteen Chai Flirting & First-Day Seat Fight (Kabir & Meera Ep Series)",
+        "Library Note Passing & Professor Caught Us Moment (Funny Romance)",
+        "Rainy Umbrella Share & Unspoken Crush Confession (College Rom-Com)",
+        "Strict Parents vs Secret College Coffee Date (2 States Vibe)",
+        "Exam Hall Cheat-Sheet Rescue & Cute Teasing (Funny College Drama)",
+        "Hostel Midnight Phone Call & Jealousy Twist (Serialized Romance)",
+        "College Fest Dance Partner Bet & Cliffhanger (Episode Series)"
       ],
       "competitor_yt_channels": [],
       "custom_topic_queue": [],
@@ -89,14 +89,14 @@
         "drive": true,
         "instagram": false,
         "facebook": false,
-        "youtube": false
+        "youtube": true
       },
-      "_synced_theme_sig": "Chetan Bhagat / Indian college rom-com vibe — Kabir & Meera cute flirting, witty canteen banter, exam tension & serialized love story episodes||Original Indian college rom-com serials featuring witty canteen banter, exam stress romance, and episodic campus love stories"
+      "_synced_theme_sig": "Chetan Bhagat style (2 States & Half Girlfriend vibe) — Indian college romance, North-South family clash & emotional full-episode drama||Famous Indian Novel-Inspired Original Full-Episode Romance & Family Drama Series (100% Copyright-Safe Original Cast & Plot)"
     },
     {
       "id": "brand_2_whatif",
       "name": "Kya Hota Agar IN",
-      "enabled": false,
+      "enabled": true,
       "render_engine": "motion_2d",
       "motion_style": "what_if_host",
       "language": "hinglish",
@@ -131,7 +131,7 @@
         "drive": true,
         "instagram": false,
         "facebook": false,
-        "youtube": false
+        "youtube": true
       }
     },
     {
@@ -172,14 +172,13 @@
         "drive": true,
         "instagram": false,
         "facebook": false,
-        "youtube": false
-      },
-      "_synced_theme_sig": "Interactive Audience-Choice Night-Shift Survival Thriller (Tower 11 / Last Metro / Hostel 404 vibe)||Interactive 2D Suspense, Night-Shift Horror & Audience-Choice Mystery Series (Comment to decide Next Part)"
+        "youtube": true
+      }
     },
     {
       "id": "brand_4_paisa",
       "name": "Paisa & Dimag IN",
-      "enabled": false,
+      "enabled": true,
       "render_engine": "motion_2d",
       "motion_style": "finance_visual",
       "language": "hinglish",
@@ -214,13 +213,13 @@
         "drive": true,
         "instagram": false,
         "facebook": false,
-        "youtube": false
+        "youtube": true
       }
     },
     {
       "id": "brand_5_cinedecode",
       "name": "CineDecode 2D (Movies & Series)",
-      "enabled": false,
+      "enabled": true,
       "render_engine": "motion_2d",
       "motion_style": "interactive_thriller",
       "language": "hinglish",
@@ -255,13 +254,13 @@
         "drive": true,
         "instagram": false,
         "facebook": false,
-        "youtube": false
+        "youtube": true
       }
     },
     {
       "id": "brand_6_world_en",
       "name": "How The World Works EN",
-      "enabled": false,
+      "enabled": true,
       "render_engine": "motion_2d",
       "motion_style": "engineering_cutaway",
       "language": "english",
@@ -296,7 +295,7 @@
         "drive": true,
         "instagram": false,
         "facebook": false,
-        "youtube": false
+        "youtube": true
       }
     }
   ]

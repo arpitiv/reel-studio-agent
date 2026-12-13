@@ -257,7 +257,7 @@ def publish_instagram_reel(video_url: str, caption: str, ig_user_id: str, meta_t
     if not ig_user_id or not meta_token or not video_url:
         return {"status": "skipped", "reason": "Missing IG credentials or public video_url"}
 
-    base = "https://graph.facebook.com/v21.0"
+    base = "https://graph.instagram.com/v21.0" if str(meta_token).startswith("IG") else "https://graph.facebook.com/v21.0"
     create = requests.post(
         f"{base}/{ig_user_id}/media",
         data={
