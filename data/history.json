@@ -606,6 +606,58 @@
         "likes": null,
         "comments": null
       }
+    },
+    {
+      "timestamp": "2026-12-13T21:41:13.352161+00:00",
+      "brand_id": "brand_1_suspense",
+      "blueprint_id": "original",
+      "title": "Canteen Clash: The Last Samosa Mystery",
+      "hook": "CANTEEN WAR LAST SAMOSA TRAPPED",
+      "caption": "Jab canteen ke aakhri samose par shuru hui college ki sabse badi takraar! Tumhare hisaab se pehle kisse haq banta hai - aakhri samosa ya physics ke notes par? Comment karo! #shorts #hindi #story #romance #college #kabirmeera",
+      "tags": [
+        "shorts",
+        "hindi",
+        "story",
+        "romance",
+        "college",
+        "kabirmeera",
+        "viral",
+        "india"
+      ],
+      "topic": "Episode 1: The Canteen Clash over the Last Samosa and Notes",
+      "summary": "Meera traps Kabir's hand over the canteen's last samosa accusing him of theft, only to discover his red ink notes on page 42 quietly fixed her entire semester assignment.",
+      "template": "unturned_suspense",
+      "recovery_mode": false,
+      "duration": 25.72,
+      "beats_count": 11,
+      "quality_score": 8,
+      "visual_score": 10,
+      "visual_fixes": 0,
+      "aira_verdict": "Pitch 1 wins for its perfect blend of relatable college banter, high-stakes canteen tension, and a delightful physical clue that sets up Kabir and Meera's 2D animated chemistry effortlessly.",
+      "image_providers": [
+        "svg_cartoon_2d_chromium"
+      ],
+      "tts_engine": "edge",
+      "publish": {
+        "vault": {
+          "status": "ok",
+          "asset_id": 876528031,
+          "blob_sha": "efe27d727f34a7627dedcaaae5d3a138354a0d8e",
+          "filename": "brand_1_suspense_20261213_2140_Canteen_Clash_The_Last_Samosa_Myster.mp4",
+          "asset_api_url": "https://api.github.com/repos/arpitiv/reel-studio-agent/releases/assets/876528031",
+          "download_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/reels-vault/brand_1_suspense_20261213_2140_Canteen_Clash_The_Last_Samosa_Myster.mp4",
+          "size_bytes": 3061652
+        },
+        "drive": {
+          "status": "skipped",
+          "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy."
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
     }
   ]
 }

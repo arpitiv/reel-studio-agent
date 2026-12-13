@@ -63,22 +63,22 @@
       "content_mode": "serialized_drama",
       "narrator_mode": "duo",
       "ai_label": true,
-      "art_style": "2D graphic novel comic panel illustration, warm modern Indian webtoon anime art, crisp dark ink outlines, golden-hour campus atmosphere, expressive characters, zero text, no speech bubbles, no watermarks",
+      "art_style": "Cinematic 35mm realistic Indian film still, nostalgic campus afternoon golden hour lighting, vibrant canteen background with warm bokeh, expressive character emotions, photorealistic textures",
       "niche": "Funny & Cute Indian College Romance, Flirting Banter & Serialized Book-Style Episodes (Kabir & Meera 2D Animated Duo)",
-      "character_bible": "Kabir (Indian college guy, navy hoodie) and Meera (Indian college girl, maroon knit sweater) in vibrant Indian university campus settings",
+      "character_bible": "Kabir: sharp-witted young Indian man with messy dark hair, casual hoodie, holding a worn engineering textbook and flashing a playful grin. Meera: bright-eyed young Indian woman with a half-pony hairstyle, wearing glasses perched on her nose and a denim jacket, holding color-coded",
       "book_theme": "Chetan Bhagat / Indian college rom-com vibe — Kabir & Meera cute flirting, witty canteen banter, exam tension & serialized love story episodes",
       "voices": {
         "speaker_a": "hi-IN-MadhurNeural",
         "speaker_b": "hi-IN-SwaraNeural"
       },
       "weekly_topics": [
-        "Canteen Chai Flirting & First-Day Seat Fight (Kabir & Meera Ep Series)",
-        "Library Note Passing & Professor Caught Us Moment (Funny Romance)",
-        "Rainy Umbrella Share & Unspoken Crush Confession (College Rom-Com)",
-        "Strict Parents vs Secret College Coffee Date (2 States Vibe)",
-        "Exam Hall Cheat-Sheet Rescue & Cute Teasing (Funny College Drama)",
-        "Hostel Midnight Phone Call & Jealousy Twist (Serialized Romance)",
-        "College Fest Dance Partner Bet & Cliffhanger (Episode Series)"
+        "Episode 1: The Canteen Clash over the Last Samosa and Notes",
+        "Episode 2: Midnight Exam Panic Study Session Interrupted by Bad Pickup Lines",
+        "Episode 3: The Library Whisper War and Accidental Hand Touch",
+        "Episode 4: Sharing Earphones in the Rain Outside the College Gate",
+        "Episode 5: The Annual Fest Drama: Costumes, Chaos, and Confessions",
+        "Episode 6: Surviving the Viva Voce Together with Secret Hand Signals",
+        "Episode 7: Sunday Chai and the Unspoken Promise of Next Semester"
       ],
       "competitor_yt_channels": [],
       "custom_topic_queue": [],
@@ -91,7 +91,7 @@
         "facebook": false,
         "youtube": false
       },
-      "_synced_theme_sig": "Chetan Bhagat style (2 States & Half Girlfriend vibe) — Indian college romance, North-South family clash & emotional full-episode drama||Famous Indian Novel-Inspired Original Full-Episode Romance & Family Drama Series (100% Copyright-Safe Original Cast & Plot)"
+      "_synced_theme_sig": "Chetan Bhagat / Indian college rom-com vibe — Kabir & Meera cute flirting, witty canteen banter, exam tension & serialized love story episodes||Funny & Cute Indian College Romance, Flirting Banter & Serialized Book-Style Episodes (Kabir & Meera 2D Animated Duo)"
     },
     {
       "id": "brand_2_whatif",
