@@ -7,6 +7,10 @@ import time
 from pathlib import Path
 
 import requests
+try:
+    from outlier_scanner import scan_niche_outliers
+except Exception:
+    def scan_niche_outliers(brand): return []
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -444,6 +448,30 @@ Return ONLY valid JSON:
     }}
   ]
 }}"""
+    # v6.0: Enforce VIRAL_METHOD.md + Live Niche Outliers + Structured viz_type/viz_data for Programmatic Motion
+    vm_path = Path(__file__).resolve().parent.parent / "VIRAL_METHOD.md"
+    vm_text = vm_path.read_text(encoding="utf-8")[:1800] if vm_path.exists() else ""
+    outliers = scan_niche_outliers(brand)
+    out_str = "; ".join(f"{o['title']} ({o.get('outlier_score', 2.0)}x)" for o in outliers[:5]) if outliers else "Focus on curiosity-gap everyday hooks"
+    v6_addon = f"""
+
+=== VIRAL_METHOD.md (STRICT v6.0 STORY & HOOK RULES) ===
+{vm_text}
+
+=== LIVE NICHE OUTLIER ANGLES (Kael Scanner) ===
+{out_str}
+
+ADDITIONAL BEAT FIELDS FOR PROGRAMMATIC MOTION ENGINE:
+For every beat in "beats", also include:
+- "viz_type": one of "counter_hook" | "bar_chart" | "comparison_bars" | "timeline_steps" | "fact_card" | "vs_battle" | "cta_typewriter"
+- "viz_data": concise JSON object matching viz_type:
+  * counter_hook: {{"number": 92, "prefix": "", "suffix": "%", "subtitle": "short line", "left_label": "LABEL", "left_value": "VAL", "right_label": "LABEL", "right_value": "VAL"}}
+  * bar_chart: {{"bars": [{{"label": "Y1", "value": "10L", "pct": 25}}, {{"label": "Y5", "value": "50L", "pct": 60}}, {{"label": "Y10", "value": "1.2Cr", "pct": 95, "hot": true}}]}}
+  * comparison_bars / vs_battle: {{"label_a": "TRAP", "pct_a": 92, "label_b": "WINNERS", "pct_b": 8}}
+  * timeline_steps: {{"steps": ["STEP ONE", "STEP TWO", "STEP THREE"]}}
+  * cta_typewriter: {{"keyword": "SIP"}}
+"""
+    prompt = prompt + v6_addon
     plan = call_gemini_json(prompt, model, fallbacks, temperature=0.8)
     plan["blueprint_id"] = winner.get("blueprint_id", "original")
     plan["topic"] = winner.get("headline", "Real-World Twist")

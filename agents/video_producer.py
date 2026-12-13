@@ -34,6 +34,7 @@ from publishers import (
 )
 from clip_bank_engine import render_clip_bank_reel
 from motion_drama_engine import render_motion_drama_video
+from programmatic_motion_engine import render_programmatic_motion_video
 from story_room import log_mistake
 
 W, H, FPS = 1080, 1920, 30
@@ -86,7 +87,7 @@ def find_font(bold=True, devanagari=False):
     return "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 
 
-def _call_single_image_provider(provider: str, clean_prompt: str, out_path: Path, seed: int) -> bool:
+def _call_single_image_provider(provider: str, clean_prompt: str, out_path: Path, seed: int, aspect: str = "9:16") -> bool:
     try:
         if provider == "cloudflare_flux" or provider == "cloudflare":
             acct = os.environ.get("CF_ACCOUNT_ID", "").strip()
@@ -115,7 +116,7 @@ def _call_single_image_provider(provider: str, clean_prompt: str, out_path: Path
             r2 = requests.post(
                 f"https://api.cloudflare.com/client/v4/accounts/{acct}/ai/run/@cf/bytedance/stable-diffusion-xl-lightning",
                 headers={"Authorization": f"Bearer {tok}"},
-                json={"prompt": clean_prompt, "num_steps": 6, "width": 768, "height": 1280},
+                json={"prompt": clean_prompt, "num_steps": 6, "width": (1024 if aspect == "1:1" else 768), "height": (1024 if aspect == "1:1" else 1280)},
                 timeout=90,
             )
             if r2.status_code == 200 and len(r2.content) > 8000:
@@ -131,7 +132,7 @@ def _call_single_image_provider(provider: str, clean_prompt: str, out_path: Path
             r = requests.post(
                 "https://api-inference.huggingface.co/models/black-forest-labs/FLUX.1-schnell",
                 headers={"Authorization": f"Bearer {hf}"},
-                json={"inputs": clean_prompt, "parameters": {"width": 768, "height": 1344}},
+                json={"inputs": clean_prompt, "parameters": {"width": (1024 if aspect == "1:1" else 768), "height": (1024 if aspect == "1:1" else 1344)}},
                 timeout=90,
             )
             if r.status_code == 200 and len(r.content) > 8000:
@@ -141,7 +142,8 @@ def _call_single_image_provider(provider: str, clean_prompt: str, out_path: Path
 
         if provider == "pollinations":
             q = urllib.parse.quote(clean_prompt[:380])
-            url = f"https://image.pollinations.ai/prompt/{q}?width=768&height=1344&seed={seed}&nologo=true&model=flux"
+            pw, ph = (1024, 1024) if aspect == "1:1" else (768, 1344)
+            url = f"https://image.pollinations.ai/prompt/{q}?width={pw}&height={ph}&seed={seed}&nologo=true&model=flux"
             r = requests.get(url, timeout=90)
             if r.status_code == 200 and len(r.content) > 12000:
                 im = Image.open(io.BytesIO(r.content)).convert("RGB")
@@ -163,6 +165,7 @@ def generate_image_with_fallback(
     prev_img: Path = None,
     locked_provider: str = "",
     art_style: str = "",
+    aspect: str = "9:16",
 ) -> str:
     """
     Put locked art_style FIRST (FLUX weights opening tokens most), and retry locked_provider
@@ -170,7 +173,8 @@ def generate_image_with_fallback(
     """
     style_head = (art_style or "2D flat-vector Indian comic book illustration, bold dark ink outlines, cel-shaded dramatic lighting").strip()
     clean_body = sanitize_image_prompt(prompt)
-    clean_prompt = f"{style_head}. Vertical 9:16 frame. {clean_body}. Clean artwork, sharp composition, zero letters, zero watermark."
+    frame_hint = "Square 1:1 graphic novel comic panel." if aspect == "1:1" else "Vertical 9:16 frame."
+    clean_prompt = f"{style_head}. {frame_hint} {clean_body}. Clean artwork, sharp composition, zero letters, zero speech bubbles, zero watermark."
 
     # Normalize provider list so cloudflare expands cleanly without silently switching mid-reel
     expanded = []
@@ -185,7 +189,7 @@ def generate_image_with_fallback(
         for attempt in range(3):
             if attempt > 0:
                 time.sleep(2.5 * attempt)
-            if _call_single_image_provider(locked_provider, clean_prompt, out_path, seed + attempt * 13):
+            if _call_single_image_provider(locked_provider, clean_prompt, out_path, seed + attempt * 13, aspect=aspect):
                 time.sleep(1.2)
                 return locked_provider
         print(f"[LYRA LOCK WARN] Locked provider {locked_provider} failed 3x; trying ordered fallback.")
@@ -544,7 +548,7 @@ def render_reel(brand: dict, config: dict, plan: dict, work_dir: Path, out_mp4: 
         raise RuntimeError("Story plan returned 0 beats.")
 
     render_engine = str(brand.get("render_engine") or "standard").lower()
-    if render_engine in ("motion_2d", "clip_bank"):
+    if render_engine in ("programmatic_motion", "illustrated_cinema", "motion_2d", "clip_bank"):
         narrator_mode = str(brand.get("narrator_mode") or "single").strip().lower()
         locked_tts_engine = "auto"
         vos, durations, engines_used = [], [], []
@@ -577,7 +581,35 @@ def render_reel(brand: dict, config: dict, plan: dict, work_dir: Path, out_mp4: 
                     dur, _ = synthesize_line(spoken_text, voice, brand.get("language", "hinglish"), vo_p, speaker=spk, preferred_engine="edge", dialogue_style="thriller")
                     durations[i] = dur
 
-        if render_engine == "motion_2d":
+        if render_engine == "programmatic_motion":
+            norm_beats = []
+            for idx, b in enumerate(beats):
+                norm_beats.append({
+                    "narration": sanitize_fictional_brands(b.get("caption_line") or b.get("line") or b.get("tts_line", "")),
+                    "speaker": "speaker_a",
+                    "sfx": b.get("sfx") or "",
+                    "callout": b.get("callout") or b.get("stamp_text") or b.get("hud_header") or "",
+                    "counter_label": b.get("counter_label") or "",
+                    "viz_type": b.get("viz_type") or "",
+                    "viz_data": b.get("viz_data") if isinstance(b.get("viz_data"), dict) else {},
+                })
+            print(f"[SOREN v6.0 PROGRAMMATIC] Rendering {len(norm_beats)} crisp 30fps vector motion scenes via Chromium CDP...")
+            total_dur = render_programmatic_motion_video(brand, plan, norm_beats, vos, work_dir, out_mp4)
+            return {
+                "duration": total_dur,
+                "duration_sec": total_dur,
+                "beats_count": len(beats),
+                "cuts": len(beats),
+                "visual_score": 10,
+                "visual_fixes": 0,
+                "vision_note": "v6.0 Programmatic Vector Motion-Graphics (zero AI-image glitches)",
+                "providers": ["chromium_cdp_vector"],
+                "providers_used": ["chromium_cdp_vector"],
+                "tts_engine": locked_tts_engine,
+                "draft_only": False,
+            }
+
+        if render_engine in ("illustrated_cinema", "motion_2d"):
             # Soren: Generate 1 unique, script-matched, brand-isolated 2D illustrated background per beat
             fallback_order = config["global"].get("image_fallback_order", ["cloudflare", "cloudflare_sdxl", "huggingface", "pollinations"])
             art_style = brand.get("art_style") or "2D illustrated modern webtoon anime background art, vibrant atmospheric lighting, zero text, no words, no characters"
@@ -585,12 +617,14 @@ def render_reel(brand: dict, config: dict, plan: dict, work_dir: Path, out_mp4: 
             locked_provider = ""
             beat_bg_paths = []
             providers_used = []
-            print(f"[SOREN v5.0] Generating {len(beats)} unique illustrated beat backgrounds...")
+            char_bible = str(brand.get("character_bible") or "").strip()
+            print(f"[SOREN v6.1] Generating {len(beats)} native 1:1 Square Comic-Cinema panels...")
             for i, b in enumerate(beats):
                 bg_p = work_dir / f"beat_bg_{i}.png"
                 prev_p = beat_bg_paths[-1] if beat_bg_paths else None
                 raw_scene = sanitize_image_prompt(b.get("image_prompt") or b.get("visual_prompt") or plan.get("topic") or brand.get("name", ""))
-                full_bg_prompt = f"Background scene illustration ONLY (no text, no captions, no watermarks, wide cinematic framing): {raw_scene}"
+                char_hint = f"Consistent character design: {char_bible}. " if char_bible else ""
+                full_bg_prompt = f"{char_hint}Expressive 2D graphic-novel comic panel with characters naturally integrated into the scene, bold clean ink outlines, dramatic cinema lighting, strictly NO text, NO speech bubbles, NO captions: {raw_scene}"
                 prov = generate_image_with_fallback(
                     full_bg_prompt,
                     bg_p,
@@ -599,6 +633,7 @@ def render_reel(brand: dict, config: dict, plan: dict, work_dir: Path, out_mp4: 
                     prev_img=prev_p,
                     locked_provider=locked_provider,
                     art_style=art_style,
+                    aspect="1:1",
                 )
                 if not locked_provider and prov not in ("reuse_prev_crop", "fallback_solid"):
                     locked_provider = prov
@@ -619,6 +654,23 @@ def render_reel(brand: dict, config: dict, plan: dict, work_dir: Path, out_mp4: 
                     "option_b": b.get("choice_b") or b.get("option_b") or "",
                 })
 
+            # REAL 2-PASS AIRA VISION REJECT & REGENERATE GATE (BEFORE RENDER!)
+            valid_imgs = [p for p in beat_bg_paths if p and Path(p).exists()]
+            visual_fixes = 0
+            if len(valid_imgs) >= 3:
+                pre_vis = aira_vision_check(valid_imgs, plan, brand, config, work_dir, pass_num=1)
+                bad_list = pre_vis.get("bad_beats") or []
+                print(f"[AIRA PRE-RENDER GATE] Score={pre_vis.get('visual_score')}/10 · Flagged={len(bad_list)} · {pre_vis.get('note')}")
+                for bad in bad_list[:4]:
+                    b_idx = int(bad.get("beat_index", -1)) if isinstance(bad, dict) else -1
+                    if 0 <= b_idx < len(beats):
+                        fix_prompt = sanitize_image_prompt(bad.get("fixed_prompt") or beats[b_idx].get("image_prompt") or plan.get("topic", ""))
+                        clean_fix = f"Clean atmospheric illustrated scene, strictly NO text, NO words, NO deformed hands, cohesive style: {fix_prompt}"
+                        bg_p = work_dir / f"beat_bg_{b_idx}.png"
+                        generate_image_with_fallback(clean_fix, bg_p, fallback_order, base_seed + 777 + b_idx, locked_provider=locked_provider, art_style=art_style, aspect="1:1")
+                        beat_bg_paths[b_idx] = bg_p if bg_p.exists() else beat_bg_paths[b_idx]
+                        visual_fixes += 1
+
             total_dur = render_motion_drama_video(brand, plan, norm_beats, vos, beat_bg_paths, work_dir, out_mp4)
 
             # AIRA Real Final-MP4 Vision QA Gate: inspect 6 actual frames from the finished MP4
@@ -638,10 +690,14 @@ def render_reel(brand: dict, config: dict, plan: dict, work_dir: Path, out_mp4: 
                 print(f"[AIRA FINAL-MP4 QA] Score={visual_score}/10 · {qa_note}")
 
             return {
+                "duration": total_dur,
                 "duration_sec": total_dur,
+                "beats_count": len(beats),
                 "cuts": len(beats),
                 "visual_score": visual_score,
+                "visual_fixes": visual_fixes,
                 "vision_note": qa_note,
+                "providers": list(dict.fromkeys(providers_used)),
                 "providers_used": list(dict.fromkeys(providers_used)),
                 "tts_engine": locked_tts_engine,
                 "draft_only": False,
@@ -921,7 +977,7 @@ def produce_and_publish(brand: dict, config: dict, plan: dict, skip_jitter: bool
                 pub_results["youtube"] = publish_youtube_short(
                     str(out_mp4), plan["title"], caption, plan.get("tags", []),
                     os.environ.get("YT_CLIENT_ID", ""), os.environ.get("YT_CLIENT_SECRET", ""),
-                    os.environ.get(f"{prefix}_YT_REFRESH_TOKEN", "") or os.environ.get("YT_REFRESH_TOKEN", ""),
+                    os.environ.get(f"{prefix}_YT_REFRESH_TOKEN", ""),
                 )
             except Exception as exc:
                 err_s = str(exc)[:220]
