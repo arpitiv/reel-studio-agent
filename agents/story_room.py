@@ -461,6 +461,15 @@ Return ONLY valid JSON:
 === LIVE NICHE OUTLIER ANGLES (Kael Scanner) ===
 {out_str}
 
+ADDITIONAL BEAT FIELDS FOR v7.0 DYNAMIC 2D SVG CARTOON STUDIO (MANDATORY):
+For EVERY beat in "beats", you MUST include:
+- "scene_world": pick the BEST matching 2D animated world from:
+  "cozy_room" | "city_street" | "bank_vault" | "mystery_desk" | "anime_clash" | "phone_alert" | "night_forest" | "campus_library" | "world_map" | "news_studio" | "lab_machine" | "cta_comment"
+  RULE: NEVER use the same "scene_world" on two consecutive beats! Change worlds dynamically so every video feels fresh and visually alive. Use "cta_comment" ONLY on the final CTA beat.
+- "mood": one of "neutral" | "shocked" | "angry" | "happy" | "thinking" (drives cartoon face expression & dynamic voice prosody!)
+- "callout": punchy 2-4 word visual headline or stat badge for this scene (e.g. "RS 40,000 GONE", "SECRET RULE #2", "BIGGEST TWIST")
+- CONVERSATIONAL NATURAL HINGLISH RULE (for hinglish brands): Write everyday spoken Hinglish like a sharp young Indian YouTuber talking to a friend (e.g. "Bhai, ek second ruko!", "Socho agar..."). NEVER use stiff newsreader Shuddh Hindi words!
+
 ADDITIONAL BEAT FIELDS FOR PROGRAMMATIC MOTION ENGINE:
 For every beat in "beats", also include:
 - "viz_type": one of "counter_hook" | "bar_chart" | "comparison_bars" | "timeline_steps" | "fact_card" | "vs_battle" | "cta_typewriter"

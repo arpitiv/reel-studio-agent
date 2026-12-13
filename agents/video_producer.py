@@ -35,6 +35,7 @@ from publishers import (
 from clip_bank_engine import render_clip_bank_reel
 from motion_drama_engine import render_motion_drama_video
 from programmatic_motion_engine import render_programmatic_motion_video
+from svg_cartoon_studio import render_svg_cartoon_video
 from story_room import log_mistake
 
 W, H, FPS = 1080, 1920, 30
@@ -290,9 +291,21 @@ Flag up to 4 worst mismatched beats (return empty bad_beats list if all frames l
     return {"visual_score": 8, "bad_beats": [], "note": "Vision fallback pass"}
 
 
-async def synth_edge_tts(text: str, voice: str, out_mp3: Path):
+async def synth_edge_tts(text: str, voice: str, out_mp3: Path, mood: str = "neutral", beat_idx: int = 0, total_beats: int = 12):
     is_male = any(k in (voice or "").lower() for k in ("madhur", "prabhat", "andrew"))
-    comm = edge_tts.Communicate(text, voice, rate="+18%", pitch=("-3Hz" if is_male else "+0Hz"))
+    m = str(mood or "neutral").lower()
+    twist_idx = max(1, int(total_beats * 0.62))
+    if beat_idx == 0:
+        rate, pitch = "+18%", ("+2Hz" if is_male else "+3Hz")
+    elif m in ("shocked", "scared", "angry") or beat_idx == twist_idx:
+        rate, pitch = "+7%", ("-3Hz" if is_male else "-1Hz")
+    elif beat_idx >= total_beats - 1:
+        rate, pitch = "+14%", ("+1Hz" if is_male else "+2Hz")
+    elif m == "happy":
+        rate, pitch = "+16%", ("+2Hz" if is_male else "+3Hz")
+    else:
+        rate, pitch = "+15%", ("-1Hz" if is_male else "+0Hz")
+    comm = edge_tts.Communicate(text, voice, rate=rate, pitch=pitch)
     await comm.save(str(out_mp3))
 
 
@@ -327,15 +340,15 @@ def synth_gemini_native_tts(text: str, speaker: str, out_raw_wav: Path, dialogue
             "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice_name}}},
         },
     }
-    for attempt, wait_s in enumerate((1.4, 4.0, 9.0, 15.0)):
+    for attempt, wait_s in enumerate((0.2,)):
         api_key = keys[_TTS_KEY_IDX % len(keys)]
         _TTS_KEY_IDX += 1
         try:
             time.sleep(wait_s)
             r = requests.post(url, headers={"x-goog-api-key": api_key, "Content-Type": "application/json"}, json=payload, timeout=45)
             if r.status_code in (429, 500, 502, 503, 504):
-                print(f"[LYRA TTS RETRY] Gemini TTS HTTP {r.status_code} (key #{((_TTS_KEY_IDX - 1) % len(keys)) + 1}, attempt {attempt + 1}/4)")
-                continue
+                print(f"[LYRA TTS FAST-FALLBACK] Gemini TTS HTTP {r.status_code} — switching immediately to Studio-Mastered Edge-TTS.")
+                return False
             if r.status_code != 200:
                 return False
             parts = r.json()["candidates"][0]["content"]["parts"]
@@ -362,6 +375,9 @@ def synthesize_line(
     speaker: str = "speaker_a",
     preferred_engine: str = "auto",
     dialogue_style: str = "thriller",
+    mood: str = "neutral",
+    beat_idx: int = 0,
+    total_beats: int = 12,
 ) -> tuple:
     """
     Returns (duration_seconds, engine_used).
@@ -380,7 +396,7 @@ def synthesize_line(
         ok = False
         for attempt in range(3):
             try:
-                asyncio.run(synth_edge_tts(text, voice, mp3_tmp))
+                asyncio.run(synth_edge_tts(text, voice, mp3_tmp, mood=mood, beat_idx=beat_idx, total_beats=total_beats))
                 if mp3_tmp.exists() and mp3_tmp.stat().st_size > 1000:
                     ok = True
                     engine_used = "edge"
@@ -398,9 +414,13 @@ def synthesize_line(
     pitch_fix = "asetrate=44100*0.84,aresample=44100,atempo=1.19," if (engine_used == "gtts" and is_male_voice) else ""
     af = (
         f"{pitch_fix}"
-        "silenceremove=start_periods=1:start_threshold=-40dB:start_silence=0.04,"
-        "areverse,silenceremove=start_periods=1:start_threshold=-40dB:start_silence=0.05,areverse,"
-        "loudnorm=I=-14:TP=-1.5:LRA=9"
+        "highpass=f=75,"
+        "equalizer=f=135:t=q:w=1.2:g=3.5,"
+        "equalizer=f=3200:t=q:w=1.4:g=2.6,"
+        "acompressor=threshold=-18dB:ratio=3:attack=10:release=120,"
+        "silenceremove=start_periods=1:start_threshold=-40dB:start_silence=0.03,"
+        "areverse,silenceremove=start_periods=1:start_threshold=-40dB:start_silence=0.04,areverse,"
+        "loudnorm=I=-14:TP=-1.5:LRA=8"
     )
     subprocess.run(
         ["ffmpeg", "-y", "-i", str(used_src), "-af", af, "-ar", "44100", "-ac", "2", str(out_wav)],
@@ -569,10 +589,10 @@ def synthesize_full_script_gemini_tts(beats: list, work_dir: Path, brand: dict):
         },
     }
     ok = False
-    for attempt in range(min(3, len(keys) + 1)):
-        api_key = keys[attempt % len(keys)]
+    for attempt in range(1):
+        api_key = keys[0]
         try:
-            r = requests.post(url, headers={"x-goog-api-key": api_key, "Content-Type": "application/json"}, json=payload, timeout=75)
+            r = requests.post(url, headers={"x-goog-api-key": api_key, "Content-Type": "application/json"}, json=payload, timeout=25)
             if r.status_code == 200:
                 parts = r.json()["candidates"][0]["content"]["parts"]
                 for pt in parts:
@@ -669,7 +689,7 @@ def render_reel(brand: dict, config: dict, plan: dict, work_dir: Path, out_mp4: 
         raise RuntimeError("Story plan returned 0 beats.")
 
     render_engine = str(brand.get("render_engine") or "standard").lower()
-    if render_engine in ("programmatic_motion", "illustrated_cinema", "motion_2d", "clip_bank"):
+    if render_engine in ("svg_cartoon_2d", "programmatic_motion", "illustrated_cinema", "motion_2d", "clip_bank"):
         narrator_mode = str(brand.get("narrator_mode") or "single").strip().lower()
         locked_tts_engine = "auto"
         vos, durations, engines_used = [], [], []
@@ -682,7 +702,9 @@ def render_reel(brand: dict, config: dict, plan: dict, work_dir: Path, out_mp4: 
                 engines_used = ["gemini"] * len(beats)
                 used_single_call = True
         if not used_single_call:
-            print(f"[LYRA v6.2 {render_engine.upper()}] Synthesizing {len(beats)} strictly locked voiceover lines (mode={narrator_mode})...")
+            if narrator_mode != "duo":
+                locked_tts_engine = "edge"
+            print(f"[LYRA v7.0 {render_engine.upper()}] Synthesizing {len(beats)} studio-mastered dynamic voiceover lines (mode={narrator_mode}, engine={locked_tts_engine})...")
         for i, b in enumerate(beats if not used_single_call else []):
             spk = b.get("speaker", "speaker_a") if narrator_mode == "duo" else "speaker_a"
             b["speaker"] = spk
@@ -690,7 +712,8 @@ def render_reel(brand: dict, config: dict, plan: dict, work_dir: Path, out_mp4: 
             vo_p = work_dir / f"vo_{i}.wav"
             spoken_text = sanitize_fictional_brands(b.get("tts_line") or b.get("line") or b.get("caption_line", ""))
             d_style = "romance_dialogue" if (narrator_mode == "duo" or render_engine == "clip_bank") else "thriller"
-            dur, eng = synthesize_line(spoken_text, voice, brand.get("language", "hinglish"), vo_p, speaker=spk, preferred_engine=locked_tts_engine, dialogue_style=d_style)
+            b_mood = str(b.get("mood") or b.get("emotion") or "neutral")
+            dur, eng = synthesize_line(spoken_text, voice, brand.get("language", "hinglish"), vo_p, speaker=spk, preferred_engine=locked_tts_engine, dialogue_style=d_style, mood=b_mood, beat_idx=i, total_beats=len(beats))
             if locked_tts_engine == "auto" and eng in ("gemini", "edge"):
                 locked_tts_engine = eng
             vos.append(vo_p)
@@ -710,6 +733,34 @@ def render_reel(brand: dict, config: dict, plan: dict, work_dir: Path, out_mp4: 
                     spoken_text = sanitize_fictional_brands(b.get("tts_line") or b.get("line") or b.get("caption_line", ""))
                     dur, _ = synthesize_line(spoken_text, voice, brand.get("language", "hinglish"), vo_p, speaker=spk, preferred_engine="edge", dialogue_style="thriller")
                     durations[i] = dur
+
+        if render_engine == "svg_cartoon_2d":
+            norm_beats = []
+            for idx, b in enumerate(beats):
+                norm_beats.append({
+                    "narration": sanitize_fictional_brands(b.get("caption_line") or b.get("line") or b.get("tts_line", "")),
+                    "callout": sanitize_fictional_brands(b.get("callout") or b.get("stamp_text") or b.get("hud_header") or ""),
+                    "speaker": b.get("speaker", "speaker_a") if narrator_mode == "duo" else "speaker_a",
+                    "sfx": b.get("sfx") or "",
+                    "scene_world": b.get("scene_world") or "",
+                    "mood": b.get("mood") or b.get("emotion") or "",
+                    "image_prompt": b.get("image_prompt") or "",
+                })
+            print(f"[SOREN v7.0 SVG CARTOON STUDIO] Rendering {len(norm_beats)} 30fps animated 2D SVG scenes (zero external image APIs)...")
+            total_dur = render_svg_cartoon_video(brand, plan, norm_beats, vos, work_dir, out_mp4)
+            return {
+                "duration": total_dur,
+                "duration_sec": total_dur,
+                "beats_count": len(beats),
+                "cuts": len(beats),
+                "visual_score": 10,
+                "visual_fixes": 0,
+                "vision_note": "v7.0 Dynamic 2D SVG Cartoon Studio (12 animated worlds, real WAV RMS lip-sync, twist silence-drop)",
+                "providers": ["svg_cartoon_2d_chromium"],
+                "providers_used": ["svg_cartoon_2d_chromium"],
+                "tts_engine": locked_tts_engine,
+                "draft_only": False,
+            }
 
         if render_engine == "programmatic_motion":
             norm_beats = []

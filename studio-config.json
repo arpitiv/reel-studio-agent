@@ -1,5 +1,5 @@
 {
-  "version": "6.2.0",
+  "version": "7.0.0",
   "team": {
     "founder_name": "Arpit",
     "aira": {
@@ -55,7 +55,7 @@
       "id": "brand_1_suspense",
       "name": "Kahaani & Books IN",
       "enabled": true,
-      "render_engine": "illustrated_cinema",
+      "render_engine": "svg_cartoon_2d",
       "motion_style": "college_romance",
       "language": "hinglish",
       "target_region": "IN",
@@ -68,7 +68,7 @@
       "character_bible": "Kabir (Indian college guy, navy hoodie) and Meera (Indian college girl, maroon knit sweater) in vibrant Indian university campus settings",
       "book_theme": "Chetan Bhagat / Indian college rom-com vibe — Kabir & Meera cute flirting, witty canteen banter, exam tension & serialized love story episodes",
       "voices": {
-        "speaker_a": "hi-IN-MadhurNeural",
+        "speaker_a": "en-US-AndrewMultilingualNeural",
         "speaker_b": "hi-IN-SwaraNeural"
       },
       "weekly_topics": [
@@ -97,7 +97,7 @@
       "id": "brand_2_whatif",
       "name": "Kya Hota Agar IN",
       "enabled": true,
-      "render_engine": "illustrated_cinema",
+      "render_engine": "svg_cartoon_2d",
       "motion_style": "what_if_host",
       "language": "hinglish",
       "target_region": "IN",
@@ -110,7 +110,7 @@
       "character_bible": "Energetic young Indian explainer host in mustard-yellow hoodie and glasses reacting to wild What-If scenarios",
       "book_theme": "",
       "voices": {
-        "speaker_a": "hi-IN-MadhurNeural",
+        "speaker_a": "en-US-AndrewMultilingualNeural",
         "speaker_b": "hi-IN-SwaraNeural"
       },
       "weekly_topics": [
@@ -138,7 +138,7 @@
       "id": "brand_3_thriller",
       "name": "Aage Kya Hoga IN",
       "enabled": true,
-      "render_engine": "illustrated_cinema",
+      "render_engine": "svg_cartoon_2d",
       "motion_style": "interactive_thriller",
       "language": "hinglish",
       "target_region": "IN",
@@ -151,7 +151,7 @@
       "character_bible": "Alert young Indian forest ranger in khaki uniform navigating mysterious night-shift survival clues",
       "book_theme": "Interactive Audience-Choice Night-Shift Survival Thriller (Tower 11 / Last Metro / Hostel 404 vibe)",
       "voices": {
-        "speaker_a": "hi-IN-MadhurNeural",
+        "speaker_a": "en-US-AndrewMultilingualNeural",
         "speaker_b": "hi-IN-SwaraNeural"
       },
       "weekly_topics": [
@@ -179,7 +179,7 @@
       "id": "brand_4_paisa",
       "name": "Paisa & Dimag IN",
       "enabled": true,
-      "render_engine": "illustrated_cinema",
+      "render_engine": "svg_cartoon_2d",
       "motion_style": "finance_visual",
       "language": "hinglish",
       "target_region": "IN",
@@ -192,7 +192,7 @@
       "character_bible": "Sharp young Indian financial strategist in dark charcoal blazer over emerald tee breaking down smart money secrets",
       "book_theme": "",
       "voices": {
-        "speaker_a": "hi-IN-MadhurNeural",
+        "speaker_a": "en-US-AndrewMultilingualNeural",
         "speaker_b": "en-IN-PrabhatNeural"
       },
       "weekly_topics": [
@@ -220,7 +220,7 @@
       "id": "brand_5_cinedecode",
       "name": "CineDecode 2D (Movies & Series)",
       "enabled": true,
-      "render_engine": "illustrated_cinema",
+      "render_engine": "svg_cartoon_2d",
       "motion_style": "cinema_decode",
       "language": "hinglish",
       "target_region": "IN",
@@ -233,7 +233,7 @@
       "character_bible": "Charismatic young Indian film critic in dark bomber jacket with studio headphones decoding hidden movie details",
       "book_theme": "Trending Web-Series & Latest Movie 2D Animated Breakdowns (Auto-Updating via Live Trends)",
       "voices": {
-        "speaker_a": "hi-IN-MadhurNeural",
+        "speaker_a": "en-US-AndrewMultilingualNeural",
         "speaker_b": "hi-IN-SwaraNeural"
       },
       "weekly_topics": [
@@ -255,14 +255,13 @@
         "instagram": false,
         "facebook": false,
         "youtube": false
-      },
-      "_synced_theme_sig": "Trending Web-Series & Latest Movie 2D Animated Breakdowns (Auto-Updating via Live Trends)||100% Copyright-Safe 2D Animated Breakdowns, Timelines, Hidden Clues & What-If Alternate Endings of Trending Web-Series (Stranger Things, Money Heist, Dark, Breaking Bad) & Newly Released Indian/Global Movies"
+      }
     },
     {
       "id": "brand_6_world_en",
       "name": "How The World Works EN",
       "enabled": true,
-      "render_engine": "illustrated_cinema",
+      "render_engine": "svg_cartoon_2d",
       "motion_style": "engineering_cutaway",
       "language": "english",
       "target_region": "US",
