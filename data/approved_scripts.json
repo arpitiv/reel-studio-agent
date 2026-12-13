@@ -282,6 +282,21 @@
         "rewatch": 9
       },
       "aira_verdict": "P1 wins unanimously by transforming an intimidating mega-dam into an intense, claustrophobic physical mystery inside internal inspection galleries with high visual stakes and a sharp engineering dilemma."
+    },
+    {
+      "timestamp": "2026-12-13T21:24",
+      "brand_id": "brand_6_world_en",
+      "title": "Why Skyscrapers Don't Snap in Earthquakes",
+      "beats_count": 13,
+      "overall_score": 9,
+      "scores": {
+        "hook": 9,
+        "logic": 10,
+        "pacing_visual": 8,
+        "interaction": 9,
+        "rewatch": 8
+      },
+      "aira_verdict": "Pitch 1 wins decisively by pairing high-stakes seismic peril with the mesmerizing visual spectacle of Taipei 101's giant 660-ton pendulum counter-swaying inside the tower."
     }
   ]
 }

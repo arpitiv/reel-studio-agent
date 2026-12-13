@@ -554,6 +554,58 @@
       "brand_id": "brand_6_world_en",
       "title": "FAILED_RUN",
       "error": "Chromium CDP target failed to start"
+    },
+    {
+      "timestamp": "2026-12-13T21:27:28.213991+00:00",
+      "brand_id": "brand_6_world_en",
+      "blueprint_id": "original",
+      "title": "Why Skyscrapers Don't Snap in Earthquakes",
+      "hook": "MASSIVE EARTHQUAKE HITS THE PENDULUM REVERSES",
+      "caption": "How do supertall skyscrapers survive monster earthquakes without snapping? It comes down to counter-inertia physics. If you were trapped on the 88th floor during a major tremor, would you shelter next to the swinging 660-ton pendulum or risk running down 80 flights of emergency stairs? #engineering #megastructures #howitworks #skyscraper #earthquake #architecture",
+      "tags": [
+        "engineering",
+        "megastructures",
+        "howitworks",
+        "skyscraper",
+        "earthquake",
+        "taipei101",
+        "architecture",
+        "infrastructure"
+      ],
+      "topic": "Why Skyscrapers Don't Snap in Earthquakes",
+      "summary": "During severe earthquakes, a 660-ton suspended pendulum acts as a Tuned Mass Damper, swinging opposite to ground motion to absorb 40% of destructive swaying forces.",
+      "template": "zack_rapid",
+      "recovery_mode": false,
+      "duration": 33.37,
+      "beats_count": 13,
+      "quality_score": 9,
+      "visual_score": 10,
+      "visual_fixes": 0,
+      "aira_verdict": "Pitch 1 wins decisively by pairing high-stakes seismic peril with the mesmerizing visual spectacle of Taipei 101's giant 660-ton pendulum counter-swaying inside the tower.",
+      "image_providers": [
+        "svg_cartoon_2d_chromium"
+      ],
+      "tts_engine": "edge",
+      "publish": {
+        "vault": {
+          "status": "ok",
+          "asset_id": 876475124,
+          "blob_sha": "11a6c23422946df09644be893754cd40179aeb0e",
+          "filename": "brand_6_world_en_20261213_2124_Why_Skyscrapers_Don_t_Snap_in_Earthq.mp4",
+          "asset_api_url": "https://api.github.com/repos/arpitiv/reel-studio-agent/releases/assets/876475124",
+          "download_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/reels-vault/brand_6_world_en_20261213_2124_Why_Skyscrapers_Don_t_Snap_in_Earthq.mp4",
+          "size_bytes": 3475378
+        },
+        "drive": {
+          "status": "skipped",
+          "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy."
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
     }
   ]
 }

@@ -65,6 +65,18 @@
       "agent": "Kael",
       "brand_id": "brand_4_paisa",
       "lesson": "Script scored 5/10 on '40 Second UPI QR Trap': The script contains only 6 beats instead of the required 12-16 fast beats, leading to a failing pacing and visual score."
+    },
+    {
+      "timestamp": "2026-12-13T21:22",
+      "agent": "Kael",
+      "brand_id": "brand_6_world_en",
+      "lesson": "Script scored 6/10 on 'Why Skyscrapers Don't Snap in Earthquakes': The script contains only 5 beats instead of the mandated 12-16 fast-cut rhythm, critically failing short-form retention pacing."
+    },
+    {
+      "timestamp": "2026-12-13T21:23",
+      "agent": "Kael",
+      "brand_id": "brand_6_world_en",
+      "lesson": "Script scored 6/10 on 'Why Skyscrapers Don't Snap in Earthquakes': The script fails the pacing rubric with only 10 beats instead of the required 12 to 16, and the opening hook is too passive to stop a 2-second swipe."
     }
   ]
 }
