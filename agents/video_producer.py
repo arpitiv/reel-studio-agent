@@ -295,16 +295,17 @@ async def synth_edge_tts(text: str, voice: str, out_mp3: Path, mood: str = "neut
     is_male = any(k in (voice or "").lower() for k in ("madhur", "prabhat", "andrew"))
     m = str(mood or "neutral").lower()
     twist_idx = max(1, int(total_beats * 0.62))
+    is_hi = "hi-in" in (voice or "").lower()
     if beat_idx == 0:
-        rate, pitch = "+18%", ("+2Hz" if is_male else "+3Hz")
+        rate, pitch = ("+22%" if is_hi else "+18%"), ("+2Hz" if is_male else "+3Hz")
     elif m in ("shocked", "scared", "angry") or beat_idx == twist_idx:
-        rate, pitch = "+7%", ("-3Hz" if is_male else "-1Hz")
+        rate, pitch = ("+10%" if is_hi else "+7%"), ("-3Hz" if is_male else "-1Hz")
     elif beat_idx >= total_beats - 1:
-        rate, pitch = "+14%", ("+1Hz" if is_male else "+2Hz")
+        rate, pitch = ("+17%" if is_hi else "+14%"), ("+1Hz" if is_male else "+2Hz")
     elif m == "happy":
-        rate, pitch = "+16%", ("+2Hz" if is_male else "+3Hz")
+        rate, pitch = ("+20%" if is_hi else "+16%"), ("+2Hz" if is_male else "+3Hz")
     else:
-        rate, pitch = "+15%", ("-1Hz" if is_male else "+0Hz")
+        rate, pitch = ("+19%" if is_hi else "+15%"), ("-1Hz" if is_male else "+0Hz")
     comm = edge_tts.Communicate(text, voice, rate=rate, pitch=pitch)
     await comm.save(str(out_mp3))
 
@@ -744,6 +745,8 @@ def render_reel(brand: dict, config: dict, plan: dict, work_dir: Path, out_mp4: 
                     "sfx": b.get("sfx") or "",
                     "scene_world": b.get("scene_world") or "",
                     "mood": b.get("mood") or b.get("emotion") or "",
+                    "choice_a": b.get("choice_a") or b.get("option_a") or "",
+                    "choice_b": b.get("choice_b") or b.get("option_b") or "",
                     "image_prompt": b.get("image_prompt") or "",
                 })
             print(f"[SOREN v7.0 SVG CARTOON STUDIO] Rendering {len(norm_beats)} 30fps animated 2D SVG scenes (zero external image APIs)...")

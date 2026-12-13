@@ -381,8 +381,8 @@ def _write_screenplay(brand: dict, config: dict, insights: dict, council: dict, 
         "english": "Write both 'caption_line' and 'tts_line' in crisp global English (5-9 words per beat).",
     }.get(brand.get("language", "hinglish"), "Write crisp Hinglish captions with Devanagari tts_line (5-9 words per beat).")
 
-    beat_count = "11 to 13" if recovery else "14 to 16"
-    duration_hint = "24-28 seconds (ULTRA-FAST RECOVERY CUTS)" if recovery else "30-38 seconds (FAST-CUT CINEMA: 1.8-2.4s PER SHOT!)"
+    beat_count = "9 to 10" if recovery else "10 to 12"
+    duration_hint = "24-28 seconds (ULTRA-TIGHT)" if recovery else "28-36 seconds (PAPER BILLIONS PACING: 10-12 RAZOR-TIGHT BEATS!)"
 
     prompt = f"""You are Kael (Story Director) collaborating with Lyra (Visual Director) to write a FAST-CUT CINEMA screenplay approved by AIRA for '{brand['name']}'.
 APPROVED COUNCIL BLUEPRINT (FOLLOW THIS EXACT CLUE & TWIST — DO NOT DRIFT):
@@ -478,30 +478,25 @@ Return ONLY valid JSON:
     out_str = "; ".join(f"{o['title']} ({o.get('outlier_score', 2.0)}x)" for o in outliers[:5]) if outliers else "Focus on curiosity-gap everyday hooks"
     v6_addon = f"""
 
-=== VIRAL_METHOD.md (STRICT v6.0 STORY & HOOK RULES) ===
-{vm_text}
+=== v7.2 PAPER BILLIONS SCRIPT MASTERY & 14-WORLD DIRECTION (MANDATORY) ===
+{vm_text[:1100]}
 
-=== LIVE NICHE OUTLIER ANGLES (Kael Scanner) ===
-{out_str}
+LIVE NICHE OUTLIER ANGLES: {out_str}
 
-ADDITIONAL BEAT FIELDS FOR v7.0 DYNAMIC 2D SVG CARTOON STUDIO (MANDATORY):
-For EVERY beat in "beats", you MUST include:
-- "scene_world": pick the BEST matching 2D animated world from:
-  "cozy_room" | "city_street" | "bank_vault" | "mystery_desk" | "anime_clash" | "phone_alert" | "night_forest" | "campus_library" | "world_map" | "news_studio" | "lab_machine" | "cta_comment"
-  RULE: NEVER use the same "scene_world" on two consecutive beats! Change worlds dynamically so every video feels fresh and visually alive. Use "cta_comment" ONLY on the final CTA beat.
-- "mood": one of "neutral" | "shocked" | "angry" | "happy" | "thinking" (drives cartoon face expression & dynamic voice prosody!)
-- "callout": punchy 2-4 word visual headline or stat badge for this scene (e.g. "RS 40,000 GONE", "SECRET RULE #2", "BIGGEST TWIST")
-- CONVERSATIONAL NATURAL HINGLISH RULE (for hinglish brands): Write everyday spoken Hinglish like a sharp young Indian YouTuber talking to a friend (e.g. "Bhai, ek second ruko!", "Socho agar..."). NEVER use stiff newsreader Shuddh Hindi words!
+STRICT RETENTION & STORYTELLING RULES:
+1. BEAT COUNT: Strictly 10 to 12 beats (28-36 seconds total). ZERO filler, ZERO repeating the same point twice!
+2. BEAT 1 HOOK (0-2.5s): Drop straight into the shock, result, or paradox FIRST. NEVER open with "Aaj hum baat karenge", "Did you know", or slow intros.
+3. "BUT / THEREFORE" ESCALATION: Connect beats with tension ("Lekin...", "Isliye...", "Par ruko..."), NEVER flat "And then... And then..." listing.
+4. 60% MID-VIDEO RE-HOOK (Beat 6 or 7): Right past the halfway mark, drop a sharp re-hook twist ("Par asli twist toh abhi baaki hai!" / "Wait — here is the hidden catch!") synced with our BGM silence-drop!
+5. CONVERSATIONAL EVERYDAY HINGLISH (for hinglish brands): Speak like a sharp young Indian YouTuber talking to a friend. STRICTLY BAN heavy textbook/technical jargon ("vulcanized", "temporal", "vishleshan", "arthvyavastha", "chakit"). Keep sentences short (6-10 spoken words per beat).
+6. EXACT 2-CHOICE CTA ON FINAL BEAT: End with a sharp 2-choice debate question AND fill "choice_a" (1-2 words, e.g. "SPHERE") and "choice_b" (1-2 words, e.g. "STAIRS") on the final beat so our live-typing comment box matches your exact question!
 
-ADDITIONAL BEAT FIELDS FOR PROGRAMMATIC MOTION ENGINE:
-For every beat in "beats", also include:
-- "viz_type": one of "counter_hook" | "bar_chart" | "comparison_bars" | "timeline_steps" | "fact_card" | "vs_battle" | "cta_typewriter"
-- "viz_data": concise JSON object matching viz_type:
-  * counter_hook: {{"number": 92, "prefix": "", "suffix": "%", "subtitle": "short line", "left_label": "LABEL", "left_value": "VAL", "right_label": "LABEL", "right_value": "VAL"}}
-  * bar_chart: {{"bars": [{{"label": "Y1", "value": "10L", "pct": 25}}, {{"label": "Y5", "value": "50L", "pct": 60}}, {{"label": "Y10", "value": "1.2Cr", "pct": 95, "hot": true}}]}}
-  * comparison_bars / vs_battle: {{"label_a": "TRAP", "pct_a": 92, "label_b": "WINNERS", "pct_b": 8}}
-  * timeline_steps: {{"steps": ["STEP ONE", "STEP TWO", "STEP THREE"]}}
-  * cta_typewriter: {{"keyword": "SIP"}}
+14 SMART STORY-MATCHED VISUAL WORLDS (SET "scene_world" ON EVERY BEAT — NEVER REPEAT TWICE IN A ROW):
+- Universal story/explainer worlds: "stat_impact" (huge number/stat reveal), "timeline_compare" (myth vs reality / before vs after), "mechanism_diagram" (physics/gears/cutaway), "spotlight_closeup" (dramatic zoomed reaction with speed lines), "anime_clash" (VS battle split), "world_map" (global/India scale)
+- Context-specific worlds (USE ONLY WHEN THE BEAT ACTUALLY MENTIONS THAT SETTING!):
+  "phone_alert" (ONLY for UPI/QR/OTP/SMS/phone beats), "bank_vault" (ONLY for money/bank/EMI beats), "mystery_desk" (ONLY for clue/evidence beats), "news_studio" (ONLY for breaking news/law/ban beats), "cozy_room", "city_street", "night_forest", "campus_library"
+- Final beat ONLY: "cta_comment"
+- Also set "mood" ("neutral" | "shocked" | "angry" | "happy" | "thinking") and punchy 2-4 word "callout" on EVERY beat!
 """
     prompt = prompt + v6_addon
     plan = call_gemini_json(prompt, model, fallbacks, temperature=0.8)

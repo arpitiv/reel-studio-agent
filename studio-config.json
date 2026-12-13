@@ -1,5 +1,5 @@
 {
-  "version": "7.1.0",
+  "version": "7.2.0",
   "team": {
     "founder_name": "Arpit",
     "aira": {
@@ -10,7 +10,7 @@
     "agent1": {
       "name": "Kael",
       "role": "Story Director",
-      "voice": "Puck",
+      "voice": "Enceladus",
       "avatar": "avatars/kael.jpg"
     },
     "agent4": {
@@ -68,7 +68,7 @@
       "character_bible": "Kabir (Indian college guy, navy hoodie) and Meera (Indian college girl, maroon knit sweater) in vibrant Indian university campus settings",
       "book_theme": "Chetan Bhagat / Indian college rom-com vibe — Kabir & Meera cute flirting, witty canteen banter, exam tension & serialized love story episodes",
       "voices": {
-        "speaker_a": "en-US-AndrewMultilingualNeural",
+        "speaker_a": "hi-IN-MadhurNeural",
         "speaker_b": "hi-IN-SwaraNeural"
       },
       "weekly_topics": [
@@ -110,7 +110,7 @@
       "character_bible": "Energetic young Indian explainer host in mustard-yellow hoodie and glasses reacting to wild What-If scenarios",
       "book_theme": "",
       "voices": {
-        "speaker_a": "en-US-AndrewMultilingualNeural",
+        "speaker_a": "hi-IN-MadhurNeural",
         "speaker_b": "hi-IN-SwaraNeural"
       },
       "weekly_topics": [
@@ -151,7 +151,7 @@
       "character_bible": "Alert young Indian forest ranger in khaki uniform navigating mysterious night-shift survival clues",
       "book_theme": "Interactive Audience-Choice Night-Shift Survival Thriller (Tower 11 / Last Metro / Hostel 404 vibe)",
       "voices": {
-        "speaker_a": "en-US-AndrewMultilingualNeural",
+        "speaker_a": "hi-IN-MadhurNeural",
         "speaker_b": "hi-IN-SwaraNeural"
       },
       "weekly_topics": [
@@ -192,8 +192,8 @@
       "character_bible": "Sharp young Indian financial strategist in dark charcoal blazer over emerald tee breaking down smart money secrets",
       "book_theme": "",
       "voices": {
-        "speaker_a": "en-US-AndrewMultilingualNeural",
-        "speaker_b": "en-IN-PrabhatNeural"
+        "speaker_a": "hi-IN-MadhurNeural",
+        "speaker_b": "hi-IN-SwaraNeural"
       },
       "weekly_topics": [
         "How 1 Fake UPI QR Code Empties an Account in 40 Seconds",
@@ -233,7 +233,7 @@
       "character_bible": "Charismatic young Indian film critic in dark bomber jacket with studio headphones decoding hidden movie details",
       "book_theme": "Trending Web-Series & Latest Movie 2D Animated Breakdowns (Auto-Updating via Live Trends)",
       "voices": {
-        "speaker_a": "en-US-AndrewMultilingualNeural",
+        "speaker_a": "hi-IN-MadhurNeural",
         "speaker_b": "hi-IN-SwaraNeural"
       },
       "weekly_topics": [

@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
 """
-AIRA Studio OS v7.1 — Zero-Browser 2D Cartoon Studio (1-3 Year Bulletproof Engine)
-----------------------------------------------------------------------------------
-Zero Chrome. Zero Chromium CDP. Zero external image APIs. Zero OS-update drift.
-Uses ONLY Pillow + NumPy + FFmpeg raw RGB24 pipe (100% identical on sandbox & GitHub Actions):
-  - 12 distinct animated 2D cartoon worlds (auto-diversified per beat, zero repeats)
-  - 6 brand-isolated 2D cartoon casts with REAL WAV RMS audio-driven lip-sync,
-    natural blinking eyes, 5 expressive moods, and animated gesturing arms
-  - Pro editing: whip-pan scene cuts, impact camera shake, flash cuts, karaoke pill captions
-  - Real studio BGM with 0.28s dramatic twist silence-drop + beat-synced SFX
+AIRA Studio OS v7.2 — Phase 1 Final Locked 2D Cartoon Studio (Zero-Browser, 1-3 Yr Bulletproof)
+-----------------------------------------------------------------------------------------------
+Pure Python Pillow + NumPy + FFmpeg raw RGB24 pipe (zero Chrome, zero external image APIs):
+  - 14 Smart Story-Matched Visual Worlds (zero unrelated BREAKING REPORT / PHONE / FILE spam!)
+  - Dynamic Camera Framing: Full-Stage Diagrams/Timelines (0 chars), Corner Reactors,
+    Zoomed Close-Up Reactions (speed lines), and 2-Character Scenes
+  - Auto-Fit Title Wrapping (zero left/right edge clipping)
+  - Exact CTA Sync (dynamically extracts choice_a / choice_b or 'X or Y' from final narration)
+  - Real WAV RMS lip-sync, natural blinking, 5 expressive moods, whip-pan/shake/flash cuts,
+    karaoke active-word captions, and 0.28s twist BGM silence-drop + SFX
 """
 
 import math
@@ -29,17 +30,20 @@ BGM_DIR = ASSETS_DIR / "bgm"
 SFX_DIR = ASSETS_DIR / "sfx"
 
 VALID_WORLDS = (
+    "stat_impact",
+    "timeline_compare",
+    "mechanism_diagram",
+    "spotlight_closeup",
+    "anime_clash",
     "cozy_room",
     "city_street",
     "bank_vault",
     "mystery_desk",
-    "anime_clash",
     "phone_alert",
     "night_forest",
     "campus_library",
     "world_map",
     "news_studio",
-    "lab_machine",
     "cta_comment",
 )
 
@@ -54,7 +58,7 @@ BRAND_THEMES = {
         "tag": "KAHAANI & BOOKS",
         "cast_a": {"shirt": (37, 99, 235), "hair": (28, 25, 23), "skin": (241, 194, 125), "glasses": False},
         "cast_b": {"shirt": (190, 18, 60), "hair": (41, 37, 36), "skin": (245, 203, 167), "glasses": False, "long_hair": True},
-        "default_worlds": ["campus_library", "cozy_room", "city_street", "phone_alert", "anime_clash"],
+        "default_worlds": ["campus_library", "spotlight_closeup", "cozy_room", "timeline_compare", "city_street", "anime_clash"],
         "cta_word": "KABIR OR MEERA",
     },
     "what_if_host": {
@@ -67,7 +71,7 @@ BRAND_THEMES = {
         "tag": "KYA HOTA AGAR",
         "cast_a": {"shirt": (234, 179, 8), "hair": (28, 25, 23), "skin": (241, 194, 125), "glasses": True},
         "cast_b": {"shirt": (14, 165, 233), "hair": (41, 37, 36), "skin": (224, 172, 105), "glasses": False},
-        "default_worlds": ["cozy_room", "city_street", "world_map", "lab_machine", "news_studio", "anime_clash"],
+        "default_worlds": ["stat_impact", "spotlight_closeup", "timeline_compare", "world_map", "mechanism_diagram", "city_street", "anime_clash"],
         "cta_word": "YES OR NO",
     },
     "interactive_thriller": {
@@ -80,7 +84,7 @@ BRAND_THEMES = {
         "tag": "AAGE KYA HOGA",
         "cast_a": {"shirt": (120, 113, 108), "hair": (28, 25, 23), "skin": (224, 172, 105), "glasses": False},
         "cast_b": {"shirt": (30, 41, 59), "hair": (15, 23, 42), "skin": (214, 164, 119), "glasses": False},
-        "default_worlds": ["night_forest", "mystery_desk", "phone_alert", "cozy_room", "anime_clash"],
+        "default_worlds": ["night_forest", "spotlight_closeup", "mystery_desk", "stat_impact", "cozy_room", "anime_clash"],
         "cta_word": "A OR B",
     },
     "finance_visual": {
@@ -93,8 +97,8 @@ BRAND_THEMES = {
         "tag": "PAISA & DIMAG",
         "cast_a": {"shirt": (5, 150, 105), "hair": (28, 25, 23), "skin": (241, 194, 125), "glasses": True},
         "cast_b": {"shirt": (220, 38, 38), "hair": (41, 37, 36), "skin": (224, 172, 105), "glasses": False},
-        "default_worlds": ["bank_vault", "phone_alert", "cozy_room", "mystery_desk", "city_street", "anime_clash"],
-        "cta_word": "SAFE",
+        "default_worlds": ["stat_impact", "bank_vault", "timeline_compare", "spotlight_closeup", "phone_alert", "anime_clash"],
+        "cta_word": "SAFE OR TRAP",
     },
     "cinema_decode": {
         "bgm": "bgm_cinema.mp3",
@@ -106,8 +110,8 @@ BRAND_THEMES = {
         "tag": "CINEDECODE 2D",
         "cast_a": {"shirt": (109, 40, 217), "hair": (28, 25, 23), "skin": (241, 194, 125), "glasses": False},
         "cast_b": {"shirt": (15, 23, 42), "hair": (39, 39, 42), "skin": (229, 184, 135), "glasses": True},
-        "default_worlds": ["mystery_desk", "cozy_room", "news_studio", "anime_clash", "city_street", "phone_alert"],
-        "cta_word": "GENIUS",
+        "default_worlds": ["spotlight_closeup", "timeline_compare", "mystery_desk", "stat_impact", "mechanism_diagram", "anime_clash"],
+        "cta_word": "REAL OR GLITCH",
     },
     "engineering_cutaway": {
         "bgm": "bgm_engineering.mp3",
@@ -119,12 +123,13 @@ BRAND_THEMES = {
         "tag": "HOW THE WORLD WORKS",
         "cast_a": {"shirt": (2, 132, 199), "hair": (30, 41, 59), "skin": (243, 198, 159), "glasses": True},
         "cast_b": {"shirt": (249, 115, 22), "hair": (41, 37, 36), "skin": (229, 184, 135), "glasses": False},
-        "default_worlds": ["lab_machine", "world_map", "city_street", "news_studio", "anime_clash"],
-        "cta_word": "NEXT",
+        "default_worlds": ["mechanism_diagram", "stat_impact", "timeline_compare", "city_street", "spotlight_closeup", "world_map"],
+        "cta_word": "A OR B",
     },
 }
 
 _FONT_CACHE = {}
+INK = (15, 23, 42)
 
 
 def _find_font_path(bold: bool = True) -> str:
@@ -225,16 +230,16 @@ def _build_bgm_sfx(total_dur: float, starts: list, beats: list, style: str, voic
         win = int(0.11 * SR)
         v_env = np.convolve(v_pad, np.ones(win, dtype=np.float32) / win, mode="same")
         speech = np.clip((v_env - 0.015) / 0.055, 0.0, 1.0)
-        bed *= (0.40 - 0.20 * speech)
+        bed *= (0.38 - 0.20 * speech)
     else:
-        bed *= 0.22
+        bed *= 0.20
 
-    # Dramatic 0.28s BGM silence-drop right before the twist beat (~62% mark)
-    twist_idx = max(1, int(len(beats) * 0.62))
+    # Dramatic 0.28s BGM silence-drop right before the 60% twist re-hook beat
+    twist_idx = max(1, int(len(beats) * 0.60))
     if twist_idx < len(starts):
         drop_end = int(starts[twist_idx] * SR)
         drop_start = max(0, drop_end - int(0.28 * SR))
-        bed[drop_start:drop_end] *= 0.08
+        bed[drop_start:drop_end] *= 0.06
 
     sfx_cache = {}
     sfx_cycle = ("whoosh", "pop", "ding", "reveal", "boom", "chime")
@@ -261,11 +266,11 @@ def _build_bgm_sfx(total_dur: float, starts: list, beats: list, style: str, voic
         if idx == 0:
             add_sfx(0.02, get_sfx("boom" if style in ("interactive_thriller", "cinema_decode") else "pop"), 0.56)
         elif idx == twist_idx:
-            add_sfx(st, get_sfx("boom"), 0.58)
+            add_sfx(st, get_sfx("boom"), 0.60)
         else:
             if not sfx_name:
                 sfx_name = sfx_cycle[idx % len(sfx_cycle)]
-            add_sfx(st, get_sfx(sfx_name), 0.44)
+            add_sfx(st, get_sfx(sfx_name), 0.42)
 
     fi, fo = min(n, int(0.18 * SR)), min(n, int(0.75 * SR))
     if fi > 0:
@@ -282,34 +287,44 @@ def _build_bgm_sfx(total_dur: float, starts: list, beats: list, style: str, voic
 
 
 # ---------------------------------------------------------------------------
-# World & Mood Inference (Guarantees Zero Consecutive World Repeats!)
+# Smart Story-Matched World & CTA Extraction (Zero Random Unrelated Rooms!)
 # ---------------------------------------------------------------------------
 def _infer_world(beat: dict, idx: int, total: int, prev_world: str, theme: dict) -> str:
     if idx == total - 1:
         return "cta_comment"
     explicit = str(beat.get("scene_world") or "").strip().lower()
+    if explicit == "lab_machine":
+        explicit = "mechanism_diagram"
     if explicit in VALID_WORLDS and explicit != "cta_comment" and explicit != prev_world:
         return explicit
 
-    txt = f"{beat.get('narration', '')} {beat.get('callout', '')} {beat.get('image_prompt', '')}".lower()
-    rules = [
-        ("bank_vault", ("bank", "paisa", "rupee", "lakh", "crore", "emi", "loan", "vault", "salary", "tax", "money", "sip")),
-        ("phone_alert", ("phone", "upi", "qr", "otp", "sms", "call", "app", "scam", "alert", "notification", "message")),
-        ("mystery_desk", ("clue", "secret", "proof", "file", "hidden", "truth", "exposed", "twist", "detective", "mistake")),
-        ("anime_clash", ("vs", "battle", "trap", "fight", "shock", "clash", "danger", "never", "rule", "winner")),
-        ("night_forest", ("night", "forest", "tower", "dark", "horror", "ghost", "shadow", "midnight", "knock", "lift")),
-        ("campus_library", ("college", "library", "canteen", "chai", "exam", "professor", "hostel", "crush", "kabir", "meera")),
-        ("world_map", ("india", "world", "earth", "global", "country", "train", "flight", "cable", "ocean", "moon")),
-        ("lab_machine", ("dam", "tunnel", "bridge", "engine", "science", "machine", "brain", "math", "physics", "wing")),
-        ("news_studio", ("breaking", "report", "news", "media", "viral", "banned", "government", "law")),
-        ("city_street", ("street", "city", "traffic", "metro", "car", "shop", "market", "road", "building")),
-    ]
-    for w_name, kws in rules:
-        if w_name != prev_world and any(k in txt for k in kws):
-            return w_name
+    txt = f"{beat.get('narration', '')} {beat.get('callout', '')}".lower()
+    # Strict context-gated triggers (phone_alert / news_studio / bank_vault ONLY when truly relevant!)
+    if any(k in txt for k in ("upi", "qr", "otp", "sms", "phone", "call", "whatsapp", "notification")) and prev_world != "phone_alert":
+        return "phone_alert"
+    if any(k in txt for k in ("bank", "emi", "loan", "crore", "lakh", "salary", "sip", "vault", "rupee", "paisa")) and prev_world != "bank_vault":
+        return "bank_vault"
+    if any(k in txt for k in (" vs ", "versus", "compare", "1953", "1986", "before", "after", "trap", "instead", "nahi", "reverse")) and prev_world != "timeline_compare":
+        return "timeline_compare"
+    if re.search(r"\b\d+[\d,.]*\s*(%|ton|km|sec|min|x|lakh|crore|billion|million|year)\b", txt) and prev_world != "stat_impact":
+        return "stat_impact"
+    if any(k in txt for k in ("piston", "damper", "gear", "sphere", "tunnel", "bridge", "dam", "engine", "gravity", "physics", "gasket", "watch", "machine")) and prev_world != "mechanism_diagram":
+        return "mechanism_diagram"
+    if any(k in txt for k in ("clue", "secret", "proof", "file", "hidden", "exposed", "detective")) and prev_world != "mystery_desk":
+        return "mystery_desk"
+    if any(k in txt for k in ("night", "forest", "tower", "dark", "horror", "shadow", "midnight", "knock")) and prev_world != "night_forest":
+        return "night_forest"
+    if any(k in txt for k in ("college", "library", "canteen", "chai", "exam", "hostel", "kabir", "meera")) and prev_world != "campus_library":
+        return "campus_library"
+    if any(k in txt for k in ("skyscraper", "city", "traffic", "metro", "street", "building", "road", "earthquake")) and prev_world != "city_street":
+        return "city_street"
+    if any(k in txt for k in ("india", "world", "earth", "global", "ocean", "cable", "moon")) and prev_world != "world_map":
+        return "world_map"
+    if any(k in txt for k in ("breaking", "banned", "government", "law", "media")) and prev_world != "news_studio":
+        return "news_studio"
 
-    pool = [w for w in theme.get("default_worlds", list(VALID_WORLDS[:-1])) if w != prev_world and w != "cta_comment"]
-    return pool[idx % len(pool)] if pool else "cozy_room"
+    pool = [w for w in theme.get("default_worlds", ["stat_impact", "spotlight_closeup", "timeline_compare", "mechanism_diagram", "anime_clash"]) if w != prev_world and w != "cta_comment"]
+    return pool[idx % len(pool)] if pool else "spotlight_closeup"
 
 
 def _infer_mood(beat: dict, idx: int, total: int) -> str:
@@ -318,26 +333,39 @@ def _infer_mood(beat: dict, idx: int, total: int) -> str:
         return explicit
     if explicit == "scared":
         return "shocked"
-    if idx == 0 or idx == max(1, int(total * 0.62)):
+    if idx == 0 or idx == max(1, int(total * 0.60)):
         return "shocked"
     if idx == total - 1:
         return "happy"
     return ("thinking", "neutral", "angry", "happy")[idx % 4]
 
 
-def _clean_title(raw: str, fallback: str) -> str:
-    s = re.sub(r"\s+", " ", str(raw or "")).strip()
-    if not s:
-        return fallback
-    return s[:42] + ("..." if len(s) > 42 else "")
+def _extract_cta_keyword(plan: dict, beats: list, theme: dict) -> str:
+    # 1. Explicit option_a / option_b on plan or last 2 beats
+    last_b = beats[-1] if beats else {}
+    prev_b = beats[-2] if len(beats) >= 2 else {}
+    opt_a = str(last_b.get("choice_a") or prev_b.get("choice_a") or plan.get("option_a") or "").strip()
+    opt_b = str(last_b.get("choice_b") or prev_b.get("choice_b") or plan.get("option_b") or "").strip()
+    if opt_a and opt_b:
+        return f"{opt_a[:9]} OR {opt_b[:9]}".upper()
+
+    # 2. Extract natural "X or Y?" / "X ya Y?" from final beat narration
+    last_txt = str(last_b.get("narration") or "")
+    m = re.search(r"([A-Za-z0-9]{2,12})\s+(?:or|ya)\s+([A-Za-z0-9]{2,12})\??", last_txt, flags=re.I)
+    if m:
+        return f"{m.group(1)} OR {m.group(2)}".upper()
+
+    # 3. Extract explicit "comment WORD" trigger
+    m2 = re.search(r"comment\s+(?:karo\s+)?['\"]?([A-Za-z0-9]{2,12})['\"]?", last_txt, flags=re.I)
+    if m2 and m2.group(1).lower() not in ("mein", "me", "below", "karo", "karke", "your"):
+        return m2.group(1).upper()
+
+    return theme.get("cta_word", "COMMENT")
 
 
 # ---------------------------------------------------------------------------
-# Pure-Python 2D Cartoon Drawing Engine (Crisp Bold-Ink Vector Aesthetics)
+# Pure-Python 2D Cartoon Drawing Engine (Auto-Fit Text + Dynamic Framing)
 # ---------------------------------------------------------------------------
-INK = (15, 23, 42)
-
-
 def _draw_centered_text(d: ImageDraw.ImageDraw, cx: float, cy: float, text: str, font, fill, stroke_w: int = 0, stroke_fill=INK):
     if not text:
         return
@@ -346,14 +374,35 @@ def _draw_centered_text(d: ImageDraw.ImageDraw, cx: float, cy: float, text: str,
     d.text((cx - tw / 2, cy - th / 2 - bb[1] / 2), text, font=font, fill=fill, stroke_width=stroke_w, stroke_fill=stroke_fill)
 
 
-def _draw_callout_pill(d: ImageDraw.ImageDraw, cx: float, cy: float, text: str, accent: tuple, max_w: int = 720):
+def _draw_fitted_title(d: ImageDraw.ImageDraw, title: str):
+    """Auto-fits title to 960px max width (shrinks or cleanly 2-line wraps — ZERO edge clipping!)."""
+    s = re.sub(r"\s+", " ", str(title or "")).strip()[:60]
+    if not s:
+        return
+    for sz in (42, 38, 34):
+        f = _font(sz, True)
+        bb = d.textbbox((0, 0), s, font=f)
+        if (bb[2] - bb[0]) <= 950:
+            _draw_centered_text(d, W / 2, 184, s, f, (255, 255, 255))
+            return
+    # Clean 2-line wrap
+    words = s.split()
+    mid = max(1, len(words) // 2)
+    l1 = " ".join(words[:mid])
+    l2 = " ".join(words[mid:])
+    f = _font(35, True)
+    _draw_centered_text(d, W / 2, 166, l1, f, (255, 255, 255))
+    _draw_centered_text(d, W / 2, 208, l2, f, (255, 255, 255))
+
+
+def _draw_callout_pill(d: ImageDraw.ImageDraw, cx: float, cy: float, text: str, accent: tuple, max_w: int = 760):
     if not text:
         return
-    t = text.upper()[:28]
+    t = text.upper()[:26]
     f = _font(32, True)
     bb = d.textbbox((0, 0), t, font=f)
-    pw = min(max_w, max(300, (bb[2] - bb[0]) + 72))
-    ph = 66
+    pw = min(max_w, max(280, (bb[2] - bb[0]) + 72))
+    ph = 64
     x1, y1, x2, y2 = cx - pw / 2, cy - ph / 2, cx + pw / 2, cy + ph / 2
     d.rounded_rectangle([x1 + 4, y1 + 6, x2 + 4, y2 + 6], radius=20, fill=(0, 0, 0))
     d.rounded_rectangle([x1, y1, x2, y2], radius=20, fill=(15, 23, 42), outline=accent, width=4)
@@ -371,7 +420,6 @@ def _draw_character(
     blink: bool,
     gesture: float,
 ):
-    """Crisp bold-ink 2D cartoon character with real WAV RMS lip-sync, blinking, 5 moods & arms."""
     s = scale
     shirt = cast["shirt"]
     hair = cast["hair"]
@@ -379,22 +427,13 @@ def _draw_character(
     glasses = bool(cast.get("glasses", False))
     long_hair = bool(cast.get("long_hair", False))
 
-    # Ground shadow
     d.ellipse([cx - 58 * s, cy + 78 * s, cx + 58 * s, cy + 104 * s], fill=(0, 0, 0))
-
-    # Legs / shoes
     d.rounded_rectangle([cx - 28 * s, cy + 56 * s, cx - 6 * s, cy + 92 * s], radius=int(8 * s), fill=(30, 41, 59), outline=INK, width=max(2, int(3.5 * s)))
     d.rounded_rectangle([cx + 6 * s, cy + 56 * s, cx + 28 * s, cy + 92 * s], radius=int(8 * s), fill=(30, 41, 59), outline=INK, width=max(2, int(3.5 * s)))
 
-    # Torso (rounded hoodie/shirt)
-    d.rounded_rectangle(
-        [cx - 46 * s, cy - 8 * s, cx + 46 * s, cy + 68 * s],
-        radius=int(24 * s), fill=shirt, outline=INK, width=max(3, int(4 * s)),
-    )
-    # Hoodie zipper/collar accent
+    d.rounded_rectangle([cx - 46 * s, cy - 8 * s, cx + 46 * s, cy + 68 * s], radius=int(24 * s), fill=shirt, outline=INK, width=max(3, int(4 * s)))
     d.line([(cx, cy + 2 * s), (cx, cy + 62 * s)], fill=INK, width=max(2, int(2.5 * s)))
 
-    # Animated gesturing arms
     l_dy = math.sin(gesture) * 14 * s
     r_dy = math.cos(gesture * 1.15) * 14 * s
     d.line([(cx - 42 * s, cy + 14 * s), (cx - 64 * s, cy + 44 * s + l_dy)], fill=INK, width=max(6, int(13 * s)))
@@ -405,19 +444,14 @@ def _draw_character(
     d.line([(cx + 42 * s, cy + 14 * s), (cx + 64 * s, cy + 44 * s + r_dy)], fill=shirt, width=max(3, int(7 * s)))
     d.ellipse([cx + 54 * s, cy + 36 * s + r_dy, cx + 72 * s, cy + 54 * s + r_dy], fill=skin, outline=INK, width=max(2, int(3 * s)))
 
-    # Long hair back layer (if female character)
     hy = cy - 58 * s
     if long_hair:
         d.rounded_rectangle([cx - 56 * s, hy - 34 * s, cx + 56 * s, hy + 68 * s], radius=int(30 * s), fill=hair, outline=INK, width=max(3, int(4 * s)))
 
-    # Head
     hr = 48 * s
     d.ellipse([cx - hr, hy - hr, cx + hr, hy + hr], fill=skin, outline=INK, width=max(3, int(4 * s)))
-
-    # Hair cap
     d.chord([cx - hr - 2 * s, hy - hr - 4 * s, cx + hr + 2 * s, hy + hr * 0.45], start=185, end=355, fill=hair, outline=INK, width=max(3, int(4 * s)))
 
-    # Eyes + Eyebrows
     ex_l, ex_r, ey = cx - 17 * s, cx + 17 * s, hy - 2 * s
     if blink:
         d.line([(ex_l - 8 * s, ey), (ex_l + 8 * s, ey)], fill=INK, width=max(3, int(3.5 * s)))
@@ -431,7 +465,6 @@ def _draw_character(
         d.ellipse([ex_l - pr + px_off, ey - pr, ex_l + pr + px_off, ey + pr], fill=INK)
         d.ellipse([ex_r - pr + px_off, ey - pr, ex_r + pr + px_off, ey + pr], fill=INK)
 
-    # Eyebrows by mood
     by = ey - 14 * s
     if mood == "angry":
         d.line([(ex_l - 9 * s, by - 4 * s), (ex_l + 9 * s, by + 4 * s)], fill=INK, width=max(3, int(4 * s)))
@@ -443,20 +476,17 @@ def _draw_character(
         d.line([(ex_l - 8 * s, by), (ex_l + 8 * s, by)], fill=INK, width=max(2, int(3 * s)))
         d.line([(ex_r - 8 * s, by), (ex_r + 8 * s, by)], fill=INK, width=max(2, int(3 * s)))
 
-    # Glasses
     if glasses:
         gr = 14 * s
         d.ellipse([ex_l - gr, ey - gr, ex_l + gr, ey + gr], outline=INK, width=max(2, int(3.2 * s)))
         d.ellipse([ex_r - gr, ey - gr, ex_r + gr, ey + gr], outline=INK, width=max(2, int(3.2 * s)))
         d.line([(ex_l + gr, ey), (ex_r - gr, ey)], fill=INK, width=max(2, int(3 * s)))
 
-    # Lip-Sync Mouth driven by real WAV RMS!
     my = hy + 20 * s
     if mouth_open > 0.12:
         mh = (5.0 + 13.0 * min(1.0, mouth_open)) * s
         mw = (11.0 + 5.0 * min(1.0, mouth_open)) * s
         d.ellipse([cx - mw, my - mh * 0.45, cx + mw, my + mh * 0.65], fill=(153, 27, 27), outline=INK, width=max(2, int(3 * s)))
-        # Tongue highlight
         d.chord([cx - mw * 0.65, my + mh * 0.05, cx + mw * 0.65, my + mh * 0.65], 0, 180, fill=(244, 63, 94))
     elif mood == "happy":
         d.arc([cx - 14 * s, my - 8 * s, cx + 14 * s, my + 12 * s], 10, 170, fill=INK, width=max(3, int(3.5 * s)))
@@ -475,7 +505,6 @@ def _render_stage(
     rms: float,
     cta_word: str,
 ) -> Image.Image:
-    """Draws the 1000x1020 animated 2D cartoon world stage."""
     SW, SH = 1000, 1020
     img = Image.new("RGB", (SW, SH), (16, 22, 36))
     d = ImageDraw.Draw(img)
@@ -484,7 +513,7 @@ def _render_stage(
     cA = theme["cast_a"]
     cB = theme["cast_b"]
     mood = beat["mood"]
-    callout = beat["callout"]
+    callout = beat["callout"] or theme["tag"]
     spk = beat["speaker"]
 
     bob = math.sin(lt * 5.2) * 8.0
@@ -494,84 +523,152 @@ def _render_stage(
     gest_a = lt * (8.0 if mouth_a > 0.15 else 2.2)
     gest_b = lt * (8.0 if mouth_b > 0.15 else 2.0)
 
-    if world == "phone_alert":
+    if world == "stat_impact":
+        # Big Impact Number / Key Fact Reveal + Corner Reactor (NO center blocking!)
+        d.rectangle([0, 0, SW, SH], fill=(12, 18, 30))
+        for r in (190, 290, 390):
+            d.ellipse([440 - r, 430 - r, 440 + r, 430 + r], outline=(24, 38, 58), width=3)
+        # Animated arc gauge
+        sweep = int(min(300, 40 + (lt / max(0.3, dur)) * 280))
+        d.arc([180, 170, 700, 690], start=-90, end=-90 + sweep, fill=accent, width=18)
+        # Big hero stat text
+        big_txt = callout.upper()[:16]
+        fsz = 78 if len(big_txt) <= 9 else (60 if len(big_txt) <= 13 else 48)
+        _draw_centered_text(d, 440, 415, big_txt, _font(fsz, True), (250, 204, 21), stroke_w=4)
+        # Sub-bar visual
+        bar_w = int(min(620, 120 + (lt / max(0.3, dur)) * 500))
+        d.rounded_rectangle([110, 770, 730, 815], radius=22, fill=(24, 35, 54))
+        d.rounded_rectangle([110, 770, 110 + bar_w, 815], radius=22, fill=accent)
+        # Character tucked in bottom-right corner reacting!
+        _draw_character(d, 825, 795 + bob * 0.6, 1.45, cA, mood, mouth_a, blink, gest_a)
+
+    elif world == "timeline_compare":
+        # FULL-STAGE Visual Comparison / Before vs After (0 characters — pure clarity!)
+        d.rectangle([0, 0, SW, SH], fill=(14, 18, 28))
+        _draw_callout_pill(d, 500, 120, callout, accent)
+        # Left card (Old / Myth / Trap)
+        d.rounded_rectangle([65, 230, 465, 860], radius=30, fill=(45, 20, 28), outline=(239, 68, 68), width=6)
+        _draw_centered_text(d, 265, 315, "MYTH / RISK", _font(30, True), (252, 165, 165))
+        h1 = int(min(320, 80 + (lt / max(0.3, dur)) * 240))
+        d.rounded_rectangle([185, 750 - h1, 345, 750], radius=16, fill=(239, 68, 68))
+        _draw_centered_text(d, 265, 795, "X", _font(48, True), (252, 165, 165))
+        # Animated center arrow
+        ax = 485 + int(math.sin(lt * 6.0) * 8)
+        d.polygon([(ax, 500), (ax + 48, 545), (ax, 590)], fill=(250, 204, 21))
+        # Right card (Truth / Reality / Solution)
+        d.rounded_rectangle([535, 230, 935, 860], radius=30, fill=(14, 42, 36), outline=accent, width=6)
+        _draw_centered_text(d, 735, 315, "REALITY", _font(30, True), accent_soft)
+        h2 = int(min(380, 120 + (lt / max(0.3, dur)) * 260))
+        d.rounded_rectangle([655, 750 - h2, 815, 750], radius=16, fill=accent)
+        _draw_centered_text(d, 735, 795, "OK", _font(42, True), accent_soft)
+
+    elif world == "mechanism_diagram":
+        # FULL-STAGE Animated Physics / Engineering Cutaway (0 characters — pure diagram!)
+        d.rectangle([0, 0, SW, SH], fill=(10, 24, 42))
+        for gx in range(80, SW, 80):
+            d.line([(gx, 0), (gx, SH)], fill=(18, 46, 78), width=2)
+        for gy in range(80, SH, 80):
+            d.line([(0, gy), (SW, gy)], fill=(18, 46, 78), width=2)
+        _draw_callout_pill(d, 500, 118, callout, accent)
+        # Animated swaying counter-weight pendulum + interlocking gears!
+        sway_a = math.sin(lt * 3.8) * 0.42
+        px, py = 500, 240
+        bx = px + math.sin(sway_a) * 320
+        by = py + math.cos(sway_a) * 320
+        d.line([(px, py), (bx, by)], fill=(148, 163, 184), width=12)
+        d.ellipse([px - 22, py - 22, px + 22, py + 22], fill=accent_soft, outline=INK, width=4)
+        # Golden counter-mass sphere
+        d.ellipse([bx - 88, by - 88, bx + 88, by + 88], fill=(250, 204, 21), outline=INK, width=6)
+        d.ellipse([bx - 56, by - 56, bx - 18, by - 18], fill=(254, 240, 138))
+        # Side interlocking gears
+        for gcx, gcy, gr, spd in ((210, 740, 105, 2.0), (790, 740, 105, -2.0)):
+            d.ellipse([gcx - gr, gcy - gr, gcx + gr, gcy + gr], fill=(15, 38, 66), outline=accent, width=9)
+            for k in range(8):
+                a = lt * spd + k * (math.pi / 4)
+                tx, ty = gcx + math.cos(a) * (gr + 10), gcy + math.sin(a) * (gr + 10)
+                d.ellipse([tx - 15, ty - 15, tx + 15, ty + 15], fill=accent)
+            d.ellipse([gcx - 30, gcy - 30, gcx + 30, gcy + 30], fill=(10, 24, 42), outline=accent_soft, width=4)
+        # Hydraulic base bar
+        d.rounded_rectangle([320, 815, 680, 885], radius=20, fill=(24, 52, 84), outline=accent, width=4)
+        _draw_centered_text(d, 500, 850, "COUNTER FORCE ACTIVE", _font(26, True), accent_soft)
+
+    elif world == "spotlight_closeup":
+        # DRAMATIC ZOOMED CLOSE-UP REACTION WITH ANIME SPEED LINES!
+        d.rectangle([0, 0, SW, SH], fill=(22, 16, 36))
+        # Radial speed lines
+        for k in range(24):
+            a = (k / 24.0) * 2 * math.pi + lt * 0.6
+            x1, y1 = 500 + math.cos(a) * 260, 560 + math.sin(a) * 260
+            x2, y2 = 500 + math.cos(a) * 720, 560 + math.sin(a) * 720
+            d.line([(x1, y1), (x2, y2)], fill=accent if k % 2 == 0 else (45, 36, 72), width=5)
+        d.ellipse([180, 240, 820, 880], fill=(30, 24, 48))
+        _draw_callout_pill(d, 500, 125, callout, (250, 204, 21))
+        # Big close-up expressive character!
+        _draw_character(d, 500, 740 + bob * 1.1, 2.75, cA if spk != "speaker_b" else cB, mood, rms, blink, lt * 9.0)
+
+    elif world == "phone_alert":
         d.rectangle([0, 0, SW, SH], fill=(15, 23, 42))
         d.ellipse([480, 120, 960, 600], fill=(24, 38, 66))
-        # Smartphone frame
         px1, py1, px2, py2 = 430, 110, 890, 910
         d.rounded_rectangle([px1, py1, px2, py2], radius=54, fill=(30, 41, 59), outline=(148, 163, 184), width=8)
         d.rounded_rectangle([px1 + 22, py1 + 26, px2 - 22, py2 - 26], radius=38, fill=(15, 23, 42))
         _draw_centered_text(d, 660, 245, "09:41", _font(74, True), (255, 255, 255))
-        # Pulsing alert box
         pulse = int(abs(math.sin(lt * 7.0)) * 4)
         d.rounded_rectangle([475 - pulse, 340 - pulse, 845 + pulse, 525 + pulse], radius=26, fill=(127, 29, 29), outline=(239, 68, 68), width=5)
         d.ellipse([505, 372, 535, 402], fill=(239, 68, 68))
         d.text((550, 372), "LIVE ALERT", font=_font(24, True), fill=(254, 202, 202))
-        _draw_centered_text(d, 660, 455, (callout or "URGENT MESSAGE")[:20], _font(32, True), (255, 255, 255))
-        # Green action pill
+        _draw_centered_text(d, 660, 455, callout[:20], _font(32, True), (255, 255, 255))
         d.rounded_rectangle([490, 575, 830, 665], radius=24, fill=accent)
-        _draw_centered_text(d, 660, 620, "TAP TO VERIFY", _font(28, True), (15, 23, 42))
-        _draw_character(d, 235, 725 + bob, 1.85, cA, mood, mouth_a, blink, gest_a)
+        _draw_centered_text(d, 660, 620, "CHECK NOW", _font(28, True), (15, 23, 42))
+        _draw_character(d, 235, 725 + bob, 1.80, cA, mood, mouth_a, blink, gest_a)
 
     elif world == "cozy_room":
         d.rectangle([0, 0, SW, 720], fill=(201, 155, 108))
         d.rectangle([0, 720, SW, SH], fill=(138, 90, 43))
         d.line([(0, 720), (SW, 720)], fill=INK, width=5)
-        # Sunset window
         d.rounded_rectangle([70, 120, 410, 390], radius=14, fill=(234, 88, 12), outline=INK, width=6)
         d.ellipse([190, 210, 290, 310], fill=(254, 240, 138))
         d.line([(240, 120), (240, 390)], fill=INK, width=6)
         d.line([(70, 255), (410, 255)], fill=INK, width=6)
-        # Floor lamp
         d.line([(145, 510), (145, 725)], fill=INK, width=8)
         d.polygon([(95, 515), (195, 515), (175, 435), (115, 435)], fill=(253, 224, 71), outline=INK)
-        # Sofa + Door
         d.rounded_rectangle([410, 580, 610, 725], radius=18, fill=(226, 207, 181), outline=INK, width=5)
         d.rounded_rectangle([770, 280, 960, 725], radius=10, fill=(120, 79, 52), outline=INK, width=5)
-        _draw_callout_pill(d, 500, 165, callout or theme["tag"], accent)
+        _draw_callout_pill(d, 500, 165, callout, accent)
         _draw_character(d, 300, 685 + bob, 1.78, cA, mood, mouth_a, blink, gest_a)
         _draw_character(d, 715, 695 - bob * 0.7, 1.72, cB, "neutral" if spk != "speaker_b" else mood, mouth_b, blink, gest_b)
 
     elif world == "bank_vault":
         d.rectangle([0, 0, SW, 730], fill=(7, 46, 36))
         d.rectangle([0, 730, SW, SH], fill=(4, 28, 22))
-        # Vault circular door
         vcx, vcy, vr = 500, 435, 245
         d.ellipse([vcx - vr, vcy - vr, vcx + vr, vcy + vr], fill=(14, 78, 61), outline=accent, width=12)
-        d.ellipse([vcx - vr + 42, vcy - vr + 42, vcx + vr - 42, vcy + vr - 42], outline=accent_soft, width=4)
-        # Rotating handle spokes
         ang = lt * 1.6
         for k in range(4):
             a = ang + k * (math.pi / 2)
             d.line([(vcx, vcy), (vcx + math.cos(a) * 135, vcy + math.sin(a) * 135)], fill=accent_soft, width=14)
         d.ellipse([vcx - 36, vcy - 36, vcx + 36, vcy + 36], fill=accent, outline=INK, width=5)
-        # Floating animated coins
         for cx_c, phase in ((165, 0.0), (835, 1.8)):
             cy_c = 280 + math.sin(lt * 4.0 + phase) * 26
             d.ellipse([cx_c - 48, cy_c - 48, cx_c + 48, cy_c + 48], fill=(250, 204, 21), outline=INK, width=5)
             _draw_centered_text(d, cx_c, cy_c, "Rs", _font(36, True), INK)
-        _draw_callout_pill(d, 500, 115, callout or "MONEY VAULT", accent)
-        _draw_character(d, 500, 745 + bob, 1.85, cA, mood, mouth_a, blink, gest_a)
+        _draw_callout_pill(d, 500, 115, callout, accent)
+        _draw_character(d, 230, 755 + bob, 1.65, cA, mood, mouth_a, blink, gest_a)
 
     elif world == "mystery_desk":
         d.rectangle([0, 0, SW, SH], fill=(38, 28, 22))
-        # Open case file folder
         d.rounded_rectangle([75, 190, 925, 845], radius=24, fill=(231, 211, 179), outline=INK, width=6)
         d.line([(500, 190), (500, 845)], fill=(180, 154, 118), width=5)
-        # Left mugshot card
         d.rectangle([125, 250, 455, 645], fill=(255, 255, 255), outline=INK, width=5)
         d.rectangle([148, 275, 432, 555], fill=(203, 213, 225), outline=INK, width=3)
         _draw_character(d, 290, 445, 1.15, cA, mood, mouth_a, blink, gest_a)
-        _draw_centered_text(d, 290, 598, "FILE #04", _font(30, True), INK)
-        # Right clue notes
-        d.text((545, 260), "CLASSIFIED CLUE", font=_font(26, True), fill=(185, 28, 28))
-        d.text((545, 320), (callout or "HIDDEN TRUTH")[:18], font=_font(36, True), fill=INK)
+        _draw_centered_text(d, 290, 598, "KEY CLUE", _font(30, True), INK)
+        d.text((545, 260), "EVIDENCE", font=_font(26, True), fill=(185, 28, 28))
+        d.text((545, 320), callout[:18].upper(), font=_font(34, True), fill=INK)
         for ly in (395, 445, 495):
             d.rounded_rectangle([545, ly, 865, ly + 18], radius=9, fill=(180, 154, 118))
-        # Red EXPOSED stamp
         d.rounded_rectangle([545, 575, 845, 665], radius=14, outline=(220, 38, 38), width=6)
-        _draw_centered_text(d, 695, 620, "EXPOSED!", _font(40, True), (220, 38, 38))
-        # Sweeping magnifying glass
+        _draw_centered_text(d, 695, 620, "PROVEN!", _font(40, True), (220, 38, 38))
         mx = 655 + math.sin(lt * 3.0) * 65
         my = 555 + math.cos(lt * 2.4) * 38
         d.line([(mx + 62, my + 62), (mx + 145, my + 145)], fill=INK, width=20)
@@ -579,129 +676,96 @@ def _render_stage(
         d.ellipse([mx - 78, my - 78, mx + 78, my + 78], outline=(56, 189, 248), width=4)
 
     elif world == "anime_clash":
-        # Split battle background
         d.polygon([(0, 0), (540, 0), (460, SH), (0, SH)], fill=(109, 40, 217))
         d.polygon([(540, 0), (SW, 0), (SW, SH), (460, SH)], fill=(190, 18, 60))
-        # Lightning bolt divider
         bolt = [(540, 0), (475, 330), (565, 360), (455, 690), (535, 720), (460, SH)]
         d.line(bolt, fill=(250, 204, 21), width=16)
-        # VS badge
         pulse = int(math.sin(lt * 9.0) * 6)
         d.ellipse([415 - pulse, 425 - pulse, 585 + pulse, 595 + pulse], fill=(15, 23, 42), outline=(250, 204, 21), width=10)
         _draw_centered_text(d, 500, 510, "VS", _font(64, True), (250, 204, 21))
-        _draw_callout_pill(d, 500, 120, callout or "BIGGEST CLASH", (250, 204, 21))
+        _draw_callout_pill(d, 500, 120, callout, (250, 204, 21))
         _draw_character(d, 250, 690 + bob, 1.85, cA, mood, mouth_a, blink, gest_a)
         _draw_character(d, 750, 690 - bob, 1.85, cB, "angry", mouth_b, blink, gest_b)
 
     elif world == "city_street":
         d.rectangle([0, 0, SW, 700], fill=(30, 41, 72))
         d.rectangle([0, 700, SW, SH], fill=(30, 41, 59))
-        # Moving clouds
         cx_cl = int((lt * 55) % 1150) - 120
         d.rounded_rectangle([cx_cl, 110, cx_cl + 210, 165], radius=28, fill=(51, 65, 99))
-        # Skyline buildings
         for bx, bw, bh in ((40, 175, 420), (245, 210, 500), (490, 190, 390), (710, 240, 470)):
             d.rectangle([bx, 700 - bh, bx + bw, 700], fill=(15, 23, 42), outline=INK, width=4)
             for wy in range(700 - bh + 35, 670, 55):
                 for wx in range(bx + 26, bx + bw - 35, 48):
                     d.rectangle([wx, wy, wx + 24, wy + 30], fill=(250, 204, 21) if (wx + wy) % 3 != 0 else (51, 65, 85))
-        # Road dashed lines
         for rx in range(40, 980, 150):
             dx = (rx - int(lt * 120)) % 1050 - 50
             d.rounded_rectangle([dx, 845, dx + 85, 865], radius=8, fill=(250, 204, 21))
-        _draw_callout_pill(d, 500, 130, callout or theme["tag"], accent)
-        _draw_character(d, 500, 735 + bob, 1.85, cA, mood, mouth_a, blink, gest_a)
+        _draw_callout_pill(d, 500, 130, callout, accent)
+        _draw_character(d, 740, 735 + bob, 1.65, cA, mood, mouth_a, blink, gest_a)
 
     elif world == "night_forest":
         d.rectangle([0, 0, SW, SH], fill=(8, 13, 24))
         d.ellipse([720, 95, 870, 245], fill=(226, 232, 240))
-        # Pine trees silhouette
         for tx in (90, 230, 380, 620, 780, 920):
             d.polygon([(tx, 340), (tx - 95, 760), (tx + 95, 760)], fill=(15, 32, 39), outline=INK)
         d.rectangle([0, 740, SW, SH], fill=(12, 22, 30))
-        # Sweeping flashlight beam
         sway = math.sin(lt * 2.5) * 180
         d.polygon([(500, 420), (260 + sway, 950), (740 + sway, 950)], fill=(45, 55, 38))
-        _draw_callout_pill(d, 500, 130, callout or "NIGHT SHIFT", (239, 68, 68))
-        _draw_character(d, 500, 745 + bob, 1.85, cA, mood, mouth_a, blink, gest_a)
+        _draw_callout_pill(d, 500, 130, callout, (239, 68, 68))
+        _draw_character(d, 310, 745 + bob, 1.75, cA, mood, mouth_a, blink, gest_a)
 
     elif world == "campus_library":
         d.rectangle([0, 0, SW, 730], fill=(66, 38, 28))
         d.rectangle([0, 730, SW, SH], fill=(92, 56, 38))
-        # Bookshelves
         for sy in (220, 360, 500):
             d.rectangle([60, sy, 940, sy + 20], fill=(45, 24, 18))
             colors = [(244, 63, 94), (59, 130, 246), (245, 158, 11), (16, 185, 129), (168, 85, 247)]
             for idx_b, bx in enumerate(range(85, 890, 48)):
                 bh_b = 75 + (idx_b % 3) * 14
                 d.rectangle([bx, sy - bh_b, bx + 36, sy], fill=colors[idx_b % len(colors)], outline=INK, width=2)
-        _draw_callout_pill(d, 500, 125, callout or "CAMPUS STORY", accent)
+        _draw_callout_pill(d, 500, 125, callout, accent)
         _draw_character(d, 315, 705 + bob, 1.78, cA, mood, mouth_a, blink, gest_a)
         _draw_character(d, 695, 705 - bob * 0.7, 1.75, cB, "happy" if spk != "speaker_b" else mood, mouth_b, blink, gest_b)
 
     elif world == "world_map":
         d.rectangle([0, 0, SW, SH], fill=(8, 20, 38))
-        # Grid lines
         for gx in range(100, SW, 100):
             d.line([(gx, 0), (gx, SH)], fill=(18, 42, 74), width=2)
         for gy in range(100, SH, 100):
             d.line([(0, gy), (SW, gy)], fill=(18, 42, 74), width=2)
-        # Radar rings
         for r in (140, 240, 340):
-            d.ellipse([500 - r, 460 - r, 500 + r, 460 + r], outline=accent, width=3)
-        # Sweeping radar arm
+            d.ellipse([500 - r, 500 - r, 500 + r, 500 + r], outline=accent, width=3)
         ra = lt * 2.2
-        d.line([(500, 460), (500 + math.cos(ra) * 340, 460 + math.sin(ra) * 340)], fill=accent_soft, width=6)
-        # Pulsing hotspot pins
+        d.line([(500, 500), (500 + math.cos(ra) * 340, 500 + math.sin(ra) * 340)], fill=accent_soft, width=6)
         pr = 14 + int(abs(math.sin(lt * 6)) * 10)
-        for hx, hy in ((330, 380), (680, 410), (520, 560)):
+        for hx, hy in ((330, 420), (680, 450), (520, 600)):
             d.ellipse([hx - pr, hy - pr, hx + pr, hy + pr], outline=(250, 204, 21), width=4)
             d.ellipse([hx - 10, hy - 10, hx + 10, hy + 10], fill=(239, 68, 68))
-        _draw_callout_pill(d, 500, 125, callout or "GLOBAL MAP", accent)
-        _draw_character(d, 500, 755 + bob, 1.80, cA, mood, mouth_a, blink, gest_a)
-
-    elif world == "lab_machine":
-        d.rectangle([0, 0, SW, SH], fill=(10, 24, 42))
-        for gx in range(80, SW, 80):
-            d.line([(gx, 0), (gx, SH)], fill=(18, 46, 78), width=2)
-        for gy in range(80, SH, 80):
-            d.line([(0, gy), (SW, gy)], fill=(18, 46, 78), width=2)
-        # Rotating engineering gears
-        for gcx, gcy, gr, spd in ((310, 420, 125, 1.8), (585, 495, 155, -1.4)):
-            d.ellipse([gcx - gr, gcy - gr, gcx + gr, gcy + gr], fill=(15, 38, 66), outline=accent, width=10)
-            for k in range(8):
-                a = lt * spd + k * (math.pi / 4)
-                tx = gcx + math.cos(a) * (gr + 12)
-                ty = gcy + math.sin(a) * (gr + 12)
-                d.ellipse([tx - 18, ty - 18, tx + 18, ty + 18], fill=accent)
-            d.ellipse([gcx - 36, gcy - 36, gcx + 36, gcy + 36], fill=(10, 24, 42), outline=accent_soft, width=5)
-        _draw_callout_pill(d, 500, 125, callout or "HOW IT WORKS", accent)
-        _draw_character(d, 500, 755 + bob, 1.80, cA, mood, mouth_a, blink, gest_a)
+        _draw_callout_pill(d, 500, 125, callout, accent)
 
     elif world == "news_studio":
         d.rectangle([0, 0, SW, SH], fill=(15, 23, 42))
         d.rounded_rectangle([80, 110, 920, 188], radius=18, fill=(220, 38, 38))
-        _draw_centered_text(d, 500, 149, "LIVE  |  BREAKING REPORT", _font(34, True), (255, 255, 255))
-        _draw_centered_text(d, 500, 300, (callout or "SHOCKING TRUTH")[:22].upper(), _font(52, True), (250, 204, 21))
+        _draw_centered_text(d, 500, 149, "LIVE  |  SPECIAL REPORT", _font(34, True), (255, 255, 255))
+        _draw_centered_text(d, 500, 300, callout[:22].upper(), _font(50, True), (250, 204, 21))
         _draw_character(d, 500, 735 + bob, 1.85, cA, mood, mouth_a, blink, gest_a)
         d.rounded_rectangle([110, 790, 890, 935], radius=24, fill=(30, 41, 59), outline=accent, width=6)
         _draw_centered_text(d, 500, 862, theme["tag"], _font(38, True), (255, 255, 255))
 
     else:
-        # cta_comment (1754.mp4 live typing comment CTA!)
+        # cta_comment — dynamically types the EXACT script choice!
         d.rectangle([0, 0, SW, SH], fill=(18, 16, 29))
         d.ellipse([180, 40, 820, 680], fill=(28, 36, 46))
         _draw_character(d, 500, 395 + bob, 1.65, cA, "happy", mouth_a, blink, gest_a)
         _draw_centered_text(d, 500, 565, "COMMENT BELOW", _font(36, True), (203, 213, 225))
-        _draw_centered_text(d, 500, 650, cta_word[:20], _font(66, True), (250, 204, 21))
-        # Live typing input pill
-        kw = cta_word[:16]
-        typed_len = min(len(kw), int(max(0.0, lt - 0.25) / 0.14))
+        _draw_centered_text(d, 500, 650, cta_word[:22], _font(58 if len(cta_word) <= 15 else 46, True), (250, 204, 21))
+        kw = cta_word[:20]
+        typed_len = min(len(kw), int(max(0.0, lt - 0.20) / 0.11))
         typed = kw[:typed_len] + ("|" if typed_len < len(kw) else "")
-        d.rounded_rectangle([110, 715, 890, 818], radius=50, fill=(15, 23, 42), outline=accent, width=5)
-        d.text((160, 745), typed, font=_font(42, True), fill=(255, 255, 255))
-        d.ellipse([795, 728, 871, 804], fill=accent)
-        _draw_centered_text(d, 833, 766, ">", _font(44, True), (15, 23, 42))
+        d.rounded_rectangle([90, 715, 910, 818], radius=50, fill=(15, 23, 42), outline=accent, width=5)
+        d.text((140, 745), typed, font=_font(38, True), fill=(255, 255, 255))
+        d.ellipse([815, 728, 891, 804], fill=accent)
+        _draw_centered_text(d, 853, 766, ">", _font(44, True), (15, 23, 42))
         if typed_len >= len(kw):
             d.rounded_rectangle([265, 855, 735, 930], radius=36, fill=(16, 185, 129))
             _draw_centered_text(d, 500, 892, "VOTE RECORDED", _font(32, True), (2, 44, 34))
@@ -714,7 +778,6 @@ def _draw_karaoke_captions(d: ImageDraw.ImageDraw, text: str, progress: float, a
     if not words:
         return
     active_i = min(len(words) - 1, int(max(0.0, min(0.999, progress)) * len(words)))
-    # Group into 4-word chunks so text stays crisp & huge on mobile
     chunk_idx = active_i // 4
     chunk = words[chunk_idx * 4 : chunk_idx * 4 + 4]
     local_active = active_i - chunk_idx * 4
@@ -726,7 +789,6 @@ def _draw_karaoke_captions(d: ImageDraw.ImageDraw, text: str, progress: float, a
         bb = d.textbbox((0, 0), w, font=f)
         widths.append(bb[2] - bb[0])
     total_w = sum(widths) + gap * (len(chunk) - 1)
-    # Wrap to 2 lines if wider than 940px
     if total_w > 940 and len(chunk) > 2:
         lines = [(chunk[:2], widths[:2], 0), (chunk[2:], widths[2:], 2)]
         ys = [1565, 1645]
@@ -764,17 +826,12 @@ def render_svg_cartoon_video(
     work_dir: Path,
     out_mp4: Path,
 ) -> float:
-    """
-    Renders a full 1080x1920 30fps v7.1 Zero-Browser 2D Cartoon Short via pure Pillow + FFmpeg.
-    100% immune to Chrome/Chromium updates and external image API rate limits.
-    """
     style = str(brand.get("motion_style") or "what_if_host").strip()
     if style not in BRAND_THEMES:
         style = "what_if_host"
     theme = BRAND_THEMES[style]
     accent = theme["accent"]
 
-    # 1. Load per-beat WAV RMS envelopes & durations
     envelopes, durs, starts = [], [], []
     t_cur = 0.0
     for wp in wav_paths:
@@ -785,7 +842,6 @@ def render_svg_cartoon_video(
         t_cur += dur
     total_dur = max(1.0, t_cur)
 
-    # 2. Concatenate voice WAVs + mix studio BGM & SFX (with 0.28s twist silence-drop)
     v_list = work_dir / "voice_concat.txt"
     v_list.write_text("\n".join(f"file '{Path(wp).resolve()}'" for wp in wav_paths), encoding="utf-8")
     voice_full = work_dir / "voice_full.wav"
@@ -809,7 +865,6 @@ def render_svg_cartoon_video(
         check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
     )
 
-    # 3. Assign varied 2D worlds & expressive moods per beat (zero consecutive repeats)
     norm_beats = []
     prev_world = ""
     n_b = len(beats)
@@ -822,18 +877,17 @@ def render_svg_cartoon_video(
             "callout": str(bt.get("callout") or "").strip(),
             "speaker": str(bt.get("speaker") or "speaker_a").strip(),
             "sfx": str(bt.get("sfx") or "").strip(),
+            "choice_a": str(bt.get("choice_a") or "").strip(),
+            "choice_b": str(bt.get("choice_b") or "").strip(),
             "world": w,
             "mood": mood,
             "badge": f"{theme['tag']} · SCENE {idx + 1}/{n_b}",
         })
 
-    opt_a = str(plan.get("option_a") or "").strip()
-    opt_b = str(plan.get("option_b") or "").strip()
-    cta_word = f"{opt_a[:8]} OR {opt_b[:8]}".upper() if (opt_a and opt_b) else theme["cta_word"]
-    title = _clean_title(plan.get("hook_title") or plan.get("title") or plan.get("topic"), theme["tag"])
-    twist_idx = max(1, int(n_b * 0.62))
+    cta_word = _extract_cta_keyword(plan, norm_beats, theme)
+    title = str(plan.get("hook_title") or plan.get("title") or plan.get("topic") or theme["tag"]).strip()
+    twist_idx = max(1, int(n_b * 0.60))
 
-    # 4. Pre-build static gradient backdrop + pipe 30fps raw RGB24 directly to FFmpeg!
     bg_base = _build_bg_canvas(theme["bg_top"], theme["bg_bot"])
     ff = subprocess.Popen(
         [
@@ -864,7 +918,6 @@ def render_svg_cartoon_video(
         frame = bg_base.copy()
         d = ImageDraw.Draw(frame)
 
-        # Top brand + scene badge pill
         badge = bt["badge"]
         fb = _font(24, True)
         bbb = d.textbbox((0, 0), badge, font=fb)
@@ -872,10 +925,8 @@ def render_svg_cartoon_video(
         d.rounded_rectangle([(W - bw) / 2, 72, (W + bw) / 2, 122], radius=25, fill=(18, 28, 36), outline=accent, width=3)
         _draw_centered_text(d, W / 2, 97, badge, fb, theme["accent_soft"])
 
-        # Top video title
-        _draw_centered_text(d, W / 2, 185, title, _font(44, True), (255, 255, 255))
+        _draw_fitted_title(d, title)
 
-        # Render 1000x1020 animated stage with whip-pan cut + impact shake on boom/twist
         stage = _render_stage(bt["world"], theme, bt, lt, bdur, rms, cta_word)
         sx, sy = 40, 265
         if lt < 0.16 and b_idx > 0:
@@ -886,20 +937,16 @@ def render_svg_cartoon_video(
             sx += int(math.sin(lt * 75.0) * amp)
             sy += int(math.cos(lt * 65.0) * amp * 0.7)
 
-        # Stage border + paste
         d.rounded_rectangle([sx - 4, sy - 4, sx + 1004, sy + 1024], radius=28, outline=accent, width=5)
         frame.paste(stage, (sx, sy))
 
-        # Subtle 0.08s white flash cut on twist beat
         if b_idx == twist_idx and lt < 0.08:
             alpha = 0.28 * (1.0 - lt / 0.08)
             frame = Image.blend(frame, Image.new("RGB", (W, H), (255, 255, 255)), alpha)
             d = ImageDraw.Draw(frame)
 
-        # Karaoke active-word captions
         _draw_karaoke_captions(d, bt["narration"], lt / bdur, accent)
 
-        # Bottom progress bar
         tp = max(0.0, min(1.0, t_sec / max(0.1, total_dur)))
         d.rounded_rectangle([70, 1780, W - 70, 1794], radius=7, fill=(30, 41, 59))
         d.rounded_rectangle([70, 1780, 70 + int((W - 140) * tp), 1794], radius=7, fill=accent)
@@ -910,6 +957,6 @@ def render_svg_cartoon_video(
     err = ff.stderr.read().decode("utf-8", errors="ignore") if ff.stderr else ""
     ret = ff.wait()
     if ret != 0:
-        raise RuntimeError(f"FFmpeg v7.1 Zero-Browser 2D render failed ({ret}): {err[-350:]}")
+        raise RuntimeError(f"FFmpeg v7.2 Zero-Browser 2D render failed ({ret}): {err[-350:]}")
 
     return round(total_dur, 2)
