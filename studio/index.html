@@ -1426,8 +1426,11 @@ async function syncAll() {
       const assets = (rel && rel.assets) || [];
       const existingAssets = new Set((S.history.reels || []).map((r) => r.publish?.vault?.asset_id).filter(Boolean));
       const existingNames = new Set((S.history.reels || []).map((r) => r.publish?.vault?.filename || r.publish?.vault?.asset_name).filter(Boolean));
+      const resetCutoff = S.history.reset_at ? Date.parse(S.history.reset_at) : 0;
       for (const a of assets) {
         if (!a.name || !a.name.endsWith('.mp4')) continue;
+        const aTs = Date.parse(a.updated_at || a.created_at || '') || 0;
+        if (resetCutoff && aTs && aTs <= resetCutoff) continue;
         if (existingAssets.has(a.id) || existingNames.has(a.name)) continue;
         const cleanTitle = a.name.replace(/\.mp4$/i, '').replace(/^brand_\d+_[a-z]+_\d{8}_\d{4}_?/i, '').replace(/_/g, ' ').trim() || a.name;
         const bMatch = a.name.match(/^(brand_\d+_[a-z]+)/i);
@@ -3024,7 +3027,7 @@ async function resetTrialData() {
   try {
     toast('Resetting trial logs to 0...');
     const hFile = await readRepoFile('data/history.json').catch(() => ({ sha: '' }));
-    await writeRepoFile('data/history.json', JSON.stringify({ reels: [] }, null, 2) + '\n', hFile.sha, 'chore(reset): clean-slate trial reset to 0');
+    await writeRepoFile('data/history.json', JSON.stringify({ reels: [], reset_at: new Date().toISOString() }, null, 2) + '\n', hFile.sha, 'chore(reset): clean-slate trial reset to 0');
     const mFile = await readRepoFile('data/mistakes_notebook.json').catch(() => ({ sha: '' }));
     await writeRepoFile('data/mistakes_notebook.json', JSON.stringify({ lessons: [] }, null, 2) + '\n', mFile.sha, 'chore(reset): clear trial mistakes log');
     const sFile = await readRepoFile('data/series_state.json').catch(() => ({ sha: '' }));
