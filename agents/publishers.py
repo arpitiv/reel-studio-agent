@@ -9,6 +9,22 @@ from googleapiclient.discovery import build
 from googleapiclient.http import MediaFileUpload, MediaInMemoryUpload
 
 
+
+def _run_with_retry(fn, attempts: int = 3, base_delay: float = 3.0):
+    last_exc = None
+    for i in range(attempts):
+        try:
+            return fn()
+        except Exception as exc:
+            last_exc = exc
+            msg = str(exc).lower()
+            # Do not retry hard auth/quota errors
+            if any(k in msg for k in ("invalid_grant", "unauthorized", "storagequotaexceeded", "forbidden", "quotaexceeded")):
+                raise
+            if i < attempts - 1:
+                time.sleep(base_delay * (2 ** i))
+    raise last_exc
+
 def _ensure_media_vault_branch(repo: str, headers: dict, branch: str = "media-vault") -> bool:
     r = requests.get(f"https://api.github.com/repos/{repo}/git/ref/heads/{branch}", headers=headers, timeout=20)
     if r.status_code == 200:
@@ -177,9 +193,13 @@ def upload_to_drive(mp4_path: str, caption_text: str, base_title: str, folder_id
         service = build("drive", "v3", credentials=creds, cache_discovery=False)
         mp4_meta = {"name": f"{base_title}.mp4", "parents": [folder_id]}
         media = MediaFileUpload(mp4_path, mimetype="video/mp4", resumable=True)
-        uploaded_vid = service.files().create(
-            body=mp4_meta, media_body=media, fields="id, webViewLink", supportsAllDrives=True
-        ).execute()
+        uploaded_vid = _run_with_retry(
+            lambda: service.files().create(
+                body=mp4_meta, media_body=media, fields="id, webViewLink", supportsAllDrives=True
+            ).execute(),
+            attempts=3,
+            base_delay=3.0,
+        )
 
         txt_meta = {"name": f"{base_title}_caption.txt", "parents": [folder_id]}
         txt_media = MediaInMemoryUpload(caption_text.encode("utf-8"), mimetype="text/plain")
@@ -369,7 +389,9 @@ def publish_youtube_short(
             "selfDeclaredMadeForKids": False,
         },
     }
-    media = MediaFileUpload(mp4_path, mimetype="video/mp4", chunksize=-1, resumable=True)
-    req = yt.videos().insert(part="snippet,status", body=body, media_body=media)
-    resp = req.execute()
+    def _do_yt_upload():
+        media = MediaFileUpload(mp4_path, mimetype="video/mp4", chunksize=-1, resumable=True)
+        req = yt.videos().insert(part="snippet,status", body=body, media_body=media)
+        return req.execute()
+    resp = _run_with_retry(_do_yt_upload, attempts=3, base_delay=4.0)
     return {"status": "ok", "video_id": resp.get("id")}

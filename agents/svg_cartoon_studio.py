@@ -295,6 +295,9 @@ def _infer_world(beat: dict, idx: int, total: int, prev_world: str, theme: dict)
     explicit = str(beat.get("scene_world") or "").strip().lower()
     if explicit == "lab_machine":
         explicit = "mechanism_diagram"
+    is_story_drama = theme.get("tag") in ("KAHAANI & BOOKS", "AAGE KYA HOGA")
+    if is_story_drama and explicit in ("mechanism_diagram", "timeline_compare"):
+        explicit = "spotlight_closeup" if prev_world != "spotlight_closeup" else "cozy_room"
     if explicit in VALID_WORLDS and explicit != "cta_comment" and explicit != prev_world:
         return explicit
 
@@ -304,11 +307,11 @@ def _infer_world(beat: dict, idx: int, total: int, prev_world: str, theme: dict)
         return "phone_alert"
     if any(k in txt for k in ("bank", "emi", "loan", "crore", "lakh", "salary", "sip", "vault", "rupee", "paisa")) and prev_world != "bank_vault":
         return "bank_vault"
-    if any(k in txt for k in (" vs ", "versus", "compare", "1953", "1986", "before", "after", "trap", "instead", "nahi", "reverse")) and prev_world != "timeline_compare":
+    if (not is_story_drama) and any(k in txt for k in (" vs ", "versus", "compare", "1953", "1986", "before", "after", "trap", "instead", "reverse")) and prev_world != "timeline_compare":
         return "timeline_compare"
     if re.search(r"\b\d+[\d,.]*\s*(%|ton|km|sec|min|x|lakh|crore|billion|million|year)\b", txt) and prev_world != "stat_impact":
         return "stat_impact"
-    if any(k in txt for k in ("piston", "damper", "gear", "sphere", "tunnel", "bridge", "dam", "engine", "gravity", "physics", "gasket", "watch", "machine")) and prev_world != "mechanism_diagram":
+    if (not is_story_drama) and any(k in txt for k in ("piston", "damper", "gear", "sphere", "tunnel", "bridge", "dam", "engine", "gravity", "gasket", "watch", "machine")) and prev_world != "mechanism_diagram":
         return "mechanism_diagram"
     if any(k in txt for k in ("clue", "secret", "proof", "file", "hidden", "exposed", "detective")) and prev_world != "mystery_desk":
         return "mystery_desk"
@@ -513,7 +516,10 @@ def _render_stage(
     cA = theme["cast_a"]
     cB = theme["cast_b"]
     mood = beat["mood"]
-    callout = beat["callout"] or theme["tag"]
+    raw_co = str(beat["callout"] or "").strip()
+    if re.search(r"\b(re-?hook|twist beat|beat \d+|hook line)\b", raw_co, flags=re.I):
+        raw_co = ""
+    callout = raw_co or theme["tag"]
     spk = beat["speaker"]
 
     bob = math.sin(lt * 5.2) * 8.0
@@ -664,7 +670,9 @@ def _render_stage(
         _draw_character(d, 290, 445, 1.15, cA, mood, mouth_a, blink, gest_a)
         _draw_centered_text(d, 290, 598, "KEY CLUE", _font(30, True), INK)
         d.text((545, 260), "EVIDENCE", font=_font(26, True), fill=(185, 28, 28))
-        d.text((545, 320), callout[:18].upper(), font=_font(34, True), fill=INK)
+        md_co = callout[:18].upper()
+        md_fsz = 32 if len(md_co) <= 13 else (26 if len(md_co) <= 16 else 23)
+        d.text((545, 322), md_co, font=_font(md_fsz, True), fill=INK)
         for ly in (395, 445, 495):
             d.rounded_rectangle([545, ly, 865, ly + 18], radius=9, fill=(180, 154, 118))
         d.rounded_rectangle([545, 575, 845, 665], radius=14, outline=(220, 38, 38), width=6)

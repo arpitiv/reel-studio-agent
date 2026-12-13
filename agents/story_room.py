@@ -159,7 +159,10 @@ COPYRIGHT_SHIELD_RULE = (
     "(e.g. Chetan Bhagat's 2 States, Half Girlfriend) or paid story apps (Pocket FM, Pratilipi, Kuku FM). "
     "You MAY use universal emotional tropes (inter-state love vs parents, small-town college struggle, secret heir, hostel mystery) "
     "to write 100% ORIGINAL plots & characters, OR create transformative book commentary/lessons crediting the book, "
-    "OR adapt 100% Public Domain classics (Premchand, Tagore, Panchatantra, Vikram-Betaal, Sherlock Holmes)."
+    "OR adapt 100% Public Domain classics (Premchand, Tagore, Panchatantra, Vikram-Betaal, Sherlock Holmes). "
+    "TRANSFORMATIVE COMMENTARY EXEMPTION: For movie/web-series analysis & breakdown channels (CineDecode 2D), "
+    "naming real shows, movies, episodes, and characters (e.g. Stranger Things, Dark, Money Heist, Eleven) "
+    "for transformative review, hidden-detail decoding, or plot analysis using original 2D visuals is 100% FAIR-USE SAFE — NEVER block or penalize it!"
 )
 
 
@@ -234,7 +237,17 @@ def run_boardroom_council(brand: dict, config: dict, history: dict, insights: di
 
     blueprints = _pick_unused_blueprints(brand, history, count=3)
     queued = brand.get("custom_topic_queue") or []
-    forced_topic = custom_topic.strip() or (queued[0] if queued else "")
+    mb = load_json(ROOT / "data/morning_brief.json", {})
+    b_mb = (mb.get("brands") or {}).get(brand["id"]) or {}
+    seo_keywords = (b_mb.get("seo_keywords") or [])[:8]
+    morning_seed = ""
+    if not custom_topic.strip() and not queued:
+        top3 = b_mb.get("top3") or []
+        if top3 and top3[0].get("topic"):
+            t1 = top3[0]
+            seo_extra = ", ".join((t1.get("seo_tags") or seo_keywords[:4]))
+            morning_seed = f"{t1['topic']} (Hook: {t1.get('hook', '')} | Twist: {t1.get('twist', '')} | SEO: {seo_extra})"
+    forced_topic = custom_topic.strip() or (queued[0] if queued else "") or morning_seed
     content_mode = brand.get("content_mode", "standalone")
     series_state = load_series_state(brand["id"]) if content_mode == "serialized_drama" else None
 
@@ -489,7 +502,11 @@ STRICT RETENTION & STORYTELLING RULES:
 3. "BUT / THEREFORE" ESCALATION: Connect beats with tension ("Lekin...", "Isliye...", "Par ruko..."), NEVER flat "And then... And then..." listing.
 4. 60% MID-VIDEO RE-HOOK (Beat 6 or 7): Right past the halfway mark, drop a sharp re-hook twist ("Par asli twist toh abhi baaki hai!" / "Wait — here is the hidden catch!") synced with our BGM silence-drop!
 5. CONVERSATIONAL EVERYDAY HINGLISH (for hinglish brands): Speak like a sharp young Indian YouTuber talking to a friend. STRICTLY BAN heavy textbook/technical jargon ("vulcanized", "temporal", "vishleshan", "arthvyavastha", "chakit"). Keep sentences short (6-10 spoken words per beat).
-6. EXACT 2-CHOICE CTA ON FINAL BEAT: End with a sharp 2-choice debate question AND fill "choice_a" (1-2 words, e.g. "SPHERE") and "choice_b" (1-2 words, e.g. "STAIRS") on the final beat so our live-typing comment box matches your exact question!
+6. HIGH-STAKES 2D-NATIVE STORIES ONLY (ZERO TAME/DISNEY FLUFF!):
+   - NEVER write low-stakes cute/boring plots (like fighting over a samosa or borrowing a pen).
+   - Every script MUST have REAL 2 AM SCROLL-STOP STAKES: jealousy/betrayal/secret sacrifice (Romance), direct rupee loss/scam math (Finance), chilling rule-broken contradiction (Thriller), or mind-blowing hidden detail/physics paradox!
+   - NEVER put meta labels ("RE-HOOK TWIST", "HOOK", "TWIST BEAT", "CTA") inside "callout" — "callout" MUST be an in-story punchy 2-4 word phrase!
+7. EXACT 2-CHOICE CTA ON FINAL BEAT: End with a sharp 2-choice debate question AND fill "choice_a" (1-2 words, e.g. "SPHERE") and "choice_b" (1-2 words, e.g. "STAIRS") on the final beat so our live-typing comment box matches your exact question!
 
 14 SMART STORY-MATCHED VISUAL WORLDS (SET "scene_world" ON EVERY BEAT — NEVER REPEAT TWICE IN A ROW):
 - Universal story/explainer worlds: "stat_impact" (huge number/stat reveal), "timeline_compare" (myth vs reality / before vs after), "mechanism_diagram" (physics/gears/cutaway), "spotlight_closeup" (dramatic zoomed reaction with speed lines), "anime_clash" (VS battle split), "world_map" (global/India scale)
@@ -541,7 +558,8 @@ def _aira_hard_script_gate(plan: dict, brand: dict, config: dict) -> dict:
         for i, b in enumerate(plan.get("beats", []))
     ]
     prompt = f"""You are AIRA, Chief of Staff & Supreme Quality Gate for '{brand['name']}'.
-Audit this fast-cut screenplay brutally honestly (viewer will swipe in 2s if slow, repetitive, or illogical!):
+Audit this fast-cut screenplay brutally honestly (viewer will swipe in 2s if slow, repetitive, low-stakes, or illogical!).
+IMPORTANT: If brand is CineDecode 2D (movie/web-series commentary & breakdowns), naming real shows/characters (Stranger Things, Dark, Money Heist, etc.) for transformative analysis is 100% ALLOWED — DO NOT deduct points or block for IP names! Conversely, if ANY brand's story feels tame/low-stakes (like a silly samosa fight with no real emotional or logical punch), score <= 6 and demand higher stakes!
 TITLE: {plan.get('title')}
 CLUE: {plan.get('logical_clue')}
 TWIST: {plan.get('mind_blowing_twist')}

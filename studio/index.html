@@ -12,40 +12,40 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <style>
 :root {
-  --bg: #050507;
-  --surface: #0C0C10;
-  --surface-2: #121218;
-  --surface-3: #181822;
-  --border: #1E1E28;
-  --border-strong: #2E2E3D;
-  --text: #F5F5F7;
-  --text-2: #A1A1B0;
-  --text-3: #6C6C7D;
+  --bg: #0F1117;
+  --surface: #171A22;
+  --surface-2: #1E222D;
+  --surface-3: #262B38;
+  --border: #282D3B;
+  --border-strong: #394054;
+  --text: #F4F6FA;
+  --text-2: #A4ABB9;
+  --text-3: #737B8C;
   --accent: #FFFFFF;
-  --accent-inv: #050507;
+  --accent-inv: #0F1117;
   --green: #22C55E;
-  --green-bg: rgba(34,197,94,.12);
+  --green-bg: rgba(34,197,94,.14);
   --amber: #F59E0B;
-  --amber-bg: rgba(245,158,11,.12);
+  --amber-bg: rgba(245,158,11,.14);
   --red: #EF4444;
-  --red-bg: rgba(239,68,68,.12);
+  --red-bg: rgba(239,68,68,.14);
   --blue: #3B82F6;
-  --blue-bg: rgba(59,130,246,.12);
+  --blue-bg: rgba(59,130,246,.14);
   --radius: 14px;
   --radius-sm: 10px;
-  --shadow: 0 12px 32px rgba(0,0,0,.45);
+  --shadow: 0 12px 32px rgba(0,0,0,.42);
 }
 [data-theme="light"] {
-  --bg: #F6F6F8;
+  --bg: #F4F6FA;
   --surface: #FFFFFF;
-  --surface-2: #F0F0F4;
-  --surface-3: #E6E6EC;
-  --border: #E2E2E9;
-  --border-strong: #CCCCD8;
-  --text: #0A0A0E;
-  --text-2: #525260;
-  --text-3: #7A7A8C;
-  --accent: #0A0A0E;
+  --surface-2: #EEF1F6;
+  --surface-3: #E4E8F0;
+  --border: #DCE2EC;
+  --border-strong: #C5CEDD;
+  --text: #0F172A;
+  --text-2: #475569;
+  --text-3: #64748B;
+  --accent: #0F172A;
   --accent-inv: #FFFFFF;
   --green: #16A34A;
   --green-bg: rgba(22,163,74,.10);
@@ -442,6 +442,27 @@ nav.bottom-nav {
 .seg { display: inline-flex; gap: 3px; background: var(--surface-2); padding: 3px; border-radius: 10px; border: 1px solid var(--border); overflow-x: auto; max-width: 100%; }
 .seg button { border: none; background: transparent; padding: 5px 9px; font-size: 11px; color: var(--text-2); border-radius: 7px; white-space: nowrap; }
 .seg button.active { background: var(--accent); color: var(--accent-inv); }
+
+/* v8.1 Flagship: 5-Stage Pipeline Stepper + Boardroom Battery + Director Dossier */
+.pipe-stepper { display:grid; grid-template-columns:repeat(5,1fr); gap:4px; margin-top:8px; padding-top:8px; border-top:1px solid var(--border); }
+.p-step { text-align:center; padding:5px 2px; border-radius:8px; background:var(--surface-2); border:1px solid var(--border); font-size:9.5px; font-weight:700; color:var(--text-3); transition:all .2s; }
+.p-step span { display:block; font-size:8.5px; font-weight:500; opacity:.85; margin-top:1px; }
+.p-step.done { background:var(--green-bg); border-color:rgba(34,197,94,.35); color:var(--green); }
+.p-step.active { background:var(--blue-bg); border-color:rgba(59,130,246,.45); color:var(--blue); }
+.p-step.err { background:var(--red-bg); border-color:rgba(239,68,68,.4); color:var(--red); }
+
+.bat-strip { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 10px; border-radius:11px; background:var(--surface-2); border:1px solid var(--border); cursor:pointer; }
+.bat-bar-wrap { flex:1; min-width:60px; max-width:110px; height:7px; border-radius:99px; background:var(--surface-3); overflow:hidden; }
+.bat-bar-fill { height:100%; border-radius:99px; background:var(--green); transition:width .3s; }
+.bat-pills { display:flex; align-items:center; gap:5px; flex-wrap:nowrap; overflow:hidden; font-size:10px; font-weight:600; color:var(--text-2); }
+.tile-info-hint { position:absolute; top:7px; left:7px; font-size:9px; font-weight:700; padding:2px 6px; border-radius:99px; background:var(--surface-3); color:var(--text-2); border:1px solid var(--border); }
+.dos-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:8px; margin:10px 0; }
+.dos-stat { background:var(--surface-2); border:1px solid var(--border); border-radius:10px; padding:9px 10px; }
+.dos-stat .dv { font-size:16px; font-weight:800; color:var(--text); }
+.dos-stat .dl { font-size:10.5px; color:var(--text-3); margin-top:2px; }
+.scout-card { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:10px 12px; margin-bottom:10px; }
+.scout-card summary { cursor:pointer; font-size:12px; font-weight:700; display:flex; align-items:center; justify-content:space-between; list-style:none; }
+
 </style>
 </head>
 <body>
@@ -529,9 +550,12 @@ nav.bottom-nav {
           <button class="sm ghost" onclick="openBrandEditor(-1)">+ Brand</button>
         </div>
       </div>
-      <div class="row between" style="font-size:11px">
-        <span class="mute" id="studyModeNote">Production Live · Fast-Cut Cinema Engine v3.2</span>
-        <button class="sm ghost" style="padding:3px 7px;font-size:10.5px" onclick="triggerWorkflow('watchdog.yml',{test_alert:'false'})">Health Check</button>
+      <div class="row between" style="font-size:11px;gap:6px">
+        <span class="mute" id="studyModeNote">AIRA Studio OS v8.1 · Zero-Browser 2D + 4 AM Machine</span>
+        <div class="row" style="gap:4px">
+          <button class="sm ghost" style="padding:3px 7px;font-size:10.5px" onclick="triggerWorkflow('morning_scout.yml',{})">Sync YT &amp; Scout</button>
+          <button class="sm ghost" style="padding:3px 7px;font-size:10.5px" onclick="triggerWorkflow('watchdog.yml',{test_alert:'false'})">Health</button>
+        </div>
       </div>
     </div>
 
@@ -551,8 +575,22 @@ nav.bottom-nav {
           <button class="sm ghost" style="padding:4px 8px;font-size:11px" onclick="fetchPipelineRuns()">Check</button>
         </div>
       </div>
+      <div class="pipe-stepper" id="pipeStepper">
+        <div class="p-step" id="ps-1">1. Scout<span>4 AM SEO</span></div>
+        <div class="p-step" id="ps-2">2. Kael<span>Script</span></div>
+        <div class="p-step" id="ps-3">3. Lyra<span>2D Studio</span></div>
+        <div class="p-step" id="ps-4">4. AIRA<span>QA Gate</span></div>
+        <div class="p-step" id="ps-5">5. Publish<span>YT+Vault</span></div>
+      </div>
       <div id="pipelineHistory" style="display:none;margin-top:6px"></div>
     </div>
+    <details class="scout-card" id="scoutBriefCard">
+      <summary>
+        <span>4:00 AM Scout &amp; YouTube SEO Brief</span>
+        <span class="pill info" id="scoutBriefDate">Syncing</span>
+      </summary>
+      <div id="scoutBriefBody" style="margin-top:8px;font-size:11.5px;color:var(--text-2)">Tap "Sync YT &amp; Scout" in Studio to run today's 4 AM Scout &amp; SEO keyword harvest.</div>
+    </details>
 
     <div class="card" style="padding:11px 13px">
       <div class="row between">
@@ -605,8 +643,19 @@ nav.bottom-nav {
         </div>
       </div>
 
+      <!-- 1B. BOARDROOM BATTERY & API FUEL GAUGE -->
+      <div class="bat-strip" id="boardBatteryStrip" onclick="openBatteryModal()" title="Tap for active API keys & engine fuel details">
+        <div class="row" style="gap:6px;flex-wrap:nowrap">
+          <span style="font-size:11px;font-weight:800;color:var(--green)" id="batPctLbl">⚡ 100%</span>
+          <div class="bat-bar-wrap"><div class="bat-bar-fill" id="batBarFill" style="width:100%"></div></div>
+        </div>
+        <div class="bat-pills" id="batQuickPills">
+          <span>Key #1</span><span>·</span><span>YT 6/6</span><span>·</span><span>2D Ready</span>
+        </div>
+      </div>
+
       <!-- 2. AIRA CHIEF OF STAFF HERO -->
-      <div class="meet-lead selected" id="tile-aira" onclick="setMeetTarget('aira')">
+      <div class="meet-lead selected" id="tile-aira" onclick="openDirectorDossier('aira')">
         <div class="aira-orb-wrap">
           <svg style="width:27px;height:27px" viewBox="0 0 512 512">
             <g fill="none" stroke="currentColor" stroke-linecap="round">
@@ -629,22 +678,22 @@ nav.bottom-nav {
 
       <!-- 3. LARGE 2x2 VIDEO-CALL EXECUTIVE TILES (AUTO-ADJUST TO SCREEN HEIGHT) -->
       <div class="meet-grid-4">
-        <div class="meet-tile" id="tile-a1" onclick="setMeetTarget('agent1')">
+        <div class="meet-tile" id="tile-a1" onclick="openDirectorDossier('agent1')"><span class="tile-info-hint">Stats</span>
           <span class="tile-badge" id="st-a1">READY</span>
           <div class="tile-avatar-wrap"><img id="img-a1" src="avatars/kael.jpg" alt="Kael"></div>
           <div><div class="tile-name" id="name-a1">Kael</div><div class="tile-role" id="role-a1">Story Director</div></div>
         </div>
-        <div class="meet-tile" id="tile-a4" onclick="setMeetTarget('agent4')">
+        <div class="meet-tile" id="tile-a4" onclick="openDirectorDossier('agent4')"><span class="tile-info-hint">Stats</span>
           <span class="tile-badge" id="st-a4">READY</span>
           <div class="tile-avatar-wrap"><img id="img-a4" src="avatars/lyra.jpg" alt="Lyra"></div>
           <div><div class="tile-name" id="name-a4">Lyra</div><div class="tile-role" id="role-a4">Visual &amp; Audio</div></div>
         </div>
-        <div class="meet-tile" id="tile-a2" onclick="setMeetTarget('agent2')">
+        <div class="meet-tile" id="tile-a2" onclick="openDirectorDossier('agent2')"><span class="tile-info-hint">Stats</span>
           <span class="tile-badge" id="st-a2">READY</span>
           <div class="tile-avatar-wrap"><img id="img-a2" src="avatars/soren.jpg" alt="Soren"></div>
           <div><div class="tile-name" id="name-a2">Soren</div><div class="tile-role" id="role-a2">Data Analyst</div></div>
         </div>
-        <div class="meet-tile" id="tile-a3" onclick="setMeetTarget('agent3')">
+        <div class="meet-tile" id="tile-a3" onclick="openDirectorDossier('agent3')"><span class="tile-info-hint">Stats</span>
           <span class="tile-badge" id="st-a3">READY</span>
           <div class="tile-avatar-wrap"><img id="img-a3" src="avatars/orion.jpg" alt="Orion"></div>
           <div><div class="tile-name" id="name-a3">Orion</div><div class="tile-role" id="role-a3">Watchdog</div></div>
@@ -796,6 +845,14 @@ nav.bottom-nav {
         <div class="row" style="margin-bottom:14px">
           <button class="sm pri" onclick="triggerWorkflow('watchdog.yml',{test_alert:'true'})">Send Test Alert</button>
           <button class="sm" onclick="triggerWorkflow('analyst.yml',{mode:'weekly'})">Run Weekly CEO Report</button>
+        </div>
+        <div style="border-top:1px solid var(--border);padding-top:12px;margin-bottom:12px">
+          <strong style="font-size:12px;display:block;margin-bottom:6px">CLEAN-SLATE TRIAL RESET (DAY-1 PRODUCTION)</strong>
+          <div class="mute" style="font-size:11px;margin-bottom:8px">Resets Studio trial counters (Reels history, Mistakes Notebook &amp; Series state) to 0 cleanly. Live YouTube channel views remain synced automatically.</div>
+          <div class="row">
+            <button class="sm danger" onclick="resetTrialData()">Reset Trial Data to 0</button>
+            <button class="sm" onclick="openBatteryModal()">API Key &amp; Battery Fuel</button>
+          </div>
         </div>
         <div style="border-top:1px solid var(--border);padding-top:12px">
           <strong style="font-size:12px;display:block;margin-bottom:6px">SECURITY VAULT &amp; PASSCODE</strong>
@@ -975,6 +1032,42 @@ nav.bottom-nav {
   </div>
 </div>
 
+
+<!-- DIRECTOR DOSSIER & CONTRIBUTION DISTRIBUTION MODAL -->
+<div id="directorModal" class="modal" onclick="if(event.target===this)closeModal('directorModal')">
+  <div class="sheet" style="max-width:440px">
+    <div class="card-head">
+      <div>
+        <h2 class="card-title" id="dosName">Director</h2>
+        <div class="mute" id="dosRole" style="font-size:11.5px">Role · Schedule</div>
+      </div>
+      <button class="sm ghost" onclick="closeModal('directorModal')">Close</button>
+    </div>
+    <div id="dosBody"></div>
+    <div class="row" style="margin-top:12px;justify-content:flex-end">
+      <button class="pri sm" id="dosTalkBtn">Speak / Order Director</button>
+    </div>
+  </div>
+</div>
+
+<!-- BOARDROOM BATTERY & ACTIVE API KEYS MODAL -->
+<div id="batteryModal" class="modal" onclick="if(event.target===this)closeModal('batteryModal')">
+  <div class="sheet" style="max-width:440px">
+    <div class="card-head">
+      <div>
+        <h2 class="card-title">Boardroom Battery &amp; API Fuel</h2>
+        <div class="mute" style="font-size:11.5px">Live active keys, YouTube OAuth &amp; render engines</div>
+      </div>
+      <button class="sm ghost" onclick="closeModal('batteryModal')">Close</button>
+    </div>
+    <div id="batteryModalBody"></div>
+    <div class="row" style="margin-top:12px;justify-content:space-between">
+      <button class="sm ghost" onclick="closeModal('batteryModal');triggerWorkflow('morning_scout.yml',{})">Refresh Live Audit</button>
+      <button class="pri sm" onclick="closeModal('batteryModal');openModal('connectModal')">Edit Local Keys</button>
+    </div>
+  </div>
+</div>
+
 <div id="toast"></div>
 
 <audio id="ttsPlayer" playsinline style="display:none"></audio>
@@ -1004,6 +1097,8 @@ const S = {
   insights: { brand_insights: {}, network_summary: {} },
   health: {},
   mistakes: { lessons: [] },
+  channelStats: { total_views: 0, total_subscribers: 0, total_videos: 0, channels_synced: 0, brands: {} },
+  morningBrief: { date_ist: '', brands: {}, oauth_health: [], system_battery: {} },
   meetTarget: 'aira',
   speakerOn: true,
   camStream: null,
@@ -1252,6 +1347,7 @@ async function fetchPipelineRuns() {
     } else {
       bar.classList.remove('running');
       const latest = runs[0];
+    renderPipelineStepper(latest);
       const ok = latest.conclusion === 'success';
       const when = (latest.updated_at || '').slice(11, 16);
       document.getElementById('pipeDot').style.background = ok ? 'var(--green)' : 'var(--red)';
@@ -1297,22 +1393,26 @@ async function syncAll() {
   if (!S.repo || !S.pat) { dot.className = 'status-dot'; lbl.textContent = 'Connect'; return; }
   lbl.textContent = 'Syncing...';
   try {
-    const [cfg, psy, hist, ins, hlt, nb, pb] = await Promise.all([
+    const [cfg, psy, hist, ins, hlt, nb, pb, cstats, mbrief] = await Promise.all([
       readRepoFile('studio-config.json'),
       readRepoFile('psychology.md').catch(() => ({ text: '', sha: '' })),
-      readRepoFile('data/history.json').catch(() => ({ text: '{"reels":[]}' })),
+      readRepoFile('data/history.json').catch(() => ({ text: '{"reels":[]}', sha: '' })),
       readRepoFile('data/insights.json').catch(() => ({ text: '{"brand_insights":{},"network_summary":{}}' })),
       readRepoFile('data/health.json').catch(() => ({ text: '{}' })),
-      readRepoFile('data/mistakes_notebook.json').catch(() => ({ text: '{"lessons":[]}' })),
+      readRepoFile('data/mistakes_notebook.json').catch(() => ({ text: '{"lessons":[]}', sha: '' })),
       readRepoFile('data/reference_playbook.json').catch(() => ({ text: '{"story_rules":[],"visual_rules":[],"study_sessions":[]}', sha: '' })),
+      readRepoFile('data/channel_stats.json').catch(() => ({ text: '{"total_views":0,"total_subscribers":0,"brands":{}}' })),
+      readRepoFile('data/morning_brief.json').catch(() => ({ text: '{"date_ist":"","brands":{},"oauth_health":[],"system_battery":{}}' })),
     ]);
     S.config = JSON.parse(cfg.text); S.configSha = cfg.sha;
     S.psych = psy.text; S.psychSha = psy.sha;
-    S.history = JSON.parse(hist.text);
+    S.history = JSON.parse(hist.text); S.historySha = hist.sha || '';
     S.insights = JSON.parse(ins.text);
     S.health = JSON.parse(hlt.text);
-    S.mistakes = JSON.parse(nb.text);
+    S.mistakes = JSON.parse(nb.text); S.mistakesSha = nb.sha || '';
     S.playbook = JSON.parse(pb.text); S.playbookSha = pb.sha || '';
+    S.channelStats = JSON.parse(cstats.text);
+    S.morningBrief = JSON.parse(mbrief.text);
     // Direct Private Vault Sync ('reels-vault' release + 'media-vault' branch blobs -> 100% in-app Play & Download!)
     try {
       const [rel, mvFiles] = await Promise.all([
@@ -1366,6 +1466,9 @@ function renderAll() {
   renderStudyUI();
   renderBrands();
   renderLibrary();
+  renderScoutBrief();
+  renderPipelineStepper();
+  renderBatteryUI();
   renderTeamUI();
   renderEngine();
 }
@@ -1393,7 +1496,14 @@ function renderKPIs() {
   });
   const okReels = (S.history?.reels || []).filter((r) => !r.error);
   const net = S.insights?.network_summary || {};
-  document.getElementById('kViews').textContent = fmtNum(net.total_views || 0);
+  const liveViews = Number(S.channelStats?.total_views || 0);
+  const liveSubs = Number(S.channelStats?.total_subscribers || 0);
+  const shownViews = Math.max(liveViews, Number(net.total_views || 0));
+  document.getElementById('kViews').textContent = fmtNum(shownViews);
+  const kViewsEl = document.getElementById('kViews');
+  if (kViewsEl && kViewsEl.nextElementSibling) {
+    kViewsEl.nextElementSibling.textContent = liveSubs > 0 ? `Views · ${fmtNum(liveSubs)} Subs` : 'Views';
+  }
   document.getElementById('kReels').textContent = String(okReels.length);
   document.getElementById('kChannels').textContent = `${activeCh}/18`;
   const hSt = S.health?.overall_status || 'READY';
@@ -1410,13 +1520,21 @@ function renderBrands() {
     return;
   }
   const bIns = S.insights?.brand_insights || {};
+  const chBrands = S.channelStats?.brands || {};
+  const mbBrands = S.morningBrief?.brands || {};
   const okReels = (S.history?.reels || []).filter((r) => !r.error);
 
   list.innerHTML = brands.map((b, i) => {
     const ins = bIns[b.id] || {};
+    const ch = chBrands[b.id] || {};
+    const mbTop1 = ((mbBrands[b.id] || {}).top3 || [])[0];
     const p = b.platforms || {};
     const bCount = okReels.filter((r) => r.brand_id === b.id).length;
-    const nextTopic = (b.custom_topic_queue && b.custom_topic_queue[0]) || (b.weekly_topics && b.weekly_topics[0]) || 'Auto topic';
+    const ytViews = Math.max(Number(ch.views || 0), Number(ins.yt_views || 0));
+    const igfbViews = Number(ins.ig_views || 0) + Number(ins.fb_views || 0);
+    const totViews = Math.max(ytViews + igfbViews, Number(ins.total_views || 0));
+    const subsPill = Number(ch.subscribers || 0) > 0 ? `<span class="pill info">${fmtNum(ch.subscribers)} subs</span>` : '';
+    const nextTopic = (b.custom_topic_queue && b.custom_topic_queue[0]) || (mbTop1 && mbTop1.topic ? `[4 AM Scout] ${mbTop1.topic}` : '') || (b.weekly_topics && b.weekly_topics[0]) || 'Auto topic';
     return `<div class="brand-card ${b.enabled ? '' : 'paused'}">
       <div class="row between" style="align-items:center;flex-wrap:nowrap;gap:10px">
         <div style="flex:1;min-width:0">
@@ -1434,12 +1552,13 @@ function renderBrands() {
         ${p.instagram ? '<span class="pill ok">IG</span>' : '<span class="pill">IG Off</span>'}
         ${p.facebook ? '<span class="pill ok">FB</span>' : '<span class="pill">FB Off</span>'}
         ${p.youtube ? '<span class="pill ok">YT</span>' : '<span class="pill">YT Off</span>'}
+        ${subsPill}
         ${ins.recovery_mode ? '<span class="pill warn">24s Recovery</span>' : ''}
       </div>
       <div class="brand-stats">
-        <div><div class="bs-v">${fmtNum(ins.total_views || 0)}</div><div class="bs-l">Views</div></div>
-        <div><div class="bs-v">${fmtNum(ins.yt_views || 0)}</div><div class="bs-l">YT</div></div>
-        <div><div class="bs-v">${fmtNum((ins.ig_views || 0) + (ins.fb_views || 0))}</div><div class="bs-l">IG+FB</div></div>
+        <div><div class="bs-v">${fmtNum(totViews)}</div><div class="bs-l">Views</div></div>
+        <div><div class="bs-v">${fmtNum(ytViews)}</div><div class="bs-l">YT</div></div>
+        <div><div class="bs-v">${fmtNum(igfbViews)}</div><div class="bs-l">IG+FB</div></div>
         <div><div class="bs-v">${bCount}</div><div class="bs-l">Reels</div></div>
       </div>
       <div class="topic-preview"><strong>Next:</strong> ${esc(nextTopic)}</div>
@@ -1846,7 +1965,7 @@ function renderStudyUI() {
   if (b2) { b2.textContent = on ? 'Study ON' : 'Study OFF'; b2.className = on ? 'sm pri' : 'sm'; }
   if (note) note.textContent = on
     ? 'Study Mode ON · Auto-publish paused while All-5 agents train'
-    : 'Production Live · Fast-Cut Cinema Engine v3.2';
+    : 'AIRA Studio OS v8.1 · Zero-Browser 2D + 4 AM Machine';
 }
 
 async function toggleStudyMode() {
@@ -2690,6 +2809,233 @@ window.addEventListener('DOMContentLoaded', () => {
   if (S.pinHash) openLockScreen('unlock', 'Enter Studio Passcode to unlock');
   if (S.repo && S.pat) syncAll();
 });
+
+/* ================= v8.1 FLAGSHIP: SCOUT BRIEF, 5-STAGE PIPELINE, BATTERY & DIRECTOR DOSSIER ================= */
+function renderScoutBrief() {
+  const dateEl = document.getElementById('scoutBriefDate');
+  const bodyEl = document.getElementById('scoutBriefBody');
+  if (!dateEl || !bodyEl) return;
+  const mb = S.morningBrief || {};
+  const bMap = mb.brands || {};
+  const keys = Object.keys(bMap);
+  if (!keys.length) {
+    dateEl.textContent = 'Not Run Yet';
+    bodyEl.innerHTML = 'Tap <strong>Sync YT &amp; Scout</strong> in Studio to fetch live YouTube views, 4 AM story picks &amp; SEO keywords.';
+    return;
+  }
+  dateEl.textContent = mb.date_ist || 'Today';
+  bodyEl.innerHTML = keys.map((bid) => {
+    const b = bMap[bid] || {};
+    const top1 = (b.top3 || [])[0] || {};
+    const kws = (b.seo_keywords || []).slice(0, 4).map((k) => `<span class="pill" style="font-size:9.5px">${esc(k)}</span>`).join(' ');
+    return `<div style="padding:7px 0;border-bottom:1px solid var(--border)">
+      <div style="font-weight:700;color:var(--text);font-size:12px">${esc(b.brand_name || bid)} <span class="mute" style="font-weight:500">(${b.leads_scanned || 0} leads)</span></div>
+      <div style="margin-top:2px;color:var(--text-2)"><strong>#1:</strong> ${esc(top1.topic || 'Ready')}</div>
+      ${kws ? `<div class="row" style="margin-top:4px;gap:4px">${kws}</div>` : ''}
+    </div>`;
+  }).join('');
+}
+
+function renderPipelineStepper(latestRun) {
+  const ids = ['ps-1', 'ps-2', 'ps-3', 'ps-4', 'ps-5'];
+  const els = ids.map((id) => document.getElementById(id));
+  if (!els[0]) return;
+  els.forEach((e) => { e.className = 'p-step'; });
+
+  const hasScout = Object.keys(S.morningBrief?.brands || {}).length > 0;
+  const reels = S.history?.reels || [];
+  const lastReel = reels.length ? reels[reels.length - 1] : null;
+  if (hasScout) els[0].classList.add('done');
+
+  if (latestRun && (latestRun.status === 'in_progress' || latestRun.status === 'queued')) {
+    els[0].classList.add('done');
+    els[1].classList.add('active');
+    els[2].classList.add('active');
+    return;
+  }
+  if (lastReel) {
+    if (lastReel.error) {
+      els[1].classList.add('done');
+      els[3].classList.add('err');
+    } else {
+      els[1].classList.add('done');
+      els[2].classList.add('done');
+      els[3].classList.add('done');
+      const pub = lastReel.publish || {};
+      if (pub.youtube?.status === 'ok' || pub.vault?.status === 'ok') els[4].classList.add('done');
+    }
+  }
+}
+
+function renderBatteryUI() {
+  const bat = S.morningBrief?.system_battery || {};
+  const localKeys = [S.gemini, S.gemini2, S.gemini3].filter(Boolean).length;
+  const repoKeys = Number(bat.gemini_configured_count || 0);
+  const activeSlot = bat.gemini_active_slot || (S.gemini ? 1 : (S.gemini2 ? 2 : (S.gemini3 ? 3 : 0)));
+  const oauthLive = Number(bat.oauth_live_count || 0);
+  const oauthTot = Number(bat.oauth_total || (S.config?.brands || []).filter((b) => b.enabled).length || 6);
+  const pct = typeof bat.battery_pct === 'number' ? bat.battery_pct : (localKeys > 0 ? 75 : 50);
+
+  const pctEl = document.getElementById('batPctLbl');
+  const fillEl = document.getElementById('batBarFill');
+  const pillsEl = document.getElementById('batQuickPills');
+  if (!pctEl || !fillEl || !pillsEl) return;
+
+  pctEl.textContent = `⚡ ${pct}%`;
+  const col = pct >= 80 ? 'var(--green)' : (pct >= 50 ? 'var(--amber)' : 'var(--red)');
+  pctEl.style.color = col;
+  fillEl.style.width = `${Math.max(8, Math.min(100, pct))}%`;
+  fillEl.style.background = col;
+  pillsEl.innerHTML = `<span>Gemini #${activeSlot || '—'} (${Math.max(repoKeys, localKeys)}/3)</span><span>·</span><span>YT ${oauthLive}/${oauthTot}</span><span>·</span><span>2D Free</span>`;
+}
+
+function openBatteryModal() {
+  const bat = S.morningBrief?.system_battery || {};
+  const oauth = S.morningBrief?.oauth_health || [];
+  const gKeys = bat.gemini_keys || [
+    { slot: 1, env: 'GEMINI_API_KEY', configured: !!S.gemini, tail: S.gemini ? '...' + S.gemini.slice(-4) : '' },
+    { slot: 2, env: 'GEMINI_API_KEY_2', configured: !!S.gemini2, tail: S.gemini2 ? '...' + S.gemini2.slice(-4) : '' },
+    { slot: 3, env: 'GEMINI_API_KEY_3', configured: !!S.gemini3, tail: S.gemini3 ? '...' + S.gemini3.slice(-4) : '' },
+  ];
+  const body = document.getElementById('batteryModalBody');
+  const keyRows = gKeys.map((k) => {
+    const isAct = k.slot === (bat.gemini_active_slot || 1) && k.configured;
+    return `<div class="row between" style="padding:6px 0;border-bottom:1px solid var(--border);font-size:12px">
+      <span><strong>Gemini Key #${k.slot}</strong> <span class="mute">${esc(k.tail || 'not set')}</span></span>
+      <span class="pill ${isAct ? 'ok' : (k.configured ? 'info' : 'err')}">${isAct ? 'ACTIVE' : (k.configured ? 'STANDBY' : 'EMPTY')}</span>
+    </div>`;
+  }).join('');
+
+  const oauthRows = oauth.length ? oauth.map((o) => {
+    const st = String(o.status || '');
+    const cls = st.startsWith('PRODUCTION') ? 'ok' : (st.startsWith('TESTING') ? 'warn' : 'err');
+    return `<div class="row between" style="padding:5px 0;border-bottom:1px solid var(--border);font-size:11.5px">
+      <span>${esc(o.brand || '')}</span>
+      <span class="pill ${cls}">${esc(st)}</span>
+    </div>`;
+  }).join('') : '<div class="mute" style="font-size:11.5px">Run "Sync YT &amp; Scout" once to populate live 6-channel OAuth audit.</div>';
+
+  body.innerHTML = `
+    <div style="margin-bottom:10px">
+      <div style="font-size:11px;font-weight:700;color:var(--text-3);margin-bottom:4px">GEMINI API KEY POOL (BOARDROOM + CREATOR)</div>
+      ${keyRows}
+    </div>
+    <div style="margin-bottom:10px">
+      <div style="font-size:11px;font-weight:700;color:var(--text-3);margin-bottom:4px">FREE CORE ENGINES (₹0/MONTH)</div>
+      <div class="row" style="gap:5px;flex-wrap:wrap">
+        <span class="pill ok">2D Render: ${esc(bat.render_engine || 'Zero-Browser Pillow+FFmpeg')}</span>
+        <span class="pill ok">Voice: ${esc(bat.voice_engine || 'Edge Podcast Master')}</span>
+        <span class="pill ${bat.yt_api_active ? 'ok' : 'warn'}">YT Data API: ${bat.yt_api_active ? 'Active' : 'Check Secret'}</span>
+        <span class="pill ${bat.telegram_active ? 'ok' : 'warn'}">Telegram: ${bat.telegram_active ? 'Connected' : 'Check'}</span>
+      </div>
+    </div>
+    <div>
+      <div style="font-size:11px;font-weight:700;color:var(--text-3);margin-bottom:4px">YOUTUBE 6-CHANNEL OAUTH STATUS</div>
+      ${oauthRows}
+    </div>`;
+  openModal('batteryModal');
+}
+
+function openDirectorDossier(key) {
+  setMeetTarget(key);
+  const t = getTeam();
+  const ag = key === 'aira' ? t.aira : (t[key] || { name: key, role: 'Director' });
+  const reels = S.history?.reels || [];
+  const okReels = reels.filter((r) => !r.error);
+  const errReels = reels.filter((r) => !!r.error);
+  const avgScript = okReels.length ? (okReels.reduce((a, r) => a + Number(r.quality_score || 8.5), 0) / okReels.length).toFixed(1) : '—';
+  const avgVis = okReels.length ? (okReels.reduce((a, r) => a + Number(r.visual_score || 9.0), 0) / okReels.length).toFixed(1) : '—';
+  const mb = S.morningBrief || {};
+  const bArr = Object.values(mb.brands || {});
+  const totalLeads = bArr.reduce((a, b) => a + Number(b.leads_scanned || 0), 0);
+  const totalSeoKw = bArr.reduce((a, b) => a + ((b.seo_keywords || []).length), 0);
+  const chViews = Number(S.channelStats?.total_views || 0);
+  const chSubs = Number(S.channelStats?.total_subscribers || 0);
+  const bat = mb.system_battery || {};
+  const lessons = (S.mistakes?.lessons || []).length;
+
+  const profiles = {
+    aira: {
+      sched: '24/7 Chief of Staff · Hard QA Gate (8.0/10)',
+      duty: 'Approves every script & 2D visual pass, enforces Fair-Use & brand rules, coordinates all 4 directors, and sends Telegram executive dispatches.',
+      stats: [
+        { v: `${okReels.length}/${reels.length}`, l: 'QA Approved / Total' },
+        { v: `${errReels.length}`, l: 'Blocked & Protected' },
+        { v: `${lessons}`, l: 'Mistakes Logged' },
+        { v: `${bat.battery_pct || 100}%`, l: 'Studio Battery' },
+      ],
+    },
+    agent1: {
+      sched: '4:00 AM Blueprint + 6:00 PM Daily Scriptwriter',
+      duty: 'Writes 10-12 beat High-Stakes 2D-native scripts with 60% mid-video twist, debate CTAs, and live YouTube SEO titles/tags.',
+      stats: [
+        { v: `${okReels.length}`, l: 'Scripts Produced' },
+        { v: `${avgScript}/10`, l: 'Avg Script Score' },
+        { v: `${totalSeoKw}`, l: 'SEO Keywords Used' },
+        { v: `${bArr.length}/6`, l: 'Brands Briefed Today' },
+      ],
+    },
+    agent4: {
+      sched: '6:00 PM Zero-Browser 2D Studio + Audio Master',
+      duty: 'Renders 14 story-matched 2D cartoon worlds via pure Python Pillow+FFmpeg (zero Chrome crashes) + Podcast-EQ Hindi/English narration & SFX.',
+      stats: [
+        { v: `${okReels.length}`, l: '2D Reels Rendered' },
+        { v: `${avgVis}/10`, l: 'Avg Visual Score' },
+        { v: '14 Worlds', l: 'Dynamic 2D Scenes' },
+        { v: '30 FPS HD', l: '1080×1920 Output' },
+      ],
+    },
+    agent2: {
+      sched: '4:00 AM Outlier/SEO Scout + 9:30 AM Daily Pulse',
+      duty: 'Scans YouTube Shorts outliers, YouTube Autocomplete SEO keywords, Reddit viral threads, Google Trends/News & tracks live YouTube network views.',
+      stats: [
+        { v: fmtNum(chViews), l: 'Live YT Views' },
+        { v: fmtNum(chSubs), l: 'Live YT Subs' },
+        { v: `${totalLeads}`, l: 'Live Leads Scanned' },
+        { v: `${totalSeoKw}`, l: 'SEO Keywords Found' },
+      ],
+    },
+    agent3: {
+      sched: '4:00 AM OAuth Audit + 24/7 Watchdog & 3x Retry',
+      duty: 'Audits all 6 YouTube OAuth tokens (Production vs Testing), monitors Gemini Key Pool 1/2/3, runs 3x upload retries & Telegram health alerts.',
+      stats: [
+        { v: `${bat.oauth_live_count || 0}/${bat.oauth_total || 6}`, l: 'YT OAuth Live' },
+        { v: `${bat.oauth_prod_count || 0}/${bat.oauth_total || 6}`, l: 'Permanent Prod' },
+        { v: `${bat.gemini_configured_count || 1}/3`, l: 'Gemini Key Pool' },
+        { v: S.health?.overall_status || 'READY', l: 'System Health' },
+      ],
+    },
+  };
+  const info = profiles[key] || profiles.aira;
+  document.getElementById('dosName').textContent = ag.name;
+  document.getElementById('dosRole').textContent = `${ag.role} · ${info.sched}`;
+  document.getElementById('dosBody').innerHTML = `
+    <div style="font-size:12.5px;color:var(--text-2);line-height:1.5;margin-bottom:8px">${esc(info.duty)}</div>
+    <div class="dos-grid">${info.stats.map((x) => `<div class="dos-stat"><div class="dv">${esc(x.v)}</div><div class="dl">${esc(x.l)}</div></div>`).join('')}</div>`;
+  const btn = document.getElementById('dosTalkBtn');
+  btn.textContent = `Order ${ag.name}`;
+  btn.onclick = () => { closeModal('directorModal'); document.getElementById('chatInput')?.focus(); };
+  openModal('directorModal');
+}
+
+async function resetTrialData() {
+  if (!S.repo || !S.pat) return toast('Connect GitHub repo first');
+  if (!confirm('Reset all Studio trial counts (Reels history, Mistakes Notebook & Series state) to 0 for a clean Day-1 start?\n\nYour real YouTube channel views will stay safely synced.')) return;
+  try {
+    toast('Resetting trial logs to 0...');
+    const hFile = await readRepoFile('data/history.json').catch(() => ({ sha: '' }));
+    await writeRepoFile('data/history.json', JSON.stringify({ reels: [] }, null, 2) + '\n', hFile.sha, 'chore(reset): clean-slate trial reset to 0');
+    const mFile = await readRepoFile('data/mistakes_notebook.json').catch(() => ({ sha: '' }));
+    await writeRepoFile('data/mistakes_notebook.json', JSON.stringify({ lessons: [] }, null, 2) + '\n', mFile.sha, 'chore(reset): clear trial mistakes log');
+    const sFile = await readRepoFile('data/series_state.json').catch(() => ({ sha: '' }));
+    await writeRepoFile('data/series_state.json', JSON.stringify({}, null, 2) + '\n', sFile.sha, 'chore(reset): reset trial series state');
+    toast('Clean-slate reset done! Syncing...');
+    await syncAll();
+  } catch (e) {
+    toast('Reset failed: ' + e.message);
+  }
+}
+
 </script>
 </body>
 </html>
