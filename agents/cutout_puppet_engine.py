@@ -409,11 +409,11 @@ def render_cutout_puppet_video(
         sd.line([(0, y), (W, y)], fill=(8, 10, 18, a))
 
     # Top header text
-    brand_tag = _strip_unsupported_chars(brand.get("name", "AIRA STUDIO")).upper()[:28]
+    brand_tag = re.sub(r"\s*\([^)]*\)", "", _strip_unsupported_chars(brand.get("name", "AIRA STUDIO"))).strip().upper()[:28]
     short_title = _strip_unsupported_chars(plan.get("title", "")).upper()
     if len(short_title) > 30:
         short_title = short_title[:29].rsplit(" ", 1)[0]
-    cta_prompt = _strip_unsupported_chars(plan.get("cta_keyword") or plan.get("cta_prompt") or "YES  or  NO ?").upper()[:26]
+    cta_prompt = _strip_unsupported_chars(plan.get("cta_keyword") or plan.get("cta_prompt") or "YES  or  NO ?").upper()[:36]
 
     # Cache base scaled sprites to keep 30fps render fast on GitHub Actions CPU
     sprite_cache = {}
@@ -640,8 +640,15 @@ def render_cutout_puppet_video(
             draw.text((W // 2 - (pb[2] - pb[0]) // 2, cy + 20), pl, font=font_cta_sm, fill=(180, 200, 230, 255))
             chars = max(1, min(len(cta_prompt), int(cta_dt * 18)))
             typed = cta_prompt[:chars] + ("|" if chars < len(cta_prompt) and (f // 6) % 2 == 0 else "")
-            cb = draw.textbbox((0, 0), typed, font=font_cta_lg)
-            draw.text((W // 2 - (cb[2] - cb[0]) // 2, cy + 72), typed, font=font_cta_lg, fill=(255, 228, 65, 255))
+            cta_f = font_cta_lg
+            for sz in (42, 36, 31, 26):
+                tf = ImageFont.truetype(font_bold, sz)
+                tb_full = draw.textbbox((0, 0), cta_prompt, font=tf)
+                if (tb_full[2] - tb_full[0]) <= (W - 220):
+                    cta_f = tf
+                    break
+            cb = draw.textbbox((0, 0), typed, font=cta_f)
+            draw.text((W // 2 - (cb[2] - cb[0]) // 2, cy + 74), typed, font=cta_f, fill=(255, 228, 65, 255))
 
         # Progress bar
         pw = int(W * (f / max(1, total_frames - 1)))

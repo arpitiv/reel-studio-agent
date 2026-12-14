@@ -1,0 +1,155 @@
+{
+  "hook_formulas": {
+    "cold_open_twist": [
+      "Raat ke [TIME] baje [SHOCKING EVENT] hua, aur sabse pehla shaq [WRONG SUSPECT] pe gaya!",
+      "[BIG NUMBER] ka nuksaan sirf [TINY ACTION] ki wajah se hua — par asli culprit koi aur tha!"
+    ],
+    "myth_vs_reality": [
+      "India mein 90% log maante hain ki [POPULAR MYTH], jabki asli math bilkul ulta hai!",
+      "Agar tum bhi [COMMON HABIT] ko safe samajhte ho, toh agle 30 seconds tumhara dimag hila denge!"
+    ],
+    "chain_reaction": [
+      "Socho agar [WILD TRIGGER] sirf 60 seconds ke liye ho jaye — Minute 1 mein hi sab badal jayega!",
+      "Sirf ek chhota sa [TRIGGER] kaise 24 ghante mein [HUGE CONSEQUENCE] bana deta hai, step by step dekho!"
+    ],
+    "two_side_debate": [
+      "[PERSON A] bola [BOLD CLAIM], par [PERSON B] ne ek hi sawaal se poora game palat diya!",
+      "Sab bolte hain [OPTION A] better hai, par data dekhoge toh [OPTION B] ne sabko peeche chhod diya!"
+    ],
+    "forensic_clue": [
+      "[MOVIE/CASE] ke [TIMESTAMP/SCENE] mein 99% logon ne ek chhota sa clue miss kar diya!",
+      "Is ek [TINY OBJECT] pe likha sirf ek number poori kahani ka sabse bada raaz khol deta hai!"
+    ]
+  },
+  "examples": {
+    "brand_1_suspense": {
+      "cold_open_twist": {
+        "title": "2 AM Library Diary Secret",
+        "beats": [
+          "KABIR: Meera, raat ke do baje mera hostel room khula tha, aur mere saare exam notes gayab hain!",
+          "MEERA: Ruko Kabir, corridor ke CCTV footage mein kisi aur ka nahi, sirf tumhari yellow hoodie dikhi hai!",
+          "KABIR: Kya bakwas hai, shaam ko main canteen mein chai pee raha tha aur mera bag table pe rakha tha!",
+          "MEERA: Exactly, canteen se library tak sirf ek hi insaan tumhare bag ke peeche-peeche chal raha tha!",
+          "KABIR: Wait, library desk par yeh khuli diary kiski padi hai, iske first page pe mera roll number likha hai!",
+          "MEERA: Panna palto Kabir, notes chori nahi hue — tumhare roommate ne paper leak raid se bachane ko chhupaye the!",
+          "KABIR: Matlab agar kal subah checking mein woh notes mere room se milte toh mera poora semester cancel ho jata!",
+          "MEERA: Ab tum batao, aise roommate ko THANK YOU bologe ya abhi bhi DOUBT karoge? Comment mein likho!"
+        ]
+      },
+      "two_side_debate": {
+        "title": "Canteen Bill Wali Dosti",
+        "beats": [
+          "KABIR: Meera, aaj phir Rohan ne canteen ka 450 rupaye ka bill diya aur bola baad mein dekh lenge!",
+          "MEERA: Kabir, jo dost har baar bill bhare, zaroori nahi woh ameer ho — kabhi uska UPI history dekha hai?",
+          "KABIR: Arre woh toh bolta hai uske papa har mahine 15 hazaar pocket money bhejte hain hostel ke liye!",
+          "MEERA: Jhuth! Kal raat maine usko library ke bahar junior students ke assignment type karte hue dekha tha!",
+          "KABIR: Wait what? Woh poore din lecture attend karta hai aur raat ko 3 baje tak freelancing karta hai?",
+          "MEERA: Haan Kabir, aur pichhle mahine jab tumhari mess fees short thi, usne chupke se warden ko pay kar di thi!",
+          "KABIR: Yaar mujhe laga woh sirf show-off kar raha hai, aaj sham ki chai aur samosa meri taraf se pakka!",
+          "MEERA: Kya tumhare group mein bhi koi aisa silent dost hai? Uske liye RESPECT ya TAG likho comment mein!"
+        ]
+      }
+    },
+    "brand_2_whatif": {
+      "chain_reaction": {
+        "title": "India Ka Internet 1 Ghanta Band",
+        "beats": [
+          "Socho agar kal subah 10 baje poore India ka internet sirf ek ghante ke liye bilkul band ho jaye!",
+          "Pehle 5 minute mein hi 40 crore UPI payments atak jayenge, aur chai-auto walon ke saamne lambi line lag jayegi!",
+          "15 minute baad Zomato, Swiggy aur Blinkit ke lakhs riders bina map aur OTP ke sadak par ruk jayenge!",
+          "30 minute ke andar stock market NSE pe trading freeze ho jayegi aur hazaaron crore ke orders hawa mein latak jayenge!",
+          "45 minute pe sabse bada chaos hoga — bina WhatsApp aur Google Maps ke log ek dusre se rasta poochne lagenge!",
+          "Par asli twist 60 minute baad aayega: ek ghante mein India ki digital economy ko karib 2,500 crore ka jhatka lagega!",
+          "Aur sabse funny baat yeh hogi ki us ek ghante mein aadhe hostels mein log pehli baar phone chhod ke baat karenge!",
+          "Sach batao, bina internet 1 ghanta tum SURVIVE kar loge ya PANIC ho jaoge? Comment mein likho!"
+        ]
+      },
+      "myth_vs_reality": {
+        "title": "Subah 4 Baje Uthne Ka Sach",
+        "beats": [
+          "Har motivational video bolta hai ki subah 4 baje uthne se hi tum crorepati aur topper banoge — par yeh sach hai kya?",
+          "Science ke hisaab se har insaan ka biological clock alag hota hai, jise sleep researchers chronotype kehte hain!",
+          "Agar tum raat 1 baje sote ho aur zabardasti 4 baje uth jao, toh tumhara dimaag sirf 3 ghante ki neend pe chalta hai!",
+          "Studies dikhati hain ki 6 ghante se kam neend lene par memory recall 40 percent tak gir jata hai aur focus zero hota hai!",
+          "Duniya ke kai top coders, writers aur founders raat ke 11 se 2 baje ke beech apna best kaam karte hain!",
+          "Asli twist yeh hai ki success subah 4 baje uthne se nahi, balki roz fix 7 ghante neend aur 4 ghante deep work se aati hai!",
+          "Toh kal se alarm se ladna band karo aur apna peak focus time pakad ke usi slot mein bina phone kaam karo!",
+          "Tum kis team mein ho — MORNING 5 AM ya NIGHT OWL? Apna time comment mein batao!"
+        ]
+      }
+    },
+    "brand_3_thriller": {
+      "cold_open_twist": {
+        "title": "11:58 PM Last Metro Coach",
+        "beats": [
+          "Raat ke 11 bajkar 58 minute pe Aarav aakhiri metro ke khali coach mein chadha, aur uska phone 1 percent pe tha!",
+          "Samne wali seat pe ek buzurg aadmi bina palke jhapkaye khidki ke bahar andhere tunnel ko ghur raha tha!",
+          "Aarav ne notice kiya ki coach ke sheeshe mein uski khud ki parchhai dikh rahi thi, par us aadmi ki reflection gayab thi!",
+          "Train agle station pe bina ruke tez speed se nikal gayi, aur upar ki tube light teen baar band hoke chali!",
+          "Ghabra kar Aarav ne emergency button dabane ke liye haath badhaya, tabhi us aadmi ne dheeme se uska naam liya!",
+          "Asli twist tab aaya jab light jali — woh koi bhoot nahi, station ka blind night-guard tha jo angle ki wajah se glass mein nahi dikha!",
+          "Aur train isliye nahi ruki kyunki Rajiv Chowk ka platform midnight maintenance ke liye band tha, jo announcement Aarav ne headphones mein miss ki!",
+          "Agar tum us khali coach mein hote toh EMERGENCY button dabate ya CHUPCHAAP baithe rehte? Comment karo!"
+        ]
+      }
+    },
+    "brand_4_paisa": {
+      "myth_vs_reality": {
+        "title": "Rs 500 Se Bank Account Freeze",
+        "beats": [
+          "Kya tum jaante ho ki kisi anjaan insaan se aaye sirf 500 rupaye tumhara poora 2 lakh ka bank account freeze kar sakte hain?",
+          "Aajkal OLX, Telegram task aur P2P crypto deals mein scammers chori ka paisa chhote-chhote amounts mein logo ko bhejte hain!",
+          "Maan lo kisi cyber fraudster ne kisi victim ke 1 lakh rupaye loot kar usmein se 500 rupaye tumhare UPI pe bhej diye!",
+          "Jaise hi asli victim cybercrime portal 1930 pe complaint karta hai, police poori money trail ko Layer 1 se Layer 4 tak track karti hai!",
+          "Bank ko order milta hai aur jis-jis account mein woh paisa gaya hota hai, uspe bina warning debit freeze ya lien mark lag jata hai!",
+          "Asli twist yeh hai ki tumne koi crime nahi kiya, phir bhi account unfreeze karwane mein 2 se 6 mahine court-thana lag sakta hai!",
+          "Bachne ka simple rule: kabhi bhi unknown person ke liye UPI receive karke cash mat do, aur P2P mein sirf verified merchant choose karo!",
+          "Kya tumne kabhi kisi unknown se UPI payment receive kiya hai? Comment mein SAFE ya RISKY likho!"
+        ]
+      },
+      "forensic_clue": {
+        "title": "Zero Cost EMI Ka Asli Jaal",
+        "beats": [
+          "60,000 rupaye ka phone Zero Cost EMI pe lene se pehle is bill ki sabse neeche wali ek line zaroor dekh lena!",
+          "Dukaan aur app dono bolte hain ki 6 mahine tak zero interest lagega, toh tum khush hoke card swipe kar dete ho!",
+          "Par RBI ke rules ke hisaab se koi bhi bank credit card EMI pe zero percent interest de hi nahi sakta!",
+          "Toh company kya karti hai: woh bank ka 15 percent interest pehle hi tumhare upfront discount se kaat leti hai!",
+          "Upar se bank har mahine ke interest component par 18 percent GST aur 299 rupaye processing fee alag se jod deta hai!",
+          "Asli twist yeh hai ki 60,000 ke phone pe tum bina jaane karib 3,200 se 4,500 rupaye extra chuka dete ho!",
+          "Isliye jab bhi Zero Cost EMI dikhe, pehle full cash discount compare karo — agar cash pe 3,000 sasta hai toh EMI fake hai!",
+          "Agli baar phone lene pe tum FULL CASH doge ya ZERO EMI choose karoge? Comment mein batao!"
+        ]
+      }
+    },
+    "brand_5_cinedecode": {
+      "forensic_clue": {
+        "title": "Inception Ka Spinning Top Jhoot",
+        "beats": [
+          "Inception ke ending scene mein 99 percent logon ne spinning top ko dekha, par Christopher Nolan ne asli clue kahi aur chhupaya tha!",
+          "Poori movie mein Cobb bolta hai ki agar uska lattu ghumta raha toh woh sapne mein hai, aur gir gaya toh reality mein!",
+          "Isliye aakhiri frame mein jab camera lattu ke rukne se pehle cut ho jata hai, sab log aaj tak debate karte rehte hain!",
+          "Par dhyan se Cobb ka left hand dekho — movie ke har ek dream scene mein uski ungli mein wedding ring pehni hui hai!",
+          "Jabki har ek real-world scene mein, chahe Paris ho ya airport, uske haath mein koi wedding ring nahi hoti!",
+          "Asli twist yeh hai ki lattu toh uski wife Mal ka totem tha — Cobb ka asli totem hamesha uski wedding ring thi!",
+          "Aur final airport scene mein jab woh apne bachhon se milta hai, uske haath mein ring nahi hai — matlab woh 100 percent reality mein tha!",
+          "Tumne yeh wedding ring detail pehle notice ki thi ya aaj pehli baar pata chali? Comment YES ya MIND BLOWN!"
+        ]
+      }
+    },
+    "brand_6_world_en": {
+      "forensic_clue": {
+        "title": "Why Dam Walls Are Curved",
+        "beats": [
+          "Have you ever noticed why massive concrete dams like Hoover Dam curve toward the water instead of away from it?",
+          "At first glance, curving backward looks safer, like a giant shield bracing against trillions of liters of pushing water!",
+          "But concrete has one fatal weakness: it is insanely strong under compression, yet snaps easily when pulled apart under tension!",
+          "If a flat wall tries to hold back a 200-meter-deep reservoir, water pressure bends the center outward and cracks the concrete!",
+          "By curving the arch directly into the lake, engineers turn all that crushing water pressure into pure inward compression!",
+          "The real twist is that the harder the water pushes against the dam, the tighter the arch locks into the canyon rock walls!",
+          "That single geometric trick lets a relatively thin curved concrete wall hold back 35 billion cubic meters of water for over a century!",
+          "Did you guess the arch pushes into the water or away from it? Comment ARCH or FLAT below!"
+        ]
+      }
+    }
+  }
+}

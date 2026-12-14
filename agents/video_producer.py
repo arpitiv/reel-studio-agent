@@ -48,6 +48,13 @@ REAL_BRAND_SANITIZE_MAP = [
 ]
 
 
+def _normalize_indian_currency_tts(text: str) -> str:
+    """Fix Edge-TTS reading 'Rs 1 lakh' as 'ek rupaya lakh' -> '1 lakh rupaye'."""
+    t = str(text or "")
+    t = re.sub(r"(?i)(?:Rs\.?|₹)\s*([\d,]+(?:\.\d+)?)\s*(lakh|lakhs|crore|crores|hazaar|thousand)", r"\1 \2 rupaye", t)
+    t = re.sub(r"(?i)(?:Rs\.?|₹)\s*([\d,]+(?:\.\d+)?)", r"\1 rupaye", t)
+    return t
+
 def sanitize_fictional_brands(text: str) -> str:
     s = str(text or "")
     for pat, repl in REAL_BRAND_SANITIZE_MAP:
@@ -720,7 +727,7 @@ def render_reel(brand: dict, config: dict, plan: dict, work_dir: Path, out_mp4: 
             b["speaker"] = spk
             voice = brand.get("voices", {}).get(spk) or brand.get("voices", {}).get("speaker_a", "hi-IN-MadhurNeural")
             vo_p = work_dir / f"vo_{i}.wav"
-            spoken_text = sanitize_fictional_brands(b.get("tts_line") or b.get("line") or b.get("caption_line", ""))
+            spoken_text = _normalize_indian_currency_tts(sanitize_fictional_brands(b.get("tts_line") or b.get("line") or b.get("caption_line", "")))
             d_style = "romance_dialogue" if (narrator_mode == "duo" or render_engine == "clip_bank") else "thriller"
             b_mood = str(b.get("mood") or b.get("emotion") or "neutral")
             dur, eng = synthesize_line(spoken_text, voice, brand.get("language", "hinglish"), vo_p, speaker=spk, preferred_engine=locked_tts_engine, dialogue_style=d_style, mood=b_mood, beat_idx=i, total_beats=len(beats))
@@ -740,7 +747,7 @@ def render_reel(brand: dict, config: dict, plan: dict, work_dir: Path, out_mp4: 
                     spk = b.get("speaker", "speaker_a") if narrator_mode == "duo" else "speaker_a"
                     voice = brand.get("voices", {}).get(spk) or brand.get("voices", {}).get("speaker_a", "hi-IN-MadhurNeural")
                     vo_p = work_dir / f"vo_{i}.wav"
-                    spoken_text = sanitize_fictional_brands(b.get("tts_line") or b.get("line") or b.get("caption_line", ""))
+                    spoken_text = _normalize_indian_currency_tts(sanitize_fictional_brands(b.get("tts_line") or b.get("line") or b.get("caption_line", "")))
                     dur, _ = synthesize_line(spoken_text, voice, brand.get("language", "hinglish"), vo_p, speaker=spk, preferred_engine="edge", dialogue_style="thriller")
                     durations[i] = dur
 
@@ -1014,7 +1021,7 @@ def render_reel(brand: dict, config: dict, plan: dict, work_dir: Path, out_mp4: 
         spk = b.get("speaker", "speaker_a")
         voice = brand.get("voices", {}).get(spk) or brand.get("voices", {}).get("speaker_a", "hi-IN-MadhurNeural")
         vo_p = work_dir / f"vo_{i}.wav"
-        spoken_text = sanitize_fictional_brands(b.get("tts_line") or b.get("line") or b.get("caption_line", ""))
+        spoken_text = _normalize_indian_currency_tts(sanitize_fictional_brands(b.get("tts_line") or b.get("line") or b.get("caption_line", "")))
         dur, eng = synthesize_line(spoken_text, voice, brand.get("language", "hinglish"), vo_p, speaker=spk, preferred_engine=locked_tts_engine)
         if locked_tts_engine == "auto" and eng in ("gemini", "edge"):
             locked_tts_engine = eng

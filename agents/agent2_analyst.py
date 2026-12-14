@@ -26,44 +26,8 @@ def save_json(path: Path, data):
 
 
 def call_gemini_resilient(prompt: str, primary_model: str, fallback_models=None) -> dict:
-    api_key = os.environ.get("GEMINI_API_KEY", "").strip()
-    if not api_key:
-        raise RuntimeError("Missing GEMINI_API_KEY")
-    models = []
-    for m in [primary_model] + (fallback_models or ["gemini-3.8-flash", "gemini-3.5-flash-lite"]):
-        m = (m or "").strip()
-        if m and m not in models:
-            models.append(m)
-
-    last_err = None
-    for m in models:
-        url = f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent"
-        headers = {"x-goog-api-key": api_key, "Content-Type": "application/json"}
-        payload = {
-            "contents": [{"parts": [{"text": prompt}]}],
-            "generationConfig": {"responseMimeType": "application/json"},
-        }
-        for attempt, wait_s in enumerate((10, 25, 45), start=1):
-            try:
-                resp = requests.post(url, headers=headers, json=payload, timeout=85)
-                if resp.status_code in (429, 500, 502, 503, 504):
-                    last_err = f"{m} HTTP {resp.status_code}"
-                    if attempt < 3:
-                        time.sleep(wait_s)
-                        continue
-                    break
-                if resp.status_code == 404:
-                    last_err = f"{m} HTTP 404"
-                    break
-                resp.raise_for_status()
-                txt = resp.json()["candidates"][0]["content"]["parts"][0]["text"]
-                return json.loads(txt[txt.find("{") : txt.rfind("}") + 1])
-            except Exception as exc:
-                last_err = f"{m}: {str(exc)[:140]}"
-                if attempt < 3:
-                    time.sleep(wait_s)
-    raise RuntimeError(f"All Gemini models failed: {last_err}")
-
+    from story_room import call_gemini_json as _unified_llm_json
+    return _unified_llm_json(prompt, model=primary_model or "gemini-2.5-flash", fallback_models=fallback_models, temperature=0.4)
 
 def fetch_ig_metrics(media_id: str, meta_token: str) -> dict:
     if not media_id or not meta_token:
@@ -667,6 +631,27 @@ def main():
         run_weekly_strategy(config, history, insights)
         send_weekly_ceo_report(config, insights)
 
+    # Auto-promote high-performing Shorts into data/winners_vault.json so Kael learns from real hits!
+    try:
+        wv_path = ROOT / "data/winners_vault.json"
+        wv = load_json(wv_path, {"winners": []})
+        existing_titles = {str(x.get("title", "")).lower() for x in (wv.get("winners") or [])}
+        for r in (history.get("reels") or [])[-30:]:
+            v_cnt = int((r.get("metrics") or {}).get("views") or 0)
+            t_str = str(r.get("title") or "").strip()
+            if v_cnt >= 400 and t_str and t_str.lower() not in existing_titles:
+                wv.setdefault("winners", []).append({
+                    "brand_id": r.get("brand_id"),
+                    "title": t_str,
+                    "format_id": r.get("format_id", ""),
+                    "views": v_cnt,
+                    "hook": r.get("hook", ""),
+                })
+                existing_titles.add(t_str.lower())
+        wv["winners"] = sorted(wv.get("winners") or [], key=lambda x: int(x.get("views") or 0), reverse=True)[:40]
+        save_json(wv_path, wv)
+    except Exception:
+        pass
     save_json(ROOT / "data/history.json", history)
     save_json(ROOT / "data/insights.json", insights)
     print(f"[SOREN + TEAM DONE] mode={args.mode}")

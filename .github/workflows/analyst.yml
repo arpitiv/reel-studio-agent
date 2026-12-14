@@ -47,7 +47,7 @@ jobs:
         run: |
           git config user.name "Soren Studio Analyst"
           git config user.email "analyst@reelstudio.local"
-          git add data/insights.json data/intel_brief.json data/reference_playbook.json data/history.json 2>/dev/null || true
+          git add data/insights.json data/intel_brief.json data/reference_playbook.json data/history.json data/winners_vault.json 2>/dev/null || true
           git diff --cached --quiet || git commit -m "chore(study): update team playbook, intel brief & analytics"
           git pull --rebase --autostash origin main || true
           git push

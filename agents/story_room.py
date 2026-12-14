@@ -738,9 +738,56 @@ BANNED_CLICHES = (
     "is video mein hum",
 )
 
+EMPTY_FILLER_PHRASES = (
+    "not what it seems",
+    "connecting the dots",
+    "the truth is near",
+    "truth behind",
+    "you won't believe",
+    "stay tuned to find out",
+    "kuch aur hi tha",
+)
 
-def _deterministic_script_qa(plan: dict, recent_titles: list) -> tuple:
-    """Fast zero-API-call hard quality validator."""
+HINGLISH_MARKERS = {
+    "hai", "hain", "tha", "thi", "the", "mein", "me", "ke", "ka", "ki", "ko",
+    "se", "par", "pe", "toh", "aur", "nahi", "kya", "kyun", "jab", "tab",
+    "agar", "lekin", "sirf", "bhi", "tum", "aap", "apna", "apne", "wala", "wali",
+}
+
+
+
+def _fetch_vault_example(brand_id: str, format_id: str) -> str:
+    """Mini-RAG Retriever: picks 1 matching Gold-Standard 135-word example + hook formula."""
+    vault_p = ROOT / "resources/script_vault.json"
+    if not vault_p.exists():
+        return ""
+    try:
+        v = json.loads(vault_p.read_text(encoding="utf-8"))
+        b_ex = (v.get("examples") or {}).get(brand_id) or {}
+        ex = b_ex.get(format_id) or (next(iter(b_ex.values())) if b_ex else None)
+        hooks = (v.get("hook_formulas") or {}).get(format_id) or []
+        winners_p = ROOT / "data/winners_vault.json"
+        win_note = ""
+        if winners_p.exists():
+            w = json.loads(winners_p.read_text(encoding="utf-8"))
+            bw = [x for x in (w.get("winners") or []) if x.get("brand_id") == brand_id][-2:]
+            if bw:
+                win_note = "PROVEN HIGH-VIEW WINNERS ON THIS CHANNEL: " + " | ".join(
+                    f"'{x.get('title')}' ({x.get('views', 0)} views, format={x.get('format_id','')})" for x in bw
+                )
+        lines = []
+        if hooks:
+            lines.append("PROVEN HOOK PATTERNS: " + " / ".join(hooks[:2]))
+        if ex:
+            lines.append(f"GOLD-STANDARD STYLE REFERENCE (MATCH THIS EXACT DEPTH, 13-18 WORDS/BEAT, AND TWIST QUALITY — NEVER COPY THIS TOPIC!):\nTitle: {ex.get('title')}\n" + "\n".join(f"  Beat {i+1}: {b}" for i, b in enumerate(ex.get("beats", []))))
+        if win_note:
+            lines.append(win_note)
+        return "\n".join(lines)
+    except Exception:
+        return ""
+
+def _deterministic_script_qa(plan: dict, recent_titles: list, lang: str = "hinglish") -> tuple:
+    """Strict zero-API-call quality gate: enforces 32-42s depth, Hinglish, and zero empty teaser fluff."""
     issues = []
     title = str(plan.get("title") or "").strip()
     beats = plan.get("beats") or []
@@ -749,17 +796,40 @@ def _deterministic_script_qa(plan: dict, recent_titles: list) -> tuple:
     if title.lower() in [t.lower() for t in recent_titles]:
         issues.append(f"Duplicate title '{title}'")
     if not (7 <= len(beats) <= 10):
-        issues.append(f"Need 7-10 beats (got {len(beats)})")
+        issues.append(f"Need 8 beats (got {len(beats)})")
+
     if beats:
+        all_text = " ".join(str(b.get("tts_line") or b.get("caption_line") or "") for b in beats)
+        all_words = all_text.split()
+        if len(all_words) < 105:
+            issues.append(f"Script too short ({len(all_words)} words; MUST be 115-150 words so video is 32-40s, NOT 16s!)")
+
+        short_beats = [i + 1 for i, b in enumerate(beats) if len(str(b.get("tts_line") or b.get("caption_line") or "").split()) < 10]
+        if len(short_beats) >= 2:
+            issues.append(f"Beats {short_beats} are too short (<10 words). Every beat MUST be 13-18 full spoken words!")
+
         first_line = str(beats[0].get("tts_line") or beats[0].get("caption_line") or "").lower()
         for cl in BANNED_CLICHES:
             if cl in first_line:
                 issues.append(f"Boring cliche opener '{cl}' in Beat 1")
                 break
+
+        low_all = all_text.lower()
+        for ef in EMPTY_FILLER_PHRASES:
+            if ef in low_all:
+                issues.append(f"Empty vague teaser phrase '{ef}' found — give the ACTUAL concrete fact/mechanism/twist instead!")
+                break
+
+        if lang != "en":
+            tokens = set(re.findall(r"[a-z]+", low_all))
+            hi_hits = len(tokens & HINGLISH_MARKERS)
+            if hi_hits < 8:
+                issues.append(f"Language error: wrote mostly English (only {hi_hits} Hindi/Hinglish words). MUST write natural spoken Indian Hinglish!")
+
         bgs = {str(b.get("bg_id") or "") for b in beats if b.get("bg_id")}
         if len(bgs) < 2:
             issues.append("Script must switch between at least 2 distinct backgrounds")
-    return (len(issues) == 0, "; ".join(issues))
+    return (len(issues) == 0, " | ".join(issues))
 
 
 def create_approved_script(brand: dict, config: dict, history: dict, insights: dict, custom_topic: str = "") -> dict:
@@ -819,6 +889,7 @@ def create_approved_script(brand: dict, config: dict, history: dict, insights: d
         else f"SOLO HOST: speaker is always 'speaker_a' ({spk_a}). Vary mood/pose between 'normal' and 'intense' across beats so the character reacts expressively."
     )
     topic_directive = f"MANDATORY USER TOPIC: {custom_topic}" if custom_topic else f"NICHE: {brand.get('niche')} | WEEKLY ANGLES: {brand.get('weekly_topics', [])[:5]}"
+    vault_ref = _fetch_vault_example(brand_id, chosen_fmt_id)
 
     def _build_prompt(repair_note: str = "") -> str:
         return f"""You are AIRA Studio OS — an elite 2D animated Shorts showrunner & scriptwriter for '{brand['name']}'.
@@ -828,6 +899,8 @@ def create_approved_script(brand: dict, config: dict, history: dict, insights: d
 MORNING SCOUT LIVE INTEL: {scout_hint or 'Use a fresh, concrete, high-curiosity real-world angle from the niche.'}
 MANDATORY NARRATIVE FORMAT FOR TODAY (NEVER repeat previous formats):
 -> {chosen_fmt_desc}
+
+{vault_ref}
 
 STRICT ANTI-REPETITION BAN (NEVER repeat or closely resemble these recent titles):
 {recent_titles or ['None yet']}
@@ -839,13 +912,15 @@ CAST & STAGE ASSETS AVAILABLE FOR THIS BRAND:
 - Available Framings: {["two_shot_left", "two_shot_right", "closeup_left", "closeup_right", "closeup_center"] if is_duo else ["closeup_center", "closeup_left", "closeup_right"]}
 - Available SFX: ["pop", "whoosh", "alarm", "cash_ding", "heartbeat", "boom", "ding"]
 
-ELITE SCRIPTWRITING STANDARDS (Beat 1-8, target 32-38 seconds total):
+ELITE SCRIPTWRITING STANDARDS (STRICTLY 8 BEATS, 120-145 TOTAL WORDS -> 34-40 SECONDS):
 1. {lang_rule}
-2. Beat 1 MUST hook in < 1.8 seconds mid-action with a concrete number, shock, or sharp question.
-3. Every beat must be 11-18 words MAX (tight, punchy, spoken rhythm — zero filler!).
-4. Include REAL, concrete specifics (exact Rs amounts, real physics/psychology mechanisms, hidden movie/book details, or sharp relatable twists — NEVER vague fluff).
-5. Beat 6 (index 5) MUST be the 'twist' / 'reveal' payoff (`"role": "twist"`, `"mood": "intense"`).
-6. Beat 8 (last beat) MUST end with a punchy binary debate question (`"role": "cta"`) plus a short 2-4 word `cta_keyword` (e.g., "SMART or SCAM?", "TEAM A or TEAM B?").
+2. LENGTH RULE (HARD REQUIREMENT): Every single beat MUST be **13 to 18 full spoken words** (NEVER 4-7 word stubs!). Total script MUST be 120-145 words.
+3. NO EMPTY TEASER FLUFF: NEVER write vague lines like "Connecting the dots", "The truth is near", "Not what it seems", or "Scammers create fake QR codes". Every beat MUST advance the actual story with a SPECIFIC real fact, concrete rupee amount, step-by-step scam/physics mechanism, or real plot detail!
+4. BEAT 1 (Hook): Drop straight into the shock/action with a specific number or moment.
+5. BEATS 2-5 (Escalation / Real Mechanics): Explain the exact HOW with real details (e.g., "Scammer OLX pe Rs 5,000 bhejne ke bahane collect-request QR bhejta hai, aur PIN daalte hi paisa kat jata hai!").
+6. BEAT 6 (index 5, `"role": "twist"`, `"mood": "intense"`): Deliver the ACTUAL jaw-dropping twist or hidden mechanism — NOT a vague question!
+7. BEAT 7 (Payoff / Takeaway): The exact consequence or practical rule viewers will remember.
+8. BEAT 8 (`"role": "cta"`): Punchy binary debate question + short `cta_keyword` (MAX 20 characters, e.g. "SAFE or RISKY?").
 {f"REPAIR FIX REQUIRED: {repair_note}" if repair_note else ""}
 
 Return ONLY valid JSON:
@@ -874,7 +949,7 @@ Return ONLY valid JSON:
 
     print(f"[STORY ROOM v10.0 1-CALL] {brand_id} | Format: {chosen_fmt_id} | BGs: {avail_bgs}")
     plan = call_gemini_json(_build_prompt(), model, fallbacks, temperature=0.85)
-    ok, issue_txt = _deterministic_script_qa(plan, recent_titles)
+    ok, issue_txt = _deterministic_script_qa(plan, recent_titles, lang=lang)
     if not ok:
         print(f"[AIRA QA REPAIR] {brand_id}: {issue_txt} -> running 1 surgical repair call...")
         plan = call_gemini_json(_build_prompt(issue_txt), model, fallbacks, temperature=0.72)
