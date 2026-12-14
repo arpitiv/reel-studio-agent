@@ -262,18 +262,16 @@
       "id": "brand_6_world_en",
       "name": "How The World Works EN",
       "enabled": true,
-      "render_engine": "cutout_puppet_2d",
-      "motion_style": "engineering_cutaway",
       "language": "english",
-      "target_region": "US",
+      "target_region": "GLOBAL",
+      "narrator_mode": "single",
       "template": "zack_rapid",
       "content_mode": "standalone",
-      "narrator_mode": "single",
-      "ai_label": true,
-      "art_style": "2D detailed graphic novel technical cutaway illustration, dramatic engineering scale and cross-section lighting, crisp ink linework, deep navy and warm gold highlights, zero text, no labels, no watermarks",
-      "niche": "Global English Engineering, Mega-Structures, Dams, Tunnels, Bridges & Everyday Infrastructure Explained Visually",
-      "character_bible": "Smart science communicator in sleek dark-navy zip jacket explaining complex machines and world systems",
       "book_theme": "",
+      "niche": "Global English Engineering, Mega-Structures, Dams, Tunnels, Bridges & Everyday Infrastructure Explained Visually",
+      "art_style": "2D detailed graphic novel technical cutaway illustration, dramatic engineering scale and cross-section lighting, crisp ink linework, deep navy and warm gold highlights, zero text, no labels, no watermarks",
+      "character_bible": "Smart science communicator in sleek dark-navy zip jacket explaining complex machines and world systems",
+      "ai_label": true,
       "voices": {
         "speaker_a": "en-US-AndrewNeural",
         "speaker_b": "en-US-AvaNeural"
@@ -287,8 +285,8 @@
         "How Undersea Internet Cables Carry 99% of Global Data",
         "How Skyscrapers Stay Standing During Massive Earthquakes"
       ],
-      "competitor_yt_channels": [],
       "custom_topic_queue": [],
+      "competitor_yt_channels": [],
       "promo_callout": "",
       "drive_folder_secret": "DRIVE_FOLDER_BRAND_6",
       "secret_prefix": "BRAND_6",
@@ -296,7 +294,7 @@
         "drive": true,
         "instagram": false,
         "facebook": false,
-        "youtube": true
+        "youtube": false
       }
     }
   ]
