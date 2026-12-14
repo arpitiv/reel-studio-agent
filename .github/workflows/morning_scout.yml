@@ -25,6 +25,8 @@ jobs:
       - name: Run 4 AM Morning Scout (Soren × Kael × AIRA × Orion)
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
           GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
           GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
           YT_API_KEY: ${{ secrets.YT_API_KEY }}

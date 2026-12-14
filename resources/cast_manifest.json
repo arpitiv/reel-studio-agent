@@ -1,0 +1,99 @@
+{
+  "brand_1_suspense": {
+    "duo": true,
+    "speaker_a_name": "KABIR",
+    "speaker_a_color": [
+      255,
+      145,
+      40
+    ],
+    "speaker_b_name": "MEERA",
+    "speaker_b_color": [
+      40,
+      215,
+      220
+    ],
+    "bgm_main": "bgm_campus_lofi.mp3",
+    "bgm_twist": "bgm_suspense.mp3",
+    "backgrounds": [
+      "canteen",
+      "corridor",
+      "library"
+    ]
+  },
+  "brand_2_whatif": {
+    "duo": false,
+    "speaker_a_name": "ROHAN",
+    "speaker_a_color": [
+      255,
+      95,
+      70
+    ],
+    "bgm_main": "bgm_campus_lofi.mp3",
+    "bgm_twist": "bgm_tech_drive.mp3",
+    "backgrounds": [
+      "street",
+      "rooftop"
+    ]
+  },
+  "brand_3_thriller": {
+    "duo": false,
+    "speaker_a_name": "VIKRAM",
+    "speaker_a_color": [
+      235,
+      55,
+      70
+    ],
+    "bgm_main": "bgm_suspense.mp3",
+    "bgm_twist": "bgm_suspense.mp3",
+    "backgrounds": [
+      "metro",
+      "alley"
+    ]
+  },
+  "brand_4_paisa": {
+    "duo": false,
+    "speaker_a_name": "DEV",
+    "speaker_a_color": [
+      45,
+      210,
+      130
+    ],
+    "bgm_main": "bgm_finance_tension.mp3",
+    "bgm_twist": "bgm_suspense.mp3",
+    "backgrounds": [
+      "studio",
+      "bank_street"
+    ]
+  },
+  "brand_5_cinedecode": {
+    "duo": false,
+    "speaker_a_name": "ZOYA",
+    "speaker_a_color": [
+      255,
+      200,
+      50
+    ],
+    "bgm_main": "bgm_tech_drive.mp3",
+    "bgm_twist": "bgm_suspense.mp3",
+    "backgrounds": [
+      "cinema",
+      "edit_desk"
+    ]
+  },
+  "brand_6_world_en": {
+    "duo": false,
+    "speaker_a_name": "ALEX",
+    "speaker_a_color": [
+      55,
+      195,
+      255
+    ],
+    "bgm_main": "bgm_tech_drive.mp3",
+    "bgm_twist": "bgm_finance_tension.mp3",
+    "backgrounds": [
+      "megadam",
+      "control_lab"
+    ]
+  }
+}

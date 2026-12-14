@@ -1,31 +1,6 @@
 {
-  "last_check": "2026-12-14T16:11:21.348376+00:00",
-  "overall_status": "HEALTHY",
-  "auto_retried_date": "",
-  "auto_retried_brands": [],
+  "last_check": null,
+  "overall_status": "READY",
   "alerts": [],
-  "brand_status": {
-    "brand_1_suspense": {
-      "status": "PENDING_FIRST_RUN"
-    },
-    "brand_2_whatif": {
-      "status": "PENDING_FIRST_RUN"
-    },
-    "brand_3_thriller": {
-      "status": "PENDING_FIRST_RUN"
-    },
-    "brand_4_paisa": {
-      "status": "PENDING_FIRST_RUN"
-    },
-    "brand_5_cinedecode": {
-      "status": "PENDING_FIRST_RUN"
-    },
-    "brand_6_world_en": {
-      "status": "PENDING_FIRST_RUN"
-    }
-  },
-  "alert_channels": {
-    "telegram_configured": true,
-    "email_configured": false
-  }
+  "brand_status": {}
 }

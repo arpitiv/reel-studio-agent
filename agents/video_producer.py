@@ -699,7 +699,7 @@ def render_reel(brand: dict, config: dict, plan: dict, work_dir: Path, out_mp4: 
         raise RuntimeError("Story plan returned 0 beats.")
 
     render_engine = str(brand.get("render_engine") or "standard").lower()
-    if render_engine in ("svg_cartoon_2d", "programmatic_motion", "illustrated_cinema", "motion_2d", "clip_bank"):
+    if render_engine in ("cutout_puppet_2d", "svg_cartoon_2d", "programmatic_motion", "illustrated_cinema", "motion_2d", "clip_bank"):
         narrator_mode = str(brand.get("narrator_mode") or "single").strip().lower()
         locked_tts_engine = "auto"
         vos, durations, engines_used = [], [], []
@@ -743,6 +743,13 @@ def render_reel(brand: dict, config: dict, plan: dict, work_dir: Path, out_mp4: 
                     spoken_text = sanitize_fictional_brands(b.get("tts_line") or b.get("line") or b.get("caption_line", ""))
                     dur, _ = synthesize_line(spoken_text, voice, brand.get("language", "hinglish"), vo_p, speaker=spk, preferred_engine="edge", dialogue_style="thriller")
                     durations[i] = dur
+
+        if render_engine == "cutout_puppet_2d":
+            from cutout_puppet_engine import render_cutout_puppet_video
+            print(f"[LYRA v10.0 CUTOUT PUPPET 2D] Rendering 100% offline 2D cartoon Short for {brand['id']}...")
+            meta = render_cutout_puppet_video(brand, plan, vos, work_dir, out_mp4)
+            meta["tts_engine"] = locked_tts_engine
+            return meta
 
         if render_engine == "svg_cartoon_2d":
             fallback_order = config.get("global", {}).get("image_fallback_order", ["cloudflare", "huggingface", "pollinations"])
