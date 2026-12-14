@@ -167,6 +167,60 @@
         "likes": null,
         "comments": null
       }
+    },
+    {
+      "timestamp": "2026-12-14T19:06:15.171680+00:00",
+      "brand_id": "brand_6_world_en",
+      "blueprint_id": "original",
+      "format_id": "two_side_debate",
+      "title": "Dams Defy Water Pressure",
+      "hook": "Massive dams hold back 40 billion tons of water without breaking",
+      "caption": "Discover the secret behind curved dam walls and how they defy water pressure! #Dams #WaterPressure #Engineering #Infrastructure",
+      "tags": [
+        "Dams",
+        "WaterPressure",
+        "Engineering",
+        "Infrastructure",
+        "CurvedWalls"
+      ],
+      "topic": "How curved dam walls hold back massive water pressure",
+      "summary": "Curved dam walls are designed to withstand massive water pressure by turning it into inward compression. This unique design allows the dam to hold back billions of cubic meters of water.",
+      "template": "zack_rapid",
+      "recovery_mode": false,
+      "duration": 31.57,
+      "beats_count": 8,
+      "quality_score": 9,
+      "visual_score": 10,
+      "visual_fixes": 0,
+      "aira_verdict": "This angle wins retention by revealing the surprising science behind curved dam walls",
+      "image_providers": [
+        "cutout_puppet_2d_offline"
+      ],
+      "tts_engine": "edge",
+      "publish": {
+        "vault": {
+          "status": "ok",
+          "asset_id": 881271601,
+          "blob_sha": "",
+          "filename": "brand_6_world_en_20261214_1901_Dams_Defy_Water_Pressure.mp4",
+          "asset_api_url": "https://api.github.com/repos/arpitiv/reel-studio-agent/releases/assets/881271601",
+          "download_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/reels-vault/brand_6_world_en_20261214_1901_Dams_Defy_Water_Pressure.mp4",
+          "size_bytes": 26543057
+        },
+        "drive": {
+          "status": "skipped",
+          "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy."
+        },
+        "youtube": {
+          "status": "ok",
+          "video_id": "IQ_6Goyyhek"
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
     }
   ]
 }
