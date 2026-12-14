@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-13T06:39:49.156412+00:00",
+  "updated_at": "2026-12-14T05:43:03.499919+00:00",
   "youtube_api_active": false,
   "benchmark_videos": [],
   "youtube_trending_in": [],
@@ -19,85 +19,66 @@
   "google_news_in": [
     {
       "source": "GoogleNews-IN",
-      "title": "Modi, Carney announce India-Canada trade deal and a new era in ties - The Hindu"
+      "title": "WhatsApp, Instagram, Facebook Down: Users Flags Issue With Messaging, App, Feeds On Downdetector - NDTV Profit"
     },
     {
       "source": "GoogleNews-IN",
-      "title": "Escaped tiger in India captured alive after search involving drones and elephants - The Guardian"
+      "title": "Canada clinches India trade deal with farm tariff concessions, investment pledges - CNBC"
     },
     {
       "source": "GoogleNews-IN",
-      "title": "US signals substantial conclusion of trade deal; Trump confirms meeting with Modi on sidelines of G20 summit - The New Indian Express"
+      "title": "Forty Indian coal miners feared trapped after mine explosion - Al Jazeera"
     },
     {
       "source": "GoogleNews-IN",
-      "title": "Escaped Vandalur tiger recaptured after eight-day search - The Hindu"
+      "title": "PM Modi four-nation tour highlights: PM Modi holds bilateral meeting with U.K. Prime Minister Andy Burnham - The Hindu"
     },
     {
       "source": "GoogleNews-IN",
-      "title": "Infiltration Bid Foiled On Pakistan Border In J&K's Samba. Then An Explosion Is Heard - NDTV"
+      "title": "Getting very close with India: Donald Trump on trade deal - The Hindu"
     },
     {
       "source": "GoogleNews-IN",
-      "title": "NCP(SP) mulls over forming a third front, Congress calls it BJP’s ‘B Team’ - The Hindu"
+      "title": "As Trump Hosts G20 At His Resort, Leaders Prepare to 'Nod, Smile And Leave' - NDTV"
     }
   ],
-  "recent_mistakes_summary": [
-    "Visual drift on beat #4: Character is wearing glasses contrary to character bible.",
-    "Visual drift on beat #6: Character appears wearing eyeglasses.",
-    "Visual drift on beat #11: Character incorrectly includes glasses."
-  ],
+  "recent_mistakes_summary": [],
   "brand_directives": {
     "brand_1_suspense": {
       "recovery_mode": false,
-      "winning_patterns": [
-        "High-stakes financial and digital security threats driving immediate viewer panic",
-        "Relatable tech-twist setups involving everyday modern accessories",
-        "Urgent first-person narrative hooks that demand instant confirmation"
-      ],
-      "weak_patterns": [
-        "Repeated character visual drift involving unauthorized eyewear accessories"
-      ],
-      "next_week_guidance": "Kael and Lyra must strictly adhere to the character bible to eliminate visual drift, focusing on fast-paced tech-mystery hooks. Maintain high-contrast visual framing on everyday gadgets to maximize immediate viewer retention."
+      "winning_patterns": [],
+      "weak_patterns": [],
+      "next_week_guidance": ""
     },
-    "brand_2_paradox": {
+    "brand_2_whatif": {
       "recovery_mode": false,
-      "winning_patterns": [
-        "Relatable middle-class budget breakdowns versus JEE coaching hidden costs",
-        "Rapid-fire data reveals contrasting student allowance with market reality",
-        "Visualizing compounding debt or savings using Indian household examples"
-      ],
-      "weak_patterns": [
-        "Character visual drift involving unauthorized eyewear additions",
-        "Complex financial jargon without immediate Indian rupee context"
-      ],
-      "next_week_guidance": "Strictly adhere to the character bible by ensuring zero eyewear additions across all beats. Focus visuals entirely on high-contrast middle-class savings dilemmas and sharp data drops."
+      "winning_patterns": [],
+      "weak_patterns": [],
+      "next_week_guidance": ""
     },
-    "brand_3_global": {
+    "brand_3_thriller": {
       "recovery_mode": false,
-      "winning_patterns": [
-        "Contrarian psychological twists that immediately challenge common workplace assumptions",
-        "Rapid-cut visual proof backed by hard business data within the first 3 seconds",
-        "High-tension narrative framing using hidden engineering loopholes"
-      ],
-      "weak_patterns": [
-        "Visual drift involving unauthorized character accessories like eyeglasses violating the character bible",
-        "Slow pacing during the mid-video conceptual transition"
-      ],
-      "next_week_guidance": "Kael and Lyra must aggressively lock down character continuity by strictly adhering to the bible, eliminating any unauthorized eyewear drift. Elevate the opening tempo with punchy, high-contrast visual cues that instantly trap viewer attention."
+      "winning_patterns": [],
+      "weak_patterns": [],
+      "next_week_guidance": ""
     },
-    "brand_4_series": {
+    "brand_4_paisa": {
       "recovery_mode": false,
-      "winning_patterns": [
-        "Inter-state culture clash secrets revealed mid-argument driving high comment volume",
-        "Rapid cliffhanger pacing with zero visual drift on character continuity",
-        "High-stakes family drama setups sparking polarized debate on Reddit"
-      ],
-      "weak_patterns": [
-        "Unintended character accessories like glasses violating the character bible",
-        "Slow narrative burns that hurt early 3-second retention rates"
-      ],
-      "next_week_guidance": "Kael and Lyra must lock down strict character asset sheets to eliminate visual drift, specifically banning glasses. Focus on razor-sharp, high-conflict 4-word hooks that immediately trigger comment debates within the first two seconds."
+      "winning_patterns": [],
+      "weak_patterns": [],
+      "next_week_guidance": ""
+    },
+    "brand_5_cinedecode": {
+      "recovery_mode": false,
+      "winning_patterns": [],
+      "weak_patterns": [],
+      "next_week_guidance": ""
+    },
+    "brand_6_world_en": {
+      "recovery_mode": false,
+      "winning_patterns": [],
+      "weak_patterns": [],
+      "next_week_guidance": ""
     }
   }
 }
