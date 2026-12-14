@@ -216,7 +216,16 @@ def _build_bgm_sfx(total_dur: float, starts: list, beats: list, style: str, voic
     theme = BRAND_THEMES.get(style, BRAND_THEMES["what_if_host"])
     n = max(1, int(round(total_dur * SR)))
 
-    bgm_src = _decode_audio_mono(BGM_DIR / theme["bgm"], SR)
+    res_bgm_map = {
+        "romance_duo": "bgm_campus_lofi.mp3",
+        "whatif_science": "bgm_tech_drive.mp3",
+        "interactive_thriller": "bgm_suspense.mp3",
+        "finance_smart": "bgm_finance_tension.mp3",
+        "cinema_decode": "bgm_suspense.mp3",
+        "engineering_world": "bgm_tech_drive.mp3",
+    }
+    res_bgm_p = RES_DIR / "bgm" / res_bgm_map.get(style, "bgm_tech_drive.mp3")
+    bgm_src = _decode_audio_mono(res_bgm_p if res_bgm_p.exists() else (BGM_DIR / theme["bgm"]), SR)
     if len(bgm_src) > SR:
         bed = np.tile(bgm_src, int(math.ceil(n / len(bgm_src))))[:n].copy()
     else:
@@ -249,7 +258,8 @@ def _build_bgm_sfx(total_dur: float, starts: list, beats: list, style: str, voic
         if k not in ("whoosh", "pop", "boom", "heartbeat", "ding", "reveal", "riser", "chime"):
             k = theme["default_sfx"]
         if k not in sfx_cache:
-            sfx_cache[k] = _decode_audio_mono(SFX_DIR / f"{k}.wav", SR)
+            rp = RES_DIR / "sfx" / f"{k}.wav"
+            sfx_cache[k] = _decode_audio_mono(rp if rp.exists() else (SFX_DIR / f"{k}.wav"), SR)
         return sfx_cache[k]
 
     def add_sfx(sec: float, sig: np.ndarray, gain: float = 0.48):
@@ -265,12 +275,19 @@ def _build_bgm_sfx(total_dur: float, starts: list, beats: list, style: str, voic
         sfx_name = str(bt.get("sfx") or "").strip().lower()
         if idx == 0:
             add_sfx(0.02, get_sfx("boom" if style in ("interactive_thriller", "cinema_decode") else "pop"), 0.56)
+        elif idx == max(1, twist_idx - 1):
+            add_sfx(max(0.0, st + max(0.2, (starts[twist_idx] - st) - 1.05)), get_sfx("riser"), 0.46)
         elif idx == twist_idx:
-            add_sfx(st, get_sfx("boom"), 0.60)
+            s0 = max(0, int((st - 0.35) * SR))
+            s1 = min(n, int((st + 0.04) * SR))
+            if s1 > s0:
+                bed[s0:s1] *= 0.04
+            add_sfx(st, get_sfx("boom"), 0.72)
         else:
+            add_sfx(max(0.0, st - 0.05), get_sfx("whoosh"), 0.30)
             if not sfx_name:
-                sfx_name = sfx_cycle[idx % len(sfx_cycle)]
-            add_sfx(st, get_sfx(sfx_name), 0.42)
+                sfx_name = "cash_ding" if style == "finance_smart" else ("heartbeat" if style == "interactive_thriller" else sfx_cycle[idx % len(sfx_cycle)])
+            add_sfx(st, get_sfx(sfx_name), 0.38)
 
     fi, fo = min(n, int(0.18 * SR)), min(n, int(0.75 * SR))
     if fi > 0:
@@ -498,6 +515,118 @@ def _draw_character(
     else:
         d.line([(cx - 11 * s, my + 2 * s), (cx + 11 * s, my + 2 * s)], fill=INK, width=max(3, int(3.5 * s)))
 
+
+
+_ART_CACHE = {}
+
+_OVL_CACHE = {}
+RES_DIR = Path(__file__).resolve().parent.parent / "resources"
+
+def _pick_overlay(brand_id: str, bt: dict, beat_idx: int):
+    bid = str(brand_id or "").lower()
+    mood = str(bt.get("mood") or "").lower()
+    world = str(bt.get("world") or "").lower()
+    sfx = str(bt.get("sfx") or "").lower()
+    if "cctv" in str(bt.get("callout") or "").lower() or world == "cctv_cam":
+        name = "cctv_rec.png"
+    elif "world_en" in bid:
+        name = "blueprint_grid.png"
+    elif "paisa" in bid:
+        name = "breaking_alert.png" if beat_idx in (0, 5) else "evidence_stamp.png"
+    elif "thriller" in bid:
+        name = "noir_vignette.png" if beat_idx != 0 else "cctv_rec.png"
+    elif "cinedecode" in bid:
+        name = "film_grain.png"
+    elif mood in ("shocked", "angry", "scared") or sfx == "boom" or beat_idx == 0:
+        name = "speedlines.png"
+    else:
+        name = "noir_vignette.png"
+    if name not in _OVL_CACHE:
+        p = RES_DIR / "overlays" / name
+        _OVL_CACHE[name] = Image.open(p).convert("RGBA") if p.exists() else None
+    return _OVL_CACHE[name]
+
+
+def _load_art_cached(art_path: str):
+    if not art_path:
+        return None
+    if art_path in _ART_CACHE:
+        return _ART_CACHE[art_path]
+    try:
+        p = Path(art_path)
+        if not p.exists() or p.stat().st_size < 4000:
+            _ART_CACHE[art_path] = None
+            return None
+        im = Image.open(p).convert("RGB")
+        # Pre-fit to 1160x1180 cover so 30fps Ken Burns crop is ultra-fast
+        tw, th = 1160, 1180
+        iw, ih = im.size
+        scale = max(tw / float(iw), th / float(ih))
+        nw, nh = max(tw, int(round(iw * scale))), max(th, int(round(ih * scale)))
+        im = im.resize((nw, nh), Image.Resampling.LANCZOS)
+        left = (nw - tw) // 2
+        top = (nh - th) // 2
+        im = im.crop((left, top, left + tw, top + th))
+        _ART_CACHE[art_path] = im
+        return im
+    except Exception:
+        _ART_CACHE[art_path] = None
+        return None
+
+
+def _render_illustrated_stage(art_im, theme: dict, bt: dict, lt: float, bdur: float, rms: float, beat_idx: int) -> Image.Image:
+    """Silky 30fps Ken Burns 2D Flat-Vector Illustration Stage + Crisp Callout + Live Lip-Sync Reactor."""
+    sw, sh = 1000, 1020
+    p = max(0.0, min(1.0, lt / max(0.25, bdur)))
+    # Smooth alternating zoom-in / zoom-out + gentle pan
+    zoom = (1.0 + 0.11 * p) if (beat_idx % 2 == 0) else (1.11 - 0.09 * p)
+    cw = int(round(sw / zoom))
+    ch = int(round(sh / zoom))
+    iw, ih = art_im.size
+    max_dx = max(0, iw - cw)
+    max_dy = max(0, ih - ch)
+    pan_dir = 1 if (beat_idx % 3 == 0) else (-1 if (beat_idx % 3 == 1) else 0)
+    cx = int(max_dx * (0.5 + pan_dir * (p - 0.5) * 0.45))
+    cy = int(max_dy * (0.46 + (p - 0.5) * 0.22))
+    cx = max(0, min(max_dx, cx))
+    cy = max(0, min(max_dy, cy))
+    stage = art_im.crop((cx, cy, cx + cw, cy + ch)).resize((sw, sh), Image.Resampling.BILINEAR)
+
+    # Subtle cinematic top & bottom dark gradient for crisp callout readability
+    overlay = Image.new("RGBA", (sw, sh), (0, 0, 0, 0))
+    od = ImageDraw.Draw(overlay)
+    for y in range(135):
+        a = int(155 * (1.0 - y / 135.0) ** 1.3)
+        od.line([(0, y), (sw, y)], fill=(8, 12, 22, a))
+    for y in range(120):
+        a = int(130 * (y / 120.0) ** 1.4)
+        od.line([(0, sh - 120 + y), (sw, sh - 120 + y)], fill=(8, 12, 22, a))
+    stage = Image.alpha_composite(stage.convert("RGBA"), overlay).convert("RGB")
+    d = ImageDraw.Draw(stage)
+    accent = theme["accent"]
+
+    # Crisp story callout pill at top of stage (skip meta/empty callouts)
+    callout = str(bt.get("callout") or "").strip()
+    if callout and len(callout) >= 3:
+        fc = _font(28, True)
+        txt = callout[:34].upper()
+        bb = d.textbbox((0, 0), txt, font=fc)
+        pw = min(sw - 60, (bb[2] - bb[0]) + 48)
+        d.rounded_rectangle([(sw - pw) / 2, 26, (sw + pw) / 2, 78], radius=26, fill=(14, 18, 28), outline=accent, width=3)
+        _draw_centered_text(d, sw / 2, 52, txt, fc, (255, 255, 255))
+
+    # Subtle live sound-reactive voice pulse ring in bottom-right corner
+    pulse = int(6 + min(1.0, rms * 3.2) * 14)
+    rx, ry = sw - 54, sh - 54
+    d.ellipse([rx - 22 - pulse // 2, ry - 22 - pulse // 2, rx + 22 + pulse // 2, ry + 22 + pulse // 2], outline=accent, width=3)
+    d.ellipse([rx - 18, ry - 18, rx + 18, ry + 18], fill=(15, 23, 42), outline=accent, width=2)
+    # 3 tiny live equalizer bars inside badge
+    for k, mult in enumerate((0.65, 1.0, 0.72)):
+        bh = int(6 + min(1.0, rms * 3.5) * 16 * mult)
+        bx = rx - 8 + k * 8
+        d.rounded_rectangle([bx - 2, ry - bh // 2, bx + 2, ry + bh // 2], radius=2, fill=accent)
+
+    return stage
 
 def _render_stage(
     world: str,
@@ -887,6 +1016,8 @@ def render_svg_cartoon_video(
             "sfx": str(bt.get("sfx") or "").strip(),
             "choice_a": str(bt.get("choice_a") or "").strip(),
             "choice_b": str(bt.get("choice_b") or "").strip(),
+            "art_path": str(bt.get("art_path") or "").strip(),
+            "brand_id": str(brand.get("id") or ""),
             "world": w,
             "mood": mood,
             "badge": f"{theme['tag']} · SCENE {idx + 1}/{n_b}",
@@ -896,6 +1027,7 @@ def render_svg_cartoon_video(
     title = str(plan.get("hook_title") or plan.get("title") or plan.get("topic") or theme["tag"]).strip()
     twist_idx = max(1, int(n_b * 0.60))
 
+    _ART_CACHE.clear()
     bg_base = _build_bg_canvas(theme["bg_top"], theme["bg_bot"])
     ff = subprocess.Popen(
         [
@@ -935,7 +1067,11 @@ def render_svg_cartoon_video(
 
         _draw_fitted_title(d, title)
 
-        stage = _render_stage(bt["world"], theme, bt, lt, bdur, rms, cta_word)
+        art_im = _load_art_cached(bt.get("art_path", "")) if bt["world"] != "cta_comment" else None
+        if art_im is not None:
+            stage = _render_illustrated_stage(art_im, theme, bt, lt, bdur, rms, b_idx)
+        else:
+            stage = _render_stage(bt["world"], theme, bt, lt, bdur, rms, cta_word)
         sx, sy = 40, 265
         if lt < 0.16 and b_idx > 0:
             ease = (1.0 - lt / 0.16) ** 2

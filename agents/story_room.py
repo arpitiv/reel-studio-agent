@@ -143,6 +143,15 @@ def _pick_unused_blueprints(brand: dict, history: dict, count: int = 3) -> list:
     return fresh[:count]
 
 
+
+def _load_studio_skills() -> str:
+    parts = []
+    for fn in ("story_hooks_2d.md", "seo_packager.md", "aira_qa_rubric.md"):
+        p = ROOT / "skills" / fn
+        if p.exists():
+            parts.append(p.read_text(encoding="utf-8").strip())
+    return "\n\n".join(parts)[:4200]
+
 def _load_playbook_excerpt() -> dict:
     pb = load_json(ROOT / "data/reference_playbook.json", {})
     return {
@@ -246,7 +255,8 @@ def run_boardroom_council(brand: dict, config: dict, history: dict, insights: di
         if top3 and top3[0].get("topic"):
             t1 = top3[0]
             seo_extra = ", ".join((t1.get("seo_tags") or seo_keywords[:4]))
-            morning_seed = f"{t1['topic']} (Hook: {t1.get('hook', '')} | Twist: {t1.get('twist', '')} | SEO: {seo_extra})"
+            facts_extra = str(t1.get("fact_notes") or "").strip()
+            morning_seed = f"{t1['topic']} (Hook: {t1.get('hook', '')} | Twist: {t1.get('twist', '')} | Real Facts: {facts_extra} | SEO: {seo_extra})"
     forced_topic = custom_topic.strip() or (queued[0] if queued else "") or morning_seed
     content_mode = brand.get("content_mode", "standalone")
     series_state = load_series_state(brand["id"]) if content_mode == "serialized_drama" else None

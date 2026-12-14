@@ -162,6 +162,9 @@ def main():
                 "error": err_txt[:150],
                 "heal_note": heal_note,
             })
+        # Incremental save after EVERY brand so no completed reel is ever lost on timeout!
+        save_json(hist_path, history)
+        save_json(cfg_path, config)
 
     save_json(hist_path, history)
     save_json(cfg_path, config)

@@ -294,18 +294,25 @@ Flag up to 4 worst mismatched beats (return empty bad_beats list if all frames l
 async def synth_edge_tts(text: str, voice: str, out_mp3: Path, mood: str = "neutral", beat_idx: int = 0, total_beats: int = 12):
     is_male = any(k in (voice or "").lower() for k in ("madhur", "prabhat", "andrew"))
     m = str(mood or "neutral").lower()
-    twist_idx = max(1, int(total_beats * 0.62))
+    twist_idx = max(1, int(total_beats * 0.60))
     is_hi = "hi-in" in (voice or "").lower()
     if beat_idx == 0:
-        rate, pitch = ("+22%" if is_hi else "+18%"), ("+2Hz" if is_male else "+3Hz")
-    elif m in ("shocked", "scared", "angry") or beat_idx == twist_idx:
-        rate, pitch = ("+10%" if is_hi else "+7%"), ("-3Hz" if is_male else "-1Hz")
+        # Hook: punchy high-energy scroll-stopper
+        rate, pitch = ("+20%" if is_hi else "+17%"), ("+2Hz" if is_male else "+3Hz")
+    elif beat_idx == twist_idx - 1:
+        # Pre-Twist Setup: deliberate slight slowdown for suspense tension
+        rate, pitch = ("+8%" if is_hi else "+6%"), ("-2Hz" if is_male else "-1Hz")
+    elif beat_idx == twist_idx or m in ("shocked", "scared", "angry"):
+        # 60% Twist Reveal: deep authoritative impact
+        rate, pitch = ("+12%" if is_hi else "+9%"), ("-3Hz" if is_male else "-1Hz")
     elif beat_idx >= total_beats - 1:
-        rate, pitch = ("+17%" if is_hi else "+14%"), ("+1Hz" if is_male else "+2Hz")
+        # Final CTA: crisp fast debate call
+        rate, pitch = ("+18%" if is_hi else "+15%"), ("+1Hz" if is_male else "+2Hz")
     elif m == "happy":
-        rate, pitch = ("+20%" if is_hi else "+16%"), ("+2Hz" if is_male else "+3Hz")
+        rate, pitch = ("+19%" if is_hi else "+16%"), ("+2Hz" if is_male else "+3Hz")
     else:
-        rate, pitch = ("+19%" if is_hi else "+15%"), ("-1Hz" if is_male else "+0Hz")
+        # Tight energetic storytelling (no slow drag!)
+        rate, pitch = ("+16%" if is_hi else "+14%"), ("+0Hz" if is_male else "+0Hz")
     comm = edge_tts.Communicate(text, voice, rate=rate, pitch=pitch)
     await comm.save(str(out_mp3))
 
@@ -395,24 +402,26 @@ def synthesize_line(
     else:
         mp3_tmp = out_wav.with_suffix(".mp3")
         ok = False
-        for attempt in range(3):
+        for attempt in range(5):
             try:
-                asyncio.run(synth_edge_tts(text, voice, mp3_tmp, mood=mood, beat_idx=beat_idx, total_beats=total_beats))
+                # On retry 3+, simplify mood to neutral so Edge SSML never flakes
+                use_mood = mood if attempt < 2 else "neutral"
+                asyncio.run(synth_edge_tts(text, voice, mp3_tmp, mood=use_mood, beat_idx=beat_idx, total_beats=total_beats))
                 if mp3_tmp.exists() and mp3_tmp.stat().st_size > 1000:
                     ok = True
                     engine_used = "edge"
                     break
             except Exception as e:
-                print(f"[LYRA TTS WARN] edge-tts retry {attempt + 1}/3: {e}")
-                time.sleep(1.5 * (attempt + 1))
+                print(f"[LYRA TTS WARN] edge-tts retry {attempt + 1}/5: {e}")
+                time.sleep(1.2 * (attempt + 1))
         if not ok:
             gtts_lang = "hi" if lang in ("hindi", "hinglish") else "en"
             gTTS(text=text, lang=gtts_lang).save(str(mp3_tmp))
             engine_used = "gtts"
         used_src = mp3_tmp
 
-    # If emergency gTTS ever triggers on a male narrator, pitch-shift down gently so it never sounds female
-    pitch_fix = "asetrate=44100*0.84,aresample=44100,atempo=1.19," if (engine_used == "gtts" and is_male_voice) else ""
+    # CRITICAL FIX: resample gTTS (24kHz) to 44100Hz FIRST before asetrate so it NEVER speeds up into chipmunk voice!
+    pitch_fix = "aresample=44100,asetrate=44100*0.86,aresample=44100,atempo=1.16," if (engine_used == "gtts" and is_male_voice) else ""
     af = (
         f"{pitch_fix}"
         "highpass=f=75,"
@@ -736,10 +745,61 @@ def render_reel(brand: dict, config: dict, plan: dict, work_dir: Path, out_mp4: 
                     durations[i] = dur
 
         if render_engine == "svg_cartoon_2d":
+            fallback_order = config.get("global", {}).get("image_fallback_order", ["cloudflare", "huggingface", "pollinations"])
+            bid_l = str(brand.get("id") or "").lower()
+            is_infographic_brand = ("paisa" in bid_l) or ("world_en" in bid_l)
+            diagram_worlds = {"cta_comment", "phone_alert", "stat_impact", "timeline_compare", "mechanism_diagram"}
+            brand_dna = ""
+            art_skill_p = ROOT / "skills/art_director_2d.md"
+            if art_skill_p.exists():
+                for ln in art_skill_p.read_text(encoding="utf-8").splitlines():
+                    if bid_l and bid_l in ln.lower():
+                        brand_dna = ln.split(":", 1)[-1].strip()
+                        break
+            style_lock = (
+                f"{brand_dna} " if brand_dna else ""
+            ) + (
+                "Bold 2D flat-vector cartoon illustration, clean crisp outlines, rich cinematic lighting, "
+                "square 1:1 composition, NO text, NO letters, NO watermarks, NO speech bubbles"
+            )
             norm_beats = []
+            illus_ok = 0
+            locked_img_prov = ""
+            base_seed = abs(hash(str(plan.get("title") or brand.get("id")))) % 900000 + 1000
+            prev_art_file = None
             for idx, b in enumerate(beats):
+                sw = str(b.get("scene_world") or "").strip().lower()
+                is_last = (idx == len(beats) - 1)
+                raw_prompt = sanitize_fictional_brands(b.get("image_prompt") or "")
+                narr = sanitize_fictional_brands(b.get("caption_line") or b.get("line") or b.get("tts_line", ""))
+                # Use crisp 2D animated diagrams for CTA & finance/engineering diagram beats;
+                # Use story-matched 2D Flat-Vector Cartoon Art for ALL story/action/what-if/mystery beats!
+                want_art = (not is_last) and (sw != "cta_comment") and (not (is_infographic_brand and sw in diagram_worlds))
+                art_path_str = ""
+                if want_art:
+                    scene_desc = raw_prompt if len(raw_prompt) >= 18 else f"{plan.get('title', '')} — {narr}"
+                    art_file = work_dir / f"hybrid_art_{idx}.jpg"
+                    try:
+                        prov = generate_image_with_fallback(
+                            prompt=scene_desc,
+                            out_path=art_file,
+                            fallback_order=fallback_order,
+                            seed=base_seed + idx * 17,
+                            prev_img=prev_art_file,
+                            locked_provider=locked_img_prov,
+                            art_style=style_lock,
+                            aspect="1:1",
+                        )
+                        if prov and art_file.exists() and art_file.stat().st_size > 4000:
+                            if not locked_img_prov:
+                                locked_img_prov = prov
+                            prev_art_file = art_file
+                            art_path_str = str(art_file)
+                            illus_ok += 1
+                    except Exception as img_exc:
+                        print(f"[LYRA HYBRID ART WARN] Beat {idx + 1} fallback to 2D vector world: {str(img_exc)[:110]}")
                 norm_beats.append({
-                    "narration": sanitize_fictional_brands(b.get("caption_line") or b.get("line") or b.get("tts_line", "")),
+                    "narration": narr,
                     "callout": sanitize_fictional_brands(b.get("callout") or b.get("stamp_text") or b.get("hud_header") or ""),
                     "speaker": b.get("speaker", "speaker_a") if narrator_mode == "duo" else "speaker_a",
                     "sfx": b.get("sfx") or "",
@@ -747,9 +807,10 @@ def render_reel(brand: dict, config: dict, plan: dict, work_dir: Path, out_mp4: 
                     "mood": b.get("mood") or b.get("emotion") or "",
                     "choice_a": b.get("choice_a") or b.get("option_a") or "",
                     "choice_b": b.get("choice_b") or b.get("option_b") or "",
-                    "image_prompt": b.get("image_prompt") or "",
+                    "image_prompt": raw_prompt,
+                    "art_path": art_path_str,
                 })
-            print(f"[SOREN v7.0 SVG CARTOON STUDIO] Rendering {len(norm_beats)} 30fps animated 2D SVG scenes (zero external image APIs)...")
+            print(f"[LYRA v9.0 HYBRID 2D STUDIO] Rendering {len(norm_beats)} 30fps scenes ({illus_ok} story-matched 2D illustrations + animated diagrams)...")
             total_dur = render_svg_cartoon_video(brand, plan, norm_beats, vos, work_dir, out_mp4)
             return {
                 "duration": total_dur,
@@ -1126,10 +1187,11 @@ def produce_and_publish(brand: dict, config: dict, plan: dict, skip_jitter: bool
         render_meta = render_reel(brand, config, plan, work_dir, out_mp4)
 
         if not skip_jitter:
-            max_j = int(config["global"].get("max_jitter_minutes", 14))
-            if max_j > 0:
-                delay_s = random.randint(30, max_j * 60)
-                print(f"[LYRA JITTER] Waiting {delay_s}s for organic publish timing...")
+            # Cap scheduled organic stagger to 25-70s per brand so all 6 brands ALWAYS finish well inside timeout!
+            max_j_sec = min(75, max(0, int(config["global"].get("max_jitter_minutes", 1)) * 60))
+            if max_j_sec >= 25:
+                delay_s = random.randint(25, max_j_sec)
+                print(f"[LYRA JITTER] Staggering publish by {delay_s}s for organic timing...")
                 time.sleep(delay_s)
 
         platforms = brand.get("platforms", {})

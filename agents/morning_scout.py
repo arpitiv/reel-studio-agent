@@ -19,6 +19,7 @@ import datetime
 import html
 import json
 import os
+import re
 import statistics
 import sys
 import urllib.parse
@@ -170,9 +171,11 @@ def fetch_reddit_stories(subreddits: list, max_items: int = 12) -> list:
                 d = ch.get("data") or {}
                 title = str(d.get("title") or "").strip()
                 if title and not d.get("stickied") and not d.get("over_18"):
+                    body = re.sub(r"\s+", " ", str(d.get("selftext") or "")).strip()[:360]
                     out.append({
                         "source": f"reddit/r/{sub}",
                         "title": title[:160],
+                        "story_detail": body,
                         "score": int(d.get("ups", 0) or 0),
                     })
         except Exception:
@@ -190,12 +193,46 @@ def fetch_google_news(query: str, max_items: int = 6) -> list:
             root = ET.fromstring(r.content)
             for item in root.findall(".//item")[:max_items]:
                 t = (item.findtext("title") or "").strip()
+                desc = re.sub(r"<[^>]+>", " ", (item.findtext("description") or "")).strip()
+                desc = re.sub(r"\s+", " ", html.unescape(desc))[:220]
                 if t:
-                    out.append({"source": "google_news", "title": t[:150]})
+                    out.append({"source": "google_news", "title": t[:150], "detail": desc})
     except Exception:
         pass
     return out
 
+
+
+def fetch_wikipedia_facts(queries: list, max_items: int = 3) -> list:
+    """100% Free Wikipedia Search + Summary API (zero API key, verified real-world facts)."""
+    out = []
+    headers = {"User-Agent": "AIRAStudioScout/9.5 (educational shorts research)"}
+    for q in queries[:2]:
+        try:
+            sr = requests.get(
+                "https://en.wikipedia.org/w/api.php",
+                params={"action": "opensearch", "search": q, "limit": 2, "format": "json"},
+                headers=headers,
+                timeout=10,
+            )
+            if sr.status_code != 200:
+                continue
+            titles = sr.json()[1] if isinstance(sr.json(), list) and len(sr.json()) > 1 else []
+            for wt in titles[:2]:
+                sum_r = requests.get(
+                    f"https://en.wikipedia.org/api/rest_v1/page/summary/{urllib.parse.quote(wt)}",
+                    headers=headers,
+                    timeout=10,
+                )
+                if sum_r.status_code == 200:
+                    ext = str(sum_r.json().get("extract") or "").strip()[:320]
+                    if ext:
+                        out.append({"source": "wikipedia_fact", "title": wt, "fact_summary": ext})
+                        if len(out) >= max_items:
+                            return out
+        except Exception:
+            continue
+    return out
 
 def fetch_google_trends(geo: str = "IN", max_items: int = 6) -> list:
     """Free Google Trends Daily RSS for real-time viral topics."""
@@ -371,8 +408,9 @@ def scout_brand(brand: dict, config: dict, recent_titles: list) -> dict:
     rd_leads = fetch_reddit_stories(src_cfg["subreddits"])
     nw_leads = fetch_google_news(src_cfg["news_query"])
     tr_leads = fetch_google_trends(src_cfg.get("trends_geo", "IN"), max_items=4)
+    wk_facts = fetch_wikipedia_facts(src_cfg.get("seo_seeds", src_cfg["yt_queries"]), max_items=3)
 
-    all_leads = yt_leads[:8] + rd_leads[:8] + nw_leads[:4] + tr_leads[:3]
+    all_leads = yt_leads[:6] + rd_leads[:6] + nw_leads[:4] + tr_leads[:3] + wk_facts[:3]
     model = config["global"].get("gemini_model", "gemini-3.8-flash")
     fallbacks = config["global"].get("gemini_fallback_models", ["gemini-3.5-flash-lite"])
 
@@ -408,7 +446,8 @@ Return ONLY valid JSON:
       "choice_a": "1-word option A",
       "choice_b": "1-word option B",
       "seo_tags": ["keyword1", "keyword2", "keyword3"],
-      "source_note": "Which real trend/Reddit/YouTube lead inspired this",
+      "fact_notes": "2-3 concrete verified real-world facts or plot details from the leads (ZERO made-up physics!)",
+      "source_note": "Which real trend/Reddit/Wikipedia/YouTube lead inspired this",
       "predicted_score": 9.4
     }}
   ]

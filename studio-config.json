@@ -1,5 +1,5 @@
 {
-  "version": "8.1.0",
+  "version": "9.5.0",
   "team": {
     "founder_name": "Arpit",
     "aira": {
@@ -44,7 +44,7 @@
     ],
     "study_mode": false,
     "benchmark_channels": [],
-    "max_jitter_minutes": 14,
+    "max_jitter_minutes": 1,
     "stuck_views_threshold": 500,
     "stuck_views_streak": 5,
     "default_bgm_volume": 0.14,
