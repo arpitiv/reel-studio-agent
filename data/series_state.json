@@ -1,1 +1,17 @@
-{}
+{
+  "series": {
+    "brand_3_thriller": {
+      "series_title": "Last Metro Coach at 11:58 PM: Reflection Missing",
+      "season": 1,
+      "current_episode": 1,
+      "total_episodes": 10,
+      "premise": "Raat ke 11:58 baj rahe hain aur last metro coach ke andar ek ajeeb rahasya shuru hota hai.",
+      "cast_bible": "Alert young Indian forest ranger in khaki uniform navigating mysterious night-shift survival clues",
+      "last_cliffhanger": "Darwaza khulte hi samne wo shatir chor nahi balki ek aur ajeeb parchhai khadi milti hai! Episode 2 ke liye follow karo!",
+      "episode_recaps": [
+        "Ep 1: Raat ke 11:58 baj rahe hain, Last Metro ka door andar se lock ho gaya hai aur bahar khada passenger ek shatir thief nikalta hai."
+      ],
+      "updated_at": "2026-12-14T16:41"
+    }
+  }
+}

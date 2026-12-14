@@ -63,22 +63,22 @@
       "content_mode": "serialized_drama",
       "narrator_mode": "duo",
       "ai_label": true,
-      "art_style": "2D graphic novel comic panel illustration, warm modern Indian webtoon anime art, crisp dark ink outlines, golden-hour campus atmosphere, expressive characters, zero text, no speech bubbles, no watermarks",
-      "niche": "Funny & Cute Indian College Romance, Flirting Banter & Serialized Book-Style Episodes (Kabir & Meera 2D Animated Duo)",
-      "character_bible": "Kabir (Indian college guy, navy hoodie) and Meera (Indian college girl, maroon knit sweater) in vibrant Indian university campus settings",
+      "art_style": "Cinematic 35mm realistic Indian film still, warm nostalgic lighting, vibrant college campus atmosphere, soft bokeh depth of field",
+      "niche": "Funny & Cute Indian College Romance, Flirting Banter & Serialized Book-Style Episodes featuring original 2D animated duo Kabir & Meera",
+      "character_bible": "Kabir: a witty engineering student with expressive messy hair and a casual graphic t-shirt. Meera: a sharp-witted literature topper with bright expressive eyes, neat hair clips, and a stylish cotton kurti.",
       "book_theme": "Chetan Bhagat / Indian college rom-com vibe — Kabir & Meera cute flirting, witty canteen banter, exam tension & serialized love story episodes",
       "voices": {
         "speaker_a": "hi-IN-MadhurNeural",
         "speaker_b": "hi-IN-SwaraNeural"
       },
       "weekly_topics": [
-        "Canteen Chai Flirting & First-Day Seat Fight (Kabir & Meera Ep Series)",
-        "Library Note Passing & Professor Caught Us Moment (Funny Romance)",
-        "Rainy Umbrella Share & Unspoken Crush Confession (College Rom-Com)",
-        "Strict Parents vs Secret College Coffee Date (2 States Vibe)",
-        "Exam Hall Cheat-Sheet Rescue & Cute Teasing (Funny College Drama)",
-        "Hostel Midnight Phone Call & Jealousy Twist (Serialized Romance)",
-        "College Fest Dance Partner Bet & Cliffhanger (Episode Series)"
+        "Episode 1: The Canteen Table Turf War & First Witty Banter",
+        "Episode 2: Sharing Notes or Sharing Secrets? The Exam Prep Trap",
+        "Episode 3: Rain, Shared Umbrella & The Accidental Hand Brush",
+        "Episode 4: Hostel Rooftop Tea & Late Night Future Dreams",
+        "Episode 5: The Strict Professor's Sudden Seating Swap Trap",
+        "Episode 6: Cultural Fest Prep & Secret Stage Glances",
+        "Episode 7: The Confession Note Left Inside the Physics Textbook"
       ],
       "competitor_yt_channels": [],
       "custom_topic_queue": [],
@@ -91,7 +91,7 @@
         "facebook": false,
         "youtube": true
       },
-      "_synced_theme_sig": "Chetan Bhagat style (2 States & Half Girlfriend vibe) — Indian college romance, North-South family clash & emotional full-episode drama||Famous Indian Novel-Inspired Original Full-Episode Romance & Family Drama Series (100% Copyright-Safe Original Cast & Plot)"
+      "_synced_theme_sig": "Chetan Bhagat / Indian college rom-com vibe — Kabir & Meera cute flirting, witty canteen banter, exam tension & serialized love story episodes||Funny & Cute Indian College Romance, Flirting Banter & Serialized Book-Style Episodes featuring original 2D animated duo Kabir & Meera"
     },
     {
       "id": "brand_2_whatif",
@@ -132,7 +132,8 @@
         "instagram": false,
         "facebook": false,
         "youtube": true
-      }
+      },
+      "_synced_theme_sig": "||Wild Indian What-If Overthinking, Funny Real-Life Science & Absurd Hypothetical Scenarios"
     },
     {
       "id": "brand_3_thriller",
@@ -173,7 +174,8 @@
         "instagram": false,
         "facebook": false,
         "youtube": true
-      }
+      },
+      "_synced_theme_sig": "Interactive Audience-Choice Night-Shift Survival Thriller (Tower 11 / Last Metro / Hostel 404 vibe)||Interactive 2D Suspense, Night-Shift Horror & Audience-Choice Mystery Series (Comment to decide Next Part)"
     },
     {
       "id": "brand_4_paisa",
@@ -214,7 +216,8 @@
         "instagram": false,
         "facebook": false,
         "youtube": true
-      }
+      },
+      "_synced_theme_sig": "||Indian Money Math, Real-Life UPI/EMI Scam Breakdowns & Everyday Consumer Psychology Tricks"
     },
     {
       "id": "brand_5_cinedecode",
@@ -255,7 +258,8 @@
         "instagram": false,
         "facebook": false,
         "youtube": true
-      }
+      },
+      "_synced_theme_sig": "Trending Web-Series & Latest Movie 2D Animated Breakdowns (Auto-Updating via Live Trends)||100% Copyright-Safe 2D Animated Breakdowns, Timelines, Hidden Clues & What-If Alternate Endings of Trending Web-Series (Stranger Things, Money Heist, Dark, Breaking Bad) & Newly Released Indian/Global Movies"
     },
     {
       "id": "brand_6_world_en",
@@ -296,7 +300,8 @@
         "instagram": false,
         "facebook": false,
         "youtube": true
-      }
+      },
+      "_synced_theme_sig": "||Global English Engineering, Mega-Structures, Dams, Tunnels, Bridges & Everyday Infrastructure Explained Visually"
     }
   ]
 }

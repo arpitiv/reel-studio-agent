@@ -342,6 +342,51 @@
         "rewatch": 8
       },
       "aira_verdict": "P1 delivers an exceptionally high-stakes visual hook with clear physical engineering clues and a potent interactive dilemma that guarantees high viewer retention and comment section debate."
+    },
+    {
+      "timestamp": "2026-12-14T16:24",
+      "brand_id": "brand_2_whatif",
+      "title": "50-Foot Giant Saanp on Delhi Metro Track!",
+      "beats_count": 11,
+      "overall_score": 8,
+      "scores": {
+        "hook": 8,
+        "logic": 8,
+        "pacing_visual": 7,
+        "interaction": 9,
+        "rewatch": 8
+      },
+      "aira_verdict": "Pitch 1 delivers the ultimate wild Indian overthinking scenario combining high-stakes metro visuals with a hilarious real-world water pipeline twist that guarantees massive comment debates."
+    },
+    {
+      "timestamp": "2026-12-14T16:36",
+      "brand_id": "brand_3_thriller",
+      "title": "Last Metro Coach at 11:58 PM: Reflection Missing",
+      "beats_count": 11,
+      "overall_score": 9,
+      "scores": {
+        "hook": 9,
+        "logic": 9,
+        "pacing_visual": 8,
+        "interaction": 9,
+        "rewatch": 8
+      },
+      "aira_verdict": "Pitch 1 delivers maximum psychological tension with a brilliant grounded twist and high-engagement moral dilemma that guarantees instant comments and high replay value."
+    },
+    {
+      "timestamp": "2026-12-14T16:44",
+      "brand_id": "brand_4_paisa",
+      "title": "The ₹500 Frozen Account Trap",
+      "beats_count": 11,
+      "overall_score": 9,
+      "scores": {
+        "hook": 9,
+        "logic": 10,
+        "pacing_visual": 8,
+        "interaction": 9,
+        "rewatch": 9
+      },
+      "aira_verdict": "P1 hits the founder priority topic directly with immediate financial panic, undeniable physical SMS clues, and a high-comment cyber law dilemma."
     }
   ]
 }

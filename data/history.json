@@ -1,4 +1,191 @@
 {
-  "reels": [],
+  "reels": [
+    {
+      "timestamp": "2026-12-14T16:19:31.430319+00:00",
+      "brand_id": "brand_1_suspense",
+      "title": "FAILED_RUN",
+      "error": "All Gemini models failed: gemini-2.5-flash-lite HTTP 404"
+    },
+    {
+      "timestamp": "2026-12-14T16:33:31.013770+00:00",
+      "brand_id": "brand_2_whatif",
+      "blueprint_id": "original",
+      "title": "50-Foot Giant Saanp on Delhi Metro Track!",
+      "hook": "Delhi Metro track par 50-foot saanp!",
+      "caption": "Subah uthte hi Delhi Metro track par 50-foot ka saanp! Paani ka rasta badalne aaya ya kuch aur? Tumhe agar pata chale ki ye saanp bas paani ka rasta badalne aaya hai, toh tum use bhagane ke liye fire brigade bulaoge ya pooja karoge? #DelhiMetro #GiantSnake #WhatIf #Mystery #Delhi #Shorts",
+      "tags": [
+        "shorts",
+        "hindi",
+        "story",
+        "suspense",
+        "twist",
+        "viral",
+        "india",
+        "facts"
+      ],
+      "topic": "50-Foot Giant Saanp on Delhi Metro Track!",
+      "summary": "Subah uthte hi Delhi Metro ke track par school bus se lamba 50-foot ka prehistoric saanp so raha mila!",
+      "template": "mohalla_paradox",
+      "recovery_mode": false,
+      "duration": 56.59,
+      "beats_count": 11,
+      "quality_score": 8,
+      "visual_score": 10,
+      "visual_fixes": 0,
+      "aira_verdict": "Pitch 1 delivers the ultimate wild Indian overthinking scenario combining high-stakes metro visuals with a hilarious real-world water pipeline twist that guarantees massive comment debates.",
+      "image_providers": [
+        "svg_cartoon_2d_chromium"
+      ],
+      "tts_engine": "edge",
+      "publish": {
+        "vault": {
+          "status": "ok",
+          "asset_id": 880616459,
+          "blob_sha": "282d36e094b953ceea0bb8625024e0bd645253b9",
+          "filename": "brand_2_whatif_20261214_1624_50-Foot_Giant_Saanp_on_Delhi_Metro_T.mp4",
+          "asset_api_url": "https://api.github.com/repos/arpitiv/reel-studio-agent/releases/assets/880616459",
+          "download_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/reels-vault/brand_2_whatif_20261214_1624_50-Foot_Giant_Saanp_on_Delhi_Metro_T.mp4",
+          "size_bytes": 2258161
+        },
+        "drive": {
+          "status": "skipped",
+          "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy."
+        },
+        "youtube": {
+          "status": "ok",
+          "video_id": "amN_2TtZi7I"
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
+    },
+    {
+      "timestamp": "2026-12-14T16:41:19.909566+00:00",
+      "brand_id": "brand_3_thriller",
+      "blueprint_id": "original_metro_01",
+      "title": "Last Metro Coach at 11:58 PM: Reflection Missing",
+      "hook": "11:58 RAAT KE LAST METRO LOCKED",
+      "caption": "Raat ke 11:58 baj rahe hain, Last Metro ka door andar se lock ho gaya hai aur bahar koi pagal chilla raha hai! Tum hote toh darwaza khol kar use andar aane dete ya emergency chain khinch dete? Comment me batao! #MetroMystery #SuspenseStory #Thriller #LastMetro #HindiShorts #Episode1",
+      "tags": [
+        "shorts",
+        "hindi",
+        "story",
+        "suspense",
+        "twist",
+        "viral",
+        "india",
+        "mystery"
+      ],
+      "topic": "Last Metro Coach at 11:58 PM: Reflection Missing",
+      "summary": "Raat ke 11:58 baj rahe hain, Last Metro ka door andar se lock ho gaya hai aur bahar khada passenger ek shatir thief nikalta hai.",
+      "template": "unturned_suspense",
+      "recovery_mode": false,
+      "duration": 35.43,
+      "beats_count": 11,
+      "quality_score": 9,
+      "visual_score": 10,
+      "visual_fixes": 0,
+      "aira_verdict": "Pitch 1 delivers maximum psychological tension with a brilliant grounded twist and high-engagement moral dilemma that guarantees instant comments and high replay value.",
+      "image_providers": [
+        "svg_cartoon_2d_chromium"
+      ],
+      "tts_engine": "edge",
+      "publish": {
+        "vault": {
+          "status": "ok",
+          "asset_id": 880649611,
+          "blob_sha": "512266e53ce7f3382360530d60295f7b7ab8427d",
+          "filename": "brand_3_thriller_20261214_1636_Last_Metro_Coach_at_11_58_PM_Reflect.mp4",
+          "asset_api_url": "https://api.github.com/repos/arpitiv/reel-studio-agent/releases/assets/880649611",
+          "download_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/reels-vault/brand_3_thriller_20261214_1636_Last_Metro_Coach_at_11_58_PM_Reflect.mp4",
+          "size_bytes": 3449343
+        },
+        "drive": {
+          "status": "skipped",
+          "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy."
+        },
+        "youtube": {
+          "status": "ok",
+          "video_id": "AoJvBiqABlM"
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
+    },
+    {
+      "timestamp": "2026-12-14T16:47:44.972565+00:00",
+      "brand_id": "brand_4_paisa",
+      "blueprint_id": "original",
+      "title": "The ₹500 Frozen Account Trap",
+      "hook": "₹50,000 ACCOUNT LOCKED BECAUSE OF JUST ₹500!",
+      "caption": "Aapka 50,000 account mein hai, par ek chhota sa scam transfer hua aur bank ne poora khata lock kar diya! Tumhe lagta hai ki victim ka poora account freeze karna sahi hai ya sirf fraud amount block hona chahiye? #bankingfraud #upiscam #financeindia #cybercrime #moneytips #savings",
+      "tags": [
+        "shorts",
+        "hindi",
+        "story",
+        "suspense",
+        "twist",
+        "upi scam in india",
+        "credit card trap hindi",
+        "digital banking fraud"
+      ],
+      "topic": "The ₹500 Frozen Account Trap",
+      "summary": "Your entire bank account gets frozen instantly because of a tiny ₹500 P2P scam transfer you never made.",
+      "template": "mohalla_paradox",
+      "recovery_mode": false,
+      "duration": 33.68,
+      "beats_count": 11,
+      "quality_score": 9,
+      "visual_score": 10,
+      "visual_fixes": 0,
+      "aira_verdict": "P1 hits the founder priority topic directly with immediate financial panic, undeniable physical SMS clues, and a high-comment cyber law dilemma.",
+      "image_providers": [
+        "svg_cartoon_2d_chromium"
+      ],
+      "tts_engine": "edge",
+      "publish": {
+        "vault": {
+          "status": "ok",
+          "asset_id": 880680351,
+          "blob_sha": "6d6bbbc97e1517707d4650865a85dd7753f52aa6",
+          "filename": "brand_4_paisa_20261214_1644_The_500_Frozen_Account_Trap.mp4",
+          "asset_api_url": "https://api.github.com/repos/arpitiv/reel-studio-agent/releases/assets/880680351",
+          "download_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/reels-vault/brand_4_paisa_20261214_1644_The_500_Frozen_Account_Trap.mp4",
+          "size_bytes": 3086323
+        },
+        "drive": {
+          "status": "skipped",
+          "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy."
+        },
+        "youtube": {
+          "status": "ok",
+          "video_id": "TWBNo-KagfA"
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
+    },
+    {
+      "timestamp": "2026-12-14T16:48:52.184566+00:00",
+      "brand_id": "brand_5_cinedecode",
+      "title": "FAILED_RUN",
+      "error": "All Gemini models failed: gemini-2.5-flash-lite HTTP 404"
+    },
+    {
+      "timestamp": "2026-12-14T16:49:39.688640+00:00",
+      "brand_id": "brand_6_world_en",
+      "title": "FAILED_RUN",
+      "error": "All Gemini models failed: gemini-2.5-flash-lite HTTP 404"
+    }
+  ],
   "reset_at": "2026-12-13T22:36:00Z"
 }
