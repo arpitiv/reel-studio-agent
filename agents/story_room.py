@@ -820,7 +820,7 @@ def _deterministic_script_qa(plan: dict, recent_titles: list, lang: str = "hingl
                 issues.append(f"Empty vague teaser phrase '{ef}' found — give the ACTUAL concrete fact/mechanism/twist instead!")
                 break
 
-        if lang != "en":
+        if not str(lang or "").strip().lower().startswith("en"):
             tokens = set(re.findall(r"[a-z]+", low_all))
             hi_hits = len(tokens & HINGLISH_MARKERS)
             if hi_hits < 8:
@@ -880,7 +880,7 @@ def create_approved_script(brand: dict, config: dict, history: dict, insights: d
     lang = brand.get("language", "hinglish")
     lang_rule = (
         "Write crisp, natural global English (punchy, conversational, zero robotic jargon)."
-        if lang == "en"
+        if str(lang or "").strip().lower().startswith("en")
         else "Write natural, sharp spoken Hinglish (Roman script, real Indian everyday phrasing like a top creator, ZERO textbook Hindi, ZERO 'Aaj hum baat karenge' or 'Kya aap jaante hain')."
     )
     speaker_rule = (
@@ -942,7 +942,7 @@ Return ONLY valid JSON:
       "overlay": "",
       "sfx": "pop",
       "tts_line": "Spoken dialogue line (11-18 words)",
-      "caption_line": "Exact matching on-screen caption (no emojis)"
+      "caption_line": "MUST be word-for-word identical to tts_line (12-16 words max, no emojis)"
     }}
   ]
 }}"""

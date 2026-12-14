@@ -192,7 +192,7 @@ def render_cutout_puppet_video(
     for i in range(n_beats):
         b = beats[i]
         proc_wav = work_dir / f"cutout_vo_{i}.wav"
-        samples, dur = _master_voice_clip(Path(vos[i]), proc_wav, tempo=1.06)
+        samples, dur = _master_voice_clip(Path(vos[i]), proc_wav, tempo=1.12)
 
         is_twist = (i == twist_idx)
         is_cta = (i == n_beats - 1)
@@ -259,7 +259,10 @@ def render_cutout_puppet_video(
             else:
                 sfx_start = "pop.wav"
 
-        caption = _strip_unsupported_chars(b.get("caption_line") or b.get("line") or b.get("tts_line") or "")
+        tts_txt = _strip_unsupported_chars(b.get("tts_line") or b.get("line") or "")
+        cap_txt = _strip_unsupported_chars(b.get("caption_line") or "")
+        # Use exact spoken text when caption_line is way shorter than tts_line so karaoke stays 1:1 synced!
+        caption = cap_txt if (cap_txt and (not tts_txt or len(cap_txt.split()) >= len(tts_txt.split()) * 0.75)) else (tts_txt or cap_txt)
         timeline.append({
             "idx": i,
             "samples": samples,
