@@ -113,6 +113,60 @@
       "brand_id": "brand_6_world_en",
       "title": "FAILED_RUN",
       "error": "'image_prompt'"
+    },
+    {
+      "timestamp": "2026-12-14T18:47:54.056819+00:00",
+      "brand_id": "brand_6_world_en",
+      "blueprint_id": "original",
+      "format_id": "myth_vs_reality",
+      "title": "How Tunnels Defy Gravity",
+      "hook": "1 km tunnel banane mein lagta hai 100 crore rupees",
+      "caption": "Tunnel engineering ki sachchai jaaniye! #TunnelEngineering #MetroTunnel #EngineeringMarvels #HiddenMechanisms #Infrastructure",
+      "tags": [
+        "TunnelEngineering",
+        "MetroTunnel",
+        "EngineeringMarvels",
+        "HiddenMechanisms",
+        "Infrastructure"
+      ],
+      "topic": "Underground metro tunnels' hidden engineering mechanisms",
+      "summary": "India mein 90% log maante hain ki tunnel banane ke liye bahut saara paisa lagta hai, lekin asli math bilkul ulta hai! Tunnel engineers apne designs mein kuch khass techniques ka istemal karte hain.",
+      "template": "zack_rapid",
+      "recovery_mode": false,
+      "duration": 58.26,
+      "beats_count": 8,
+      "quality_score": 9,
+      "visual_score": 10,
+      "visual_fixes": 0,
+      "aira_verdict": "Yeh angle retention jeet ta hai kyunki yeh real-world engineering ko visually explain karta hai",
+      "image_providers": [
+        "cutout_puppet_2d_offline"
+      ],
+      "tts_engine": "edge",
+      "publish": {
+        "vault": {
+          "status": "ok",
+          "asset_id": 881195186,
+          "blob_sha": "",
+          "filename": "brand_6_world_en_20261214_1841_How_Tunnels_Defy_Gravity.mp4",
+          "asset_api_url": "https://api.github.com/repos/arpitiv/reel-studio-agent/releases/assets/881195186",
+          "download_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/reels-vault/brand_6_world_en_20261214_1841_How_Tunnels_Defy_Gravity.mp4",
+          "size_bytes": 45601538
+        },
+        "drive": {
+          "status": "skipped",
+          "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy."
+        },
+        "youtube": {
+          "status": "ok",
+          "video_id": "f6GggT7pvYM"
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
     }
   ]
 }
