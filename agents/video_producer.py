@@ -705,7 +705,9 @@ def render_reel(brand: dict, config: dict, plan: dict, work_dir: Path, out_mp4: 
     if not beats:
         raise RuntimeError("Story plan returned 0 beats.")
 
-    render_engine = str(brand.get("render_engine") or "standard").lower()
+    render_engine = str(brand.get("render_engine") or "cutout_puppet_2d").lower()
+    if render_engine in ("", "standard", "none"):
+        render_engine = "cutout_puppet_2d"
     if render_engine in ("cutout_puppet_2d", "svg_cartoon_2d", "programmatic_motion", "illustrated_cinema", "motion_2d", "clip_bank"):
         narrator_mode = str(brand.get("narrator_mode") or "single").strip().lower()
         locked_tts_engine = "auto"
@@ -1000,9 +1002,9 @@ def render_reel(brand: dict, config: dict, plan: dict, work_dir: Path, out_mp4: 
         inc_hero = b.get("includes_hero", True)
         shot_tag = (b.get("shot_type") or "scene").replace("_", " ")
         if inc_hero and visual_lock:
-            full_prompt = f"{shot_tag} shot. {visual_lock}. {b['image_prompt']}"
+            full_prompt = f"{shot_tag} shot. {visual_lock}. {b.get('image_prompt', b.get('caption_line', '2D cartoon scene'))}"
         else:
-            full_prompt = f"{shot_tag} shot (environment/object focus). {b['image_prompt']}"
+            full_prompt = f"{shot_tag} shot (environment/object focus). {b.get('image_prompt', b.get('caption_line', '2D cartoon scene'))}"
         prov = generate_image_with_fallback(
             full_prompt,
             img_p,
@@ -1043,7 +1045,7 @@ def render_reel(brand: dict, config: dict, plan: dict, work_dir: Path, out_mp4: 
         bn = int(item.get("beat_number", 0)) - 1
         if 0 <= bn < len(imgs):
             inc_hero = beats[bn].get("includes_hero", True)
-            fix_body = sanitize_image_prompt(item.get("fixed_prompt") or beats[bn]["image_prompt"])
+            fix_body = sanitize_image_prompt(item.get("fixed_prompt") or beats[bn].get("image_prompt", beats[bn].get("caption_line", "2D cartoon scene")))
             fix_p = f"{visual_lock}. {fix_body}" if (inc_hero and visual_lock) else fix_body
             print(f"[LYRA AUTO-HEAL] Regenerating Beat #{bn + 1} with locked {locked_provider} ({item.get('issue')})...")
             generate_image_with_fallback(
@@ -1190,6 +1192,112 @@ def render_reel(brand: dict, config: dict, plan: dict, work_dir: Path, out_mp4: 
     }
 
 
+
+BRAND_SEO_DEFAULTS = {
+    "brand_1_suspense": {
+        "category_id": "24",
+        "base_tags": ["hindi story shorts", "college romance hindi", "animated story india", "kahaani shorts", "2d cartoon shorts", "youtube shorts india"],
+        "hashtags": ["#Shorts", "#HindiStories", "#CollegeLife", "#2DAnimation", "#YouTubeShorts"],
+        "cta_line": "Roz aisi hi relatable college stories & twists ke liye Subscribe karo!",
+    },
+    "brand_2_whatif": {
+        "category_id": "24",
+        "base_tags": ["kya hota agar", "what if hindi", "indian comedy shorts", "animated comedy india", "hindi facts shorts", "youtube shorts india"],
+        "hashtags": ["#Shorts", "#KyaHotaAgar", "#WhatIfHindi", "#2DAnimation", "#IndiaShorts"],
+        "cta_line": "Roz naye wild What-If scenarios ke liye channel ko Subscribe karo!",
+    },
+    "brand_3_thriller": {
+        "category_id": "24",
+        "base_tags": ["hindi horror story", "suspense shorts hindi", "mystery story india", "2d thriller animation", "scary shorts hindi", "youtube shorts india"],
+        "hashtags": ["#Shorts", "#HindiThriller", "#SuspenseStory", "#MysteryShorts", "#2DAnimation"],
+        "cta_line": "Agla suspense twist miss na karne ke liye Subscribe zaroor karo!",
+    },
+    "brand_4_paisa": {
+        "category_id": "27",
+        "base_tags": ["upi scam india", "personal finance hindi", "money tips india", "cyber fraud alert", "financial literacy india", "paisa shorts"],
+        "hashtags": ["#Shorts", "#PersonalFinanceIndia", "#UPIScam", "#MoneyTipsHindi", "#FinanceShorts"],
+        "cta_line": "Apna paisa safe rakhne aur smart finance tips ke liye Subscribe karo!",
+    },
+    "brand_5_cinedecode": {
+        "category_id": "1",
+        "base_tags": ["movie explained in hindi", "hidden movie details", "web series breakdown", "film theory hindi", "cinema shorts india", "ending explained"],
+        "hashtags": ["#Shorts", "#MovieExplained", "#HiddenDetails", "#CineDecode", "#FilmTheory"],
+        "cta_line": "Movies & web series ke hidden clues decode karne ke liye Subscribe karo!",
+    },
+    "brand_6_world_en": {
+        "category_id": "28",
+        "base_tags": ["how it works", "engineering explained", "megastructures", "science animation", "civil engineering shorts", "educational shorts"],
+        "hashtags": ["#Shorts", "#Engineering", "#HowItWorks", "#ScienceShorts", "#2DAnimation"],
+        "cta_line": "Subscribe for daily 2D animated breakdowns of mega-engineering and how the world works!",
+    },
+}
+
+
+def _build_seo_package(brand: dict, plan: dict) -> tuple:
+    """Guarantees rich YouTube/IG description, 12-15 clean searchable tags, and exact YouTube categoryId."""
+    bid = brand.get("id", "")
+    defaults = BRAND_SEO_DEFAULTS.get(bid, {
+        "category_id": "24",
+        "base_tags": ["shorts", "2d animation", "animated shorts"],
+        "hashtags": ["#Shorts", "#YouTubeShorts", "#2DAnimation"],
+        "cta_line": "Subscribe for daily 2D animated Shorts!",
+    })
+
+    # Pull Morning Scout SEO keywords if present
+    scout_kws = []
+    scout_p = ROOT / "data/morning_scout.json"
+    if scout_p.exists():
+        try:
+            sc = json.loads(scout_p.read_text(encoding="utf-8"))
+            b_sc = (sc.get("brands") or {}).get(bid) or {}
+            scout_kws = [str(k).strip() for k in (b_sc.get("seo_keywords") or []) if str(k).strip()]
+        except Exception:
+            pass
+
+    # Merge clean tags (max 15, max 460 total chars)
+    raw_tags = list(plan.get("tags") or []) + scout_kws + list(defaults["base_tags"])
+    clean_tags, seen, char_total = [], set(), 0
+    for t in raw_tags:
+        ct = re.sub(r"[^a-zA-Z0-9\s\-]", "", str(t).lstrip("#")).strip()
+        if not ct or len(ct) < 2 or ct.lower() in seen:
+            continue
+        if char_total + len(ct) + 2 > 450:
+            break
+        seen.add(ct.lower())
+        clean_tags.append(ct)
+        char_total += len(ct) + 2
+        if len(clean_tags) >= 15:
+            break
+
+    # Build rich multi-line SEO description
+    title = str(plan.get("title") or "").strip()
+    summary = str(plan.get("summary") or plan.get("topic") or "").strip()
+    raw_cap = str(plan.get("caption") or "").strip()
+    cta_q = str(plan.get("cta_keyword") or "").strip()
+
+    # Topic hashtags from first 3 clean tags
+    extra_ht = ["#" + re.sub(r"\s+", "", t) for t in clean_tags[:3] if len(t) <= 22]
+    all_ht = []
+    for h in list(defaults["hashtags"]) + extra_ht:
+        if h.lower() not in [x.lower() for x in all_ht]:
+            all_ht.append(h)
+
+    body_parts = []
+    if raw_cap and len(raw_cap) > len(title) + 25:
+        body_parts.append(raw_cap)
+    else:
+        if title:
+            body_parts.append(title)
+        if summary:
+            body_parts.append(summary)
+    if cta_q:
+        body_parts.append(f"Comment your answer: {cta_q}")
+    body_parts.append(defaults["cta_line"])
+    body_parts.append(" ".join(all_ht[:9]))
+    full_desc = "\n\n".join(p for p in body_parts if p).strip()
+    return full_desc, clean_tags, defaults["category_id"]
+
+
 def produce_and_publish(brand: dict, config: dict, plan: dict, skip_jitter: bool = False) -> dict:
     safe_slug = re.sub(r"[^a-zA-Z0-9_-]+", "_", plan["title"])[:36].strip("_") or "reel"
     stamp = datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%d_%H%M")
@@ -1210,7 +1318,7 @@ def produce_and_publish(brand: dict, config: dict, plan: dict, skip_jitter: bool
 
         platforms = brand.get("platforms", {})
         pub_results = {}
-        caption = plan.get("caption", plan["title"])
+        caption, seo_tags, yt_cat_id = _build_seo_package(brand, plan)
 
         pub_results["vault"] = upload_to_github_vault(str(out_mp4), caption, base_title)
 
@@ -1251,9 +1359,9 @@ def produce_and_publish(brand: dict, config: dict, plan: dict, skip_jitter: bool
         if platforms.get("youtube"):
             try:
                 pub_results["youtube"] = publish_youtube_short(
-                    str(out_mp4), plan["title"], caption, plan.get("tags", []),
+                    str(out_mp4), plan["title"], caption, seo_tags,
                     os.environ.get("YT_CLIENT_ID", ""), os.environ.get("YT_CLIENT_SECRET", ""),
-                    os.environ.get(f"{prefix}_YT_REFRESH_TOKEN", ""),
+                    os.environ.get(f"{prefix}_YT_REFRESH_TOKEN", ""), category_id=yt_cat_id,
                 )
             except Exception as exc:
                 err_s = str(exc)[:220]

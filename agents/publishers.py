@@ -358,7 +358,7 @@ def publish_facebook_reel(video_url: str, description: str, fb_page_id: str, met
 
 
 def publish_youtube_short(
-    mp4_path: str, title: str, description: str, tags: list, client_id: str, client_secret: str, refresh_token: str
+    mp4_path: str, title: str, description: str, tags: list, client_id: str, client_secret: str, refresh_token: str, category_id: str = "24"
 ) -> dict:
     if not (client_id and client_secret and refresh_token):
         return {"status": "skipped", "reason": "Missing YouTube OAuth credentials"}
@@ -381,8 +381,8 @@ def publish_youtube_short(
         "snippet": {
             "title": clean_title,
             "description": description[:4800],
-            "tags": (tags or [])[:12],
-            "categoryId": "24",
+            "tags": [str(t).lstrip("#").strip() for t in (tags or []) if str(t).lstrip("#").strip()][:15],
+            "categoryId": str(category_id or "24"),
         },
         "status": {
             "privacyStatus": "public",
