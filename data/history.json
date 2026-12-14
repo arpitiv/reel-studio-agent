@@ -53,6 +53,60 @@
         "likes": null,
         "comments": null
       }
+    },
+    {
+      "timestamp": "2026-12-14T17:55:59.563576+00:00",
+      "brand_id": "brand_5_cinedecode",
+      "blueprint_id": "original",
+      "format_id": "cold_open_twist",
+      "title": "Dark Secrets Uncovered",
+      "hook": "11 kids vanished in Hawkins",
+      "caption": "Get ready to uncover the dark secrets of Stranger Things! Join us as we break down the show's most mind-blowing moments and hidden clues. #StrangerThings #DarkSecrets #NetflixOriginal #TVShowAnalysis",
+      "tags": [
+        "Stranger Things",
+        "TV Show Analysis",
+        "Netflix Original",
+        "Dark Secrets",
+        "Mystery"
+      ],
+      "topic": "Unraveling the mysteries of Stranger Things",
+      "summary": "Dive into the hidden clues and timelines of Stranger Things, exploring the unknown secrets of the show. From the Upside Down to the Mind Flayer, we decode it all.",
+      "template": "zack_rapid",
+      "recovery_mode": false,
+      "duration": 17.3,
+      "beats_count": 8,
+      "quality_score": 9,
+      "visual_score": 10,
+      "visual_fixes": 0,
+      "aira_verdict": "This angle wins retention with its unique blend of mystery and intrigue, keeping viewers engaged and curious.",
+      "image_providers": [
+        "cutout_puppet_2d_offline"
+      ],
+      "tts_engine": "edge",
+      "publish": {
+        "vault": {
+          "status": "ok",
+          "asset_id": 880977448,
+          "blob_sha": "229fe9c48de99558b4593485c1bf1a20111c5bda",
+          "filename": "brand_5_cinedecode_20261214_1753_Dark_Secrets_Uncovered.mp4",
+          "asset_api_url": "https://api.github.com/repos/arpitiv/reel-studio-agent/releases/assets/880977448",
+          "download_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/reels-vault/brand_5_cinedecode_20261214_1753_Dark_Secrets_Uncovered.mp4",
+          "size_bytes": 12648602
+        },
+        "drive": {
+          "status": "skipped",
+          "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy."
+        },
+        "youtube": {
+          "status": "ok",
+          "video_id": "JlwX9r9v_8g"
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
     }
   ]
 }
