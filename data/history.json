@@ -1,3 +1,58 @@
 {
-  "reels": []
+  "reels": [
+    {
+      "timestamp": "2026-12-14T17:34:56.552649+00:00",
+      "brand_id": "brand_4_paisa",
+      "blueprint_id": "original",
+      "format_id": "cold_open_twist",
+      "title": "UPI Scam Alert",
+      "hook": "Rs 50,000 gone in 10 seconds!",
+      "caption": "Don't fall prey to UPI scams! Learn how to spot fake QR codes and keep your money safe. #UPIScam #MoneySafety #ScamAlert #FinancialLiteracy",
+      "tags": [
+        "UPI Scam",
+        "Money Safety",
+        "Financial Literacy",
+        "Scam Alert",
+        "Online Security"
+      ],
+      "topic": "How scammers use UPI QR codes to empty accounts in seconds",
+      "summary": "Scammers are using fake UPI QR codes to steal money from unsuspecting victims, with some losing up to Rs 1 lakh in a matter of seconds. In this video, we'll break down the hidden math behind these scams and how to protect yourself.",
+      "template": "mohalla_paradox",
+      "recovery_mode": false,
+      "duration": 16.96,
+      "beats_count": 8,
+      "quality_score": 9,
+      "visual_score": 10,
+      "visual_fixes": 0,
+      "aira_verdict": "This angle wins retention by exposing a shocking truth about UPI scams and providing actionable tips to protect viewers' money",
+      "image_providers": [
+        "cutout_puppet_2d_offline"
+      ],
+      "tts_engine": "edge",
+      "publish": {
+        "vault": {
+          "status": "ok",
+          "asset_id": 880889889,
+          "blob_sha": "9a0d172a70dbeef6431632596cde82149e7f3ae5",
+          "filename": "brand_4_paisa_20261214_1732_UPI_Scam_Alert.mp4",
+          "asset_api_url": "https://api.github.com/repos/arpitiv/reel-studio-agent/releases/assets/880889889",
+          "download_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/reels-vault/brand_4_paisa_20261214_1732_UPI_Scam_Alert.mp4",
+          "size_bytes": 11699737
+        },
+        "drive": {
+          "status": "skipped",
+          "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy."
+        },
+        "youtube": {
+          "status": "ok",
+          "video_id": "95IieWa2oxs"
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
+    }
+  ]
 }
