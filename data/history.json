@@ -221,6 +221,60 @@
         "likes": null,
         "comments": null
       }
+    },
+    {
+      "timestamp": "2026-12-15T06:27:32.960344+00:00",
+      "brand_id": "brand_4_paisa",
+      "blueprint_id": "original",
+      "format_id": "chain_reaction",
+      "title": "Fake UPI Refund Scam",
+      "hook": "Kya tum jaante ho ki sirf 60 seconds mein tumhara poora bank account freeze ho s",
+      "caption": "Learn how to protect yourself from fake UPI refund scams and stay safe online #UPIScam #OnlineSafety #CyberCrime #RefundScam",
+      "tags": [
+        "UPI Scam",
+        "Refund Scam",
+        "Cyber Crime",
+        "Online Safety",
+        "Scam Alert"
+      ],
+      "topic": "How scammers use fake UPI refunds to steal money",
+      "summary": "Scammers are using fake UPI refunds to steal money from unsuspecting victims, with some losing up to 2 lakhs. This scam can happen in just 60 seconds, and the consequences can be severe.",
+      "template": "mohalla_paradox",
+      "recovery_mode": false,
+      "duration": 44.64,
+      "beats_count": 8,
+      "quality_score": 9,
+      "visual_score": 10,
+      "visual_fixes": 0,
+      "aira_verdict": "This angle wins retention because it highlights a real and timely threat to online security",
+      "image_providers": [
+        "cutout_puppet_2d_offline"
+      ],
+      "tts_engine": "edge",
+      "publish": {
+        "vault": {
+          "status": "ok",
+          "asset_id": 883668565,
+          "blob_sha": "",
+          "filename": "brand_4_paisa_20261215_0623_Fake_UPI_Refund_Scam.mp4",
+          "asset_api_url": "https://api.github.com/repos/arpitiv/reel-studio-agent/releases/assets/883668565",
+          "download_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/reels-vault/brand_4_paisa_20261215_0623_Fake_UPI_Refund_Scam.mp4",
+          "size_bytes": 26452157
+        },
+        "drive": {
+          "status": "skipped",
+          "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy."
+        },
+        "youtube": {
+          "status": "ok",
+          "video_id": "zCnt1PUfmQo"
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
     }
   ]
 }
