@@ -86,9 +86,9 @@ def _call_cloudflare_llama_json(prompt: str, temperature: float = 0.8) -> dict:
 
 def call_gemini_json(prompt: str, model: str = "gemini-2.5-flash", fallback_models=None, temperature: float = 0.85) -> dict:
     api_keys = [os.environ.get(k, "").strip() for k in ("GEMINI_API_KEY", "GEMINI_API_KEY_2", "GEMINI_API_KEY_3") if os.environ.get(k, "").strip()]
-    dead_models = {"gemini-3.8-flash", "gemini-3.5-flash-lite", "gemini-2.5-flash-lite"}
+    dead_models = {"gemini-2.0-flash", "gemini-2.0-flash-lite", "gemini-2.0-flash-001", "gemini-2.0-flash-lite-001", "gemini-1.5-flash", "gemini-1.5-pro"}
     candidates = []
-    for m in [model] + (fallback_models or []) + ["gemini-2.5-flash", "gemini-2.0-flash", "gemini-2.0-flash-lite"]:
+    for m in [model] + (fallback_models or []) + ["gemini-3.5-flash-lite", "gemini-2.5-flash-lite", "gemini-3.8-flash", "gemini-2.5-flash"]:
         m = (m or "").strip()
         if m and m not in dead_models and m not in candidates:
             candidates.append(m)
@@ -138,11 +138,15 @@ def call_gemini_json(prompt: str, model: str = "gemini-2.5-flash", fallback_mode
                 for lm in reversed(live_models[-4:]):
                     if lm in candidates or lm in dead_models:
                         continue
-                    r2 = requests.post(
-                        f"https://generativelanguage.googleapis.com/v1beta/models/{lm}:generateContent",
-                        headers={"x-goog-api-key": api_keys[0], "Content-Type": "application/json"},
-                        json=payload, timeout=95,
-                    )
+                    r2 = None
+                    for ak in api_keys:
+                        r2 = requests.post(
+                            f"https://generativelanguage.googleapis.com/v1beta/models/{lm}:generateContent",
+                            headers={"x-goog-api-key": ak, "Content-Type": "application/json"},
+                            json=payload, timeout=95,
+                        )
+                        if r2.status_code == 200:
+                            break
                     if r2.status_code == 200:
                         txt = r2.json()["candidates"][0]["content"]["parts"][0]["text"]
                         return json.loads(txt[txt.find("{") : txt.rfind("}") + 1])
@@ -876,7 +880,7 @@ def create_approved_script(brand: dict, config: dict, history: dict, insights: d
     auto_sync_brand_to_topic(brand, config)
     brand_id = brand["id"]
     model = config.get("global", {}).get("gemini_model", "gemini-2.5-flash")
-    fallbacks = config.get("global", {}).get("gemini_fallback_models", ["gemini-2.0-flash", "gemini-2.0-flash-lite"])
+    fallbacks = config.get("global", {}).get("gemini_fallback_models", ["gemini-2.5-flash-lite", "gemini-3.8-flash", "gemini-2.5-flash"])
 
     manifest_p = ROOT / "resources/cast_manifest.json"
     cast_cfg = {}
