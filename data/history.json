@@ -414,6 +414,62 @@
       "brand_id": "brand_3_thriller",
       "title": "FAILED_RUN",
       "error": "All LLM providers failed: gemini-4-hydrogen:503 | gemini-3.5-flash-lite:503 | gemini-3.8-flash:503 | gemini-2.5-flash-lite:404 | gemini-4-neon:429 | CF:429 Client Error: Too Many Requests for url: https://api.cloudflare.com/client/v4/accounts"
+    },
+    {
+      "timestamp": "2026-12-15T17:13:13.397104+00:00",
+      "brand_id": "brand_6_world_en",
+      "blueprint_id": "original",
+      "format_id": "dialogue_clash",
+      "title": "Why Dam Walls Are Curved",
+      "hook": "Have you noticed why massive concrete dams curve toward the water?",
+      "caption": "Discover the brilliant engineering geometry behind massive arch dams that hold back entire oceans. #MegaStructures #Engineering #Physics #ArchDam",
+      "tags": [
+        "arch dam",
+        "civil engineering",
+        "hydro power",
+        "megastructures",
+        "physics"
+      ],
+      "topic": "How curved arch dams transform crushing water pressure into pure canyon rock compression.",
+      "summary": "An exploration of how curved dam geometry allows thin concrete walls to hold back billions of tons of water safely.",
+      "template": "zack_rapid",
+      "recovery_mode": false,
+      "duration": 27.19,
+      "beats_count": 8,
+      "quality_score": 8,
+      "visual_score": 10,
+      "visual_fixes": 0,
+      "aira_verdict": "Clear physical mechanism paired with an immediate geometric counter-intuitive twist guarantees high viewer retention.",
+      "image_providers": [
+        "cutout_puppet_2d_v11",
+        "hf_studio_vault",
+        "vault_broll_motion"
+      ],
+      "tts_engine": "edge",
+      "publish": {
+        "vault": {
+          "status": "ok",
+          "asset_id": 886231552,
+          "blob_sha": "6904b596543eab9277b9503017fcee39895b61bd",
+          "filename": "brand_6_world_en_20261215_1710_Why_Dam_Walls_Are_Curved.mp4",
+          "asset_api_url": "https://api.github.com/repos/arpitiv/reel-studio-agent/releases/assets/886231552",
+          "download_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/reels-vault/brand_6_world_en_20261215_1710_Why_Dam_Walls_Are_Curved.mp4",
+          "size_bytes": 23074139
+        },
+        "drive": {
+          "status": "skipped",
+          "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy."
+        },
+        "youtube": {
+          "status": "ok",
+          "video_id": "pq_PigRi2Co"
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
     }
   ]
 }
