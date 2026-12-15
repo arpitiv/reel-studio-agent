@@ -482,6 +482,61 @@
       "brand_id": "brand_3_thriller",
       "title": "FAILED_RUN",
       "error": "All LLM providers failed: gemini-4-hydrogen:503 | gemini-3.5-flash-lite:503 | gemini-3.8-flash:503 | gemini-4-neon:429 | Groq:groq_llama-3.1-8b-instant:404 | CF:429 Client Error: Too Many Requests for url: https://api.cloudflare.com/client/v4/accounts"
+    },
+    {
+      "timestamp": "2026-12-15T18:52:56.070994+00:00",
+      "brand_id": "brand_3_thriller",
+      "blueprint_id": "original",
+      "title": "Forest Watchtower 11: 3 Rules Hidden in Radio Log",
+      "hook": "Forest watchtower ke radio log mein 11 bajkar 11 minute par ek ajeeb chetavani t",
+      "caption": "Forest watchtower ka ek chhota sa timestamp poori kahani ka raaz khol deta hai! Watch till the end for the shocking truth.\n\n#Watchtower #Mystery #Shorts #Thriller",
+      "tags": [
+        "watchtower mystery",
+        "forest horror",
+        "radio log clue",
+        "suspense stories",
+        "aira studio"
+      ],
+      "topic": "Decoding a forgotten forest watchtower radio log where the 3rd rule contradicts the midnight emergency protocol.",
+      "summary": "Vikram unpacks a chilling forest watchtower radio log where a tiny time discrepancy exposes a creepy automated loop instead of a ghost.",
+      "template": "unturned_suspense",
+      "recovery_mode": false,
+      "duration": 32.26,
+      "beats_count": 8,
+      "quality_score": 8,
+      "visual_score": 10,
+      "visual_fixes": 0,
+      "aira_verdict": "The forensic time mismatch and automated relay twist provide high replay value and clean cognitive payoff.",
+      "image_providers": [
+        "cutout_puppet_2d_v11",
+        "hf_studio_vault",
+        "vault_broll_motion"
+      ],
+      "tts_engine": "gemini_1call",
+      "publish": {
+        "vault": {
+          "status": "ok",
+          "asset_id": 886626944,
+          "blob_sha": "",
+          "filename": "brand_3_thriller_20261215_1849_Forest_Watchtower_11_3_Rules_Hidden.mp4",
+          "asset_api_url": "https://api.github.com/repos/arpitiv/reel-studio-agent/releases/assets/886626944",
+          "download_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/reels-vault/brand_3_thriller_20261215_1849_Forest_Watchtower_11_3_Rules_Hidden.mp4",
+          "size_bytes": 19417572
+        },
+        "drive": {
+          "status": "skipped",
+          "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy."
+        },
+        "youtube": {
+          "status": "ok",
+          "video_id": "CFw-EHWIYEk"
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
     }
   ]
 }

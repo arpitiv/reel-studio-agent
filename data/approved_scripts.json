@@ -477,6 +477,15 @@
       "beats_count": 8,
       "overall_score": 4,
       "aira_verdict": "Sharp rule-based horror pacing creates instant retention and high comment engagement."
+    },
+    {
+      "timestamp": "2026-12-15T18:49",
+      "brand_id": "brand_3_thriller",
+      "format_id": "forensic_clue",
+      "title": "Forest Watchtower 11: 3 Rules Hidden in Radio Log",
+      "beats_count": 8,
+      "overall_score": 8,
+      "aira_verdict": "The forensic time mismatch and automated relay twist provide high replay value and clean cognitive payoff."
     }
   ]
 }
