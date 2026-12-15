@@ -1,0 +1,57 @@
+name: Studio Vault Seeder (v11 Hugging Face Hub)
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'Seeder mode (full, sync_local, bgs, poses, broll)'
+        required: true
+        default: 'full'
+        type: choice
+        options:
+          - full
+          - sync_local
+          - bgs
+          - poses
+          - broll
+      bgs_per_brand:
+        description: 'Target 2D backgrounds per brand (max 10)'
+        required: false
+        default: '10'
+      broll_count:
+        description: 'Target CC0 vertical B-roll clips'
+        required: false
+        default: '60'
+
+jobs:
+  seed-vault:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+
+      - name: Install Python Dependencies
+        run: pip install -q -r requirements.txt
+
+      - name: Run Studio Vault Seeder
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_API_TOKEN: ${{ secrets.HF_API_TOKEN }}
+          HF_VAULT_REPO: ${{ secrets.HF_VAULT_REPO }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+        run: |
+          python3 agents/vault_seeder.py \
+            --mode "${{ github.event.inputs.mode }}" \
+            --bgs-per-brand "${{ github.event.inputs.bgs_per_brand }}" \
+            --broll-count "${{ github.event.inputs.broll_count }}"

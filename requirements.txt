@@ -3,6 +3,7 @@ gTTS>=2.5.1
 Pillow>=10.3.0
 numpy>=1.26.0
 requests>=2.31.0
+huggingface_hub>=0.23.0
 google-api-python-client>=2.130.0
 google-auth>=2.29.0
 google-auth-oauthlib>=1.2.0

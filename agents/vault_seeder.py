@@ -1,0 +1,579 @@
+"""
+AIRA Studio OS v11.0 — Automated Studio Vault Seeder
+Populates `airastudieo/aira-studio-vault` (Hugging Face Private Dataset) with:
+  1. Existing local Brand Zone puppets, backgrounds, BGM, SFX, overlays
+  2. 60+ style-locked 2D cartoon backgrounds (10 per Brand Zone via Cloudflare Flux)
+  3. 28+ emotion-tagged character cutout poses (shocked, warning, serious, thinking)
+     with pure Pillow+NumPy BFS edge flood-fill alpha keying
+  4. 60+ vertical 720x1280 looping HD B-roll clips from zero-key CC0 Wikimedia Commons
+     (plus optional Pixabay API if PIXABAY_API_KEY is configured)
+"""
+
+import argparse
+import json
+import os
+import shutil
+import subprocess
+import tempfile
+import time
+from collections import deque
+from io import BytesIO
+from pathlib import Path
+from typing import Any, Dict, List, Optional, Tuple
+
+import numpy as np
+import requests
+from PIL import Image
+
+from studio_vault import StudioVault
+
+ROOT = Path(__file__).resolve().parent.parent
+RES_DIR = ROOT / "resources"
+
+BRAND_BG_SPECS: Dict[str, Dict[str, Any]] = {
+    "brand_1_suspense": {
+        "style": "indian 2D animated mystery thriller background, cel shaded anime illustration, dramatic moody lighting, clean architecture, no people, vertical 9:16",
+        "scenes": [
+            ("hostel_room", "dimly lit Indian college hostel room at night, desk lamp glow, study books, window moonlight", ["hostel", "night", "college", "mystery"]),
+            ("rainy_bus_stop", "rainy Indian city bus stop at midnight, wet asphalt reflections, warm streetlamp", ["rain", "bus", "night", "street"]),
+            ("midnight_train", "empty Indian railway train compartment at night, flickering overhead light, dark window", ["train", "railway", "night", "travel"]),
+            ("principal_office", "vintage Indian college principal office, wooden desk, locked filing cabinets, dramatic shadows", ["office", "college", "secret", "files"]),
+            ("dark_staircase", "old concrete school staircase in shadows, emergency exit green glow, eerie suspense", ["stairs", "school", "dark", "horror"]),
+            ("abandoned_lab", "dusty forgotten college science lab, glass beakers, broken chalkboard, moonlight", ["lab", "science", "abandoned", "clue"]),
+            ("foggy_gate", "iron college campus gate in thick midnight fog, solitary security lamp", ["gate", "campus", "fog", "night"]),
+            ("exam_hall", "empty Indian examination hall with rows of wooden desks, ticking wall clock, tense mood", ["exam", "classroom", "desk", "tension"]),
+            ("rooftop_night", "Indian apartment rooftop at night overlooking city lights, water tank, starry dark sky", ["rooftop", "night", "city", "talk"]),
+            ("cafe_corner", "cozy quiet campus coffee shop corner at dusk, warm pendant lights, rain on glass", ["cafe", "coffee", "evening", "talk"]),
+        ],
+    },
+    "brand_2_whatif": {
+        "style": "cinematic 2D sci-fi speculative illustration, crisp cel shading, vibrant dramatic atmosphere, no text, no people, vertical 9:16",
+        "scenes": [
+            ("earth_orbit", "dramatic view of Earth from low orbit, glowing blue atmosphere, sun rising over horizon", ["space", "earth", "orbit", "planet"]),
+            ("flooded_city", "futuristic Indian metro city partially submerged in clear ocean water, skyscrapers and boats", ["flood", "water", "city", "climate"]),
+            ("cyber_delhi", "futuristic neon cyberpunk Indian mega-city skyline at night, holographic towers, flying traffic", ["future", "cyber", "city", "tech"]),
+            ("desert_solar", "vast golden desert covered in gleaming solar panels under dramatic orange sunset", ["desert", "solar", "energy", "heat"]),
+            ("volcano_sky", "massive volcanic eruption lighting up dark ash clouds with glowing lava rivers", ["volcano", "lava", "disaster", "nature"]),
+            ("future_metro", "sleek high-speed magnetic levitation metro station in future India, clean glass and neon", ["metro", "train", "future", "speed"]),
+            ("frozen_earth", "snow-covered frozen modern city skyline during sudden ice age, dramatic blue light", ["ice", "snow", "frozen", "winter"]),
+            ("asteroid_impact", "glowing fiery asteroid entering Earth atmosphere over ocean, dramatic sky", ["asteroid", "space", "impact", "sky"]),
+            ("neon_tokyo", "dense futuristic megacity street with glowing signs and rain reflections", ["city", "neon", "night", "urban"]),
+            ("ocean_abyss", "deep underwater ocean trench with bioluminescent glow and sunken ruins", ["ocean", "deep", "underwater", "sea"]),
+        ],
+    },
+    "brand_3_thriller": {
+        "style": "dark noir 2D thriller illustration, high contrast shadows, moody red and teal rim lighting, no people, no text, vertical 9:16",
+        "scenes": [
+            ("interrogation_room", "dark police interrogation room, single hanging overhead lamp, metal table, mirror", ["police", "interrogation", "crime", "dark"]),
+            ("cctv_control", "dark security control room with wall of glowing blue CCTV monitor screens", ["cctv", "surveillance", "screens", "hack"]),
+            ("dark_highway", "empty Indian highway at 2 AM in heavy fog, glowing streetlights, eerie silence", ["highway", "road", "night", "fog"]),
+            ("warehouse", "abandoned industrial warehouse interior, shafts of moonlight through broken roof", ["warehouse", "abandoned", "crime", "hideout"]),
+            ("hospital_corridor", "empty dimly lit hospital corridor at night, flickering fluorescent tube", ["hospital", "corridor", "horror", "night"]),
+            ("train_platform", "deserted foggy metro platform late at night, yellow safety line, distant headlight", ["metro", "platform", "night", "waiting"]),
+            ("hacker_den", "dark bedroom desk with multiple glowing code monitors, server cables, blue LED light", ["hacker", "cyber", "computer", "scam"]),
+            ("foggy_bridge", "suspension bridge disappearing into dense midnight mist, faint orange lamps", ["bridge", "fog", "night", "mystery"]),
+            ("evidence_wall", "detective corkboard covered with pinned photos, maps, and red string connections", ["detective", "evidence", "clue", "board"]),
+            ("basement_door", "heavy rusted steel basement door slightly ajar with eerie light spilling out", ["basement", "door", "secret", "horror"]),
+        ],
+    },
+    "brand_4_paisa": {
+        "style": "sleek modern 2D editorial finance illustration, crisp vector-ink cel shading, warm gold and emerald accents, no people, no text, vertical 9:16",
+        "scenes": [
+            ("bank_counter", "modern Indian bank branch interior, sleek glass counters, warm professional lighting", ["bank", "money", "account", "finance"]),
+            ("cyber_cell", "modern Indian cybercrime investigation office, glowing digital network map screens", ["cybercrime", "police", "scam", "fraud"]),
+            ("atm_night", "Indian street ATM booth glowing at night, wet pavement reflections, security camera", ["atm", "cash", "night", "upi"]),
+            ("courtroom", "formal Indian courtroom interior, polished wood benches, scales of justice, sunlit window", ["court", "law", "legal", "justice"]),
+            ("stock_exchange", "modern stock trading floor with glowing green and red candlestick market boards", ["stocks", "trading", "market", "wealth"]),
+            ("startup_office", "sleek modern tech startup glass office overlooking Mumbai skyline at golden hour", ["startup", "business", "office", "career"]),
+            ("luxury_penthouse", "luxury modern penthouse living room overlooking glittering city skyline at dusk", ["wealth", "luxury", "rich", "success"]),
+            ("tax_office", "organized modern corporate desk with financial ledgers, laptop, brass lamp", ["tax", "audit", "office", "paperwork"]),
+            ("smartphone_scam_desk", "close-up dark desk with glowing smartphone warning alert and credit cards", ["upi", "phone", "scam", "alert"]),
+            ("vault_door", "massive brushed steel bank vault door slightly open with warm golden light inside", ["vault", "gold", "savings", "security"]),
+        ],
+    },
+    "brand_5_cinedecode": {
+        "style": "cinematic 2D film production illustration, rich moody amber and teal lighting, detailed studio craft, no people, no text, vertical 9:16",
+        "scenes": [
+            ("film_set", "active movie soundstage with giant cinema camera on dolly track and studio spotlights", ["film", "set", "camera", "shoot"]),
+            ("green_screen_studio", "large VFX green screen studio with overhead lighting rigs and tracking markers", ["vfx", "greenscreen", "cgi", "studio"]),
+            ("vfx_workstation", "dark post-production color grading suite with calibrated monitors and timeline", ["editing", "color", "post", "monitor"]),
+            ("red_carpet", "glamorous movie premiere red carpet at night with velvet ropes and camera flashes", ["premiere", "awards", "cinema", "star"]),
+            ("projector_room", "vintage cinema projection booth with beam of light cutting through dust", ["projector", "theater", "movie", "classic"]),
+            ("storyboard_wall", "director studio wall covered in hand-drawn movie storyboards and scene notes", ["storyboard", "script", "director", "writing"]),
+            ("sound_stage", "foley and dubbing recording booth with condenser microphone and acoustic panels", ["sound", "audio", "dubbing", "voice"]),
+            ("dark_theater", "grand empty movie theater with red velvet seats and glowing giant cinema screen", ["theater", "screen", "audience", "boxoffice"]),
+            ("neon_alley_noir", "cinematic rain-soaked neon alley lit like a blockbuster neo-noir scene", ["noir", "cinematography", "lighting", "scene"]),
+            ("director_chair", "classic film set corner with director chair, clapperboard, and warm tungsten key light", ["director", "clapperboard", "cinema", "craft"]),
+        ],
+    },
+    "brand_6_world_en": {
+        "style": "clean modern 2D engineering & science editorial illustration, crisp cel shading, cool cyan and amber lighting, no people, no text, vertical 9:16",
+        "scenes": [
+            ("aviation_cockpit", "modern commercial airliner glass cockpit at twilight above clouds, glowing instruments", ["aviation", "plane", "cockpit", "flight"]),
+            ("deep_ocean_sub", "yellow research submarine descending near hydrothermal vents on deep ocean floor", ["ocean", "submarine", "deep", "marine"]),
+            ("space_station", "orbital space station solar arrays glowing above curved blue Earth", ["space", "iss", "orbit", "nasa"]),
+            ("nuclear_reactor", "clean futuristic nuclear power plant turbine hall with glowing blue Cherenkov pool", ["nuclear", "energy", "power", "physics"]),
+            ("semiconductor_fab", "ultra-clean semiconductor silicon wafer cleanroom with robotic arms and amber light", ["chip", "silicon", "tech", "factory"]),
+            ("bullet_train", "sleek aerodynamic high-speed bullet train speeding across viaduct at golden hour", ["train", "speed", "rail", "engineering"]),
+            ("data_center", "massive modern cloud server data center aisle with cool blue LED racks", ["server", "internet", "ai", "cloud"]),
+            ("wind_farm", "giant offshore wind turbines standing in dramatic ocean waves at sunrise", ["wind", "turbine", "renewable", "energy"]),
+            ("cargo_ship", "giant container cargo ship crossing rough ocean waves, aerial three-quarter view", ["ship", "logistics", "ocean", "trade"]),
+            ("particle_collider", "circular underground physics particle accelerator tunnel with superconducting magnets", ["physics", "cern", "science", "collider"]),
+        ],
+    },
+}
+
+POSE_SPECS: List[Dict[str, Any]] = [
+    {
+        "brand_id": "brand_1_suspense",
+        "character": "kabir",
+        "desc": "young Indian college guy age 21, messy black hair, olive hoodie over white tee, clean 2D cel-shaded anime style",
+    },
+    {
+        "brand_id": "brand_1_suspense",
+        "character": "meera",
+        "desc": "young Indian college girl age 21, shoulder-length dark hair, mustard jacket over dark top, clean 2D cel-shaded anime style",
+    },
+    {
+        "brand_id": "brand_2_whatif",
+        "character": "rohan",
+        "desc": "energetic young Indian guy age 23, red casual overshirt over black tee, sharp 2D cel-shaded illustration",
+    },
+    {
+        "brand_id": "brand_3_thriller",
+        "character": "vikram",
+        "desc": "sharp-eyed Indian investigator age 27, dark charcoal trench jacket over black turtleneck, 2D noir cel-shaded style",
+    },
+    {
+        "brand_id": "brand_4_paisa",
+        "character": "dev",
+        "desc": "sharp Indian finance analyst age 26, rectangular glasses, navy blazer and light blue shirt, clean 2D editorial cartoon style",
+    },
+    {
+        "brand_id": "brand_5_cinedecode",
+        "character": "zoya",
+        "desc": "stylish Indian film critic woman age 25, wavy dark hair, maroon leather jacket over black tee, clean 2D cartoon style",
+    },
+    {
+        "brand_id": "brand_6_world_en",
+        "character": "alex",
+        "desc": "friendly young science host man age 26, short brown hair, cobalt blue utility jacket over grey tee, clean 2D cartoon style",
+    },
+]
+
+EMOTION_PROMPTS: Dict[str, str] = {
+    "shocked": "wide eyes shocked surprised expression, raised eyebrows, hands up near chest",
+    "warning": "serious urgent expression, pointing index finger forward as a warning",
+    "serious": "intense focused expression, arms crossed, slight frown",
+    "thinking": "curious analytical expression, one hand on chin thinking",
+}
+
+BROLL_TOPICS: List[Tuple[str, List[str]]] = [
+    ("ocean waves", ["ocean", "water", "sea", "nature"]),
+    ("night city traffic", ["city", "night", "traffic", "urban"]),
+    ("rain drops window", ["rain", "storm", "mood", "night"]),
+    ("space earth nasa", ["space", "earth", "orbit", "science"]),
+    ("stock market computer", ["finance", "money", "trading", "tech"]),
+    ("subway train metro", ["train", "metro", "travel", "city"]),
+    ("industrial factory robot", ["tech", "factory", "engineering", "ai"]),
+    ("lightning storm clouds", ["storm", "sky", "disaster", "drama"]),
+    ("cinema film projector", ["cinema", "film", "movie", "light"]),
+    ("cyber data server", ["cyber", "hacker", "data", "internet"]),
+]
+
+
+def _cf_generate_image(prompt: str, width: int = 768, height: int = 1344, steps: int = 6) -> Optional[bytes]:
+    account_id = (os.environ.get("CF_ACCOUNT_ID") or "").strip()
+    api_token = (os.environ.get("CF_API_TOKEN") or "").strip()
+    if not account_id or not api_token:
+        return None
+    url = f"https://api.cloudflare.com/client/v4/accounts/{account_id}/ai/run/@cf/black-forest-labs/flux-1-schnell"
+    headers = {"Authorization": f"Bearer {api_token}", "Content-Type": "application/json"}
+    payload = {"prompt": prompt, "num_steps": steps, "width": width, "height": height}
+    for attempt in range(3):
+        try:
+            r = requests.post(url, headers=headers, json=payload, timeout=90)
+            if r.status_code == 200:
+                ct = r.headers.get("Content-Type", "")
+                if "application/json" in ct:
+                    data = r.json()
+                    b64 = data.get("result", {}).get("image")
+                    if b64:
+                        import base64
+                        return base64.b64decode(b64)
+                elif len(r.content) > 2000:
+                    return r.content
+            elif r.status_code == 429:
+                time.sleep(5 * (attempt + 1))
+                continue
+            print(f"[Flux] HTTP {r.status_code}: {r.text[:160]}")
+        except Exception as exc:
+            print(f"[Flux] Error: {exc}")
+        time.sleep(2)
+    return None
+
+
+def flood_fill_chroma_key(img: Image.Image, tolerance: int = 44) -> Image.Image:
+    """Pure Pillow+NumPy BFS flood-fill from image borders to remove solid studio backdrop cleanly."""
+    rgba = img.convert("RGBA")
+    arr = np.array(rgba, dtype=np.uint8)
+    h, w, _ = arr.shape
+    rgb = arr[:, :, :3].astype(np.int16)
+
+    border_samples = np.vstack([rgb[0, :], rgb[-1, :], rgb[:, 0], rgb[:, -1]])
+    bg_color = np.median(border_samples, axis=0)
+
+    dist = np.sqrt(np.sum((rgb - bg_color) ** 2, axis=2))
+    is_bg_candidate = dist <= tolerance
+
+    visited = np.zeros((h, w), dtype=bool)
+    q = deque()
+    for x in range(w):
+        if is_bg_candidate[0, x]:
+            visited[0, x] = True
+            q.append((0, x))
+        if is_bg_candidate[h - 1, x] and not visited[h - 1, x]:
+            visited[h - 1, x] = True
+            q.append((h - 1, x))
+    for y in range(h):
+        if is_bg_candidate[y, 0] and not visited[y, 0]:
+            visited[y, 0] = True
+            q.append((y, 0))
+        if is_bg_candidate[y, w - 1] and not visited[y, w - 1]:
+            visited[y, w - 1] = True
+            q.append((y, w - 1))
+
+    while q:
+        cy, cx = q.popleft()
+        for ny, nx in ((cy - 1, cx), (cy + 1, cx), (cy, cx - 1), (cy, cx + 1)):
+            if 0 <= ny < h and 0 <= nx < w and not visited[ny, nx] and is_bg_candidate[ny, nx]:
+                visited[ny, nx] = True
+                q.append((ny, nx))
+
+    alpha = np.where(visited, 0, 255).astype(np.uint8)
+    # Soft 1px feather on border transitions
+    soft_edge = (~visited) & (dist <= tolerance + 16)
+    alpha[soft_edge] = np.clip((dist[soft_edge] - tolerance) / 16.0 * 255.0, 40, 255).astype(np.uint8)
+    arr[:, :, 3] = alpha
+
+    # Auto-crop transparent padding slightly while preserving bottom alignment
+    ys, xs = np.where(arr[:, :, 3] > 20)
+    if len(ys) > 0 and len(xs) > 0:
+        x0, x1 = max(0, int(xs.min()) - 12), min(w, int(xs.max()) + 12)
+        y0, y1 = max(0, int(ys.min()) - 12), min(h, int(ys.max()) + 4)
+        arr = arr[y0:y1, x0:x1]
+    return Image.fromarray(arr, mode="RGBA")
+
+
+def seed_local_resources(vault: StudioVault) -> int:
+    count = 0
+    cast_file = RES_DIR / "cast_manifest.json"
+    cast_data = {}
+    if cast_file.exists():
+        cast_data = json.loads(cast_file.read_text(encoding="utf-8"))
+
+    # Backgrounds
+    bg_root = RES_DIR / "backgrounds"
+    if bg_root.exists():
+        for brand_dir in sorted(bg_root.iterdir()):
+            if not brand_dir.is_dir():
+                continue
+            brand_id = brand_dir.name
+            for img_p in sorted(brand_dir.glob("*")):
+                if img_p.suffix.lower() not in (".jpg", ".jpeg", ".png"):
+                    continue
+                entry_id = f"{brand_id}_bg_{img_p.stem}"
+                rel_path = f"zones/{brand_id}/backgrounds/{img_p.name}"
+                dest = vault.staging_dir / rel_path
+                dest.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(img_p, dest)
+                vault.register_entry(brand_id, "backgrounds", {
+                    "id": entry_id,
+                    "path": rel_path,
+                    "tags": [img_p.stem.lower(), brand_id],
+                    "size_bytes": dest.stat().st_size,
+                    "source": "local_seed",
+                })
+                count += 1
+
+    # Puppets
+    pup_root = RES_DIR / "puppets"
+    if pup_root.exists():
+        for brand_dir in sorted(pup_root.iterdir()):
+            if not brand_dir.is_dir():
+                continue
+            brand_id = brand_dir.name
+            for img_p in sorted(brand_dir.glob("*.png")):
+                stem = img_p.stem.lower()
+                char_name = stem.split("_")[0]
+                emotion = stem.split("_")[-1] if "_" in stem else "explaining"
+                entry_id = f"{brand_id}_pose_{stem}"
+                rel_path = f"zones/{brand_id}/poses/{img_p.name}"
+                dest = vault.staging_dir / rel_path
+                dest.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(img_p, dest)
+                vault.register_entry(brand_id, "poses", {
+                    "id": entry_id,
+                    "character": char_name,
+                    "emotion": emotion,
+                    "path": rel_path,
+                    "tags": [char_name, emotion],
+                    "size_bytes": dest.stat().st_size,
+                    "source": "local_seed",
+                })
+                count += 1
+
+    # Shared BGM, SFX, Overlays
+    for cat in ("bgm", "sfx", "overlays"):
+        c_dir = RES_DIR / cat
+        if not c_dir.exists():
+            continue
+        for f_p in sorted(c_dir.iterdir()):
+            if not f_p.is_file():
+                continue
+            entry_id = f"shared_{cat}_{f_p.stem}"
+            rel_path = f"shared/{cat}/{f_p.name}"
+            dest = vault.staging_dir / rel_path
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(f_p, dest)
+            vault.register_entry("shared", cat, {
+                "id": entry_id,
+                "path": rel_path,
+                "tags": [f_p.stem.lower().replace("_", " "), cat],
+                "size_bytes": dest.stat().st_size,
+                "source": "local_seed",
+            })
+            count += 1
+
+    print(f"[Seeder] Synced {count} local resource files into Vault staging.")
+    return count
+
+
+def seed_brand_backgrounds(vault: StudioVault, bgs_per_brand: int = 10) -> int:
+    created = 0
+    for brand_id, spec in BRAND_BG_SPECS.items():
+        style = spec["style"]
+        for scene_id, scene_desc, tags in spec["scenes"][:bgs_per_brand]:
+            entry_id = f"{brand_id}_bg_{scene_id}"
+            if vault.has_entry(brand_id, "backgrounds", entry_id):
+                continue
+            prompt = f"{scene_desc}, {style}"
+            raw = _cf_generate_image(prompt, width=768, height=1344, steps=6)
+            if not raw:
+                continue
+            try:
+                img = Image.open(BytesIO(raw)).convert("RGB").resize((1242, 2208), Image.Resampling.LANCZOS)
+                rel_path = f"zones/{brand_id}/backgrounds/{scene_id}.jpg"
+                dest = vault.staging_dir / rel_path
+                dest.parent.mkdir(parents=True, exist_ok=True)
+                img.save(dest, format="JPEG", quality=90)
+                vault.register_entry(brand_id, "backgrounds", {
+                    "id": entry_id,
+                    "path": rel_path,
+                    "tags": tags,
+                    "size_bytes": dest.stat().st_size,
+                    "source": "cf_flux",
+                })
+                created += 1
+                print(f"[Seeder] +BG {brand_id}/{scene_id}")
+            except Exception as exc:
+                print(f"[Seeder] BG save error {entry_id}: {exc}")
+    return created
+
+
+def seed_emotion_poses(vault: StudioVault) -> int:
+    created = 0
+    for spec in POSE_SPECS:
+        brand_id = spec["brand_id"]
+        char_name = spec["character"]
+        desc = spec["desc"]
+        for emotion, emo_desc in EMOTION_PROMPTS.items():
+            entry_id = f"{brand_id}_pose_{char_name}_{emotion}"
+            if vault.has_entry(brand_id, "poses", entry_id):
+                continue
+            prompt = (
+                f"waist-up character portrait of {desc}, {emo_desc}, "
+                f"isolated centered on pure solid bright green #00FF00 chroma studio background, "
+                f"no props in background, crisp black outlines, 2D cartoon vector illustration"
+            )
+            raw = _cf_generate_image(prompt, width=768, height=1024, steps=6)
+            if not raw:
+                continue
+            try:
+                img = Image.open(BytesIO(raw))
+                keyed = flood_fill_chroma_key(img, tolerance=48)
+                rel_path = f"zones/{brand_id}/poses/{char_name}_{emotion}.png"
+                dest = vault.staging_dir / rel_path
+                dest.parent.mkdir(parents=True, exist_ok=True)
+                keyed.save(dest, format="PNG", optimize=True)
+                vault.register_entry(brand_id, "poses", {
+                    "id": entry_id,
+                    "character": char_name,
+                    "emotion": emotion,
+                    "path": rel_path,
+                    "tags": [char_name, emotion],
+                    "size_bytes": dest.stat().st_size,
+                    "source": "cf_flux_keyed",
+                })
+                created += 1
+                print(f"[Seeder] +Pose {brand_id}/{char_name}_{emotion}")
+            except Exception as exc:
+                print(f"[Seeder] Pose error {entry_id}: {exc}")
+    return created
+
+
+def _fetch_wikimedia_videos(query: str, limit: int = 8) -> List[Dict[str, str]]:
+    url = "https://commons.wikimedia.org/w/api.php"
+    params = {
+        "action": "query",
+        "generator": "search",
+        "gsrsearch": f"{query} filetype:video",
+        "gsrnamespace": "6",
+        "gsrlimit": str(limit),
+        "prop": "videoinfo",
+        "viprop": "url|mime|size",
+        "format": "json",
+    }
+    headers = {"User-Agent": "AIRAStudioVaultSeeder/1.0 (https://github.com/arpitiv/reel-studio-agent)"}
+    try:
+        r = requests.get(url, params=params, headers=headers, timeout=20)
+        if r.status_code != 200:
+            return []
+        pages = r.json().get("query", {}).get("pages", {})
+        results = []
+        for p in pages.values():
+            vi = (p.get("videoinfo") or [{}])[0]
+            v_url = vi.get("url")
+            size = int(vi.get("size") or 0)
+            if v_url and 200_000 <= size <= 80_000_000:
+                results.append({"title": p.get("title", ""), "url": v_url})
+        return results
+    except Exception:
+        return []
+
+
+def _fetch_pixabay_videos(query: str, limit: int = 8) -> List[Dict[str, str]]:
+    key = (os.environ.get("PIXABAY_API_KEY") or "").strip()
+    if not key:
+        return []
+    try:
+        r = requests.get(
+            "https://pixabay.com/api/videos/",
+            params={"key": key, "q": query, "per_page": limit, "safesearch": "true"},
+            timeout=20,
+        )
+        if r.status_code != 200:
+            return []
+        out = []
+        for hit in r.json().get("hits", []):
+            vids = hit.get("videos", {})
+            chosen = vids.get("medium") or vids.get("small") or vids.get("large") or {}
+            if chosen.get("url"):
+                out.append({"title": str(hit.get("id", "")), "url": chosen["url"]})
+        return out
+    except Exception:
+        return []
+
+
+def _transcode_vertical_loop(src_url: str, dest_mp4: Path, duration: int = 5) -> bool:
+    with tempfile.TemporaryDirectory() as td:
+        raw_file = Path(td) / "raw_video"
+        try:
+            headers = {"User-Agent": "AIRAStudioVaultSeeder/1.0"}
+            with requests.get(src_url, headers=headers, stream=True, timeout=45) as resp:
+                if resp.status_code != 200:
+                    return False
+                with open(raw_file, "wb") as f:
+                    for chunk in resp.iter_content(chunk_size=65536):
+                        if chunk:
+                            f.write(chunk)
+        except Exception:
+            return False
+
+        dest_mp4.parent.mkdir(parents=True, exist_ok=True)
+        cmd = [
+            "ffmpeg", "-y", "-i", str(raw_file),
+            "-t", str(duration),
+            "-vf", "scale=720:1280:force_original_aspect_ratio=increase,crop=720:1280,fps=30,format=yuv420p",
+            "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "24",
+            "-movflags", "+faststart",
+            str(dest_mp4),
+        ]
+        res = subprocess.run(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        return res.returncode == 0 and dest_mp4.exists() and dest_mp4.stat().st_size > 40_000
+
+
+def seed_broll_library(vault: StudioVault, target_count: int = 60) -> int:
+    added = 0
+    per_topic = max(3, (target_count + len(BROLL_TOPICS) - 1) // len(BROLL_TOPICS))
+    for query, tags in BROLL_TOPICS:
+        if added >= target_count:
+            break
+        slug = query.replace(" ", "_")
+        candidates = _fetch_pixabay_videos(query, limit=per_topic + 2)
+        if len(candidates) < per_topic:
+            candidates.extend(_fetch_wikimedia_videos(query, limit=per_topic + 3))
+
+        topic_count = 0
+        for idx, cand in enumerate(candidates):
+            if topic_count >= per_topic or added >= target_count:
+                break
+            entry_id = f"shared_broll_{slug}_{idx}"
+            if vault.has_entry("shared", "broll", entry_id):
+                topic_count += 1
+                continue
+            rel_path = f"shared/broll/{slug}_{idx}.mp4"
+            dest = vault.staging_dir / rel_path
+            if _transcode_vertical_loop(cand["url"], dest, duration=5):
+                vault.register_entry("shared", "broll", {
+                    "id": entry_id,
+                    "path": rel_path,
+                    "tags": tags,
+                    "duration": 5.0,
+                    "size_bytes": dest.stat().st_size,
+                    "source": "cc0_public",
+                })
+                added += 1
+                topic_count += 1
+                print(f"[Seeder] +B-Roll {rel_path} ({dest.stat().st_size // 1024} KB)")
+    return added
+
+
+def main():
+    parser = argparse.ArgumentParser(description="AIRA Studio OS v11.0 Vault Seeder")
+    parser.add_argument("--mode", default="full", choices=["full", "sync_local", "bgs", "poses", "broll"])
+    parser.add_argument("--bgs-per-brand", type=int, default=10)
+    parser.add_argument("--broll-count", type=int, default=60)
+    args = parser.parse_args()
+
+    vault = StudioVault()
+    if not vault.enabled:
+        raise SystemExit("HF_TOKEN and HF_VAULT_REPO must be set to seed the Studio Vault.")
+
+    vault.load_manifest(force_refresh=True)
+    changes = 0
+
+    if args.mode in ("full", "sync_local"):
+        changes += seed_local_resources(vault)
+    if args.mode in ("full", "bgs"):
+        changes += seed_brand_backgrounds(vault, bgs_per_brand=args.bgs_per_brand)
+    if args.mode in ("full", "poses"):
+        changes += seed_emotion_poses(vault)
+    if args.mode in ("full", "broll"):
+        changes += seed_broll_library(vault, target_count=args.broll_count)
+
+    vault.save_manifest_local()
+    m = vault.load_manifest()
+    total_mb = m.get("total_bytes", 0) / (1024 * 1024)
+    print(f"[Seeder] Manifest total: {m.get('total_files', 0)} files ({total_mb:.2f} MB)")
+
+    if changes > 0 or not (vault.cache_dir / "vault_manifest.json").exists():
+        ok = vault.flush_staging(commit_message=f"Vault Seeder v11 ({args.mode}): +{changes} assets")
+        if not ok:
+            raise SystemExit("Vault batch upload failed.")
+    else:
+        print("[Seeder] Vault already up to date for requested mode.")
+
+
+if __name__ == "__main__":
+    main()
