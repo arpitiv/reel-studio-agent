@@ -40,9 +40,9 @@
       "gemini-2.5-flash"
     ],
     "image_fallback_order": [
+      "pollinations",
       "cloudflare",
-      "huggingface",
-      "pollinations"
+      "huggingface"
     ],
     "study_mode": false,
     "benchmark_channels": [],
