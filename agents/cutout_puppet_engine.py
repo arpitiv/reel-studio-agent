@@ -371,7 +371,8 @@ def render_cutout_puppet_video(
             spk_map = [("speaker_a", str(cast_cfg.get("speaker_a_name", "")).lower())]
             if is_duo:
                 spk_map.append(("speaker_b", str(cast_cfg.get("speaker_b_name", "")).lower()))
-            for spk_id, char_nm in spk_map:
+            # v12.6 Visual Consistency Guard: disable mismatched multi-seed Vault face swaps
+            for spk_id, char_nm in []:
                 for emo in ("shocked", "warning", "serious", "thinking"):
                     pp = vault.select_pose(effective_bid, char_nm, emo)
                     if pp:
@@ -382,8 +383,8 @@ def render_cutout_puppet_video(
                         except Exception:
                             pass
 
-            # Pull up to 2 topic-matched vertical looping B-roll clips
-            v_brolls = vault.select_broll(tags=topic_tags, count=2)
+            # v12.6 Visual Cleanliness Guard: pause uncurated Archive/Wiki B-roll until strict curated packs ship in v13.0
+            v_brolls = []
             for br_p in v_brolls:
                 frames = _decode_broll_frames(br_p, max_frames=75)
                 if len(frames) >= 15:

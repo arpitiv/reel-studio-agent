@@ -66,7 +66,7 @@
       "narrator_mode": "duo",
       "ai_label": true,
       "art_style": "2D graphic novel comic panel illustration, warm modern Indian webtoon anime art, crisp dark ink outlines, golden-hour campus atmosphere, expressive characters, zero text, no speech bubbles, no watermarks",
-      "niche": "Funny & Cute Indian College Romance, Flirting Banter & Serialized Book-Style Episodes (Kabir & Meera 2D Animated Duo)",
+      "niche": "Self-Help Books, Practical Life Wisdom & Deep Moral Stories with a Mind-Shifting Twist (Kabir & Meera 2D Animated Duo — Atomic Habits, Psychology of Money, Chanakya Neeti, Ikigai, Stoicism)",
       "character_bible": "Kabir (Indian college guy, navy hoodie) and Meera (Indian college girl, maroon knit sweater) in vibrant Indian university campus settings",
       "book_theme": "Chetan Bhagat / Indian college rom-com vibe — Kabir & Meera cute flirting, witty canteen banter, exam tension & serialized love story episodes",
       "voices": {
@@ -74,13 +74,13 @@
         "speaker_b": "hi-IN-SwaraNeural"
       },
       "weekly_topics": [
-        "Canteen Chai Flirting & First-Day Seat Fight (Kabir & Meera Ep Series)",
-        "Library Note Passing & Professor Caught Us Moment (Funny Romance)",
-        "Rainy Umbrella Share & Unspoken Crush Confession (College Rom-Com)",
-        "Strict Parents vs Secret College Coffee Date (2 States Vibe)",
-        "Exam Hall Cheat-Sheet Rescue & Cute Teasing (Funny College Drama)",
-        "Hostel Midnight Phone Call & Jealousy Twist (Serialized Romance)",
-        "College Fest Dance Partner Bet & Cliffhanger (Episode Series)"
+        "Atomic Habits 1% Rule: Why 6-Hour Study Plans Always Fail on Day 3 (Kabir & Meera)",
+        "Psychology of Money: The Silent Trap That Keeps High Earners Broke Forever",
+        "Chanakya Neeti's 3-Second Rule to Spot Fake Friends Before They Betray You",
+        "The Zen Monk & The Poisoned Cup: A 35-Second Moral on Controlling Anger",
+        "Ikigai Secret: Why Japanese 90-Year-Olds Never Retire or Burn Out",
+        "Stoic Mindset: Marcus Aurelius's 1 Question That Kills Overthinking Instantly",
+        "Rich Dad Lesson: Why Buying Liabilities to Impress Strangers Destroys Freedom"
       ],
       "competitor_yt_channels": [],
       "custom_topic_queue": [],
@@ -109,7 +109,7 @@
       "narrator_mode": "single",
       "ai_label": true,
       "art_style": "2D graphic novel comic panel illustration, vibrant bold editorial comic book art, crisp ink outlines, dramatic cinema lighting, expressive Indian character reactions, zero text, no speech bubbles, no watermarks",
-      "niche": "Wild Indian What-If Overthinking, Funny Real-Life Science & Absurd Hypothetical Scenarios",
+      "niche": "Crucial, Mind-Bending Indian & Global What-Ifs That Force Viewers to Say 'Maine Toh Ye Socha Hi Nahi!' (Real Economics, Physics, Psychology & Future Scenarios)",
       "character_bible": "Energetic young Indian explainer host in mustard-yellow hoodie and glasses reacting to wild What-If scenarios",
       "book_theme": "",
       "voices": {
@@ -117,13 +117,13 @@
         "speaker_b": "hi-IN-SwaraNeural"
       },
       "weekly_topics": [
-        "What if all of India made ONE giant Dosa together?",
-        "What if you ate ONLY Golgappe for an entire year?",
-        "What if India banned all board & entrance exams for 5 years?",
-        "What if you opened a Momos stall on the Moon?",
-        "What if every Indian drank Chai from ONE giant cup?",
-        "What if all Indian trains ran at bullet train speed tomorrow?",
-        "What if a live dinosaur was discovered in Gujarat?"
+        "What If RBI Printed ₹10 Lakh for Every Indian Citizen Tomorrow Morning?",
+        "What If the Global Internet Shut Down Completely for Just 7 Days?",
+        "What If Earth Stopped Spinning for Only 5 Seconds?",
+        "What If Sleep Was Eliminated and Humans Never Needed Rest Again?",
+        "What If Every Human Could See Everyone Else's Bank Balance Above Their Head?",
+        "What If All Satellites in Space Stopped Working at the Exact Same Second?",
+        "What If Plastic Disappeared from Earth Overnight — Would We Survive?"
       ],
       "competitor_yt_channels": [],
       "custom_topic_queue": [],
@@ -151,7 +151,7 @@
       "narrator_mode": "single",
       "ai_label": true,
       "art_style": "2D graphic novel noir thriller comic panel illustration, moody Indian night forest and watchtower shadows with warm lantern glow, crisp dark ink outlines, zero text, no speech bubbles, no watermarks",
-      "niche": "Interactive 2D Suspense, Night-Shift Horror & Audience-Choice Mystery Series (Comment to decide Next Part)",
+      "niche": "Real-Life Moral, Historical & High-Stakes Survival Dilemmas Where Viewers Must Choose A or B (Real Human Stories & Ethical Twists — ZERO Fake Ghost/Relay Clichés)",
       "character_bible": "Alert young Indian forest ranger in khaki uniform navigating mysterious night-shift survival clues",
       "book_theme": "Interactive Audience-Choice Night-Shift Survival Thriller (Tower 11 / Last Metro / Hostel 404 vibe)",
       "voices": {
@@ -159,13 +159,13 @@
         "speaker_b": "hi-IN-SwaraNeural"
       },
       "weekly_topics": [
-        "Forest Watchtower 11: 3 Rules for the Night Shift",
-        "Last Metro Coach at 11:58 PM: Door Won't Open",
-        "Hostel Room 404: The Knock That Repeats 3 Times",
-        "Highway Dhaba at 2 AM: Why Nobody Looks Outside",
-        "Abandoned Railway Signal Box: Radio Channel 1 Mystery",
-        "Lift Stuck on Floor 13: One Button Works",
-        "Old Library Basement: The Missing Attendance Register"
+        "1983 Nuclear False Alarm: Stanislav Petrov Had 5 Minutes to Launch WW3 or Trust His Gut — What Would You Choose?",
+        "The Sinking Lifeboat Dilemma: 12 People, Space for 8 — Real Maritime Survival Choice",
+        "The ₹50 Lakh Lost Bag on a Midnight Train: Return It or Keep It? Real Indian Story Twist",
+        "Mount Everest Death Zone: Stop to Save a Stranger or Summit Before Oxygen Runs Out?",
+        "The Honest Engineer vs. Collapsing Bridge: Whistleblow and Lose Everything or Stay Silent?",
+        "Trolley Problem in Real Life: How Self-Driving Cars Are Programmed to Choose Who Lives",
+        "Lost in Thar Desert With 1 Bottle of Water: Walk at Night or Stay by the Car?"
       ],
       "competitor_yt_channels": [],
       "custom_topic_queue": [],
@@ -178,8 +178,7 @@
         "facebook": false,
         "youtube": true
       },
-      "publish_slot_ist": "22:45 IST",
-      "_synced_theme_sig": "Interactive Audience-Choice Night-Shift Survival Thriller (Tower 11 / Last Metro / Hostel 404 vibe)||Interactive 2D Suspense, Night-Shift Horror & Audience-Choice Mystery Series (Comment to decide Next Part)"
+      "publish_slot_ist": "22:45 IST"
     },
     {
       "id": "brand_4_paisa",
@@ -194,7 +193,7 @@
       "narrator_mode": "single",
       "ai_label": true,
       "art_style": "2D cinematic graphic novel illustration, moody dark emerald-and-gold neo-noir realism, dramatic Indian urban lighting, expressive characters and glowing phone/money details, crisp ink linework, zero text, no speech bubbles, no watermarks",
-      "niche": "Indian Money Math, Real-Life UPI/EMI Scam Breakdowns & Everyday Consumer Psychology Tricks",
+      "niche": "Money Mindset, Wealth Psychology, Hidden Financial Traps & Smart Indian Business Math (Rich vs Middle-Class Habits, Compounding, Inflation & Consumer Psychology)",
       "character_bible": "Sharp young Indian financial strategist in dark charcoal blazer over emerald tee breaking down smart money secrets",
       "book_theme": "",
       "voices": {
@@ -202,13 +201,13 @@
         "speaker_b": "hi-IN-SwaraNeural"
       },
       "weekly_topics": [
-        "How 1 Fake UPI QR Code Empties an Account in 40 Seconds",
-        "No-Cost EMI Hidden Math Trap Explained Visually",
-        "Why Supermarkets Put Milk at the Very Back (Brain Trick)",
-        "₹100/Day Compounding vs ₹1 Lakh Later Math",
-        "CTC vs Real In-Hand Salary Reality Check",
-        "How Airline & Hotel Dynamic Pricing Tricks Your Brain",
-        "Credit Card Minimum Due Trap: 36% Interest Math"
+        "The ₹100/Day Chai-to-Crorepati Math Nobody Teaches in Indian Schools",
+        "Why 70% of Lottery Winners Go Broke Within 5 Years (Wealth Psychology Truth)",
+        "No-Cost EMI Hidden Math: How ₹0 Interest Quietly Costs You 16% Extra",
+        "Middle-Class vs Wealthy Mindset: The 1 Difference in How They Spend a ₹1 Lakh Bonus",
+        "Silent Inflation Killer: Why ₹10 Lakh Sitting in Savings Loses Half Its Power",
+        "How Supermarkets & Quick-Commerce Apps Hack Your Brain to Spend 40% More",
+        "The 50-30-20 vs 70-20-10 Rule: Which Money System Actually Works in India?"
       ],
       "competitor_yt_channels": [],
       "custom_topic_queue": [],
@@ -236,7 +235,7 @@
       "narrator_mode": "single",
       "ai_label": true,
       "art_style": "2D dramatic neon-noir graphic novel cinema panel illustration, intense chiaroscuro lighting, rich film-still composition, bold dark ink outlines, moody amber and violet shadows, zero text, no speech bubbles, no watermarks",
-      "niche": "100% Copyright-Safe 2D Animated Breakdowns, Timelines, Hidden Clues & What-If Alternate Endings of Trending Web-Series (Stranger Things, Money Heist, Dark, Breaking Bad) & Newly Released Indian/Global Movies",
+      "niche": "Rise & Fall Decoded (Famous Companies, Billionaires, Empires & Iconic Places) + Unbelievable Behind-the-Scenes Cinema Facts & Real-Life Movie Stories",
       "character_bible": "Charismatic young Indian film critic in dark bomber jacket with studio headphones decoding hidden movie details",
       "book_theme": "Trending Web-Series & Latest Movie 2D Animated Breakdowns (Auto-Updating via Live Trends)",
       "voices": {
@@ -244,13 +243,13 @@
         "speaker_b": "hi-IN-SwaraNeural"
       },
       "weekly_topics": [
-        "Dark Web-Series Timeline Explained in 60 Seconds (2D Map)",
-        "Money Heist: The 1 Hidden Mistake Professor Almost Made",
-        "Stranger Things: What If Eleven Never Opened The Gate?",
-        "Breaking Bad: Exact Moment Walter White Became Heisenberg",
-        "Latest Trending Bollywood / OTT Release: 3 Hidden Clues Everyone Missed",
-        "Mirzapur / Indian Web-Series Character Psychology Breakdown",
-        "Biggest Movie Plot Twist Explained With 2D Blueprint"
+        "The Rise & Fall of Nokia: How a 50% Market King Collapsed in Just 6 Years",
+        "How a ₹16 Crore Indian Movie (Kantara) Crushed ₹300 Crore Blockbusters",
+        "The Rise & Collapse of Byju's: From $22 Billion Giant to Zero Valuation",
+        "How Christopher Nolan Filmed Interstellar's Black Hole Using Real Physics Equations",
+        "The Rise & Fall of Pompeii: How a Rich Roman City Vanished in 24 Hours",
+        "Kingfisher Airlines Collapse: The 3 Fatal Ego Decisions That Sank Vijay Mallya",
+        "How RRR's Naatu Naatu Was Shot With Zero Green-Screen Tricks in Real Chaos"
       ],
       "competitor_yt_channels": [],
       "custom_topic_queue": [],
@@ -278,7 +277,7 @@
       "narrator_mode": "single",
       "ai_label": true,
       "art_style": "2D detailed graphic novel technical cutaway illustration, dramatic engineering scale and cross-section lighting, crisp ink linework, deep navy and warm gold highlights, zero text, no labels, no watermarks",
-      "niche": "Global English Engineering, Mega-Structures, Dams, Tunnels, Bridges & Everyday Infrastructure Explained Visually",
+      "niche": "Step-by-Step Real-World Engineering, Mega-Construction, Cutaway Mechanisms & How Everyday Infrastructure Actually Works (Visual English Explainers)",
       "character_bible": "Smart science communicator in sleek dark-navy zip jacket explaining complex machines and world systems",
       "book_theme": "",
       "voices": {
@@ -286,13 +285,13 @@
         "speaker_b": "en-US-AvaNeural"
       },
       "weekly_topics": [
-        "How Mega Dams Hold Back 40 Billion Tons of Water Without Breaking",
-        "How Underground Metro Tunnels Are Dug Without Collapsing Cities",
-        "How Suspension Bridges Survive Hurricane Winds",
-        "How Traffic Lights Know Your Car Is Waiting",
-        "How Airplane Wings Bend 25 Feet Without Snapping",
-        "How Undersea Internet Cables Carry 99% of Global Data",
-        "How Skyscrapers Stay Standing During Massive Earthquakes"
+        "How Burj Khalifa's Underground Foundation Holds 500,000 Tons on Desert Sand",
+        "How a Jet Engine Sucks Air and Pushes a 300-Ton Plane at 900 km/h",
+        "How Undersea Fiber-Optic Cables Carry 99% of the World's Internet Across Oceans",
+        "How Mega Dams Hold Back 40 Billion Tons of Water Without Cracking",
+        "How Tunnel Boring Machines Dig Metro Lines Under Skyscrapers Without Collapse",
+        "How Bullet Trains Stay on the Track at 320 km/h Around Sharp Curves",
+        "How a Single Microchip Fits 100 Billion Transistors Smaller Than a Virus"
       ],
       "competitor_yt_channels": [],
       "custom_topic_queue": [],
