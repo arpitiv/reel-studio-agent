@@ -464,38 +464,155 @@ def seed_emotion_poses(vault: StudioVault) -> int:
     return created
 
 
+WIKI_USER_AGENT = "AIRAStudioVaultSeeder/1.2 (https://github.com/arpitiv/reel-studio-agent; contact@airastudio.local)"
+
+
 def _fetch_wikimedia_videos(query: str, limit: int = 8) -> List[Dict[str, str]]:
+    """Zero-key Wikimedia Commons video search using filetype:video + short fallback queries."""
     url = "https://commons.wikimedia.org/w/api.php"
+    headers = {"User-Agent": WIKI_USER_AGENT}
+    words = [w for w in query.strip().split() if len(w) > 2]
+    search_variants = [f"{query} filetype:video"]
+    if len(words) >= 2:
+        search_variants.append(f"{' '.join(words[:2])} filetype:video")
+    if words:
+        search_variants.append(f"{words[0]} filetype:video")
+
+    results: List[Dict[str, str]] = []
+    seen_urls = set()
+
+    for q_str in search_variants:
+        if len(results) >= limit:
+            break
+        params = {
+            "action": "query",
+            "generator": "search",
+            "gsrsearch": q_str,
+            "gsrnamespace": "6",
+            "gsrlimit": str(min(25, limit * 3)),
+            "prop": "imageinfo",
+            "iiprop": "url|mime|size",
+            "format": "json",
+        }
+        try:
+            r = requests.get(url, params=params, headers=headers, timeout=20)
+            if r.status_code != 200:
+                print(f"[Wiki] HTTP {r.status_code} for '{q_str}'")
+                continue
+            pages = r.json().get("query", {}).get("pages", {})
+            for p in pages.values():
+                ii = (p.get("imageinfo") or [{}])[0]
+                v_url = ii.get("url", "")
+                mime = str(ii.get("mime", "")).lower()
+                size = int(ii.get("size") or 0)
+                if (
+                    v_url
+                    and v_url not in seen_urls
+                    and ("video" in mime or v_url.lower().endswith((".webm", ".mp4", ".ogv")))
+                    and 150_000 <= size <= 95_000_000
+                ):
+                    seen_urls.add(v_url)
+                    results.append({"title": p.get("title", ""), "url": v_url, "source": "wikimedia"})
+            time.sleep(0.35)
+        except Exception as exc:
+            print(f"[Wiki] Error for '{q_str}': {exc}")
+
+    print(f"[Wiki] Found {len(results)} video candidates for '{query}'")
+    return results[:limit]
+
+
+def _fetch_archive_videos(query: str, limit: int = 6) -> List[Dict[str, str]]:
+    """Zero-key Internet Archive (archive.org) public-domain HD MP4 search."""
+    headers = {"User-Agent": WIKI_USER_AGENT}
+    words = [w for w in query.strip().split() if len(w) > 2]
+    q_expr = " AND ".join(words[:2]) if words else query
+    search_url = "https://archive.org/advancedsearch.php"
     params = {
-        "action": "query",
-        "generator": "search",
-        "gsrsearch": f"{query} webm",
-        "gsrnamespace": "6",
-        "gsrlimit": str(limit * 2),
-        "prop": "imageinfo",
-        "iiprop": "url|mime|size",
-        "format": "json",
+        "q": f"({q_expr}) AND mediatype:movies AND format:MPEG4",
+        "fl[]": ["identifier", "title"],
+        "sort[]": "downloads desc",
+        "rows": str(min(15, limit * 2 + 4)),
+        "page": "1",
+        "output": "json",
     }
-    headers = {"User-Agent": "AIRAStudioVaultSeeder/1.1 (https://github.com/arpitiv/reel-studio-agent)"}
+    results: List[Dict[str, str]] = []
     try:
-        r = requests.get(url, params=params, headers=headers, timeout=20)
+        r = requests.get(search_url, params=params, headers=headers, timeout=20)
         if r.status_code != 200:
-            print(f"[Wiki] HTTP {r.status_code} for {query}")
+            print(f"[Archive] HTTP {r.status_code} for '{query}'")
             return []
-        pages = r.json().get("query", {}).get("pages", {})
-        results = []
-        for p in pages.values():
-            ii = (p.get("imageinfo") or [{}])[0]
-            v_url = ii.get("url", "")
-            mime = str(ii.get("mime", "")).lower()
-            size = int(ii.get("size") or 0)
-            if v_url and ("video" in mime or v_url.lower().endswith((".webm", ".mp4", ".ogv"))) and 150_000 <= size <= 90_000_000:
-                results.append({"title": p.get("title", ""), "url": v_url})
-        print(f"[Wiki] Found {len(results)} video candidates for '{query}'")
-        return results[:limit]
+        docs = r.json().get("response", {}).get("docs", [])
+        for doc in docs:
+            if len(results) >= limit:
+                break
+            ident = doc.get("identifier", "")
+            if not ident:
+                continue
+            try:
+                mr = requests.get(f"https://archive.org/metadata/{ident}/files", headers=headers, timeout=15)
+                if mr.status_code != 200:
+                    continue
+                files = mr.json().get("result", [])
+                chosen_name = None
+                for f_item in files:
+                    fname = str(f_item.get("name", ""))
+                    fsize = int(f_item.get("size") or 0)
+                    if fname.lower().endswith(".mp4") and 250_000 <= fsize <= 85_000_000:
+                        chosen_name = fname
+                        break
+                if chosen_name:
+                    from urllib.parse import quote
+                    dl_url = f"https://archive.org/download/{ident}/{quote(chosen_name)}"
+                    results.append({"title": doc.get("title", ident), "url": dl_url, "source": "archive_org"})
+                time.sleep(0.25)
+            except Exception:
+                continue
     except Exception as exc:
-        print(f"[Wiki] Error for '{query}': {exc}")
-        return []
+        print(f"[Archive] Error for '{query}': {exc}")
+
+    print(f"[Archive] Found {len(results)} video candidates for '{query}'")
+    return results[:limit]
+
+
+def _fetch_nasa_videos(query: str, limit: int = 5) -> List[Dict[str, str]]:
+    """Zero-key NASA Media Library HD MP4 search (great for space/earth/science/tech/storm/ocean)."""
+    headers = {"User-Agent": WIKI_USER_AGENT}
+    results: List[Dict[str, str]] = []
+    try:
+        r = requests.get(
+            "https://images-api.nasa.gov/search",
+            params={"q": query, "media_type": "video", "page_size": str(min(12, limit * 2))},
+            headers=headers,
+            timeout=20,
+        )
+        if r.status_code != 200:
+            return []
+        items = r.json().get("collection", {}).get("items", [])
+        for item in items:
+            if len(results) >= limit:
+                break
+            href = item.get("href", "")
+            if not href:
+                continue
+            try:
+                ar = requests.get(href, headers=headers, timeout=15)
+                if ar.status_code != 200:
+                    continue
+                assets = ar.json()
+                mp4_url = next((a for a in assets if isinstance(a, str) and a.lower().endswith("~medium.mp4")), None)
+                if not mp4_url:
+                    mp4_url = next((a for a in assets if isinstance(a, str) and a.lower().endswith(".mp4")), None)
+                if mp4_url:
+                    title = ((item.get("data") or [{}])[0]).get("title", "nasa_clip")
+                    results.append({"title": title, "url": mp4_url, "source": "nasa"})
+            except Exception:
+                continue
+    except Exception as exc:
+        print(f"[NASA] Error for '{query}': {exc}")
+
+    if results:
+        print(f"[NASA] Found {len(results)} video candidates for '{query}'")
+    return results[:limit]
 
 
 def _fetch_pixabay_videos(query: str, limit: int = 8) -> List[Dict[str, str]]:
@@ -509,44 +626,62 @@ def _fetch_pixabay_videos(query: str, limit: int = 8) -> List[Dict[str, str]]:
             timeout=20,
         )
         if r.status_code != 200:
+            print(f"[Pixabay] HTTP {r.status_code} for '{query}'")
             return []
         out = []
         for hit in r.json().get("hits", []):
             vids = hit.get("videos", {})
-            chosen = vids.get("medium") or vids.get("small") or vids.get("large") or {}
+            chosen = vids.get("large") or vids.get("medium") or vids.get("small") or {}
             if chosen.get("url"):
-                out.append({"title": str(hit.get("id", "")), "url": chosen["url"]})
+                out.append({"title": str(hit.get("id", "")), "url": chosen["url"], "source": "pixabay"})
         return out
-    except Exception:
+    except Exception as exc:
+        print(f"[Pixabay] Error for '{query}': {exc}")
         return []
 
 
-def _transcode_vertical_loop(src_url: str, dest_mp4: Path, duration: int = 5) -> bool:
+def _transcode_vertical_loop(src_url: str, dest_mp4: Path, duration: int = 8) -> bool:
+    """Download source video with RFC-compliant User-Agent and transcode to crisp 1080x1920 vertical loop."""
     with tempfile.TemporaryDirectory() as td:
         raw_file = Path(td) / "raw_video"
         try:
-            headers = {"User-Agent": "AIRAStudioVaultSeeder/1.0"}
-            with requests.get(src_url, headers=headers, stream=True, timeout=45) as resp:
+            headers = {"User-Agent": WIKI_USER_AGENT}
+            max_bytes = 95 * 1024 * 1024
+            downloaded = 0
+            with requests.get(src_url, headers=headers, stream=True, timeout=60) as resp:
                 if resp.status_code != 200:
+                    print(f"[Transcode] Download HTTP {resp.status_code}: {src_url[:90]}")
                     return False
                 with open(raw_file, "wb") as f:
-                    for chunk in resp.iter_content(chunk_size=65536):
+                    for chunk in resp.iter_content(chunk_size=131072):
                         if chunk:
                             f.write(chunk)
-        except Exception:
+                            downloaded += len(chunk)
+                            if downloaded > max_bytes:
+                                print(f"[Transcode] Skipped >95MB file: {src_url[:80]}")
+                                return False
+            if downloaded < 50_000:
+                print(f"[Transcode] File too small ({downloaded}B): {src_url[:80]}")
+                return False
+        except Exception as exc:
+            print(f"[Transcode] Download error ({src_url[:80]}): {exc}")
             return False
 
         dest_mp4.parent.mkdir(parents=True, exist_ok=True)
         cmd = [
             "ffmpeg", "-y", "-i", str(raw_file),
             "-t", str(duration),
-            "-vf", "scale=720:1280:force_original_aspect_ratio=increase,crop=720:1280,fps=30,format=yuv420p",
-            "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "24",
+            "-vf", "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,fps=30,format=yuv420p",
+            "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
             "-movflags", "+faststart",
             str(dest_mp4),
         ]
-        res = subprocess.run(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-        return res.returncode == 0 and dest_mp4.exists() and dest_mp4.stat().st_size > 40_000
+        res = subprocess.run(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True)
+        if res.returncode != 0 or not dest_mp4.exists() or dest_mp4.stat().st_size <= 80_000:
+            err_tail = (res.stderr or "").strip().splitlines()[-1:]
+            print(f"[Transcode] FFmpeg failed (rc={res.returncode}): {err_tail}")
+            return False
+        return True
 
 
 def _fetch_pexels_videos(query: str, limit: int = 8) -> List[Dict[str, str]]:
@@ -562,6 +697,7 @@ def _fetch_pexels_videos(query: str, limit: int = 8) -> List[Dict[str, str]]:
             timeout=25,
         )
         if r.status_code != 200:
+            print(f"[Pexels] HTTP {r.status_code} for '{query}'")
             return []
         out = []
         for v in (r.json().get("videos") or []):
@@ -574,16 +710,17 @@ def _fetch_pexels_videos(query: str, limit: int = 8) -> List[Dict[str, str]]:
             if not best and files:
                 best = files[0].get("link")
             if best:
-                out.append({"url": best, "title": f"pexels_{v.get('id')}"})
+                out.append({"url": best, "title": f"pexels_{v.get('id')}", "source": "pexels"})
         return out[:limit]
-    except Exception:
+    except Exception as exc:
+        print(f"[Pexels] Error for '{query}': {exc}")
         return []
 
 
-def seed_broll_library(vault: StudioVault, target_count: int = 60, commit_every: int = 25) -> int:
+def seed_broll_library(vault: StudioVault, target_count: int = 60, commit_every: int = 15) -> int:
     added = 0
     since_commit = 0
-    per_topic = max(3, (target_count + len(BROLL_TOPICS) - 1) // len(BROLL_TOPICS))
+    per_topic = max(4, (target_count + len(BROLL_TOPICS) - 1) // len(BROLL_TOPICS))
     for query, tags in BROLL_TOPICS:
         if added >= target_count:
             break
@@ -593,6 +730,12 @@ def seed_broll_library(vault: StudioVault, target_count: int = 60, commit_every:
             candidates.extend(_fetch_pixabay_videos(query, limit=per_topic + 2))
         if len(candidates) < per_topic:
             candidates.extend(_fetch_wikimedia_videos(query, limit=per_topic + 4))
+        if len(candidates) < per_topic:
+            candidates.extend(_fetch_archive_videos(query, limit=per_topic + 2))
+        if len(candidates) < per_topic and any(
+            k in query.lower() for k in ("space", "earth", "nasa", "rocket", "solar", "ocean", "storm", "volcano", "snow", "airplane", "wind")
+        ):
+            candidates.extend(_fetch_nasa_videos(query, limit=per_topic))
 
         topic_count = 0
         for idx, cand in enumerate(candidates):
@@ -604,22 +747,22 @@ def seed_broll_library(vault: StudioVault, target_count: int = 60, commit_every:
                 continue
             rel_path = f"shared/broll/{slug}_{idx}.mp4"
             dest = vault.staging_dir / rel_path
-            if _transcode_vertical_loop(cand["url"], dest, duration=6):
+            if _transcode_vertical_loop(cand["url"], dest, duration=8):
                 vault.register_entry("shared", "broll", {
                     "id": entry_id,
                     "path": rel_path,
                     "tags": tags,
-                    "duration": 6.0,
+                    "duration": 8.0,
                     "size_bytes": dest.stat().st_size,
-                    "source": "cc0_public",
+                    "source": cand.get("source", "cc0_public"),
                 })
                 added += 1
                 since_commit += 1
                 topic_count += 1
-                print(f"[Seeder] +B-Roll {rel_path} ({dest.stat().st_size // 1024} KB)")
+                print(f"[Seeder] +B-Roll {rel_path} ({dest.stat().st_size // 1024} KB, src={cand.get('source', 'cc0')})")
                 if since_commit >= commit_every:
                     vault.save_manifest_local()
-                    vault.flush_staging(commit_message=f"Vault Mega Checkpoint: +{since_commit} B-roll clips")
+                    vault.flush_staging(commit_message=f"Vault Mega Checkpoint: +{since_commit} HD B-roll clips")
                     since_commit = 0
     return added
 
@@ -649,7 +792,7 @@ def main():
     if args.mode in ("full", "mega", "poses"):
         changes += seed_emotion_poses(vault)
     if args.mode in ("full", "mega", "broll"):
-        changes += seed_broll_library(vault, target_count=args.broll_count, commit_every=25)
+        changes += seed_broll_library(vault, target_count=args.broll_count, commit_every=15)
 
     vault.save_manifest_local()
     m = vault.load_manifest()
