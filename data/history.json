@@ -470,6 +470,12 @@
         "likes": null,
         "comments": null
       }
+    },
+    {
+      "timestamp": "2026-12-15T18:04:38.891155+00:00",
+      "brand_id": "brand_3_thriller",
+      "title": "FAILED_RUN",
+      "error": "'list' object has no attribute 'split'"
     }
   ]
 }
