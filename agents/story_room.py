@@ -87,14 +87,29 @@ def _call_cloudflare_llama_json(prompt: str, temperature: float = 0.8) -> dict:
 
 
 def _call_groq_llama_json(prompt: str, temperature: float = 0.8) -> dict:
-    """Free ultra-fast backup LLM via Groq (Llama-3.3-70B / Llama-3.1-8B) when Gemini hits 503/429."""
+    """Free ultra-fast backup LLM via Groq (Dec 2026 live models + auto-discovery) when Gemini hits 503/429."""
     api_key = os.environ.get("GROQ_API_KEY", "").strip()
     if not api_key:
         return {}
     url = "https://api.groq.com/openai/v1/chat/completions"
     headers = {"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"}
+    # Dec 2026 live Groq chat models (llama-3.1-8b-instant & llama-3.3-70b-versatile deprecated on free tier Aug 2026)
+    models_to_try = ["openai/gpt-oss-120b", "openai/gpt-oss-20b", "qwen/qwen3.8-27b"]
+    # Live auto-discovery from Groq /models so retired IDs never block fallback
+    try:
+        mr = requests.get("https://api.groq.com/openai/v1/models", headers={"Authorization": f"Bearer {api_key}"}, timeout=15)
+        if mr.status_code == 200:
+            skip_toks = ("whisper", "orpheus", "guard", "safeguard", "tts", "embed")
+            for item in (mr.json().get("data") or []):
+                mid = str(item.get("id") or "").strip()
+                low = mid.lower()
+                if mid and not any(t in low for t in skip_toks) and mid not in models_to_try:
+                    models_to_try.append(mid)
+    except Exception:
+        pass
+
     last_err = ""
-    for m_name in ("llama-3.3-70b-versatile", "llama-3.1-8b-instant"):
+    for m_name in models_to_try[:5]:
         payload = {
             "model": m_name,
             "temperature": temperature,
@@ -110,6 +125,7 @@ def _call_groq_llama_json(prompt: str, temperature: float = 0.8) -> dict:
                 txt = resp.json()["choices"][0]["message"]["content"]
                 s, e = txt.find("{"), txt.rfind("}")
                 if s != -1 and e != -1:
+                    print(f"[LLM FALLBACK] Groq succeeded with live model: {m_name}")
                     return json.loads(txt[s : e + 1])
                 last_err = f"groq_{m_name}:bad_json"
                 continue
@@ -119,7 +135,6 @@ def _call_groq_llama_json(prompt: str, temperature: float = 0.8) -> dict:
     if last_err:
         raise RuntimeError(last_err)
     return {}
-
 
 def call_gemini_json(prompt: str, model: str = "gemini-4-hydrogen", fallback_models=None, temperature: float = 0.85) -> dict:
     api_keys = [os.environ.get(k, "").strip() for k in ("GEMINI_API_KEY", "GEMINI_API_KEY_2", "GEMINI_API_KEY_3") if os.environ.get(k, "").strip()]

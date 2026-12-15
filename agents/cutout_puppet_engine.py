@@ -137,7 +137,9 @@ def _is_power_word(tok: str) -> bool:
 
 
 def _wrap_words(text: str, font: ImageFont.FreeTypeFont, max_w: int) -> list:
-    words = text.split()
+    if isinstance(text, list):
+        text = " ".join(str(x) for x in text)
+    words = str(text or "").split()
     if not words:
         return []
     lines, cur = [], []
@@ -874,8 +876,9 @@ def render_cutout_puppet_video(
             ty = 156
             t_lh = int(title_sz * 1.18)
             for tl in title_lines:
-                ttb = draw.textbbox((0, 0), tl, font=font_title_fit)
-                draw.text((W // 2 - (ttb[2] - ttb[0]) // 2, ty), tl, font=font_title_fit,
+                tl_str = " ".join(str(x) for x in tl) if isinstance(tl, list) else str(tl)
+                ttb = draw.textbbox((0, 0), tl_str, font=font_title_fit)
+                draw.text((W // 2 - (ttb[2] - ttb[0]) // 2, ty), tl_str, font=font_title_fit,
                           fill=(255, 255, 255, 255), stroke_width=5, stroke_fill=(10, 12, 20, 255))
                 ty += t_lh
 
