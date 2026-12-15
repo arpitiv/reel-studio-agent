@@ -49,10 +49,15 @@ REAL_BRAND_SANITIZE_MAP = [
 
 
 def _normalize_indian_currency_tts(text: str) -> str:
-    """Fix Edge-TTS reading 'Rs 1 lakh' as 'ek rupaya lakh' -> '1 lakh rupaye'."""
+    """Fix Edge-TTS pronunciation of Indian currency, acronyms (OLX/UPI), and Hinglish verbs."""
     t = str(text or "")
     t = re.sub(r"(?i)(?:Rs\.?|₹)\s*([\d,]+(?:\.\d+)?)\s*(lakh|lakhs|crore|crores|hazaar|thousand)", r"\1 \2 rupaye", t)
     t = re.sub(r"(?i)(?:Rs\.?|₹)\s*([\d,]+(?:\.\d+)?)", r"\1 rupaye", t)
+    t = re.sub(r"\bOLX\b", "O L X", t)
+    t = re.sub(r"\bUPI\b", "U P I", t)
+    t = re.sub(r"\bATM\b", "A T M", t)
+    t = re.sub(r"(?i)\bkat\s+(jaata|jata|gaya|gaye)\b", r"katt \1", t)
+    t = re.sub(r"(?i)\bmat\s+do\b", "matt doh", t)
     return t
 
 def sanitize_fictional_brands(text: str) -> str:

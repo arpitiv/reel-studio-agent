@@ -1,7 +1,12 @@
 """
-AIRA Studio OS v10.0 — Cutout Puppet 2D Cartoon Engine (100% Offline, Zero API Failures)
-Renders 1080x1920 30fps 2D cartoon Shorts from pre-built transparent character cutouts,
-illustrated 2D backgrounds, cinema BGM/SFX mix, and script-driven dynamic staging.
+AIRA Studio OS v11.0 — Living Studio 2.5D Motion & Cutout Puppet Engine
+Renders 1080x1920 30fps Shorts using:
+  - Hugging Face Private Studio Vault (Brand Zones: 10+ 2D BGs, 5 emotion poses, shared HD B-roll)
+  - Automatic local offline fallback (zero API failure risk)
+  - Looping HD B-roll video backgrounds + 2.5D Ken Burns parallax + twist camera shake
+  - Emotion-locked character poses (serious/warning/shocked/thinking/explaining)
+  - Kinetic animated HUD popup cards (Scam Alerts, Big Stat Counters, Evidence Badges)
+  - Cinema BGM/SFX mix with real-time RMS auto-ducking & 1:1 synced karaoke captions
 Pure Pillow + NumPy + FFmpeg (zero cv2/scipy runtime dependencies).
 """
 
@@ -11,7 +16,9 @@ import os
 import re
 import subprocess
 import wave
+from io import BytesIO
 from pathlib import Path
+from typing import Any, Dict, List, Optional, Tuple
 
 import numpy as np
 from PIL import Image, ImageDraw, ImageEnhance, ImageFont
@@ -79,7 +86,7 @@ def _load_audio_ffmpeg(path: Path) -> np.ndarray:
     return samples.reshape(-1, 2)
 
 
-def _master_voice_clip(in_wav: Path, out_wav: Path, tempo: float = 1.06) -> tuple:
+def _master_voice_clip(in_wav: Path, out_wav: Path, tempo: float = 1.12) -> tuple:
     """Cleanly trim dead silence, apply subtle broadcast EQ/limiter, 44.1kHz stereo."""
     af = (
         f"silenceremove=start_periods=1:start_silence=0.04:start_threshold=-42dB,"
@@ -105,7 +112,6 @@ def _master_voice_clip(in_wav: Path, out_wav: Path, tempo: float = 1.06) -> tupl
         samples = samples.reshape(-1, 2)
         dur = len(samples) / SR
     if dur < 0.35:
-        # Fallback to untrimmed if silence remover clipped a very quiet line
         samples = _load_audio_ffmpeg(in_wav)
         dur = len(samples) / SR
     return samples, dur
@@ -130,6 +136,137 @@ def _wrap_words(text: str, font: ImageFont.FreeTypeFont, max_w: int) -> list:
     return lines[:3]
 
 
+def _extract_topic_tags(plan: dict, brand_id: str) -> List[str]:
+    text = f"{plan.get('title', '')} {plan.get('topic', '')} " + " ".join(
+        str(b.get("tts_line") or b.get("caption_line") or "") for b in (plan.get("beats") or [])[:4]
+    )
+    tokens = re.findall(r"[a-zA-Z]{3,}", text.lower())
+    stop = {"the", "and", "for", "that", "this", "with", "from", "your", "tum", "kya", "hai", "hain", "mein", "kar", "liye", "nahi", "ek", "aur", "jab"}
+    tags = []
+    for tok in tokens:
+        if tok not in stop and tok not in tags:
+            tags.append(tok)
+    tags.append(brand_id.replace("_", " "))
+    return tags[:14]
+
+
+def _detect_emotion(beat: dict, is_twist: bool, is_cta: bool) -> str:
+    """Choose accurate emotion so hosts never smile during scam/danger/thriller lines."""
+    if is_cta:
+        return "explaining"
+    if is_twist:
+        return "shocked"
+    raw = str(beat.get("emotion") or beat.get("mood") or beat.get("pose") or "").lower()
+    txt = str(beat.get("tts_line") or beat.get("caption_line") or "").lower()
+    combined = f"{raw} {txt}"
+    if any(k in combined for k in ("shock", "twist", "impossible", "jaw", "hairan", "blast", "dead", "murder")):
+        return "shocked"
+    if any(k in combined for k in ("scam", "fraud", "freeze", "alert", "danger", "warn", "hack", "police", "cyber", "court", "thana", "galti", "kabhi mat", "bachne", "risk")):
+        return "warning"
+    if any(k in combined for k in ("secret", "clue", "mystery", "raaz", "how", "kaise", "kyun", "why", "think", "science", "engineering", "pressure", "force")):
+        return "thinking"
+    if any(k in combined for k in ("serious", "intense", "dark", "fear", "panic", "angry", "tension")):
+        return "serious"
+    return "explaining"
+
+
+def _extract_popup_card(beat: dict, idx: int, is_twist: bool, is_cta: bool) -> Optional[Dict[str, str]]:
+    """Derive a high-retention kinetic HUD card (Alert / Stat / Fact) from beat metadata or text."""
+    if is_cta or is_twist:
+        return None
+    explicit = beat.get("popup_card")
+    if isinstance(explicit, dict) and explicit.get("value"):
+        return {
+            "kind": str(explicit.get("type") or explicit.get("kind") or "stat").lower(),
+            "label": _strip_unsupported_chars(str(explicit.get("title") or explicit.get("label") or "KEY FACT")).upper()[:22],
+            "value": _strip_unsupported_chars(str(explicit.get("value"))).upper()[:24],
+        }
+
+    txt = _strip_unsupported_chars(beat.get("tts_line") or beat.get("caption_line") or "")
+    if not txt:
+        return None
+    low = txt.lower()
+
+    # 1) Red alert card for scams / warnings / cybercrime / danger
+    if any(k in low for k in ("freeze", "scam", "fraud", "cybercrime", "1930", "hack", "stolen", "alert", "warning")):
+        if "1930" in low:
+            return {"kind": "alert", "label": "CYBERCRIME HELPLINE", "value": "DIAL 1930"}
+        if "freeze" in low:
+            return {"kind": "alert", "label": "BANK ALERT", "value": "ACCOUNT FROZEN"}
+        if "upi" in low:
+            return {"kind": "alert", "label": "SECURITY WARNING", "value": "FAKE UPI REQUEST"}
+        if idx in (0, 2, 4):
+            return {"kind": "alert", "label": "RED ALERT", "value": "HIGH RISK TRAP"}
+
+    # 2) Big stat counter card for concrete numbers (40 billion tons, 60 seconds, ₹50,000, 99%)
+    m_num = re.search(
+        r"(?:₹\s*|Rs\.?\s*)?(\d[\d,\.]*\s*(?:(?:billion|million|crore|lakh|thousand)(?:\s+(?:tons|rupaye|people|users|dollars|liters|meters|km))?|tons|seconds|sec|minutes|min|hours|days|mahine|years|%|km|kg|gw|mw))",
+        txt,
+        flags=re.I,
+    )
+    if m_num:
+        val = re.sub(r"\s+", " ", m_num.group(0)).strip().upper()[:22]
+        return {"kind": "stat", "label": "VERIFIED STAT", "value": val}
+
+    return None
+
+
+def _decode_broll_frames(mp4_path: Path, max_frames: int = 75) -> List[Image.Image]:
+    """Decode a vertical B-roll clip at 15fps (540x960) to keep RAM tiny & playback smooth."""
+    bw, bh = 540, 960
+    cmd = [
+        "ffmpeg", "-y", "-i", str(mp4_path),
+        "-vf", f"fps=15,scale={bw}:{bh}:force_original_aspect_ratio=increase,crop={bw}:{bh}",
+        "-f", "rawvideo", "-pix_fmt", "rgb24", "pipe:1",
+    ]
+    try:
+        raw = subprocess.check_output(cmd, stderr=subprocess.DEVNULL)
+        frame_bytes = bw * bh * 3
+        n = min(max_frames, len(raw) // frame_bytes)
+        frames = []
+        for i in range(n):
+            chunk = raw[i * frame_bytes : (i + 1) * frame_bytes]
+            im = Image.frombytes("RGB", (bw, bh), chunk)
+            # Subtle dark cinema grade so 2D cutout host pops cleanly over live B-roll
+            im = ImageEnhance.Brightness(im).enhance(0.76)
+            frames.append(im)
+        return frames
+    except Exception:
+        return []
+
+
+def _draw_popup_hud(
+    canvas: Image.Image,
+    card: Dict[str, str],
+    t_beat: float,
+    font_sm: ImageFont.FreeTypeFont,
+    font_lg: ImageFont.FreeTypeFont,
+) -> None:
+    """Draw animated sliding glassmorphic HUD card (Alert / Stat) in upper frame."""
+    if t_beat < 0.12:
+        return
+    e = _ease_out_cubic((t_beat - 0.12) / 0.28)
+    is_alert = card.get("kind") == "alert"
+    accent = (235, 48, 62, 255) if is_alert else (50, 215, 245, 255)
+    bg_col = (34, 12, 18, 228) if is_alert else (14, 24, 42, 226)
+    val_col = (255, 232, 95, 255) if is_alert else (255, 255, 255, 255)
+
+    card_w, card_h = 540, 124
+    x = int(W - card_w - 44 + (1.0 - e) * 320)
+    y = 248
+
+    hud = Image.new("RGBA", (card_w, card_h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(hud)
+    d.rounded_rectangle([0, 0, card_w - 1, card_h - 1], radius=22, fill=bg_col, outline=accent, width=4)
+    d.rounded_rectangle([14, 18, 26, card_h - 18], radius=6, fill=accent)
+
+    lbl = card.get("label", "KEY FACT")
+    val = card.get("value", "")
+    d.text((44, 18), lbl, font=font_sm, fill=accent)
+    d.text((44, 58), val, font=font_lg, fill=val_col)
+    canvas.alpha_composite(hud, (x, y))
+
+
 def render_cutout_puppet_video(
     brand: dict,
     plan: dict,
@@ -138,8 +275,9 @@ def render_cutout_puppet_video(
     out_mp4: Path,
 ) -> dict:
     """
-    Renders a complete 1080x1920 30fps Cutout Puppet 2D Cartoon Short.
-    Driven 100% dynamically by the script JSON (`plan["beats"]`).
+    Renders a complete 1080x1920 30fps Living Studio 2.5D Cartoon Short.
+    Pulls expanded Brand Zone assets + HD B-roll from Hugging Face Studio Vault when configured,
+    with 100% seamless local offline fallback.
     """
     manifest_path = RES_DIR / "cast_manifest.json"
     if not manifest_path.exists():
@@ -151,26 +289,77 @@ def render_cutout_puppet_video(
     effective_bid = brand_id if brand_id in manifest else "brand_1_suspense"
     is_duo = bool(cast_cfg.get("duo", False))
 
-    # Load transparent cutout puppets for this brand
+    # 1) Load local fallback puppets & backgrounds
     p_dir = RES_DIR / "puppets" / effective_bid
-    puppets = {}
+    puppets: Dict[str, Image.Image] = {}
     for pfile in p_dir.glob("*.png"):
         puppets[pfile.stem] = Image.open(pfile).convert("RGBA")
     if not puppets:
         raise RuntimeError(f"No cutout puppets found in {p_dir}")
 
-    # Load 2D illustrated backgrounds for this brand
     bg_dir = RES_DIR / "backgrounds" / effective_bid
-    bgs = {}
+    bgs: Dict[str, Image.Image] = {}
     for bfile in sorted(bg_dir.glob("*.jpg")):
         bgs[bfile.stem] = Image.open(bfile).convert("RGB")
     bg_keys = cast_cfg.get("backgrounds") or list(bgs.keys())
     bg_keys = [k for k in bg_keys if k in bgs] or list(bgs.keys())
 
+    # 2) Connect to Hugging Face Studio Vault (selective on-demand pull of 5 BGs, emotion poses, 2 B-roll clips)
+    providers = ["cutout_puppet_2d_v11"]
+    broll_banks: List[List[Image.Image]] = []
+    emotion_poses: Dict[str, str] = {}  # maps (spk, emotion) -> puppet dict key
+    topic_tags = _extract_topic_tags(plan, effective_bid)
+
+    try:
+        from studio_vault import StudioVault
+        vault = StudioVault()
+        if vault.enabled:
+            vault.load_manifest()
+            # Pull up to 5 topic-matched 2D backgrounds from this Brand Zone
+            v_bgs = vault.select_backgrounds(effective_bid, tags=topic_tags, count=5)
+            vault_bg_keys = []
+            for bp in v_bgs:
+                try:
+                    k = f"vault_{bp.stem}"
+                    bgs[k] = Image.open(bp).convert("RGB")
+                    vault_bg_keys.append(k)
+                except Exception:
+                    pass
+            if vault_bg_keys:
+                # Prioritize fresh Vault backgrounds first, keep local as extras
+                bg_keys = vault_bg_keys + [k for k in bg_keys if k not in vault_bg_keys]
+                providers.append("hf_studio_vault")
+
+            # Pull emotion-tagged poses for speaker_a (and speaker_b if duo)
+            spk_map = [("speaker_a", str(cast_cfg.get("speaker_a_name", "")).lower())]
+            if is_duo:
+                spk_map.append(("speaker_b", str(cast_cfg.get("speaker_b_name", "")).lower()))
+            for spk_id, char_nm in spk_map:
+                for emo in ("shocked", "warning", "serious", "thinking"):
+                    pp = vault.select_pose(effective_bid, char_nm, emo)
+                    if pp:
+                        try:
+                            pk = f"{spk_id}_{emo}"
+                            puppets[pk] = Image.open(pp).convert("RGBA")
+                            emotion_poses[f"{spk_id}:{emo}"] = pk
+                        except Exception:
+                            pass
+
+            # Pull up to 2 topic-matched vertical looping B-roll clips
+            v_brolls = vault.select_broll(tags=topic_tags, count=2)
+            for br_p in v_brolls:
+                frames = _decode_broll_frames(br_p, max_frames=75)
+                if len(frames) >= 15:
+                    broll_banks.append(frames)
+            if broll_banks:
+                providers.append("vault_broll_motion")
+    except Exception as exc:
+        print(f"[v11 Vault] Offline fallback active ({exc})")
+
     # Load PNG overlays
     overlays = {}
     ov_dir = RES_DIR / "overlays"
-    for name in ("cctv_rec.png", "speedlines.png", "noir_vignette.png", "breaking_alert.png", "blueprint_grid.png"):
+    for name in ("cctv_rec.png", "speedlines.png", "noir_vignette.png", "breaking_alert.png", "blueprint_grid.png", "film_grain.png"):
         p = ov_dir / name
         if p.exists():
             overlays[name.replace(".png", "")] = Image.open(p).convert("RGBA").resize((W, H), Image.Resampling.LANCZOS)
@@ -183,7 +372,7 @@ def render_cutout_puppet_video(
     # Master dialogue clips & build dynamic beat timeline
     timeline = []
     cur_t = 0.0
-    twist_idx = max(1, int(n_beats * 0.68))  # Default twist slot if not tagged in script
+    twist_idx = max(1, int(n_beats * 0.68))
     for i in range(n_beats):
         if str(beats[i].get("role", "")).lower() in ("twist", "reveal", "climax") or beats[i].get("is_twist"):
             twist_idx = i
@@ -199,20 +388,29 @@ def render_cutout_puppet_video(
         pre_pause = 0.34 if is_twist else (0.10 if i == 0 else 0.12)
         tail = 0.80 if is_cta else 0.07
 
-        # Dynamic background selection from script JSON (or rotating cleanly across story acts)
+        # Unique non-repeating background rotation across all beats
         req_bg = str(b.get("bg_id") or b.get("location") or "").strip().lower()
-        chosen_bg = req_bg if req_bg in bgs else bg_keys[(i // 2) % len(bg_keys)]
+        chosen_bg = req_bg if req_bg in bgs else bg_keys[i % len(bg_keys)]
 
-        # Speaker & pose selection
+        # Optional live B-roll assignment on middle dynamic beats (never on hook 0 or CTA)
+        broll_idx = -1
+        if broll_banks and (not is_twist) and (not is_cta) and i in (1, 4):
+            broll_idx = (i // 3) % len(broll_banks)
+
+        # Speaker & emotion-matched pose selection
         raw_spk = str(b.get("speaker") or "speaker_a").strip().lower()
         spk = "speaker_b" if (is_duo and ("b" in raw_spk or "meera" in raw_spk or raw_spk == "2")) else "speaker_a"
-        mood = str(b.get("mood") or b.get("emotion") or b.get("pose") or "normal").strip().lower()
-        intense = any(k in mood for k in ("shock", "panic", "angry", "intense", "serious", "warn", "twist", "reveal", "clue", "amazed", "urgent")) or is_twist
-        pose_key = f"{spk}_{'intense' if intense else 'normal'}"
-        if pose_key not in puppets:
-            pose_key = f"{spk}_normal" if f"{spk}_normal" in puppets else next(iter(puppets.keys()))
+        emo = _detect_emotion(b, is_twist, is_cta)
+        intense = emo in ("shocked", "warning", "serious") or is_twist
 
-        # Dynamic framing rhythm so no two consecutive beats look static
+        if f"{spk}:{emo}" in emotion_poses:
+            pose_key = emotion_poses[f"{spk}:{emo}"]
+        else:
+            pose_key = f"{spk}_{'intense' if intense else 'normal'}"
+            if pose_key not in puppets:
+                pose_key = f"{spk}_normal" if f"{spk}_normal" in puppets else next(iter(puppets.keys()))
+
+        # Dynamic framing rhythm
         req_frame = str(b.get("framing") or "").strip().lower()
         if is_cta:
             framing = "two_shot_cta" if is_duo else "cta_center"
@@ -245,12 +443,18 @@ def render_cutout_puppet_video(
         else:
             ov = ""
 
+        popup_card = _extract_popup_card(b, i, is_twist, is_cta)
+
         # SFX selection
         sfx_start = str(b.get("sfx") or "").strip().lower()
         if sfx_start and not sfx_start.endswith(".wav"):
             sfx_start += ".wav"
         if is_twist:
             sfx_start = "boom.wav"
+        elif popup_card and popup_card.get("kind") == "alert" and (RES_DIR / "sfx" / "alarm.wav").exists():
+            sfx_start = "alarm.wav"
+        elif popup_card and popup_card.get("kind") == "stat" and (RES_DIR / "sfx" / "ding.wav").exists():
+            sfx_start = "ding.wav"
         elif not sfx_start or not (RES_DIR / "sfx" / sfx_start).exists():
             if i == 0:
                 sfx_start = "pop.wav"
@@ -261,8 +465,8 @@ def render_cutout_puppet_video(
 
         tts_txt = _strip_unsupported_chars(b.get("tts_line") or b.get("line") or "")
         cap_txt = _strip_unsupported_chars(b.get("caption_line") or "")
-        # Use exact spoken text when caption_line is way shorter than tts_line so karaoke stays 1:1 synced!
         caption = cap_txt if (cap_txt and (not tts_txt or len(cap_txt.split()) >= len(tts_txt.split()) * 0.75)) else (tts_txt or cap_txt)
+
         timeline.append({
             "idx": i,
             "samples": samples,
@@ -272,10 +476,13 @@ def render_cutout_puppet_video(
             "beat_end": cur_t + pre_pause + dur + tail,
             "voice_dur": dur,
             "bg": chosen_bg,
+            "broll_idx": broll_idx,
             "speaker": spk,
+            "emotion": emo,
             "pose_key": pose_key,
             "framing": framing,
             "overlay": ov,
+            "popup_card": popup_card,
             "sfx_start": sfx_start,
             "sfx_end": "riser.wav" if (i == twist_idx - 1) else "",
             "is_twist": is_twist,
@@ -308,7 +515,7 @@ def render_cutout_puppet_video(
     frame_rms_norm = np.clip(frame_rms / max(p95, 0.05), 0.0, 1.0)
     frame_rms_smooth = _smooth_1d(frame_rms_norm, 2)
 
-    # Cinema BGM mix with real-time RMS auto-ducking & 0.34s pre-twist silence drop
+    # Cinema BGM mix with real-time RMS auto-ducking & pre-twist silence drop
     bgm_main_p = RES_DIR / "bgm" / cast_cfg.get("bgm_main", "bgm_campus_lofi.mp3")
     bgm_twist_p = RES_DIR / "bgm" / cast_cfg.get("bgm_twist", "bgm_suspense.mp3")
 
@@ -334,7 +541,6 @@ def render_cutout_puppet_video(
             w_main[i0:drop_end] = 0.0
             w_twist[i0:drop_end] = 0.0
 
-    # Smooth crossfades
     w_main = _smooth_1d(w_main, int(0.06 * SR))
     w_twist = _smooth_1d(w_twist, int(0.06 * SR))
 
@@ -364,7 +570,7 @@ def render_cutout_puppet_video(
     for b in timeline:
         if b["sfx_start"]:
             t_hit = b["voice_start"] if b["is_twist"] else b["beat_start"]
-            g = 0.60 if b["sfx_start"] == "boom.wav" else 0.40
+            g = 0.60 if b["sfx_start"] == "boom.wav" else (0.34 if b["sfx_start"] == "alarm.wav" else 0.40)
             _add_sfx(b["sfx_start"], t_hit, gain=g)
         if b["is_twist"]:
             _add_sfx("stamp.wav", b["voice_start"] + 0.07, gain=0.48)
@@ -389,7 +595,7 @@ def render_cutout_puppet_video(
         wf.setframerate(SR)
         wf.writeframes(mix_pcm.tobytes())
 
-    # Fonts & pre-computed gradient scrim
+    # Fonts & scrim
     font_bold = _find_font(True)
     font_title = ImageFont.truetype(font_bold, 44)
     font_tag = ImageFont.truetype(font_bold, 25)
@@ -397,6 +603,8 @@ def render_cutout_puppet_video(
     font_caption = ImageFont.truetype(font_bold, 50)
     font_cta_sm = ImageFont.truetype(font_bold, 32)
     font_cta_lg = ImageFont.truetype(font_bold, 42)
+    font_hud_sm = ImageFont.truetype(font_bold, 24)
+    font_hud_lg = ImageFont.truetype(font_bold, 38)
 
     for b in timeline:
         b["lines"] = _wrap_words(b["caption"], font_caption, W - 126)
@@ -411,18 +619,15 @@ def render_cutout_puppet_video(
         a = int(210 * (prog ** 1.25))
         sd.line([(0, y), (W, y)], fill=(8, 10, 18, a))
 
-    # Top header text
     brand_tag = re.sub(r"\s*\([^)]*\)", "", _strip_unsupported_chars(brand.get("name", "AIRA STUDIO"))).strip().upper()[:28]
     short_title = _strip_unsupported_chars(plan.get("title", "")).upper()
     if len(short_title) > 30:
         short_title = short_title[:29].rsplit(" ", 1)[0]
     cta_prompt = _strip_unsupported_chars(plan.get("cta_keyword") or plan.get("cta_prompt") or "YES  or  NO ?").upper()[:36]
 
-    # Cache base scaled sprites to keep 30fps render fast on GitHub Actions CPU
     sprite_cache = {}
 
     def _get_sprite(key: str, target_h: int, dim: bool) -> Image.Image:
-        # Quantize height to nearest 12px for fast cache hits
         qh = max(200, int(round(target_h / 12.0) * 12))
         ck = (key, qh, dim)
         if ck not in sprite_cache:
@@ -491,26 +696,31 @@ def render_cutout_puppet_video(
         beat_prog = min(1.0, t_beat / beat_len)
         rms = float(frame_rms_smooth[f])
 
-        # 1) Parallax animated 2D background + twist camera shake
-        bg_src = bgs[cur_beat["bg"]]
-        bw, bh = bg_src.size
-        zoom = 1.0 + 0.065 * beat_prog
-        if cur_beat["is_twist"] and t >= cur_beat["voice_start"]:
-            zoom += 0.04 * _ease_out_cubic((t - cur_beat["voice_start"]) / 0.35)
-        cw, ch = int(W / zoom), int(H / zoom)
-        pan_dir = 1 if cur_beat["idx"] % 2 == 0 else -1
-        pan_x = int(pan_dir * 30 * (beat_prog - 0.5))
-        pan_y = int(-12 * (beat_prog - 0.5))
-        shake_x, shake_y = 0, 0
-        if cur_beat["is_twist"]:
-            dt_tw = t - cur_beat["voice_start"]
-            if 0.0 <= dt_tw < 0.35:
-                dec = 1.0 - dt_tw / 0.35
-                shake_x = int(math.sin(dt_tw * 95.0) * 24 * dec)
-                shake_y = int(math.cos(dt_tw * 110.0) * 18 * dec)
-        x0 = max(0, min(bw - cw, (bw - cw) // 2 + pan_x + shake_x))
-        y0 = max(0, min(bh - ch, (bh - ch) // 2 + pan_y + shake_y))
-        canvas = bg_src.crop((x0, y0, x0 + cw, y0 + ch)).resize((W, H), Image.Resampling.BILINEAR).convert("RGBA")
+        # 1) Background layer: Live Looping B-Roll OR 2.5D Ken Burns Parallax 2D Art
+        if cur_beat["broll_idx"] >= 0 and cur_beat["broll_idx"] < len(broll_banks):
+            br_frames = broll_banks[cur_beat["broll_idx"]]
+            br_im = br_frames[(f // 2) % len(br_frames)]
+            canvas = br_im.resize((W, H), Image.Resampling.BILINEAR).convert("RGBA")
+        else:
+            bg_src = bgs[cur_beat["bg"]]
+            bw, bh = bg_src.size
+            zoom = 1.0 + 0.08 * beat_prog
+            if cur_beat["is_twist"] and t >= cur_beat["voice_start"]:
+                zoom += 0.05 * _ease_out_cubic((t - cur_beat["voice_start"]) / 0.35)
+            cw, ch = int(min(bw, bw / zoom)), int(min(bh, bh / zoom))
+            pan_dir = 1 if cur_beat["idx"] % 2 == 0 else -1
+            pan_x = int(pan_dir * 38 * (beat_prog - 0.5))
+            pan_y = int(-16 * (beat_prog - 0.5))
+            shake_x, shake_y = 0, 0
+            if cur_beat["is_twist"]:
+                dt_tw = t - cur_beat["voice_start"]
+                if 0.0 <= dt_tw < 0.35:
+                    dec = 1.0 - dt_tw / 0.35
+                    shake_x = int(math.sin(dt_tw * 95.0) * 26 * dec)
+                    shake_y = int(math.cos(dt_tw * 110.0) * 20 * dec)
+            x0 = max(0, min(bw - cw, (bw - cw) // 2 + pan_x + shake_x))
+            y0 = max(0, min(bh - ch, (bh - ch) // 2 + pan_y + shake_y))
+            canvas = bg_src.crop((x0, y0, x0 + cw, y0 + ch)).resize((W, H), Image.Resampling.BILINEAR).convert("RGBA")
 
         # 2) Background speedlines if active
         if cur_beat["overlay"] == "speedlines" and "speedlines" in overlays:
@@ -519,14 +729,13 @@ def render_cutout_puppet_video(
                 ov = ov.transpose(Image.Transpose.FLIP_LEFT_RIGHT)
             canvas.alpha_composite(ov, (0, 0))
 
-        # 3) Cutout Puppets Layer (anchored cleanly at bottom edge y=1945..1955)
+        # 3) Cutout Puppets Layer
         t_anim = (t - cur_beat["voice_start"]) if cur_beat["is_twist"] else t_beat
         fr = cur_beat["framing"]
         pk = cur_beat["pose_key"]
         spk = cur_beat["speaker"]
 
         if cur_beat["is_twist"] and t < cur_beat["voice_start"]:
-            # Pre-twist 0.34s suspense hold
             hold_k = "speaker_a_intense" if "speaker_a_intense" in puppets else pk
             _draw_puppet(canvas, hold_k, 1280, 540, 1950, False, 0.0, 1.0, t, dim_inactive=False)
             canvas.alpha_composite(Image.new("RGBA", (W, H), (0, 0, 0, 85)))
@@ -555,7 +764,6 @@ def render_cutout_puppet_video(
             else:
                 _draw_puppet(canvas, pk, 1360, 540, 1955, True, rms, t_anim, t, "bottom")
         else:
-            # Single-host dynamic staging (center / left-third / right-third / dramatic twist push-in)
             if fr == "closeup_left":
                 _draw_puppet(canvas, pk, 1350, 440, 1955, True, rms, t_anim, t, "left")
             elif fr == "closeup_right":
@@ -567,7 +775,7 @@ def render_cutout_puppet_video(
             else:
                 _draw_puppet(canvas, pk, 1340, 540, 1955, True, rms, t_anim, t, "bottom")
 
-        # 4) Foreground Overlays + Plot Twist Stamp
+        # 4) Foreground Overlays + Plot Twist Stamp + Kinetic HUD Popup Card
         ov_name = cur_beat["overlay"]
         if ov_name == "plot_twist":
             dt_tw = t - cur_beat["voice_start"]
@@ -581,6 +789,13 @@ def render_cutout_puppet_video(
                 canvas.alpha_composite(b_img, (W // 2 - bw_s // 2, 300 - bh_s // 2))
         elif ov_name and ov_name != "speedlines" and ov_name in overlays:
             canvas.alpha_composite(overlays[ov_name], (0, 0))
+
+        # Subtle film grain for realistic cinema texture
+        if "film_grain" in overlays and (f % 2 == 0):
+            canvas.alpha_composite(overlays["film_grain"], (0, 0))
+
+        if cur_beat["popup_card"]:
+            _draw_popup_hud(canvas, cur_beat["popup_card"], t_beat, font_hud_sm, font_hud_lg)
 
         # 5) Impact flash on Twist
         if cur_beat["is_twist"]:
@@ -653,7 +868,6 @@ def render_cutout_puppet_video(
             cb = draw.textbbox((0, 0), typed, font=cta_f)
             draw.text((W // 2 - (cb[2] - cb[0]) // 2, cy + 74), typed, font=cta_f, fill=(255, 228, 65, 255))
 
-        # Progress bar
         pw = int(W * (f / max(1, total_frames - 1)))
         draw.rectangle([0, H - 14, W, H], fill=(30, 35, 50, 180))
         draw.rectangle([0, H - 14, pw, H], fill=(255, 215, 50, 255))
@@ -670,5 +884,5 @@ def render_cutout_puppet_video(
         "beats_count": n_beats,
         "visual_score": 10,
         "visual_fixes": 0,
-        "providers": ["cutout_puppet_2d_offline"],
+        "providers": providers,
     }
