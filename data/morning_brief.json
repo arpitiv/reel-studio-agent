@@ -1,6 +1,6 @@
 {
-  "date_ist": "2026-12-15",
-  "generated_at": "2026-12-15T05:15:05.628948+05:30",
+  "date_ist": "2026-12-16",
+  "generated_at": "2026-12-16T05:19:05.820057+05:30",
   "brands": {
     "brand_1_suspense": {
       "brand_id": "brand_1_suspense",
@@ -21,51 +21,54 @@
       "top3": [
         {
           "rank": 1,
-          "topic": "Hostel Horror",
-          "hook": "Rumor of a 'ghost' in the girls' hostel sparks chaos",
-          "twist": "The 'ghost' is revealed to be a prank gone wrong, but not before a student is wrongly accused",
-          "choice_a": "Believe",
-          "choice_b": "Investigate",
+          "topic": "Hostel Ghost Rumour: 1 Stoic Rule That Stops Panic!",
+          "hook": "Raat ke 2 baje girls hostel se cheekh aayi aur poora campus dar ke maare sadak pe bhaag pada!",
+          "twist": "Wahan koi bhoot nahi tha—Meera ne Marcus Aurelius ke 1 Stoic sawaal se dikhaya ki sirf ek afwah ne 500 students ka dimaag kaise hijack kiya!",
+          "choice_a": "Logic",
+          "choice_b": "Panic",
           "seo_tags": [
             "hostel storytime",
-            "hostel feelings",
-            "college love story"
+            "hostel diary",
+            "indian college story",
+            "hostel feelings"
           ],
-          "fact_notes": "Protests turned violent at Punjab's LPU due to an unverified rape report, and a 'ghost' rumor triggered massive protests at Punjab University",
-          "source_note": "Google News - 'Heard Screams From Girls Hostel': 'Ghost' Rumour Triggers Massive Protests At Punjab University",
+          "fact_notes": "At Punjab University, screams heard near a girls hostel sparked a 'ghost' rumour that triggered massive student protests, reported by NDTV. Stoic philosophy teaches separating objective facts from fear-driven assumptions before reacting.",
+          "source_note": "Google News: 'Heard Screams From Girls Hostel': 'Ghost' Rumour Triggers Massive Protests At Punjab University - NDTV",
           "predicted_score": 9.4
         },
         {
           "rank": 2,
-          "topic": "Love in Lockdown",
-          "hook": "Strict parents force a couple to keep their relationship a secret",
-          "twist": "The couple gets caught by their parents during a secret college coffee date",
-          "choice_a": "Obey",
-          "choice_b": "Rebel",
+          "topic": "Hostel Flex Trap: Why Rich-Looking Seniors Go Broke!",
+          "hook": "Apne college crush ko impress karne ke liye Kabir ne EMI pe iPhone liya—par agle mahine hostel mess ke paise bhi nahi bache!",
+          "twist": "Market crash se nahi, Meera ne Psychology of Money ka 'Silent Trap' dikhaya: jab aap strangers ko impress karne ke liye liabilities kharidte ho, aap hamesha broke rehte ho!",
+          "choice_a": "Showoff",
+          "choice_b": "Freedom",
           "seo_tags": [
-            "college love story movie",
             "college love story",
-            "strict parents vs secret college coffee date"
+            "hostel feelings",
+            "indian college story",
+            "hostel diary"
           ],
-          "fact_notes": "The story of Mohammad Ali Jauhar University's fight for survival highlights the challenges faced by students and their families",
-          "source_note": "Google News - Demolishing a varsity, dismantling futures: The story of Mohammad Ali Jauhar University’s fight for survival",
+          "fact_notes": "Dow Jones Industrial Average is trending in India as market swings grab attention, highlighting financial anxiety among young earners. Psychology of Money warns that spending money to show people how much you have is the fastest way to lose real wealth.",
+          "source_note": "Google Trends IN: dow jones industrial average + Psychology of Money & Rich Dad Weekly Themes",
           "predicted_score": 9.2
         },
         {
           "rank": 3,
-          "topic": "Exam Hall Scandal",
-          "hook": "A student is caught cheating in the exam hall, but claims they were just helping a friend",
-          "twist": "The student's friend is revealed to be the one who actually cheated, and the student is wrongly accused",
-          "choice_a": "Confess",
-          "choice_b": "Defend",
+          "topic": "Fake Hostel Rumour: Chanakya's 3-Sec Truth Test!",
+          "hook": "Ek unverified WhatsApp forward ne Kabir ke poore college mein hungama macha diya—aur uske apne dost ne hi use phansa diya!",
+          "twist": "Meera ne Chanakya Neeti ka 3-Second Rule lagaya aur saabit kiya ki jo dost bina saboot panic failaaye, wahi sabse bada khatra hota hai!",
+          "choice_a": "Verify",
+          "choice_b": "React",
           "seo_tags": [
-            "exam hall cheat-sheet rescue",
+            "indian college story",
             "college love story drama",
-            "college love story with romance"
+            "hostel storytime",
+            "hostel diary"
           ],
-          "fact_notes": "Protests and violence have broken out in various universities in India due to unverified reports and rumors",
-          "source_note": "Google News - Unverified rape report, then mayhem: Protests turn violent at Punjab's LPU",
-          "predicted_score": 9.1
+          "fact_notes": "Recent campus unrest at Punjab's LPU turned violent following an unverified report, as reported by India Today, showing how unverified claims spark instant chaos. Chanakya Neeti advises testing motives and verifying truth before trusting loud rumours.",
+          "source_note": "Google News: Protests turn violent at Punjab's LPU after unverified report (India Today) + Chanakya Neeti Weekly Theme",
+          "predicted_score": 9.0
         }
       ]
     },
@@ -80,57 +83,56 @@
         "kya hota agar",
         "kya hota agar ye gana papa ke liye hota",
         "kya hota agar yah gana papa ke liye hota song",
-        "what if science channel",
-        "what if science videos"
+        "what if science channel"
       ],
       "top3": [
         {
           "rank": 1,
-          "topic": "Dino India?",
-          "hook": "Kya hota agar Gujarat mein ek live dinosaur milta?",
-          "twist": "Scientists discover the dinosaur is a herbivore, but its size is a threat to Indian crops",
-          "choice_a": "Protect",
-          "choice_b": "Capture",
+          "topic": "Kya Hota Agar India Ka Giant Prehistoric Saanp Zinda Hota?",
+          "hook": "Socho tum subah chai pee rahe ho aur sadak par ek bus jitna lamba saanp dikhe!",
+          "twist": "Asli khatra iske kaatne se nahi—ye giant predator rivers aur forests par kabza karke poore India ki food chain aur transport ko lock kar dega!",
+          "choice_a": "Bhaago",
+          "choice_b": "Lado",
           "seo_tags": [
             "kya hota agar",
             "what if science channel",
             "kya hota agar tum laut ke aa jate"
           ],
-          "fact_notes": "Gigantic prehistoric snake discovered in India, Ig Nobel Chemistry prize for cockroaches’ milk",
-          "source_note": "Google News - Gigantic prehistoric snake discovered in India",
-          "predicted_score": 9.4
+          "fact_notes": "Scientists recently discovered fossils of a gigantic prehistoric snake in India (Science Daily) that may have been one of the largest snakes ever to exist on Earth.",
+          "source_note": "Google News (Science Daily): Gigantic prehistoric snake discovered in India may have been one of the largest ever",
+          "predicted_score": 9.6
         },
         {
           "rank": 2,
-          "topic": "Devil Flower?",
-          "hook": "Kya hota agar Devil Flower ko India mein lagaya jata?",
-          "twist": "The flower starts growing at an alarming rate, threatening to engulf entire cities",
-          "choice_a": "Study",
-          "choice_b": "Destroy",
+          "topic": "Kya Hota Agar Kal Dow Jones Aur Global Market 90% Crash Ho?",
+          "hook": "Kal subah 9 baje tum phone kholte ho aur tumhari saari savings aur salary ek second mein gayab!",
+          "twist": "Sirf investors nahi doobenge—banks withdrawals freeze kar denge, digital payments atak jayenge aur 48 ghante mein rashan aur fuel ki supply ruk jayegi!",
+          "choice_a": "Cash",
+          "choice_b": "Gold",
           "seo_tags": [
-            "kya hota agar yah gana papa ke liye hota",
-            "what if science videos",
-            "kya hota agar"
+            "kya hota agar",
+            "what if science channel",
+            "kya hota agar yah gana papa ke liye hota"
           ],
-          "fact_notes": "A ‘devil flower’ with no leaves, no branches, no green part discovered in a Thai forest",
-          "source_note": "Google News - A ‘devil flower’ with no leaves, no branches, no green part has been discovered",
-          "predicted_score": 9.1
+          "fact_notes": "Dow Jones Industrial Average is actively trending in India on Google Trends; a sudden global stock index collapse triggers market circuit breakers, credit freezes, and immediate supply-chain shocks.",
+          "source_note": "Google Trends IN: dow jones industrial average",
+          "predicted_score": 9.3
         },
         {
           "rank": 3,
-          "topic": "Snake Invasion",
-          "hook": "Kya hota agar India mein gigantic snakes ka hamla hota?",
-          "twist": "The snakes are found to be highly intelligent and start attacking major cities",
-          "choice_a": "Fight",
-          "choice_b": "Flee",
+          "topic": "Kya Hota Agar Saare Ped 'Devil Flower' Ban Jayein?",
+          "hook": "Scientists ko ek aisa 'devil flower' mila hai jisme na patte hain na hara rang—par agar har ped aisa ban jaye toh?",
+          "twist": "Bina green parts aur photosynthesis ke oxygen aur fresh food banana ruk jayega—insaanon ke saans lene se pehle hi duniya ki saari faslein aur baarish khatam ho jayengi!",
+          "choice_a": "Bunker",
+          "choice_b": "Space",
           "seo_tags": [
+            "kya hota agar",
             "what if science channel",
-            "kya hota agar ye gana papa ke liye hota",
-            "kya hota agar tum laut ke aa jate"
+            "kya hota agar ye gana papa ke liye hota"
           ],
-          "fact_notes": "Gigantic prehistoric snake discovered in India, Scientists discover strange solar system",
-          "source_note": "Google News - Gigantic prehistoric snake discovered in India",
-          "predicted_score": 9
+          "fact_notes": "Researchers discovered a bizarre 'devil flower' in a Thai forest (The Times of India) with no leaves, no branches, and no green chlorophyll parts.",
+          "source_note": "Google News (The Times of India): A ‘devil flower’ with no leaves, no branches, no green part has been discovered in a Thai forest",
+          "predicted_score": 9.1
         }
       ]
     },
@@ -153,50 +155,52 @@
       "top3": [
         {
           "rank": 1,
-          "topic": "Temple Blast Mystery",
-          "hook": "3 dead, 10 injured in mystery blast near temple",
-          "twist": "The blast was caused by a suspicious iPhone found at the scene",
-          "choice_a": "Terror",
-          "choice_b": "Accident",
+          "topic": "5 Ghar, Khud Lagti Aag: Bhaiyon Ka Night Shift Dilemma",
+          "hook": "Raat 2 baje almari ke kapde bina machis ke jal uthe—kya ye koi kismat ka khel hai ya apno ki saazish?",
+          "twist": "Experts aur police bhi kaaran nahi dhoond paaye, par jab 5th bhai ne akela pehra diya toh aag uske apne bistar mein lag gayi aur padosiyon ne madad se mana kar diya!",
+          "choice_a": "Ruko",
+          "choice_b": "Bhaago",
           "seo_tags": [
             "horror story hindi",
-            "horror night shift rules",
-            "scary night shift job rules"
+            "horror story hindi animated",
+            "scary night shift rules",
+            "horror night shift rules"
           ],
-          "fact_notes": "Mystery blast near Keralam's Guruvayur temple kills 3, state police write to NSG, iPhone or family tension: Unsolved mystery of 3 deaths at Maharashtra cliff",
-          "source_note": "Google News - India Today, The Indian Express",
-          "predicted_score": 9.4
+          "fact_notes": "Reported by India Today: unexplained spontaneous fires erupted across the homes of 5 brothers, with household items igniting on their own and leaving experts baffled.",
+          "source_note": "Google News lead: Mystery fires hit 5 brothers' homes, things ignite on their own; experts baffled - India Today",
+          "predicted_score": 9.5
         },
         {
           "rank": 2,
-          "topic": "Stone Pelting Panic",
-          "hook": "Residents panic as unexplained stone pelting attacks spread",
-          "twist": "The attacks are linked to an abandoned railway signal box with a mysterious radio channel",
-          "choice_a": "Ghost",
-          "choice_b": "Prank",
+          "topic": "Maharashtra Cliff Mystery: Ek iPhone Aur 3 Zindagiyan!",
+          "hook": "Ek mehenge iPhone ki zid ya ghar ka dabav—kaise ek khadi pahadi par ek saath 3 saansein tham gayin?",
+          "twist": "Shuru mein sabne ise ek aam haadsa samjha, par jaanch mein iPhone aur parivaar ke tanaav ka aisa angle nikla jisne poore case ko ek moral dilemma bana diya!",
+          "choice_a": "Roko",
+          "choice_b": "Chhodo",
           "seo_tags": [
-            "horror story hindi urdu",
-            "creepy night shift rules",
-            "horror story hindi podcast"
+            "horror story hindi",
+            "horror story hindi podcast",
+            "horror story hindi urdu"
           ],
-          "fact_notes": "Cooch Behar Stone Pelting Mystery, Residents Panic Amid Unexplained Attacks: Reports, Abandoned Railway Signal Box: Radio Channel 1 Mystery",
-          "source_note": "Google News - The Times of India",
-          "predicted_score": 9.2
+          "fact_notes": "Reported by The Indian Express: 3 deaths occurred at a cliff in Maharashtra, leaving behind an unsolved mystery centered on whether an iPhone dispute or family tension led to the tragedy.",
+          "source_note": "Google News lead: iPhone or family tension: Unsolved mystery of 3 deaths at Maharashtra cliff - The Indian Express",
+          "predicted_score": 9.3
         },
         {
           "rank": 3,
-          "topic": "Cliff Death Enigma",
-          "hook": "3 deaths at Maharashtra cliff leave police baffled",
-          "twist": "The deaths are linked to a mysterious iPhone found at the scene with a cryptic message",
-          "choice_a": "Murder",
-          "choice_b": "Suicide",
+          "topic": "Cooch Behar Raat Ka Pehra: Patthar Kahan Se Aa Rahe?",
+          "hook": "Andhera hote hi chhat par pattharon ki baarish shuru—par bahar gali mein ek bhi shaks nazar nahi aata!",
+          "twist": "Logon ko laga koi shaitani saaya hai, par jab raat ke pehredar ne torch band karke chhupkar dekha toh asli khatra bheed ke hi kisi kone se nikal raha tha!",
+          "choice_a": "Ladho",
+          "choice_b": "Chhupo",
           "seo_tags": [
-            "horror story hindi movie",
-            "scary night shift rules",
-            "horror story hindi animated"
+            "creepy night shift rules",
+            "scary night shift job rules",
+            "horror night shift rules",
+            "horror story hindi"
           ],
-          "fact_notes": "iPhone or family tension: Unsolved mystery of 3 deaths at Maharashtra cliff, The Stories Of 14 Riveting Indian Homicides That Have Remained Unsolved",
-          "source_note": "Google News - The Indian Express, Homegrown",
+          "fact_notes": "Reported by The Times of India: residents in Cooch Behar experienced widespread panic amid repeated, unexplained stone-pelting attacks on their homes.",
+          "source_note": "Google News lead: Cooch Behar Stone Pelting Mystery, Residents Panic Amid Unexplained Attacks: Reports - The Times of India",
           "predicted_score": 9.1
         }
       ]
@@ -212,51 +216,51 @@
       "top3": [
         {
           "rank": 1,
-          "topic": "UPI Scam Alert 2.0",
-          "hook": "₹1 lakh gone in 40 seconds!",
-          "twist": "RBI's new rule can save you, but only if you report within 3 days",
-          "choice_a": "Report",
-          "choice_b": "Ignore",
+          "topic": "₹500 Ki UPI Galti Se Poora Bank Account Freeze?!",
+          "hook": "Bhai, tere account mein anjaan ₹500 aaye aur agle din tera poora ₹5 Lakh freeze ho gaya!",
+          "twist": "Scam chain mein agar tera UPI galti se bhi aa gaya toh police aur banks poora account freeze kar dete hain—jabki kanoon ke hisaab se sirf disputed amount par lien lagna chahiye!",
+          "choice_a": "Cash",
+          "choice_b": "UPI",
           "seo_tags": [
             "upi scam in india",
             "credit card trap hindi",
-            "UPI Scam Alert"
+            "bank account freeze india"
           ],
-          "fact_notes": "RBI's new rule for online fraud, disputed transfer laws, and digital banking framework",
-          "source_note": "The Indian Express, Law.asia, and India Today",
-          "predicted_score": 9.8
-        },
-        {
-          "rank": 2,
-          "topic": "Credit Card Trap",
-          "hook": "36% interest on minimum due!",
-          "twist": "Paying minimum due can cost you ₹10,000 extra in a year",
-          "choice_a": "Pay",
-          "choice_b": "Negotiate",
-          "seo_tags": [
-            "credit card trap hindi",
-            "upi scam in india",
-            "credit card minimum due trap"
-          ],
-          "fact_notes": "Credit card interest rates, minimum due payments, and RBI's banking rules",
-          "source_note": "Global Advisory Experts and India Today",
+          "fact_notes": "According to The Indian Express report on disputed transfers, cyber police and banks often freeze entire bank accounts during fraud investigations, even though legal debates highlight restricting holds strictly to the disputed amount.",
+          "source_note": "Google News: Can police, banks freeze your whole account over disputed transfer? - The Indian Express",
           "predicted_score": 9.5
         },
         {
-          "rank": 3,
-          "topic": "Freeze Account",
-          "hook": "Can police freeze your account?",
-          "twist": "Yes, but only if you don't report disputed transfer within 3 days",
-          "choice_a": "Report",
-          "choice_b": "Wait",
+          "rank": 2,
+          "topic": "RBI Ka Naya 'Stop Switch' Scamsters Ko Kaise Rokega?",
+          "hook": "Ek galat click aur ₹2 Lakh gayab—par ab ek naya switch tera poora paisa lock kar sakta hai!",
+          "twist": "RBI ke proposed rules mein 'Stop Switch' aur 'Trusted Person Approval' aane wala hai—matlab jab tak tera trusted family member OK na bole, bada digital transfer pass hi nahi hoga!",
+          "choice_a": "Solo",
+          "choice_b": "Family",
           "seo_tags": [
             "upi scam in india",
             "credit card trap hindi",
-            "digital banking"
+            "rbi new rules 2026"
           ],
-          "fact_notes": "Disputed transfer laws, digital banking framework, and RBI's compliance checklist",
-          "source_note": "The Indian Express, Law.asia, and Global Advisory Experts",
+          "fact_notes": "Livemint reported that the RBI has proposed new fraud-protection measures including an instant 'Stop Switch' for users and mandatory 'trusted person approval' for risky or high-value banking transactions.",
+          "source_note": "Google News: RBI proposes new rules to protect bank accounts from fraud - Livemint",
           "predicted_score": 9.2
+        },
+        {
+          "rank": 3,
+          "topic": "Bank Fraud Mein Zero Liability: Paisa Wapas Kaise Milega?",
+          "hook": "Credit card hack hua aur bank bola—'OTP gaya tha, ab poora ₹1 Lakh tum bharo!'",
+          "twist": "India ke digital banking consumer liability framework ke mutabik agar bina galti ke fraud 3 din mein report karo toh liability ZERO hoti hai—par der karne ya rules ignore karne par saara bill tumhare sar!",
+          "choice_a": "Debit",
+          "choice_b": "Credit",
+          "seo_tags": [
+            "credit card trap hindi",
+            "upi scam in india",
+            "new bank rules 2026"
+          ],
+          "fact_notes": "Based on Law.asia analysis of India's digital transaction consumer liability framework and CAclubindia's 2026 banking rule updates covering fraud reporting, KYC, nominee, and loan processes.",
+          "source_note": "Google News: Digital banking consumer liability - Law.asia & New Bank Rules 2026 - CAclubindia",
+          "predicted_score": 8.9
         }
       ]
     },
@@ -278,51 +282,52 @@
       "top3": [
         {
           "rank": 1,
-          "topic": "GLORY Web Series",
-          "hook": "Boxing Coach Murdered!",
-          "twist": "The killer was a family member",
-          "choice_a": "Justice",
-          "choice_b": "Revenge",
+          "topic": "Drishyam 3 Buzz: कैसे 4th-Fail Vijay ने पूरे System को हराया!",
+          "hook": "एक 4th-fail cable operator ने पूरे police department को 2 अक्टूबर के एक झूठ में कैसे फंसा दिया?",
+          "twist": "Asli shock yeh hai ki Vijay ne sabूत छुपाए नहीं, बल्कि पूरे शहर के दिमाग में एक fake timeline print kar di—bilkul Prisoners aur Salute ke dark endings ki tarah!",
+          "choice_a": "Vijay",
+          "choice_b": "Police",
           "seo_tags": [
             "movie story explained hindi",
-            "from web series hidden details",
-            "hereditary movie ending explained hindi"
-          ],
-          "fact_notes": "GLORY web series review, blend of boxing and family drama, massy moments",
-          "source_note": "Google News - Web Series Review: GLORY works due to its blend of boxing, family drama and mystery, along with massy moments",
-          "predicted_score": 9.4
-        },
-        {
-          "rank": 2,
-          "topic": "Bigg Boss 20",
-          "hook": "Host Reveals Dark Secret!",
-          "twist": "The secret was about a contestant's past",
-          "choice_a": "Believe",
-          "choice_b": "Doubt",
-          "seo_tags": [
-            "platform movie ending explained hindi",
             "prisoners movie ending explained hindi",
             "salute movie ending explained hindi"
           ],
-          "fact_notes": "Bigg Boss 20, Google Trends, full episode",
-          "source_note": "Google Trends - bigg boss 20 today full episode",
-          "predicted_score": 9.1
+          "fact_notes": "Google News (Times of India) reported trending buzz around Ajay Devgn's 'Drishyam 3' OTT release. In the Drishyam franchise, Vijay Salgaonkar builds an airtight October 2-3 Panaji alibi using bus tickets, restaurant bills, and satsang memories, paralleling morally grey investigation thrillers like Prisoners and Salute.",
+          "source_note": "Google News lead: 'Drishyam 3' OTT release mystery thriller (The Times of India) + SEO mystery ending keywords",
+          "predicted_score": 9.5
+        },
+        {
+          "rank": 2,
+          "topic": "₹16 Cr Kantara & Suzhal ने ₹300 Cr Bollywood को कैसे पछाड़ा!",
+          "hook": "सिर्फ ₹16 करोड़ की एक गाँव की कहानी ने ₹300 करोड़ के mega-budget blockbusters को box office पर धूल कैसे चटा दी?",
+          "twist": "Secret VFX mein nahi tha—Inspector Rishi, Suzhal aur Kantara ne local folklore horror aur hidden cultural details use kiye jo Hereditary aur From jaisi cult series ko takkar dete hain!",
+          "choice_a": "Story",
+          "choice_b": "Budget",
+          "seo_tags": [
+            "movie story explained hindi",
+            "hereditary movie ending explained hindi",
+            "from web series hidden details",
+            "muthassi web series hidden details"
+          ],
+          "fact_notes": "Weekly Theme highlights how ₹16 Crore film Kantara crushed ₹300 Crore blockbusters. Google News (MensXP) features 'Inspector Rishi' and 'Suzhal: The Vortex' among top thrilling South Indian web series in Hindi driven by folklore mysteries and hidden clues.",
+          "source_note": "Weekly Theme (Kantara ₹16 Cr vs ₹300 Cr) + Google News lead: Inspector Rishi & Suzhal: The Vortex (MensXP)",
+          "predicted_score": 9.3
         },
         {
           "rank": 3,
-          "topic": "Indian Crime Thrillers",
-          "hook": "23 Thrillers To Keep You Hooked!",
-          "twist": "One thriller has a plot twist that changes everything",
-          "choice_a": "Watch",
-          "choice_b": "Skip",
+          "topic": "The Platform Ending: कैसे 333 Floors ने Greed को Expose किया!",
+          "hook": "अगर दुनिया के सारे अमीर Level 1 पर खाएं और नीचे Level 333 वाले भूखे मरें, तो क्या आप अपना खाना नीचे भेजोगे?",
+          "twist": "Ending mein jo message upar bheja gaya wo Panna Cotta nahi tha—wo ek zinda insaan tha, jo Dow Jones jaise brutal market pyramid aur insaani obsession ka sabse bada tamasha expose karta hai!",
+          "choice_a": "Share",
+          "choice_b": "Hoard",
           "seo_tags": [
-            "obsession movie ending explained hindi",
-            "from web series hidden details",
-            "movie story explained hindi"
+            "platform movie ending explained hindi",
+            "movie story explained hindi",
+            "obsession movie ending explained hindi"
           ],
-          "fact_notes": "23 Indian Crime Thriller Web Series, Filmfare, hooked",
-          "source_note": "Google News - 23 Indian Crime Thriller Web Series That Will Keep You Hooked",
-          "predicted_score": 9
+          "fact_notes": "In the thriller 'The Platform' (El Hoyo), prisoners are stacked across 333 vertical levels where food descends on a single table from Level 0, leaving lower levels starving unless top levels ration—mirroring real-world wealth disparity trends like Dow Jones Industrial Average.",
+          "source_note": "Google Trends IN ('dow jones industrial average') + High-search SEO keyword ('platform movie ending explained hindi')",
+          "predicted_score": 9.1
         }
       ]
     },
@@ -335,61 +340,61 @@
         "how do skyscrapers work",
         "how skyscraper crane work",
         "how liquid dampers in skyscrapers work",
-        "how skyscrapers withstand wind",
-        "how does a skyscraper work",
         "engineering marvels shorts",
         "how planes fly explained",
         "how airplanes fly explained",
-        "how airplanes fly explained simply"
+        "how airplanes fly explained simply",
+        "how do airplanes fly explained"
       ],
       "top3": [
         {
           "rank": 1,
-          "topic": "Skyscrapers vs Quakes",
-          "hook": "Can skyscrapers really withstand 9.0 earthquakes?",
-          "twist": "Liquid dampers reduce seismic stress by 40%",
-          "choice_a": "Stable",
-          "choice_b": "Vulnerable",
+          "topic": "How Burj Khalifa Holds 500,000 Tons on Sand",
+          "hook": "Engineers dropped a 500,000-ton skyscraper onto loose desert sand—and never even reached solid bedrock.",
+          "twist": "The tower isn't resting on the bottom at all; 192 concrete piles grip the surrounding sand purely through friction, like nails jammed into wood.",
+          "choice_a": "Friction",
+          "choice_b": "Bedrock",
           "seo_tags": [
             "how skyscrapers work",
-            "how skyscrapers withstand wind",
-            "how does a skyscraper work"
+            "how do skyscrapers work",
+            "engineering marvels shorts"
           ],
-          "fact_notes": "Skyscrapers use liquid dampers to reduce seismic stress, the Zojila tunnel is a gamechanger for national security, skyscrapers can withstand high winds",
-          "source_note": "Google News - Zojila tunnel and skyscraper crane work",
-          "predicted_score": 9.4
+          "fact_notes": "Burj Khalifa weighs roughly 500,000 tons and sits on soft desert sand and weak sedimentary rock. Its foundation uses 192 friction piles driven 50 meters deep to distribute the immense load through skin friction rather than end-bearing on bedrock.",
+          "source_note": "Weekly Theme #1 + Today's Top YouTube SEO Keywords (how skyscrapers work / how do skyscrapers work)",
+          "predicted_score": 9.5
         },
         {
           "rank": 2,
-          "topic": "Tunnel Vision",
-          "hook": "What if the world's longest bi-directional tunnel collapses?",
-          "twist": "Advanced engineering reduces collapse risk by 90%",
-          "choice_a": "Safe",
-          "choice_b": "Risky",
+          "topic": "How Zojila Tunnel Holds Up a Frozen Mountain",
+          "hook": "Crews are only 90 meters away from punching through a frozen Himalayan mountain with millions of tons of rock overhead.",
+          "twist": "A giant concrete shell isn't what saves the tunnel—engineers fire rock bolts into the mountain so the fractured rock locks together into its own arch.",
+          "choice_a": "Arch",
+          "choice_b": "Steel",
           "seo_tags": [
-            "how underground metro tunnels are dug",
             "engineering marvels shorts",
-            "how skyscrapers work"
+            "how skyscrapers work",
+            "how do skyscrapers work"
           ],
-          "fact_notes": "The Zojila tunnel is the world's longest bi-directional road tunnel, tunnel digging requires advanced engineering, skyscrapers use cranes for construction",
-          "source_note": "Google News - Zoji La tunnel's major 'breakthrough' milestone",
-          "predicted_score": 9.2
+          "fact_notes": "Live Google News lead reports only 90 metres remain before the historic breakthrough of the Zojila Tunnel, the world's longest bi-directional road tunnel at high altitude, built for all-weather strategic connectivity.",
+          "source_note": "Live Google News Lead (Zojila Tunnel 90m breakthrough milestone) + Weekly Theme #5",
+          "predicted_score": 9.3
         },
         {
           "rank": 3,
-          "topic": "Dam Good Engineering",
-          "hook": "Can mega dams really hold back 40 billion tons of water?",
-          "twist": "Advanced materials reduce water pressure by 30%",
-          "choice_a": "Strong",
-          "choice_b": "Weak",
+          "topic": "How a 300-Ton Plane Stays Up on Thin Air",
+          "hook": "A 300-ton metal tube rockets down the runway—so how does invisible air possibly hold it in the sky?",
+          "twist": "Wing shape alone isn't enough; angled wings violently deflect tons of air downward every second so Newton's third law shoves the plane up.",
+          "choice_a": "Pressure",
+          "choice_b": "Downwash",
           "seo_tags": [
-            "how mega dams hold back 40 billion tons of water",
-            "how skyscrapers withstand wind",
-            "how airplanes fly explained"
+            "how planes fly explained",
+            "how airplanes fly explained",
+            "how airplanes fly explained simply",
+            "engineering marvels shorts"
           ],
-          "fact_notes": "Mega dams use advanced materials to reduce water pressure, skyscrapers can withstand high winds, airplanes fly using aerodynamic principles",
-          "source_note": "Google Trends - dam engineering and skyscraper crane work",
-          "predicted_score": 9.1
+          "fact_notes": "Commercial widebody jets weigh around 300 tons and cruise near 900 km/h. Lift comes from both lower air pressure above the curved wing and downward momentum transferred to the airflow passing under and over the airfoil.",
+          "source_note": "Weekly Theme #2 + Today's Top YouTube SEO Keywords (how planes fly explained / how airplanes fly explained simply)",
+          "predicted_score": 9.2
         }
       ]
     }
@@ -458,6 +463,6 @@
     "render_engine": "Zero-Browser 2D (Pillow+FFmpeg)",
     "voice_engine": "Edge Podcast Master (hi-IN/en-US)",
     "seo_sources": "YT Outliers + YT Autocomplete + Reddit + Google Trends/News",
-    "checked_at": "2026-12-15T05:16:39.314176+05:30"
+    "checked_at": "2026-12-16T05:22:58.895409+05:30"
   }
 }

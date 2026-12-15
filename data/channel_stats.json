@@ -1,23 +1,23 @@
 {
-  "updated_at": "2026-12-15T05:16:38.011541+05:30",
-  "total_views": 2388,
+  "updated_at": "2026-12-16T05:22:57.893785+05:30",
+  "total_views": 2646,
   "total_subscribers": 6,
-  "total_videos": 10,
+  "total_videos": 11,
   "channels_synced": 2,
   "brands": {
     "brand_1_suspense": {
       "channel_id": "UCeTJ3BmJCYZZ346ENOsgIhQ",
       "channel_title": "Kahaani & Books",
-      "views": 2388,
+      "views": 2639,
       "subscribers": 5,
       "video_count": 8
     },
     "brand_2_whatif": {
       "channel_id": "UC_Nw4fFe9BrVMzlU4adhMpA",
       "channel_title": "Kya Hota Agar",
-      "views": 0,
+      "views": 7,
       "subscribers": 1,
-      "video_count": 2
+      "video_count": 3
     }
   }
 }
