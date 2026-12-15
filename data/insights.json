@@ -1,6 +1,112 @@
 {
-  "last_daily_pulse": null,
+  "last_daily_pulse": "2026-12-15T05:35:46.107835+00:00",
   "last_weekly_analysis": null,
-  "trending_seeds": [],
-  "brand_insights": {}
+  "trending_seeds": [
+    {
+      "source": "GoogleNews-IN",
+      "title": "US, India Sign Trade Deal But Offer Scant Details on Terms - Bloomberg"
+    },
+    {
+      "source": "GoogleNews-IN",
+      "title": "Teams race to rescue at least 50 trapped miners after India coalmine blast - The Guardian"
+    },
+    {
+      "source": "GoogleNews-IN",
+      "title": "As Trump Hosts G20 At His Resort, Leaders Prepare to 'Nod, Smile And Leave' - NDTV"
+    },
+    {
+      "source": "GoogleNews-IN",
+      "title": "India and Canada move from bickering to cooperation on security issues - The Hindu"
+    }
+  ],
+  "brand_insights": {
+    "brand_1_suspense": {
+      "recovery_mode": false,
+      "reels_count": 0,
+      "total_views": 0,
+      "ig_views": 0,
+      "fb_views": 0,
+      "yt_views": 0,
+      "views_7d": 0,
+      "growth_pct_7d": 0.0,
+      "recent_avg_views": 0,
+      "recovery_reason": ""
+    },
+    "brand_2_whatif": {
+      "recovery_mode": false,
+      "reels_count": 0,
+      "total_views": 0,
+      "ig_views": 0,
+      "fb_views": 0,
+      "yt_views": 0,
+      "views_7d": 0,
+      "growth_pct_7d": 0.0,
+      "recent_avg_views": 0,
+      "recovery_reason": ""
+    },
+    "brand_3_thriller": {
+      "recovery_mode": false,
+      "reels_count": 0,
+      "total_views": 0,
+      "ig_views": 0,
+      "fb_views": 0,
+      "yt_views": 0,
+      "views_7d": 0,
+      "growth_pct_7d": 0.0,
+      "recent_avg_views": 0,
+      "recovery_reason": ""
+    },
+    "brand_4_paisa": {
+      "recovery_mode": false,
+      "reels_count": 1,
+      "total_views": 0,
+      "ig_views": 0,
+      "fb_views": 0,
+      "yt_views": 0,
+      "views_7d": 0,
+      "growth_pct_7d": 0.0,
+      "recent_avg_views": 0,
+      "recovery_reason": ""
+    },
+    "brand_5_cinedecode": {
+      "recovery_mode": false,
+      "reels_count": 1,
+      "total_views": 0,
+      "ig_views": 0,
+      "fb_views": 0,
+      "yt_views": 0,
+      "views_7d": 0,
+      "growth_pct_7d": 0.0,
+      "recent_avg_views": 0,
+      "recovery_reason": ""
+    },
+    "brand_6_world_en": {
+      "recovery_mode": false,
+      "reels_count": 2,
+      "total_views": 0,
+      "ig_views": 0,
+      "fb_views": 0,
+      "yt_views": 0,
+      "views_7d": 0,
+      "growth_pct_7d": 0.0,
+      "recent_avg_views": 0,
+      "recovery_reason": ""
+    }
+  },
+  "network_summary": {
+    "total_reels_rendered": 4,
+    "total_views": 0,
+    "total_likes": 0,
+    "total_comments": 0,
+    "views_last_7d": 0,
+    "growth_pct_7d": 0.0,
+    "avg_views_per_reel": 0,
+    "top_brand_id": "",
+    "top_reel": {
+      "title": "",
+      "brand_id": "",
+      "views": 0
+    }
+  },
+  "milestones_notified": []
 }
