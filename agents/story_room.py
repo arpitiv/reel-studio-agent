@@ -84,85 +84,125 @@ def _call_cloudflare_llama_json(prompt: str, temperature: float = 0.8) -> dict:
     return json.loads(txt[s : e + 1])
 
 
-def call_gemini_json(prompt: str, model: str = "gemini-2.5-flash", fallback_models=None, temperature: float = 0.85) -> dict:
+def call_gemini_json(prompt: str, model: str = "gemini-4-hydrogen", fallback_models=None, temperature: float = 0.85) -> dict:
     api_keys = [os.environ.get(k, "").strip() for k in ("GEMINI_API_KEY", "GEMINI_API_KEY_2", "GEMINI_API_KEY_3") if os.environ.get(k, "").strip()]
-    dead_models = {"gemini-2.0-flash", "gemini-2.0-flash-lite", "gemini-2.0-flash-001", "gemini-2.0-flash-lite-001", "gemini-1.5-flash", "gemini-1.5-pro"}
+    dead_models = {
+        "gemini-2.0-flash", "gemini-2.0-flash-lite", "gemini-2.0-flash-001",
+        "gemini-2.0-flash-lite-001", "gemini-1.5-flash", "gemini-1.5-pro",
+        "gemini-2.5-flash", "gemini-2.5-pro", "gemini-4-argon",
+    }
+    non_text_tokens = ("tts", "image", "audio", "live", "embed", "transcribe", "omni", "robotics", "aqa", "bison", "gecko")
+
     candidates = []
-    for m in [model] + (fallback_models or []) + ["gemini-3.5-flash-lite", "gemini-2.5-flash-lite", "gemini-3.8-flash", "gemini-2.5-flash"]:
+    default_chain = [
+        "gemini-4-hydrogen",
+        "gemini-3.5-flash-lite",
+        "gemini-3.8-flash",
+        "gemini-2.5-flash-lite",
+        "gemini-4-neon",
+    ]
+    for m in [model] + (fallback_models or []) + default_chain:
         m = (m or "").strip()
         if m and m not in dead_models and m not in candidates:
             candidates.append(m)
 
-    last_err = "No Gemini keys configured"
+    err_trail = []
     payload = {
         "contents": [{"parts": [{"text": prompt}]}],
         "generationConfig": {"temperature": temperature, "responseMimeType": "application/json"},
     }
-    if api_keys:
-        key_idx = 0
-        for m in candidates:
-            url = f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent"
-            for attempt, wait_s in enumerate((3, 10, 20), start=1):
-                cur_key = api_keys[key_idx % len(api_keys)]
-                key_idx += 1
-                headers = {"x-goog-api-key": cur_key, "Content-Type": "application/json"}
+
+    def _try_model_across_keys(m_name: str, retries_per_model: int = 3):
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{m_name}:generateContent"
+        local_err = ""
+        for attempt, wait_s in enumerate((2, 6, 12)[:retries_per_model], start=1):
+            for ak in api_keys:
+                headers = {"x-goog-api-key": ak, "Content-Type": "application/json"}
                 try:
                     resp = requests.post(url, headers=headers, json=payload, timeout=95)
-                    if resp.status_code in (429, 500, 502, 503, 504):
-                        last_err = f"{m} HTTP {resp.status_code}"
-                        if attempt < 3:
-                            time.sleep(wait_s)
-                            continue
-                        break
-                    if resp.status_code == 404:
-                        last_err = f"{m} HTTP 404"
-                        break
-                    resp.raise_for_status()
-                    txt = resp.json()["candidates"][0]["content"]["parts"][0]["text"]
-                    s, e = txt.find("{"), txt.rfind("}")
-                    return json.loads(txt[s : e + 1])
-                except Exception as exc:
-                    last_err = sanitize_err(f"{m}: {exc}")[:220]
-                    if attempt < 3:
-                        time.sleep(wait_s)
-
-        # Auto-discover any other live Gemini Flash model if configured models returned 404/429
-        try:
-            mr = requests.get("https://generativelanguage.googleapis.com/v1beta/models", headers={"x-goog-api-key": api_keys[0]}, timeout=20)
-            if mr.status_code == 200:
-                live_models = [
-                    m.get("name", "").replace("models/", "")
-                    for m in (mr.json().get("models") or [])
-                    if "flash" in m.get("name", "").lower() and "generateContent" in (m.get("supportedGenerationMethods") or [])
-                ]
-                for lm in reversed(live_models[-4:]):
-                    if lm in candidates or lm in dead_models:
+                    if resp.status_code == 200:
+                        txt = resp.json()["candidates"][0]["content"]["parts"][0]["text"]
+                        s, e = txt.find("{"), txt.rfind("}")
+                        if s != -1 and e != -1:
+                            return json.loads(txt[s : e + 1]), ""
+                        local_err = f"{m_name}:bad_json"
                         continue
-                    r2 = None
-                    for ak in api_keys:
-                        r2 = requests.post(
-                            f"https://generativelanguage.googleapis.com/v1beta/models/{lm}:generateContent",
-                            headers={"x-goog-api-key": ak, "Content-Type": "application/json"},
-                            json=payload, timeout=95,
-                        )
-                        if r2.status_code == 200:
-                            break
-                    if r2.status_code == 200:
-                        txt = r2.json()["candidates"][0]["content"]["parts"][0]["text"]
-                        return json.loads(txt[txt.find("{") : txt.rfind("}") + 1])
-        except Exception:
-            pass
+                    if resp.status_code == 404:
+                        return None, f"{m_name}:404"
+                    if resp.status_code in (400, 403):
+                        local_err = f"{m_name}:{resp.status_code}"
+                        continue
+                    if resp.status_code in (429, 500, 502, 503, 504):
+                        local_err = f"{m_name}:{resp.status_code}"
+                        continue
+                    local_err = f"{m_name}:{resp.status_code}"
+                except Exception as exc:
+                    local_err = sanitize_err(f"{m_name}:{exc}")[:80]
+            if attempt < retries_per_model:
+                time.sleep(wait_s)
+        return None, local_err or f"{m_name}:failed"
+
+    if api_keys:
+        for m in candidates:
+            parsed, m_err = _try_model_across_keys(m, retries_per_model=2)
+            if parsed is not None:
+                return parsed
+            err_trail.append(m_err)
+
+        # Smart Future-Proof Auto-Discovery: find ALL live text-generation Gemini models (excluding tts/image/audio/live)
+        try:
+            mr = requests.get(
+                "https://generativelanguage.googleapis.com/v1beta/models",
+                headers={"x-goog-api-key": api_keys[0]},
+                timeout=20,
+            )
+            if mr.status_code == 200:
+                live_models = []
+                for item in (mr.json().get("models") or []):
+                    name = str(item.get("name", "")).replace("models/", "").strip()
+                    low = name.lower()
+                    methods = item.get("supportedGenerationMethods") or []
+                    if (
+                        low.startswith("gemini-")
+                        and "generateContent" in methods
+                        and not any(tok in low for tok in non_text_tokens)
+                        and name not in candidates
+                        and name not in dead_models
+                    ):
+                        live_models.append(name)
+                # Prefer newest/fastest models first (4 -> 3 -> 2.5, hydrogen/flash/lite prioritized)
+                live_models.sort(
+                    key=lambda x: (
+                        "gemini-4" in x,
+                        "hydrogen" in x or "flash" in x or "lite" in x,
+                        "preview" not in x and "exp" not in x,
+                        x,
+                    ),
+                    reverse=True,
+                )
+                print(f"[LLM Auto-Discover] Trying live text models: {live_models[:6]}")
+                for lm in live_models[:6]:
+                    parsed, m_err = _try_model_across_keys(lm, retries_per_model=1)
+                    if parsed is not None:
+                        print(f"[LLM Auto-Discover] Succeeded with live model: {lm}")
+                        return parsed
+                    err_trail.append(m_err)
+        except Exception as disc_exc:
+            err_trail.append(f"discover:{sanitize_err(disc_exc)[:60]}")
+    else:
+        err_trail.append("no_gemini_keys")
 
     # Free Multi-Provider Safety Net: Cloudflare Workers AI Llama-3.3-70B (10,000 free neurons/day)
     try:
         cf_res = _call_cloudflare_llama_json(prompt, temperature=temperature)
         if cf_res:
-            print("[LLM FALLBACK] Gemini quota/model exhausted -> cleanly completed via Cloudflare Llama-3.3-70B!")
+            print("[LLM FALLBACK] Gemini exhausted -> cleanly completed via Cloudflare Llama-3.3-70B!")
             return cf_res
     except Exception as cf_exc:
-        last_err = f"{last_err} | CF-Fallback: {sanitize_err(cf_exc)[:120]}"
+        err_trail.append(f"CF:{sanitize_err(cf_exc)[:90]}")
 
-    raise RuntimeError(f"All LLM providers failed: {last_err}")
+    raise RuntimeError("All LLM providers failed: " + " | ".join(err_trail[-6:]))
+
 
 def _pick_unused_blueprints(brand: dict, history: dict, count: int = 3) -> list:
     """Only use curated story_bank blueprints if they still match the brand's CURRENT live niche."""

@@ -33,16 +33,16 @@
     }
   },
   "global": {
-    "gemini_model": "gemini-3.5-flash-lite",
+    "gemini_model": "gemini-4-hydrogen",
     "gemini_fallback_models": [
-      "gemini-2.5-flash-lite",
+      "gemini-3.5-flash-lite",
       "gemini-3.8-flash",
-      "gemini-2.5-flash"
+      "gemini-2.5-flash-lite"
     ],
     "image_fallback_order": [
-      "pollinations",
       "cloudflare",
-      "huggingface"
+      "huggingface",
+      "pollinations"
     ],
     "study_mode": false,
     "benchmark_channels": [],
@@ -262,8 +262,7 @@
         "facebook": false,
         "youtube": true
       },
-      "publish_slot_ist": "18:00 IST",
-      "_synced_theme_sig": "Trending Web-Series & Latest Movie 2D Animated Breakdowns (Auto-Updating via Live Trends)||100% Copyright-Safe 2D Animated Breakdowns, Timelines, Hidden Clues & What-If Alternate Endings of Trending Web-Series (Stranger Things, Money Heist, Dark, Breaking Bad) & Newly Released Indian/Global Movies"
+      "publish_slot_ist": "18:00 IST"
     },
     {
       "id": "brand_6_world_en",
@@ -305,8 +304,7 @@
         "facebook": false,
         "youtube": true
       },
-      "publish_slot_ist": "21:15 IST",
-      "_synced_theme_sig": "||Global English Engineering, Mega-Structures, Dams, Tunnels, Bridges & Everyday Infrastructure Explained Visually"
+      "publish_slot_ist": "21:15 IST"
     }
   ]
 }
