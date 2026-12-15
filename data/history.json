@@ -329,6 +329,61 @@
         "likes": null,
         "comments": null
       }
+    },
+    {
+      "timestamp": "2026-12-15T10:39:30.186005+00:00",
+      "brand_id": "brand_3_thriller",
+      "blueprint_id": "original",
+      "format_id": "cold_open_twist",
+      "title": "Midnight Tunnel Mystery",
+      "hook": "Raat ke 12 bajkar 5 minute pe metro ki akhiri coach mein main akele tha",
+      "caption": "Get ready for a thrilling ride! What would you do in a deserted metro coach at midnight? #MetroMystery #NightShiftHorror #DesertedCoach #MysterySolved",
+      "tags": [
+        "Metro",
+        "Mystery",
+        "NightShift",
+        "Horror",
+        "Thriller"
+      ],
+      "topic": "A mysterious night in a deserted metro tunnel",
+      "summary": "Aarav's night takes a strange turn in a deserted metro coach, where he encounters a mysterious old man. As the story unfolds, a surprising twist reveals the truth behind the old man's identity and the metro's strange behavior.",
+      "template": "unturned_suspense",
+      "recovery_mode": false,
+      "duration": 39.55,
+      "beats_count": 8,
+      "quality_score": 9,
+      "visual_score": 10,
+      "visual_fixes": 0,
+      "aira_verdict": "This angle wins retention with its unique blend of suspense and surprise",
+      "image_providers": [
+        "cutout_puppet_2d_v11",
+        "hf_studio_vault"
+      ],
+      "tts_engine": "edge",
+      "publish": {
+        "vault": {
+          "status": "ok",
+          "asset_id": 884606060,
+          "blob_sha": "31ad1ecf59d49c7bf2d5d05c9bf94aa261d58f67",
+          "filename": "brand_3_thriller_20261215_1035_Midnight_Tunnel_Mystery.mp4",
+          "asset_api_url": "https://api.github.com/repos/arpitiv/reel-studio-agent/releases/assets/884606060",
+          "download_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/reels-vault/brand_3_thriller_20261215_1035_Midnight_Tunnel_Mystery.mp4",
+          "size_bytes": 25699835
+        },
+        "drive": {
+          "status": "skipped",
+          "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy."
+        },
+        "youtube": {
+          "status": "ok",
+          "video_id": "i2RWBh7QK0A"
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
     }
   ]
 }
