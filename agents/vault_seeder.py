@@ -189,7 +189,7 @@ def _cf_generate_image(prompt: str, width: int = 768, height: int = 1344, steps:
         return None
     url = f"https://api.cloudflare.com/client/v4/accounts/{account_id}/ai/run/@cf/black-forest-labs/flux-1-schnell"
     headers = {"Authorization": f"Bearer {api_token}", "Content-Type": "application/json"}
-    payload = {"prompt": prompt, "num_steps": steps, "width": width, "height": height}
+    payload = {"prompt": prompt, "steps": min(8, max(4, int(steps)))}
     for attempt in range(3):
         try:
             r = requests.post(url, headers=headers, json=payload, timeout=90)
@@ -362,7 +362,14 @@ def seed_brand_backgrounds(vault: StudioVault, bgs_per_brand: int = 10) -> int:
             if not raw:
                 continue
             try:
-                img = Image.open(BytesIO(raw)).convert("RGB").resize((1242, 2208), Image.Resampling.LANCZOS)
+                raw_im = Image.open(BytesIO(raw)).convert("RGB")
+                rw, rh = raw_im.size
+                target_ratio = 9.0 / 16.0
+                if (rw / max(1, rh)) > target_ratio:
+                    nw = int(rh * target_ratio)
+                    x0 = (rw - nw) // 2
+                    raw_im = raw_im.crop((x0, 0, x0 + nw, rh))
+                img = raw_im.resize((1242, 2208), Image.Resampling.LANCZOS)
                 rel_path = f"zones/{brand_id}/backgrounds/{scene_id}.jpg"
                 dest = vault.staging_dir / rel_path
                 dest.parent.mkdir(parents=True, exist_ok=True)
@@ -427,28 +434,32 @@ def _fetch_wikimedia_videos(query: str, limit: int = 8) -> List[Dict[str, str]]:
     params = {
         "action": "query",
         "generator": "search",
-        "gsrsearch": f"{query} filetype:video",
+        "gsrsearch": f"{query} webm",
         "gsrnamespace": "6",
-        "gsrlimit": str(limit),
-        "prop": "videoinfo",
-        "viprop": "url|mime|size",
+        "gsrlimit": str(limit * 2),
+        "prop": "imageinfo",
+        "iiprop": "url|mime|size",
         "format": "json",
     }
-    headers = {"User-Agent": "AIRAStudioVaultSeeder/1.0 (https://github.com/arpitiv/reel-studio-agent)"}
+    headers = {"User-Agent": "AIRAStudioVaultSeeder/1.1 (https://github.com/arpitiv/reel-studio-agent)"}
     try:
         r = requests.get(url, params=params, headers=headers, timeout=20)
         if r.status_code != 200:
+            print(f"[Wiki] HTTP {r.status_code} for {query}")
             return []
         pages = r.json().get("query", {}).get("pages", {})
         results = []
         for p in pages.values():
-            vi = (p.get("videoinfo") or [{}])[0]
-            v_url = vi.get("url")
-            size = int(vi.get("size") or 0)
-            if v_url and 200_000 <= size <= 80_000_000:
+            ii = (p.get("imageinfo") or [{}])[0]
+            v_url = ii.get("url", "")
+            mime = str(ii.get("mime", "")).lower()
+            size = int(ii.get("size") or 0)
+            if v_url and ("video" in mime or v_url.lower().endswith((".webm", ".mp4", ".ogv"))) and 150_000 <= size <= 90_000_000:
                 results.append({"title": p.get("title", ""), "url": v_url})
-        return results
-    except Exception:
+        print(f"[Wiki] Found {len(results)} video candidates for '{query}'")
+        return results[:limit]
+    except Exception as exc:
+        print(f"[Wiki] Error for '{query}': {exc}")
         return []
 
 
