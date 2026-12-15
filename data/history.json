@@ -476,6 +476,12 @@
       "brand_id": "brand_3_thriller",
       "title": "FAILED_RUN",
       "error": "'list' object has no attribute 'split'"
+    },
+    {
+      "timestamp": "2026-12-15T18:31:16.731282+00:00",
+      "brand_id": "brand_3_thriller",
+      "title": "FAILED_RUN",
+      "error": "All LLM providers failed: gemini-4-hydrogen:503 | gemini-3.5-flash-lite:503 | gemini-3.8-flash:503 | gemini-4-neon:429 | Groq:groq_llama-3.1-8b-instant:404 | CF:429 Client Error: Too Many Requests for url: https://api.cloudflare.com/client/v4/accounts"
     }
   ]
 }
