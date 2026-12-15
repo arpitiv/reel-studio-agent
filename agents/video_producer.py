@@ -48,17 +48,37 @@ REAL_BRAND_SANITIZE_MAP = [
 ]
 
 
-def _normalize_indian_currency_tts(text: str) -> str:
-    """Fix Edge-TTS pronunciation of Indian currency, acronyms (OLX/UPI), and Hinglish verbs."""
+_ROMAN_TO_DEVANAGARI_GUARD = [
+    (r"\brupe\b|\brupaye\b|\brupees\b", "रुपये"),
+    (r"\blogon\b", "लोगों"),
+    (r"\bhume\b|\bhumein\b", "हमें"),
+    (r"\bcrore\b|\bcror\b", "करोड़"),
+    (r"\blakh\b|\blakhs\b", "लाख"),
+    (r"\bisey\b|\bise\b", "इसे"),
+    (r"\bistemal\b|\bistemaal\b", "इस्तेमाल"),
+    (r"\bmein\b", "में"),
+    (r"\bUPI\b", "यू-पी-आई"),
+    (r"\bOLX\b", "ओ-एल-एक्स"),
+    (r"\bATM\b", "ए-टी-एम"),
+    (r"\bGPS\b", "जी-पी-एस"),
+    (r"\bCCTV\b", "सी-सी-टी-वी"),
+    (r"\bFASTag\b|\bfastag\b", "फास्टैग"),
+    (r"\bNHAI\b", "एन-एच-ए-आई"),
+    (r"\bRBI\b", "आर-बी-आई"),
+]
+
+
+def _normalize_indian_currency_tts(text: str, lang: str = "hinglish") -> str:
+    """Fix Indian rupee/acronym/Roman-Hindi TTS pronunciation so voice never says 'roop', 'log-on', or 'hyume'."""
     t = str(text or "")
-    t = re.sub(r"(?i)(?:Rs\.?|₹)\s*([\d,]+(?:\.\d+)?)\s*(lakh|lakhs|crore|crores|hazaar|thousand)", r"\1 \2 rupaye", t)
-    t = re.sub(r"(?i)(?:Rs\.?|₹)\s*([\d,]+(?:\.\d+)?)", r"\1 rupaye", t)
-    t = re.sub(r"\bOLX\b", "O L X", t)
-    t = re.sub(r"\bUPI\b", "U P I", t)
-    t = re.sub(r"\bATM\b", "A T M", t)
-    t = re.sub(r"(?i)\bkat\s+(jaata|jata|gaya|gaye)\b", r"katt \1", t)
-    t = re.sub(r"(?i)\bmat\s+do\b", "matt doh", t)
-    return t
+    t = re.sub(r"(?:₹|Rs\.?|INR)\s*([0-9][0-9,\.]*)\s*(crore|cr|lakh|lakhs|k)?",
+               lambda m: f"{m.group(1).replace(',', '')} {m.group(2) or ''} {'rupees' if str(lang).lower().startswith('en') else 'रुपये'}".replace("  ", " ").strip(),
+               t, flags=re.I)
+    if not str(lang or "").strip().lower().startswith("en"):
+        for pat, rep in _ROMAN_TO_DEVANAGARI_GUARD:
+            t = re.sub(pat, rep, t, flags=re.I)
+    return re.sub(r"\s+", " ", t).strip()
+
 
 def sanitize_fictional_brands(text: str) -> str:
     s = str(text or "")
@@ -303,28 +323,51 @@ Flag up to 4 worst mismatched beats (return empty bad_beats list if all frames l
     return {"visual_score": 8, "bad_beats": [], "note": "Vision fallback pass"}
 
 
+_EDGE_EMOTION_PROSODY = {
+    "hook_shock": ("+14%", "+3Hz"),
+    "sarcastic": ("+10%", "+4Hz"),
+    "comic": ("+11%", "+4Hz"),
+    "angry": ("+8%", "-3Hz"),
+    "warning": ("+7%", "-3Hz"),
+    "suspense": ("-6%", "-4Hz"),
+    "serious": ("+2%", "-3Hz"),
+    "twist": ("+11%", "-3Hz"),
+    "shocked": ("+12%", "+2Hz"),
+    "cta": ("+12%", "+2Hz"),
+    "explaining": ("+8%", "+0Hz"),
+    "neutral": ("+8%", "+0Hz"),
+}
+
+_GEMINI_EMOTION_DIRECTION = {
+    "hook_shock": "Urgent, wide-eyed scroll-stopping energy with sharp punch on key numbers",
+    "sarcastic": "Witty, playful, slightly sarcastic Indian conversational banter with natural smirk in voice",
+    "comic": "Lively, funny Indian comedic timing with expressive vocal rise and punchline pause",
+    "angry": "Firm, heated, frustrated tone with sharp emphasis like a real street/toll argument",
+    "warning": "Serious, urgent protective warning tone with clear weight on danger words",
+    "suspense": "Slower, low-pitched, tense storytelling hush with dramatic anticipation",
+    "serious": "Deep, grounded, authoritative tone",
+    "twist": "Sudden sharp revelation with dramatic energy shift and crisp delivery",
+    "shocked": "Genuine disbelief and sudden vocal lift",
+    "cta": "Friendly, energetic direct-to-viewer challenge",
+    "explaining": "Sharp, engaging, natural young Indian creator cadence — NEVER a stiff newsreader",
+}
+
+
 async def synth_edge_tts(text: str, voice: str, out_mp3: Path, mood: str = "neutral", beat_idx: int = 0, total_beats: int = 12):
-    is_male = any(k in (voice or "").lower() for k in ("madhur", "prabhat", "andrew"))
-    m = str(mood or "neutral").lower()
-    twist_idx = max(1, int(total_beats * 0.60))
-    is_hi = "hi-in" in (voice or "").lower()
-    if beat_idx == 0:
-        # Hook: punchy high-energy scroll-stopper
-        rate, pitch = ("+20%" if is_hi else "+17%"), ("+2Hz" if is_male else "+3Hz")
+    m = str(mood or "neutral").lower().strip()
+    twist_idx = max(1, int(total_beats * 0.62))
+    if m in _EDGE_EMOTION_PROSODY:
+        rate, pitch = _EDGE_EMOTION_PROSODY[m]
+    elif beat_idx == 0:
+        rate, pitch = _EDGE_EMOTION_PROSODY["hook_shock"]
     elif beat_idx == twist_idx - 1:
-        # Pre-Twist Setup: deliberate slight slowdown for suspense tension
-        rate, pitch = ("+8%" if is_hi else "+6%"), ("-2Hz" if is_male else "-1Hz")
-    elif beat_idx == twist_idx or m in ("shocked", "scared", "angry"):
-        # 60% Twist Reveal: deep authoritative impact
-        rate, pitch = ("+12%" if is_hi else "+9%"), ("-3Hz" if is_male else "-1Hz")
+        rate, pitch = _EDGE_EMOTION_PROSODY["suspense"]
+    elif beat_idx == twist_idx:
+        rate, pitch = _EDGE_EMOTION_PROSODY["twist"]
     elif beat_idx >= total_beats - 1:
-        # Final CTA: crisp fast debate call
-        rate, pitch = ("+18%" if is_hi else "+15%"), ("+1Hz" if is_male else "+2Hz")
-    elif m == "happy":
-        rate, pitch = ("+19%" if is_hi else "+16%"), ("+2Hz" if is_male else "+3Hz")
+        rate, pitch = _EDGE_EMOTION_PROSODY["cta"]
     else:
-        # Tight energetic storytelling (no slow drag!)
-        rate, pitch = ("+16%" if is_hi else "+14%"), ("+0Hz" if is_male else "+0Hz")
+        rate, pitch = _EDGE_EMOTION_PROSODY["explaining"]
     comm = edge_tts.Communicate(text, voice, rate=rate, pitch=pitch)
     await comm.save(str(out_mp3))
 
@@ -341,17 +384,31 @@ def _get_gemini_tts_keys() -> list:
     return keys
 
 
-def synth_gemini_native_tts(text: str, speaker: str, out_raw_wav: Path, dialogue_style: str = "thriller") -> bool:
+def synth_gemini_native_tts(text: str, speaker: str, out_raw_wav: Path, dialogue_style: str = "thriller", emotion: str = "explaining") -> bool:
+    """v12.0 Multi-Key Rotated Gemini Native TTS with per-beat emotion & multi-speaker acting direction."""
     global _TTS_KEY_IDX
     keys = _get_gemini_tts_keys()
     if not keys:
         return False
-    voice_name = "Puck" if speaker == "speaker_a" else "Aoede"
-    if dialogue_style == "romance_dialogue":
-        role_hint = "young charming Indian guy (Kabir)" if speaker == "speaker_a" else "young expressive Indian girl (Meera)"
-        prompt_txt = f"Act and speak this Hindi/Hinglish dialogue naturally as a {role_hint} in a romantic Indian college drama (warm, expressive, natural conversational tone, no intro, only the line): {text}"
+    em = str(emotion or "explaining").lower().strip()
+    em_dir = _GEMINI_EMOTION_DIRECTION.get(em, _GEMINI_EMOTION_DIRECTION["explaining"])
+    if speaker == "speaker_b":
+        voice_name = "Aoede" if dialogue_style == "romance_dialogue" else "Kore"
     else:
-        prompt_txt = f"Speak this line in a sharp, gripping Indian thriller narrator cadence (no intro, only the line): {text}"
+        voice_name = "Puck" if dialogue_style in ("romance_dialogue", "dialogue_clash") else "Charon"
+
+    if dialogue_style in ("romance_dialogue", "dialogue_clash"):
+        role_hint = "expressive young Indian speaker A" if speaker == "speaker_a" else "distinct sharp Indian speaker B"
+        prompt_txt = (
+            f"Act and speak ONLY this dialogue line naturally as {role_hint}. "
+            f"Emotion & delivery: {em_dir}. Natural human breath, zero intro, no commentary: {text}"
+        )
+    else:
+        prompt_txt = (
+            f"Speak ONLY this short-video narration line. "
+            f"Emotion & delivery: {em_dir}. Zero intro, no extra words: {text}"
+        )
+
     url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent"
     payload = {
         "contents": [{"parts": [{"text": prompt_txt}]}],
@@ -360,30 +417,34 @@ def synth_gemini_native_tts(text: str, speaker: str, out_raw_wav: Path, dialogue
             "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice_name}}},
         },
     }
-    for attempt, wait_s in enumerate((0.2,)):
-        api_key = keys[_TTS_KEY_IDX % len(keys)]
-        _TTS_KEY_IDX += 1
+    # Rotate across ALL configured Gemini API keys before giving up!
+    for attempt in range(len(keys)):
+        api_key = keys[(_TTS_KEY_IDX + attempt) % len(keys)]
         try:
-            time.sleep(wait_s)
-            r = requests.post(url, headers={"x-goog-api-key": api_key, "Content-Type": "application/json"}, json=payload, timeout=45)
-            if r.status_code in (429, 500, 502, 503, 504):
-                print(f"[LYRA TTS FAST-FALLBACK] Gemini TTS HTTP {r.status_code} — switching immediately to Studio-Mastered Edge-TTS.")
+            if attempt > 0:
+                time.sleep(0.4)
+            r = requests.post(url, headers={"x-goog-api-key": api_key, "Content-Type": "application/json"}, json=payload, timeout=35)
+            if r.status_code == 200:
+                _TTS_KEY_IDX = (_TTS_KEY_IDX + attempt + 1) % len(keys)
+                parts = r.json()["candidates"][0]["content"]["parts"]
+                for pt in parts:
+                    inline = pt.get("inlineData") or {}
+                    if inline.get("data"):
+                        pcm = base64.b64decode(inline["data"])
+                        with wave.open(str(out_raw_wav), "wb") as wf:
+                            wf.setnchannels(1)
+                            wf.setsampwidth(2)
+                            wf.setframerate(24000)
+                            wf.writeframes(pcm)
+                        return out_raw_wav.stat().st_size > 2000
+            elif r.status_code in (429, 500, 502, 503, 504):
+                print(f"[LYRA TTS KEY {attempt+1}/{len(keys)}] HTTP {r.status_code} — rotating to next Gemini key...")
+                continue
+            else:
                 return False
-            if r.status_code != 200:
-                return False
-            parts = r.json()["candidates"][0]["content"]["parts"]
-            for pt in parts:
-                inline = pt.get("inlineData") or {}
-                if inline.get("data"):
-                    pcm = base64.b64decode(inline["data"])
-                    with wave.open(str(out_raw_wav), "wb") as wf:
-                        wf.setnchannels(1)
-                        wf.setsampwidth(2)
-                        wf.setframerate(24000)
-                        wf.writeframes(pcm)
-                    return out_raw_wav.stat().st_size > 2000
         except Exception:
-            pass
+            continue
+    print("[LYRA TTS FALLBACK] All Gemini keys exhausted/rate-limited — switching cleanly to Devanagari Edge-TTS.")
     return False
 
 
@@ -408,7 +469,7 @@ def synthesize_line(
     engine_used = "edge"
     is_male_voice = any(k in (voice or "").lower() for k in ("madhur", "prabhat", "andrew")) or speaker == "speaker_a"
 
-    if preferred_engine in ("auto", "gemini") and synth_gemini_native_tts(text, speaker, raw_in, dialogue_style=dialogue_style):
+    if preferred_engine in ("auto", "gemini") and synth_gemini_native_tts(text, speaker, raw_in, dialogue_style=dialogue_style, emotion=mood):
         used_src = raw_in
         engine_used = "gemini"
     else:
@@ -611,8 +672,8 @@ def synthesize_full_script_gemini_tts(beats: list, work_dir: Path, brand: dict):
         },
     }
     ok = False
-    for attempt in range(1):
-        api_key = keys[0]
+    for attempt in range(len(keys)):
+        api_key = keys[attempt]
         try:
             r = requests.post(url, headers={"x-goog-api-key": api_key, "Content-Type": "application/json"}, json=payload, timeout=25)
             if r.status_code == 200:
@@ -714,7 +775,8 @@ def render_reel(brand: dict, config: dict, plan: dict, work_dir: Path, out_mp4: 
     if render_engine in ("", "standard", "none"):
         render_engine = "cutout_puppet_2d"
     if render_engine in ("cutout_puppet_2d", "svg_cartoon_2d", "programmatic_motion", "illustrated_cinema", "motion_2d", "clip_bank"):
-        narrator_mode = str(brand.get("narrator_mode") or "single").strip().lower()
+        has_multi_speaker = len({str(b.get("speaker") or "speaker_a") for b in beats}) > 1
+        narrator_mode = "duo" if (has_multi_speaker or str(plan.get("dialogue_mode") or "").lower() == "duo") else str(brand.get("narrator_mode") or "single").strip().lower()
         locked_tts_engine = "auto"
         vos, durations, engines_used = [], [], []
         used_single_call = False
@@ -732,11 +794,12 @@ def render_reel(brand: dict, config: dict, plan: dict, work_dir: Path, out_mp4: 
         for i, b in enumerate(beats if not used_single_call else []):
             spk = b.get("speaker", "speaker_a") if narrator_mode == "duo" else "speaker_a"
             b["speaker"] = spk
-            voice = brand.get("voices", {}).get(spk) or brand.get("voices", {}).get("speaker_a", "hi-IN-MadhurNeural")
+            default_b = "hi-IN-SwaraNeural" if not str(brand.get("language", "hinglish")).lower().startswith("en") else "en-IN-NeerjaNeural"
+            voice = brand.get("voices", {}).get(spk) or (default_b if spk == "speaker_b" else brand.get("voices", {}).get("speaker_a", "hi-IN-MadhurNeural"))
             vo_p = work_dir / f"vo_{i}.wav"
-            spoken_text = _normalize_indian_currency_tts(sanitize_fictional_brands(b.get("tts_line") or b.get("line") or b.get("caption_line", "")))
-            d_style = "romance_dialogue" if (narrator_mode == "duo" or render_engine == "clip_bank") else "thriller"
-            b_mood = str(b.get("mood") or b.get("emotion") or "neutral")
+            spoken_text = _normalize_indian_currency_tts(sanitize_fictional_brands(b.get("tts_line") or b.get("line") or b.get("caption_line", "")), lang=brand.get("language", "hinglish"))
+            d_style = "dialogue_clash" if (str(plan.get("format_id") or "") == "dialogue_clash") else ("romance_dialogue" if (narrator_mode == "duo" or render_engine == "clip_bank") else "thriller")
+            b_mood = str(b.get("emotion") or b.get("mood") or "neutral")
             dur, eng = synthesize_line(spoken_text, voice, brand.get("language", "hinglish"), vo_p, speaker=spk, preferred_engine=locked_tts_engine, dialogue_style=d_style, mood=b_mood, beat_idx=i, total_beats=len(beats))
             if locked_tts_engine == "auto" and eng in ("gemini", "edge"):
                 locked_tts_engine = eng
@@ -752,10 +815,12 @@ def render_reel(brand: dict, config: dict, plan: dict, work_dir: Path, out_mp4: 
             for i, b in enumerate(beats):
                 if engines_used[i] != "edge":
                     spk = b.get("speaker", "speaker_a") if narrator_mode == "duo" else "speaker_a"
-                    voice = brand.get("voices", {}).get(spk) or brand.get("voices", {}).get("speaker_a", "hi-IN-MadhurNeural")
+                    default_b = "hi-IN-SwaraNeural" if not str(brand.get("language", "hinglish")).lower().startswith("en") else "en-IN-NeerjaNeural"
+                    voice = brand.get("voices", {}).get(spk) or (default_b if spk == "speaker_b" else brand.get("voices", {}).get("speaker_a", "hi-IN-MadhurNeural"))
                     vo_p = work_dir / f"vo_{i}.wav"
-                    spoken_text = _normalize_indian_currency_tts(sanitize_fictional_brands(b.get("tts_line") or b.get("line") or b.get("caption_line", "")))
-                    dur, _ = synthesize_line(spoken_text, voice, brand.get("language", "hinglish"), vo_p, speaker=spk, preferred_engine="edge", dialogue_style="thriller")
+                    spoken_text = _normalize_indian_currency_tts(sanitize_fictional_brands(b.get("tts_line") or b.get("line") or b.get("caption_line", "")), lang=brand.get("language", "hinglish"))
+                    b_mood = str(b.get("emotion") or b.get("mood") or "neutral")
+                    dur, _ = synthesize_line(spoken_text, voice, brand.get("language", "hinglish"), vo_p, speaker=spk, preferred_engine="edge", dialogue_style="thriller", mood=b_mood, beat_idx=i, total_beats=len(beats))
                     durations[i] = dur
 
         if render_engine == "cutout_puppet_2d":
@@ -1026,9 +1091,10 @@ def render_reel(brand: dict, config: dict, plan: dict, work_dir: Path, out_mp4: 
         imgs.append(img_p)
 
         spk = b.get("speaker", "speaker_a")
-        voice = brand.get("voices", {}).get(spk) or brand.get("voices", {}).get("speaker_a", "hi-IN-MadhurNeural")
+        default_b = "hi-IN-SwaraNeural" if not str(brand.get("language", "hinglish")).lower().startswith("en") else "en-IN-NeerjaNeural"
+        voice = brand.get("voices", {}).get(spk) or (default_b if spk == "speaker_b" else brand.get("voices", {}).get("speaker_a", "hi-IN-MadhurNeural"))
         vo_p = work_dir / f"vo_{i}.wav"
-        spoken_text = _normalize_indian_currency_tts(sanitize_fictional_brands(b.get("tts_line") or b.get("line") or b.get("caption_line", "")))
+        spoken_text = _normalize_indian_currency_tts(sanitize_fictional_brands(b.get("tts_line") or b.get("line") or b.get("caption_line", "")), lang=brand.get("language", "hinglish"))
         dur, eng = synthesize_line(spoken_text, voice, brand.get("language", "hinglish"), vo_p, speaker=spk, preferred_engine=locked_tts_engine)
         if locked_tts_engine == "auto" and eng in ("gemini", "edge"):
             locked_tts_engine = eng

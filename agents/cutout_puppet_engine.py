@@ -117,6 +117,25 @@ def _master_voice_clip(in_wav: Path, out_wav: Path, tempo: float = 1.12) -> tupl
     return samples, dur
 
 
+POWER_WORDS = {
+    "scam", "fraud", "freeze", "free", "police", "toll", "challan", "crore",
+    "lakh", "twist", "rule", "ban", "trap", "secret", "warning", "alert",
+    "zero", "shock", "upi", "fastag", "bank", "jail", "illegal", "hack",
+    "dead", "fake", "truth", "never", "stop", "danger", "100%",
+}
+
+
+def _is_power_word(tok: str) -> bool:
+    clean = re.sub(r"[^a-zA-Z0-9%₹]", "", tok).lower()
+    if not clean:
+        return False
+    if clean in POWER_WORDS:
+        return True
+    if any(ch.isdigit() for ch in clean) or "₹" in tok:
+        return True
+    return False
+
+
 def _wrap_words(text: str, font: ImageFont.FreeTypeFont, max_w: int) -> list:
     words = text.split()
     if not words:
@@ -133,12 +152,28 @@ def _wrap_words(text: str, font: ImageFont.FreeTypeFont, max_w: int) -> list:
             cur = [w]
     if cur:
         lines.append(cur)
-    return lines[:3]
+    return lines
+
+
+def _fit_caption_lines(text: str, font_path: str, max_w: int, max_lines: int = 3) -> tuple:
+    """Auto-scales caption font (50 -> 44 -> 38 -> 34) so ZERO words are ever cut off."""
+    for sz in (50, 44, 38, 34):
+        fnt = ImageFont.truetype(font_path, sz)
+        lines = _wrap_words(text, fnt, max_w)
+        if len(lines) <= max_lines:
+            return lines, fnt, sz
+    fnt = ImageFont.truetype(font_path, 32)
+    return _wrap_words(text, fnt, max_w), fnt, 32
 
 
 def _extract_topic_tags(plan: dict, brand_id: str) -> List[str]:
-    text = f"{plan.get('title', '')} {plan.get('topic', '')} " + " ".join(
-        str(b.get("tts_line") or b.get("caption_line") or "") for b in (plan.get("beats") or [])[:4]
+    vtags = []
+    for b in (plan.get("beats") or []):
+        vt = b.get("visual_tags") or []
+        if isinstance(vt, list):
+            vtags.extend(str(x) for x in vt)
+    text = f"{plan.get('title', '')} {plan.get('topic', '')} " + " ".join(vtags) + " " + " ".join(
+        str(b.get("caption_line") or b.get("tts_line") or "") for b in (plan.get("beats") or [])[:6]
     )
     tokens = re.findall(r"[a-zA-Z]{3,}", text.lower())
     stop = {"the", "and", "for", "that", "this", "with", "from", "your", "tum", "kya", "hai", "hain", "mein", "kar", "liye", "nahi", "ek", "aur", "jab"}
@@ -607,7 +642,10 @@ def render_cutout_puppet_video(
     font_hud_lg = ImageFont.truetype(font_bold, 38)
 
     for b in timeline:
-        b["lines"] = _wrap_words(b["caption"], font_caption, W - 126)
+        lines_fit, fnt_fit, sz_fit = _fit_caption_lines(b["caption"], font_bold, W - 126, max_lines=3)
+        b["lines"] = lines_fit
+        b["cap_font"] = fnt_fit
+        b["cap_line_h"] = int(sz_fit * 1.28)
 
     scrim = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     sd = ImageDraw.Draw(scrim)
@@ -824,10 +862,13 @@ def render_cutout_puppet_video(
             spk_rgb = tuple(cast_cfg.get(f"{spk}_color", [255, 180, 50])) + (255,)
             sb = draw.textbbox((0, 0), spk_name, font=font_speaker)
             sw_s = sb[2] - sb[0]
-            cap_y = 1320 if cur_beat["is_cta"] else 1425
-            draw.rounded_rectangle([W // 2 - sw_s // 2 - 24, cap_y - 60, W // 2 + sw_s // 2 + 24, cap_y - 16],
+            cap_fnt = cur_beat.get("cap_font") or font_caption
+            cap_lh = cur_beat.get("cap_line_h") or 64
+            extra_shift = max(0, len(cur_beat["lines"]) - 2) * 32
+            cap_y = (1300 if cur_beat["is_cta"] else 1420) - extra_shift
+            draw.rounded_rectangle([W // 2 - sw_s // 2 - 24, cap_y - 62, W // 2 + sw_s // 2 + 24, cap_y - 18],
                                    radius=17, fill=spk_rgb)
-            draw.text((W // 2 - sw_s // 2, cap_y - 54), spk_name, font=font_speaker, fill=(14, 16, 24, 255))
+            draw.text((W // 2 - sw_s // 2, cap_y - 56), spk_name, font=font_speaker, fill=(14, 16, 24, 255))
 
             v_prog = max(0.0, min(0.999, (t - cur_beat["voice_start"]) / max(0.1, cur_beat["voice_dur"])))
             hi_idx = int(v_prog * len(cur_beat["words"]))
@@ -835,17 +876,23 @@ def render_cutout_puppet_video(
             ly = cap_y
             for lwords in cur_beat["lines"]:
                 lstr = " ".join(lwords)
-                lb = draw.textbbox((0, 0), lstr, font=font_caption)
+                lb = draw.textbbox((0, 0), lstr, font=cap_fnt)
                 cx_w = W // 2 - (lb[2] - lb[0]) // 2
                 for w_tok in lwords:
                     is_hi = (wc == hi_idx)
-                    col = (255, 232, 60, 255) if is_hi else (255, 255, 255, 255)
-                    draw.text((cx_w, ly - (4 if is_hi else 0)), w_tok, font=font_caption, fill=col,
-                              stroke_width=6, stroke_fill=(10, 12, 20, 255))
-                    wb = draw.textbbox((0, 0), w_tok + " ", font=font_caption)
+                    is_pwr = _is_power_word(w_tok)
+                    if is_hi:
+                        col = (255, 232, 60, 255)
+                    elif is_pwr:
+                        col = (255, 110, 95, 255)
+                    else:
+                        col = (255, 255, 255, 255)
+                    draw.text((cx_w, ly - (5 if is_hi else 0)), w_tok, font=cap_fnt, fill=col,
+                              stroke_width=7 if (is_hi or is_pwr) else 6, stroke_fill=(10, 12, 20, 255))
+                    wb = draw.textbbox((0, 0), w_tok + " ", font=cap_fnt)
                     cx_w += (wb[2] - wb[0])
                     wc += 1
-                ly += 64
+                ly += cap_lh
 
         if cur_beat["is_cta"] and t >= cur_beat["voice_start"] + 0.45:
             cta_dt = t - (cur_beat["voice_start"] + 0.45)

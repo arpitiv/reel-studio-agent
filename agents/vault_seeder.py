@@ -59,6 +59,11 @@ BRAND_BG_SPECS: Dict[str, Dict[str, Any]] = {
             ("asteroid_impact", "glowing fiery asteroid entering Earth atmosphere over ocean, dramatic sky", ["asteroid", "space", "impact", "sky"]),
             ("neon_tokyo", "dense futuristic megacity street with glowing signs and rain reflections", ["city", "neon", "night", "urban"]),
             ("ocean_abyss", "deep underwater ocean trench with bioluminescent glow and sunken ruins", ["ocean", "deep", "underwater", "sea"]),
+            ("upi_blackout_city", "crowded Indian metro market frozen in confusion as digital payment screens show offline red icon, dramatic 2D", ["upi", "blackout", "city", "money", "india"]),
+            ("stopped_earth_wind", "dramatic massive hurricane windstorm sweeping across modern city skyscrapers as sky glows orange, 2D sci-fi", ["earth", "wind", "physics", "disaster", "storm"]),
+            ("mega_dam_water", "colossal hydroelectric dam holding back towering turquoise reservoir wall under dramatic clouds, 2D sci-fi", ["water", "dam", "flood", "engineering", "energy"]),
+            ("human_brain_sleep", "glowing stylized 2D scientific cutaway of human brain neural pathways sparkling in neon cyan and amber", ["brain", "sleep", "biology", "science", "health"]),
+            ("mars_india_base", "futuristic Indian space habitat dome on red Martian plains with rover and solar arrays, crisp 2D sci-fi", ["mars", "space", "future", "isro", "planet"]),
         ],
     },
     "brand_3_thriller": {
@@ -89,6 +94,11 @@ BRAND_BG_SPECS: Dict[str, Dict[str, Any]] = {
             ("tax_office", "organized modern corporate desk with financial ledgers, laptop, brass lamp", ["tax", "audit", "office", "paperwork"]),
             ("smartphone_scam_desk", "close-up dark desk with glowing smartphone warning alert and credit cards", ["upi", "phone", "scam", "alert"]),
             ("vault_door", "massive brushed steel bank vault door slightly open with warm golden light inside", ["vault", "gold", "savings", "security"]),
+            ("toll_plaza_india", "modern Indian expressway FASTag toll plaza lanes at golden hour, cars queued, barrier arms, crisp 2D", ["toll", "fastag", "highway", "car", "traffic"]),
+            ("traffic_police_check", "Indian city intersection traffic police checkpost with barricades and scooters, warm afternoon light, crisp 2D", ["police", "traffic", "challan", "road", "law"]),
+            ("upi_shop_counter", "vibrant Indian neighborhood kirana shop counter with glowing QR code standee and smartphone, crisp 2D", ["upi", "shop", "qr", "payment", "scam"]),
+            ("indian_street_market", "bustling Indian market street with colorful shop signs and evening lights, crisp 2D editorial style", ["market", "consumer", "mrp", "shop", "india"]),
+            ("consumer_court_desk", "clean modern Indian consumer dispute office desk with official stamp and legal files, warm light, crisp 2D", ["rights", "consumer", "court", "law", "refund"]),
         ],
     },
     "brand_5_cinedecode": {
@@ -169,16 +179,41 @@ EMOTION_PROMPTS: Dict[str, str] = {
 }
 
 BROLL_TOPICS: List[Tuple[str, List[str]]] = [
+    ("highway traffic cars", ["highway", "traffic", "toll", "car", "road"]),
+    ("police car lights night", ["police", "challan", "crime", "siren", "night"]),
+    ("city street india traffic", ["india", "city", "street", "traffic", "urban"]),
+    ("counting money cash", ["money", "cash", "finance", "bank", "paisa"]),
+    ("smartphone payment screen", ["upi", "phone", "scam", "payment", "tech"]),
+    ("stock market computer", ["finance", "money", "trading", "stocks", "market"]),
+    ("bank vault gold coins", ["bank", "vault", "gold", "wealth", "savings"]),
+    ("courtroom gavel law", ["court", "law", "legal", "rights", "justice"]),
     ("ocean waves", ["ocean", "water", "sea", "nature"]),
     ("night city traffic", ["city", "night", "traffic", "urban"]),
     ("rain drops window", ["rain", "storm", "mood", "night"]),
     ("space earth nasa", ["space", "earth", "orbit", "science"]),
-    ("stock market computer", ["finance", "money", "trading", "tech"]),
     ("subway train metro", ["train", "metro", "travel", "city"]),
     ("industrial factory robot", ["tech", "factory", "engineering", "ai"]),
     ("lightning storm clouds", ["storm", "sky", "disaster", "drama"]),
     ("cinema film projector", ["cinema", "film", "movie", "light"]),
     ("cyber data server", ["cyber", "hacker", "data", "internet"]),
+    ("volcano lava eruption", ["volcano", "lava", "disaster", "earth"]),
+    ("airplane takeoff cockpit", ["aviation", "plane", "flight", "travel"]),
+    ("high speed train", ["train", "speed", "rail", "engineering"]),
+    ("dark forest fog night", ["dark", "fog", "horror", "mystery", "night"]),
+    ("security camera cctv", ["cctv", "surveillance", "crime", "thriller"]),
+    ("clock ticking time", ["time", "countdown", "urgency", "mystery"]),
+    ("fire flames sparks", ["fire", "heat", "drama", "action"]),
+    ("solar panels desert", ["solar", "energy", "future", "climate"]),
+    ("rocket launch space", ["rocket", "space", "nasa", "isro", "science"]),
+    ("microchip circuit board", ["chip", "silicon", "tech", "computer"]),
+    ("hospital corridor night", ["hospital", "health", "thriller", "night"]),
+    ("books library study", ["books", "college", "study", "hostel", "mystery"]),
+    ("coffee shop rain", ["cafe", "coffee", "evening", "talk", "romance"]),
+    ("cargo ship ocean", ["ship", "ocean", "trade", "logistics"]),
+    ("wind turbine renewable", ["wind", "turbine", "energy", "engineering"]),
+    ("underwater deep sea", ["ocean", "underwater", "submarine", "deep"]),
+    ("mountain snow blizzard", ["snow", "ice", "winter", "frozen"]),
+    ("movie editing studio", ["editing", "studio", "vfx", "cinema"]),
 ]
 
 
@@ -514,16 +549,50 @@ def _transcode_vertical_loop(src_url: str, dest_mp4: Path, duration: int = 5) ->
         return res.returncode == 0 and dest_mp4.exists() and dest_mp4.stat().st_size > 40_000
 
 
-def seed_broll_library(vault: StudioVault, target_count: int = 60) -> int:
+def _fetch_pexels_videos(query: str, limit: int = 8) -> List[Dict[str, str]]:
+    """Optional Pexels vertical HD video search if PEXELS_API_KEY is configured."""
+    key = os.environ.get("PEXELS_API_KEY", "").strip()
+    if not key:
+        return []
+    try:
+        r = requests.get(
+            "https://api.pexels.com/videos/search",
+            headers={"Authorization": key},
+            params={"query": query, "orientation": "portrait", "per_page": min(limit, 15)},
+            timeout=25,
+        )
+        if r.status_code != 200:
+            return []
+        out = []
+        for v in (r.json().get("videos") or []):
+            files = v.get("video_files") or []
+            best = None
+            for vf in files:
+                if vf.get("file_type") == "video/mp4" and int(vf.get("width") or 0) >= 720:
+                    best = vf.get("link")
+                    break
+            if not best and files:
+                best = files[0].get("link")
+            if best:
+                out.append({"url": best, "title": f"pexels_{v.get('id')}"})
+        return out[:limit]
+    except Exception:
+        return []
+
+
+def seed_broll_library(vault: StudioVault, target_count: int = 60, commit_every: int = 25) -> int:
     added = 0
+    since_commit = 0
     per_topic = max(3, (target_count + len(BROLL_TOPICS) - 1) // len(BROLL_TOPICS))
     for query, tags in BROLL_TOPICS:
         if added >= target_count:
             break
         slug = query.replace(" ", "_")
-        candidates = _fetch_pixabay_videos(query, limit=per_topic + 2)
+        candidates = _fetch_pexels_videos(query, limit=per_topic + 2)
         if len(candidates) < per_topic:
-            candidates.extend(_fetch_wikimedia_videos(query, limit=per_topic + 3))
+            candidates.extend(_fetch_pixabay_videos(query, limit=per_topic + 2))
+        if len(candidates) < per_topic:
+            candidates.extend(_fetch_wikimedia_videos(query, limit=per_topic + 4))
 
         topic_count = 0
         for idx, cand in enumerate(candidates):
@@ -535,27 +604,36 @@ def seed_broll_library(vault: StudioVault, target_count: int = 60) -> int:
                 continue
             rel_path = f"shared/broll/{slug}_{idx}.mp4"
             dest = vault.staging_dir / rel_path
-            if _transcode_vertical_loop(cand["url"], dest, duration=5):
+            if _transcode_vertical_loop(cand["url"], dest, duration=6):
                 vault.register_entry("shared", "broll", {
                     "id": entry_id,
                     "path": rel_path,
                     "tags": tags,
-                    "duration": 5.0,
+                    "duration": 6.0,
                     "size_bytes": dest.stat().st_size,
                     "source": "cc0_public",
                 })
                 added += 1
+                since_commit += 1
                 topic_count += 1
                 print(f"[Seeder] +B-Roll {rel_path} ({dest.stat().st_size // 1024} KB)")
+                if since_commit >= commit_every:
+                    vault.save_manifest_local()
+                    vault.flush_staging(commit_message=f"Vault Mega Checkpoint: +{since_commit} B-roll clips")
+                    since_commit = 0
     return added
 
 
 def main():
-    parser = argparse.ArgumentParser(description="AIRA Studio OS v11.0 Vault Seeder")
-    parser.add_argument("--mode", default="full", choices=["full", "sync_local", "bgs", "poses", "broll"])
-    parser.add_argument("--bgs-per-brand", type=int, default=10)
-    parser.add_argument("--broll-count", type=int, default=60)
+    parser = argparse.ArgumentParser(description="AIRA Studio OS v12.0 Mega Vault Seeder")
+    parser.add_argument("--mode", default="full", choices=["full", "mega", "sync_local", "bgs", "poses", "broll"])
+    parser.add_argument("--bgs-per-brand", type=int, default=15)
+    parser.add_argument("--broll-count", type=int, default=120)
     args = parser.parse_args()
+
+    if args.mode == "mega":
+        args.bgs_per_brand = max(args.bgs_per_brand, 15)
+        args.broll_count = max(args.broll_count, 220)
 
     vault = StudioVault()
     if not vault.enabled:
@@ -564,14 +642,14 @@ def main():
     vault.load_manifest(force_refresh=True)
     changes = 0
 
-    if args.mode in ("full", "sync_local"):
+    if args.mode in ("full", "mega", "sync_local"):
         changes += seed_local_resources(vault)
-    if args.mode in ("full", "bgs"):
+    if args.mode in ("full", "mega", "bgs"):
         changes += seed_brand_backgrounds(vault, bgs_per_brand=args.bgs_per_brand)
-    if args.mode in ("full", "poses"):
+    if args.mode in ("full", "mega", "poses"):
         changes += seed_emotion_poses(vault)
-    if args.mode in ("full", "broll"):
-        changes += seed_broll_library(vault, target_count=args.broll_count)
+    if args.mode in ("full", "mega", "broll"):
+        changes += seed_broll_library(vault, target_count=args.broll_count, commit_every=25)
 
     vault.save_manifest_local()
     m = vault.load_manifest()
@@ -579,7 +657,7 @@ def main():
     print(f"[Seeder] Manifest total: {m.get('total_files', 0)} files ({total_mb:.2f} MB)")
 
     if changes > 0 or not (vault.cache_dir / "vault_manifest.json").exists():
-        ok = vault.flush_staging(commit_message=f"Vault Seeder v11 ({args.mode}): +{changes} assets")
+        ok = vault.flush_staging(commit_message=f"Vault Seeder v12 ({args.mode}): +{changes} assets")
         if not ok:
             raise SystemExit("Vault batch upload failed.")
     else:
