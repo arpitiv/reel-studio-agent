@@ -184,7 +184,7 @@
     {
       "id": "brand_4_paisa",
       "name": "Paisa & Dimag IN",
-      "enabled": true,
+      "enabled": false,
       "render_engine": "cutout_puppet_2d",
       "motion_style": "finance_visual",
       "language": "hinglish",
