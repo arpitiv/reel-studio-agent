@@ -275,6 +275,60 @@
         "likes": null,
         "comments": null
       }
+    },
+    {
+      "timestamp": "2026-12-15T10:18:08.998764+00:00",
+      "brand_id": "brand_2_whatif",
+      "blueprint_id": "original",
+      "format_id": "cold_open_twist",
+      "title": "India Ka Sabse Bada Dosa",
+      "hook": "Raat ke 12 baje India ka sabse bada dosa banane ki planning shuru hui",
+      "caption": "What if India made the world's largest dosa? Watch to find out! #IndianFood #DosaLove #WorldRecords #Foodies",
+      "tags": [
+        "IndianFood",
+        "Dosa",
+        "WorldRecords",
+        "Foodies",
+        "Cooking"
+      ],
+      "topic": "What if all of India made ONE giant Dosa together?",
+      "summary": "Imagine the entire nation coming together to create the world's largest dosa, with countless ingredients and cooking techniques. The result would be a gigantic, record-breaking dosa that showcases India's culinary diversity.",
+      "template": "mohalla_paradox",
+      "recovery_mode": false,
+      "duration": 46.99,
+      "beats_count": 8,
+      "quality_score": 9,
+      "visual_score": 10,
+      "visual_fixes": 0,
+      "aira_verdict": "This angle wins retention with its unique blend of food, culture, and record-breaking attempts.",
+      "image_providers": [
+        "cutout_puppet_2d_offline"
+      ],
+      "tts_engine": "edge",
+      "publish": {
+        "vault": {
+          "status": "ok",
+          "asset_id": 884527342,
+          "blob_sha": "",
+          "filename": "brand_2_whatif_20261215_1014_India_Ka_Sabse_Bada_Dosa.mp4",
+          "asset_api_url": "https://api.github.com/repos/arpitiv/reel-studio-agent/releases/assets/884527342",
+          "download_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/reels-vault/brand_2_whatif_20261215_1014_India_Ka_Sabse_Bada_Dosa.mp4",
+          "size_bytes": 33672140
+        },
+        "drive": {
+          "status": "skipped",
+          "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy."
+        },
+        "youtube": {
+          "status": "ok",
+          "video_id": "-IbDHLZ3NnY"
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
     }
   ]
 }
