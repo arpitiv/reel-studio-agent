@@ -37,7 +37,7 @@
     "gemini_fallback_models": [
       "gemini-3.5-flash-lite",
       "gemini-3.8-flash",
-      "gemini-2.5-flash-lite"
+      "gemini-4-neon"
     ],
     "image_fallback_order": [
       "cloudflare",
@@ -178,8 +178,7 @@
         "facebook": false,
         "youtube": true
       },
-      "publish_slot_ist": "22:45 IST",
-      "_synced_theme_sig": "Interactive Audience-Choice Night-Shift Survival Thriller (Tower 11 / Last Metro / Hostel 404 vibe)||Interactive 2D Suspense, Night-Shift Horror & Audience-Choice Mystery Series (Comment to decide Next Part)"
+      "publish_slot_ist": "22:45 IST"
     },
     {
       "id": "brand_4_paisa",
@@ -305,8 +304,7 @@
         "facebook": false,
         "youtube": true
       },
-      "publish_slot_ist": "21:15 IST",
-      "_synced_theme_sig": "||Global English Engineering, Mega-Structures, Dams, Tunnels, Bridges & Everyday Infrastructure Explained Visually"
+      "publish_slot_ist": "21:15 IST"
     }
   ]
 }

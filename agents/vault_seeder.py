@@ -528,7 +528,7 @@ def _fetch_archive_videos(query: str, limit: int = 6) -> List[Dict[str, str]]:
     q_expr = " AND ".join(words[:2]) if words else query
     search_url = "https://archive.org/advancedsearch.php"
     params = {
-        "q": f"({q_expr}) AND mediatype:movies AND format:MPEG4",
+        "q": f"({q_expr}) AND mediatype:movies AND format:MPEG4 AND licenseurl:(*publicdomain* OR *creativecommons*)",
         "fl[]": ["identifier", "title"],
         "sort[]": "downloads desc",
         "rows": str(min(15, limit * 2 + 4)),

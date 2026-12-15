@@ -78,7 +78,6 @@ def run_brand(brand: dict, config: dict, history: dict, insights: dict, custom_t
         "timestamp": datetime.datetime.now(datetime.timezone.utc).isoformat(),
         "brand_id": brand["id"],
         "blueprint_id": plan.get("blueprint_id", "original"),
-        "format_id": plan.get("format_id", ""),
         "title": plan["title"],
         "hook": first_hook,
         "caption": plan.get("caption", plan["title"]),

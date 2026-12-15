@@ -84,12 +84,49 @@ def _call_cloudflare_llama_json(prompt: str, temperature: float = 0.8) -> dict:
     return json.loads(txt[s : e + 1])
 
 
+
+
+def _call_groq_llama_json(prompt: str, temperature: float = 0.8) -> dict:
+    """Free ultra-fast backup LLM via Groq (Llama-3.3-70B / Llama-3.1-8B) when Gemini hits 503/429."""
+    api_key = os.environ.get("GROQ_API_KEY", "").strip()
+    if not api_key:
+        return {}
+    url = "https://api.groq.com/openai/v1/chat/completions"
+    headers = {"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"}
+    last_err = ""
+    for m_name in ("llama-3.3-70b-versatile", "llama-3.1-8b-instant"):
+        payload = {
+            "model": m_name,
+            "temperature": temperature,
+            "response_format": {"type": "json_object"},
+            "messages": [
+                {"role": "system", "content": "Return ONLY a valid JSON object matching the user's schema. No markdown fences."},
+                {"role": "user", "content": prompt},
+            ],
+        }
+        try:
+            resp = requests.post(url, headers=headers, json=payload, timeout=75)
+            if resp.status_code == 200:
+                txt = resp.json()["choices"][0]["message"]["content"]
+                s, e = txt.find("{"), txt.rfind("}")
+                if s != -1 and e != -1:
+                    return json.loads(txt[s : e + 1])
+                last_err = f"groq_{m_name}:bad_json"
+                continue
+            last_err = f"groq_{m_name}:{resp.status_code}"
+        except Exception as exc:
+            last_err = f"groq_{m_name}:{sanitize_err(exc)[:60]}"
+    if last_err:
+        raise RuntimeError(last_err)
+    return {}
+
+
 def call_gemini_json(prompt: str, model: str = "gemini-4-hydrogen", fallback_models=None, temperature: float = 0.85) -> dict:
     api_keys = [os.environ.get(k, "").strip() for k in ("GEMINI_API_KEY", "GEMINI_API_KEY_2", "GEMINI_API_KEY_3") if os.environ.get(k, "").strip()]
     dead_models = {
         "gemini-2.0-flash", "gemini-2.0-flash-lite", "gemini-2.0-flash-001",
         "gemini-2.0-flash-lite-001", "gemini-1.5-flash", "gemini-1.5-pro",
-        "gemini-2.5-flash", "gemini-2.5-pro", "gemini-4-argon",
+        "gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-2.5-pro", "gemini-4-argon",
     }
     non_text_tokens = ("tts", "image", "audio", "live", "embed", "transcribe", "omni", "robotics", "aqa", "bison", "gecko")
 
@@ -98,7 +135,6 @@ def call_gemini_json(prompt: str, model: str = "gemini-4-hydrogen", fallback_mod
         "gemini-4-hydrogen",
         "gemini-3.5-flash-lite",
         "gemini-3.8-flash",
-        "gemini-2.5-flash-lite",
         "gemini-4-neon",
     ]
     for m in [model] + (fallback_models or []) + default_chain:
@@ -115,7 +151,7 @@ def call_gemini_json(prompt: str, model: str = "gemini-4-hydrogen", fallback_mod
     def _try_model_across_keys(m_name: str, retries_per_model: int = 3):
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{m_name}:generateContent"
         local_err = ""
-        for attempt, wait_s in enumerate((2, 6, 12)[:retries_per_model], start=1):
+        for attempt, wait_s in enumerate((4, 10, 16)[:retries_per_model], start=1):
             for ak in api_keys:
                 headers = {"x-goog-api-key": ak, "Content-Type": "application/json"}
                 try:
@@ -191,6 +227,15 @@ def call_gemini_json(prompt: str, model: str = "gemini-4-hydrogen", fallback_mod
             err_trail.append(f"discover:{sanitize_err(disc_exc)[:60]}")
     else:
         err_trail.append("no_gemini_keys")
+
+    # Free Multi-Provider Safety Net #1: Groq Llama-3.3-70B (free tier, ultra-fast JSON)
+    try:
+        groq_res = _call_groq_llama_json(prompt, temperature=temperature)
+        if groq_res:
+            print("[LLM FALLBACK] Gemini unavailable -> cleanly completed via Groq Llama-3.3-70B!")
+            return groq_res
+    except Exception as groq_exc:
+        err_trail.append(f"Groq:{sanitize_err(groq_exc)[:90]}")
 
     # Free Multi-Provider Safety Net: Cloudflare Workers AI Llama-3.3-70B (10,000 free neurons/day)
     try:
@@ -919,8 +964,8 @@ def create_approved_script(brand: dict, config: dict, history: dict, insights: d
     """
     auto_sync_brand_to_topic(brand, config)
     brand_id = brand["id"]
-    model = config.get("global", {}).get("gemini_model", "gemini-2.5-flash")
-    fallbacks = config.get("global", {}).get("gemini_fallback_models", ["gemini-2.5-flash-lite", "gemini-3.8-flash", "gemini-2.5-flash"])
+    model = config.get("global", {}).get("gemini_model", "gemini-4-hydrogen")
+    fallbacks = config.get("global", {}).get("gemini_fallback_models", ["gemini-3.5-flash-lite", "gemini-3.8-flash", "gemini-4-neon"])
 
     manifest_p = ROOT / "resources/cast_manifest.json"
     cast_cfg = {}

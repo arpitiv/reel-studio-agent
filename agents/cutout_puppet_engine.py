@@ -658,10 +658,28 @@ def render_cutout_puppet_video(
         sd.line([(0, y), (W, y)], fill=(8, 10, 18, a))
 
     brand_tag = re.sub(r"\s*\([^)]*\)", "", _strip_unsupported_chars(brand.get("name", "AIRA STUDIO"))).strip().upper()[:28]
-    short_title = _strip_unsupported_chars(plan.get("title", "")).upper()
-    if len(short_title) > 30:
-        short_title = short_title[:29].rsplit(" ", 1)[0]
-    cta_prompt = _strip_unsupported_chars(plan.get("cta_keyword") or plan.get("cta_prompt") or "YES  or  NO ?").upper()[:36]
+    raw_title = _strip_unsupported_chars(plan.get("title", "")).upper()
+    if len(raw_title) > 54:
+        raw_title = raw_title[:53].rsplit(" ", 1)[0]
+    title_lines, font_title_fit, title_sz = _fit_caption_lines(raw_title, font_bold, W - 110, max_lines=2) if raw_title else ([], font_title, 42)
+    if title_sz > 42:
+        font_title_fit = ImageFont.truetype(font_bold, 42)
+        title_sz = 42
+    _raw_cta = _strip_unsupported_chars(plan.get("cta_keyword") or plan.get("cta_prompt") or "").strip()
+    if not _raw_cta:
+        _last_txt = " ".join([
+            str(timeline[-1].get("caption", "")) if timeline else "",
+            str(beats[-1].get("callout", "")) if beats else "",
+        ]).lower()
+        if re.search(r"\ba\s*(ya|or|/)\s*b\b", _last_txt):
+            _raw_cta = "A  or  B ?"
+        elif re.search(r"\b1\s*(ya|or|/)\s*2\b", _last_txt):
+            _raw_cta = "1  or  2 ?"
+        elif re.search(r"\b(yes|haan|ha)\s*(ya|or|/)\s*(no|nahi|na)\b", _last_txt):
+            _raw_cta = "YES  or  NO ?"
+        else:
+            _raw_cta = "COMMENT YOUR PICK !"
+    cta_prompt = _raw_cta.upper()[:36]
 
     sprite_cache = {}
 
@@ -852,10 +870,14 @@ def render_cutout_puppet_video(
                                radius=21, fill=(20, 24, 38, 210), outline=(255, 210, 60, 220), width=2)
         draw.text((W // 2 - tw_tag // 2, 108), brand_tag, font=font_tag, fill=(255, 224, 80, 255))
 
-        if short_title:
-            ttb = draw.textbbox((0, 0), short_title, font=font_title)
-            draw.text((W // 2 - (ttb[2] - ttb[0]) // 2, 158), short_title, font=font_title,
-                      fill=(255, 255, 255, 255), stroke_width=5, stroke_fill=(10, 12, 20, 255))
+        if title_lines:
+            ty = 156
+            t_lh = int(title_sz * 1.18)
+            for tl in title_lines:
+                ttb = draw.textbbox((0, 0), tl, font=font_title_fit)
+                draw.text((W // 2 - (ttb[2] - ttb[0]) // 2, ty), tl, font=font_title_fit,
+                          fill=(255, 255, 255, 255), stroke_width=5, stroke_fill=(10, 12, 20, 255))
+                ty += t_lh
 
         if t >= cur_beat["voice_start"] - 0.02 and cur_beat["words"]:
             spk_name = cast_cfg.get(f"{spk}_name", "HOST")
