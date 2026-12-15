@@ -92,7 +92,8 @@
         "facebook": false,
         "youtube": true
       },
-      "_synced_theme_sig": "Chetan Bhagat style (2 States & Half Girlfriend vibe) — Indian college romance, North-South family clash & emotional full-episode drama||Famous Indian Novel-Inspired Original Full-Episode Romance & Family Drama Series (100% Copyright-Safe Original Cast & Plot)"
+      "_synced_theme_sig": "Chetan Bhagat style (2 States & Half Girlfriend vibe) — Indian college romance, North-South family clash & emotional full-episode drama||Famous Indian Novel-Inspired Original Full-Episode Romance & Family Drama Series (100% Copyright-Safe Original Cast & Plot)",
+      "publish_slot_ist": "20:00 IST"
     },
     {
       "id": "brand_2_whatif",
@@ -133,7 +134,8 @@
         "instagram": false,
         "facebook": false,
         "youtube": true
-      }
+      },
+      "publish_slot_ist": "13:45 IST"
     },
     {
       "id": "brand_3_thriller",
@@ -174,7 +176,8 @@
         "instagram": false,
         "facebook": false,
         "youtube": true
-      }
+      },
+      "publish_slot_ist": "22:45 IST"
     },
     {
       "id": "brand_4_paisa",
@@ -215,7 +218,8 @@
         "instagram": false,
         "facebook": false,
         "youtube": true
-      }
+      },
+      "publish_slot_ist": "09:00 IST"
     },
     {
       "id": "brand_5_cinedecode",
@@ -256,7 +260,8 @@
         "instagram": false,
         "facebook": false,
         "youtube": true
-      }
+      },
+      "publish_slot_ist": "18:00 IST"
     },
     {
       "id": "brand_6_world_en",
@@ -298,7 +303,7 @@
         "facebook": false,
         "youtube": true
       },
-      "_synced_theme_sig": "||Global English Engineering, Mega-Structures, Dams, Tunnels, Bridges & Everyday Infrastructure Explained Visually"
+      "publish_slot_ist": "21:15 IST"
     }
   ]
 }

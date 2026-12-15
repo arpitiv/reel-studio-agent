@@ -2,7 +2,12 @@ name: Agent 1 - Daily Creator & Publisher
 
 on:
   schedule:
-    - cron: '30 12 * * *' # 6:00 PM IST daily
+    - cron: '30 3 * * *'   # 9:00 AM IST  -> brand_4_paisa (Paisa & Dimag IN)
+    - cron: '15 8 * * *'   # 1:45 PM IST  -> brand_2_whatif (Kya Hota Agar IN)
+    - cron: '30 12 * * *'  # 6:00 PM IST  -> brand_5_cinedecode (CineDecode 2D)
+    - cron: '30 14 * * *'  # 8:00 PM IST  -> brand_1_suspense (Kahaani & Books IN)
+    - cron: '45 15 * * *'  # 9:15 PM IST  -> brand_6_world_en (How The World Works EN - US/UK Peak)
+    - cron: '15 17 * * *'  # 10:45 PM IST -> brand_3_thriller (Aage Kya Hoga IN - Night Horror Peak)
   workflow_dispatch:
     inputs:
       brand_id:
@@ -93,9 +98,22 @@ jobs:
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
         run: |
           ARGS=""
-          if [ -n "${{ github.event.inputs.brand_id }}" ]; then ARGS="$ARGS --brand ${{ github.event.inputs.brand_id }}"; fi
-          if [ -n "${{ github.event.inputs.custom_topic }}" ]; then ARGS="$ARGS --topic \"${{ github.event.inputs.custom_topic }}\""; fi
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then ARGS="$ARGS --now"; fi
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            case "${{ github.event.schedule }}" in
+              "30 3 * * *")  ARGS="--brand brand_4_paisa --now" ;;
+              "15 8 * * *")  ARGS="--brand brand_2_whatif --now" ;;
+              "30 12 * * *") ARGS="--brand brand_5_cinedecode --now" ;;
+              "30 14 * * *") ARGS="--brand brand_1_suspense --now" ;;
+              "45 15 * * *") ARGS="--brand brand_6_world_en --now" ;;
+              "15 17 * * *") ARGS="--brand brand_3_thriller --now" ;;
+              *)             ARGS="--now" ;;
+            esac
+          else
+            if [ -n "${{ github.event.inputs.brand_id }}" ]; then ARGS="$ARGS --brand ${{ github.event.inputs.brand_id }}"; fi
+            if [ -n "${{ github.event.inputs.custom_topic }}" ]; then ARGS="$ARGS --topic \"${{ github.event.inputs.custom_topic }}\""; fi
+            ARGS="$ARGS --now"
+          fi
+          echo "[PRIME-TIME DISPATCH] Running: python3 agents/agent1_creator.py $ARGS"
           eval python3 agents/agent1_creator.py $ARGS
 
       - name: Commit History, Mistakes Notebook & Approved Scripts
