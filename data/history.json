@@ -402,6 +402,12 @@
       "brand_id": "brand_5_cinedecode",
       "title": "FAILED_RUN",
       "error": "All LLM providers failed: gemini-2.5-flash HTTP 404 | CF-Fallback: 429 Client Error: Too Many Requests for url: https://api.cloudflare.com/client/v4/accounts/5557e022d8ae7aa756ab93337c523"
+    },
+    {
+      "timestamp": "2026-12-15T16:21:57.552062+00:00",
+      "brand_id": "brand_3_thriller",
+      "title": "FAILED_RUN",
+      "error": "All LLM providers failed: gemini-4-hydrogen:503 | gemini-3.5-flash-lite:503 | gemini-3.8-flash:503 | gemini-2.5-flash-lite:404 | gemini-4-neon:429 | CF:429 Client Error: Too Many Requests for url: https://api.cloudflare.com/client/v4/accounts"
     }
   ]
 }
