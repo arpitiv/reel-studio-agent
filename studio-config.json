@@ -118,16 +118,16 @@
       "id": "brand_2_whatif",
       "name": "Kya Hota Agar IN",
       "enabled": true,
-      "render_engine": "cinema_v14",
-      "motion_style": "what_if_host",
       "language": "hinglish",
       "target_region": "IN",
-      "template": "mohalla_paradox",
-      "content_mode": "standalone_explainer",
       "narrator_mode": "single",
-      "ai_label": false,
-      "art_style": "Cinematic sci-fi editorial 2D anime graphic-novel style, electric cyan highlights and deep space navy shadows, crisp clean lineart, dramatic wide-angle scale",
+      "template": "mohalla_paradox",
+      "content_mode": "",
+      "book_theme": "",
       "niche": "Crucial, Mind-Bending Indian & Global What-Ifs (Economics, Physics, Tech, Society) that force viewers to think 'Maine ye kabhi socha hi nahi!'. Zero childish cartoon what-ifs.",
+      "art_style": "Cinematic sci-fi editorial 2D anime graphic-novel style, electric cyan highlights and deep space navy shadows, crisp clean lineart, dramatic wide-angle scale",
+      "character_bible": "",
+      "ai_label": false,
       "voices": {
         "speaker_a": "hi-IN-MadhurNeural",
         "speaker_b": "hi-IN-SwaraNeural"
@@ -141,8 +141,8 @@
         "Kya Hota Agar Petrol Kal Subah Se ₹500 Litre Ho Jaye?",
         "Kya Hota Agar Insaan Kabhi Sona Band Kar De?"
       ],
-      "competitor_yt_channels": [],
       "custom_topic_queue": [],
+      "competitor_yt_channels": [],
       "promo_callout": "",
       "drive_folder_secret": "DRIVE_FOLDER_BRAND_2",
       "secret_prefix": "BRAND_2",
@@ -150,28 +150,8 @@
         "drive": true,
         "instagram": false,
         "facebook": false,
-        "youtube": true
-      },
-      "publish_slot_ist": "13:45 IST",
-      "short_name": "KYA HOTA AGAR",
-      "accent_hex": "#38BDF8",
-      "bgm_mood": "investigative",
-      "youtube_synthetic_media": false,
-      "gemini_voice": "Fenrir",
-      "banned_cliches": [
-        "chocolate rain",
-        "superpowers for kids",
-        "silly fairy tales"
-      ],
-      "preferred_formats": [
-        "timeline_scrubber",
-        "rolling_counter",
-        "process_path",
-        "split_horizontal",
-        "hook_stamp",
-        "growth_chart"
-      ],
-      "topic_queue": []
+        "youtube": false
+      }
     },
     {
       "id": "brand_3_thriller",
