@@ -1,5 +1,5 @@
 {
-  "version": "14.2",
+  "version": "15.1",
   "team": {
     "founder_name": "Arpit",
     "aira": {
@@ -57,7 +57,7 @@
       "id": "brand_1_suspense",
       "name": "Kahaani & Books IN",
       "enabled": true,
-      "render_engine": "cinema_v14",
+      "render_engine": "cinema_v15",
       "motion_style": "psychology_editorial",
       "language": "hinglish",
       "target_region": "IN",
@@ -104,21 +104,25 @@
         "never give up speeches"
       ],
       "preferred_formats": [
-        "book_spotlight",
-        "split_vertical",
-        "pillar_cards",
-        "hook_stamp",
-        "evidence_zoom",
-        "dilemma_fork"
+        "story_walk_in",
+        "story_aisle_guide",
+        "story_spotlight_scan",
+        "story_receipt_print",
+        "story_meter_pop",
+        "story_measure_arrow",
+        "story_calendar_flip",
+        "story_payoff_walk"
       ],
       "topic_queue": [],
-      "character_bible": "Sharp expressive Indian narrator & symbolic visual metaphors in warm Studio-Ghibli inspired 2D graphic-novel style — NO college romance, NO Kabir/Meera canteen skits"
+      "character_bible": "Sharp expressive Indian narrator & symbolic visual metaphors in warm Studio-Ghibli inspired 2D graphic-novel style — NO college romance, NO Kabir/Meera canteen skits",
+      "cast_style": "animal",
+      "target_duration_sec": "60-85"
     },
     {
       "id": "brand_2_whatif",
       "name": "Kya Hota Agar IN",
       "enabled": true,
-      "render_engine": "cinema_v14",
+      "render_engine": "cinema_v15",
       "motion_style": "what_if_host",
       "language": "hinglish",
       "target_region": "IN",
@@ -133,13 +137,13 @@
         "speaker_b": "hi-IN-SwaraNeural"
       },
       "weekly_topics": [
-        "Kya Hota Agar India Mein Kal Se UPI 7 Din Ke Liye Band Ho Jaye?",
-        "Kya Hota Agar Himalayas Ek Din Achanak Gayab Ho Jayein?",
+        "Indian Railways 100 km/h Pe Chalti Train Ke Chhote Se Fault Ko Kaise Pakad Leti Hai? (MVIS Engineering)",
+        "Kya Hota Agar India Mein Kal Se UPI 7 Din Ke Liye Band Ho Jaye? Step-by-Step Economy Breakdown",
+        "Kya Hota Agar Himalayas Ek Din Achanak Gayab Ho Jayein? Monsoon & River Physics",
         "Kya Hota Agar Sabka Bank Balance Unke Sir Ke Upar Dikhai Dene Lage?",
-        "Kya Hota Agar Internet Puri Duniya Mein 48 Ghante Ke Liye Band Ho Jaye?",
-        "Kya Hota Agar Prithvi 1 Second Ke Liye Ghoomna Band Kar De?",
-        "Kya Hota Agar Petrol Kal Subah Se ₹500 Litre Ho Jaye?",
-        "Kya Hota Agar Insaan Kabhi Sona Band Kar De?"
+        "ISRO Ke Rockets Duniya Ke Sabse Saste Aur Accurate Kaise Hote Hain? Real Math Dekho",
+        "Kya Hota Agar Prithvi 1 Second Ke Liye Ghoomna Band Kar De? Real Physics",
+        "Kya Hota Agar Petrol Kal Subah Se ₹500 Litre Ho Jaye? Supply Chain Impact"
       ],
       "competitor_yt_channels": [],
       "custom_topic_queue": [],
@@ -164,20 +168,24 @@
         "silly fairy tales"
       ],
       "preferred_formats": [
-        "timeline_scrubber",
-        "rolling_counter",
-        "process_path",
-        "split_horizontal",
-        "hook_stamp",
-        "growth_chart"
+        "story_walk_in",
+        "story_aisle_guide",
+        "story_spotlight_scan",
+        "story_receipt_print",
+        "story_meter_pop",
+        "story_measure_arrow",
+        "story_calendar_flip",
+        "story_payoff_walk"
       ],
-      "topic_queue": []
+      "topic_queue": [],
+      "cast_style": "animal",
+      "target_duration_sec": "60-85"
     },
     {
       "id": "brand_3_thriller",
       "name": "Aage Kya Hoga IN",
       "enabled": true,
-      "render_engine": "cinema_v14",
+      "render_engine": "cinema_v15",
       "motion_style": "interactive_thriller",
       "language": "hinglish",
       "target_region": "IN",
@@ -224,20 +232,24 @@
         "cheap horror jumpscare"
       ],
       "preferred_formats": [
-        "dilemma_fork",
-        "evidence_zoom",
-        "hook_stamp",
-        "timeline_scrubber",
-        "split_vertical",
-        "rolling_counter"
+        "story_walk_in",
+        "story_aisle_guide",
+        "story_spotlight_scan",
+        "story_receipt_print",
+        "story_meter_pop",
+        "story_measure_arrow",
+        "story_calendar_flip",
+        "story_payoff_walk"
       ],
-      "topic_queue": []
+      "topic_queue": [],
+      "cast_style": "animal",
+      "target_duration_sec": "60-85"
     },
     {
       "id": "brand_4_paisa",
       "name": "Paisa & Dimag IN",
       "enabled": true,
-      "render_engine": "cinema_v14",
+      "render_engine": "cinema_v15",
       "motion_style": "finance_visual",
       "language": "hinglish",
       "target_region": "IN",
@@ -283,20 +295,24 @@
         "generic FD lecture"
       ],
       "preferred_formats": [
-        "split_horizontal",
-        "rolling_counter",
-        "process_path",
-        "growth_chart",
-        "hook_stamp",
-        "pillar_cards"
+        "story_walk_in",
+        "story_aisle_guide",
+        "story_spotlight_scan",
+        "story_receipt_print",
+        "story_meter_pop",
+        "story_measure_arrow",
+        "story_calendar_flip",
+        "story_payoff_walk"
       ],
-      "topic_queue": []
+      "topic_queue": [],
+      "cast_style": "animal",
+      "target_duration_sec": "60-85"
     },
     {
       "id": "brand_5_cinedecode",
       "name": "CineDecode 2D",
       "enabled": true,
-      "render_engine": "cinema_v14",
+      "render_engine": "cinema_v15",
       "motion_style": "cinema_decode",
       "language": "hinglish",
       "target_region": "IN",
@@ -311,13 +327,13 @@
         "speaker_b": "hi-IN-SwaraNeural"
       },
       "weekly_topics": [
-        "Nokia Ne Ek Galat Decision Se ₹10 Lakh Crore Ka Empire Kaise Khoya?",
-        "Byju's Ka ₹1.8 Lakh Crore Se Zero Tak Ka Asli Inside Story",
+        "Chhatrapati Shivaji Maharaj Ke Vijaydurg Fort Ki 122 Meter Underwater Deewar Jo British Ships Ko Dooba Deti Thi",
+        "Nokia Ne Ek Galat Decision Se ₹10 Lakh Crore Ka Empire Kaise Khoya? Step-by-Step Breakdown",
+        "Byju's Ka ₹1.8 Lakh Crore Se Zero Tak Ka Asli Inside Story & Math",
         "Christopher Nolan Ne CGI Ke Bina Real Boeing 747 Plane Kaise Crash Kiya?",
-        "Blockbuster Ne Netflix Ko $50 Million Mein Kharidne Se Mana Kyun Kiya?",
         "Kodak Ne Digital Camera Khud Banaya... Phir Khud Hi Chhupa Ke Barbad Ho Gaya",
-        "RRR Ke Interval Scene Ke Peeche Ka Insane Practical VFX Breakdown",
-        "Kingfisher Airlines Ka Rise & Fall: Ek Galti Jisne Poora Empire Dooba Diya"
+        "Konark Sun Temple Mein 52 Ton Ka Chumbak Hawa Mein Murti Kaise Tairata Tha? Engineering Mystery",
+        "Blockbuster Ne Netflix Ko $50 Million Mein Kharidne Se Mana Kyun Kiya?"
       ],
       "competitor_yt_channels": [],
       "custom_topic_queue": [],
@@ -341,20 +357,24 @@
         "plain movie rating review"
       ],
       "preferred_formats": [
-        "timeline_scrubber",
-        "evidence_zoom",
-        "growth_chart",
-        "split_vertical",
-        "hook_stamp",
-        "rolling_counter"
+        "story_walk_in",
+        "story_aisle_guide",
+        "story_spotlight_scan",
+        "story_receipt_print",
+        "story_meter_pop",
+        "story_measure_arrow",
+        "story_calendar_flip",
+        "story_payoff_walk"
       ],
-      "topic_queue": []
+      "topic_queue": [],
+      "cast_style": "human",
+      "target_duration_sec": "60-85"
     },
     {
       "id": "brand_6_world_en",
       "name": "How The World Works EN",
       "enabled": true,
-      "render_engine": "cinema_v14",
+      "render_engine": "cinema_v15",
       "motion_style": "engineering_cutaway",
       "language": "english",
       "target_region": "US",
@@ -399,14 +419,18 @@
         "vague trivia without mechanism"
       ],
       "preferred_formats": [
-        "xray_callout",
-        "process_path",
-        "pillar_cards",
-        "split_horizontal",
-        "rolling_counter",
-        "hook_stamp"
+        "story_walk_in",
+        "story_aisle_guide",
+        "story_spotlight_scan",
+        "story_receipt_print",
+        "story_meter_pop",
+        "story_measure_arrow",
+        "story_calendar_flip",
+        "story_payoff_walk"
       ],
-      "topic_queue": []
+      "topic_queue": [],
+      "cast_style": "human",
+      "target_duration_sec": "60-85"
     }
   ]
 }

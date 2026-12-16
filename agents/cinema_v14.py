@@ -180,8 +180,8 @@ def _fetch_or_generate_scene(
     """
     full_prompt = (
         f"{art_style}. {prompt}. "
-        "Clean sharp 2D anime graphic-novel illustration, rich cinematic lighting, "
-        "expressive depth, no text, no readable words, no logos, no watermark."
+        "Clean sharp 2D anime graphic-novel illustration, rich cinematic lighting, expressive depth, "
+        "no text, no readable words, no chalkboard writing, no whiteboard, no letters, no signs, no logos, no watermark."
     )
 
     def _try_vault() -> Optional[np.ndarray]:
@@ -679,8 +679,7 @@ def render_cinema_v14(
         steps = b.get("process_steps") if isinstance(b.get("process_steps"), list) else []
         steps = [_strip_emoji(s)[:28].upper() for s in steps if str(s).strip()][:3]
         if not steps:
-            parts = [p.strip() for p in re.split(r"[—–,:-]+", cap_text) if len(p.strip()) >= 4]
-            steps = [p[:26].upper() for p in parts[:3]] or ["STEP 1", "STEP 2", "RESULT"]
+            steps = ["CAUSE", "PROCESS", "OUTCOME"]
 
         callout = _strip_emoji(b.get("callout") or "").upper()[:24]
         if not callout:
@@ -911,25 +910,18 @@ def render_cinema_v14(
             d.text((cx + 46, 158), bm["split_bottom"][:16], font=f_badge_sm, fill=(255, 255, 255, 255))
 
         elif fmt == "process_path":
-            pts = [(260, 1280), (470, 1120), (340, 930), (680, 760), (540, 440)]
-            pp = _ease_out_cubic(min(1.0, max(0.0, (local_t - 0.25) / 2.2)))
-            drawn = pp * (len(pts) - 1)
-            for si in range(len(pts) - 1):
-                sf = max(0.0, min(1.0, drawn - si))
-                if sf <= 0:
-                    break
-                p0, p1 = pts[si], pts[si + 1]
-                px1 = p0[0] + (p1[0] - p0[0]) * sf
-                py1 = p0[1] + (p1[1] - p0[1]) * sf
-                d.line([p0, (px1, py1)], fill=(*accent, 125), width=20)
-                d.line([p0, (px1, py1)], fill=(255, 255, 255, 245), width=7)
-                if sf < 1.0 or si == len(pts) - 2:
-                    rp = 16 + 5 * math.sin(t * 9)
-                    d.ellipse((px1 - rp, py1 - rp, px1 + rp, py1 + rp), fill=(*accent, 250))
-            for idx_s, (lbl, pos) in enumerate(zip(bm["steps"][:3], [(120, 1255), (560, 735), (380, 340)])):
-                if pp >= idx_s * 0.35:
-                    _glass_pill(d, (pos[0], pos[1], pos[0] + 380, pos[1] + 66), (12, 20, 36, 225), (*accent, 240), radius=16, width=3)
-                    d.text((pos[0] + 22, pos[1] + 16), lbl[:20], font=f_badge_sm, fill=(255, 255, 255, 255))
+            pp = _ease_out_cubic(min(1.0, max(0.0, (local_t - 0.20) / 1.8)))
+            _glass_pill(d, (50, 148, W - 50, 340), (10, 16, 28, 215), (*accent, 220), radius=24, width=3)
+            nodes = [(200, 218), (540, 218), (880, 218)]
+            d.line([nodes[0], nodes[2]], fill=(255, 255, 255, 65), width=8)
+            end_x = nodes[0][0] + (nodes[2][0] - nodes[0][0]) * pp
+            d.line([nodes[0], (end_x, 218)], fill=(*accent, 255), width=8)
+            for idx_s, (lbl, npos) in enumerate(zip(bm["steps"][:3], nodes)):
+                active_n = pp >= idx_s * 0.42
+                d.ellipse((npos[0] - 18, npos[1] - 18, npos[0] + 18, npos[1] + 18), fill=(*accent, 255) if active_n else (55, 65, 85, 230), outline=(255, 255, 255, 220), width=3)
+                txt_s = lbl[:14]
+                tw_s = d.textlength(txt_s, font=f_badge_sm)
+                d.text((npos[0] - tw_s / 2, 260), txt_s, font=f_badge_sm, fill=(255, 255, 255, 255) if active_n else (170, 180, 195, 220))
 
         elif fmt == "rolling_counter":
             rp = _ease_out_cubic(min(1.0, max(0.0, (local_t - 0.25) / 2.2)))
@@ -1004,7 +996,7 @@ def render_cinema_v14(
         elif fmt == "xray_callout":
             xp = _ease_out_cubic(min(1.0, max(0.0, (local_t - 0.20) / 1.4)))
             for xi, (lbl, target, box_pos) in enumerate(zip(
-                bm["steps"][:2], [(420, 660), (660, 960)], [(80, 220), (540, 360)]
+                bm["steps"][:2], [(320, 470), (760, 500)], [(54, 155), (560, 265)]
             )):
                 if xp >= xi * 0.4:
                     d.line([target, (box_pos[0] + 180, box_pos[1] + 36)], fill=(*accent, 230), width=5)
@@ -1045,7 +1037,7 @@ def render_cinema_v14(
                 widths.append((d.textlength(wt.upper(), font=fn), fn, act))
             tot_w = sum(x[0] for x in widths) + sp_w * (len(winfo) - 1)
 
-            cap_y = 1485
+            cap_y = 1410 if bm['is_cta'] else 1485
             bw_c = min(W - 60, tot_w + 76)
             _glass_pill(d, (W // 2 - bw_c / 2, cap_y - 22, W // 2 + bw_c / 2, cap_y + 104), (8, 12, 20, 180), (255, 255, 255, 45), radius=26, width=2)
             cur_x = W // 2 - tot_w / 2

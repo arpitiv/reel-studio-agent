@@ -912,8 +912,8 @@ def _deterministic_script_qa(plan: dict, recent_titles: list, lang: str = "hingl
         issues.append("Missing or too-short title")
     if title.lower() in [t.lower() for t in recent_titles]:
         issues.append(f"Duplicate title '{title}'")
-    if not (8 <= len(beats) <= 10):
-        issues.append(f"Need 8-9 beats (got {len(beats)})")
+    if not (9 <= len(beats) <= 15):
+        issues.append(f"Need 11-14 deep step-by-step beats for 55-85s runtime (got {len(beats)})")
 
     if beats:
         cap_texts = [str(b.get("caption_line") or b.get("tts_line") or "").strip() for b in beats]
@@ -999,7 +999,14 @@ def create_approved_script(brand: dict, config: dict, history: dict, insights: d
     chosen_fmt_id, chosen_fmt_desc = eligible_formats[len(brand_reels) % len(eligible_formats)]
 
     is_en = str(brand.get("language", "hinglish") or "").strip().lower().startswith("en")
-    use_duo_dialogue = is_duo_brand or (chosen_fmt_id == "dialogue_clash" and not is_en)
+    cfg_narr = str(brand.get("narrator_mode") or "single").strip().lower()
+    is_v14 = str(brand.get("render_engine") or "cinema_v15").strip().lower() in ("cinema_v14", "cinema_v15")
+    if is_v14 or cfg_narr == "single":
+        use_duo_dialogue = False
+        if chosen_fmt_id == "dialogue_clash":
+            chosen_fmt_id, chosen_fmt_desc = eligible_formats[0] if eligible_formats[0][0] != "dialogue_clash" else ROTATING_FORMATS[0]
+    else:
+        use_duo_dialogue = is_duo_brand or (chosen_fmt_id == "dialogue_clash" and not is_en)
 
     # Pull Morning Scout intel if available
     scout_p = ROOT / "data/morning_scout.json"
@@ -1077,9 +1084,9 @@ CAST & STAGE ASSETS:
 - Available SFX: ["pop", "whoosh", "alarm", "cash_ding", "heartbeat", "boom", "ding"]
 - Allowed Emotions: ["hook_shock", "sarcastic", "angry", "comic", "warning", "suspense", "serious", "explaining", "twist", "cta"]
 
-ELITE v12.0 SCRIPTWRITING LAWS (STRICTLY 8 BEATS, 90-132 TOTAL WORDS -> PROPER 32-42s RUNTIME):
+ELITE v15.0 DEEP LEARNING SCRIPTWRITING LAWS (STRICTLY 11 TO 14 BEATS, 145-215 TOTAL WORDS -> CALM 55-85s DOCUMENTARY RUNTIME):
 1. {lang_rule}
-2. PROPER PACING (HARD LAW): Every single beat MUST be **9 to 14 words** (NEVER 18-22 word paragraphs that cut off subtitles, NEVER 4-word stubs).
+2. CALM STEP-BY-STEP PACING (HARD LAW): Every single beat MUST be **11 to 17 conversational words** — explain EVERY step like a calm, smart friend ("Ye kaise possible hai? Chalo step by step samajhte hain... Asli kamaal ab dekho!"). NEVER rush through the topic like a 30s formality!
 3. STRICT REAL-WORLD LOGIC: Every claim must make 100% logical sense. NO fake giant-number nonsense, NO school-essay morals ("ekta aur teamwork", "hamesha yaad rahega"), NO "TRY OR DENY?".
 4. BEAT 1 (`role: "hook"`, `emotion: "hook_shock"`): Drop straight into the conflict, forbidden rule, or rupee stake in 0-2 seconds.
 5. BEATS 2-5 (Logical Escalation): Each beat advances the real mechanism, witty comeback, or physical clue.
@@ -1111,12 +1118,21 @@ Return ONLY valid JSON:
       "framing": "closeup_center",
       "overlay": "",
       "sfx": "pop",
-      "visual_mode": "hook_stamp | split_horizontal | split_vertical | process_path | rolling_counter | pillar_cards | growth_chart | evidence_zoom | timeline_scrubber | dilemma_fork | book_spotlight | xray_callout (Rotate across formats based on beat content! NEVER repeat the same visual_mode twice in a row; mix at least 4 distinct formats per video!)",
+      "visual_mode": "story_walk_in | story_aisle_guide | story_spotlight_scan | story_receipt_print | story_meter_pop | story_measure_arrow | story_calendar_flip | story_payoff_walk (NEVER make lecture slides! Every beat must advance the visual story through real physical locations: Beat 1=story_walk_in, middle beats rotate story_aisle_guide/story_spotlight_scan/story_receipt_print/story_meter_pop/story_measure_arrow/story_calendar_flip, final beat=story_payoff_walk!)",
+      "scene_prompt": "Concrete real-world empty 2D environment location for THIS beat (e.g. 'bright Indian supermarket entrance with glass sliding doors', 'long supermarket aisle with glowing dairy fridge at back', 'supermarket checkout counter with conveyor belt and receipt printer', 'sunny Indian city street outside store'). STRICTLY NO people, NO characters, NO text!",
+      "expression": "explain | shock | smirk",
+      "step_tag": "Short 2-3 word step label (e.g. 'ASLI KAMAAL', 'HIDDEN TRAP', 'STEP 2 MATH')",
+      "proof_title": "Short 3-5 word proof card header (e.g. 'BANK EMI STATEMENT', 'CIBIL SCORE METER', '12-MONTH TIMELINE')",
+      "proof_rows": ["Row 1: Value", "Row 2: Value", "Final Result: Value"],
+      "stamp_text": "Optional 1-word stamp for proof_receipt (e.g. 'TRAP!', 'APPROVED', 'VERIFIED')",
+      "meter_value": 758,
+      "measure_a": "Optional smaller scale label for proof_measure (e.g. 'Normal Wall: 10 M')",
+      "measure_b": "Optional larger scale label for proof_measure (e.g. 'Vijaydurg Wall: 122 M')",
       "counter_start": 100,
       "counter_end": 3200,
       "counter_unit": "Rs. ",
       "timeline_points": ["START", "TURNING POINT", "RESULT"],
-      "visual_action": "Concrete 1-sentence 2D cartoon scene showing EXACTLY what happens in this beat (e.g. 'cartoon student asleep on giant stack of books at 2 AM with Zzz', 'bank clerk stamping 18% GST onto phone bill')",
+      "visual_action": "Concrete 1-sentence 2D illustrated scene showing EXACTLY the real-world subject of this beat (NO chalkboards, NO whiteboards, NO written signs, NO random food unless topic is food!) (e.g. 'cartoon student asleep on giant stack of books at 2 AM with Zzz', 'bank clerk stamping 18% GST onto phone bill')",
       "split_top": "Short 2-4 word label for top half (only if visual_mode=split_screen, e.g. 'FULL CASH BUYER')",
       "split_bottom": "Short 2-4 word label for bottom half (only if visual_mode=split_screen, e.g. 'NO-COST EMI TRAP')",
       "process_steps": ["STEP 1 SHORT LABEL", "STEP 2 SHORT LABEL", "STEP 3 SHORT LABEL"],
@@ -1135,7 +1151,9 @@ Return ONLY valid JSON:
     ok, issue_txt = _deterministic_script_qa(plan, recent_titles, lang=lang)
     if not ok:
         print(f"[AIRA DETERMINISTIC QA REPAIR] {brand_id}: {issue_txt} -> surgical rewrite...")
-        plan = call_gemini_json(_build_prompt(issue_txt), model, fallbacks, temperature=0.70)
+        rw_plan = call_gemini_json(_build_prompt(issue_txt), model, fallbacks, temperature=0.70)
+        if len(rw_plan.get("beats") or []) >= max(9, len(plan.get("beats") or [])):
+            plan = rw_plan
 
     # Gate 2: Live AIRA Chief of Staff Hard Logic & Anti-Cringe Gate (restored in v12.0!)
     audit = {"overall_score": 8, "hook_score": 8, "logic_score": 8, "pacing_visual_score": 8, "interaction_score": 8, "rewatch_score": 8, "approved": True, "reason": "Passed v12.0 QA"}
@@ -1147,7 +1165,7 @@ Return ONLY valid JSON:
             print(f"[AIRA AUTO-REWRITE] {brand_id} rejected ({audit.get('overall_score')}/10) -> Kael rewriting with fix: {fix_note}")
             rewritten = call_gemini_json(_build_prompt(fix_note), model, fallbacks, temperature=0.72)
             rw_ok, _ = _deterministic_script_qa(rewritten, recent_titles, lang=lang)
-            if rw_ok or len(rewritten.get("beats") or []) >= 8:
+            if rw_ok or len(rewritten.get("beats") or []) >= 10:
                 plan = rewritten
                 audit["approved"] = True
                 audit["overall_score"] = max(8, int(audit.get("overall_score", 8)))
@@ -1155,6 +1173,9 @@ Return ONLY valid JSON:
     except Exception as exc:
         print(f"[AIRA HARD GATE FALLBACK] {brand_id}: {sanitize_err(str(exc))} (keeping deterministic-verified script)")
 
+    if not use_duo_dialogue:
+        for _b in (plan.get("beats") or []):
+            _b["speaker"] = "speaker_a"
     plan["format_id"] = chosen_fmt_id
     plan["dialogue_mode"] = "duo" if use_duo_dialogue else "solo"
     plan["council"] = {"aira_verdict": plan.get("aira_verdict", audit.get("reason", f"Approved {chosen_fmt_id} screenplay."))}

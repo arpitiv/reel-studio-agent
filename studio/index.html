@@ -463,6 +463,134 @@ nav.bottom-nav {
 .scout-card { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:10px 12px; margin-bottom:10px; }
 .scout-card summary { cursor:pointer; font-size:12px; font-weight:700; display:flex; align-items:center; justify-content:space-between; list-style:none; }
 
+
+/* === AIRA STUDIO OS v15.0 FLAGSHIP SAAS DESIGN SYSTEM === */
+:root {
+  --bg: #08090D;
+  --surface: rgba(18, 21, 30, 0.86);
+  --surface-2: rgba(27, 31, 44, 0.82);
+  --surface-3: rgba(38, 43, 60, 0.85);
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --text: #F8FAFC;
+  --text-2: #94A3B8;
+  --text-3: #64748B;
+  --accent: #FFFFFF;
+  --accent-inv: #08090D;
+  --radius: 18px;
+  --radius-sm: 12px;
+  --shadow: 0 18px 44px rgba(0, 0, 0, 0.55);
+}
+body {
+  background:
+    radial-gradient(900px 420px at 50% -120px, rgba(99, 102, 241, 0.14), transparent 65%),
+    radial-gradient(620px 320px at 95% 10%, rgba(245, 158, 11, 0.08), transparent 60%),
+    var(--bg);
+  background-attachment: fixed;
+  letter-spacing: -0.01em;
+}
+header {
+  background: rgba(8, 9, 13, 0.78);
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  padding: 11px 16px;
+}
+.brand-title {
+  font-weight: 800;
+  font-size: 14px;
+  letter-spacing: 0.06em;
+  background: linear-gradient(135deg, #FFFFFF 20%, #CBD5E1 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.card, .brand-card, .stat-strip {
+  background: linear-gradient(180deg, rgba(22, 26, 38, 0.90) 0%, rgba(14, 17, 25, 0.92) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  border-radius: 18px;
+}
+.brand-card {
+  padding: 16px;
+  margin-bottom: 12px;
+  transition: transform 0.18s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.brand-card:hover {
+  border-color: rgba(255, 255, 255, 0.16);
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.44), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+.brand-name {
+  font-size: 15.5px;
+  font-weight: 750;
+  letter-spacing: -0.015em;
+  margin: 0 0 2px;
+}
+.brand-stats {
+  background: rgba(8, 10, 16, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 12px;
+  padding: 10px 8px;
+  margin: 11px 0;
+}
+.topic-preview {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 11px;
+  padding: 9px 11px;
+  font-size: 12px;
+  color: var(--text-2);
+  margin-bottom: 11px;
+}
+.pill {
+  border-radius: 999px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  background: rgba(255, 255, 255, 0.04);
+}
+.cast-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  background: rgba(245, 158, 11, 0.13);
+  color: #FCD34D;
+  transition: transform 0.12s ease, background 0.15s ease;
+}
+.cast-chip.human {
+  border-color: rgba(56, 189, 248, 0.35);
+  background: rgba(56, 189, 248, 0.13);
+  color: #7DD3FC;
+}
+.cast-chip:active { transform: scale(0.95); }
+button.pri {
+  background: linear-gradient(180deg, #FFFFFF 0%, #E2E8F0 100%);
+  color: #08090D;
+  border: none;
+  box-shadow: 0 4px 14px rgba(255, 255, 255, 0.16);
+}
+nav.bottom-nav, .bottom-nav {
+  background: rgba(11, 13, 20, 0.86) !important;
+  backdrop-filter: blur(22px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(160%) !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.09) !important;
+}
+.modal {
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.sheet {
+  background: linear-gradient(180deg, #131722 0%, #0C0F17 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border-radius: 22px 22px 0 0 !important;
+  box-shadow: 0 -16px 48px rgba(0, 0, 0, 0.65) !important;
+}
+
 </style>
 </head>
 <body>
@@ -968,6 +1096,11 @@ nav.bottom-nav {
         <button type="button" class="sec sm" style="width:100%;height:38px" onclick="autoFillBrandFromTheme()">Auto-Fill From Book/Topic</button>
       </div>
     </div>
+        <label class="field-lbl">2D Host Cast Style (v15.0 Moving 2D Engine)</label>
+    <select id="bmCast">
+      <option value="animal">Fox Mascot (Original 2D Street-Smart Animal Host)</option>
+      <option value="human">Human Host (Clean 2D Documentary Explainer)</option>
+    </select>
     <label class="field-lbl">Book / Topic Theme (Change ONLY this — AI updates everything else!)</label>
     <input id="bmBook" placeholder="e.g. Chetan Bhagat 2 States vibe, Atomic Habits, Indian Defence...">
     <label class="field-lbl">Niche / Content Focus</label>
@@ -1550,7 +1683,8 @@ function renderBrands() {
         </label>
       </div>
       <div class="row" style="margin-top:7px">
-        <span class="pill ok">Vault</span>
+        <span class="pill ok">v15 2D</span>
+        <button type="button" class="cast-chip ${(b.cast_style || 'animal') === 'human' ? 'human' : ''}" onclick="toggleCastStyle(${i})" title="Tap to switch Animal / Human 2D Host">${(b.cast_style || 'animal') === 'human' ? '👤 Human Host' : '🦊 Fox Mascot'}</button>
         ${p.drive ? '<span class="pill info">Drive</span>' : ''}
         ${p.instagram ? '<span class="pill ok">IG</span>' : '<span class="pill">IG Off</span>'}
         ${p.facebook ? '<span class="pill ok">FB</span>' : '<span class="pill">FB Off</span>'}
@@ -1578,6 +1712,18 @@ function renderBrands() {
   const cur = sel.value;
   sel.innerHTML = `<option value="all">All Brands</option>` + brands.map((b) => `<option value="${esc(b.id)}">${esc(b.name)}</option>`).join('');
   sel.value = cur || 'all';
+}
+
+async function toggleCastStyle(idx) {
+  const b = S.config?.brands?.[idx];
+  if (!b) return;
+  b.cast_style = (b.cast_style || 'animal') === 'human' ? 'animal' : 'human';
+  b.render_engine = 'cinema_v15';
+  renderBrands();
+  try {
+    S.configSha = await writeRepoFile('studio-config.json', JSON.stringify(S.config, null, 2) + '\n', S.configSha, `chore(studio): cast_style=${b.cast_style} for ${b.id}`);
+    toast(`${b.name}: Switched to ${b.cast_style === 'human' ? 'Human 2D Host' : 'Fox 2D Mascot'}`);
+  } catch (e) { toast(e.message); }
 }
 
 async function toggleBrand(idx, enabled) {
@@ -1623,6 +1769,7 @@ function openBrandEditor(idx) {
   document.getElementById('bmAiLabel').checked = b.ai_label !== false;
   document.getElementById('bmVA').value = b.voices?.speaker_a || 'hi-IN-MadhurNeural';
   document.getElementById('bmVB').value = b.voices?.speaker_b || 'hi-IN-SwaraNeural';
+  if (document.getElementById('bmCast')) document.getElementById('bmCast').value = b.cast_style || 'animal';
   document.getElementById('bmTopics').value = (b.weekly_topics || []).join('\n');
   document.getElementById('bmQueue').value = (b.custom_topic_queue || []).join('\n');
   document.getElementById('bmComp').value = (b.competitor_yt_channels || []).join(', ');
@@ -1666,7 +1813,8 @@ async function saveBrandModal() {
   const prev = idx >= 0 ? (S.config.brands[idx] || {}) : {};
   const obj = {
     ...prev,
-    render_engine: prev.render_engine || 'cinema_v14',
+    render_engine: prev.render_engine || 'cinema_v15',
+    cast_style: (document.getElementById('bmCast')?.value || prev.cast_style || 'animal'),
     id: document.getElementById('bmId').value.trim().replace(/\s+/g, '_'),
     name: document.getElementById('bmName').value.trim() || 'Untitled Brand',
     enabled: idx >= 0 ? S.config.brands[idx].enabled : true,
