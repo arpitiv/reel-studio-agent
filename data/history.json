@@ -751,6 +751,112 @@
         "likes": null,
         "comments": null
       }
+    },
+    {
+      "timestamp": "2026-12-16T13:35:59.768955+00:00",
+      "brand_id": "brand_5_cinedecode",
+      "blueprint_id": "original",
+      "title": "₹500 Toll Trick: Zero Fee for Smart Drivers",
+      "hook": "Arre bhai, toll par 5 second mein rukte hi fee zero!",
+      "caption": "Discover the hidden toll hack for electric cars. #TollHack #ElectricCars #GreenRFID #SmartDriving",
+      "tags": [
+        "toll",
+        "electric",
+        "RFID",
+        "hack",
+        "finance"
+      ],
+      "topic": "How stopping exactly at a toll gate resets fee for RFID-enabled electric cars",
+      "summary": "A hidden toll hack lets electric cars avoid charges by pausing at the gate. The catch? Only green‑RFID equipped EVs benefit.",
+      "template": "zack_rapid",
+      "recovery_mode": false,
+      "duration": 6.54,
+      "beats_count": 2,
+      "quality_score": 2,
+      "visual_score": 10,
+      "visual_fixes": 0,
+      "aira_verdict": "Logical hook + rapid escalation + surprise twist makes viewers stay till the end",
+      "image_providers": [
+        "cinema_v14",
+        "12_format_engine",
+        "sidechain_bgm_sfx"
+      ],
+      "tts_engine": "gemini_1call",
+      "publish": {
+        "vault": {
+          "status": "ok",
+          "asset_id": 890638076,
+          "blob_sha": "bea8c303bbc17e7724a5d30d2a6b4ebee5c6c2ba",
+          "filename": "brand_5_cinedecode_20261216_1334_500_Toll_Trick_Zero_Fee_for_Smart_D.mp4",
+          "asset_api_url": "https://api.github.com/repos/arpitiv/reel-studio-agent/releases/assets/890638076",
+          "download_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/reels-vault/brand_5_cinedecode_20261216_1334_500_Toll_Trick_Zero_Fee_for_Smart_D.mp4",
+          "size_bytes": 1057896
+        },
+        "drive": {
+          "status": "skipped",
+          "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy."
+        },
+        "youtube": {
+          "status": "error",
+          "error": "name 'contains_synthetic_media' is not defined"
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
+    },
+    {
+      "timestamp": "2026-12-16T13:44:41.800858+00:00",
+      "brand_id": "brand_1_suspense",
+      "blueprint_id": "original",
+      "title": "Sunk Cost Ka 50000 Trap",
+      "hook": "Do saal lagake chhodna haar hai, main pachas hazaar abhi bharunga!",
+      "caption": "Do saal barbaad hone ke baad kya aur paise lagana samajhdaari hai? Daniel Kahneman ka yeh mental trap har roz lakhon logon ka time aur paisa dubota hai! #PsychologyFacts #SunkCostFallacy #ChanakyaNeeti #Mindset",
+      "tags": [
+        "sunk cost fallacy",
+        "daniel kahneman",
+        "psychology facts hindi",
+        "mental models",
+        "dark psychology"
+      ],
+      "topic": "Why Daniel Kahneman's Sunk Cost Fallacy and Loss Aversion trick smart people into burning more money and time on failing choices.",
+      "summary": "Kabir is seconds away from paying Rs 50,000 more into a failing venture just to justify two wasted years. Meera exposes Daniel Kahneman's Sunk Cost Fallacy and proves quitting early protects your future instead of your ego.",
+      "template": "",
+      "recovery_mode": false,
+      "duration": 44.92,
+      "beats_count": 12,
+      "quality_score": 8,
+      "visual_score": 10,
+      "visual_fixes": 0,
+      "aira_verdict": "Opens on an irreversible Rs 50,000 UPI payment conflict, dismantles loss math with Kahneman's Loss Aversion, and flips ego-driven persistence into a shareable quitting rule.",
+      "image_providers": [
+        "cinema_v14",
+        "12_format_engine",
+        "sidechain_bgm_sfx"
+      ],
+      "tts_engine": "edge",
+      "publish": {
+        "vault": {
+          "status": "ok",
+          "asset_id": 890672524,
+          "blob_sha": "e2a3e5b59c408d39288e5bb3b05bcf8a6913dc62",
+          "filename": "brand_1_suspense_20261216_1339_Sunk_Cost_Ka_50000_Trap.mp4",
+          "asset_api_url": "https://api.github.com/repos/arpitiv/reel-studio-agent/releases/assets/890672524",
+          "download_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/reels-vault/brand_1_suspense_20261216_1339_Sunk_Cost_Ka_50000_Trap.mp4",
+          "size_bytes": 8008531
+        },
+        "drive": {
+          "status": "skipped",
+          "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy."
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
     }
   ]
 }

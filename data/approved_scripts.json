@@ -531,6 +531,24 @@
       "beats_count": 8,
       "overall_score": 8,
       "aira_verdict": "Rapid-fire 2-character dialogue paired with an intense night mystery hook guarantees max 1.8-second retention."
+    },
+    {
+      "timestamp": "2026-12-16T13:34",
+      "brand_id": "brand_5_cinedecode",
+      "format_id": "two_side_debate",
+      "title": "₹500 Toll Trick: Zero Fee for Smart Drivers",
+      "beats_count": 2,
+      "overall_score": 2,
+      "aira_verdict": "Logical hook + rapid escalation + surprise twist makes viewers stay till the end"
+    },
+    {
+      "timestamp": "2026-12-16T13:39",
+      "brand_id": "brand_1_suspense",
+      "format_id": "myth_vs_reality",
+      "title": "Sunk Cost Ka 50000 Trap",
+      "beats_count": 12,
+      "overall_score": 8,
+      "aira_verdict": "Opens on an irreversible Rs 50,000 UPI payment conflict, dismantles loss math with Kahneman's Loss Aversion, and flips ego-driven persistence into a shareable quitting rule."
     }
   ]
 }
