@@ -1017,6 +1017,112 @@
         "likes": null,
         "comments": null
       }
+    },
+    {
+      "timestamp": "2026-12-16T18:32:29.967596+00:00",
+      "brand_id": "brand_4_paisa",
+      "blueprint_id": "original",
+      "title": "Salary 10 Tarikh Tak Gayab Kyon?",
+      "hook": "Mahine ki pehli tarikh ko salary aati hai aur das tarikh tak account khali ho ja",
+      "caption": "Why does your salary disappear by the 10th of every month? Uncovering the hidden trap of automated debits and middle-class spending habits. #MoneyTips #Salary #Finance #Budgeting",
+      "tags": [
+        "salary management",
+        "personal finance",
+        "middle class money",
+        "saving habits",
+        "financial traps"
+      ],
+      "topic": "Why monthly salary vanishes by the tenth day due to invisible automatic deductions and lifestyle creep.",
+      "summary": "An analytical look at how hidden auto-debits and automated subscriptions drain bank accounts within days of receiving monthly salary.",
+      "template": "mohalla_paradox",
+      "recovery_mode": false,
+      "duration": 26.62,
+      "beats_count": 7,
+      "quality_score": 5,
+      "visual_score": 9.9,
+      "visual_fixes": 0,
+      "aira_verdict": "Relatable financial psychology combined with structured step-by-step math ensures maximum engagement and comments.",
+      "image_providers": [
+        "stickman_v18_vector"
+      ],
+      "tts_engine": "gemini_1call",
+      "publish": {
+        "vault": {
+          "status": "ok",
+          "asset_id": 891862728,
+          "blob_sha": "163d8b096652cfbb5af81871b5ae71b8a0478ffb",
+          "filename": "brand_4_paisa_20261216_1830_Salary_10_Tarikh_Tak_Gayab_Kyon.mp4",
+          "asset_api_url": "https://api.github.com/repos/arpitiv/reel-studio-agent/releases/assets/891862728",
+          "download_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/reels-vault/brand_4_paisa_20261216_1830_Salary_10_Tarikh_Tak_Gayab_Kyon.mp4",
+          "size_bytes": 5603323
+        },
+        "drive": {
+          "status": "skipped",
+          "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy."
+        },
+        "youtube": {
+          "status": "error",
+          "error": "name 'contains_synthetic_media' is not defined"
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
+    },
+    {
+      "timestamp": "2026-12-16T18:47:26.452146+00:00",
+      "brand_id": "brand_1_suspense",
+      "blueprint_id": "original",
+      "title": "Meethe Bol Ka Asli Matlab",
+      "hook": "Jo insaan aapse hamesha meethi baatein kare, uska asli maksad kya hota hai?",
+      "caption": "Meethe bolne walon ka asli sach jo aapko hairan kar dega. #LifeLessons #MoralStory #TruthOfLife #Inspiration",
+      "tags": [
+        "life truth",
+        "moral story",
+        "human psychology",
+        "wisdom",
+        "deep thoughts"
+      ],
+      "topic": "Why excessively sweet-talking people often hide selfish motives behind their polite words.",
+      "summary": "A philosophical look at human behavior revealing why smooth talkers require extra caution in daily life.",
+      "template": "psychology_mental_model",
+      "recovery_mode": false,
+      "duration": 24.73,
+      "beats_count": 6,
+      "quality_score": 5,
+      "visual_score": 9.9,
+      "visual_fixes": 0,
+      "aira_verdict": "Deep philosophical pacing with high emotional resonance ensures exceptional audience retention.",
+      "image_providers": [
+        "storybook_v18"
+      ],
+      "tts_engine": "gemini_1call",
+      "publish": {
+        "vault": {
+          "status": "ok",
+          "asset_id": 891919465,
+          "blob_sha": "b6b2bc24fb650a594dbe11221ee1f36d9cea8ac4",
+          "filename": "brand_1_suspense_20261216_1845_Meethe_Bol_Ka_Asli_Matlab.mp4",
+          "asset_api_url": "https://api.github.com/repos/arpitiv/reel-studio-agent/releases/assets/891919465",
+          "download_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/reels-vault/brand_1_suspense_20261216_1845_Meethe_Bol_Ka_Asli_Matlab.mp4",
+          "size_bytes": 8381410
+        },
+        "drive": {
+          "status": "skipped",
+          "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy."
+        },
+        "youtube": {
+          "status": "error",
+          "error": "name 'contains_synthetic_media' is not defined"
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
     }
   ]
 }
