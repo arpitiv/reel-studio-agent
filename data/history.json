@@ -701,6 +701,56 @@
         "likes": null,
         "comments": null
       }
+    },
+    {
+      "timestamp": "2026-12-16T13:16:12.003857+00:00",
+      "brand_id": "brand_1_suspense",
+      "blueprint_id": "original",
+      "title": "Raat Ke 2 Baje Hostel Me Kiska Chehra Dikha?",
+      "hook": "Raat ke do baje mera hostel room khula tha aur saare notes gayab hain!",
+      "caption": "Raat ke 2 baje hostel corridor me achanak kya hua? Dekho yeh twist aur batao apna faisla! #HostelMystery #Thriller #Suspense #DarkPsychology",
+      "tags": [
+        "hostel mystery",
+        "thriller",
+        "suspense",
+        "cctv footage",
+        "dark psychology"
+      ],
+      "topic": "Psychological thriller night hostel mystery involving fake identity and security cameras",
+      "summary": "A tense 2 AM hostel mystery unfolds as Kabir discovers his room open and exam notes missing, only to realize the CCTV footage points to a shocking twist involving the hostel warden.",
+      "template": "",
+      "recovery_mode": false,
+      "duration": 37.44,
+      "beats_count": 8,
+      "quality_score": 8,
+      "visual_score": 10,
+      "visual_fixes": 0,
+      "aira_verdict": "Rapid-fire 2-character dialogue paired with an intense night mystery hook guarantees max 1.8-second retention.",
+      "image_providers": [
+        "cutout_puppet_2d_v11",
+        "hf_studio_vault"
+      ],
+      "tts_engine": "edge",
+      "publish": {
+        "vault": {
+          "status": "ok",
+          "asset_id": 890559125,
+          "blob_sha": "6dfa93ab7fe2495ed59cb27628ab928852646afc",
+          "filename": "brand_1_suspense_20261216_1311_Raat_Ke_2_Baje_Hostel_Me_Kiska_Chehr.mp4",
+          "asset_api_url": "https://api.github.com/repos/arpitiv/reel-studio-agent/releases/assets/890559125",
+          "download_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/reels-vault/brand_1_suspense_20261216_1311_Raat_Ke_2_Baje_Hostel_Me_Kiska_Chehr.mp4",
+          "size_bytes": 24060605
+        },
+        "drive": {
+          "status": "skipped",
+          "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy."
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
     }
   ]
 }
