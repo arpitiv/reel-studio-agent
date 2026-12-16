@@ -151,31 +151,41 @@ def _call_single_image_provider(provider: str, clean_prompt: str, out_path: Path
             return False
 
         if provider == "huggingface":
-            hf = os.environ.get("HF_API_TOKEN", "").strip()
+            hf = (os.environ.get("HF_API_TOKEN") or os.environ.get("HF_TOKEN") or "").strip()
             if not hf:
                 return False
-            r = requests.post(
-                "https://api-inference.huggingface.co/models/black-forest-labs/FLUX.1-schnell",
-                headers={"Authorization": f"Bearer {hf}"},
-                json={"inputs": clean_prompt, "parameters": {"width": (1024 if aspect == "1:1" else 768), "height": (1024 if aspect == "1:1" else 1344)}},
-                timeout=90,
-            )
-            if r.status_code == 200 and len(r.content) > 8000:
-                Image.open(io.BytesIO(r.content)).convert("RGB").save(out_path, "PNG")
-                return True
+            for hf_url in (
+                "https://router.huggingface.co/hf-inference/models/black-forest-labs/FLUX.1-schnell",
+                "https://router.huggingface.co/hf-inference/models/stabilityai/stable-diffusion-xl-base-1.0",
+            ):
+                r = requests.post(
+                    hf_url,
+                    headers={"Authorization": f"Bearer {hf}", "Accept": "image/jpeg"},
+                    json={"inputs": clean_prompt, "parameters": {"width": (1024 if aspect == "1:1" else 768), "height": (1024 if aspect == "1:1" else 1344)}},
+                    timeout=90,
+                )
+                if r.status_code == 200 and len(r.content) > 8000:
+                    Image.open(io.BytesIO(r.content)).convert("RGB").save(out_path, "PNG")
+                    time.sleep(1.5)
+                    return True
+                print(f"[LYRA IMG WARN] huggingface HTTP {r.status_code}: {r.text[:100]}")
             return False
 
         if provider == "pollinations":
-            q = urllib.parse.quote(clean_prompt[:380])
+            q = urllib.parse.quote(clean_prompt[:360])
             pw, ph = (1024, 1024) if aspect == "1:1" else (768, 1344)
-            url = f"https://image.pollinations.ai/prompt/{q}?width={pw}&height={ph}&seed={seed}&nologo=true&model=flux"
-            r = requests.get(url, timeout=90)
-            if r.status_code == 200 and len(r.content) > 12000:
-                im = Image.open(io.BytesIO(r.content)).convert("RGB")
-                im = im.crop((0, 0, im.width, int(im.height * 0.91)))
-                im.save(out_path, "PNG")
-                time.sleep(2.2)
-                return True
+            hdrs = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36"}
+            for p_model in ("flux", "turbo"):
+                url = f"https://image.pollinations.ai/prompt/{q}?width={pw}&height={ph}&seed={seed}&nologo=true&model={p_model}"
+                r = requests.get(url, headers=hdrs, timeout=90)
+                if r.status_code == 200 and len(r.content) > 10000:
+                    im = Image.open(io.BytesIO(r.content)).convert("RGB")
+                    im = im.crop((0, 0, im.width, int(im.height * 0.92)))
+                    im.save(out_path, "PNG")
+                    time.sleep(3.2)
+                    return True
+                print(f"[LYRA IMG WARN] pollinations/{p_model} HTTP {r.status_code}")
+                time.sleep(2.0)
             return False
     except Exception as exc:
         print(f"[LYRA IMG WARN] {provider} exception: {exc}")
@@ -199,7 +209,7 @@ def generate_image_with_fallback(
     style_head = (art_style or "2D graphic novel comic panel, bold ink outlines, cinematic lighting").strip()[:140]
     clean_body = sanitize_image_prompt(prompt)[:440]
     frame_hint = "Square 1:1 comic panel" if aspect == "1:1" else "Vertical 9:16 frame"
-    clean_prompt = f"{clean_body}. {style_head}, {frame_hint}, zero text, no words, no watermark."
+    clean_prompt = f"{style_head}. {clean_body}. {frame_hint}, zero text, no words, no watermark."
 
     # Normalize provider list so cloudflare expands cleanly without silently switching mid-reel
     expanded = []

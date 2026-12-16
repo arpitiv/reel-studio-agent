@@ -337,7 +337,7 @@ def _get_or_gen_storybook_square(
 
     cache_key = f"sb18_{topic_slug}_{beat_idx:02d}"
     local_p = work_dir / f"{cache_key}.jpg"
-    vault_remote = f"storybook_v18_2/{cache_key}.jpg"
+    vault_remote = f"storybook_v19_2/{cache_key}.jpg"
 
     if os.environ.get("AIRA_OFFLINE_SMOKE", "").strip() != "1":
         if _vault_is_enabled(vault):
@@ -444,10 +444,13 @@ def render_storybook_v18(
         dur_s = len(samples) / float(SR)
         pause = 0.18 if idx < total_b - 1 else 0.45
 
-        sp = str(beat.get("scene_prompt") or beat.get("visual_action") or beat.get("caption_line") or title_txt)
-        sq_img = _get_or_gen_storybook_square(
-            idx, sp, char_bible, art_style, topic_slug, config, vault, work_dir, providers_used, preloaded_images
-        )
+        if idx % 2 == 1 and timeline:
+            sq_img = timeline[-1]["img"]
+        else:
+            sp = str(beat.get("scene_prompt") or beat.get("visual_action") or beat.get("caption_line") or title_txt)
+            sq_img = _get_or_gen_storybook_square(
+                idx // 2, sp, char_bible, art_style, topic_slug, config, vault, work_dir, providers_used, preloaded_images
+            )
         cap = str(beat.get("caption_line") or beat.get("tts_line") or beat.get("line") or "")
         timeline.append({
             "idx": idx, "img": sq_img, "samples": samples,
