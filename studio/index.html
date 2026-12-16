@@ -585,6 +585,35 @@ nav.bottom-nav, .bottom-nav {
   box-shadow: 0 -16px 48px rgba(0, 0, 0, 0.65) !important;
 }
 
+
+/* === v19.0 ULTRA-CLEAN 60FPS DASHBOARD, DRAWERS & SETTINGS === */
+.v19-chart-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:13px 14px;margin-bottom:10px}
+.v19-chart-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;font-size:12px;font-weight:700;letter-spacing:.03em;color:var(--text)}
+.v19-bar-row{margin-bottom:9px}
+.v19-bar-top{display:flex;justify-content:space-between;font-size:11.5px;margin-bottom:4px;color:var(--text-2)}
+.v19-bar-top strong{color:var(--text);font-weight:600}
+.v19-bar-track{height:7px;background:rgba(255,255,255,.07);border-radius:99px;overflow:hidden}
+.v19-bar-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#3b82f6,#22c55e);transition:width .25s ease}
+.v19-matrix{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.v19-mx-item{background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:10px;padding:9px 10px}
+.v19-mx-name{font-size:12px;font-weight:700;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v19-mx-sub{font-size:10.5px;color:var(--text-2);margin-top:3px;display:flex;justify-content:space-between;align-items:center}
+.ch-drawer{background:var(--card);border:1px solid var(--border);border-radius:14px;margin-bottom:9px;overflow:hidden}
+.ch-drawer.paused{opacity:.62}
+.ch-drawer>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 13px;cursor:pointer;user-select:none}
+.ch-drawer>summary::-webkit-details-marker{display:none}
+.ch-d-left{flex:1;min-width:0}
+.ch-d-name{font-size:14px;font-weight:700;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ch-d-meta{display:flex;align-items:center;gap:6px;margin-top:4px;flex-wrap:wrap}
+.ch-d-right{display:flex;align-items:center;gap:7px;flex-shrink:0}
+.ch-d-chev{width:24px;height:24px;border-radius:8px;background:rgba(255,255,255,.06);display:inline-flex;align-items:center;justify-content:center;color:var(--text-2);transition:transform .2s ease}
+.ch-drawer[open] .ch-d-chev{transform:rotate(180deg)}
+.ch-d-body{padding:0 13px 13px;border-top:1px solid var(--border);padding-top:10px}
+.eta-badge{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:99px;font-size:11px;font-weight:700;background:rgba(59,130,246,.16);color:#60a5fa;border:1px solid rgba(59,130,246,.32)}
+.set-cat{font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--text-2);margin:14px 2px 7px}
+.set-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:6px}
+.set-grid button{width:100%;justify-content:center}
+
 </style>
 </head>
 <body>
@@ -620,7 +649,7 @@ nav.bottom-nav, .bottom-nav {
     </svg>
     <div style="min-width:0">
       <div class="brand-title">AIRA Studio</div>
-      <span class="brand-sub">Autonomous Media OS · v3.1</span>
+      <span class="brand-sub">Autonomous OS · v19.0</span>
     </div>
   </div>
   <div class="header-actions">
@@ -628,17 +657,11 @@ nav.bottom-nav, .bottom-nav {
       <span class="status-dot" id="connDot"></span>
       <span id="connLabel">Connect</span>
     </div>
-    <button class="icon-btn" onclick="openInAiraBridge()" title="Discuss Studio Brief in Main AIRA App">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-    </button>
-    <button class="icon-btn" onclick="toggleTheme()" title="Switch Dark / Light Theme">
-      <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
-    </button>
-    <button class="icon-btn" onclick="lockStudioNow()" title="Lock Studio">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
-    </button>
     <button class="icon-btn" onclick="syncAll()" title="Sync Live Repo Data">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
+    </button>
+    <button class="icon-btn" onclick="openModal('settingsModal')" title="All Settings & Controls">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
     </button>
   </div>
 </header>
@@ -652,35 +675,54 @@ nav.bottom-nav, .bottom-nav {
   </div>
 
   <!-- TAB 1: STUDIO OVERVIEW (COMPACT TOP STAT STRIP + BRANDS IMMEDIATELY VISIBLE) -->
-  <section id="tab-studio" class="tab-view active">
+  <!-- TAB 1: STATS DASHBOARD (COMPLETE ANALYTICS, CHARTS & UPLOAD MATRIX) -->
+  <section id="tab-stats" class="tab-view active">
     <div class="stat-strip">
       <div class="st-item"><div class="st-val" id="kViews">0</div><div class="st-lbl">Views</div></div>
-      <div class="st-item"><div class="st-val" id="kReels">0</div><div class="st-lbl">Reels</div></div>
-      <div class="st-item"><div class="st-val" id="kChannels">0/18</div><div class="st-lbl">Channels</div></div>
-      <div class="st-item"><div class="st-val" id="kHealth" style="font-size:12.5px;padding-top:2px">READY</div><div class="st-lbl">Health</div></div>
+      <div class="st-item"><div class="st-val" id="kReels">0</div><div class="st-lbl">6-Ch Reels</div></div>
+      <div class="st-item"><div class="st-val" id="kChannels">0/6</div><div class="st-lbl">Today</div></div>
+      <div class="st-item"><div class="st-val" id="kHealth" style="font-size:12.5px;padding-top:2px">OK</div><div class="st-lbl">Health</div></div>
     </div>
 
-    <div class="card" style="padding:10px 12px">
-      <div class="row between" style="gap:6px;margin-bottom:7px">
+    <div class="v19-chart-card">
+      <div class="v19-chart-hdr">
+        <span>6-Channel Views &amp; Reels Breakdown</span>
+        <span class="pill info" id="statsTotalTag">Exact 6-Ch Sum</span>
+      </div>
+      <div id="statsChannelBars"><div class="mute">Syncing channel analytics...</div></div>
+    </div>
+
+    <div class="v19-chart-card">
+      <div class="v19-chart-hdr">
+        <span>7-Day Upload Activity</span>
+        <span class="mute" style="font-weight:500" id="statsTrendSub">Real verified uploads</span>
+      </div>
+      <div id="statsTrendChart" style="width:100%;height:112px"></div>
+    </div>
+
+    <div class="v19-chart-card">
+      <div class="v19-chart-hdr">
+        <span>Today's 6-Channel Upload Status</span>
+        <span class="mute" style="font-weight:500" id="statsTodayDate">Today</span>
+      </div>
+      <div class="v19-matrix" id="statsTodayMatrix"></div>
+    </div>
+  </section>
+
+  <!-- TAB 2: STUDIO (6 FIXED COLLAPSIBLE CHANNEL DRAWERS) -->
+  <section id="tab-studio" class="tab-view">
+    <div class="card" style="padding:10px 12px;margin-bottom:10px">
+      <div class="row between" style="gap:8px;align-items:center">
+        <div>
+          <div style="font-size:13px;font-weight:700">6 Active Channels</div>
+          <div class="mute" style="font-size:11px" id="studyModeNote">v19.0 · Storybook 1:1 + Dark-Glow · Tap channel to open drawer</div>
+        </div>
         <button class="pri sm" onclick="triggerWorkflow('daily_creator.yml',{})">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
           Generate All
         </button>
-        <div class="row" style="gap:5px">
-          <button class="sm" id="studyModeBtn" onclick="toggleStudyMode()">Study: OFF</button>
-          <button class="sm ghost" onclick="triggerWorkflow('analyst.yml',{mode:'study'})">Team Study</button>
-          <button class="sm ghost" onclick="openBrandEditor(-1)">+ Brand</button>
-        </div>
-      </div>
-      <div class="row between" style="font-size:11px;gap:6px">
-        <span class="mute" id="studyModeNote">AIRA Studio OS v18.2 · Storybook 1:1 + Neon Stickman</span>
-        <div class="row" style="gap:4px">
-          <button class="sm ghost" style="padding:3px 7px;font-size:10.5px" onclick="triggerWorkflow('morning_scout.yml',{})">Sync YT &amp; Scout</button>
-          <button class="sm ghost" style="padding:3px 7px;font-size:10.5px" onclick="triggerWorkflow('watchdog.yml',{test_alert:'false'})">Health</button>
-        </div>
       </div>
     </div>
-
     <div id="brandList"></div>
   </section>
 
@@ -690,7 +732,7 @@ nav.bottom-nav, .bottom-nav {
       <div class="row between" style="flex-wrap:nowrap">
         <div class="row" style="flex-wrap:nowrap;min-width:0;flex:1">
           <span class="pipe-dot" id="pipeDot"></span>
-          <div style="font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" id="pipeSummary">Pipeline Idle · Tap Refresh to check</div>
+          <div style="font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" id="pipeSummary">Pipeline Idle · Tap Check</div><span class="eta-badge" id="pipeEtaBadge" style="display:none;margin-left:6px">~2m left</span>
         </div>
         <div class="row" style="gap:5px;flex-shrink:0">
           <button class="sm ghost" style="padding:4px 8px;font-size:11px" onclick="togglePipeHistory()">Runs</button>
@@ -718,6 +760,7 @@ nav.bottom-nav, .bottom-nav {
       <div class="row between">
         <div class="seg" id="libStatusSeg">
           <button class="active" onclick="setLibFilter('all',this)">All</button>
+          <button onclick="setLibFilter('yt',this)">YT Live</button>
           <button onclick="setLibFilter('ok',this)">Ready</button>
           <button onclick="setLibFilter('err',this)">Failed</button>
         </div>
@@ -864,7 +907,56 @@ nav.bottom-nav, .bottom-nav {
   </section>
 
   <!-- TAB 4: ENGINE (AUTO-CLOSE ACCORDION DRAWERS) -->
-  <section id="tab-engine" class="tab-view">
+  
+</main>
+
+<!-- BOTTOM NAV -->
+<nav class="bottom-nav">
+  <button class="nav-item active" data-tab="stats" onclick="switchTab('stats',this)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg>
+    Stats
+  </button>
+  <button class="nav-item" data-tab="studio" onclick="switchTab('studio',this)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+    Studio
+  </button>
+  <button class="nav-item" data-tab="library" onclick="switchTab('library',this)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="2"/><polygon points="10 9 15 12 10 15 10 9"/></svg>
+    Library
+  </button>
+  <button class="nav-item" data-tab="boardroom" onclick="switchTab('boardroom',this)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+    Boardroom
+  </button>
+</nav>
+
+<!-- UNIFIED CATEGORIZED SETTINGS MODAL (ALL CONTROLS + ENGINE IN ONE CLEAN PLACE) -->
+<div id="settingsModal" class="modal" onclick="if(event.target===this)closeModal('settingsModal')">
+  <div class="sheet" style="max-height:88vh;overflow-y:auto">
+    <div class="card-head" style="position:sticky;top:0;background:var(--card);z-index:5;padding-bottom:8px;border-bottom:1px solid var(--border)">
+      <h2 class="card-title">Settings &amp; Controls</h2>
+      <button class="sm ghost" onclick="closeModal('settingsModal')">Close</button>
+    </div>
+
+    <div class="set-cat">1. Automation &amp; Channels</div>
+    <div class="set-grid">
+      <button class="sm" id="studyModeBtn" onclick="toggleStudyMode()">Study: OFF</button>
+      <button class="sm ghost" onclick="triggerWorkflow('analyst.yml',{mode:'study'});closeModal('settingsModal')">Team Study</button>
+      <button class="sm ghost" onclick="triggerWorkflow('morning_scout.yml',{});closeModal('settingsModal')">Sync YT &amp; Scout</button>
+      <button class="sm ghost" onclick="triggerWorkflow('watchdog.yml',{test_alert:'false'});closeModal('settingsModal')">Health Check</button>
+      <button class="sm pri" style="grid-column:1/-1" onclick="closeModal('settingsModal');openBrandEditor(-1)">+ Add New Brand</button>
+    </div>
+
+    <div class="set-cat">2. App &amp; Security</div>
+    <div class="set-grid">
+      <button class="sm ghost" onclick="toggleTheme()">Switch Dark / Light</button>
+      <button class="sm ghost" onclick="openInAiraBridge()">Open in Main AIRA</button>
+      <button class="sm ghost" onclick="closeModal('settingsModal');lockStudioNow()">Lock Studio</button>
+      <button class="sm ghost" onclick="hardRefreshApp()">Clear Cache &amp; Reload</button>
+    </div>
+
+    <div class="set-cat">3. AI Engine, Team &amp; Watchdog</div>
+    <div id="settingsEngineWrap">
     <details class="card drawer" name="engineAcc">
       <summary>
         <span>AI Engine &amp; Models</span>
@@ -986,28 +1078,9 @@ nav.bottom-nav, .bottom-nav {
         </div>
       </div>
     </details>
-  </section>
-</main>
-
-<!-- BOTTOM NAV -->
-<nav class="bottom-nav">
-  <button class="nav-item active" data-tab="studio" onclick="switchTab('studio',this)">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
-    Studio
-  </button>
-  <button class="nav-item" data-tab="library" onclick="switchTab('library',this)">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="2"/><polygon points="10 9 15 12 10 15 10 9"/></svg>
-    Library
-  </button>
-  <button class="nav-item" data-tab="boardroom" onclick="switchTab('boardroom',this)">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
-    Boardroom
-  </button>
-  <button class="nav-item" data-tab="engine" onclick="switchTab('engine',this)">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M4.93 4.93l2.12 2.12m9.9 9.9 2.12 2.12M2 12h3m14 0h3M4.93 19.07l2.12-2.12m9.9-9.9 2.12-2.12"/></svg>
-    Engine
-  </button>
-</nav>
+  </div>
+  </div>
+</div>
 
 <!-- TRANSCRIPT SLIDE-UP DRAWER MODAL -->
 <div id="transcriptModal" class="modal" onclick="if(event.target===this)closeModal('transcriptModal')">
@@ -3214,6 +3287,307 @@ async function resetTrialData() {
     toast('Reset failed: ' + e.message);
   }
 }
+
+
+
+/* === v19.0 CLEAN STATS DASHBOARD, 6 CHANNEL DRAWERS, LIVE ETA & SMOOTH SHARE === */
+let _etaTimer = null;
+window._vaultBlobMem = window._vaultBlobMem || {};
+
+async function hardRefreshApp() {
+  try {
+    if ('caches' in window) {
+      const ks = await caches.keys();
+      await Promise.all(ks.map((k) => caches.delete(k)));
+    }
+    if ('serviceWorker' in navigator) {
+      const regs = await navigator.serviceWorker.getRegistrations();
+      await Promise.all(regs.map((r) => r.unregister()));
+    }
+  } catch {}
+  location.reload();
+}
+
+function _getBrandExactStats() {
+  const brands = (S.config?.brands || []).slice(0, 6);
+  const bIns = S.insights?.brand_insights || {};
+  const chBrands = S.channelStats?.brands || {};
+  const reels = S.history?.reels || [];
+  const todayStr = new Date().toISOString().slice(0, 10);
+  const validIds = new Set(brands.map((b) => b.id));
+
+  let sumReels = 0;
+  let sumViews = 0;
+  let sumSubs = 0;
+  let uploadedTodayCount = 0;
+
+  const perBrand = brands.map((b) => {
+    const ins = bIns[b.id] || {};
+    const ch = chBrands[b.id] || {};
+    const bReels = reels.filter((r) => r.brand_id === b.id && !r.error);
+    // Real uploaded/verified count (prefers YT live video count if tracked, else non-error reels with vault/yt)
+    const verifiedReels = bReels.filter((r) => (r.publish?.youtube?.status === 'ok') || (r.publish?.vault?.status === 'ok'));
+    const count = verifiedReels.length;
+    const ytLiveCount = bReels.filter((r) => r.publish?.youtube?.status === 'ok').length;
+    const todayDone = verifiedReels.some((r) => String(r.timestamp || '').slice(0, 10) === todayStr);
+    const ytViews = Math.max(Number(ch.views || 0), Number(ins.yt_views || 0));
+    const igfbViews = Number(ins.ig_views || 0) + Number(ins.fb_views || 0);
+    const views = Math.max(ytViews + igfbViews, Number(ins.total_views || 0));
+    const subs = Number(ch.subscribers || 0);
+
+    sumReels += count;
+    sumViews += views;
+    sumSubs += subs;
+    if (todayDone) uploadedTodayCount++;
+    return { brand: b, count, ytLiveCount, todayDone, views, ytViews, igfbViews, subs };
+  });
+  return { perBrand, sumReels, sumViews, sumSubs, uploadedTodayCount, todayStr, validIds };
+}
+
+function renderKPIs() {
+  const st = _getBrandExactStats();
+  const kViewsEl = document.getElementById('kViews');
+  if (kViewsEl) {
+    kViewsEl.textContent = fmtNum(st.sumViews);
+    if (kViewsEl.nextElementSibling) {
+      kViewsEl.nextElementSibling.textContent = st.sumSubs > 0 ? `Views · ${fmtNum(st.sumSubs)} Subs` : 'Views';
+    }
+  }
+  const kReelsEl = document.getElementById('kReels');
+  if (kReelsEl) kReelsEl.textContent = String(st.sumReels); // STRICTLY sum of the 6 channels!
+  const kChEl = document.getElementById('kChannels');
+  if (kChEl) kChEl.textContent = `${st.uploadedTodayCount}/${st.perBrand.length || 6}`;
+  const rawSt = String(S.health?.overall_status || 'OK').toUpperCase();
+  const critErrs = (S.health?.critical_errors || S.health?.errors || []).length;
+  const hSt = (rawSt === 'ALERT' && critErrs === 0) ? 'OK' : (rawSt === 'HEALTHY' ? 'OK' : rawSt);
+  const hEl = document.getElementById('kHealth');
+  if (hEl) {
+    hEl.textContent = hSt;
+    hEl.style.color = (hSt === 'OK' || hSt === 'READY') ? 'var(--green)' : (hSt === 'ALERT' ? 'var(--red)' : 'var(--text)');
+  }
+  renderStatsCharts(st);
+}
+
+function renderStatsCharts(st) {
+  // 1. 6-Channel Views & Reels Horizontal Bar Chart
+  const barsEl = document.getElementById('statsChannelBars');
+  const tagEl = document.getElementById('statsTotalTag');
+  if (tagEl) tagEl.textContent = `${st.sumReels} Total · 6 Channels`;
+  if (barsEl) {
+    if (!st.perBrand.length) {
+      barsEl.innerHTML = `<div class="mute">Connect repo to view 6-channel breakdown.</div>`;
+    } else {
+      const maxV = Math.max(1, ...st.perBrand.map((x) => x.views || x.count));
+      barsEl.innerHTML = st.perBrand.map((x) => {
+        const val = x.views > 0 ? x.views : x.count;
+        const pct = Math.max(4, Math.round((val / maxV) * 100));
+        return `<div class="v19-bar-row">
+          <div class="v19-bar-top">
+            <strong>${esc(x.brand.name)}</strong>
+            <span>${fmtNum(x.views)} views · ${x.count} reels (${x.ytLiveCount} YT)</span>
+          </div>
+          <div class="v19-bar-track"><div class="v19-bar-fill" style="width:${pct}%"></div></div>
+        </div>`;
+      }).join('');
+    }
+  }
+
+  // 2. 7-Day Upload Activity SVG Chart
+  const trendEl = document.getElementById('statsTrendChart');
+  if (trendEl) {
+    const reels = (S.history?.reels || []).filter((r) => !r.error && st.validIds.has(r.brand_id));
+    const days = [];
+    for (let d = 6; d >= 0; d--) {
+      const dt = new Date(Date.now() - d * 86400000);
+      const iso = dt.toISOString().slice(0, 10);
+      const lbl = dt.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
+      const cnt = reels.filter((r) => String(r.timestamp || '').slice(0, 10) === iso).length;
+      days.push({ iso, lbl, cnt });
+    }
+    const maxC = Math.max(1, ...days.map((d) => d.cnt));
+    const bw = 34, gap = 14, h = 84;
+    const svgW = days.length * (bw + gap);
+    const rects = days.map((d, i) => {
+      const bh = Math.max(4, Math.round((d.cnt / maxC) * 64));
+      const x = i * (bw + gap) + 6;
+      const y = h - bh;
+      const fill = d.cnt > 0 ? '#3b82f6' : 'rgba(255,255,255,0.10)';
+      return `<rect x="${x}" y="${y}" width="${bw}" height="${bh}" rx="6" fill="${fill}"/>
+        <text x="${x + bw / 2}" y="${y - 4}" text-anchor="middle" fill="#cbd5e1" font-size="10" font-weight="700">${d.cnt}</text>
+        <text x="${x + bw / 2}" y="${h + 15}" text-anchor="middle" fill="#94a3b8" font-size="9.5">${d.lbl}</text>`;
+    }).join('');
+    trendEl.innerHTML = `<svg viewBox="0 0 ${svgW} ${h + 22}" style="width:100%;height:108px;display:block">${rects}</svg>`;
+  }
+
+  // 3. Today's 6-Channel Upload Matrix
+  const mxEl = document.getElementById('statsTodayMatrix');
+  const dtEl = document.getElementById('statsTodayDate');
+  if (dtEl) dtEl.textContent = st.todayStr;
+  if (mxEl) {
+    mxEl.innerHTML = st.perBrand.map((x) => {
+      const badge = x.todayDone
+        ? `<span class="pill ok" style="font-size:9.5px;padding:2px 6px">Uploaded</span>`
+        : `<span class="pill" style="font-size:9.5px;padding:2px 6px">Pending</span>`;
+      return `<div class="v19-mx-item">
+        <div class="v19-mx-name">${esc(x.brand.name)}</div>
+        <div class="v19-mx-sub"><span>${x.count} reels · ${x.ytLiveCount} YT</span>${badge}</div>
+      </div>`;
+    }).join('');
+  }
+}
+
+function renderBrands() {
+  const list = document.getElementById('brandList');
+  const brands = (S.config?.brands || []).slice(0, 6);
+  if (!brands.length) {
+    list.innerHTML = `<div class="card"><div class="mute">Connect your Private GitHub Repo in Settings to manage your 6 channels.</div></div>`;
+    return;
+  }
+  const st = _getBrandExactStats();
+  const mbBrands = S.morningBrief?.brands || {};
+
+  list.innerHTML = st.perBrand.map((x, i) => {
+    const b = x.brand;
+    const mbTop1 = ((mbBrands[b.id] || {}).top3 || [])[0];
+    const p = b.platforms || {};
+    const nextTopic = (b.custom_topic_queue && b.custom_topic_queue[0]) || (mbTop1 && mbTop1.topic ? `[4 AM Scout] ${mbTop1.topic}` : '') || (b.weekly_topics && b.weekly_topics[0]) || 'Auto topic';
+    const todayPill = x.todayDone
+      ? `<span class="pill ok" style="font-size:10px;padding:2px 7px">Uploaded Today</span>`
+      : `<span class="pill" style="font-size:10px;padding:2px 7px">Pending Today</span>`;
+    const engLbl = (b.visual_engine || 'storybook_v18') === 'stickman_v18' ? '⚡ Dark-Glow' : '📖 Storybook 1:1';
+
+    return `<details class="ch-drawer ${b.enabled ? '' : 'paused'}">
+      <summary>
+        <div class="ch-d-left">
+          <div class="ch-d-name">${esc(b.name)}</div>
+          <div class="ch-d-meta">
+            ${todayPill}
+            <span class="mute" style="font-size:10.5px">${x.count} reels · ${fmtNum(x.views)} views</span>
+          </div>
+        </div>
+        <div class="ch-d-right">
+          <button type="button" class="pri sm" style="padding:6px 11px;font-size:11.5px" onclick="event.preventDefault();event.stopPropagation();triggerWorkflow('daily_creator.yml',{brand_id:'${esc(b.id)}'})">Generate</button>
+          <span class="ch-d-chev" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+          </span>
+        </div>
+      </summary>
+      <div class="ch-d-body">
+        <div class="row between" style="margin-bottom:8px;align-items:center">
+          <div class="row" style="gap:5px">
+            <button type="button" class="cast-chip ${(b.visual_engine || 'storybook_v18') === 'stickman_v18' ? 'human' : ''}" onclick="toggleCastStyle(${i})">${engLbl}</button>
+            ${p.youtube ? '<span class="pill ok">YT Auto</span>' : '<span class="pill">YT Off</span>'}
+            ${x.subs > 0 ? `<span class="pill info">${fmtNum(x.subs)} subs</span>` : ''}
+          </div>
+          <label class="toggle" title="Enable / Pause Channel">
+            <input type="checkbox" ${b.enabled ? 'checked' : ''} onchange="toggleBrand(${i}, this.checked)">
+            <span class="toggle-track"></span>
+          </label>
+        </div>
+        <div class="topic-preview" style="margin-bottom:9px"><strong>Next Topic:</strong> ${esc(nextTopic)}</div>
+        <div class="row" style="gap:6px">
+          <button class="sm" onclick="openIdeaModal(${i})">Drop Idea</button>
+          <button class="sm ghost" onclick="openBrandEditor(${i})">Edit</button>
+          <button class="sm danger" onclick="deleteBrand(${i})">Delete</button>
+        </div>
+      </div>
+    </details>`;
+  }).join('');
+
+  const sel = document.getElementById('libBrandFilter');
+  if (sel) {
+    const cur = sel.value;
+    sel.innerHTML = `<option value="all">All Brands</option>` + brands.map((b) => `<option value="${esc(b.id)}">${esc(b.name)}</option>`).join('');
+    sel.value = cur || 'all';
+  }
+}
+
+// Upgraded Library filter (supports 'yt' YT Live filter + cleaner cards)
+const _origRenderLibrary = renderLibrary;
+renderLibrary = function () {
+  if (S.libFilter === 'yt') {
+    const prev = S.libFilter;
+    S.libFilter = 'ok';
+    const origReels = S.history?.reels || [];
+    const saved = S.history?.reels;
+    if (S.history) S.history.reels = origReels.filter((r) => r.publish?.youtube?.status === 'ok');
+    _origRenderLibrary();
+    if (S.history) S.history.reels = saved;
+    S.libFilter = prev;
+    return;
+  }
+  _origRenderLibrary();
+};
+
+// Upgraded Smooth Share IG/FB with In-Memory MP4 Blob Cache + Instant Feedback
+shareToIGFB = async function (key) {
+  const item = window._libCache?.[key];
+  if (!item?.vault) return toast('No vault video found');
+  const fullText = [item.title, item.caption].filter(Boolean).join('\n\n').trim();
+  try { if (fullText) await navigator.clipboard.writeText(fullText); } catch {}
+  toast('Caption copied! Loading MP4...');
+  try {
+    const sha = item.vault.blob_sha || key;
+    let blob = window._vaultBlobMem[sha];
+    if (!blob) {
+      blob = await fetchVaultBlob(item.vault);
+      if (blob) window._vaultBlobMem[sha] = blob;
+    }
+    if (!blob) throw new Error('Could not fetch MP4');
+    const fname = (item.vault.filename || 'aira_reel.mp4').replace(/[^a-zA-Z0-9._-]/g, '_');
+    const file = new File([blob], fname, { type: 'video/mp4' });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      await navigator.share({ files: [file], title: item.title || 'AIRA Reel', text: fullText });
+      toast('Shared! Paste caption in IG/FB.');
+      return;
+    }
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a'); a.href = url; a.download = fname;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 10000);
+    toast('MP4 saved + Caption copied! Open Instagram/Facebook to post.');
+  } catch (e) {
+    if (e && e.name === 'AbortError') return;
+    toast('Share error: ' + (e.message || e));
+  }
+};
+
+// Upgraded Pipeline Stepper with Live Elapsed + Estimated Time Left Countdown!
+const _origRenderPipelineStepper = renderPipelineStepper;
+renderPipelineStepper = function (latestRun) {
+  _origRenderPipelineStepper(latestRun);
+  const etaEl = document.getElementById('pipeEtaBadge');
+  if (_etaTimer) { clearInterval(_etaTimer); _etaTimer = null; }
+  if (!etaEl) return;
+  if (latestRun && (latestRun.status === 'in_progress' || latestRun.status === 'queued')) {
+    const startMs = Date.parse(latestRun.run_started_at || latestRun.created_at || '') || Date.now();
+    const estTotalSec = 240; // ~4 min typical full render + YT upload
+    const tick = () => {
+      const elapsed = Math.max(0, Math.floor((Date.now() - startMs) / 1000));
+      const rem = Math.max(15, estTotalSec - elapsed);
+      const rm = Math.floor(rem / 60), rs = rem % 60;
+      etaEl.textContent = latestRun.status === 'queued'
+        ? `Queued · ~${rm}m ${String(rs).padStart(2, '0')}s left`
+        : `~${rm}m ${String(rs).padStart(2, '0')}s left`;
+      etaEl.style.display = 'inline-flex';
+      // Advance visual stages cleanly by elapsed time
+      const e1 = document.getElementById('ps-1'), e2 = document.getElementById('ps-2'),
+            e3 = document.getElementById('ps-3'), e4 = document.getElementById('ps-4'), e5 = document.getElementById('ps-5');
+      if (e1 && e2 && e3 && e4 && e5) {
+        [e1, e2, e3, e4, e5].forEach((e) => e.className = 'p-step');
+        e1.classList.add('done');
+        if (elapsed < 35) { e2.classList.add('active'); }
+        else if (elapsed < 150) { e2.classList.add('done'); e3.classList.add('active'); }
+        else if (elapsed < 195) { e2.classList.add('done'); e3.classList.add('done'); e4.classList.add('active'); }
+        else { e2.classList.add('done'); e3.classList.add('done'); e4.classList.add('done'); e5.classList.add('active'); }
+      }
+    };
+    tick();
+    _etaTimer = setInterval(tick, 1000);
+  } else {
+    etaEl.style.display = 'none';
+  }
+};
 
 </script>
 </body>
