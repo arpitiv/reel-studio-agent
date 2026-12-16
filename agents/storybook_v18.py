@@ -101,7 +101,7 @@ def _strip_emoji(text: str) -> str:
 # ============================================================================
 def _master_bold_voice(in_wav: Path, out_wav: Path) -> Tuple[np.ndarray, np.ndarray]:
     af = (
-        "highpass=f=70,"
+        "atempo=1.05,highpass=f=70,"
         "equalizer=f=145:t=q:w=1.1:g=2.6,"
         "equalizer=f=3100:t=q:w=1.2:g=2.2,"
         "acompressor=threshold=-19dB:ratio=2.7:attack=7:release=105:makeup=2.0,"
@@ -441,7 +441,7 @@ def render_storybook_v18(
         m_wav = work_dir / f"sb_vo_{idx:02d}.wav"
         samples, _ = _master_bold_voice(wp, m_wav)
         dur_s = len(samples) / float(SR)
-        pause = 0.36 if idx < total_b - 1 else 0.65
+        pause = 0.18 if idx < total_b - 1 else 0.45
 
         sp = str(beat.get("scene_prompt") or beat.get("visual_action") or beat.get("caption_line") or title_txt)
         sq_img = _get_or_gen_storybook_square(
@@ -472,8 +472,8 @@ def render_storybook_v18(
     bgm = np.pad(bgm, (0, max(0, n_samples - len(bgm))))[:n_samples]
 
     v_env = np.convolve(np.abs(voice_bus), np.ones(int(0.22 * SR), dtype=np.float32) / int(0.22 * SR), mode="same")
-    duck = np.where(v_env > 0.014, 0.32, 0.90).astype(np.float32)
-    bgm_vol = float((config.get("global") or {}).get("default_bgm_volume") or 0.16) * 1.35
+    duck = np.where(v_env > 0.014, 0.56, 0.96).astype(np.float32)
+    bgm_vol = max(0.34, float((config.get("global") or {}).get("default_bgm_volume") or 0.16) * 2.25)
     mix = np.nan_to_num(np.tanh((voice_bus * 0.96 + bgm * duck * bgm_vol) * 1.04) * 0.95, nan=0.0)
 
     mix_wav = work_dir / "storybook_v18_audio.wav"

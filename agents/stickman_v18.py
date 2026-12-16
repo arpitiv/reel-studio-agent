@@ -73,7 +73,7 @@ def _strip_emoji(text: str) -> str:
 def _master_bold_voice(in_wav: Path, out_wav: Path) -> Tuple[np.ndarray, np.ndarray]:
     """Deep, authoritative, warm broadcast voice mastering."""
     af = (
-        "highpass=f=70,"
+        "atempo=1.10,highpass=f=70,"
         "equalizer=f=145:t=q:w=1.1:g=2.6,"
         "equalizer=f=3200:t=q:w=1.2:g=2.2,"
         "acompressor=threshold=-19dB:ratio=2.8:attack=6:release=95:makeup=2.2,"
@@ -107,46 +107,57 @@ def _synth_dark_psychology_bgm(total_dur: float) -> np.ndarray:
     """Rhythmic dark psychology lo-fi suspense beat (deep sub-bass pulse + crisp tick + minor pluck)."""
     n = int((total_dur + 1.0) * SR)
     out = np.zeros(n, dtype=np.float32)
-    bpm = 96.0
+    bpm = 126.0
     beat_s = 60.0 / bpm
+    step_s = beat_s * 0.25  # 16th-note Gen-Z trap/phonk grid
     bass_notes = [55.0, 55.0, 65.41, 49.0]  # A1, A1, C2, G1
-    pluck_notes = [220.0, 261.63, 329.63, 293.66, 220.0, 246.94, 196.0, 220.0]
+    pluck_notes = [440.0, 523.25, 493.88, 392.0, 440.0, 329.63, 392.0, 329.63]
 
     step = 0
     t_cur = 0.0
     rng = np.random.default_rng(3454)
     while t_cur < total_dur:
         i0 = int(t_cur * SR)
-        # Kick on beats 0, 2
-        if step % 2 == 0:
-            kn = min(n - i0, int(0.22 * SR))
+        m16 = step % 16
+        # Hard 808 kick on steps 0, 6, 8, 14 (Gen-Z bounce!)
+        if m16 in (0, 6, 8, 14):
+            kn = min(n - i0, int(0.24 * SR))
             if kn > 0:
                 tk = np.linspace(0, kn / SR, kn, dtype=np.float32)
-                ph = 2 * np.pi * np.cumsum(92.0 * np.exp(-tk * 18.0) + 42.0) / SR
-                out[i0:i0 + kn] += np.sin(ph) * np.exp(-tk * 9.5) * 0.34
-        # Crisp subtle tick / hi-hat on every half-beat
-        hn = min(n - i0, int(0.045 * SR))
-        if hn > 0:
-            th = np.linspace(0, hn / SR, hn, dtype=np.float32)
-            hat = rng.normal(0, 1, hn).astype(np.float32)
-            hat = np.diff(hat, prepend=0.0)
-            out[i0:i0 + hn] += hat * np.exp(-th * 75.0) * (0.06 if step % 2 == 1 else 0.03)
-        # Deep minor bass pad every 4 beats
-        if step % 4 == 0:
-            bf = bass_notes[(step // 4) % len(bass_notes)]
+                ph = 2 * np.pi * np.cumsum(115.0 * np.exp(-tk * 22.0) + 46.0) / SR
+                out[i0:i0 + kn] += np.tanh(np.sin(ph) * 1.5) * np.exp(-tk * 8.5) * 0.44
+        # Crisp trap snare/clap on beats 2 & 4 (steps 4 & 12)
+        if m16 in (4, 12):
+            sn = min(n - i0, int(0.14 * SR))
+            if sn > 0:
+                ts = np.linspace(0, sn / SR, sn, dtype=np.float32)
+                clap = rng.normal(0, 1, sn).astype(np.float32) * np.exp(-ts * 32.0)
+                body = np.sin(2 * np.pi * 210.0 * ts) * np.exp(-ts * 28.0)
+                out[i0:i0 + sn] += (clap * 0.28 + body * 0.20)
+        # Fast 16th-note driving hi-hats
+        if m16 % 2 == 0 or m16 in (7, 15):
+            hn = min(n - i0, int(0.035 * SR))
+            if hn > 0:
+                th = np.linspace(0, hn / SR, hn, dtype=np.float32)
+                hat = np.diff(rng.normal(0, 1, hn).astype(np.float32), prepend=0.0)
+                out[i0:i0 + hn] += hat * np.exp(-th * 95.0) * (0.11 if m16 % 4 == 2 else 0.07)
+        # Pulsing dark sub-bass bar
+        if m16 == 0:
+            bf = bass_notes[(step // 16) % len(bass_notes)]
             bn = min(n - i0, int(beat_s * 4 * SR))
             if bn > 0:
                 tb = np.linspace(0, bn / SR, bn, dtype=np.float32)
-                env = np.minimum(1.0, tb / 0.15) * np.minimum(1.0, (bn / SR - tb) / 0.30)
-                out[i0:i0 + bn] += (0.55 * np.sin(2 * np.pi * bf * tb) + 0.25 * np.sin(2 * np.pi * bf * 2 * tb)) * env * 0.18
-        # Subtle dark arpeggio pluck
-        pf = pluck_notes[step % len(pluck_notes)]
-        pn = min(n - i0, int(0.55 * SR))
-        if pn > 0:
-            tp = np.linspace(0, pn / SR, pn, dtype=np.float32)
-            out[i0:i0 + pn] += np.sin(2 * np.pi * pf * tp) * np.exp(-tp * 6.5) * 0.11
+                env = np.minimum(1.0, tb / 0.08) * np.minimum(1.0, (bn / SR - tb) / 0.20)
+                out[i0:i0 + bn] += np.tanh((0.65 * np.sin(2 * np.pi * bf * tb) + 0.35 * np.sin(2 * np.pi * bf * 2 * tb)) * 1.4) * env * 0.24
+        # Sharp dark phonk cowbell/synth hook every 2 steps
+        if m16 in (0, 3, 6, 10, 12):
+            pf = pluck_notes[(step // 2) % len(pluck_notes)]
+            pn = min(n - i0, int(0.32 * SR))
+            if pn > 0:
+                tp = np.linspace(0, pn / SR, pn, dtype=np.float32)
+                out[i0:i0 + pn] += (0.65 * np.sin(2 * np.pi * pf * tp) + 0.35 * np.sin(2 * np.pi * pf * 1.5 * tp)) * np.exp(-tp * 9.5) * 0.16
 
-        t_cur += beat_s * 0.5
+        t_cur += step_s
         step += 1
 
     fi = min(n, int(0.8 * SR))
@@ -653,7 +664,7 @@ def render_stickman_v18(
         m_wav = work_dir / f"stick_vo_{idx:02d}.wav"
         samples, env = _master_bold_voice(wp, m_wav)
         dur_s = len(samples) / float(SR)
-        pause = 0.34 if idx < total_b - 1 else 0.55
+        pause = 0.12 if idx < total_b - 1 else 0.35
 
         act = str(beat.get("action_type") or "").strip().lower()
         if act not in DEFAULT_ACTIONS:
@@ -695,8 +706,8 @@ def render_stickman_v18(
     bgm = np.pad(bgm, (0, max(0, n_samples - len(bgm))))[:n_samples]
 
     v_env = np.convolve(np.abs(voice_bus), np.ones(int(0.18 * SR), dtype=np.float32) / int(0.18 * SR), mode="same")
-    duck = np.where(v_env > 0.015, 0.30, 0.85).astype(np.float32)
-    bgm_vol = float((config.get("global") or {}).get("default_bgm_volume") or 0.16) * 1.25
+    duck = np.where(v_env > 0.015, 0.56, 0.96).astype(np.float32)
+    bgm_vol = max(0.36, float((config.get("global") or {}).get("default_bgm_volume") or 0.16) * 2.35)
     mix = np.nan_to_num(np.tanh((voice_bus * 0.96 + sfx_bus * 0.65 + bgm * duck * bgm_vol) * 1.05) * 0.95, nan=0.0)
 
     mix_wav = work_dir / "stickman_v18_audio.wav"

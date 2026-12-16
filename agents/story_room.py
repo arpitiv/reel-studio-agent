@@ -1110,7 +1110,7 @@ CAST & STAGE ASSETS:
 ELITE v15.0 DEEP LEARNING SCRIPTWRITING LAWS (STRICTLY 11 TO 14 BEATS, 145-215 TOTAL WORDS -> CALM 55-85s DOCUMENTARY RUNTIME):
 1. {lang_rule}
 2. CALM STEP-BY-STEP PACING (HARD LAW): Every single beat MUST be **11 to 17 conversational words** — explain EVERY step like a calm, smart friend ("Ye kaise possible hai? Chalo step by step samajhte hain... Asli kamaal ab dekho!"). NEVER rush through the topic like a 30s formality!
-3. STRICT REAL-WORLD LOGIC: Every claim must make 100% logical sense. NO fake giant-number nonsense, NO school-essay morals ("ekta aur teamwork", "hamesha yaad rahega"), NO "TRY OR DENY?".
+3. UNPREDICTABLE TWIST PARABLE LAW (ZERO PREDICTABLE SCHOOL MORALS!): NEVER write obvious textbook stories where viewers guess the ending in 5 seconds! Open Beat 1 with a strange, counter-intuitive Indian human/parable action ('एक बाप ने बेटे की पहली सैलरी लेने से मना क्यों किया?', 'एक मुर्गे ने सुबह बांग देना क्यों बंद कर दिया?'), build genuine curiosity across 14-18 fast 3-4s visual beats, then FLIP expectations at the 65% mark with a raw, relatable middle-class real-life twist!
 4. BEAT 1 (`role: "hook"`, `emotion: "hook_shock"`): Drop straight into the conflict, forbidden rule, or rupee stake in 0-2 seconds.
 5. BEATS 2-5 (Logical Escalation): Each beat advances the real mechanism, witty comeback, or physical clue.
 6. BEAT 6 (`role: "twist"`, `emotion: "twist"`, `mood: "intense"`): Deliver a GENUINELY NEW twist/rule NEVER mentioned in Beats 1-5!
