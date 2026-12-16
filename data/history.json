@@ -651,6 +651,56 @@
       "brand_id": "brand_1_suspense",
       "title": "FAILED_RUN",
       "error": "'duration'"
+    },
+    {
+      "timestamp": "2026-12-16T12:13:17.856445+00:00",
+      "brand_id": "brand_2_whatif",
+      "blueprint_id": "original",
+      "title": "Prithvi 1 Second Ghoomna Band Kar De?",
+      "hook": "Socho agar Prithvi ek second ke liye apni raftaar ekdam rok de!",
+      "caption": "Socho agar Prithvi 1 second ke liye ghoomna band kar de, toh kya hoga? #WhatIf #ScienceFacts #EarthRotation #MindBlowing",
+      "tags": [
+        "earth rotation",
+        "physics what if",
+        "science mystery",
+        "prithvi",
+        "space facts"
+      ],
+      "topic": "Kya hota agar Prithvi 1 second ke liye ghoomna band kar de?",
+      "summary": "Ek second ke liye Prithvi ke ghoomna band hone par aane wali bhayankar tabahi ka sach.",
+      "template": "mohalla_paradox",
+      "recovery_mode": false,
+      "duration": 35.1,
+      "beats_count": 8,
+      "quality_score": 8,
+      "visual_score": 10,
+      "visual_fixes": 0,
+      "aira_verdict": "Fast-paced domino chain physics breakdown creates instant cognitive hook and high retention.",
+      "image_providers": [
+        "cutout_puppet_2d_v11",
+        "hf_studio_vault"
+      ],
+      "tts_engine": "edge",
+      "publish": {
+        "vault": {
+          "status": "ok",
+          "asset_id": 890316253,
+          "blob_sha": "",
+          "filename": "brand_2_whatif_20261216_1209_Prithvi_1_Second_Ghoomna_Band_Kar_De.mp4",
+          "asset_api_url": "https://api.github.com/repos/arpitiv/reel-studio-agent/releases/assets/890316253",
+          "download_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/reels-vault/brand_2_whatif_20261216_1209_Prithvi_1_Second_Ghoomna_Band_Kar_De.mp4",
+          "size_bytes": 27326871
+        },
+        "drive": {
+          "status": "skipped",
+          "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy."
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
     }
   ]
 }
