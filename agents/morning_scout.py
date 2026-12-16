@@ -538,3 +538,30 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+def append_scout_topics_to_vault(brand_id: str, new_topics: list):
+    """v18.0 Living Topic Vault: Daily patrolling permanently grows data/topic_vault.json with zero duplicates."""
+    if not brand_id or not new_topics:
+        return 0
+    tv_p = Path(__file__).resolve().parent.parent / "data" / "topic_vault.json"
+    try:
+        data = json.loads(tv_p.read_text(encoding="utf-8")) if tv_p.exists() else {"version": "18.0", "brands": {}}
+        pool = data.setdefault("brands", {}).setdefault(brand_id, [])
+        existing_keys = {str(x).strip().lower()[:28] for x in pool}
+        added = 0
+        for t in new_topics:
+            clean = str(t or "").strip()
+            if len(clean) >= 12 and clean.lower()[:28] not in existing_keys:
+                pool.append(clean)
+                existing_keys.add(clean.lower()[:28])
+                added += 1
+        if added > 0:
+            data["brands"][brand_id] = pool[-600:]
+            tv_p.parent.mkdir(parents=True, exist_ok=True)
+            tv_p.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+            print(f"[TOPIC VAULT GROW] +{added} fresh patrolled topics added to {brand_id} (total={len(pool)})")
+        return added
+    except Exception as exc:
+        print(f"[TOPIC VAULT WARN] {exc}")
+        return 0

@@ -1000,8 +1000,10 @@ def create_approved_script(brand: dict, config: dict, history: dict, insights: d
 
     is_en = str(brand.get("language", "hinglish") or "").strip().lower().startswith("en")
     cfg_narr = str(brand.get("narrator_mode") or "single").strip().lower()
-    is_v14 = str(brand.get("render_engine") or "cinema_v15").strip().lower() in ("cinema_v14", "cinema_v15")
-    if is_v14 or cfg_narr == "single":
+    is_v16_duo = (cfg_narr == "duo")
+    if is_v16_duo:
+        use_duo_dialogue = True
+    elif cfg_narr == "single":
         use_duo_dialogue = False
         if chosen_fmt_id == "dialogue_clash":
             chosen_fmt_id, chosen_fmt_desc = eligible_formats[0] if eligible_formats[0][0] != "dialogue_clash" else ROTATING_FORMATS[0]
@@ -1045,9 +1047,11 @@ def create_approved_script(brand: dict, config: dict, history: dict, insights: d
 
     if use_duo_dialogue:
         speaker_rule = (
-            f"2-CHARACTER DIALOGUE MODE: Alternate naturally between `speaker_a` ({spk_a}) and `speaker_b` ({spk_b}) "
-            "across the 8 beats with snappy, real-feeling back-and-forth banter (like viral Indian Police/Toll/Smart-Citizen reels). "
-            "Each speaker must have distinct attitude and react directly to the previous line!"
+            "v17.0 'THE GYANI STUDY' 4-ACT CINEMATIC DIALOGUE: "
+            "Act 1 (`act: 'drama'`, Beats 1-2): Vivid society conflict incident (airplane/metro/office/cafe) where `speaker_b` (Cute Dog / Friend) faces a relatable psychological boundary or moral dilemma. "
+            "Act 2 (`act: 'study_desk'`, Beats 3-4): Cut to the cozy wood-panelled Study Desk with retro CRT TV — `speaker_b` asks why it happens, and `speaker_a` (Gyani Fox / Suited Mentor) calmly turns on the vintage CRT TV ('Ye dekho...'). "
+            "Act 3 (`act: 'bw_montage'`, Beats 5-10): Full-screen Black & White Human Anime Montage — `speaker_a` narrates the deep psychological mechanism & real-life boundary shift over 4-6 distinct monochrome human scenes (`bw_scene_prompt`), with `speaker_b` chiming in once if natural. "
+            "Act 4 (`act: 'desk_outro'`, Final 1-2 beats): Return to the Study Desk for `speaker_b`'s realization and `speaker_a`'s unforgettable 1-line mic-drop rule + comment debate question!"
         )
     else:
         speaker_rule = (
@@ -1055,7 +1059,26 @@ def create_approved_script(brand: dict, config: dict, history: dict, insights: d
             "(hook_shock -> explaining -> warning/sarcastic -> suspense -> twist -> cta) so vocal tone never feels flat!"
         )
 
-    topic_directive = f"MANDATORY USER TOPIC: {custom_topic}" if custom_topic else f"NICHE: {brand.get('niche')} | WEEKLY ANGLES: {brand.get('weekly_topics', [])[:6]}"
+    # v18.0 Self-Growing Topic Vault Selection (avoids recent titles automatically!)
+    vault_topic_pick = ""
+    try:
+        tv_p = ROOT / "data/topic_vault.json"
+        if tv_p.exists():
+            tv_data = json.loads(tv_p.read_text(encoding="utf-8"))
+            pool = list((tv_data.get("brands") or {}).get(brand_id) or [])
+            recent_low = " ".join(recent_titles[-40:]).lower()
+            fresh = [t for t in pool if str(t).split(":")[0].strip().lower()[:22] not in recent_low]
+            if fresh:
+                vault_topic_pick = fresh[len(brand_reels) % len(fresh)]
+    except Exception:
+        pass
+    v_eng = str(brand.get("visual_engine") or "storybook_v18").strip().lower()
+    if custom_topic:
+        topic_directive = f"MANDATORY USER TOPIC: {custom_topic}"
+    elif vault_topic_pick:
+        topic_directive = f"SELECTED RELATABLE TOPIC FROM LIVING VAULT: {vault_topic_pick}\nNICHE: {brand.get('niche')}"
+    else:
+        topic_directive = f"NICHE: {brand.get('niche')} | WEEKLY ANGLES: {brand.get('weekly_topics', [])[:6]}"
     vault_ref = _fetch_vault_example(brand_id, chosen_fmt_id)
     skills_digest = _load_studio_skills()[:2600]
 
@@ -1099,6 +1122,9 @@ ELITE v15.0 DEEP LEARNING SCRIPTWRITING LAWS (STRICTLY 11 TO 14 BEATS, 145-215 T
 Return ONLY valid JSON:
 {{
   "title": "Punchy 3-6 word Shorts title (no emojis)",
+  "highlight_word": "1 punchy word from title to highlight in Red or Gold (e.g. 'झूठा' or 'Chhoti')",
+  "character_bible": "Locked 1-sentence visual description of main character & clothing so all 16-20 storybook scenes stay 100% consistent",
+  "pov_hook": "Short 5-8 word viral POV hook pill",
   "topic": "1-sentence core logical angle",
   "logical_clue": "Exact clue/rule planted in Beats 1-4",
   "mind_blowing_twist": "Brand-new logical twist revealed on Beat 6",
@@ -1118,7 +1144,10 @@ Return ONLY valid JSON:
       "framing": "closeup_center",
       "overlay": "",
       "sfx": "pop",
-      "visual_mode": "story_walk_in | story_aisle_guide | story_spotlight_scan | story_receipt_print | story_meter_pop | story_measure_arrow | story_calendar_flip | story_payoff_walk (NEVER make lecture slides! Every beat must advance the visual story through real physical locations: Beat 1=story_walk_in, middle beats rotate story_aisle_guide/story_spotlight_scan/story_receipt_print/story_meter_pop/story_measure_arrow/story_calendar_flip, final beat=story_payoff_walk!)",
+      "action_type": "For stickman_v18 ONLY: intro_group_tension | psych_question_burst | two_face_door | network_scan | fake_secret_briefcase | fake_secret_city | fake_secret_business | clock_calendar_wait | leak_web_reveal | mask_reveal | walk_away_boundary | phone_comment_cta",
+      "act": "story | truth | cta",
+      "drama_scene_prompt": "For act='drama' ONLY: concrete warm 2D animated scene of the society conflict (e.g. 'warm sunset airplane cabin with worried cute golden dog passenger beside calm suited hippo, cinematic anime framing'). Leave empty for other acts.",
+      "bw_scene_prompt": "For act='bw_montage' ONLY: concrete emotional human scene for high-contrast Black & White Japanese anime still (e.g. 'young Indian man calmly declining a tall stack of office files from coworker, dramatic monochrome shadows' or 'peaceful young man resting by train window at dusk'). NO text!",
       "scene_prompt": "Concrete real-world empty 2D environment location for THIS beat (e.g. 'bright Indian supermarket entrance with glass sliding doors', 'long supermarket aisle with glowing dairy fridge at back', 'supermarket checkout counter with conveyor belt and receipt printer', 'sunny Indian city street outside store'). STRICTLY NO people, NO characters, NO text!",
       "expression": "explain | shock | smirk",
       "step_tag": "Short 2-3 word step label (e.g. 'ASLI KAMAAL', 'HIDDEN TRAP', 'STEP 2 MATH')",

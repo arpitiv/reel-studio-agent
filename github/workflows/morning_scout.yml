@@ -1,0 +1,53 @@
+name: Agent 0 - 4 AM Morning Scout & OAuth Audit
+
+on:
+  schedule:
+    - cron: '30 22 * * *' # 4:00 AM IST daily
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  morning-scout:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install Python Dependencies
+        run: pip install -q -r requirements.txt
+
+      - name: Run 4 AM Morning Scout (Soren × Kael × AIRA × Orion)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+          GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
+          YT_API_KEY: ${{ secrets.YT_API_KEY }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          BRAND_1_YT_REFRESH_TOKEN: ${{ secrets.BRAND_1_YT_REFRESH_TOKEN }}
+          BRAND_2_YT_REFRESH_TOKEN: ${{ secrets.BRAND_2_YT_REFRESH_TOKEN }}
+          BRAND_3_YT_REFRESH_TOKEN: ${{ secrets.BRAND_3_YT_REFRESH_TOKEN }}
+          BRAND_4_YT_REFRESH_TOKEN: ${{ secrets.BRAND_4_YT_REFRESH_TOKEN }}
+          BRAND_5_YT_REFRESH_TOKEN: ${{ secrets.BRAND_5_YT_REFRESH_TOKEN }}
+          BRAND_6_YT_REFRESH_TOKEN: ${{ secrets.BRAND_6_YT_REFRESH_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python3 agents/morning_scout.py
+
+      - name: Commit Morning Brief
+        if: always()
+        run: |
+          git config user.name "AIRA Studio Bot"
+          git config user.email "bot@reelstudio.local"
+          git add data/morning_brief.json data/channel_stats.json 2>/dev/null || true
+          git diff --cached --quiet || git commit -m "chore(scout): 4 AM morning outlier brief & oauth health"
+          git pull --rebase --autostash origin main || true
+          git push

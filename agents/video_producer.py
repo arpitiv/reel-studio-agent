@@ -353,7 +353,7 @@ _GEMINI_EMOTION_DIRECTION = {
 }
 
 
-async def synth_edge_tts(text: str, voice: str, out_mp3: Path, mood: str = "neutral", beat_idx: int = 0, total_beats: int = 12):
+async def synth_edge_tts(text: str, voice: str, out_mp3: Path, mood: str = "neutral", beat_idx: int = 0, total_beats: int = 12, speaker: str = "speaker_a"):
     m = str(mood or "neutral").lower().strip()
     twist_idx = max(1, int(total_beats * 0.62))
     if m in _EDGE_EMOTION_PROSODY:
@@ -368,6 +368,10 @@ async def synth_edge_tts(text: str, voice: str, out_mp3: Path, mood: str = "neut
         rate, pitch = _EDGE_EMOTION_PROSODY["cta"]
     else:
         rate, pitch = _EDGE_EMOTION_PROSODY["explaining"]
+    if str(speaker or "").lower() == "speaker_b":
+        rate, pitch = "+2%", "+16Hz"  # Cute Doraemon-style buddy voice!
+    else:
+        rate, pitch = "-2%", "-4Hz"   # Calm authoritative Gyani mentor voice!
     comm = edge_tts.Communicate(text, voice, rate=rate, pitch=pitch)
     await comm.save(str(out_mp3))
 

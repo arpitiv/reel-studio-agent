@@ -1,0 +1,50 @@
+name: Agent 3 - Daily Health Watchdog
+
+on:
+  schedule:
+    - cron: '30 14 * * *' # 8:00 PM IST daily (2 hrs after Creator)
+  workflow_dispatch:
+    inputs:
+      test_alert:
+        description: 'Send a test alert to Telegram/Email (true/false)'
+        required: false
+        default: 'false'
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  watchdog:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -q requests
+
+      - name: Run Agent 3 (Health Watchdog)
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          ALERT_EMAIL_TO: ${{ secrets.ALERT_EMAIL_TO }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_APP_PASSWORD: ${{ secrets.SMTP_APP_PASSWORD }}
+        run: |
+          if [ "${{ github.event.inputs.test_alert }}" = "true" ]; then
+            python3 agents/agent3_watchdog.py --test-alert
+          else
+            python3 agents/agent3_watchdog.py
+          fi
+
+      - name: Commit Health Report
+        run: |
+          git config user.name "AIRA Studio Watchdog"
+          git config user.email "watchdog@airastudio.local"
+          git add data/health.json studio-config.json 2>/dev/null || true
+          git diff --cached --quiet || git commit -m "chore(agent3): update health status"
+          git pull --rebase --autostash origin main || true
+          git push

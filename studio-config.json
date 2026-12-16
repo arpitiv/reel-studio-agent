@@ -1,5 +1,5 @@
 {
-  "version": "15.1",
+  "version": "18.0",
   "team": {
     "founder_name": "Arpit",
     "aira": {
@@ -61,29 +61,30 @@
       "motion_style": "psychology_editorial",
       "language": "hinglish",
       "target_region": "IN",
+      "template": "psychology_mental_model",
+      "content_mode": "standalone_explainer",
       "narrator_mode": "single",
-      "template": "",
-      "content_mode": "",
-      "book_theme": "",
-      "niche": "High-IQ Psychology, Mental Models, Strategic Intelligence & Mind-Bending Moral Frameworks (Chanakya Neeti, Marcus Aurelius, Daniel Kahneman, Sun Tzu, Dark Psychology, Naval). ZERO generic motivational clichés.",
-      "art_style": "Warm Studio-Ghibli inspired 2D illustrated graphic-novel style, deep indigo shadows and warm amber gold rim lighting, sharp expressive lineart, atmospheric storybook depth",
-      "character_bible": "Sharp expressive Indian narrator & symbolic visual metaphors in warm Studio-Ghibli inspired 2D graphic-novel style — NO college romance, NO Kabir/Meera canteen skits",
       "ai_label": false,
+      "art_style": "Warm hand-drawn 2D Indian storybook illustration, clean dark ink outlines, soft watercolor & golden evening shading, expressive rustic Indian village and modern life scenes",
+      "niche": "Moral Parables, Ego, Karma & Hard Life Truths told through warm 1:1 Indian storybook tales (@avi_thinks_09 style). Complete unhurried story + real-life punch.",
       "voices": {
         "speaker_a": "hi-IN-MadhurNeural",
-        "speaker_b": "hi-IN-SwaraNeural"
+        "speaker_b": "hi-IN-MadhurNeural"
       },
       "weekly_topics": [
-        "Chanakya Ka 3-Second Silence Rule Jo Kisi Ko Bhi Nervous Kar De",
-        "Dunning-Kruger Trap: Kam Samajhdaar Log Sabse Zyada Confident Kyun Hote Hain?",
-        "Sunk Cost Fallacy: Galat Cheez Chhodna Itna Mushkil Kyun Lagta Hai?",
-        "Daniel Kahneman Ka System 1 vs System 2: Tumhara Dimag Tumse Kaise Jhoot Bolta Hai?",
-        "Marcus Aurelius Ka Anger Control Hack Jo 2000 Saal Baad Bhi Kaam Karta Hai",
-        "The Spotlight Effect: Log Tumhare Baare Mein Utna Nahi Sochte Jitna Tum Darte Ho",
-        "Reverse Psychology Ka Asli Science: Mana Karne Pe Insaan Wahi Kaam Kyun Karta Hai?"
+        "अहमियत का झूठा घमंड: जब मुर्गे ने सोचा सूरज मेरी वजह से उगता है",
+        "अपनों की खतरनाक हिफाज़त: पिंजरे में रखा तोता उड़ना क्यों भूल गया",
+        "आखिर साथ क्या जाएगा? बूढ़े सेठ और फकीर की 1-मिनट की कहानी",
+        "धोखे का अनदेखा रास्ता: मीठा बोलने वाले लोग सबसे खतरनाक क्यों होते हैं",
+        "जीवन की असली ज़रूरत: बंदर और दो रोटी की कहानी",
+        "बोलने से पहले 3 बार क्यों सोचना चाहिए? चाणक्य का मौन नियम",
+        "जो हर किसी को खुश रखता है, वो आखिर में अकेला क्यों रह जाता है",
+        "सस्ता बनने की सबसे बड़ी गलती: अपनी कीमत खुद कैसे गिराते हैं लोग",
+        "गलत जगह अपनी अच्छाई लुटाने का अंजाम (चंदन और सांप की कहानी)",
+        "जब तुम्हारा वक्त अच्छा हो, तब असली और नकली लोग कैसे पहचानें"
       ],
-      "custom_topic_queue": [],
       "competitor_yt_channels": [],
+      "custom_topic_queue": [],
       "promo_callout": "",
       "drive_folder_secret": "DRIVE_FOLDER_BRAND_1",
       "secret_prefix": "BRAND_1",
@@ -91,12 +92,12 @@
         "drive": true,
         "instagram": false,
         "facebook": false,
-        "youtube": false
+        "youtube": true
       },
       "publish_slot_ist": "20:00 IST",
       "short_name": "KAHAANI & BOOKS",
-      "accent_hex": "#F59E0B",
-      "bgm_mood": "stoic_piano",
+      "accent_hex": "#EF4444",
+      "bgm_mood": "emotional_parable",
       "youtube_synthetic_media": false,
       "gemini_voice": "Charon",
       "banned_cliches": [
@@ -106,19 +107,16 @@
         "never give up speeches"
       ],
       "preferred_formats": [
-        "story_walk_in",
-        "story_aisle_guide",
-        "story_spotlight_scan",
-        "story_receipt_print",
-        "story_meter_pop",
-        "story_measure_arrow",
-        "story_calendar_flip",
-        "story_payoff_walk"
+        "drama",
+        "study_desk",
+        "bw_montage",
+        "desk_outro"
       ],
       "topic_queue": [],
       "character_bible": "Sharp expressive Indian narrator & symbolic visual metaphors in warm Studio-Ghibli inspired 2D graphic-novel style — NO college romance, NO Kabir/Meera canteen skits",
       "cast_style": "animal",
-      "target_duration_sec": "60-85"
+      "target_duration_sec": "70-90",
+      "visual_engine": "storybook_v18"
     },
     {
       "id": "brand_2_whatif",
@@ -133,19 +131,22 @@
       "narrator_mode": "single",
       "ai_label": false,
       "art_style": "Cinematic sci-fi editorial 2D anime graphic-novel style, electric cyan highlights and deep space navy shadows, crisp clean lineart, dramatic wide-angle scale",
-      "niche": "Crucial, Mind-Bending Indian & Global What-Ifs (Economics, Physics, Tech, Society) that force viewers to think 'Maine ye kabhi socha hi nahi!'. Zero childish cartoon what-ifs.",
+      "niche": "Dark Psychology, Fake Friends Detection, Manipulation Defense & Sharp Human Behavior Tricks in 30fps glowing neon yellow stickman motion style.",
       "voices": {
         "speaker_a": "hi-IN-MadhurNeural",
-        "speaker_b": "hi-IN-SwaraNeural"
+        "speaker_b": "hi-IN-MadhurNeural"
       },
       "weekly_topics": [
-        "Indian Railways 100 km/h Pe Chalti Train Ke Chhote Se Fault Ko Kaise Pakad Leti Hai? (MVIS Engineering)",
-        "Kya Hota Agar India Mein Kal Se UPI 7 Din Ke Liye Band Ho Jaye? Step-by-Step Economy Breakdown",
-        "Kya Hota Agar Himalayas Ek Din Achanak Gayab Ho Jayein? Monsoon & River Physics",
-        "Kya Hota Agar Sabka Bank Balance Unke Sir Ke Upar Dikhai Dene Lage?",
-        "ISRO Ke Rockets Duniya Ke Sabse Saste Aur Accurate Kaise Hote Hain? Real Math Dekho",
-        "Kya Hota Agar Prithvi 1 Second Ke Liye Ghoomna Band Kar De? Real Physics",
-        "Kya Hota Agar Petrol Kal Subah Se ₹500 Litre Ho Jaye? Supply Chain Impact"
+        "दोस्तों के बीच छिपे गद्दार को 1 ट्रिक से कैसे पहचानें? (The Secret Leak Test)",
+        "The Boiling Frog Effect: धीरे-धीरे बर्बाद करने वाली आदतों को कैसे पकड़ें",
+        "The 3-Second Silence Rule: बहस में बिना बोले सामने वाले को कैसे हराएं",
+        "Door-in-the-Face Trick: किसी से भी अपनी बात मनवाने की साइकोलॉजी",
+        "सलाह हमेशा सही क्यों नहीं होती? लोग अपनी हार के हिसाब से ज्ञान देते हैं",
+        "The Divide Trap: कैसे लोग तुम्हें अपनों से अलग करके कंट्रोल करते हैं",
+        "Gaslighting कैसे पकड़ें? जब कोई तुम्हें ही तुम्हारी याददाश्त पर शक कराए",
+        "The Spotlight Effect: लोग तुम्हारे बारे में उतना नहीं सोचते जितना तुम डरते हो",
+        "अपनी Respect तुरंत कैसे बढ़ाएं? 3 Non-Verbal Body Language Hacks",
+        "Overthinking को 60 सेकंड में कैसे रोकें? दिमाग का असली स्विच"
       ],
       "competitor_yt_channels": [],
       "custom_topic_queue": [],
@@ -160,8 +161,8 @@
       },
       "publish_slot_ist": "13:45 IST",
       "short_name": "KYA HOTA AGAR",
-      "accent_hex": "#38BDF8",
-      "bgm_mood": "investigative",
+      "accent_hex": "#FACC15",
+      "bgm_mood": "dark_psychology",
       "youtube_synthetic_media": false,
       "gemini_voice": "Fenrir",
       "banned_cliches": [
@@ -170,18 +171,15 @@
         "silly fairy tales"
       ],
       "preferred_formats": [
-        "story_walk_in",
-        "story_aisle_guide",
-        "story_spotlight_scan",
-        "story_receipt_print",
-        "story_meter_pop",
-        "story_measure_arrow",
-        "story_calendar_flip",
-        "story_payoff_walk"
+        "tv_steps",
+        "tv_vs_card",
+        "tv_meter",
+        "tv_receipt"
       ],
       "topic_queue": [],
       "cast_style": "animal",
-      "target_duration_sec": "60-85"
+      "target_duration_sec": "55-75",
+      "visual_engine": "stickman_v18"
     },
     {
       "id": "brand_3_thriller",
@@ -195,20 +193,23 @@
       "content_mode": "standalone_dilemma",
       "narrator_mode": "single",
       "ai_label": false,
-      "art_style": "Moody comic-noir 2D graphic-novel thriller style, alert crimson highlights and slate charcoal shadows, rain-slicked reflections, high-contrast dramatic lighting",
-      "niche": "Real-Life High-Stakes Survival, Historical & Moral Dilemmas where viewers MUST choose Option A or Option B in comments. Zero fake ghost/haunted stories.",
+      "art_style": "Warm cozy 2D Indian slice-of-life graphic novel illustration, middle-class Indian home, veranda, chai, twilight windows, gentle ink outlines and nostalgic warm tones",
+      "niche": "Relatable Indian Middle-Class Family, Society, Privacy, Parents & Relationships Reality (@sochozaratv & @unkahi_truth_ style). Deep emotional resonance.",
       "voices": {
         "speaker_a": "hi-IN-MadhurNeural",
-        "speaker_b": "hi-IN-SwaraNeural"
+        "speaker_b": "hi-IN-MadhurNeural"
       },
       "weekly_topics": [
-        "1983 Mein Ek Russian Officer Ke Paas 2 Minute The: Nuclear War Shuru Kare Ya Order Tode?",
-        "Samundar Mein Doobti Boat — 10 Log, Sirf 1 Lifejacket: Tum Kya Choose Karoge?",
-        "Ek Doctor, 5 Marne Wale Patients Aur 1 Healthy Insaan — Trolley Paradox Ka Asli Twist",
-        "Lift 25th Floor Pe Atak Gayi Aur Oxygen 10 Minute Ki Hai — Pehla Step Kya Hoga?",
-        "Tumhe ₹5 Crore Milenge Par Ek Anjaan Shehar Ki Bijli 1 Din Band Hogi — YES ya NO?",
-        "Plane Engine Fail Ho Gaya, Sirf 2 Parachute Hain Aur 3 Log — Real Survival Decision",
-        "Titanic Ke Captain Ke Paas 37 Seconds The — Left Turn Ya Seedha Takkar?"
+        "अपनी Life छोटी क्यों लगती है? पड़ोसी और सोशल मीडिया की तुलना",
+        "Privacy का मतलब बदतमीज़ी नहीं होता — इंडियन घरों का अनकहा सच",
+        "समाज खाना खाएगा और फिर घर चला जाएगा — 'लोग क्या कहेंगे' का जाल",
+        "तुम्हारी सलाह नहीं, साथ चाहिए — जब इंसान टूट रहा होता है",
+        "पापा का चुपचाप प्यार: जो कभी गले नहीं लगाते, पर सब कुछ दे देते हैं",
+        "पसंद से शादी = गुनाह? इंडियन समाज और मिडिल क्लास का दोहरा चेहरा",
+        "माँ की थकान कोई क्यों नहीं देखता? घर की सबसे शांत योद्धा",
+        "बड़ा बेटा / बड़ी बेटी होने का अनकहा बोझ — हर कोई तुमसे उम्मीद रखता है",
+        "घर छोड़ने के बाद पता चलता है कि माँ के हाथ की रोटी की कीमत क्या थी",
+        "रिश्तेदार सिर्फ रिजल्ट वाले दिन क्यों याद करते हैं?"
       ],
       "competitor_yt_channels": [],
       "custom_topic_queue": [],
@@ -223,8 +224,8 @@
       },
       "publish_slot_ist": "22:45 IST",
       "short_name": "AAGE KYA HOGA",
-      "accent_hex": "#EF4444",
-      "bgm_mood": "dark_thriller",
+      "accent_hex": "#F59E0B",
+      "bgm_mood": "nostalgia_family",
       "youtube_synthetic_media": false,
       "gemini_voice": "Orus",
       "banned_cliches": [
@@ -234,18 +235,15 @@
         "cheap horror jumpscare"
       ],
       "preferred_formats": [
-        "story_walk_in",
-        "story_aisle_guide",
-        "story_spotlight_scan",
-        "story_receipt_print",
-        "story_meter_pop",
-        "story_measure_arrow",
-        "story_calendar_flip",
-        "story_payoff_walk"
+        "tv_steps",
+        "tv_vs_card",
+        "tv_meter",
+        "tv_receipt"
       ],
       "topic_queue": [],
       "cast_style": "animal",
-      "target_duration_sec": "60-85"
+      "target_duration_sec": "70-90",
+      "visual_engine": "storybook_v18"
     },
     {
       "id": "brand_4_paisa",
@@ -260,19 +258,22 @@
       "narrator_mode": "single",
       "ai_label": false,
       "art_style": "High-end modern 2D anime graphic-novel illustration, clean sharp lineart, rich teal and warm golden amber cinematic lighting, crisp editorial depth",
-      "niche": "Hidden Consumer Traps, Wealth Psychology, Indian Middle-Class Money Math & Smart Business Breakdowns. Zero fake get-rich-quick crypto/trading tips.",
+      "niche": "Indian Money Psychology, Middle-Class EMI/Show-Off Traps, Wealth Mindset & Smart Financial Behavior in crisp 30fps glowing stickman motion style.",
       "voices": {
         "speaker_a": "hi-IN-MadhurNeural",
-        "speaker_b": "hi-IN-SwaraNeural"
+        "speaker_b": "hi-IN-MadhurNeural"
       },
       "weekly_topics": [
-        "Supermarket Ka Wo Secret Trap Jahan Tum 1 Cheez Lene Jaate Ho Aur ₹3,200 Kharch Karke Aate Ho",
-        "No-Cost EMI Mein Bank Tumse Chhupke Se Kaise Kamata Hai? Asli Math Dekho",
-        "₹150 Ki Movie Popcorn ₹600 Mein Kaise Bikti Hai? Decoy Pricing Psychology",
-        "₹5,000/Month SIP vs ₹5,000 EMI — 10 Saal Baad ₹18 Lakh Ka Shocking Difference",
-        "Credit Card Minimum Due Ka Wo Jaal Jo ₹50,000 Ko ₹2 Lakh Bana Deta Hai",
-        "Luxury Brands Kabhi Sale Kyun Nahi Lagate? Unka Hidden Profit Formula",
-        "Restaurant Menu Design Ka Wo Secret Jo Tumse Hamesha Mehngi Dish Order Karwata Hai"
+        "Middle Class हमेशा EMI के जाल में क्यों फंसता है? (Money Psychology)",
+        "Show-Off Poverty Trap: अमीर दिखने के चक्कर में गरीब रह जाने का सच",
+        "दोस्त या रिश्तेदार को उधार देने का Psychological Trap — रिश्ता और पैसा दोनों जाते हैं",
+        "Salary आते ही महीने की 10 तारीख तक गायब क्यों हो जाती है?",
+        "No-Cost EMI का असली गणित — बैंक तुम्हारे दिमाग से कैसे खेलता है",
+        "Sunk Cost Fallacy: घटिया शेयर या गलत खर्च को लोग छोड़ क्यों नहीं पाते",
+        "Lifestyle Inflation: सैलरी बढ़ने के बाद भी सेविंग जीरो क्यों रहती है",
+        "Credit Card Psychology: कैश देने में दर्द होता है, कार्ड स्वाइप में नहीं!",
+        "सस्ता सामान खरीदना असल में सबसे महंगा क्यों पड़ता है? (Boots Theory)",
+        "अमीर लोग समय खरीदते हैं, मिडिल क्लास समय बेचकर पैसे बचाता है"
       ],
       "competitor_yt_channels": [],
       "custom_topic_queue": [],
@@ -287,8 +288,8 @@
       },
       "publish_slot_ist": "09:00 IST",
       "short_name": "PAISA & DIMAG",
-      "accent_hex": "#FFD43B",
-      "bgm_mood": "investigative",
+      "accent_hex": "#22C55E",
+      "bgm_mood": "dark_psychology",
       "youtube_synthetic_media": false,
       "gemini_voice": "Charon",
       "banned_cliches": [
@@ -297,18 +298,15 @@
         "generic FD lecture"
       ],
       "preferred_formats": [
-        "story_walk_in",
-        "story_aisle_guide",
-        "story_spotlight_scan",
-        "story_receipt_print",
-        "story_meter_pop",
-        "story_measure_arrow",
-        "story_calendar_flip",
-        "story_payoff_walk"
+        "tv_steps",
+        "tv_vs_card",
+        "tv_meter",
+        "tv_receipt"
       ],
       "topic_queue": [],
       "cast_style": "animal",
-      "target_duration_sec": "60-85"
+      "target_duration_sec": "55-75",
+      "visual_engine": "stickman_v18"
     },
     {
       "id": "brand_5_cinedecode",
@@ -322,20 +320,23 @@
       "content_mode": "standalone_documentary",
       "narrator_mode": "single",
       "ai_label": false,
-      "art_style": "Vintage editorial film-noir 2D graphic-novel documentary style, burnt copper amber glow and deep espresso shadows, rich cinematic framing",
-      "niche": "Iconic Rise & Fall Decoded (Famous Companies, Billionaires, Empires, Legendary Mistakes) + Unbelievable Behind-The-Scenes Cinema Breakdowns.",
+      "art_style": "Warm 2D Indian illustrated storybook style, cozy study lamp, hostel room, 2000s Indian childhood nostalgia, crisp ink lineart and soft warm palette",
+      "niche": "Student Mindset, Bachpan Nostalgia, Comfort Zone, Nazar Psychology & Real Self-Growth (@wisereveryday_ & @zaragaurkaroo style).",
       "voices": {
-        "speaker_a": "hi-IN-SwaraNeural",
-        "speaker_b": "hi-IN-SwaraNeural"
+        "speaker_a": "hi-IN-MadhurNeural",
+        "speaker_b": "hi-IN-MadhurNeural"
       },
       "weekly_topics": [
-        "Chhatrapati Shivaji Maharaj Ke Vijaydurg Fort Ki 122 Meter Underwater Deewar Jo British Ships Ko Dooba Deti Thi",
-        "Nokia Ne Ek Galat Decision Se ₹10 Lakh Crore Ka Empire Kaise Khoya? Step-by-Step Breakdown",
-        "Byju's Ka ₹1.8 Lakh Crore Se Zero Tak Ka Asli Inside Story & Math",
-        "Christopher Nolan Ne CGI Ke Bina Real Boeing 747 Plane Kaise Crash Kiya?",
-        "Kodak Ne Digital Camera Khud Banaya... Phir Khud Hi Chhupa Ke Barbad Ho Gaya",
-        "Konark Sun Temple Mein 52 Ton Ka Chumbak Hawa Mein Murti Kaise Tairata Tha? Engineering Mystery",
-        "Blockbuster Ne Netflix Ko $50 Million Mein Kharidne Se Mana Kyun Kiya?"
+        "रट्टू तोता मत बनो: सिर्फ नंबर लाने से असली समझदारी क्यों नहीं आती",
+        "Comfort Zone तुम्हें धीरे-धीरे मार डालेगा — बिना पता चले",
+        "इतना समझदार क्यों बनना पड़ा? वक्त से पहले बड़े होने वाले बच्चों की कहानी",
+        "Nazar Is Real: अपने प्लान्स सबको बताने से पहले ही फेल क्यों हो जाते हैं",
+        "Phone और Reels ने हमारे दिमाग का Focus कैसे तोड़ दिया? (Dopamine Trap)",
+        "1998-2010 का बचपन: जब टीवी, साइकिल और गर्मी की छुट्टियां ही जन्नत थीं",
+        "धार्मिक या असली ढोंगी? दिखावे की भक्ति और असली इंसानियत में फर्क",
+        "रात 2 बजे Motivation और सुबह 8 बजे आलस — दिमाग हमें धोखा कैसे देता है",
+        "होस्टल का वो एक कमरा जो लड़के को मर्द बना देता है",
+        "असफलता का डर हमें शुरू करने से पहले ही कैसे हरा देता है"
       ],
       "competitor_yt_channels": [],
       "custom_topic_queue": [],
@@ -350,8 +351,8 @@
       },
       "publish_slot_ist": "18:00 IST",
       "short_name": "CINEDECODE 2D",
-      "accent_hex": "#FB923C",
-      "bgm_mood": "epic_doc",
+      "accent_hex": "#FACC15",
+      "bgm_mood": "stoic_piano",
       "youtube_synthetic_media": false,
       "gemini_voice": "Puck",
       "banned_cliches": [
@@ -359,18 +360,15 @@
         "plain movie rating review"
       ],
       "preferred_formats": [
-        "story_walk_in",
-        "story_aisle_guide",
-        "story_spotlight_scan",
-        "story_receipt_print",
-        "story_meter_pop",
-        "story_measure_arrow",
-        "story_calendar_flip",
-        "story_payoff_walk"
+        "tv_steps",
+        "tv_vs_card",
+        "tv_meter",
+        "tv_receipt"
       ],
       "topic_queue": [],
       "cast_style": "human",
-      "target_duration_sec": "60-85"
+      "target_duration_sec": "70-90",
+      "visual_engine": "storybook_v18"
     },
     {
       "id": "brand_6_world_en",
@@ -385,19 +383,22 @@
       "narrator_mode": "single",
       "ai_label": false,
       "art_style": "Clean crisp 2D isometric and technical cutaway graphic-novel illustration, blueprint cobalt blue and warm white studio lighting with emerald accents, sharp architectural lineart",
-      "niche": "Step-by-Step Real-World Mega-Engineering, Hidden Everyday Mechanisms & How Massive Systems Actually Work Under The Hood (English).",
+      "niche": "Global Human Psychology, Stoic Mental Models, Social Intelligence & Dark Psychology Defense (High-RPM English) in 30fps glowing neon stickman motion style.",
       "voices": {
         "speaker_a": "en-US-AndrewNeural",
-        "speaker_b": "en-US-AvaNeural"
+        "speaker_b": "en-US-AndrewNeural"
       },
       "weekly_topics": [
-        "How Underwater Internet Cables Survive Shark Bites and 8,000m Ocean Pressure",
-        "Why Airplane Windows Have That Tiny Hole (And What Happens Without It)",
-        "How Burj Khalifa's Foundation Doesn't Sink Into Desert Sand",
-        "How Noise-Cancelling Headphones Erase Sound Using Opposite Sound Waves",
-        "How A Tiny GPS Satellite 20,000 km Away Knows Which Lane Your Car Is In",
-        "How Bridges Expand In Summer Without Cracking In Half",
-        "How Submarine Nuclear Reactors Make Breathable Oxygen From Seawater"
+        "How to Spot a Fake Friend Instantly (The Secret Leak Psychology Test)",
+        "The 3-Second Silence Rule That Wins Almost Any Argument",
+        "The Boiling Frog Effect: How Slow Bad Habits Quietly Ruin Your Life",
+        "The Spotlight Effect: Why Nobody Is Judging You As Much As You Think",
+        "Marcus Aurelius's 2,000-Year-Old Trick to Kill Anger in 10 Seconds",
+        "The Door-in-the-Face Technique: How Smart Negotiators Get a YES",
+        "Why Smart People Stay Quiet in Loud Rooms (Strategic Silence)",
+        "The Halo Effect: How the First 7 Seconds Decide Your Respect",
+        "How to Stop Overthinking in 60 Seconds Using One Mental Switch",
+        "The Ben Franklin Effect: Make Someone Like You By Asking a Favor"
       ],
       "competitor_yt_channels": [],
       "custom_topic_queue": [],
@@ -412,8 +413,8 @@
       },
       "publish_slot_ist": "21:15 IST",
       "short_name": "WORLD WORKS",
-      "accent_hex": "#60A5FA",
-      "bgm_mood": "tech_pulse",
+      "accent_hex": "#FACC15",
+      "bgm_mood": "dark_psychology",
       "youtube_synthetic_media": false,
       "gemini_voice": "Zephyr",
       "banned_cliches": [
@@ -421,18 +422,15 @@
         "vague trivia without mechanism"
       ],
       "preferred_formats": [
-        "story_walk_in",
-        "story_aisle_guide",
-        "story_spotlight_scan",
-        "story_receipt_print",
-        "story_meter_pop",
-        "story_measure_arrow",
-        "story_calendar_flip",
-        "story_payoff_walk"
+        "tv_steps",
+        "tv_vs_card",
+        "tv_meter",
+        "tv_receipt"
       ],
       "topic_queue": [],
       "cast_style": "human",
-      "target_duration_sec": "60-85"
+      "target_duration_sec": "55-75",
+      "visual_engine": "stickman_v18"
     }
   ]
 }
