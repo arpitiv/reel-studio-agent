@@ -591,6 +591,60 @@
         "likes": null,
         "comments": null
       }
+    },
+    {
+      "timestamp": "2026-12-16T09:20:31.566048+00:00",
+      "brand_id": "brand_2_whatif",
+      "blueprint_id": "original",
+      "title": "What If Internet Shut Down For 7 Days",
+      "hook": "Agar kal subah internet poori tarah band ho jaye, toh duniya kitne ghante tik pa",
+      "caption": "What happens when every server goes dark overnight? Discover the terrifying math behind our digital dependency. #TechWhatIf #GlobalShutdown #InternetOutage #FutureTech",
+      "tags": [
+        "internet shutdown",
+        "what if",
+        "global crisis",
+        "tech dependency",
+        "future scenario"
+      ],
+      "topic": "The catastrophic cascading economic and physical collapse when global internet stops for one week.",
+      "summary": "Exploring the extreme economic and psychological fallout if the global internet vanished for seven days.",
+      "template": "mohalla_paradox",
+      "recovery_mode": false,
+      "duration": 38.69,
+      "beats_count": 8,
+      "quality_score": 8,
+      "visual_score": 10,
+      "visual_fixes": 0,
+      "aira_verdict": "High retention shock value combined with precise macroeconomic mechanics makes this an instant viral hit.",
+      "image_providers": [
+        "cutout_puppet_2d_v11",
+        "hf_studio_vault"
+      ],
+      "tts_engine": "gemini_1call",
+      "publish": {
+        "vault": {
+          "status": "ok",
+          "asset_id": 889651022,
+          "blob_sha": "",
+          "filename": "brand_2_whatif_20261216_0918_What_If_Internet_Shut_Down_For_7_Day.mp4",
+          "asset_api_url": "https://api.github.com/repos/arpitiv/reel-studio-agent/releases/assets/889651022",
+          "download_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/reels-vault/brand_2_whatif_20261216_0918_What_If_Internet_Shut_Down_For_7_Day.mp4",
+          "size_bytes": 29407770
+        },
+        "drive": {
+          "status": "skipped",
+          "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy."
+        },
+        "youtube": {
+          "status": "ok",
+          "video_id": "TQZlbGCd8C4"
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
     }
   ]
 }
