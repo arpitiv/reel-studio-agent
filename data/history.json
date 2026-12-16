@@ -857,6 +857,166 @@
         "likes": null,
         "comments": null
       }
+    },
+    {
+      "timestamp": "2026-12-16T15:18:59.785167+00:00",
+      "brand_id": "brand_3_thriller",
+      "blueprint_id": "original",
+      "title": "Toll Booth Time Bomb Trap",
+      "hook": "Toll par rukte hi officer ne 500 rupaye ka fine laga diya!",
+      "caption": "Did you know you can cross the toll for FREE? 🚗💨 Learn the 10-second rule that saves you money and stress. #TollBooth #LegalLoophole #SmartCitizen #IndiaRoads",
+      "tags": [
+        "toll booth",
+        "10 second rule",
+        "legal loophole",
+        "india roads",
+        "smart citizen"
+      ],
+      "topic": "A street-smart citizen vs a strict toll officer reveals the hidden legal loophole of the 10-second rule.",
+      "summary": "A tense confrontation at a toll booth reveals a hidden legal loophole. The citizen uses the 10-second rule to avoid an unfair penalty.",
+      "template": "unturned_suspense",
+      "recovery_mode": false,
+      "duration": 13.1,
+      "beats_count": 4,
+      "quality_score": 4,
+      "visual_score": 9.6,
+      "visual_fixes": 0,
+      "aira_verdict": "This script wins retention by turning a mundane traffic stop into a high-stakes legal battle with a satisfying, shareable loophole reveal.",
+      "image_providers": [
+        "cloudflare_flux"
+      ],
+      "tts_engine": "gemini_1call",
+      "publish": {
+        "vault": {
+          "status": "ok",
+          "asset_id": 891064518,
+          "blob_sha": "cf1ea9dcb64818857ddf217df91e7f2a9136a2d1",
+          "filename": "brand_3_thriller_20261216_1517_Toll_Booth_Time_Bomb_Trap.mp4",
+          "asset_api_url": "https://api.github.com/repos/arpitiv/reel-studio-agent/releases/assets/891064518",
+          "download_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/reels-vault/brand_3_thriller_20261216_1517_Toll_Booth_Time_Bomb_Trap.mp4",
+          "size_bytes": 3820730
+        },
+        "drive": {
+          "status": "skipped",
+          "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy."
+        },
+        "youtube": {
+          "status": "error",
+          "error": "name 'contains_synthetic_media' is not defined"
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
+    },
+    {
+      "timestamp": "2026-12-16T16:39:08.141178+00:00",
+      "brand_id": "brand_6_world_en",
+      "blueprint_id": "original",
+      "title": "Why Airplane Windows Have Tiny Holes",
+      "hook": "Most people think that tiny hole in airplane windows provides oxygen to breathe.",
+      "caption": "Why do airplane windows have that mysterious tiny hole? Here is the real aerospace engineering behind it. #aviation #engineering #howitworks #sciencefacts",
+      "tags": [
+        "airplane windows",
+        "aviation engineering",
+        "cabin pressure",
+        "how things work",
+        "aerospace"
+      ],
+      "topic": "The real mechanical reason passenger aircraft windows feature a microscopic bleed hole",
+      "summary": "Most passengers believe the tiny hole in airplane windows allows outside air inside or vents condensation. In reality, it forms a fail-safe dual-pane pressure valve that prevents explosive mid-air cabin decompression.",
+      "template": "zack_rapid",
+      "recovery_mode": false,
+      "duration": 44.34,
+      "beats_count": 8,
+      "quality_score": 7,
+      "visual_score": 9.6,
+      "visual_fixes": 0,
+      "aira_verdict": "Clear debunk of a universal passenger mystery paired with high-stakes aerospace physics ensures maximum completion rate.",
+      "image_providers": [
+        "cloudflare_flux"
+      ],
+      "tts_engine": "gemini_1call",
+      "publish": {
+        "vault": {
+          "status": "ok",
+          "asset_id": 891410514,
+          "blob_sha": "5c16bfab119a9b7f099319bbaa6e1444bed8b098",
+          "filename": "brand_6_world_en_20261216_1636_Why_Airplane_Windows_Have_Tiny_Holes.mp4",
+          "asset_api_url": "https://api.github.com/repos/arpitiv/reel-studio-agent/releases/assets/891410514",
+          "download_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/reels-vault/brand_6_world_en_20261216_1636_Why_Airplane_Windows_Have_Tiny_Holes.mp4",
+          "size_bytes": 11853665
+        },
+        "drive": {
+          "status": "skipped",
+          "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy."
+        },
+        "youtube": {
+          "status": "error",
+          "error": "name 'contains_synthetic_media' is not defined"
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
+    },
+    {
+      "timestamp": "2026-12-16T17:46:15.548892+00:00",
+      "brand_id": "brand_3_thriller",
+      "blueprint_id": "original",
+      "title": "Raat 2 Baje Lift 5 Floor Gir Gayi",
+      "hook": "Raat ke do baje ikkisਵੀn manzil se lift achanak neeche girne lagi!",
+      "caption": "Lift free-fall survival guide: What should you do when cables snap at midnight? Comment your strategy! #ElevatorSafety #SurvivalTips #PhysicsLogic #UrbanSurvival",
+      "tags": [
+        "elevator survival",
+        "physics logic",
+        "urban myth",
+        "emergency response",
+        "safety protocol"
+      ],
+      "topic": "Real-world physical survival mechanics when a high-rise elevator free-falls unexpectedly at midnight.",
+      "summary": "A midnight elevator drop tests survival reflexes as physics determines whether staying upright or lying flat saves a life.",
+      "template": "unturned_suspense",
+      "recovery_mode": false,
+      "duration": 37.28,
+      "beats_count": 8,
+      "quality_score": 6,
+      "visual_score": 9.6,
+      "visual_fixes": 0,
+      "aira_verdict": "A tight high-stakes survival dilemma with concrete physics rules keeps retention pinned from second one.",
+      "image_providers": [
+        "illustrated_fallback_world",
+        "pollinations"
+      ],
+      "tts_engine": "gemini_1call",
+      "publish": {
+        "vault": {
+          "status": "ok",
+          "asset_id": 891680887,
+          "blob_sha": "58714bd8b7b1fd028310f20a28cb21bd8e7c055b",
+          "filename": "brand_3_thriller_20261216_1743_Raat_2_Baje_Lift_5_Floor_Gir_Gayi.mp4",
+          "asset_api_url": "https://api.github.com/repos/arpitiv/reel-studio-agent/releases/assets/891680887",
+          "download_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/reels-vault/brand_3_thriller_20261216_1743_Raat_2_Baje_Lift_5_Floor_Gir_Gayi.mp4",
+          "size_bytes": 4426017
+        },
+        "drive": {
+          "status": "skipped",
+          "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy."
+        },
+        "youtube": {
+          "status": "error",
+          "error": "name 'contains_synthetic_media' is not defined"
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
     }
   ]
 }

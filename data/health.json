@@ -1,55 +1,53 @@
 {
-  "last_check": "2026-12-15T15:58:20.383593+00:00",
+  "last_check": "2026-12-16T15:12:12.126132+00:00",
   "overall_status": "ALERT",
   "auto_retried_date": "2026-12-15",
-  "auto_retried_brands": [
-    "brand_5_cinedecode",
-    "brand_6_world_en"
-  ],
+  "auto_retried_brands": [],
   "alerts": [
-    "[CineDecode 2D (Movies & Series)] Render failed: All LLM providers failed: gemini-2.0-flash-lite HTTP 404 | CF-Fallback: 429 Client Error: Too Many Requests for url: https://api.cloudflare.com/client/v4/accounts/5557e022d8ae7aa756ab93337c523",
-    "[How The World Works EN] Render failed: All LLM providers failed: gemini-2.5-flash HTTP 404 | CF-Fallback: 429 Client Error: Too Many Requests for url: https://api.cloudflare.com/client/v4/accounts/5557e022d8ae7aa756ab93337c523",
-    "[ORION SYSTEMS ENGINEER] Rotated image provider order -> huggingface first.",
-    "[ORION AUTO-RETRY] Dispatched 1 clean recovery run for brand_5_cinedecode.",
-    "[ORION SYSTEMS ENGINEER] Rotated image provider order -> pollinations first.",
-    "[ORION AUTO-RETRY] Dispatched 1 clean recovery run for brand_6_world_en."
+    "[CineDecode 2D] Publish error on: youtube"
   ],
   "brand_status": {
     "brand_1_suspense": {
-      "status": "PENDING_FIRST_RUN"
+      "status": "HEALTHY",
+      "last_run_hours_ago": 1.5,
+      "last_title": "Sunk Cost Ka 50000 Trap",
+      "recovery_mode": false,
+      "publish_errors": []
     },
     "brand_2_whatif": {
       "status": "HEALTHY",
-      "last_run_hours_ago": 5.7,
-      "last_title": "India Ka Sabse Bada Dosa",
+      "last_run_hours_ago": 3.0,
+      "last_title": "Prithvi 1 Second Ghoomna Band Kar De?",
       "recovery_mode": false,
       "publish_errors": []
     },
     "brand_3_thriller": {
       "status": "HEALTHY",
-      "last_run_hours_ago": 5.3,
-      "last_title": "Midnight Tunnel Mystery",
+      "last_run_hours_ago": 20.3,
+      "last_title": "Forest Watchtower 11: 3 Rules Hidden in Radio Log",
       "recovery_mode": false,
       "publish_errors": []
     },
     "brand_4_paisa": {
       "status": "HEALTHY",
-      "last_run_hours_ago": 9.5,
-      "last_title": "Fake UPI Refund Scam",
+      "last_run_hours_ago": 10.7,
+      "last_title": "No-Cost EMI Ka Asli Sach",
       "recovery_mode": false,
       "publish_errors": []
     },
     "brand_5_cinedecode": {
-      "status": "ERROR",
-      "last_run_hours_ago": 1.7,
-      "last_title": "FAILED_RUN",
+      "status": "PARTIAL_ERROR",
+      "last_run_hours_ago": 1.6,
+      "last_title": "₹500 Toll Trick: Zero Fee for Smart Drivers",
       "recovery_mode": false,
-      "publish_errors": []
+      "publish_errors": [
+        "youtube"
+      ]
     },
     "brand_6_world_en": {
-      "status": "ERROR",
-      "last_run_hours_ago": 0.1,
-      "last_title": "FAILED_RUN",
+      "status": "HEALTHY",
+      "last_run_hours_ago": 22.0,
+      "last_title": "Why Dam Walls Are Curved",
       "recovery_mode": false,
       "publish_errors": []
     }
