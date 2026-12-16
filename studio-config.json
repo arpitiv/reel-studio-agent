@@ -1,5 +1,5 @@
 {
-  "version": "14.0",
+  "version": "14.1",
   "team": {
     "founder_name": "Arpit",
     "aira": {
@@ -58,29 +58,27 @@
       "name": "Kahaani & Books IN",
       "enabled": true,
       "render_engine": "cinema_v14",
-      "motion_style": "college_romance",
+      "motion_style": "psychology_editorial",
       "language": "hinglish",
       "target_region": "IN",
-      "template": "unturned_suspense",
-      "content_mode": "serialized_drama",
-      "narrator_mode": "duo",
-      "ai_label": true,
-      "art_style": "Cinematic 35mm realistic Indian film still, warm golden-hour campus sunlight, shallow depth of field, Kodak Portra 400 color palette, soft natural skin tones, lively university atmosphere, candid emotional framing",
-      "niche": "Original Indian College Rom-Com Serialized Fiction: Witty Canteen Banter, Academic Pressure, Slow-Burn Campus Romance & Heartfelt Relationship Milestones",
-      "character_bible": "Kabir (21-year-old charming North Indian engineering student, messy dark wavy hair, warm expressive brown eyes, light stubble, wearing a casual rolled-sleeve olive cotton shirt over a white tee and worn denim jeans, leather strap watch) and Meera (20-year-old witty South Indian a",
-      "book_theme": "Chetan Bhagat / Indian college rom-com vibe — Kabir & Meera cute flirting, witty canteen banter, exam tension & serialized love story episodes",
+      "template": "psychology_mental_model",
+      "content_mode": "standalone_explainer",
+      "narrator_mode": "single",
+      "ai_label": false,
+      "art_style": "Warm Studio-Ghibli inspired 2D illustrated graphic-novel style, deep indigo shadows and warm amber gold rim lighting, sharp expressive lineart, atmospheric storybook depth",
+      "niche": "High-IQ Psychology, Mental Models, Strategic Intelligence & Mind-Bending Moral Frameworks (Chanakya Neeti, Marcus Aurelius, Daniel Kahneman, Sun Tzu, Dark Psychology, Naval). ZERO generic motivational clichés.",
       "voices": {
         "speaker_a": "hi-IN-MadhurNeural",
         "speaker_b": "hi-IN-SwaraNeural"
       },
       "weekly_topics": [
-        "Episode 1: The Canteen Chai Collision & First Witty Argument Over Last Samosa",
-        "Episode 2: Late-Night Library Study Pact Before Mid-Semester Exams",
-        "Episode 3: Rainy Campus Walk Under One Broken Umbrella & Unspoken Tension",
-        "Episode 4: Cultural Fest Rehearsal Jealousy & Honest Rooftop Confession",
-        "Episode 5: Final Exam Panic Attack, Handwritten Notes & Quiet Support",
-        "Episode 6: Summer Internship Farewell at the Railway Station Platform",
-        "Episode 7: Long-Distance Video Call Misunderstanding & Surprise Reunion"
+        "Chanakya Ka 3-Second Silence Rule Jo Kisi Ko Bhi Nervous Kar De",
+        "Dunning-Kruger Trap: Kam Samajhdaar Log Sabse Zyada Confident Kyun Hote Hain?",
+        "Sunk Cost Fallacy: Galat Cheez Chhodna Itna Mushkil Kyun Lagta Hai?",
+        "Daniel Kahneman Ka System 1 vs System 2: Tumhara Dimag Tumse Kaise Jhoot Bolta Hai?",
+        "Marcus Aurelius Ka Anger Control Hack Jo 2000 Saal Baad Bhi Kaam Karta Hai",
+        "The Spotlight Effect: Log Tumhare Baare Mein Utna Nahi Sochte Jitna Tum Darte Ho",
+        "Reverse Psychology Ka Asli Science: Mana Karne Pe Insaan Wahi Kaam Kyun Karta Hai?"
       ],
       "competitor_yt_channels": [],
       "custom_topic_queue": [],
@@ -93,7 +91,6 @@
         "facebook": false,
         "youtube": true
       },
-      "_synced_theme_sig": "Chetan Bhagat / Indian college rom-com vibe — Kabir & Meera cute flirting, witty canteen banter, exam tension & serialized love story episodes||Original Indian College Rom-Com Serialized Fiction: Witty Canteen Banter, Academic Pressure, Slow-Burn Campus Romance & Heartfelt Relationship Milestones",
       "publish_slot_ist": "20:00 IST",
       "short_name": "KAHAANI & BOOKS",
       "accent_hex": "#F59E0B",
@@ -114,7 +111,8 @@
         "evidence_zoom",
         "dilemma_fork"
       ],
-      "topic_queue": []
+      "topic_queue": [],
+      "character_bible": "Sharp expressive Indian narrator & symbolic visual metaphors in warm Studio-Ghibli inspired 2D graphic-novel style — NO college romance, NO Kabir/Meera canteen skits"
     },
     {
       "id": "brand_2_whatif",
@@ -125,13 +123,11 @@
       "language": "hinglish",
       "target_region": "IN",
       "template": "mohalla_paradox",
-      "content_mode": "standalone",
+      "content_mode": "standalone_explainer",
       "narrator_mode": "single",
-      "ai_label": true,
+      "ai_label": false,
       "art_style": "Cinematic sci-fi editorial 2D anime graphic-novel style, electric cyan highlights and deep space navy shadows, crisp clean lineart, dramatic wide-angle scale",
       "niche": "Crucial, Mind-Bending Indian & Global What-Ifs (Economics, Physics, Tech, Society) that force viewers to think 'Maine ye kabhi socha hi nahi!'. Zero childish cartoon what-ifs.",
-      "character_bible": "Energetic young Indian explainer host in mustard-yellow hoodie and glasses reacting to wild What-If scenarios",
-      "book_theme": "",
       "voices": {
         "speaker_a": "hi-IN-MadhurNeural",
         "speaker_b": "hi-IN-SwaraNeural"
@@ -186,13 +182,11 @@
       "language": "hinglish",
       "target_region": "IN",
       "template": "unturned_suspense",
-      "content_mode": "serialized_drama",
+      "content_mode": "standalone_dilemma",
       "narrator_mode": "single",
-      "ai_label": true,
+      "ai_label": false,
       "art_style": "Moody comic-noir 2D graphic-novel thriller style, alert crimson highlights and slate charcoal shadows, rain-slicked reflections, high-contrast dramatic lighting",
       "niche": "Real-Life High-Stakes Survival, Historical & Moral Dilemmas where viewers MUST choose Option A or Option B in comments. Zero fake ghost/haunted stories.",
-      "character_bible": "Alert young Indian forest ranger in khaki uniform navigating mysterious night-shift survival clues",
-      "book_theme": "Interactive Audience-Choice Night-Shift Survival Thriller (Tower 11 / Last Metro / Hostel 404 vibe)",
       "voices": {
         "speaker_a": "hi-IN-MadhurNeural",
         "speaker_b": "hi-IN-SwaraNeural"
@@ -248,13 +242,11 @@
       "language": "hinglish",
       "target_region": "IN",
       "template": "mohalla_paradox",
-      "content_mode": "standalone",
+      "content_mode": "standalone_explainer",
       "narrator_mode": "single",
-      "ai_label": true,
+      "ai_label": false,
       "art_style": "High-end modern 2D anime graphic-novel illustration, clean sharp lineart, rich teal and warm golden amber cinematic lighting, crisp editorial depth",
       "niche": "Hidden Consumer Traps, Wealth Psychology, Indian Middle-Class Money Math & Smart Business Breakdowns. Zero fake get-rich-quick crypto/trading tips.",
-      "character_bible": "Sharp young Indian financial strategist in dark charcoal blazer over emerald tee breaking down smart money secrets",
-      "book_theme": "",
       "voices": {
         "speaker_a": "hi-IN-MadhurNeural",
         "speaker_b": "hi-IN-SwaraNeural"
@@ -309,13 +301,11 @@
       "language": "hinglish",
       "target_region": "IN",
       "template": "zack_rapid",
-      "content_mode": "standalone",
+      "content_mode": "standalone_documentary",
       "narrator_mode": "single",
-      "ai_label": true,
+      "ai_label": false,
       "art_style": "Vintage editorial film-noir 2D graphic-novel documentary style, burnt copper amber glow and deep espresso shadows, rich cinematic framing",
       "niche": "Iconic Rise & Fall Decoded (Famous Companies, Billionaires, Empires, Legendary Mistakes) + Unbelievable Behind-The-Scenes Cinema Breakdowns.",
-      "character_bible": "Charismatic young Indian film critic in dark bomber jacket with studio headphones decoding hidden movie details",
-      "book_theme": "Trending Web-Series & Latest Movie 2D Animated Breakdowns (Auto-Updating via Live Trends)",
       "voices": {
         "speaker_a": "hi-IN-SwaraNeural",
         "speaker_b": "hi-IN-SwaraNeural"
@@ -369,13 +359,11 @@
       "language": "english",
       "target_region": "US",
       "template": "zack_rapid",
-      "content_mode": "standalone",
+      "content_mode": "standalone_engineering",
       "narrator_mode": "single",
-      "ai_label": true,
+      "ai_label": false,
       "art_style": "Clean crisp 2D isometric and technical cutaway graphic-novel illustration, blueprint cobalt blue and warm white studio lighting with emerald accents, sharp architectural lineart",
       "niche": "Step-by-Step Real-World Mega-Engineering, Hidden Everyday Mechanisms & How Massive Systems Actually Work Under The Hood (English).",
-      "character_bible": "Smart science communicator in sleek dark-navy zip jacket explaining complex machines and world systems",
-      "book_theme": "",
       "voices": {
         "speaker_a": "en-US-AndrewNeural",
         "speaker_b": "en-US-AvaNeural"
