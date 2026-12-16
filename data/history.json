@@ -645,6 +645,12 @@
         "likes": null,
         "comments": null
       }
+    },
+    {
+      "timestamp": "2026-12-16T11:39:24.361440+00:00",
+      "brand_id": "brand_1_suspense",
+      "title": "FAILED_RUN",
+      "error": "'duration'"
     }
   ]
 }

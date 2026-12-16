@@ -65,22 +65,22 @@
       "content_mode": "serialized_drama",
       "narrator_mode": "duo",
       "ai_label": true,
-      "art_style": "Warm Studio-Ghibli inspired 2D illustrated graphic-novel style, deep indigo shadows and warm amber gold rim lighting, sharp expressive lineart, atmospheric storybook depth",
-      "niche": "High-IQ Psychology, Mental Models, Strategic Intelligence & Mind-Bending Moral Frameworks (Chanakya Neeti, Marcus Aurelius, Daniel Kahneman, Sun Tzu, Dark Psychology, Naval). ZERO generic motivational clichés.",
-      "character_bible": "Kabir (Indian college guy, navy hoodie) and Meera (Indian college girl, maroon knit sweater) in vibrant Indian university campus settings",
+      "art_style": "Cinematic 35mm realistic Indian film still, warm golden-hour campus sunlight, shallow depth of field, Kodak Portra 400 color palette, soft natural skin tones, lively university atmosphere, candid emotional framing",
+      "niche": "Original Indian College Rom-Com Serialized Fiction: Witty Canteen Banter, Academic Pressure, Slow-Burn Campus Romance & Heartfelt Relationship Milestones",
+      "character_bible": "Kabir (21-year-old charming North Indian engineering student, messy dark wavy hair, warm expressive brown eyes, light stubble, wearing a casual rolled-sleeve olive cotton shirt over a white tee and worn denim jeans, leather strap watch) and Meera (20-year-old witty South Indian a",
       "book_theme": "Chetan Bhagat / Indian college rom-com vibe — Kabir & Meera cute flirting, witty canteen banter, exam tension & serialized love story episodes",
       "voices": {
         "speaker_a": "hi-IN-MadhurNeural",
         "speaker_b": "hi-IN-SwaraNeural"
       },
       "weekly_topics": [
-        "Chanakya Ka 3-Second Silence Rule Jo Kisi Ko Bhi Nervous Kar De",
-        "Dunning-Kruger Trap: Kam Samajhdaar Log Sabse Zyada Confident Kyun Hote Hain?",
-        "Sunk Cost Fallacy: Galat Cheez Chhodna Itna Mushkil Kyun Lagta Hai?",
-        "Daniel Kahneman Ka System 1 vs System 2: Tumhara Dimag Tumse Kaise Jhoot Bolta Hai?",
-        "Marcus Aurelius Ka Anger Control Hack Jo 2000 Saal Baad Bhi Kaam Karta Hai",
-        "The Spotlight Effect: Log Tumhare Baare Mein Utna Nahi Sochte Jitna Tum Darte Ho",
-        "Reverse Psychology Ka Asli Science: Mana Karne Pe Insaan Wahi Kaam Kyun Karta Hai?"
+        "Episode 1: The Canteen Chai Collision & First Witty Argument Over Last Samosa",
+        "Episode 2: Late-Night Library Study Pact Before Mid-Semester Exams",
+        "Episode 3: Rainy Campus Walk Under One Broken Umbrella & Unspoken Tension",
+        "Episode 4: Cultural Fest Rehearsal Jealousy & Honest Rooftop Confession",
+        "Episode 5: Final Exam Panic Attack, Handwritten Notes & Quiet Support",
+        "Episode 6: Summer Internship Farewell at the Railway Station Platform",
+        "Episode 7: Long-Distance Video Call Misunderstanding & Surprise Reunion"
       ],
       "competitor_yt_channels": [],
       "custom_topic_queue": [],
@@ -93,7 +93,7 @@
         "facebook": false,
         "youtube": true
       },
-      "_synced_theme_sig": "Chetan Bhagat style (2 States & Half Girlfriend vibe) — Indian college romance, North-South family clash & emotional full-episode drama||Famous Indian Novel-Inspired Original Full-Episode Romance & Family Drama Series (100% Copyright-Safe Original Cast & Plot)",
+      "_synced_theme_sig": "Chetan Bhagat / Indian college rom-com vibe — Kabir & Meera cute flirting, witty canteen banter, exam tension & serialized love story episodes||Original Indian College Rom-Com Serialized Fiction: Witty Canteen Banter, Academic Pressure, Slow-Burn Campus Romance & Heartfelt Relationship Milestones",
       "publish_slot_ist": "20:00 IST",
       "short_name": "KAHAANI & BOOKS",
       "accent_hex": "#F59E0B",
