@@ -55,7 +55,7 @@
   "brands": [
     {
       "id": "brand_1_suspense",
-      "name": "Kahaani & Books IN",
+      "name": "Asli Sach Stories",
       "enabled": true,
       "render_engine": "cinema_v15",
       "motion_style": "psychology_editorial",
@@ -120,7 +120,7 @@
     },
     {
       "id": "brand_2_whatif",
-      "name": "Kya Hota Agar IN",
+      "name": "Dimag Ki Chaal",
       "enabled": true,
       "render_engine": "cinema_v15",
       "motion_style": "what_if_host",
@@ -183,7 +183,7 @@
     },
     {
       "id": "brand_3_thriller",
-      "name": "Aage Kya Hoga IN",
+      "name": "Ghar Aur Samaaj",
       "enabled": true,
       "render_engine": "cinema_v15",
       "motion_style": "interactive_thriller",
@@ -310,7 +310,7 @@
     },
     {
       "id": "brand_5_cinedecode",
-      "name": "CineDecode 2D",
+      "name": "Soch Badlo Youth",
       "enabled": true,
       "render_engine": "cinema_v15",
       "motion_style": "cinema_decode",
@@ -372,7 +372,7 @@
     },
     {
       "id": "brand_6_world_en",
-      "name": "How The World Works EN",
+      "name": "The Quiet Mind",
       "enabled": true,
       "render_engine": "cinema_v15",
       "motion_style": "engineering_cutaway",

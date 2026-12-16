@@ -649,7 +649,7 @@ nav.bottom-nav, .bottom-nav {
     </svg>
     <div style="min-width:0">
       <div class="brand-title">AIRA Studio</div>
-      <span class="brand-sub">Autonomous OS · v19.0</span>
+      <span class="brand-sub">Autonomous OS · v19.1</span>
     </div>
   </div>
   <div class="header-actions">
@@ -1542,8 +1542,9 @@ async function fetchPipelineRuns() {
 
     if (active) {
       bar.classList.add('running');
-      sum.textContent = `RENDERING LIVE: ${active.name} (#${active.run_number})`;
-      S.pollTimer = setTimeout(fetchPipelineRuns, 12000);
+      sum.textContent = `RENDERING: ${active.name} (#${active.run_number})`;
+      renderPipelineStepper(active);
+      S.pollTimer = setTimeout(fetchPipelineRuns, 10000);
     } else {
       bar.classList.remove('running');
       const latest = runs[0];
@@ -1997,7 +1998,7 @@ function renderLibrary() {
         ${drive.status === 'ok' ? '<span class="pill info">Drive</span>' : ''}
         ${pub.instagram?.status === 'ok' ? '<span class="pill ok">IG</span>' : ''}
         ${pub.facebook?.status === 'ok' ? '<span class="pill ok">FB</span>' : ''}
-        ${pub.youtube?.status === 'ok' ? '<span class="pill ok">YT</span>' : ''}
+        ${pub.youtube?.status === 'ok' ? '<span class="pill ok">YT Live</span>' : (pub.youtube?.error || pub.youtube?.reason ? `<span class="pill err" title="${esc(pub.youtube.error || pub.youtube.reason)}">YT Err: ${esc(String(pub.youtube.error || pub.youtube.reason).slice(0, 38))}</span>` : '')}
       </div>
       <div class="row">
         ${vault.asset_api_url ? `<button class="pri sm" onclick="playVaultVideo('${safeIdx}')">Play</button>` : ''}
@@ -3329,7 +3330,9 @@ function _getBrandExactStats() {
     const verifiedReels = bReels.filter((r) => (r.publish?.youtube?.status === 'ok') || (r.publish?.vault?.status === 'ok'));
     const count = verifiedReels.length;
     const ytLiveCount = bReels.filter((r) => r.publish?.youtube?.status === 'ok').length;
-    const todayDone = verifiedReels.some((r) => String(r.timestamp || '').slice(0, 10) === todayStr);
+    const todayYt = bReels.some((r) => r.publish?.youtube?.status === 'ok' && String(r.timestamp || '').slice(0, 10) === todayStr);
+    const todayVault = verifiedReels.some((r) => String(r.timestamp || '').slice(0, 10) === todayStr);
+    const todayDone = todayYt;
     const ytViews = Math.max(Number(ch.views || 0), Number(ins.yt_views || 0));
     const igfbViews = Number(ins.ig_views || 0) + Number(ins.fb_views || 0);
     const views = Math.max(ytViews + igfbViews, Number(ins.total_views || 0));
@@ -3339,7 +3342,7 @@ function _getBrandExactStats() {
     sumViews += views;
     sumSubs += subs;
     if (todayDone) uploadedTodayCount++;
-    return { brand: b, count, ytLiveCount, todayDone, views, ytViews, igfbViews, subs };
+    return { brand: b, count, ytLiveCount, todayDone, todayVault, views, ytViews, igfbViews, subs };
   });
   return { perBrand, sumReels, sumViews, sumSubs, uploadedTodayCount, todayStr, validIds };
 }
@@ -3426,8 +3429,8 @@ function renderStatsCharts(st) {
   if (mxEl) {
     mxEl.innerHTML = st.perBrand.map((x) => {
       const badge = x.todayDone
-        ? `<span class="pill ok" style="font-size:9.5px;padding:2px 6px">Uploaded</span>`
-        : `<span class="pill" style="font-size:9.5px;padding:2px 6px">Pending</span>`;
+        ? `<span class="pill ok" style="font-size:9.5px;padding:2px 6px">YT Live</span>`
+        : (x.todayVault ? `<span class="pill warn" style="font-size:9.5px;padding:2px 6px">Vault Only</span>` : `<span class="pill" style="font-size:9.5px;padding:2px 6px">Pending</span>`);
       return `<div class="v19-mx-item">
         <div class="v19-mx-name">${esc(x.brand.name)}</div>
         <div class="v19-mx-sub"><span>${x.count} reels · ${x.ytLiveCount} YT</span>${badge}</div>
@@ -3452,8 +3455,8 @@ function renderBrands() {
     const p = b.platforms || {};
     const nextTopic = (b.custom_topic_queue && b.custom_topic_queue[0]) || (mbTop1 && mbTop1.topic ? `[4 AM Scout] ${mbTop1.topic}` : '') || (b.weekly_topics && b.weekly_topics[0]) || 'Auto topic';
     const todayPill = x.todayDone
-      ? `<span class="pill ok" style="font-size:10px;padding:2px 7px">Uploaded Today</span>`
-      : `<span class="pill" style="font-size:10px;padding:2px 7px">Pending Today</span>`;
+      ? `<span class="pill ok" style="font-size:10px;padding:2px 7px">YT Live Today</span>`
+      : (x.todayVault ? `<span class="pill warn" style="font-size:10px;padding:2px 7px">Vault Only</span>` : `<span class="pill" style="font-size:10px;padding:2px 7px">Pending Today</span>`);
     const engLbl = (b.visual_engine || 'storybook_v18') === 'stickman_v18' ? '⚡ Dark-Glow' : '📖 Storybook 1:1';
 
     return `<details class="ch-drawer ${b.enabled ? '' : 'paused'}">
