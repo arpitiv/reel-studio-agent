@@ -910,6 +910,59 @@
         "likes": null,
         "comments": null
       }
+    },
+    {
+      "timestamp": "2026-12-16T16:39:08.141178+00:00",
+      "brand_id": "brand_6_world_en",
+      "blueprint_id": "original",
+      "title": "Why Airplane Windows Have Tiny Holes",
+      "hook": "Most people think that tiny hole in airplane windows provides oxygen to breathe.",
+      "caption": "Why do airplane windows have that mysterious tiny hole? Here is the real aerospace engineering behind it. #aviation #engineering #howitworks #sciencefacts",
+      "tags": [
+        "airplane windows",
+        "aviation engineering",
+        "cabin pressure",
+        "how things work",
+        "aerospace"
+      ],
+      "topic": "The real mechanical reason passenger aircraft windows feature a microscopic bleed hole",
+      "summary": "Most passengers believe the tiny hole in airplane windows allows outside air inside or vents condensation. In reality, it forms a fail-safe dual-pane pressure valve that prevents explosive mid-air cabin decompression.",
+      "template": "zack_rapid",
+      "recovery_mode": false,
+      "duration": 44.34,
+      "beats_count": 8,
+      "quality_score": 7,
+      "visual_score": 9.6,
+      "visual_fixes": 0,
+      "aira_verdict": "Clear debunk of a universal passenger mystery paired with high-stakes aerospace physics ensures maximum completion rate.",
+      "image_providers": [
+        "cloudflare_flux"
+      ],
+      "tts_engine": "gemini_1call",
+      "publish": {
+        "vault": {
+          "status": "ok",
+          "asset_id": 891410514,
+          "blob_sha": "5c16bfab119a9b7f099319bbaa6e1444bed8b098",
+          "filename": "brand_6_world_en_20261216_1636_Why_Airplane_Windows_Have_Tiny_Holes.mp4",
+          "asset_api_url": "https://api.github.com/repos/arpitiv/reel-studio-agent/releases/assets/891410514",
+          "download_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/reels-vault/brand_6_world_en_20261216_1636_Why_Airplane_Windows_Have_Tiny_Holes.mp4",
+          "size_bytes": 11853665
+        },
+        "drive": {
+          "status": "skipped",
+          "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy."
+        },
+        "youtube": {
+          "status": "error",
+          "error": "name 'contains_synthetic_media' is not defined"
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
     }
   ]
 }
