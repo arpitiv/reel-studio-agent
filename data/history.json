@@ -1123,6 +1123,61 @@
         "likes": null,
         "comments": null
       }
+    },
+    {
+      "timestamp": "2026-12-16T19:36:11.422544+00:00",
+      "brand_id": "brand_4_paisa",
+      "blueprint_id": "original",
+      "title": "Middle Class EMI Jaal Ka Raaz",
+      "hook": "Is bill par likha ek chhota shabd middle class ko saalon tak phansata hai!",
+      "caption": "Har mahine ki chhoti kist aasaan lagti hai, par raseed ke kone mein likha ek shabd aadhi salary kha jaata hai. Loan lene se pehle yeh calculation zaroor check karna! #MoneyPsychology #EMITrap #PersonalFinanceIndia #PaisaAurDimag",
+      "tags": [
+        "money psychology",
+        "emi trap india",
+        "middle class finance",
+        "flat vs reducing interest",
+        "paisa aur dimag"
+      ],
+      "topic": "Middle-class buyers fall into endless EMIs due to monthly anchoring and the hidden Flat vs Reducing interest rate illusion.",
+      "summary": "Showrooms use monthly anchoring to make big loans feel tiny while hiding a Flat Rate clause in the fine print. Because interest stays fixed on the full starting amount till the last month, middle-class buyers quietly pay nearly double the advertised rate.",
+      "template": "mohalla_paradox",
+      "recovery_mode": false,
+      "duration": 48.47,
+      "beats_count": 12,
+      "quality_score": 8,
+      "visual_score": 9.9,
+      "visual_fixes": 0,
+      "aira_verdict": "Zooming forensically into a single EMI slip clue before revealing the 22% math shock builds strong curiosity and comment debate.",
+      "image_providers": [
+        "dark_glow_v18_2",
+        "pollinations",
+        "dark_glow_vector_fallback"
+      ],
+      "tts_engine": "gemini_1call",
+      "publish": {
+        "vault": {
+          "status": "ok",
+          "asset_id": 892111603,
+          "blob_sha": "6a9b266ad23b14b3677f26e55a494f0de29fe425",
+          "filename": "brand_4_paisa_20261216_1931_Middle_Class_EMI_Jaal_Ka_Raaz.mp4",
+          "asset_api_url": "https://api.github.com/repos/arpitiv/reel-studio-agent/releases/assets/892111603",
+          "download_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/reels-vault/brand_4_paisa_20261216_1931_Middle_Class_EMI_Jaal_Ka_Raaz.mp4",
+          "size_bytes": 6518401
+        },
+        "drive": {
+          "status": "skipped",
+          "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy."
+        },
+        "youtube": {
+          "status": "error",
+          "error": "name 'contains_synthetic_media' is not defined"
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
     }
   ]
 }
