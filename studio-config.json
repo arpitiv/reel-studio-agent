@@ -377,9 +377,9 @@
       "render_engine": "cinema_v15",
       "motion_style": "engineering_cutaway",
       "language": "english",
-      "target_region": "US",
+      "target_region": "GLOBAL",
       "template": "zack_rapid",
-      "content_mode": "standalone_engineering",
+      "content_mode": "",
       "narrator_mode": "single",
       "ai_label": false,
       "art_style": "Clean crisp 2D isometric and technical cutaway graphic-novel illustration, blueprint cobalt blue and warm white studio lighting with emerald accents, sharp architectural lineart",
@@ -430,7 +430,9 @@
       "topic_queue": [],
       "cast_style": "human",
       "target_duration_sec": "55-75",
-      "visual_engine": "stickman_v18"
+      "visual_engine": "stickman_v18",
+      "book_theme": "",
+      "character_bible": ""
     }
   ]
 }
