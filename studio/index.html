@@ -1781,6 +1781,7 @@ function renderLibrary() {
       </div>
       <div class="row">
         ${vault.asset_api_url ? `<button class="pri sm" onclick="playVaultVideo('${safeIdx}')">Play</button>` : ''}
+        ${vault.asset_api_url ? `<button class="sm" style="background:linear-gradient(135deg,#e1306c,#f77737);color:#fff;border:none" onclick="shareToIGFB('${safeIdx}')">Share IG/FB</button>` : ''}
         ${vault.asset_api_url ? `<button class="sm" onclick="downloadVaultVideo('${safeIdx}')">Download</button>` : ''}
         <button class="sm ghost" onclick="copyText(window._libCache['${safeIdx}'].title,'Title copied')">Title</button>
         <button class="sm ghost" onclick="copyText(window._libCache['${safeIdx}'].caption,'Caption copied')">Caption</button>
@@ -1838,6 +1839,34 @@ async function downloadVaultVideo(key) {
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 10000);
   } catch (e) { toast(e.message); }
+}
+
+async function shareToIGFB(key) {
+  const item = window._libCache[key];
+  if (!item?.vault) return toast('No vault video found');
+  const fullText = [item.title, item.caption].filter(Boolean).join('\n\n').trim();
+  try { if (fullText) await navigator.clipboard.writeText(fullText); } catch {}
+  toast('Title & Caption copied! Preparing MP4 for IG/FB...');
+  try {
+    const blob = await fetchVaultBlob(item.vault);
+    if (!blob) throw new Error('Could not load MP4');
+    const fname = (item.vault.filename || 'aira_reel.mp4').replace(/[^a-zA-Z0-9._-]/g, '_');
+    const file = new File([blob], fname, { type: 'video/mp4' });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      await navigator.share({ files: [file], title: item.title || 'AIRA Reel', text: fullText });
+      toast('Shared! Paste caption if needed.');
+      return;
+    }
+    // Fallback: download MP4 + caption already copied
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a'); a.href = url; a.download = fname;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 10000);
+    toast('MP4 saved + Caption copied! Open Instagram to post.');
+  } catch (e) {
+    if (e && e.name === 'AbortError') return;
+    toast('Share failed: ' + (e.message || e));
+  }
 }
 
 function closeVideoPlayer() {

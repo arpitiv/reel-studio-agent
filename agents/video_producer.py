@@ -774,7 +774,7 @@ def render_reel(brand: dict, config: dict, plan: dict, work_dir: Path, out_mp4: 
     render_engine = str(brand.get("render_engine") or "cutout_puppet_2d").lower()
     if render_engine in ("", "standard", "none"):
         render_engine = "cutout_puppet_2d"
-    if render_engine in ("living_cartoon_v13", "cutout_puppet_2d", "svg_cartoon_2d", "programmatic_motion", "illustrated_cinema", "motion_2d", "clip_bank"):
+    if render_engine in ("cinema_v14", "living_cartoon_v13", "cutout_puppet_2d", "svg_cartoon_2d", "programmatic_motion", "illustrated_cinema", "motion_2d", "clip_bank"):
         has_multi_speaker = len({str(b.get("speaker") or "speaker_a") for b in beats}) > 1
         narrator_mode = "duo" if (has_multi_speaker or str(plan.get("dialogue_mode") or "").lower() == "duo") else str(brand.get("narrator_mode") or "single").strip().lower()
         locked_tts_engine = "auto"
@@ -822,6 +822,13 @@ def render_reel(brand: dict, config: dict, plan: dict, work_dir: Path, out_mp4: 
                     b_mood = str(b.get("emotion") or b.get("mood") or "neutral")
                     dur, _ = synthesize_line(spoken_text, voice, brand.get("language", "hinglish"), vo_p, speaker=spk, preferred_engine="edge", dialogue_style="thriller", mood=b_mood, beat_idx=i, total_beats=len(beats))
                     durations[i] = dur
+
+        if render_engine == "cinema_v14":
+            from cinema_v14 import render_cinema_v14
+            print(f"[LYRA v14.0 FULL CINEMA] Rendering 12-format 2D illustrated cinema + sidechain BGM/SFX for {brand['id']}...")
+            meta = render_cinema_v14(brand, config, plan, vos, work_dir, out_mp4)
+            meta["tts_engine"] = locked_tts_engine
+            return meta
 
         if render_engine == "living_cartoon_v13":
             from living_cartoon_v13 import render_living_cartoon_v13

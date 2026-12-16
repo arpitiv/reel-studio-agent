@@ -1,5 +1,5 @@
 {
-  "version": "9.5.0",
+  "version": "14.0",
   "team": {
     "founder_name": "Arpit",
     "aira": {
@@ -57,7 +57,7 @@
       "id": "brand_1_suspense",
       "name": "Kahaani & Books IN",
       "enabled": true,
-      "render_engine": "living_cartoon_v13",
+      "render_engine": "cinema_v14",
       "motion_style": "college_romance",
       "language": "hinglish",
       "target_region": "IN",
@@ -65,8 +65,8 @@
       "content_mode": "serialized_drama",
       "narrator_mode": "duo",
       "ai_label": true,
-      "art_style": "2D graphic novel comic panel illustration, warm modern Indian webtoon anime art, crisp dark ink outlines, golden-hour campus atmosphere, expressive characters, zero text, no speech bubbles, no watermarks",
-      "niche": "Self-Help Books, Practical Life Wisdom & Deep Moral Stories with a Mind-Shifting Twist (Kabir & Meera 2D Animated Duo — Atomic Habits, Psychology of Money, Chanakya Neeti, Ikigai, Stoicism)",
+      "art_style": "Warm Studio-Ghibli inspired 2D illustrated graphic-novel style, deep indigo shadows and warm amber gold rim lighting, sharp expressive lineart, atmospheric storybook depth",
+      "niche": "High-IQ Psychology, Mental Models, Strategic Intelligence & Mind-Bending Moral Frameworks (Chanakya Neeti, Marcus Aurelius, Daniel Kahneman, Sun Tzu, Dark Psychology, Naval). ZERO generic motivational clichés.",
       "character_bible": "Kabir (Indian college guy, navy hoodie) and Meera (Indian college girl, maroon knit sweater) in vibrant Indian university campus settings",
       "book_theme": "Chetan Bhagat / Indian college rom-com vibe — Kabir & Meera cute flirting, witty canteen banter, exam tension & serialized love story episodes",
       "voices": {
@@ -74,13 +74,13 @@
         "speaker_b": "hi-IN-SwaraNeural"
       },
       "weekly_topics": [
-        "Atomic Habits 1% Rule: Why 6-Hour Study Plans Always Fail on Day 3 (Kabir & Meera)",
-        "Psychology of Money: The Silent Trap That Keeps High Earners Broke Forever",
-        "Chanakya Neeti's 3-Second Rule to Spot Fake Friends Before They Betray You",
-        "The Zen Monk & The Poisoned Cup: A 35-Second Moral on Controlling Anger",
-        "Ikigai Secret: Why Japanese 90-Year-Olds Never Retire or Burn Out",
-        "Stoic Mindset: Marcus Aurelius's 1 Question That Kills Overthinking Instantly",
-        "Rich Dad Lesson: Why Buying Liabilities to Impress Strangers Destroys Freedom"
+        "Chanakya Ka 3-Second Silence Rule Jo Kisi Ko Bhi Nervous Kar De",
+        "Dunning-Kruger Trap: Kam Samajhdaar Log Sabse Zyada Confident Kyun Hote Hain?",
+        "Sunk Cost Fallacy: Galat Cheez Chhodna Itna Mushkil Kyun Lagta Hai?",
+        "Daniel Kahneman Ka System 1 vs System 2: Tumhara Dimag Tumse Kaise Jhoot Bolta Hai?",
+        "Marcus Aurelius Ka Anger Control Hack Jo 2000 Saal Baad Bhi Kaam Karta Hai",
+        "The Spotlight Effect: Log Tumhare Baare Mein Utna Nahi Sochte Jitna Tum Darte Ho",
+        "Reverse Psychology Ka Asli Science: Mana Karne Pe Insaan Wahi Kaam Kyun Karta Hai?"
       ],
       "competitor_yt_channels": [],
       "custom_topic_queue": [],
@@ -94,13 +94,33 @@
         "youtube": true
       },
       "_synced_theme_sig": "Chetan Bhagat style (2 States & Half Girlfriend vibe) — Indian college romance, North-South family clash & emotional full-episode drama||Famous Indian Novel-Inspired Original Full-Episode Romance & Family Drama Series (100% Copyright-Safe Original Cast & Plot)",
-      "publish_slot_ist": "20:00 IST"
+      "publish_slot_ist": "20:00 IST",
+      "short_name": "KAHAANI & BOOKS",
+      "accent_hex": "#F59E0B",
+      "bgm_mood": "stoic_piano",
+      "youtube_synthetic_media": false,
+      "gemini_voice": "Charon",
+      "banned_cliches": [
+        "subah 5 baje utho",
+        "mehnat karo safal hoge",
+        "generic motivational quotes",
+        "never give up speeches"
+      ],
+      "preferred_formats": [
+        "book_spotlight",
+        "split_vertical",
+        "pillar_cards",
+        "hook_stamp",
+        "evidence_zoom",
+        "dilemma_fork"
+      ],
+      "topic_queue": []
     },
     {
       "id": "brand_2_whatif",
       "name": "Kya Hota Agar IN",
       "enabled": true,
-      "render_engine": "living_cartoon_v13",
+      "render_engine": "cinema_v14",
       "motion_style": "what_if_host",
       "language": "hinglish",
       "target_region": "IN",
@@ -108,8 +128,8 @@
       "content_mode": "standalone",
       "narrator_mode": "single",
       "ai_label": true,
-      "art_style": "2D graphic novel comic panel illustration, vibrant bold editorial comic book art, crisp ink outlines, dramatic cinema lighting, expressive Indian character reactions, zero text, no speech bubbles, no watermarks",
-      "niche": "Crucial, Mind-Bending Indian & Global What-Ifs That Force Viewers to Say 'Maine Toh Ye Socha Hi Nahi!' (Real Economics, Physics, Psychology & Future Scenarios)",
+      "art_style": "Cinematic sci-fi editorial 2D anime graphic-novel style, electric cyan highlights and deep space navy shadows, crisp clean lineart, dramatic wide-angle scale",
+      "niche": "Crucial, Mind-Bending Indian & Global What-Ifs (Economics, Physics, Tech, Society) that force viewers to think 'Maine ye kabhi socha hi nahi!'. Zero childish cartoon what-ifs.",
       "character_bible": "Energetic young Indian explainer host in mustard-yellow hoodie and glasses reacting to wild What-If scenarios",
       "book_theme": "",
       "voices": {
@@ -117,13 +137,13 @@
         "speaker_b": "hi-IN-SwaraNeural"
       },
       "weekly_topics": [
-        "What If RBI Printed ₹10 Lakh for Every Indian Citizen Tomorrow Morning?",
-        "What If the Global Internet Shut Down Completely for Just 7 Days?",
-        "What If Earth Stopped Spinning for Only 5 Seconds?",
-        "What If Sleep Was Eliminated and Humans Never Needed Rest Again?",
-        "What If Every Human Could See Everyone Else's Bank Balance Above Their Head?",
-        "What If All Satellites in Space Stopped Working at the Exact Same Second?",
-        "What If Plastic Disappeared from Earth Overnight — Would We Survive?"
+        "Kya Hota Agar India Mein Kal Se UPI 7 Din Ke Liye Band Ho Jaye?",
+        "Kya Hota Agar Himalayas Ek Din Achanak Gayab Ho Jayein?",
+        "Kya Hota Agar Sabka Bank Balance Unke Sir Ke Upar Dikhai Dene Lage?",
+        "Kya Hota Agar Internet Puri Duniya Mein 48 Ghante Ke Liye Band Ho Jaye?",
+        "Kya Hota Agar Prithvi 1 Second Ke Liye Ghoomna Band Kar De?",
+        "Kya Hota Agar Petrol Kal Subah Se ₹500 Litre Ho Jaye?",
+        "Kya Hota Agar Insaan Kabhi Sona Band Kar De?"
       ],
       "competitor_yt_channels": [],
       "custom_topic_queue": [],
@@ -137,13 +157,31 @@
         "youtube": true
       },
       "publish_slot_ist": "13:45 IST",
-      "_synced_theme_sig": "||Crucial, Mind-Bending Indian & Global What-Ifs That Force Viewers to Say 'Maine Toh Ye Socha Hi Nahi!' (Real Economics, Physics, Psychology & Future Scenarios)"
+      "short_name": "KYA HOTA AGAR",
+      "accent_hex": "#38BDF8",
+      "bgm_mood": "investigative",
+      "youtube_synthetic_media": false,
+      "gemini_voice": "Fenrir",
+      "banned_cliches": [
+        "chocolate rain",
+        "superpowers for kids",
+        "silly fairy tales"
+      ],
+      "preferred_formats": [
+        "timeline_scrubber",
+        "rolling_counter",
+        "process_path",
+        "split_horizontal",
+        "hook_stamp",
+        "growth_chart"
+      ],
+      "topic_queue": []
     },
     {
       "id": "brand_3_thriller",
       "name": "Aage Kya Hoga IN",
       "enabled": true,
-      "render_engine": "living_cartoon_v13",
+      "render_engine": "cinema_v14",
       "motion_style": "interactive_thriller",
       "language": "hinglish",
       "target_region": "IN",
@@ -151,8 +189,8 @@
       "content_mode": "serialized_drama",
       "narrator_mode": "single",
       "ai_label": true,
-      "art_style": "2D graphic novel noir thriller comic panel illustration, moody Indian night forest and watchtower shadows with warm lantern glow, crisp dark ink outlines, zero text, no speech bubbles, no watermarks",
-      "niche": "Real-Life Moral, Historical & High-Stakes Survival Dilemmas Where Viewers Must Choose A or B (Real Human Stories & Ethical Twists — ZERO Fake Ghost/Relay Clichés)",
+      "art_style": "Moody comic-noir 2D graphic-novel thriller style, alert crimson highlights and slate charcoal shadows, rain-slicked reflections, high-contrast dramatic lighting",
+      "niche": "Real-Life High-Stakes Survival, Historical & Moral Dilemmas where viewers MUST choose Option A or Option B in comments. Zero fake ghost/haunted stories.",
       "character_bible": "Alert young Indian forest ranger in khaki uniform navigating mysterious night-shift survival clues",
       "book_theme": "Interactive Audience-Choice Night-Shift Survival Thriller (Tower 11 / Last Metro / Hostel 404 vibe)",
       "voices": {
@@ -160,13 +198,13 @@
         "speaker_b": "hi-IN-SwaraNeural"
       },
       "weekly_topics": [
-        "1983 Nuclear False Alarm: Stanislav Petrov Had 5 Minutes to Launch WW3 or Trust His Gut — What Would You Choose?",
-        "The Sinking Lifeboat Dilemma: 12 People, Space for 8 — Real Maritime Survival Choice",
-        "The ₹50 Lakh Lost Bag on a Midnight Train: Return It or Keep It? Real Indian Story Twist",
-        "Mount Everest Death Zone: Stop to Save a Stranger or Summit Before Oxygen Runs Out?",
-        "The Honest Engineer vs. Collapsing Bridge: Whistleblow and Lose Everything or Stay Silent?",
-        "Trolley Problem in Real Life: How Self-Driving Cars Are Programmed to Choose Who Lives",
-        "Lost in Thar Desert With 1 Bottle of Water: Walk at Night or Stay by the Car?"
+        "1983 Mein Ek Russian Officer Ke Paas 2 Minute The: Nuclear War Shuru Kare Ya Order Tode?",
+        "Samundar Mein Doobti Boat — 10 Log, Sirf 1 Lifejacket: Tum Kya Choose Karoge?",
+        "Ek Doctor, 5 Marne Wale Patients Aur 1 Healthy Insaan — Trolley Paradox Ka Asli Twist",
+        "Lift 25th Floor Pe Atak Gayi Aur Oxygen 10 Minute Ki Hai — Pehla Step Kya Hoga?",
+        "Tumhe ₹5 Crore Milenge Par Ek Anjaan Shehar Ki Bijli 1 Din Band Hogi — YES ya NO?",
+        "Plane Engine Fail Ho Gaya, Sirf 2 Parachute Hain Aur 3 Log — Real Survival Decision",
+        "Titanic Ke Captain Ke Paas 37 Seconds The — Left Turn Ya Seedha Takkar?"
       ],
       "competitor_yt_channels": [],
       "custom_topic_queue": [],
@@ -179,13 +217,33 @@
         "facebook": false,
         "youtube": true
       },
-      "publish_slot_ist": "22:45 IST"
+      "publish_slot_ist": "22:45 IST",
+      "short_name": "AAGE KYA HOGA",
+      "accent_hex": "#EF4444",
+      "bgm_mood": "dark_thriller",
+      "youtube_synthetic_media": false,
+      "gemini_voice": "Orus",
+      "banned_cliches": [
+        "fake ghost story",
+        "haunted bungalow",
+        "bhootiya haveli",
+        "cheap horror jumpscare"
+      ],
+      "preferred_formats": [
+        "dilemma_fork",
+        "evidence_zoom",
+        "hook_stamp",
+        "timeline_scrubber",
+        "split_vertical",
+        "rolling_counter"
+      ],
+      "topic_queue": []
     },
     {
       "id": "brand_4_paisa",
       "name": "Paisa & Dimag IN",
       "enabled": true,
-      "render_engine": "living_cartoon_v13",
+      "render_engine": "cinema_v14",
       "motion_style": "finance_visual",
       "language": "hinglish",
       "target_region": "IN",
@@ -193,8 +251,8 @@
       "content_mode": "standalone",
       "narrator_mode": "single",
       "ai_label": true,
-      "art_style": "2D cinematic graphic novel illustration, moody dark emerald-and-gold neo-noir realism, dramatic Indian urban lighting, expressive characters and glowing phone/money details, crisp ink linework, zero text, no speech bubbles, no watermarks",
-      "niche": "Money Mindset, Wealth Psychology, Hidden Financial Traps & Smart Indian Business Math (Rich vs Middle-Class Habits, Compounding, Inflation & Consumer Psychology)",
+      "art_style": "High-end modern 2D anime graphic-novel illustration, clean sharp lineart, rich teal and warm golden amber cinematic lighting, crisp editorial depth",
+      "niche": "Hidden Consumer Traps, Wealth Psychology, Indian Middle-Class Money Math & Smart Business Breakdowns. Zero fake get-rich-quick crypto/trading tips.",
       "character_bible": "Sharp young Indian financial strategist in dark charcoal blazer over emerald tee breaking down smart money secrets",
       "book_theme": "",
       "voices": {
@@ -202,13 +260,13 @@
         "speaker_b": "hi-IN-SwaraNeural"
       },
       "weekly_topics": [
-        "The ₹100/Day Chai-to-Crorepati Math Nobody Teaches in Indian Schools",
-        "Why 70% of Lottery Winners Go Broke Within 5 Years (Wealth Psychology Truth)",
-        "No-Cost EMI Hidden Math: How ₹0 Interest Quietly Costs You 16% Extra",
-        "Middle-Class vs Wealthy Mindset: The 1 Difference in How They Spend a ₹1 Lakh Bonus",
-        "Silent Inflation Killer: Why ₹10 Lakh Sitting in Savings Loses Half Its Power",
-        "How Supermarkets & Quick-Commerce Apps Hack Your Brain to Spend 40% More",
-        "The 50-30-20 vs 70-20-10 Rule: Which Money System Actually Works in India?"
+        "Supermarket Ka Wo Secret Trap Jahan Tum 1 Cheez Lene Jaate Ho Aur ₹3,200 Kharch Karke Aate Ho",
+        "No-Cost EMI Mein Bank Tumse Chhupke Se Kaise Kamata Hai? Asli Math Dekho",
+        "₹150 Ki Movie Popcorn ₹600 Mein Kaise Bikti Hai? Decoy Pricing Psychology",
+        "₹5,000/Month SIP vs ₹5,000 EMI — 10 Saal Baad ₹18 Lakh Ka Shocking Difference",
+        "Credit Card Minimum Due Ka Wo Jaal Jo ₹50,000 Ko ₹2 Lakh Bana Deta Hai",
+        "Luxury Brands Kabhi Sale Kyun Nahi Lagate? Unka Hidden Profit Formula",
+        "Restaurant Menu Design Ka Wo Secret Jo Tumse Hamesha Mehngi Dish Order Karwata Hai"
       ],
       "competitor_yt_channels": [],
       "custom_topic_queue": [],
@@ -221,13 +279,32 @@
         "facebook": false,
         "youtube": true
       },
-      "publish_slot_ist": "09:00 IST"
+      "publish_slot_ist": "09:00 IST",
+      "short_name": "PAISA & DIMAG",
+      "accent_hex": "#FFD43B",
+      "bgm_mood": "investigative",
+      "youtube_synthetic_media": false,
+      "gemini_voice": "Charon",
+      "banned_cliches": [
+        "get rich quick",
+        "crypto 100x overnight",
+        "generic FD lecture"
+      ],
+      "preferred_formats": [
+        "split_horizontal",
+        "rolling_counter",
+        "process_path",
+        "growth_chart",
+        "hook_stamp",
+        "pillar_cards"
+      ],
+      "topic_queue": []
     },
     {
       "id": "brand_5_cinedecode",
-      "name": "CineDecode 2D (Movies & Series)",
+      "name": "CineDecode 2D",
       "enabled": true,
-      "render_engine": "living_cartoon_v13",
+      "render_engine": "cinema_v14",
       "motion_style": "cinema_decode",
       "language": "hinglish",
       "target_region": "IN",
@@ -235,8 +312,8 @@
       "content_mode": "standalone",
       "narrator_mode": "single",
       "ai_label": true,
-      "art_style": "2D dramatic neon-noir graphic novel cinema panel illustration, intense chiaroscuro lighting, rich film-still composition, bold dark ink outlines, moody amber and violet shadows, zero text, no speech bubbles, no watermarks",
-      "niche": "Rise & Fall Decoded (Famous Companies, Billionaires, Empires & Iconic Places) + Unbelievable Behind-the-Scenes Cinema Facts & Real-Life Movie Stories",
+      "art_style": "Vintage editorial film-noir 2D graphic-novel documentary style, burnt copper amber glow and deep espresso shadows, rich cinematic framing",
+      "niche": "Iconic Rise & Fall Decoded (Famous Companies, Billionaires, Empires, Legendary Mistakes) + Unbelievable Behind-The-Scenes Cinema Breakdowns.",
       "character_bible": "Charismatic young Indian film critic in dark bomber jacket with studio headphones decoding hidden movie details",
       "book_theme": "Trending Web-Series & Latest Movie 2D Animated Breakdowns (Auto-Updating via Live Trends)",
       "voices": {
@@ -244,13 +321,13 @@
         "speaker_b": "hi-IN-SwaraNeural"
       },
       "weekly_topics": [
-        "The Rise & Fall of Nokia: How a 50% Market King Collapsed in Just 6 Years",
-        "How a ₹16 Crore Indian Movie (Kantara) Crushed ₹300 Crore Blockbusters",
-        "The Rise & Collapse of Byju's: From $22 Billion Giant to Zero Valuation",
-        "How Christopher Nolan Filmed Interstellar's Black Hole Using Real Physics Equations",
-        "The Rise & Fall of Pompeii: How a Rich Roman City Vanished in 24 Hours",
-        "Kingfisher Airlines Collapse: The 3 Fatal Ego Decisions That Sank Vijay Mallya",
-        "How RRR's Naatu Naatu Was Shot With Zero Green-Screen Tricks in Real Chaos"
+        "Nokia Ne Ek Galat Decision Se ₹10 Lakh Crore Ka Empire Kaise Khoya?",
+        "Byju's Ka ₹1.8 Lakh Crore Se Zero Tak Ka Asli Inside Story",
+        "Christopher Nolan Ne CGI Ke Bina Real Boeing 747 Plane Kaise Crash Kiya?",
+        "Blockbuster Ne Netflix Ko $50 Million Mein Kharidne Se Mana Kyun Kiya?",
+        "Kodak Ne Digital Camera Khud Banaya... Phir Khud Hi Chhupa Ke Barbad Ho Gaya",
+        "RRR Ke Interval Scene Ke Peeche Ka Insane Practical VFX Breakdown",
+        "Kingfisher Airlines Ka Rise & Fall: Ek Galti Jisne Poora Empire Dooba Diya"
       ],
       "competitor_yt_channels": [],
       "custom_topic_queue": [],
@@ -263,13 +340,31 @@
         "facebook": false,
         "youtube": true
       },
-      "publish_slot_ist": "18:00 IST"
+      "publish_slot_ist": "18:00 IST",
+      "short_name": "CINEDECODE 2D",
+      "accent_hex": "#FB923C",
+      "bgm_mood": "epic_doc",
+      "youtube_synthetic_media": false,
+      "gemini_voice": "Puck",
+      "banned_cliches": [
+        "boring wikipedia summary",
+        "plain movie rating review"
+      ],
+      "preferred_formats": [
+        "timeline_scrubber",
+        "evidence_zoom",
+        "growth_chart",
+        "split_vertical",
+        "hook_stamp",
+        "rolling_counter"
+      ],
+      "topic_queue": []
     },
     {
       "id": "brand_6_world_en",
       "name": "How The World Works EN",
       "enabled": true,
-      "render_engine": "living_cartoon_v13",
+      "render_engine": "cinema_v14",
       "motion_style": "engineering_cutaway",
       "language": "english",
       "target_region": "US",
@@ -277,8 +372,8 @@
       "content_mode": "standalone",
       "narrator_mode": "single",
       "ai_label": true,
-      "art_style": "2D detailed graphic novel technical cutaway illustration, dramatic engineering scale and cross-section lighting, crisp ink linework, deep navy and warm gold highlights, zero text, no labels, no watermarks",
-      "niche": "Step-by-Step Real-World Engineering, Mega-Construction, Cutaway Mechanisms & How Everyday Infrastructure Actually Works (Visual English Explainers)",
+      "art_style": "Clean crisp 2D isometric and technical cutaway graphic-novel illustration, blueprint cobalt blue and warm white studio lighting with emerald accents, sharp architectural lineart",
+      "niche": "Step-by-Step Real-World Mega-Engineering, Hidden Everyday Mechanisms & How Massive Systems Actually Work Under The Hood (English).",
       "character_bible": "Smart science communicator in sleek dark-navy zip jacket explaining complex machines and world systems",
       "book_theme": "",
       "voices": {
@@ -286,13 +381,13 @@
         "speaker_b": "en-US-AvaNeural"
       },
       "weekly_topics": [
-        "How Burj Khalifa's Underground Foundation Holds 500,000 Tons on Desert Sand",
-        "How a Jet Engine Sucks Air and Pushes a 300-Ton Plane at 900 km/h",
-        "How Undersea Fiber-Optic Cables Carry 99% of the World's Internet Across Oceans",
-        "How Mega Dams Hold Back 40 Billion Tons of Water Without Cracking",
-        "How Tunnel Boring Machines Dig Metro Lines Under Skyscrapers Without Collapse",
-        "How Bullet Trains Stay on the Track at 320 km/h Around Sharp Curves",
-        "How a Single Microchip Fits 100 Billion Transistors Smaller Than a Virus"
+        "How Underwater Internet Cables Survive Shark Bites and 8,000m Ocean Pressure",
+        "Why Airplane Windows Have That Tiny Hole (And What Happens Without It)",
+        "How Burj Khalifa's Foundation Doesn't Sink Into Desert Sand",
+        "How Noise-Cancelling Headphones Erase Sound Using Opposite Sound Waves",
+        "How A Tiny GPS Satellite 20,000 km Away Knows Which Lane Your Car Is In",
+        "How Bridges Expand In Summer Without Cracking In Half",
+        "How Submarine Nuclear Reactors Make Breathable Oxygen From Seawater"
       ],
       "competitor_yt_channels": [],
       "custom_topic_queue": [],
@@ -305,7 +400,25 @@
         "facebook": false,
         "youtube": true
       },
-      "publish_slot_ist": "21:15 IST"
+      "publish_slot_ist": "21:15 IST",
+      "short_name": "WORLD WORKS",
+      "accent_hex": "#60A5FA",
+      "bgm_mood": "tech_pulse",
+      "youtube_synthetic_media": false,
+      "gemini_voice": "Zephyr",
+      "banned_cliches": [
+        "shallow top 5 fun facts",
+        "vague trivia without mechanism"
+      ],
+      "preferred_formats": [
+        "xray_callout",
+        "process_path",
+        "pillar_cards",
+        "split_horizontal",
+        "rolling_counter",
+        "hook_stamp"
+      ],
+      "topic_queue": []
     }
   ]
 }

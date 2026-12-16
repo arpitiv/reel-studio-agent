@@ -387,6 +387,7 @@ def publish_youtube_short(
         "status": {
             "privacyStatus": "public",
             "selfDeclaredMadeForKids": False,
+            "containsSyntheticMedia": bool(contains_synthetic_media),
         },
     }
     def _do_yt_upload():
