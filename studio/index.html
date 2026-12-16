@@ -1663,7 +1663,10 @@ Return ONLY valid JSON:
 
 async function saveBrandModal() {
   const idx = parseInt(document.getElementById('bmIdx').value, 10);
+  const prev = idx >= 0 ? (S.config.brands[idx] || {}) : {};
   const obj = {
+    ...prev,
+    render_engine: prev.render_engine || 'cinema_v14',
     id: document.getElementById('bmId').value.trim().replace(/\s+/g, '_'),
     name: document.getElementById('bmName').value.trim() || 'Untitled Brand',
     enabled: idx >= 0 ? S.config.brands[idx].enabled : true,

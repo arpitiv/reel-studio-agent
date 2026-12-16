@@ -771,9 +771,9 @@ def render_reel(brand: dict, config: dict, plan: dict, work_dir: Path, out_mp4: 
     if not beats:
         raise RuntimeError("Story plan returned 0 beats.")
 
-    render_engine = str(brand.get("render_engine") or "cutout_puppet_2d").lower()
-    if render_engine in ("", "standard", "none"):
-        render_engine = "cutout_puppet_2d"
+    render_engine = str(brand.get("render_engine") or "cinema_v14").lower()
+    if render_engine in ("", "standard", "none", "cutout_puppet_2d", "living_cartoon_v13"):
+        render_engine = "cinema_v14"
     if render_engine in ("cinema_v14", "living_cartoon_v13", "cutout_puppet_2d", "svg_cartoon_2d", "programmatic_motion", "illustrated_cinema", "motion_2d", "clip_bank"):
         has_multi_speaker = len({str(b.get("speaker") or "speaker_a") for b in beats}) > 1
         narrator_mode = "duo" if (has_multi_speaker or str(plan.get("dialogue_mode") or "").lower() == "duo") else str(brand.get("narrator_mode") or "single").strip().lower()

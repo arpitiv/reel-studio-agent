@@ -1,5 +1,5 @@
 {
-  "version": "14.1",
+  "version": "14.2",
   "team": {
     "founder_name": "Arpit",
     "aira": {
@@ -57,16 +57,16 @@
       "id": "brand_1_suspense",
       "name": "Kahaani & Books IN",
       "enabled": true,
+      "render_engine": "cinema_v14",
+      "motion_style": "psychology_editorial",
       "language": "hinglish",
       "target_region": "IN",
+      "template": "psychology_mental_model",
+      "content_mode": "standalone_explainer",
       "narrator_mode": "single",
-      "template": "",
-      "content_mode": "",
-      "book_theme": "",
-      "niche": "High-IQ Psychology, Mental Models, Strategic Intelligence & Mind-Bending Moral Frameworks (Chanakya Neeti, Marcus Aurelius, Daniel Kahneman, Sun Tzu, Dark Psychology, Naval). ZERO generic motivational clichés.",
-      "art_style": "Warm Studio-Ghibli inspired 2D illustrated graphic-novel style, deep indigo shadows and warm amber gold rim lighting, sharp expressive lineart, atmospheric storybook depth",
-      "character_bible": "Sharp expressive Indian narrator & symbolic visual metaphors in warm Studio-Ghibli inspired 2D graphic-novel style — NO college romance, NO Kabir/Meera canteen skits",
       "ai_label": false,
+      "art_style": "Warm Studio-Ghibli inspired 2D illustrated graphic-novel style, deep indigo shadows and warm amber gold rim lighting, sharp expressive lineart, atmospheric storybook depth",
+      "niche": "High-IQ Psychology, Mental Models, Strategic Intelligence & Mind-Bending Moral Frameworks (Chanakya Neeti, Marcus Aurelius, Daniel Kahneman, Sun Tzu, Dark Psychology, Naval). ZERO generic motivational clichés.",
       "voices": {
         "speaker_a": "hi-IN-MadhurNeural",
         "speaker_b": "hi-IN-SwaraNeural"
@@ -80,8 +80,8 @@
         "The Spotlight Effect: Log Tumhare Baare Mein Utna Nahi Sochte Jitna Tum Darte Ho",
         "Reverse Psychology Ka Asli Science: Mana Karne Pe Insaan Wahi Kaam Kyun Karta Hai?"
       ],
-      "custom_topic_queue": [],
       "competitor_yt_channels": [],
+      "custom_topic_queue": [],
       "promo_callout": "",
       "drive_folder_secret": "DRIVE_FOLDER_BRAND_1",
       "secret_prefix": "BRAND_1",
@@ -89,24 +89,45 @@
         "drive": true,
         "instagram": false,
         "facebook": false,
-        "youtube": false
+        "youtube": true
       },
-      "_synced_theme_sig": "||High-IQ Psychology, Mental Models, Strategic Intelligence & Mind-Bending Moral Frameworks (Chanakya Neeti, Marcus Aurelius, Daniel Kahneman, Sun Tzu, Dark Psychology, Naval). ZERO generic motivational clichés."
+      "publish_slot_ist": "20:00 IST",
+      "short_name": "KAHAANI & BOOKS",
+      "accent_hex": "#F59E0B",
+      "bgm_mood": "stoic_piano",
+      "youtube_synthetic_media": false,
+      "gemini_voice": "Charon",
+      "banned_cliches": [
+        "subah 5 baje utho",
+        "mehnat karo safal hoge",
+        "generic motivational quotes",
+        "never give up speeches"
+      ],
+      "preferred_formats": [
+        "book_spotlight",
+        "split_vertical",
+        "pillar_cards",
+        "hook_stamp",
+        "evidence_zoom",
+        "dilemma_fork"
+      ],
+      "topic_queue": [],
+      "character_bible": "Sharp expressive Indian narrator & symbolic visual metaphors in warm Studio-Ghibli inspired 2D graphic-novel style — NO college romance, NO Kabir/Meera canteen skits"
     },
     {
       "id": "brand_2_whatif",
       "name": "Kya Hota Agar IN",
       "enabled": true,
+      "render_engine": "cinema_v14",
+      "motion_style": "what_if_host",
       "language": "hinglish",
       "target_region": "IN",
-      "narrator_mode": "single",
       "template": "mohalla_paradox",
-      "content_mode": "",
-      "book_theme": "",
-      "niche": "Crucial, Mind-Bending Indian & Global What-Ifs (Economics, Physics, Tech, Society) that force viewers to think 'Maine ye kabhi socha hi nahi!'. Zero childish cartoon what-ifs.",
-      "art_style": "Cinematic sci-fi editorial 2D anime graphic-novel style, electric cyan highlights and deep space navy shadows, crisp clean lineart, dramatic wide-angle scale",
-      "character_bible": "",
+      "content_mode": "standalone_explainer",
+      "narrator_mode": "single",
       "ai_label": false,
+      "art_style": "Cinematic sci-fi editorial 2D anime graphic-novel style, electric cyan highlights and deep space navy shadows, crisp clean lineart, dramatic wide-angle scale",
+      "niche": "Crucial, Mind-Bending Indian & Global What-Ifs (Economics, Physics, Tech, Society) that force viewers to think 'Maine ye kabhi socha hi nahi!'. Zero childish cartoon what-ifs.",
       "voices": {
         "speaker_a": "hi-IN-MadhurNeural",
         "speaker_b": "hi-IN-SwaraNeural"
@@ -120,8 +141,8 @@
         "Kya Hota Agar Petrol Kal Subah Se ₹500 Litre Ho Jaye?",
         "Kya Hota Agar Insaan Kabhi Sona Band Kar De?"
       ],
-      "custom_topic_queue": [],
       "competitor_yt_channels": [],
+      "custom_topic_queue": [],
       "promo_callout": "",
       "drive_folder_secret": "DRIVE_FOLDER_BRAND_2",
       "secret_prefix": "BRAND_2",
@@ -129,9 +150,28 @@
         "drive": true,
         "instagram": false,
         "facebook": false,
-        "youtube": false
+        "youtube": true
       },
-      "_synced_theme_sig": "||Crucial, Mind-Bending Indian & Global What-Ifs (Economics, Physics, Tech, Society) that force viewers to think 'Maine ye kabhi socha hi nahi!'. Zero childish cartoon what-ifs."
+      "publish_slot_ist": "13:45 IST",
+      "short_name": "KYA HOTA AGAR",
+      "accent_hex": "#38BDF8",
+      "bgm_mood": "investigative",
+      "youtube_synthetic_media": false,
+      "gemini_voice": "Fenrir",
+      "banned_cliches": [
+        "chocolate rain",
+        "superpowers for kids",
+        "silly fairy tales"
+      ],
+      "preferred_formats": [
+        "timeline_scrubber",
+        "rolling_counter",
+        "process_path",
+        "split_horizontal",
+        "hook_stamp",
+        "growth_chart"
+      ],
+      "topic_queue": []
     },
     {
       "id": "brand_3_thriller",
