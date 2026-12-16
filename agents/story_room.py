@@ -912,7 +912,7 @@ def _deterministic_script_qa(plan: dict, recent_titles: list, lang: str = "hingl
         issues.append("Missing or too-short title")
     if title.lower() in [t.lower() for t in recent_titles]:
         issues.append(f"Duplicate title '{title}'")
-    if not (9 <= len(beats) <= 15):
+    if not (11 <= len(beats) <= 16):
         issues.append(f"Need 11-14 deep step-by-step beats for 55-85s runtime (got {len(beats)})")
 
     if beats:
@@ -921,12 +921,12 @@ def _deterministic_script_qa(plan: dict, recent_titles: list, lang: str = "hingl
         all_cap = " ".join(cap_texts)
         all_tts = " ".join(tts_texts)
         all_words = all_cap.split()
-        if len(all_words) < 82:
-            issues.append(f"Script too short ({len(all_words)} words; MUST be 90-132 words for proper 32-42s pacing)")
-        elif len(all_words) > 148:
-            issues.append(f"Script too long ({len(all_words)} words; keep 90-132 words so pacing stays crisp)")
+        if len(all_words) < 130:
+            issues.append(f"Script too short ({len(all_words)} words; MUST be 145-215 words across 12-15 beats for 55-75s runtime)")
+        elif len(all_words) > 235:
+            issues.append(f"Script too long ({len(all_words)} words; keep 145-215 words for crisp 55-75s pacing)")
 
-        long_caps = [i + 1 for i, c in enumerate(cap_texts) if len(c.split()) > 16]
+        long_caps = [i + 1 for i, c in enumerate(cap_texts) if len(c.split()) > 19]
         if long_caps:
             issues.append(f"Beats {long_caps} caption_line > 16 words (causes subtitle overflow). Keep each caption_line 9-14 words!")
 
@@ -1110,7 +1110,7 @@ CAST & STAGE ASSETS:
 ELITE v15.0 DEEP LEARNING SCRIPTWRITING LAWS (STRICTLY 11 TO 14 BEATS, 145-215 TOTAL WORDS -> CALM 55-85s DOCUMENTARY RUNTIME):
 1. {lang_rule}
 2. CALM STEP-BY-STEP PACING (HARD LAW): Every single beat MUST be **11 to 17 conversational words** — explain EVERY step like a calm, smart friend ("Ye kaise possible hai? Chalo step by step samajhte hain... Asli kamaal ab dekho!"). NEVER rush through the topic like a 30s formality!
-3. UNPREDICTABLE TWIST PARABLE LAW (ZERO PREDICTABLE SCHOOL MORALS!): NEVER write obvious textbook stories where viewers guess the ending in 5 seconds! Open Beat 1 with a strange, counter-intuitive Indian human/parable action ('एक बाप ने बेटे की पहली सैलरी लेने से मना क्यों किया?', 'एक मुर्गे ने सुबह बांग देना क्यों बंद कर दिया?'), build genuine curiosity across 14-18 fast 3-4s visual beats, then FLIP expectations at the 65% mark with a raw, relatable middle-class real-life twist!
+3. REAL CHARACTER STORY / STEP-BY-STEP PSYCHOLOGY LAW (ZERO GENERIC WHATSAPP GYAAN!): NEVER write abstract preachy sermons like "meethe bolne wale swarthi hote hain"! For Storybook brands, MUST tell a vivid real Indian human story with named characters (e.g. Rohan, Maa, Dukaanwala, Hostel Roommate), a concrete physical setting, dialogue/actions in Beats 1-10, and a jaw-dropping emotional twist at Beat 10-12! For Dark-Glow Stickman brands, MUST teach a concrete 3-step Gen-Z psychology trick (Hook + Warning "iska galat istemal mat karna" + Step 1, Step 2, Step 3 + Psychological Payoff) across 12-14 beats (150-210 words -> 55-70s)!
 4. BEAT 1 (`role: "hook"`, `emotion: "hook_shock"`): Drop straight into the conflict, forbidden rule, or rupee stake in 0-2 seconds.
 5. BEATS 2-5 (Logical Escalation): Each beat advances the real mechanism, witty comeback, or physical clue.
 6. BEAT 6 (`role: "twist"`, `emotion: "twist"`, `mood: "intense"`): Deliver a GENUINELY NEW twist/rule NEVER mentioned in Beats 1-5!
@@ -1146,9 +1146,7 @@ Return ONLY valid JSON:
       "sfx": "pop",
       "action_type": "For stickman_v18 ONLY: intro_group_tension | psych_question_burst | two_face_door | network_scan | fake_secret_briefcase | fake_secret_city | fake_secret_business | clock_calendar_wait | leak_web_reveal | mask_reveal | walk_away_boundary | phone_comment_cta",
       "act": "story | truth | cta",
-      "drama_scene_prompt": "For act='drama' ONLY: concrete warm 2D animated scene of the society conflict (e.g. 'warm sunset airplane cabin with worried cute golden dog passenger beside calm suited hippo, cinematic anime framing'). Leave empty for other acts.",
-      "bw_scene_prompt": "For act='bw_montage' ONLY: concrete emotional human scene for high-contrast Black & White Japanese anime still (e.g. 'young Indian man calmly declining a tall stack of office files from coworker, dramatic monochrome shadows' or 'peaceful young man resting by train window at dusk'). NO text!",
-      "scene_prompt": "Concrete real-world empty 2D environment location for THIS beat (e.g. 'bright Indian supermarket entrance with glass sliding doors', 'long supermarket aisle with glowing dairy fridge at back', 'supermarket checkout counter with conveyor belt and receipt printer', 'sunny Indian city street outside store'). STRICTLY NO people, NO characters, NO text!",
+      "scene_prompt": "Concrete visual scene WITH the characters & their exact action/emotion for THIS beat (for Storybook: warm 2D Indian storybook scene with consistent characters; for Dark-Glow: pitch-black chalkboard classroom/cafe/office with glowing golden-yellow hero and monochrome white sketch supporting character performing this exact beat). STRICTLY NO text, NO words!",
       "expression": "explain | shock | smirk",
       "step_tag": "Short 2-3 word step label (e.g. 'ASLI KAMAAL', 'HIDDEN TRAP', 'STEP 2 MATH')",
       "proof_title": "Short 3-5 word proof card header (e.g. 'BANK EMI STATEMENT', 'CIBIL SCORE METER', '12-MONTH TIMELINE')",

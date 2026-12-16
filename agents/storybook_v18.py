@@ -337,7 +337,7 @@ def _get_or_gen_storybook_square(
 
     cache_key = f"sb18_{topic_slug}_{beat_idx:02d}"
     local_p = work_dir / f"{cache_key}.jpg"
-    vault_remote = f"storybook_v18/{cache_key}.jpg"
+    vault_remote = f"storybook_v18_2/{cache_key}.jpg"
 
     if os.environ.get("AIRA_OFFLINE_SMOKE", "").strip() != "1":
         if _vault_is_enabled(vault):
@@ -381,12 +381,13 @@ def _get_or_gen_storybook_square(
         except Exception:
             pass
 
-    # Fallback to curated DB assets cleanly cropped to 1:1
-    db_dir = _repo_root() / "assets" / "study_db"
-    fallbacks = sorted(db_dir.glob("*.jpg")) if db_dir.exists() else []
-    if fallbacks:
-        return ImageOps.fit(Image.open(fallbacks[beat_idx % len(fallbacks)]).convert("RGB"), (SQ, SQ), method=Image.Resampling.LANCZOS)
-    return Image.new("RGB", (SQ, SQ), (38, 30, 24))
+    # v18.2 Clean warm atmospheric storybook canvas fallback (NEVER pulls old Fox/CRT/B&W study_db!)
+    grad = np.zeros((SQ, SQ, 3), dtype=np.uint8)
+    y_lin = np.linspace(0.0, 1.0, SQ)[:, None]
+    grad[:, :, 0] = np.clip(48 + 34 * (1.0 - y_lin), 0, 255).astype(np.uint8)
+    grad[:, :, 1] = np.clip(32 + 24 * (1.0 - y_lin), 0, 255).astype(np.uint8)
+    grad[:, :, 2] = np.clip(22 + 16 * (1.0 - y_lin), 0, 255).astype(np.uint8)
+    return Image.fromarray(grad, mode="RGB")
 
 
 # ============================================================================
@@ -472,8 +473,8 @@ def render_storybook_v18(
     bgm = np.pad(bgm, (0, max(0, n_samples - len(bgm))))[:n_samples]
 
     v_env = np.convolve(np.abs(voice_bus), np.ones(int(0.22 * SR), dtype=np.float32) / int(0.22 * SR), mode="same")
-    duck = np.where(v_env > 0.014, 0.56, 0.96).astype(np.float32)
-    bgm_vol = max(0.34, float((config.get("global") or {}).get("default_bgm_volume") or 0.16) * 2.25)
+    duck = np.where(v_env > 0.014, 0.66, 0.98).astype(np.float32)
+    bgm_vol = max(0.56, float((config.get("global") or {}).get("default_bgm_volume") or 0.24) * 2.40)
     mix = np.nan_to_num(np.tanh((voice_bus * 0.96 + bgm * duck * bgm_vol) * 1.04) * 0.95, nan=0.0)
 
     mix_wav = work_dir / "storybook_v18_audio.wav"
@@ -548,6 +549,6 @@ def render_storybook_v18(
         "providers": uniq_p,
         "providers_used": uniq_p,
         "render_engine": "storybook_v18",
-        "engine_version": "v18.0_storybook_cinema",
+        "engine_version": "v18.2_storybook_cinema",
         "draft_only": False,
     }

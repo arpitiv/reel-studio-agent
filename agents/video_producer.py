@@ -197,7 +197,7 @@ def generate_image_with_fallback(
     up to 3 times so we NEVER mix two different image models in the same reel.
     """
     style_head = (art_style or "2D graphic novel comic panel, bold ink outlines, cinematic lighting").strip()[:140]
-    clean_body = sanitize_image_prompt(prompt)[:220]
+    clean_body = sanitize_image_prompt(prompt)[:440]
     frame_hint = "Square 1:1 comic panel" if aspect == "1:1" else "Vertical 9:16 frame"
     clean_prompt = f"{clean_body}. {style_head}, {frame_hint}, zero text, no words, no watermark."
 
@@ -371,7 +371,7 @@ async def synth_edge_tts(text: str, voice: str, out_mp3: Path, mood: str = "neut
     if str(speaker or "").lower() == "speaker_b":
         rate, pitch = "+2%", "+16Hz"  # Cute Doraemon-style buddy voice!
     else:
-        rate, pitch = "-2%", "-4Hz"   # Calm authoritative Gyani mentor voice!
+        rate, pitch = "+5%", "-6Hz"   # v18.2 Natural bold deep human narrator (zero robotic artifact)
     comm = edge_tts.Communicate(text, voice, rate=rate, pitch=pitch)
     await comm.save(str(out_mp3))
 
