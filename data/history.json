@@ -963,6 +963,60 @@
         "likes": null,
         "comments": null
       }
+    },
+    {
+      "timestamp": "2026-12-16T17:46:15.548892+00:00",
+      "brand_id": "brand_3_thriller",
+      "blueprint_id": "original",
+      "title": "Raat 2 Baje Lift 5 Floor Gir Gayi",
+      "hook": "Raat ke do baje ikkisਵੀn manzil se lift achanak neeche girne lagi!",
+      "caption": "Lift free-fall survival guide: What should you do when cables snap at midnight? Comment your strategy! #ElevatorSafety #SurvivalTips #PhysicsLogic #UrbanSurvival",
+      "tags": [
+        "elevator survival",
+        "physics logic",
+        "urban myth",
+        "emergency response",
+        "safety protocol"
+      ],
+      "topic": "Real-world physical survival mechanics when a high-rise elevator free-falls unexpectedly at midnight.",
+      "summary": "A midnight elevator drop tests survival reflexes as physics determines whether staying upright or lying flat saves a life.",
+      "template": "unturned_suspense",
+      "recovery_mode": false,
+      "duration": 37.28,
+      "beats_count": 8,
+      "quality_score": 6,
+      "visual_score": 9.6,
+      "visual_fixes": 0,
+      "aira_verdict": "A tight high-stakes survival dilemma with concrete physics rules keeps retention pinned from second one.",
+      "image_providers": [
+        "illustrated_fallback_world",
+        "pollinations"
+      ],
+      "tts_engine": "gemini_1call",
+      "publish": {
+        "vault": {
+          "status": "ok",
+          "asset_id": 891680887,
+          "blob_sha": "58714bd8b7b1fd028310f20a28cb21bd8e7c055b",
+          "filename": "brand_3_thriller_20261216_1743_Raat_2_Baje_Lift_5_Floor_Gir_Gayi.mp4",
+          "asset_api_url": "https://api.github.com/repos/arpitiv/reel-studio-agent/releases/assets/891680887",
+          "download_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/reels-vault/brand_3_thriller_20261216_1743_Raat_2_Baje_Lift_5_Floor_Gir_Gayi.mp4",
+          "size_bytes": 4426017
+        },
+        "drive": {
+          "status": "skipped",
+          "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy."
+        },
+        "youtube": {
+          "status": "error",
+          "error": "name 'contains_synthetic_media' is not defined"
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
     }
   ]
 }
