@@ -1111,6 +1111,12 @@ Return ONLY valid JSON:
       "framing": "closeup_center",
       "overlay": "",
       "sfx": "pop",
+      "visual_mode": "cartoon_host | action_scene | split_screen | process_flow (Beat 1 & final CTA = cartoon_host; middle beats MUST mix action_scene, process_flow & at least 1 split_screen!)",
+      "visual_action": "Concrete 1-sentence 2D cartoon scene showing EXACTLY what happens in this beat (e.g. 'cartoon student asleep on giant stack of books at 2 AM with Zzz', 'bank clerk stamping 18% GST onto phone bill')",
+      "split_top": "Short 2-4 word label for top half (only if visual_mode=split_screen, e.g. 'FULL CASH BUYER')",
+      "split_bottom": "Short 2-4 word label for bottom half (only if visual_mode=split_screen, e.g. 'NO-COST EMI TRAP')",
+      "process_steps": ["STEP 1 SHORT LABEL", "STEP 2 SHORT LABEL", "STEP 3 SHORT LABEL"],
+      "callout": "Optional 2-4 word stat or punch badge (e.g. '+18% HIDDEN GST', '37.7X IN 1 YEAR')",
       "visual_tags": ["highway", "toll", "traffic"],
       "tts_line": "{tts_spec}",
       "caption_line": "{cap_spec}"
