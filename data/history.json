@@ -537,6 +537,60 @@
         "likes": null,
         "comments": null
       }
+    },
+    {
+      "timestamp": "2026-12-16T04:27:22.419852+00:00",
+      "brand_id": "brand_4_paisa",
+      "blueprint_id": "original",
+      "title": "No-Cost EMI Ka Asli Sach",
+      "hook": "No-cost EMI par 50,000 ka phone bilkul free loan nahi hota!",
+      "caption": "Paisa & Dimag breakdown of the No-Cost EMI hidden trap that costs Indian shoppers crores every sale season. #PersonalFinance #SmartMoney #NoCostEMI #FinanceHacks",
+      "tags": [
+        "nocostemi",
+        "personalfinance",
+        "creditcardtraps",
+        "smartmoneytips",
+        "consumerawareness"
+      ],
+      "topic": "The hidden math and tax trap behind No-Cost EMI on electronics",
+      "summary": "No-Cost EMI sounds like free money, but banks quietly recover extra cash through 18% GST on interest and hidden processing fees. Learn the real math before your next gadget purchase.",
+      "template": "mohalla_paradox",
+      "recovery_mode": false,
+      "duration": 40.16,
+      "beats_count": 12,
+      "quality_score": 8,
+      "visual_score": 10,
+      "visual_fixes": 0,
+      "aira_verdict": "Rapid 12-beat dispute deconstructs deceptive retail zero-interest marketing with bulletproof tax math.",
+      "image_providers": [
+        "cutout_puppet_2d_v11",
+        "hf_studio_vault"
+      ],
+      "tts_engine": "gemini_1call",
+      "publish": {
+        "vault": {
+          "status": "ok",
+          "asset_id": 888641284,
+          "blob_sha": "",
+          "filename": "brand_4_paisa_20261216_0424_No-Cost_EMI_Ka_Asli_Sach.mp4",
+          "asset_api_url": "https://api.github.com/repos/arpitiv/reel-studio-agent/releases/assets/888641284",
+          "download_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/reels-vault/brand_4_paisa_20261216_0424_No-Cost_EMI_Ka_Asli_Sach.mp4",
+          "size_bytes": 26447071
+        },
+        "drive": {
+          "status": "skipped",
+          "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy."
+        },
+        "youtube": {
+          "status": "ok",
+          "video_id": "VU--Z1SMo7k"
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
     }
   ]
 }
