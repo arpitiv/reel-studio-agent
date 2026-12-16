@@ -857,6 +857,59 @@
         "likes": null,
         "comments": null
       }
+    },
+    {
+      "timestamp": "2026-12-16T15:18:59.785167+00:00",
+      "brand_id": "brand_3_thriller",
+      "blueprint_id": "original",
+      "title": "Toll Booth Time Bomb Trap",
+      "hook": "Toll par rukte hi officer ne 500 rupaye ka fine laga diya!",
+      "caption": "Did you know you can cross the toll for FREE? 🚗💨 Learn the 10-second rule that saves you money and stress. #TollBooth #LegalLoophole #SmartCitizen #IndiaRoads",
+      "tags": [
+        "toll booth",
+        "10 second rule",
+        "legal loophole",
+        "india roads",
+        "smart citizen"
+      ],
+      "topic": "A street-smart citizen vs a strict toll officer reveals the hidden legal loophole of the 10-second rule.",
+      "summary": "A tense confrontation at a toll booth reveals a hidden legal loophole. The citizen uses the 10-second rule to avoid an unfair penalty.",
+      "template": "unturned_suspense",
+      "recovery_mode": false,
+      "duration": 13.1,
+      "beats_count": 4,
+      "quality_score": 4,
+      "visual_score": 9.6,
+      "visual_fixes": 0,
+      "aira_verdict": "This script wins retention by turning a mundane traffic stop into a high-stakes legal battle with a satisfying, shareable loophole reveal.",
+      "image_providers": [
+        "cloudflare_flux"
+      ],
+      "tts_engine": "gemini_1call",
+      "publish": {
+        "vault": {
+          "status": "ok",
+          "asset_id": 891064518,
+          "blob_sha": "cf1ea9dcb64818857ddf217df91e7f2a9136a2d1",
+          "filename": "brand_3_thriller_20261216_1517_Toll_Booth_Time_Bomb_Trap.mp4",
+          "asset_api_url": "https://api.github.com/repos/arpitiv/reel-studio-agent/releases/assets/891064518",
+          "download_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/reels-vault/brand_3_thriller_20261216_1517_Toll_Booth_Time_Bomb_Trap.mp4",
+          "size_bytes": 3820730
+        },
+        "drive": {
+          "status": "skipped",
+          "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy."
+        },
+        "youtube": {
+          "status": "error",
+          "error": "name 'contains_synthetic_media' is not defined"
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
     }
   ]
 }
