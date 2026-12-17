@@ -1497,6 +1497,112 @@
         "likes": null,
         "comments": null
       }
+    },
+    {
+      "timestamp": "2026-12-17T08:46:44.497447+00:00",
+      "brand_id": "brand_1_suspense",
+      "blueprint_id": "original",
+      "title": "Bhikhari Jo Daan Deta Tha",
+      "hook": "Har ravivar mandir ke bahar baitha woh bhikhari sau rupaye ka daan kyun karta th",
+      "caption": "Zindagi ka kadwa sach jo aapki soch badal dega! Comment mein batao aapka kya kehna hai. #ZindagiKaKadwaSach #LifeLessons #EmotionalStory #Karma",
+      "tags": [
+        "zindagi ka kadwa sach",
+        "zindagi ka kadwa sach ragni",
+        "zindagi ka kadwa sach status",
+        "zindagi ka kadwa sach song",
+        "zindagi ka kadwa sach movie"
+      ],
+      "topic": "Mandir ke bahar baitha bhikhari jo har Sunday 100 rupaye daan karta tha: A twist that exposes who is truly rich",
+      "summary": "Mandir ke bahar baitha ek bhikhari jab har Sunday daan karta tha, toh sabhi hairan the. Asal sach samne aaya toh sabki aankh khul gayi.",
+      "template": "",
+      "recovery_mode": false,
+      "duration": 33.84,
+      "beats_count": 6,
+      "quality_score": 4,
+      "visual_score": 9.9,
+      "visual_fixes": 0,
+      "aira_verdict": "Deep emotional contrast and high tension twists make this short viral gold.",
+      "image_providers": [
+        "panchatantra_v21",
+        "ai_storybook_vault_db",
+        "pollinations"
+      ],
+      "tts_engine": "gemini_1call",
+      "publish": {
+        "vault": {
+          "status": "ok",
+          "asset_id": 894882330,
+          "blob_sha": "3eb371161b76ad7fd727880d763b04091d926b44",
+          "filename": "brand_1_suspense_20261217_0842_Bhikhari_Jo_Daan_Deta_Tha.mp4",
+          "asset_api_url": "https://api.github.com/repos/arpitiv/reel-studio-agent/releases/assets/894882330",
+          "download_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/reels-vault/brand_1_suspense_20261217_0842_Bhikhari_Jo_Daan_Deta_Tha.mp4",
+          "size_bytes": 4348624
+        },
+        "drive": {
+          "status": "skipped",
+          "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy."
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
+    },
+    {
+      "timestamp": "2026-12-17T09:20:46.525561+00:00",
+      "brand_id": "brand_2_whatif",
+      "blueprint_id": "original",
+      "title": "Bina Bole Samane Wale Ko Kaise Harayein",
+      "hook": "Jab koi tumse bahas kare, toh turant jawab dene ki galti kabhi mat karo.",
+      "caption": "Jab koi tumhe gusse mein kuch kahe, toh turant jawab mat do. Bas teen second ki khamoshi rakho aur kamaal dekho! #DarkPsychology #SocialSkills #MindGames #HindiPsychology",
+      "tags": [
+        "dark psychology hindi",
+        "dark psychology hindi podcast",
+        "dark psychology hindi video",
+        "dark psychology hindi me",
+        "social intelligence"
+      ],
+      "topic": "Mastering the 3-second silence rule to win any argument without speaking.",
+      "summary": "Discover how a simple three-second silence can completely shift power dynamics in any heated conversation.",
+      "template": "mohalla_paradox",
+      "recovery_mode": false,
+      "duration": 34.05,
+      "beats_count": 7,
+      "quality_score": 5,
+      "visual_score": 9.9,
+      "visual_fixes": 0,
+      "aira_verdict": "Silence is the ultimate weapon in modern social manipulation and psychological defense.",
+      "image_providers": [
+        "panchatantra_v21",
+        "ai_storybook_vault_db",
+        "pollinations"
+      ],
+      "tts_engine": "gemini_1call",
+      "publish": {
+        "vault": {
+          "status": "ok",
+          "asset_id": 895009366,
+          "blob_sha": "d46e303b0a041b3b990a7304d8d907825aff749e",
+          "filename": "brand_2_whatif_20261217_0916_Bina_Bole_Samane_Wale_Ko_Kaise_Haray.mp4",
+          "asset_api_url": "https://api.github.com/repos/arpitiv/reel-studio-agent/releases/assets/895009366",
+          "download_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/reels-vault/brand_2_whatif_20261217_0916_Bina_Bole_Samane_Wale_Ko_Kaise_Haray.mp4",
+          "size_bytes": 4509682
+        },
+        "drive": {
+          "status": "skipped",
+          "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy."
+        },
+        "youtube": {
+          "status": "ok",
+          "video_id": "Q9_TBPyg6Wo"
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
     }
   ]
 }
