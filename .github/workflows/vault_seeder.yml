@@ -1,4 +1,4 @@
-name: Harvest Media Vault (v19.4 Thousands of Photos + Real BGM)
+name: Harvest Media Vault (v19.6 Thousands of Photos + Real BGM)
 
 on:
   schedule:
@@ -9,7 +9,7 @@ on:
       photos_per_tag:
         description: 'New moody photos to harvest per category (54 categories × 12 = ~650 photos/run)'
         required: false
-        default: '12'
+        default: '30'
       max_tags:
         description: 'Number of visual categories to scan (max 54)'
         required: false
@@ -37,6 +37,6 @@ jobs:
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
         run: |
-          PHOTOS="${{ github.event.inputs.photos_per_tag || '12' }}"
+          PHOTOS="${{ github.event.inputs.photos_per_tag || '30' }}"
           TAGS="${{ github.event.inputs.max_tags || '54' }}"
           python3 agents/media_vault_harvester.py --photos-per-tag "$PHOTOS" --max-tags "$TAGS"

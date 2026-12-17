@@ -367,7 +367,7 @@ def render_storybook_v18(
 
     from media_vault_harvester import (
         _load_vault_index,
-        _save_vault_index,
+        _save_vault_index_local,
         resolve_photo_for_beat,
     )
 
@@ -379,8 +379,10 @@ def render_storybook_v18(
     topic_slug = hashlib.md5(title_txt.encode("utf-8")).hexdigest()[:8]
 
     vault_index = _load_vault_index(vault, work_dir)
+    staging_root = work_dir / "_vault_stage"
+    staging_root.mkdir(parents=True, exist_ok=True)
     used_keys: Set[str] = set()
-    providers_used: List[str] = ["photo_vault_v19_4"]
+    providers_used: List[str] = ["photo_vault_v19_5"]
     timeline = []
     t_cur = 0.25
 
@@ -398,8 +400,10 @@ def render_storybook_v18(
             pause = 0.20
 
         # Resolve 1 UNIQUE, graded 1:1 photo for EVERY SINGLE BEAT (12-16 unique cuts/reel!)
+        has_real_im = False
         if preloaded_images and idx < len(preloaded_images):
             sq_img = _apply_storybook_grade(preloaded_images[idx])
+            has_real_im = True
         else:
             vtags = beat.get("visual_tags") or []
             pq = str(
@@ -418,9 +422,12 @@ def render_storybook_v18(
                 vault_index=vault_index,
                 used_keys=used_keys,
                 providers_used=providers_used,
+                staging_root=staging_root,
             )
+            has_real_im = False
             if raw_im is not None:
                 sq_img = _apply_storybook_grade(raw_im)
+                has_real_im = True
             elif timeline:
                 # Re-crop previous real photo slightly zoomed rather than EVER showing an empty brown box!
                 sq_img = _crop_zoom_square(timeline[-1]["img"], scale=1.12, px=0.15)
@@ -433,6 +440,7 @@ def render_storybook_v18(
         timeline.append({
             "idx": idx,
             "img": sq_img,
+            "_has_real": has_real_im,
             "samples": samples,
             "emotion": emotion,
             "t0": t_cur,
@@ -442,9 +450,17 @@ def render_storybook_v18(
         })
         t_cur += dur_s + pause
 
-    # Persist any newly harvested photos back to HF Vault index!
-    if "photo_db_live" in providers_used:
-        _save_vault_index(vault, vault_index, work_dir)
+    # Zero-Brown-Box Safety: if Beat 0 ever got a placeholder, backfill from first real photo
+    first_real = next((b["img"] for b in timeline if b.get("_has_real")), None)
+    if first_real is not None:
+        for b in timeline:
+            if not b.get("_has_real"):
+                b["img"] = _crop_zoom_square(first_real, scale=1.08, px=0.10)
+
+    # Single-commit batch upload of any newly fetched photos back to HF Vault!
+    if vault is not None and "photo_db_live" in providers_used:
+        _save_vault_index_local(vault_index, staging_root)
+        vault.upload_folder_path(staging_root, path_in_repo="", commit_message=f"v19.5 Auto-grow visual_db ({topic_slug})")
 
     total_dur = max(4.0, t_cur + 0.40)
     total_frames = int(math.ceil(total_dur * FPS))
@@ -562,6 +578,6 @@ def render_storybook_v18(
         "providers": uniq_p,
         "providers_used": uniq_p,
         "render_engine": "storybook_v18",
-        "engine_version": "v19.4_photo_bgm_vault",
+        "engine_version": "v19.5_turbo_photo_vault",
         "draft_only": False,
     }

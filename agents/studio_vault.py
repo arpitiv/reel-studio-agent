@@ -131,27 +131,80 @@ class StudioVault:
         bucket[:] = [item for item in bucket if item.get("id") != entry_id]
         bucket.append(entry)
 
-    def download_asset(self, vault_path: str) -> Optional[Path]:
+    def download_asset(self, vault_path: str, local_dest: Optional[Path] = None) -> Optional[Path]:
         if not vault_path:
             return None
+        import shutil
         local_path = self.cache_dir / vault_path
         if local_path.exists() and local_path.stat().st_size > 0:
+            if local_dest is not None:
+                dest = Path(local_dest)
+                dest.parent.mkdir(parents=True, exist_ok=True)
+                if dest.resolve() != local_path.resolve():
+                    shutil.copy2(local_path, dest)
+                return dest
             return local_path
         if not self.enabled:
             return None
         try:
             from huggingface_hub import hf_hub_download
-            dl = hf_hub_download(
+            dl = Path(hf_hub_download(
                 repo_id=self.repo_id,
                 filename=vault_path,
                 repo_type="dataset",
                 token=self.token,
                 local_dir=str(self.cache_dir),
-            )
-            return Path(dl)
+            ))
+            if local_dest is not None:
+                dest = Path(local_dest)
+                dest.parent.mkdir(parents=True, exist_ok=True)
+                if dest.resolve() != dl.resolve():
+                    shutil.copy2(dl, dest)
+                return dest
+            return dl
         except Exception as exc:
             print(f"[StudioVault] Download failed for {vault_path}: {exc}")
             return None
+
+    def upload_asset(self, local_path: Path, remote_path: str, commit_message: str = "Update AIRA Vault asset") -> bool:
+        if not self.enabled:
+            return False
+        lp = Path(local_path)
+        if not lp.exists():
+            return False
+        try:
+            api = self._get_api()
+            api.upload_file(
+                path_or_fileobj=str(lp),
+                path_in_repo=str(remote_path).lstrip("/"),
+                repo_id=self.repo_id,
+                repo_type="dataset",
+                commit_message=commit_message,
+            )
+            return True
+        except Exception as exc:
+            print(f"[StudioVault] upload_asset failed for {remote_path}: {exc}")
+            return False
+
+    def upload_folder_path(self, folder_path: Path, path_in_repo: str = "", commit_message: str = "Batch upload AIRA Media Vault") -> bool:
+        if not self.enabled:
+            return False
+        fp = Path(folder_path)
+        if not fp.exists():
+            return False
+        try:
+            api = self._get_api()
+            api.upload_folder(
+                folder_path=str(fp),
+                path_in_repo=str(path_in_repo).strip("/"),
+                repo_id=self.repo_id,
+                repo_type="dataset",
+                commit_message=commit_message,
+            )
+            return True
+        except Exception as exc:
+            print(f"[StudioVault] upload_folder_path failed: {exc}")
+            return False
 
     def _score_tags(self, item_tags: List[str], query_tags: List[str]) -> int:
         if not query_tags:
