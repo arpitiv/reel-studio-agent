@@ -1341,6 +1341,57 @@
         "likes": null,
         "comments": null
       }
+    },
+    {
+      "timestamp": "2026-12-17T04:38:13.033741+00:00",
+      "brand_id": "brand_2_whatif",
+      "blueprint_id": "original",
+      "title": "Room Mein Sabse Confident Aura Kaise Banayein",
+      "hook": "Jab tum kisi room mein jaate ho, toh log tumhe notice kyun nahi karte?",
+      "caption": "Master silent confidence using the two-second rule and slow body language. #darkpsychology #socialintelligence #confidence #mindset",
+      "tags": [
+        "dark psychology hindi",
+        "social intelligence",
+        "confidence building",
+        "body language secrets",
+        "aura mastery"
+      ],
+      "topic": "Building an undeniably confident aura through slow body language and measured pacing.",
+      "summary": "Discover how mastering your movement, lowering your voice tone, and implementing a two-second pause before replying instantly transforms your aura in any social circle.",
+      "template": "mohalla_paradox",
+      "recovery_mode": false,
+      "duration": 34.55,
+      "beats_count": 7,
+      "quality_score": 4,
+      "visual_score": 9.9,
+      "visual_fixes": 0,
+      "aira_verdict": "This slow pacing and psychological contrast locks in viewers instantly by challenging standard extrovert myths.",
+      "image_providers": [
+        "photo_vault_v19_4",
+        "photo_db_mood_fallback",
+        "photo_db_live"
+      ],
+      "tts_engine": "gemini_1call",
+      "publish": {
+        "vault": {
+          "status": "ok",
+          "asset_id": 894012399,
+          "blob_sha": "d9273948493d3ea3fb9258f5550d91a017b04420",
+          "filename": "brand_2_whatif_20261217_0437_Room_Mein_Sabse_Confident_Aura_Kaise.mp4",
+          "asset_api_url": "https://api.github.com/repos/arpitiv/reel-studio-agent/releases/assets/894012399",
+          "download_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/reels-vault/brand_2_whatif_20261217_0437_Room_Mein_Sabse_Confident_Aura_Kaise.mp4",
+          "size_bytes": 3582447
+        },
+        "drive": {
+          "status": "skipped",
+          "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy."
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
     }
   ]
 }
