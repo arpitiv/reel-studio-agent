@@ -324,6 +324,7 @@ def render_storybook_v18(
 
     from panchatantra_vault import (
         apply_cinematic_shot_variant,
+        assign_reel_shots_with_gemini,
         load_panchatantra_index,
         load_used_history,
         save_used_history,
@@ -344,9 +345,9 @@ def render_storybook_v18(
     providers_used: List[str] = ["panchatantra_stock_v22"]
 
     voice_timeline = []
-    visual_cuts = []
+    pending_slots = []
     t_cur = 0.22
-    shot_counter = 0
+    slot_counter = 0
 
     for idx, (wp, beat) in enumerate(paired):
         m_wav = work_dir / f"sb_vo_{idx:02d}.wav"
@@ -383,52 +384,91 @@ def render_storybook_v18(
             str(beat.get("scene_prompt") or ""),
             str(beat.get("visual_prompt") or ""),
             cap,
-            title_txt,
         ]).strip()
 
         for si in range(sub_count):
-            st0 = t_cur + si * sub_dur
-            st1 = t_cur + (si + 1) * sub_dur
-            has_real_im = False
+            pending_slots.append({
+                "slot_idx": slot_counter,
+                "emotion": emotion,
+                "line": f"{cap} | visual: {q_base[:120]}",
+                "q_base": f"{q_base} {title_txt}",
+                "t0": t_cur + si * sub_dur,
+                "end_t": t_cur + (si + 1) * sub_dur,
+                "chunks": chunks,
+            })
+            slot_counter += 1
 
-            if preloaded_images and shot_counter < len(preloaded_images):
-                sq_img = apply_cinematic_shot_variant(preloaded_images[shot_counter], shot_counter, emotion=emotion, brand_id=brand_id)
-                has_real_im = True
-            else:
+        t_cur = beat_end
+
+    # Pass 2: 1-Call Gemini Smart Photo Director matches ALL cuts to exact panchatantra_db scenes!
+    director_map = {}
+    if not preloaded_images and vault is not None:
+        director_map = assign_reel_shots_with_gemini(pending_slots, brand_id, title_txt, pt_index, brand_recent)
+        if director_map:
+            providers_used.append("gemini_photo_director_v22_1")
+
+    items_map = pt_index.get("items") or {}
+    visual_cuts = []
+    for sl in pending_slots:
+        sc_idx = sl["slot_idx"]
+        em = sl["emotion"]
+        has_real_im = False
+        raw_im = None
+        pid = ""
+
+        if preloaded_images and sc_idx < len(preloaded_images):
+            sq_img = apply_cinematic_shot_variant(preloaded_images[sc_idx], sc_idx, emotion=em, brand_id=brand_id)
+            has_real_im = True
+        else:
+            picked_pid = director_map.get(sc_idx, "")
+            if picked_pid and picked_pid in items_map and vault is not None:
+                remote_p = items_map[picked_pid].get("path")
+                if remote_p:
+                    loc = work_dir / f"pt_{picked_pid}.jpg"
+                    try:
+                        if not loc.exists():
+                            vault.download_asset(remote_p, loc)
+                        if loc.exists() and loc.stat().st_size > 10_000:
+                            from PIL import ImageOps
+                            raw_im = ImageOps.fit(Image.open(loc).convert("RGB"), (SQ, SQ), method=Image.Resampling.LANCZOS)
+                            pid = picked_pid
+                            used_in_reel.add(pid)
+                    except Exception:
+                        raw_im = None
+
+            if raw_im is None:
                 raw_im, pid = select_panchatantra_shot(
-                    query_text=q_base,
+                    query_text=sl["q_base"],
                     brand_id=brand_id,
-                    emotion=emotion,
+                    emotion=em,
                     vault=vault,
                     work_dir=work_dir,
                     index_data=pt_index,
                     used_in_reel=used_in_reel,
                     recent_history=brand_recent,
-                    shot_idx=shot_counter,
+                    shot_idx=sc_idx,
                 )
-                if raw_im is not None:
-                    sq_img = apply_cinematic_shot_variant(raw_im, shot_counter, emotion=emotion, brand_id=brand_id)
-                    has_real_im = True
-                    if pid:
-                        brand_recent.append(pid)
-                elif visual_cuts:
-                    sq_img = apply_cinematic_shot_variant(visual_cuts[-1]["img"], shot_counter + 1, emotion=emotion, brand_id=brand_id)
-                else:
-                    grad = np.zeros((SQ, SQ, 3), dtype=np.uint8)
-                    grad[:, :, 0] = 32; grad[:, :, 1] = 24; grad[:, :, 2] = 20
-                    sq_img = Image.fromarray(grad, mode="RGB")
 
-            visual_cuts.append({
-                "shot_idx": shot_counter,
-                "img": sq_img,
-                "_has_real": has_real_im,
-                "t0": st0,
-                "end_t": st1,
-                "chunks": chunks,
-            })
-            shot_counter += 1
+            if raw_im is not None:
+                sq_img = apply_cinematic_shot_variant(raw_im, sc_idx, emotion=em, brand_id=brand_id)
+                has_real_im = True
+                if pid:
+                    brand_recent.append(pid)
+            elif visual_cuts:
+                sq_img = apply_cinematic_shot_variant(visual_cuts[-1]["img"], sc_idx + 1, emotion=em, brand_id=brand_id)
+            else:
+                grad = np.zeros((SQ, SQ, 3), dtype=np.uint8)
+                grad[:, :, 0] = 32; grad[:, :, 1] = 24; grad[:, :, 2] = 20
+                sq_img = Image.fromarray(grad, mode="RGB")
 
-        t_cur = beat_end
+        visual_cuts.append({
+            "shot_idx": sc_idx,
+            "img": sq_img,
+            "_has_real": has_real_im,
+            "t0": sl["t0"],
+            "end_t": sl["end_t"],
+            "chunks": sl["chunks"],
+        })
 
     # Zero-Brown-Box Safety
     first_real = next((c["img"] for c in visual_cuts if c.get("_has_real")), None)
@@ -554,6 +594,6 @@ def render_storybook_v18(
         "providers": uniq_p,
         "providers_used": uniq_p,
         "render_engine": "storybook_v18",
-        "engine_version": "v22.0_panchatantra_stock_master",
+        "engine_version": "v22.1_smart_director_master",
         "draft_only": False,
     }

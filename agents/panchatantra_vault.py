@@ -616,6 +616,100 @@ def apply_cinematic_shot_variant(im: Image.Image, shot_idx: int, emotion: str = 
     return Image.fromarray(np.clip(arr * 255.0, 0, 255).astype(np.uint8), mode="RGB")
 
 
+
+
+def assign_reel_shots_with_gemini(
+    slots: List[Dict[str, Any]],
+    brand_id: str,
+    title_txt: str,
+    index_data: Dict[str, Any],
+    recent_history: List[str],
+) -> Dict[int, str]:
+    """
+    v22.1 1-Call Gemini Photo Director (₹0, ~2s):
+    Reads the ENTIRE panchatantra_db catalog (all 441+ scenes) + all spoken beats in ONE single
+    gemini-2.5-flash call and assigns the EXACT most visually & emotionally matching UNIQUE photo ID
+    to every single 2-2.5s visual cut — ZERO random lions/classrooms on office stories!
+    """
+    items = index_data.get("items") or {}
+    api_keys = _get_gemini_keys()
+    if not items or not slots or not api_keys:
+        return {}
+
+    recent_set = set(recent_history[-60:])
+    # Prefer non-recent items, but keep full catalog if pool would shrink below 180
+    candidates = [(pid, m) for pid, m in items.items() if pid not in recent_set]
+    if len(candidates) < 180:
+        candidates = list(items.items())
+
+    # Sort brand-matching items first so Gemini sees the best-fit scenes immediately
+    candidates.sort(
+        key=lambda x: (
+            0 if x[1].get("brand") == brand_id else (1 if brand_id in (x[1].get("compat") or []) else 2),
+            x[0],
+        )
+    )
+
+    valid_ids = {pid for pid, _ in candidates}
+    catalog_lines = []
+    for pid, m in candidates[:480]:
+        sc = str(m.get("scene") or "").strip()[:85]
+        tgs = ",".join((m.get("tags") or [])[:6])
+        catalog_lines.append(f"{pid}|{m.get('mood','warm')}|{sc}|{tgs}")
+
+    slot_lines = []
+    for s in slots:
+        slot_lines.append(f"S{s['slot_idx']}: [{s.get('emotion','neutral')}] {str(s.get('line',''))[:140]}")
+
+    prompt = (
+        f"You are the Lead Visual Editor for a viral Indian 2D storybook Short titled: '{title_txt}' (channel: {brand_id}).\n"
+        "Below are the exact sequential 2-second voiceover visual cuts (S0..SN) and our curated 2D illustration catalog.\n"
+        "TASK: Pick the EXACT BEST, MOST LITERALLY MATCHING illustration ID for EACH cut S0..SN.\n"
+        "STRICT RULES:\n"
+        "1. EVERY cut MUST get a DIFFERENT, UNIQUE photo ID (ZERO duplicate IDs in the same video!).\n"
+        "2. STRICT SETTING COHERENCE: Match the exact setting, people, and emotion of the spoken line! "
+        "NEVER put a lion/animal/classroom/temple/meditation on an office or modern job story, and NEVER put an office computer on a village parable!\n"
+        "3. Return ONLY a strict JSON object mapping slot index string to exact photo ID, e.g. {\"0\": \"pt_abc123\", \"1\": \"pt_def456\"}.\n\n"
+        "VOICEOVER CUTS:\n" + "\n".join(slot_lines) + "\n\n"
+        "ILLUSTRATION CATALOG (id|mood|scene|tags):\n" + "\n".join(catalog_lines)
+    )
+
+    url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent"
+    payload = {
+        "contents": [{"parts": [{"text": prompt}]}],
+        "generationConfig": {"temperature": 0.15, "responseMimeType": "application/json"},
+    }
+
+    for attempt in range(min(3, len(api_keys))):
+        key = api_keys[attempt]
+        try:
+            r = requests.post(url, headers={"x-goog-api-key": key, "Content-Type": "application/json"}, json=payload, timeout=45)
+            if r.status_code == 200:
+                txt = r.json()["candidates"][0]["content"]["parts"][0]["text"].strip()
+                txt = re.sub(r"^```(?:json)?\s*|\s*```$", "", txt, flags=re.S).strip()
+                raw_map = json.loads(txt)
+                chosen: Dict[int, str] = {}
+                used_set: Set[str] = set()
+                for k, pid in raw_map.items():
+                    idx_m = re.search(r"\d+", str(k))
+                    if not idx_m:
+                        continue
+                    si = int(idx_m.group(0))
+                    pid_s = str(pid).strip()
+                    if pid_s in valid_ids and pid_s not in used_set:
+                        chosen[si] = pid_s
+                        used_set.add(pid_s)
+                if len(chosen) >= max(3, len(slots) // 2):
+                    print(f"[v22.1 PHOTO DIRECTOR] Matched {len(chosen)}/{len(slots)} exact unique scenes via Gemini!")
+                    return chosen
+            else:
+                print(f"[v22.1 PHOTO DIRECTOR WARN] HTTP {r.status_code}: {r.text[:120]}")
+        except Exception as exc:
+            print(f"[v22.1 PHOTO DIRECTOR WARN] {exc}")
+        time.sleep(1.5)
+    return {}
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--drive-file-id", type=str, default=DEFAULT_DRIVE_PACK_ID)

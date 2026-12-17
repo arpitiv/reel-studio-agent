@@ -584,7 +584,7 @@ PSYCHOLOGY RULES:
 
 Return ONLY valid JSON:
 {{
-  "title": "Punchy title (max 58 chars)",
+  "title": "SIMPLE 3-5 word crystal-clear emotional Hinglish/Hindi hook title everyone understands in 1 second (e.g. Ghamand Ki Asli Keemat, Papa Ke Purane Joote, Asli Dost Kaise Pehchane — NEVER cryptic timestamps/jargon like 5:02 AM Logbook or Protocol 7!)",
   "summary": "1-sentence plot summary including the real-world twist",
   "logical_clue": "{winner.get('physical_clue', '')}",
   "mind_blowing_twist": "{winner.get('logical_twist', '')}",
