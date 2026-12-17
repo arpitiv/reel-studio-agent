@@ -283,7 +283,7 @@ def _tag_batch_with_gemini_vision(batch_items: List[Tuple[str, Path]], api_keys:
         "Allowed moods: warm, dark, emotional, calm, dramatic."
     )
 
-    url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent"
+    url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent"
     payload = {
         "contents": [{
             "parts": [
@@ -674,14 +674,21 @@ def assign_reel_shots_with_gemini(
         "ILLUSTRATION CATALOG (id|mood|scene|tags):\n" + "\n".join(catalog_lines)
     )
 
-    url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent"
+    models_to_try = [
+        "gemini-3.5-flash-lite",
+        "gemini-3.8-flash",
+        "gemini-4-hydrogen",
+        "gemini-4-neon",
+    ]
     payload = {
         "contents": [{"parts": [{"text": prompt}]}],
         "generationConfig": {"temperature": 0.15, "responseMimeType": "application/json"},
     }
 
-    for attempt in range(min(3, len(api_keys))):
-        key = api_keys[attempt]
+    for attempt in range(min(4, max(len(api_keys), len(models_to_try)))):
+        key = api_keys[attempt % len(api_keys)]
+        model_name = models_to_try[attempt % len(models_to_try)]
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_name}:generateContent"
         try:
             r = requests.post(url, headers={"x-goog-api-key": key, "Content-Type": "application/json"}, json=payload, timeout=45)
             if r.status_code == 200:
