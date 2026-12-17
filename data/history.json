@@ -1548,6 +1548,61 @@
         "likes": null,
         "comments": null
       }
+    },
+    {
+      "timestamp": "2026-12-17T09:20:46.525561+00:00",
+      "brand_id": "brand_2_whatif",
+      "blueprint_id": "original",
+      "title": "Bina Bole Samane Wale Ko Kaise Harayein",
+      "hook": "Jab koi tumse bahas kare, toh turant jawab dene ki galti kabhi mat karo.",
+      "caption": "Jab koi tumhe gusse mein kuch kahe, toh turant jawab mat do. Bas teen second ki khamoshi rakho aur kamaal dekho! #DarkPsychology #SocialSkills #MindGames #HindiPsychology",
+      "tags": [
+        "dark psychology hindi",
+        "dark psychology hindi podcast",
+        "dark psychology hindi video",
+        "dark psychology hindi me",
+        "social intelligence"
+      ],
+      "topic": "Mastering the 3-second silence rule to win any argument without speaking.",
+      "summary": "Discover how a simple three-second silence can completely shift power dynamics in any heated conversation.",
+      "template": "mohalla_paradox",
+      "recovery_mode": false,
+      "duration": 34.05,
+      "beats_count": 7,
+      "quality_score": 5,
+      "visual_score": 9.9,
+      "visual_fixes": 0,
+      "aira_verdict": "Silence is the ultimate weapon in modern social manipulation and psychological defense.",
+      "image_providers": [
+        "panchatantra_v21",
+        "ai_storybook_vault_db",
+        "pollinations"
+      ],
+      "tts_engine": "gemini_1call",
+      "publish": {
+        "vault": {
+          "status": "ok",
+          "asset_id": 895009366,
+          "blob_sha": "d46e303b0a041b3b990a7304d8d907825aff749e",
+          "filename": "brand_2_whatif_20261217_0916_Bina_Bole_Samane_Wale_Ko_Kaise_Haray.mp4",
+          "asset_api_url": "https://api.github.com/repos/arpitiv/reel-studio-agent/releases/assets/895009366",
+          "download_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/reels-vault/brand_2_whatif_20261217_0916_Bina_Bole_Samane_Wale_Ko_Kaise_Haray.mp4",
+          "size_bytes": 4509682
+        },
+        "drive": {
+          "status": "skipped",
+          "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy."
+        },
+        "youtube": {
+          "status": "ok",
+          "video_id": "Q9_TBPyg6Wo"
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
     }
   ]
 }
