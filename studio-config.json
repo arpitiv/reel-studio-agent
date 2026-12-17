@@ -1,5 +1,5 @@
 {
-  "version": "19.6",
+  "version": "20.0",
   "team": {
     "founder_name": "Arpit",
     "aira": {
@@ -127,7 +127,7 @@
       "language": "hinglish",
       "target_region": "IN",
       "template": "mohalla_paradox",
-      "content_mode": "",
+      "content_mode": "standalone_explainer",
       "narrator_mode": "single",
       "ai_label": false,
       "art_style": "Moody atmospheric 2D Indian graphic-novel illustration, deep twilight indigo shadows with warm amber highlights, sharp ink outlines, expressive human psychology scenes",
@@ -157,7 +157,7 @@
         "drive": true,
         "instagram": false,
         "facebook": false,
-        "youtube": false
+        "youtube": true
       },
       "publish_slot_ist": "13:45 IST",
       "short_name": "DIMAG KI CHAAL",
@@ -180,9 +180,7 @@
       "cast_style": "animal",
       "target_duration_sec": "55-75",
       "visual_engine": "storybook_v18",
-      "character_bible": "Sharp observant young Indian narrator and friends in modern casual hoodies/shirts, expressive eyes, moody warm-amber vs deep-indigo 2D graphic-novel style",
-      "book_theme": "",
-      "_synced_theme_sig": "||Real-Life Human Psychology, Fake Friends Detection, Manipulation Defense & Sharp Social Intelligence in everyday conversational Hinglish."
+      "character_bible": "Sharp observant young Indian narrator and friends in modern casual hoodies/shirts, expressive eyes, moody warm-amber vs deep-indigo 2D graphic-novel style"
     },
     {
       "id": "brand_3_thriller",
@@ -311,8 +309,7 @@
       "cast_style": "animal",
       "target_duration_sec": "55-75",
       "visual_engine": "storybook_v18",
-      "character_bible": "Relatable young salaried Indian professional in crisp casual office shirt, modern urban apartment/cafe scenes, clean teal-and-gold 2D editorial illustration",
-      "_synced_theme_sig": "||Indian Middle-Class Money Psychology, EMI & Show-Off Traps, Salary Reality & Smart Financial Mindset in raw relatable Hinglish."
+      "character_bible": "Relatable young salaried Indian professional in crisp casual office shirt, modern urban apartment/cafe scenes, clean teal-and-gold 2D editorial illustration"
     },
     {
       "id": "brand_5_cinedecode",

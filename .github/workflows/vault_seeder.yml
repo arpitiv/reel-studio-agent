@@ -1,22 +1,18 @@
-name: Harvest Media Vault (v19.6 Thousands of Photos + Real BGM)
+name: Harvest AI Storybook Vault (v20.0 Pure 2D Indian Art)
 
 on:
   schedule:
-    # Weekly Sunday 3:00 AM IST autonomous Vault expansion (adds fresh moody photos + CC0 BGM)
-    - cron: '30 21 * * 6'
+    # Daily 3:00 AM IST autonomous AI 2D Storybook Vault expansion (+48 fresh illustrations/day)
+    - cron: '30 21 * * *'
   workflow_dispatch:
     inputs:
-      photos_per_tag:
-        description: 'New moody photos to harvest per category (54 categories × 12 = ~650 photos/run)'
+      count:
+        description: 'Number of pure 2D Indian AI Storybook illustrations to generate (max 48 per run)'
         required: false
-        default: '30'
-      max_tags:
-        description: 'Number of visual categories to scan (max 54)'
-        required: false
-        default: '54'
+        default: '48'
 
 jobs:
-  harvest-media-vault:
+  harvest-ai-storybook-vault:
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
@@ -29,14 +25,13 @@ jobs:
       - name: Install Python Dependencies
         run: pip install -q -r requirements.txt
 
-      - name: Harvest 1,000+ Moody Photos & Real CC0 BGM to HF Vault
+      - name: Generate & Batch-Upload Pure 2D AI Storybook Illustrations to HF Vault
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
           HF_API_TOKEN: ${{ secrets.HF_API_TOKEN }}
           HF_VAULT_REPO: ${{ secrets.HF_VAULT_REPO }}
-          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
-          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
         run: |
-          PHOTOS="${{ github.event.inputs.photos_per_tag || '30' }}"
-          TAGS="${{ github.event.inputs.max_tags || '54' }}"
-          python3 agents/media_vault_harvester.py --photos-per-tag "$PHOTOS" --max-tags "$TAGS"
+          COUNT="${{ github.event.inputs.count || '48' }}"
+          python3 agents/ai_storybook_vault.py --count "$COUNT"
