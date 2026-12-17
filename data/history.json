@@ -1442,6 +1442,61 @@
         "likes": null,
         "comments": null
       }
+    },
+    {
+      "timestamp": "2026-12-17T08:12:45.044965+00:00",
+      "brand_id": "brand_2_whatif",
+      "blueprint_id": "original",
+      "title": "Dark Psychology: Dheere Barbaadi Ka Jaal",
+      "hook": "Agar koi tumhara time roz sirf paanch minute kharab kare, toh bhaago!",
+      "caption": "Chhoti chhoti aadat aur roz ka 5 minute wala compromise tumhe kaise andar se khokhla kar raha hai? Yeh dark psychology rule har kisi ko pata hona chahiye. #darkpsychologyhindi #psychologyfacts #dimagkichaal #selfimprovement",
+      "tags": [
+        "dark psychology hindi",
+        "boiling frog effect hindi",
+        "toxic habits psychology",
+        "fake friends test",
+        "dimag ki chaal"
+      ],
+      "topic": "How the Boiling Frog Effect slowly destroys your boundaries and habits without triggering your mental alarm.",
+      "summary": "This script exposes the Boiling Frog Effect in everyday Indian friendships and daily habits. It shows why gradual disrespect feels harmless at first and gives a 2-step stranger test to break out.",
+      "template": "mohalla_paradox",
+      "recovery_mode": false,
+      "duration": 61.05,
+      "beats_count": 12,
+      "quality_score": 5,
+      "visual_score": 9.9,
+      "visual_fixes": 0,
+      "aira_verdict": "Opens with an immediate relatable boundary clash, plants the tolerance trap, and lands a crisp physics-to-psychology twist with an actionable stranger test.",
+      "image_providers": [
+        "ai_storybook_v20",
+        "ai_storybook_vault_db",
+        "pollinations"
+      ],
+      "tts_engine": "edge",
+      "publish": {
+        "vault": {
+          "status": "ok",
+          "asset_id": 894748670,
+          "blob_sha": "2263f0eda25a02f5c5b777035e8d062d7bef818c",
+          "filename": "brand_2_whatif_20261217_0807_Dark_Psychology_Dheere_Barbaadi_Ka_J.mp4",
+          "asset_api_url": "https://api.github.com/repos/arpitiv/reel-studio-agent/releases/assets/894748670",
+          "download_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/reels-vault/brand_2_whatif_20261217_0807_Dark_Psychology_Dheere_Barbaadi_Ka_J.mp4",
+          "size_bytes": 8302595
+        },
+        "drive": {
+          "status": "skipped",
+          "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy."
+        },
+        "youtube": {
+          "status": "ok",
+          "video_id": "dSE_W3Y9KHs"
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
     }
   ]
 }
