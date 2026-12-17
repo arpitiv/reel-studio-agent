@@ -96,7 +96,7 @@
         "drive": true,
         "instagram": true,
         "facebook": false,
-        "youtube": false
+        "youtube": true
       },
       "publish_slot_ist": "05:00 IST",
       "short_name": "ASLI SACH",
