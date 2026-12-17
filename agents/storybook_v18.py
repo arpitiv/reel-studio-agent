@@ -539,7 +539,7 @@ def render_storybook_v18(
         "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
         "-i", str(mix_wav),
         "-c:v", "libx264", "-preset", "medium", "-crf", "22", "-maxrate", "4.2M", "-bufsize", "8.4M",
-        "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart",
+        "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart",
         "-shortest", str(out_mp4),
     ], stdin=subprocess.PIPE)
     assert ff.stdin is not None

@@ -1,5 +1,5 @@
 {
-  "version": "22.1",
+  "version": "22.2",
   "team": {
     "founder_name": "Arpit",
     "aira": {
@@ -91,7 +91,7 @@
       "secret_prefix": "BRAND_1",
       "platforms": {
         "drive": true,
-        "instagram": false,
+        "instagram": true,
         "facebook": false,
         "youtube": true
       },
@@ -156,7 +156,7 @@
       "secret_prefix": "BRAND_2",
       "platforms": {
         "drive": true,
-        "instagram": false,
+        "instagram": true,
         "facebook": false,
         "youtube": true
       },
@@ -220,7 +220,7 @@
       "secret_prefix": "BRAND_3",
       "platforms": {
         "drive": true,
-        "instagram": false,
+        "instagram": true,
         "facebook": false,
         "youtube": true
       },
@@ -285,7 +285,7 @@
       "secret_prefix": "BRAND_4",
       "platforms": {
         "drive": true,
-        "instagram": false,
+        "instagram": true,
         "facebook": false,
         "youtube": true
       },
@@ -349,7 +349,7 @@
       "secret_prefix": "BRAND_5",
       "platforms": {
         "drive": true,
-        "instagram": false,
+        "instagram": true,
         "facebook": false,
         "youtube": true
       },
@@ -412,7 +412,7 @@
       "secret_prefix": "BRAND_6",
       "platforms": {
         "drive": true,
-        "instagram": false,
+        "instagram": true,
         "facebook": false,
         "youtube": true
       },

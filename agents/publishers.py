@@ -273,6 +273,103 @@ def delete_temp_github_release(release_id: int, tag_name: str):
         pass
 
 
+
+def upload_temp_public_mp4(mp4_path: str) -> dict:
+    """Uploads rendered Reel MP4 to a 1-hour auto-expiring direct public MP4 host
+    so Instagram Graph API (via Make.com) can fetch the raw MP4 cleanly even from a private GitHub repo."""
+    ua = {"User-Agent": "Mozilla/5.0 (compatible; AIRA-Studio-OS/22.2)"}
+    filename = os.path.basename(mp4_path)
+    errors = []
+
+    # Primary: Litterbox (1h auto-expiring direct .mp4, up to 1GB, zero auth)
+    try:
+        with open(mp4_path, "rb") as f:
+            r = requests.post(
+                "https://litterbox.catbox.moe/resources/internals/api.php",
+                data={"reqtype": "fileupload", "time": "1h"},
+                files={"fileToUpload": (filename, f, "video/mp4")},
+                headers=ua,
+                timeout=120,
+            )
+        url = (r.text or "").strip()
+        if r.status_code == 200 and url.startswith("https://") and url.endswith(".mp4"):
+            return {"status": "ok", "url": url, "host": "litterbox"}
+        errors.append(f"litterbox:{r.status_code}:{url[:80]}")
+    except Exception as exc:
+        errors.append(f"litterbox:{str(exc)[:80]}")
+
+    # Fallback 1: tmpfiles.org (1h auto-expiring, direct /dl/ link)
+    try:
+        with open(mp4_path, "rb") as f:
+            r = requests.post(
+                "https://tmpfiles.org/api/v1/upload",
+                files={"file": (filename, f, "video/mp4")},
+                headers=ua,
+                timeout=120,
+            )
+        if r.status_code == 200:
+            raw_url = (r.json().get("data") or {}).get("url", "")
+            if raw_url.startswith("http"):
+                direct_url = raw_url.replace("http://", "https://").replace("tmpfiles.org/", "tmpfiles.org/dl/", 1)
+                return {"status": "ok", "url": direct_url, "host": "tmpfiles"}
+        errors.append(f"tmpfiles:{r.status_code}")
+    except Exception as exc:
+        errors.append(f"tmpfiles:{str(exc)[:80]}")
+
+    # Fallback 2: 0x0.st
+    try:
+        with open(mp4_path, "rb") as f:
+            r = requests.post(
+                "https://0x0.st",
+                files={"file": (filename, f, "video/mp4")},
+                headers=ua,
+                timeout=120,
+            )
+        url = (r.text or "").strip()
+        if r.status_code == 200 and url.startswith("https://"):
+            return {"status": "ok", "url": url, "host": "0x0"}
+        errors.append(f"0x0:{r.status_code}")
+    except Exception as exc:
+        errors.append(f"0x0:{str(exc)[:80]}")
+
+    return {"status": "error", "reason": "Public MP4 hosting failed: " + " | ".join(errors)}
+
+
+def publish_instagram_via_make(
+    video_url: str,
+    caption: str,
+    ig_user_id: str,
+    webhook_url: str,
+    brand_id: str = "",
+    title: str = "",
+) -> dict:
+    """Publishes an Instagram Reel via Make.com Custom Webhook (official Meta Graph API, zero Meta Dev Portal)."""
+    if not webhook_url or not ig_user_id or not video_url:
+        return {"status": "skipped", "reason": "Missing MAKE_IG_WEBHOOK_URL, IG_USER_ID, or public video_url"}
+
+    payload = {
+        "ig_user_id": str(ig_user_id).strip(),
+        "video_url": str(video_url).strip(),
+        "caption": (caption or "")[:2100],
+        "brand_id": str(brand_id or ""),
+        "title": str(title or "")[:120],
+    }
+
+    def _post():
+        r = requests.post(webhook_url.strip(), json=payload, timeout=120)
+        if r.status_code not in (200, 201, 202, 204):
+            raise RuntimeError(f"Make webhook HTTP {r.status_code}: {r.text[:180]}")
+        return r
+
+    resp = _run_with_retry(_post, attempts=3, base_delay=4.0)
+    return {
+        "status": "ok",
+        "provider": "make_webhook",
+        "ig_user_id": payload["ig_user_id"],
+        "response": (resp.text or "Accepted").strip()[:160],
+    }
+
+
 def publish_instagram_reel(video_url: str, caption: str, ig_user_id: str, meta_token: str) -> dict:
     if not ig_user_id or not meta_token or not video_url:
         return {"status": "skipped", "reason": "Missing IG credentials or public video_url"}

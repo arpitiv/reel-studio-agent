@@ -27,6 +27,8 @@ from publishers import (
     delete_temp_github_release,
     publish_facebook_reel,
     publish_instagram_reel,
+    publish_instagram_via_make,
+    upload_temp_public_mp4,
     publish_youtube_short,
     upload_temp_github_release,
     upload_to_drive,
@@ -1473,23 +1475,43 @@ def produce_and_publish(brand: dict, config: dict, plan: dict, skip_jitter: bool
         prefix = brand.get("secret_prefix", brand["id"].upper())
         if platforms.get("instagram") or platforms.get("facebook"):
             try:
-                meta_token = os.environ.get(f"{prefix}_META_TOKEN", "") or os.environ.get("META_SYSTEM_USER_TOKEN", "")
-                rel = upload_temp_github_release(str(out_mp4), f"tmp-{brand['id']}-{stamp}")
-                if rel.get("status") == "ok":
-                    if platforms.get("instagram"):
-                        try:
-                            ig_tok = os.environ.get(f"{prefix}_IG_ACCESS_TOKEN", "") or meta_token
-                            pub_results["instagram"] = publish_instagram_reel(rel["download_url"], caption, os.environ.get(f"{prefix}_IG_USER_ID", ""), ig_tok)
-                        except Exception as exc:
-                            pub_results["instagram"] = {"status": "error", "error": str(exc)[:220]}
-                    if platforms.get("facebook"):
-                        try:
-                            pub_results["facebook"] = publish_facebook_reel(rel["download_url"], caption, os.environ.get(f"{prefix}_FB_PAGE_ID", ""), meta_token)
-                        except Exception as exc:
-                            pub_results["facebook"] = {"status": "error", "error": str(exc)[:220]}
-                    delete_temp_github_release(rel["release_id"], rel["tag_name"])
+                make_webhook = os.environ.get("MAKE_IG_WEBHOOK_URL", "").strip()
+                ig_uid = os.environ.get(f"{prefix}_IG_USER_ID", "").strip()
+                fb_pid = os.environ.get(f"{prefix}_FB_PAGE_ID", "").strip()
+                meta_token = os.environ.get(f"{prefix}_META_TOKEN", "").strip() or os.environ.get("META_SYSTEM_USER_TOKEN", "").strip()
+                ig_tok = os.environ.get(f"{prefix}_IG_ACCESS_TOKEN", "").strip() or meta_token
+
+                need_ig_make = bool(platforms.get("instagram") and make_webhook and ig_uid)
+                need_ig_direct = bool(platforms.get("instagram") and not need_ig_make and ig_uid and ig_tok)
+                need_fb_direct = bool(platforms.get("facebook") and fb_pid and meta_token)
+
+                if need_ig_make or need_ig_direct or need_fb_direct:
+                    pub_host = upload_temp_public_mp4(str(out_mp4))
+                    if pub_host.get("status") == "ok":
+                        pub_url = pub_host["url"]
+                        if need_ig_make:
+                            try:
+                                pub_results["instagram"] = publish_instagram_via_make(
+                                    pub_url, caption, ig_uid, make_webhook,
+                                    brand_id=brand["id"], title=plan.get("title", ""),
+                                )
+                            except Exception as exc:
+                                pub_results["instagram"] = {"status": "error", "error": str(exc)[:220]}
+                        elif need_ig_direct:
+                            try:
+                                pub_results["instagram"] = publish_instagram_reel(pub_url, caption, ig_uid, ig_tok)
+                            except Exception as exc:
+                                pub_results["instagram"] = {"status": "error", "error": str(exc)[:220]}
+                        if need_fb_direct:
+                            try:
+                                pub_results["facebook"] = publish_facebook_reel(pub_url, caption, fb_pid, meta_token)
+                            except Exception as exc:
+                                pub_results["facebook"] = {"status": "error", "error": str(exc)[:220]}
+                    else:
+                        pub_results["meta_hosting"] = pub_host
                 else:
-                    pub_results["meta_hosting"] = rel
+                    if platforms.get("instagram"):
+                        pub_results["instagram"] = {"status": "skipped", "reason": f"Missing MAKE_IG_WEBHOOK_URL or {prefix}_IG_USER_ID"}
             except Exception as exc:
                 pub_results["meta_hosting"] = {"status": "error", "error": str(exc)[:220]}
 
