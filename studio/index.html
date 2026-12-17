@@ -649,7 +649,7 @@ nav.bottom-nav, .bottom-nav {
     </svg>
     <div style="min-width:0">
       <div class="brand-title">AIRA Studio</div>
-      <span class="brand-sub">Autonomous OS · v22.3</span>
+      <span class="brand-sub">Autonomous OS · v22.4</span>
     </div>
   </div>
   <div class="header-actions">
@@ -715,7 +715,7 @@ nav.bottom-nav, .bottom-nav {
       <div class="row between" style="gap:8px;align-items:center">
         <div>
           <div style="font-size:13px;font-weight:700">6 Active Channels</div>
-          <div class="mute" style="font-size:11px" id="studyModeNote">v22.3 · Gemini Photo Director + 441 Panchatantra Vault · Tap channel to open drawer</div>
+          <div class="mute" style="font-size:11px" id="studyModeNote">v22.4 · Gemini Photo Director + 441 Panchatantra Vault · Tap channel to open drawer</div>
         </div>
         <button class="pri sm" onclick="triggerWorkflow('daily_creator.yml',{})">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
@@ -899,8 +899,8 @@ nav.bottom-nav, .bottom-nav {
         </div>
 
         <div class="row" style="flex-wrap:nowrap">
-          <input id="chatInput" style="padding:8px 10px" placeholder="Speak or type order for AIRA & team..." onkeydown="if(event.key==='Enter')sendBoardroom()">
-          <button class="pri sm" style="padding:8px 14px" onclick="sendBoardroom()">Send</button>
+          <input id="chatInput" style="padding:8px 10px" placeholder="Speak or type order for AIRA & team..." onkeydown="if(event.key==='Enter')sendBoardroom(false)">
+          <button class="pri sm" style="padding:8px 14px" onclick="sendBoardroom(false)">Send</button>
         </div>
       </div>
     </div>
@@ -1997,14 +1997,13 @@ function renderLibrary() {
         ${r.visual_score ? `<span class="pill info">Visual ${r.visual_score}/10</span>` : ''}
         ${vault.status === 'ok' ? '<span class="pill ok">Vault</span>' : ''}
         ${drive.status === 'ok' ? '<span class="pill info">Drive</span>' : ''}
-        ${pub.instagram?.status === 'ok' ? '<span class="pill ok">IG</span>' : ''}
-        ${pub.facebook?.status === 'ok' ? '<span class="pill ok">FB</span>' : ''}
-        ${pub.youtube?.status === 'ok' ? '<span class="pill ok">YT Live</span>' : (pub.youtube?.error || pub.youtube?.reason ? `<span class="pill err" title="${esc(pub.youtube.error || pub.youtube.reason)}">YT Err: ${esc(String(pub.youtube.error || pub.youtube.reason).slice(0, 38))}</span>` : '')}
+        ${pub.youtube?.status === 'ok' ? '<span class="pill ok">YT Live</span>' : (pub.youtube?.error || pub.youtube?.reason ? `<span class="pill err" title="${esc(pub.youtube.error || pub.youtube.reason)}">YT Err</span>` : '')}
+        ${pub.instagram?.status === 'ok' ? '<span class="pill ok">IG Live</span>' : (pub.instagram?.error ? `<span class="pill err" title="${esc(pub.instagram.error)}">IG Err</span>` : '')}
+        ${(pub.facebook?.status === 'ok' || pub.instagram?.status === 'ok') ? '<span class="pill ok">FB Live</span>' : ''}
       </div>
       <div class="row">
-        ${vault.asset_api_url ? `<button class="pri sm" onclick="playVaultVideo('${safeIdx}')">Play</button>` : ''}
-        ${vault.asset_api_url ? `<button class="sm" style="background:linear-gradient(135deg,#e1306c,#f77737);color:#fff;border:none" onclick="shareToIGFB('${safeIdx}')">Share IG/FB</button>` : ''}
-        ${vault.asset_api_url ? `<button class="sm" onclick="downloadVaultVideo('${safeIdx}')">Download</button>` : ''}
+        ${(vault.asset_api_url && (Date.now() - Date.parse(r.timestamp || 0) < 86400000)) ? `<button class="pri sm" onclick="playVaultVideo('${safeIdx}')">Play</button>` : ''}
+        ${(vault.asset_api_url && (Date.now() - Date.parse(r.timestamp || 0) < 86400000)) ? `<button class="sm" onclick="downloadVaultVideo('${safeIdx}')">Download</button>` : ''}
         <button class="sm ghost" onclick="copyText(window._libCache['${safeIdx}'].title,'Title copied')">Title</button>
         <button class="sm ghost" onclick="copyText(window._libCache['${safeIdx}'].caption,'Caption copied')">Caption</button>
       </div>` : `<div class="reel-err">${esc(r.error)}</div>`}
@@ -2219,7 +2218,7 @@ function renderStudyUI() {
   if (b2) { b2.textContent = on ? 'Study ON' : 'Study OFF'; b2.className = on ? 'sm pri' : 'sm'; }
   if (note) note.textContent = on
     ? 'Study Mode ON · Auto-publish paused while All-5 agents train'
-    : 'AIRA Studio OS v22.3 · Gemini Photo Director + 441 Panchatantra Vault';
+    : 'AIRA Studio OS v22.4 · Gemini Photo Director + 441 Panchatantra Vault';
 }
 
 async function toggleStudyMode() {
@@ -2457,7 +2456,7 @@ function stopVoiceInput(autoSend = false) {
   const ceo = document.getElementById('tile-ceo');
   if (ceo) ceo.classList.remove('speaking');
   const txt = (document.getElementById('chatInput')?.value || '').trim();
-  if (autoSend && txt) sendBoardroom();
+  if (autoSend && txt) sendBoardroom(true);
   else document.getElementById('liveSubtitle').textContent = 'Mic OFF — tap Mic to start hands-free call';
 }
 
@@ -2541,7 +2540,7 @@ function startListeningCycle() {
     const finalTxt = inp.value.trim();
     if (heardAny && finalTxt) {
       pauseListeningForReply();
-      sendBoardroom();
+      sendBoardroom(true);
     } else if (!S.micPausedForReply) {
       // Auto-keep mic alive hands-free! Never auto-turn off!
       clearTimeout(S.micRestartTimer);
@@ -2841,9 +2840,12 @@ async function callBoardroomGemini(prompt) {
   throw new Error(lastErr || 'Gemini unavailable');
 }
 
-async function sendBoardroom() {
-  if (!S.micLockedOn) unlockAudio();
-  else unlockAudioElementMuted();
+async function sendBoardroom(viaVoice = false) {
+  const _wantVoice = Boolean(viaVoice && S.speakerOn);
+  if (_wantVoice) {
+    if (!S.micLockedOn) unlockAudio();
+    else unlockAudioElementMuted();
+  }
   const inp = document.getElementById('chatInput');
   const q = inp.value.trim();
   if (!q) return;
@@ -2872,10 +2874,10 @@ async function sendBoardroom() {
     recent_reels: (S.history?.reels || []).slice(-4).map((r) => ({ title: r.title, script: r.quality_score, visual: r.visual_score, cuts: r.beats_count, error: r.error || null })),
   };
 
-  const execPatchRule = `FULL AUTONOMOUS OPERATIONS BRAIN (AUTO-EXECUTE ON — NO APPROVAL WAIT!):
-- You have LIVE autonomous control over studio-config.json (book_theme, niche, content_mode: "standalone"|"serialized_drama"|"book_breakdown", art_style, character_bible, weekly_topics, custom_topic_queue, enabled, study_mode, benchmark_channels) AND can immediately launch daily_creator.yml by setting "trigger_brand": "<brand_id>" inside config_patch.
-- Any config_patch you output is AUTO-EXECUTED immediately without waiting for Founder approval, so speak in action-completed tense ("Kar diya Arpit...") when emitting a patch.
-- STRICT HONESTY RULE: You CANNOT edit Python/JS source code or renew expired OAuth tokens. If the founder reports a code bug or expired token, NEVER lie or say "main abhi thik karti hoon" — state clearly what you CAN auto-fix vs what needs a code/token update.`;
+  const execPatchRule = `FOUNDER PERMISSION OPERATIONS BRAIN (APPROVAL REQUIRED!):
+- You can propose live changes to studio-config.json (enabled, study_mode, weekly_topics, custom_topic_queue, niche, art_style) OR trigger daily_creator.yml via "trigger_brand": "<brand_id>" inside config_patch.
+- IMPORTANT: Never claim a change is already applied! Ask the founder to tap Approve on the card below (e.g., "Approve daba do Arpit, main turant apply kar dungi").
+- STRICT HONESTY RULE: You CANNOT edit Python/JS source code or renew expired OAuth tokens.`;
 
   // === LIVE MULTI-AGENT COUNCIL ROUNDTABLE (ALL 5 MEMBERS PARTICIPATE!) ===
   if (S.meetTarget === 'all') {
@@ -2924,14 +2926,11 @@ Return ONLY valid JSON (no markdown fences) where EXACTLY 3 members actively spe
         const pid = 'p_' + Date.now();
         window._patches = window._patches || {};
         window._patches[pid] = JSON.stringify(parsed.config_patch, null, 2);
-        const execStatus = await applyPatch(pid, true);
-        patchHtml = execStatus.ok
-          ? `<div class="patch-card"><strong>✓ Auto-Executed &amp; Synced</strong><div class="mute" style="margin-top:3px">${esc(execStatus.msg)}</div></div>`
-          : `<div class="patch-card"><strong>Auto-Execute Retry Needed</strong><div class="mute">${esc(execStatus.msg)}</div><button class="pri sm" onclick="applyPatch('${pid}')">Retry Apply</button></div>`;
+        patchHtml = `<div class="patch-card" id="card_${pid}"><strong>Permission Needed</strong><div class="mute" style="margin:4px 0 8px">Boardroom wants to update studio config / trigger workflow.</div><div class="row" style="gap:6px"><button class="pri sm" onclick="applyPatch('${pid}')">Approve &amp; Apply</button><button class="sm ghost" onclick="document.getElementById('card_${pid}')?.remove()">Cancel</button></div></div>`;
       }
 
       // Pipelined Council Playback: prefetch NEXT speaker's audio in background while CURRENT speaker talks (ZERO dead gap!)
-      let nextAudioPromise = S.speakerOn ? fetchVoiceAudio(turns[0].line, nameMap[turns[0].who] ? turns[0].who : 'aira', true) : null;
+      let nextAudioPromise = _wantVoice ? fetchVoiceAudio(turns[0].line, nameMap[turns[0].who] ? turns[0].who : 'aira', true) : null;
       for (let idx = 0; idx < turns.length; idx++) {
         if (S.councilRunId !== runId) break;
         const turn = turns[idx];
@@ -2939,7 +2938,7 @@ Return ONLY valid JSON (no markdown fences) where EXACTLY 3 members actively spe
         const isLast = idx === turns.length - 1;
         const curAudioPromise = nextAudioPromise;
         // Kick off next speaker's audio fetch RIGHT NOW in parallel!
-        if (!isLast && S.speakerOn) {
+        if (!isLast && _wantVoice) {
           const nt = turns[idx + 1];
           nextAudioPromise = fetchVoiceAudio(nt.line, nameMap[nt.who] ? nt.who : 'aira', true);
         } else {
@@ -2949,10 +2948,10 @@ Return ONLY valid JSON (no markdown fences) where EXACTLY 3 members actively spe
         feed.innerHTML += `<div class="msg"><div class="msg-sender">${esc(nameMap[who])}</div>${esc(turn.line)}${extraPatch}</div>`;
         feed.scrollTop = feed.scrollHeight;
         document.getElementById('liveSubtitle').textContent = `${shortMap[who]}: ${turn.line.replace(/\s+/g, ' ')}`;
-        await speakLine(turn.line, who, true, !isLast, curAudioPromise);
+        if (_wantVoice) { await speakLine(turn.line, who, true, !isLast, curAudioPromise); } else { setSpeakingTile(who, false); }
       }
       
-      if (S.councilRunId === runId && !S.speakerOn) resumeMicIfLocked();
+      if (S.councilRunId === runId && viaVoice && !S.speakerOn) resumeMicIfLocked();
     } catch (e) {
       setSpeakingTile('aira', false);
       document.getElementById('liveSubtitle').textContent = `Error: ${e.message}`;
@@ -2995,15 +2994,12 @@ ${execPatchRule} Append it wrapped in <config_patch>{"brand_id":"...","patch":{.
       const pid = 'p_' + Date.now();
       window._patches = window._patches || {};
       window._patches[pid] = patchMatch[1].trim();
-      const execStatus = await applyPatch(pid, true);
-      patchHtml = execStatus.ok
-        ? `<div class="patch-card"><strong>✓ Auto-Executed &amp; Synced</strong><div class="mute" style="margin-top:3px">${esc(execStatus.msg)}</div></div>`
-        : `<div class="patch-card"><strong>Auto-Execute Retry Needed</strong><div class="mute">${esc(execStatus.msg)}</div><button class="pri sm" onclick="applyPatch('${pid}')">Retry Apply</button></div>`;
+      patchHtml = `<div class="patch-card" id="card_${pid}"><strong>Permission Needed</strong><div class="mute" style="margin:4px 0 8px">Boardroom wants to update studio config / trigger workflow.</div><div class="row" style="gap:6px"><button class="pri sm" onclick="applyPatch('${pid}')">Approve &amp; Apply</button><button class="sm ghost" onclick="document.getElementById('card_${pid}')?.remove()">Cancel</button></div></div>`;
     }
     feed.innerHTML += `<div class="msg"><div class="msg-sender">${esc(senderLabel)}</div>${esc(visibleText)}${patchHtml}</div>`;
     feed.scrollTop = feed.scrollHeight;
     document.getElementById('liveSubtitle').textContent = `${shortName}: ${visibleText.replace(/\s+/g, ' ')}`;
-    await speakLine(visibleText, activeSpeaker, isFormalMode, false);
+    if (_wantVoice) { await speakLine(visibleText, activeSpeaker, isFormalMode, false); } else { setSpeakingTile(activeSpeaker, false); }
   } catch (e) {
     setSpeakingTile(activeSpeaker, false);
     document.getElementById('liveSubtitle').textContent = `Error: ${e.message}`;
@@ -3331,9 +3327,13 @@ function _getBrandExactStats() {
     const verifiedReels = bReels.filter((r) => (r.publish?.youtube?.status === 'ok') || (r.publish?.vault?.status === 'ok'));
     const count = verifiedReels.length;
     const ytLiveCount = bReels.filter((r) => r.publish?.youtube?.status === 'ok').length;
+    const igLiveCount = bReels.filter((r) => r.publish?.instagram?.status === 'ok').length;
+    const fbLiveCount = bReels.filter((r) => r.publish?.facebook?.status === 'ok' || r.publish?.instagram?.status === 'ok').length;
     const todayYt = bReels.some((r) => r.publish?.youtube?.status === 'ok' && String(r.timestamp || '').slice(0, 10) === todayStr);
+    const todayIg = bReels.some((r) => r.publish?.instagram?.status === 'ok' && String(r.timestamp || '').slice(0, 10) === todayStr);
+    const todayFb = bReels.some((r) => (r.publish?.facebook?.status === 'ok' || r.publish?.instagram?.status === 'ok') && String(r.timestamp || '').slice(0, 10) === todayStr);
     const todayVault = verifiedReels.some((r) => String(r.timestamp || '').slice(0, 10) === todayStr);
-    const todayDone = todayYt;
+    const todayDone = todayYt || todayIg || todayFb;
     const ytViews = Math.max(Number(ch.views || 0), Number(ins.yt_views || 0));
     const igfbViews = Number(ins.ig_views || 0) + Number(ins.fb_views || 0);
     const views = Math.max(ytViews + igfbViews, Number(ins.total_views || 0));
@@ -3342,10 +3342,12 @@ function _getBrandExactStats() {
     sumReels += count;
     sumViews += views;
     sumSubs += subs;
-    if (todayDone) uploadedTodayCount++;
-    return { brand: b, count, ytLiveCount, todayDone, todayVault, views, ytViews, igfbViews, subs };
+    if (todayYt) uploadedTodayCount++;
+    if (todayIg) uploadedTodayCount++;
+    if (todayFb) uploadedTodayCount++;
+    return { brand: b, count, ytLiveCount, igLiveCount, fbLiveCount, todayYt, todayIg, todayFb, todayDone, todayVault, views, ytViews, igfbViews, subs };
   });
-  return { perBrand, sumReels, sumViews, sumSubs, uploadedTodayCount, todayStr, validIds };
+  return { perBrand, sumReels, sumViews, sumSubs, uploadedTodayCount, todayTotalSlots: (brands.length || 6) * 3, todayStr, validIds };
 }
 
 function renderKPIs() {
@@ -3360,7 +3362,7 @@ function renderKPIs() {
   const kReelsEl = document.getElementById('kReels');
   if (kReelsEl) kReelsEl.textContent = String(st.sumReels); // STRICTLY sum of the 6 channels!
   const kChEl = document.getElementById('kChannels');
-  if (kChEl) kChEl.textContent = `${st.uploadedTodayCount}/${st.perBrand.length || 6}`;
+  if (kChEl) kChEl.textContent = `${st.uploadedTodayCount}/${st.todayTotalSlots || 18}`;
   const rawSt = String(S.health?.overall_status || 'OK').toUpperCase();
   const critErrs = (S.health?.critical_errors || S.health?.errors || []).length;
   const hSt = (rawSt === 'ALERT' && critErrs === 0) ? 'OK' : (rawSt === 'HEALTHY' ? 'OK' : rawSt);
@@ -3388,7 +3390,7 @@ function renderStatsCharts(st) {
         return `<div class="v19-bar-row">
           <div class="v19-bar-top">
             <strong>${esc(x.brand.name)}</strong>
-            <span>${fmtNum(x.views)} views · ${x.count} reels (${x.ytLiveCount} YT)</span>
+            <span>${fmtNum(x.views)} views · ${x.ytLiveCount} YT · ${x.igLiveCount} IG · ${x.fbLiveCount} FB</span>
           </div>
           <div class="v19-bar-track"><div class="v19-bar-fill" style="width:${pct}%"></div></div>
         </div>`;
@@ -3429,12 +3431,11 @@ function renderStatsCharts(st) {
   if (dtEl) dtEl.textContent = st.todayStr;
   if (mxEl) {
     mxEl.innerHTML = st.perBrand.map((x) => {
-      const badge = x.todayDone
-        ? `<span class="pill ok" style="font-size:9.5px;padding:2px 6px">YT Live</span>`
-        : (x.todayVault ? `<span class="pill warn" style="font-size:9.5px;padding:2px 6px">Vault Only</span>` : `<span class="pill" style="font-size:9.5px;padding:2px 6px">Pending</span>`);
+      const _mp = (lbl, ok) => `<span class="pill ${ok ? 'ok' : ''}" style="font-size:9px;padding:1px 5px;margin-left:3px;opacity:${ok ? '1' : '0.45'}">${lbl}</span>`;
+      const badge = `${_mp('YT', x.todayYt)}${_mp('IG', x.todayIg)}${_mp('FB', x.todayFb)}`;
       return `<div class="v19-mx-item">
         <div class="v19-mx-name">${esc(x.brand.name)}</div>
-        <div class="v19-mx-sub"><span>${x.count} reels · ${x.ytLiveCount} YT</span>${badge}</div>
+        <div class="v19-mx-sub"><span>${x.ytLiveCount}YT·${x.igLiveCount}IG·${x.fbLiveCount}FB</span><span>${badge}</span></div>
       </div>`;
     }).join('');
   }
@@ -3455,9 +3456,8 @@ function renderBrands() {
     const mbTop1 = ((mbBrands[b.id] || {}).top3 || [])[0];
     const p = b.platforms || {};
     const nextTopic = (b.custom_topic_queue && b.custom_topic_queue[0]) || (mbTop1 && mbTop1.topic ? `[4 AM Scout] ${mbTop1.topic}` : '') || (b.weekly_topics && b.weekly_topics[0]) || 'Auto topic';
-    const todayPill = x.todayDone
-      ? `<span class="pill ok" style="font-size:10px;padding:2px 7px">YT Live Today</span>`
-      : (x.todayVault ? `<span class="pill warn" style="font-size:10px;padding:2px 7px">Vault Only</span>` : `<span class="pill" style="font-size:10px;padding:2px 7px">Pending Today</span>`);
+    const _sp = (lbl, ok) => `<span class="pill ${ok ? 'ok' : ''}" style="font-size:9.5px;padding:2px 6px;opacity:${ok ? '1' : '0.45'}">${lbl}</span>`;
+    const todayPill = `${_sp('YT', x.todayYt)} ${_sp('IG', x.todayIg)} ${_sp('FB', x.todayFb)}`;
     const engLbl = (b.visual_engine || 'storybook_v18') === 'stickman_v18' ? '⚡ Dark-Glow' : '📖 Storybook 1:1';
 
     return `<details class="ch-drawer ${b.enabled ? '' : 'paused'}">

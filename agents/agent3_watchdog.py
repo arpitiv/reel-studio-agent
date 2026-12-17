@@ -100,6 +100,23 @@ def trigger_auto_retry(brand_id: str) -> bool:
     except Exception:
         return False
 
+
+def check_make_token_expiry(config: dict) -> dict:
+    """Checks 60-day Make.com Facebook connection cycle and reminds Founder 1 day before expiry (day 59)."""
+    anchor_s = str(config.get("global", {}).get("meta_token_connected_date") or "").strip()
+    remind_days = int(config.get("global", {}).get("meta_token_remind_days", 59) or 59)
+    if not anchor_s:
+        return {"due": False, "days_elapsed": 0}
+    try:
+        anchor = datetime.date.fromisoformat(anchor_s[:10])
+        today = datetime.date.today()
+        days_elapsed = max(0, (today - anchor).days)
+        cycle_day = days_elapsed % 60
+        due = (cycle_day >= remind_days) or (days_elapsed >= 59 and cycle_day == 0)
+        return {"due": due, "days_elapsed": days_elapsed, "cycle_day": cycle_day, "anchor": anchor_s}
+    except Exception:
+        return {"due": False, "days_elapsed": 0}
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--test-alert", action="store_true", help="Send a CEO test dispatch to Telegram/Email")
@@ -109,6 +126,25 @@ def main():
     config = load_json(ROOT / "studio-config.json", {})
     history = load_json(ROOT / "data/history.json", {"reels": []})
     insights = load_json(ROOT / "data/insights.json", {"brand_insights": {}})
+
+    tok_chk = check_make_token_expiry(config)
+    if tok_chk.get("due"):
+        rem_msg = (
+            f"Make.com Facebook connection cycle day {tok_chk.get('cycle_day')}/60! "
+            "Kal token expire hone wala hai — eu1.make.com -> Connections -> Reauthorize (10 sec, zero OTP)."
+        )
+        print(f"[WATCHDOG REMINDER] {rem_msg}")
+        try:
+            tg_r, plain_r = format_ceo_dispatch(
+                "Make.com Token Renewal Reminder (1 Day Left)",
+                "ACTION NEEDED · 10 SEC",
+                [rem_msg],
+                "Reauthorize karke next 60 days phir auto-pilot pe chhod do!",
+            )
+            send_telegram(tg_r)
+            send_email_alert("AIRA Studio OS · Make.com 60-Day Renewal Reminder", plain_r)
+        except Exception:
+            pass
 
     if args.test_alert:
         active_brands = sum(1 for b in config.get("brands", []) if b.get("enabled"))

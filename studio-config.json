@@ -1,5 +1,5 @@
 {
-  "version": "22.3",
+  "version": "22.4",
   "team": {
     "founder_name": "Arpit",
     "aira": {
@@ -51,7 +51,10 @@
     "stuck_views_threshold": 500,
     "stuck_views_streak": 5,
     "default_bgm_volume": 0.32,
-    "keep_history_limit": 1200
+    "keep_history_limit": 1200,
+    "meta_token_connected_date": "2026-12-17",
+    "meta_token_remind_days": 59,
+    "script_style_note": "Gen-Z relatable Indian psychology, punchy 3-second hook, natural Hinglish, zero preachy textbook lectures"
   },
   "brands": [
     {
@@ -95,7 +98,7 @@
         "facebook": false,
         "youtube": true
       },
-      "publish_slot_ist": "20:00 IST",
+      "publish_slot_ist": "05:00 IST",
       "short_name": "ASLI SACH",
       "accent_hex": "#EF4444",
       "bgm_mood": "emotional_parable",
@@ -160,7 +163,7 @@
         "facebook": false,
         "youtube": true
       },
-      "publish_slot_ist": "13:45 IST",
+      "publish_slot_ist": "05:30 IST",
       "short_name": "DIMAG KI CHAAL",
       "accent_hex": "#FACC15",
       "bgm_mood": "dark_psychology",
@@ -224,7 +227,7 @@
         "facebook": false,
         "youtube": true
       },
-      "publish_slot_ist": "22:45 IST",
+      "publish_slot_ist": "06:00 IST",
       "short_name": "GHAR & SAMAAJ",
       "accent_hex": "#F59E0B",
       "bgm_mood": "nostalgia_family",
@@ -289,7 +292,7 @@
         "facebook": false,
         "youtube": true
       },
-      "publish_slot_ist": "09:00 IST",
+      "publish_slot_ist": "06:30 IST",
       "short_name": "PAISA & DIMAG",
       "accent_hex": "#22C55E",
       "bgm_mood": "stoic_piano",
@@ -353,7 +356,7 @@
         "facebook": false,
         "youtube": true
       },
-      "publish_slot_ist": "18:00 IST",
+      "publish_slot_ist": "07:00 IST",
       "short_name": "SOCH BADLO",
       "accent_hex": "#FACC15",
       "bgm_mood": "stoic_piano",
@@ -416,7 +419,7 @@
         "facebook": false,
         "youtube": true
       },
-      "publish_slot_ist": "21:15 IST",
+      "publish_slot_ist": "07:30 IST",
       "short_name": "QUIET MIND",
       "accent_hex": "#FACC15",
       "bgm_mood": "stoic_piano",

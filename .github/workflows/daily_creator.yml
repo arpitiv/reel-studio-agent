@@ -2,12 +2,12 @@ name: Agent 1 - Daily Creator & Publisher
 
 on:
   schedule:
-    - cron: '30 3 * * *'   # 9:00 AM IST  -> brand_4_paisa (Paisa & Dimag IN)
-    - cron: '15 8 * * *'   # 1:45 PM IST  -> brand_2_whatif (Kya Hota Agar IN)
-    - cron: '30 12 * * *'  # 6:00 PM IST  -> brand_5_cinedecode (CineDecode 2D)
-    - cron: '30 14 * * *'  # 8:00 PM IST  -> brand_1_suspense (Kahaani & Books IN)
-    - cron: '45 15 * * *'  # 9:15 PM IST  -> brand_6_world_en (How The World Works EN - US/UK Peak)
-    - cron: '15 17 * * *'  # 10:45 PM IST -> brand_3_thriller (Aage Kya Hoga IN - Night Horror Peak)
+    - cron: '30 23 * * *'  # 5:00 AM IST -> brand_1_suspense (Asli Sach Stories)
+    - cron: '0 0 * * *'    # 5:30 AM IST -> brand_2_whatif (Dimag Ki Chaal)
+    - cron: '30 0 * * *'   # 6:00 AM IST -> brand_3_thriller (Ghar Aur Samaaj)
+    - cron: '0 1 * * *'    # 6:30 AM IST -> brand_4_paisa (Paisa & Dimag IN)
+    - cron: '30 1 * * *'   # 7:00 AM IST -> brand_5_cinedecode (Soch Badlo Youth)
+    - cron: '0 2 * * *'    # 7:30 AM IST -> brand_6_world_en (The Quiet Mind EN)
   workflow_dispatch:
     inputs:
       brand_id:
@@ -105,12 +105,12 @@ jobs:
           ARGS=""
           if [ "${{ github.event_name }}" = "schedule" ]; then
             case "${{ github.event.schedule }}" in
-              "30 3 * * *")  ARGS="--brand brand_4_paisa --now" ;;
-              "15 8 * * *")  ARGS="--brand brand_2_whatif --now" ;;
-              "30 12 * * *") ARGS="--brand brand_5_cinedecode --now" ;;
-              "30 14 * * *") ARGS="--brand brand_1_suspense --now" ;;
-              "45 15 * * *") ARGS="--brand brand_6_world_en --now" ;;
-              "15 17 * * *") ARGS="--brand brand_3_thriller --now" ;;
+              "30 23 * * *") ARGS="--brand brand_1_suspense --now" ;;
+              "0 0 * * *")   ARGS="--brand brand_2_whatif --now" ;;
+              "30 0 * * *")  ARGS="--brand brand_3_thriller --now" ;;
+              "0 1 * * *")   ARGS="--brand brand_4_paisa --now" ;;
+              "30 1 * * *")  ARGS="--brand brand_5_cinedecode --now" ;;
+              "0 2 * * *")   ARGS="--brand brand_6_world_en --now" ;;
               *)             ARGS="--now" ;;
             esac
           else
