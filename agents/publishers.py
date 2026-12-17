@@ -275,38 +275,61 @@ def delete_temp_github_release(release_id: int, tag_name: str):
 
 
 def upload_temp_public_mp4(mp4_path: str) -> dict:
-    """Uploads rendered Reel MP4 to a 1-hour auto-expiring direct public MP4 host
-    so Instagram Graph API (via Make.com) can fetch the raw MP4 fast and cleanly.
-    v22.5: tmpfiles.org is primary (fast direct /dl/ CDN for Meta crawlers); litterbox & 0x0.st fallbacks."""
-    ua = {"User-Agent": "Mozilla/5.0 (compatible; AIRA-Studio-OS/22.5)"}
+    """Uploads rendered Reel MP4 to a public AWS CloudFront-backed Hugging Face temp dataset
+    (<hf_owner>/aira-ig-temp) using the existing HF_TOKEN so Meta/Instagram Graph API (via Make.com)
+    downloads the raw .mp4 in <2s with HTTP 200 + Accept-Ranges: bytes (fixes tmpfiles text/html & litterbox 5-min timeout)."""
+    import time as _time
     filename = os.path.basename(mp4_path)
+    safe_name = re.sub(r"[^a-zA-Z0-9._-]+", "_", filename)
+    if not safe_name.lower().endswith(".mp4"):
+        safe_name += ".mp4"
+    remote_path = f"reels/{int(_time.time())}_{safe_name}"
     errors = []
 
-    # Primary: tmpfiles.org (1h auto-expiring, direct fast /dl/ link — avoids Meta throttling on litterbox)
-    try:
-        with open(mp4_path, "rb") as f:
-            r = requests.post(
-                "https://tmpfiles.org/api/v1/upload",
-                files={"file": (filename, f, "video/mp4")},
-                headers=ua,
-                timeout=120,
-            )
-        if r.status_code == 200:
-            raw_url = (r.json().get("data") or {}).get("url", "")
-            if raw_url.startswith("http"):
-                direct_url = raw_url.replace("http://", "https://").replace("tmpfiles.org/", "tmpfiles.org/dl/", 1)
-                return {"status": "ok", "url": direct_url, "host": "tmpfiles"}
-        errors.append(f"tmpfiles:{r.status_code}")
-    except Exception as exc:
-        errors.append(f"tmpfiles:{str(exc)[:80]}")
+    # Primary: Hugging Face Public Temp Dataset (AWS CloudFront CDN, 100% Meta-compatible, zero new secrets)
+    hf_token = (os.environ.get("HF_TOKEN") or os.environ.get("HF_API_TOKEN") or "").strip()
+    if hf_token:
+        try:
+            from huggingface_hub import HfApi
+            api = HfApi(token=hf_token)
+            vault_repo = (os.environ.get("HF_VAULT_REPO") or "").strip()
+            if "/" in vault_repo:
+                owner = vault_repo.split("/", 1)[0].strip()
+            else:
+                owner = (api.whoami() or {}).get("name", "").strip()
+            if owner:
+                temp_repo = f"{owner}/aira-ig-temp"
+                api.create_repo(repo_id=temp_repo, repo_type="dataset", private=False, exist_ok=True)
+                api.upload_file(
+                    path_or_fileobj=mp4_path,
+                    path_in_repo=remote_path,
+                    repo_id=temp_repo,
+                    repo_type="dataset",
+                    commit_message=f"ig temp reel: {safe_name}",
+                )
+                # Best-effort cleanup: keep only latest 10 temp reels
+                try:
+                    files = sorted([f for f in api.list_repo_files(repo_id=temp_repo, repo_type="dataset") if f.startswith("reels/") and f.endswith(".mp4")])
+                    for stale in files[:-10]:
+                        api.delete_file(path_in_repo=stale, repo_id=temp_repo, repo_type="dataset", commit_message="cleanup old ig temp reel")
+                except Exception:
+                    pass
+                public_url = f"https://huggingface.co/datasets/{temp_repo}/resolve/main/{remote_path}"
+                return {"status": "ok", "url": public_url, "host": "hf_cloudfront_cdn"}
+            errors.append("hf_cdn:no_owner")
+        except Exception as exc:
+            errors.append(f"hf_cdn:{str(exc)[:120]}")
+    else:
+        errors.append("hf_cdn:missing_HF_TOKEN")
 
-    # Fallback 1: Litterbox (1h auto-expiring direct .mp4, up to 1GB, zero auth)
+    # Fallback: Litterbox (only if HF_TOKEN missing/unavailable)
     try:
+        ua = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"}
         with open(mp4_path, "rb") as f:
             r = requests.post(
                 "https://litterbox.catbox.moe/resources/internals/api.php",
                 data={"reqtype": "fileupload", "time": "1h"},
-                files={"fileToUpload": (filename, f, "video/mp4")},
+                files={"fileToUpload": (safe_name, f, "video/mp4")},
                 headers=ua,
                 timeout=120,
             )
@@ -317,23 +340,7 @@ def upload_temp_public_mp4(mp4_path: str) -> dict:
     except Exception as exc:
         errors.append(f"litterbox:{str(exc)[:80]}")
 
-    # Fallback 2: 0x0.st
-    try:
-        with open(mp4_path, "rb") as f:
-            r = requests.post(
-                "https://0x0.st",
-                files={"file": (filename, f, "video/mp4")},
-                headers=ua,
-                timeout=120,
-            )
-        url = (r.text or "").strip()
-        if r.status_code == 200 and url.startswith("https://"):
-            return {"status": "ok", "url": url, "host": "0x0"}
-        errors.append(f"0x0:{r.status_code}")
-    except Exception as exc:
-        errors.append(f"0x0:{str(exc)[:80]}")
-
-    return {"status": "error", "error": "; ".join(errors) or "All temp public hosts failed"}
+    return {"status": "error", "error": "; ".join(errors) or "All public MP4 hosts failed"}
 
 
 def publish_instagram_via_make(
