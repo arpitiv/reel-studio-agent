@@ -1758,6 +1758,59 @@
         "likes": null,
         "comments": null
       }
+    },
+    {
+      "timestamp": "2026-12-17T15:20:17.813921+00:00",
+      "brand_id": "brand_1_suspense",
+      "blueprint_id": "original",
+      "title": "Zindagi Ka Kadwa Sach: Khali Box",
+      "hook": "Raat 2 baje Seth ji ke jaate hi teeno bete tijori todne pahunche.",
+      "caption": "500 crore ki tijori mein aakhir kya nikla? Zindagi ka sabse kadwa sach sirf ek minute mein. #ZindagiKaKadwaSach #AsliSachStories #HindiStory #LifeTruth",
+      "tags": [
+        "zindagi ka kadwa sach",
+        "hindi moral story",
+        "asli sach stories",
+        "life reality",
+        "hindi shorts"
+      ],
+      "topic": "A dying millionaire leaves his greedy sons a pocketless white shroud, a blank paper, and a locked mirror box held by a street fakir.",
+      "summary": "Three sons break open their late father's safe expecting 500 crore papers, only to find a white shroud, a blank paper, and a locked box whose key belongs to a fakir. When the box opens, a mirror and both clues expose the bitter truth that wealth stays behind.",
+      "template": "psychology_mental_model",
+      "recovery_mode": false,
+      "duration": 64.91,
+      "beats_count": 12,
+      "quality_score": 8,
+      "visual_score": 9.9,
+      "visual_fixes": 0,
+      "aira_verdict": "Cold-open crisis, delayed box reveal at Beat 9, explicit shroud and blank-paper payoffs, and raw spoken Hinglish wit maximize watch-through retention.",
+      "image_providers": [
+        "panchatantra_stock_v22"
+      ],
+      "tts_engine": "gemini_1call",
+      "publish": {
+        "vault": {
+          "status": "ok",
+          "asset_id": 896423120,
+          "blob_sha": "1b5f609707a58e589589e85f298fc166f26a4cb5",
+          "filename": "brand_1_suspense_20261217_1516_Zindagi_Ka_Kadwa_Sach_Khali_Box.mp4",
+          "asset_api_url": "https://api.github.com/repos/arpitiv/reel-studio-agent/releases/assets/896423120",
+          "download_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/reels-vault/brand_1_suspense_20261217_1516_Zindagi_Ka_Kadwa_Sach_Khali_Box.mp4",
+          "size_bytes": 23924057
+        },
+        "drive": {
+          "status": "skipped",
+          "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy."
+        },
+        "youtube": {
+          "status": "ok",
+          "video_id": "V74xSKoehf8"
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
     }
   ]
 }
