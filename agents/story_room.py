@@ -545,8 +545,8 @@ def _write_screenplay(brand: dict, config: dict, insights: dict, council: dict, 
         "english": "Write both 'caption_line' and 'tts_line' in crisp global English (5-9 words per beat).",
     }.get(brand.get("language", "hinglish"), "Write crisp Hinglish captions with Devanagari tts_line (5-9 words per beat).")
 
-    beat_count = "9 to 10" if recovery else "10 to 12"
-    duration_hint = "24-28 seconds (ULTRA-TIGHT)" if recovery else "28-36 seconds (PAPER BILLIONS PACING: 10-12 RAZOR-TIGHT BEATS!)"
+    beat_count = "12 to 14" if recovery else "15 to 18"
+    duration_hint = "38-45 seconds (CRISP STORY)" if recovery else "46-58 seconds (STORYBOOK VIRAL PACING: 15-18 PUNCHY VISUAL BEATS, 2.2-3.2s EACH!)"
 
     prompt = f"""You are Kael (Story Director) collaborating with Lyra (Visual Director) to write a FAST-CUT CINEMA screenplay approved by AIRA for '{brand['name']}'.
 APPROVED COUNCIL BLUEPRINT (FOLLOW THIS EXACT CLUE & TWIST — DO NOT DRIFT):

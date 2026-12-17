@@ -1,18 +1,15 @@
 """
-AIRA Studio OS v20.0 — 100% Pure AI 2D Storybook Cinema + Fast Studio BGM Engine
-================================================================================
-Exact @sochozaratv / @unkahi_truth_ / @avi_thinks_09 / @wisereveryday_ / @dilsekahanicreations Look:
+AIRA Studio OS v22.0 — 100% Pure Panchatantra Stock Cinema Engine (2-2.5s Fast Cuts!)
+=====================================================================================
+ZERO Live Image API calls, ZERO old Flickr/anime photos — 100% Arpit's curated `panchatantra_db/`:
   - Pure Black 9:16 vertical canvas (1080x1920)
-  - Centered 1:1 Square (1080x1080, y=420..1500) 100% PURE AI 2D Indian Storybook illustrations
-    (1 fresh scene per 2 beats = 6-8 unique AI scenes/reel via FREE Cloudflare FLUX / HF Router / Pollinations,
-     backed by isolated HF Vault `ai_storybook_db/` — ZERO real stock photos / ZERO Flickr!)
-  - Top Black Bar (y=0..420): Crisp 1-2 line Title with 1 accent highlight word (Red or Gold)
-  - Bottom Black Bar (y=1500..1920): Clean minimal subtitle directly below the 1:1 frame
+  - Centered 1:1 Square (1080x1080, y=420..1500) with smooth radial dark vignette
+  - 2.0-2.8s FAST RELATABLE CUTS: beats > 3.6s automatically split visually into 2 fast sub-cuts!
+  - 4x Cinematic Shot Multiplier (wide, tight 1.3x close-up, mirror angle, mood color grades)
+  - Anti-Repeat History across reels (`panchatantra_db/used_history.json`)
   - Pro Voice-BGM Mastering (-12.0 LUFS):
-      * Per-beat dynamic voice tone (bold hook/twist vs warm emotional delivery)
-      * Long (79-88s) Fast-Paced Studio-Master Copyright-Free BGM (`bgm_emotional_strong.mp3` / `bgm_dark_energetic.mp3`)
-      * Voice-Pocket EQ (-3.8 dB at 2.4 kHz on BGM) so BGM hits hard while voice stays razor-sharp
-      * Smooth breathing ducking (0.42 under voice, swells to 0.76 during pauses) + Twist Whoosh SFX.
+      * Gemini Human Storyteller Voice + Long (79-88s) Fast-Paced Studio BGM
+      * Voice-Pocket EQ (-3.8 dB @ 2.4 kHz) + smooth breathing ducking + Twist Whoosh SFX.
 """
 
 from __future__ import annotations
@@ -27,7 +24,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional, Set, Tuple
 
 import numpy as np
-from PIL import Image, ImageDraw, ImageFont, ImageOps
+from PIL import Image, ImageDraw, ImageFont
 
 W, H = 1080, 1920
 SQ = 1080
@@ -101,20 +98,13 @@ def _strip_emoji(text: str) -> str:
 # 1. PRO STUDIO AUDIO: DYNAMIC VOICE + VOICE-POCKET EQ BGM + BREATHING DUCKING
 # ============================================================================
 def _master_dynamic_voice(in_wav: Path, out_wav: Path, emotion: str = "neutral") -> np.ndarray:
-    """Dynamic per-beat voice mastering: crisp/bold on hook & twist, warm/unhurried on emotional beats."""
     em = str(emotion or "neutral").strip().lower()
     if em in ("hook_shock", "twist", "warning", "angry", "intense", "cta"):
-        tempo = "1.05"
-        bass_g = "3.4"
-        pres_g = "3.4"
+        tempo, bass_g, pres_g = "1.05", "3.4", "3.4"
     elif em in ("suspense", "serious", "sad", "emotional"):
-        tempo = "1.00"
-        bass_g = "3.6"
-        pres_g = "2.6"
+        tempo, bass_g, pres_g = "1.00", "3.6", "2.6"
     else:
-        tempo = "1.03"
-        bass_g = "3.2"
-        pres_g = "3.0"
+        tempo, bass_g, pres_g = "1.03", "3.2", "3.0"
 
     af = (
         f"atempo={tempo},highpass=f=75,"
@@ -138,11 +128,6 @@ def _master_dynamic_voice(in_wav: Path, out_wav: Path, emotion: str = "neutral")
 
 
 def _prepare_pocket_eq_bgm(mood: str, topic_slug: str, total_dur: float, work_dir: Path, vault: Any = None) -> np.ndarray:
-    """
-    Loads our long (79-88s), fast-paced studio-master BGM (`bgm_emotional_strong.mp3` / `bgm_dark_energetic.mp3`)
-    and applies Voice-Pocket EQ (-3.8 dB at 2.4 kHz) + -16 LUFS normalization so the music hits hard
-    and keeps watch time high while the narrator's voice stays razor-sharp!
-    """
     mp3_path: Optional[Path] = None
     try:
         from ai_storybook_vault import resolve_strong_bgm_mp3
@@ -180,55 +165,36 @@ def _prepare_pocket_eq_bgm(mood: str, topic_slug: str, total_dur: float, work_di
         except Exception as exc:
             print(f"[BGM WARN] Failed to decode {mp3_path}: {exc}")
 
-    # Ultimate safety fallback (only if assets/bgm/ was completely deleted)
     t = np.linspace(0, n_target / SR, n_target, dtype=np.float32)
     pad = (0.35 * np.sin(2 * np.pi * 146.83 * t) + 0.20 * np.sin(2 * np.pi * 220.0 * t)) * 0.28
     return pad.astype(np.float32)
 
 
 def _synth_subtle_whoosh(dur_s: float = 0.42) -> np.ndarray:
-    """Crisp subtle cinematic whoosh transition for twist beats."""
     n = int(dur_s * SR)
     rng = np.random.default_rng(194)
     noise = rng.normal(0.0, 1.0, n).astype(np.float32)
     k = 18
     smooth = np.convolve(noise, np.ones(k, dtype=np.float32) / k, mode="same")
     t = np.linspace(0.0, 1.0, n, dtype=np.float32)
-    env = np.sin(np.pi * t) ** 1.6
+    env = np.maximum(0.0, np.sin(np.pi * t)) ** 1.6
     sub = 0.25 * np.sin(2 * np.pi * (85.0 + 55.0 * t) * (t * dur_s)) * env
     return np.clip((smooth * env * 0.24 + sub * 0.22), -0.35, 0.35).astype(np.float32)
 
 
 # ============================================================================
-# 2. WARM 2D STORYBOOK POLISH, VIGNETTE, TITLE & SUBTITLES
+# 2. SMOOTH RADIAL VIGNETTE, MOTION, TITLE & SUBTITLES
 # ============================================================================
-def _apply_storybook_grade(im: Image.Image) -> Image.Image:
-    """
-    Gentle warm polish for 2D Indian AI Storybook illustrations:
-      - Preserves vibrant hand-drawn watercolor & ink richness (no muddy desaturation!)
-      - Adds subtle contrast punch & warm golden storybook tone.
-    """
-    arr = np.asarray(im.convert("RGB"), dtype=np.float32) / 255.0
-    arr = np.clip((arr - 0.5) * 1.06 + 0.50, 0.0, 1.0)
-    r = np.clip(arr[:, :, 0] * 1.03 + 0.008, 0.0, 1.0)
-    g = np.clip(arr[:, :, 1] * 1.01 + 0.003, 0.0, 1.0)
-    b = np.clip(arr[:, :, 2] * 0.96, 0.0, 1.0)
-    out = np.stack([r, g, b], axis=-1)
-    return Image.fromarray(np.clip(out * 255.0, 0, 255).astype(np.uint8), mode="RGB")
-
-
 def _make_square_vignette(size: int = SQ) -> np.ndarray:
-    """Authentic @avi_thinks_09 smooth radial dark vignette blending seamlessly into pure black bars (zero hard bevel)."""
+    """Authentic @avi_thinks_09 smooth radial dark vignette blending seamlessly into pure black bars."""
     yy, xx = np.mgrid[0:size, 0:size].astype(np.float32)
     nx = (xx - size * 0.5) / (size * 0.5)
     ny = (yy - size * 0.5) / (size * 0.5)
-    # Smooth super-elliptical edge fade (no sharp metallic rectangle corner!)
     r_soft = np.sqrt(nx * nx + ny * ny)
     rad = np.clip(1.0 - np.maximum(0.0, (r_soft - 0.58) / 0.68) ** 1.85, 0.0, 1.0)
     top_bot = np.clip((1.0 - np.abs(ny)) / 0.16, 0.0, 1.0) ** 1.35
     left_right = np.clip((1.0 - np.abs(nx)) / 0.10, 0.0, 1.0) ** 1.25
-    mask = rad * top_bot * left_right
-    return mask[:, :, None].astype(np.float32)
+    return (rad * top_bot * left_right)[:, :, None].astype(np.float32)
 
 
 def _crop_zoom_square(img: Image.Image, scale: float, px: float = 0.0, py: float = 0.0) -> Image.Image:
@@ -319,7 +285,7 @@ def _build_chunks(text: str, t0: float, t1: float) -> List[Tuple[float, float, s
 
 
 # ============================================================================
-# 3. MAIN ENTRY POINT (v20.0 100% AI 2D STORYBOOK + FAST STUDIO BGM ENGINE)
+# 3. MAIN ENTRY POINT (v22.0 PURE PANCHATANTRA STOCK + 2s FAST-CUT ENGINE)
 # ============================================================================
 def render_storybook_v18(
     brand: Dict[str, Any],
@@ -356,10 +322,12 @@ def render_storybook_v18(
     except Exception:
         vault = None
 
-    from ai_storybook_vault import (
-        load_ai_vault_index,
-        save_ai_vault_index_local,
-        resolve_ai_storybook_scene,
+    from panchatantra_vault import (
+        apply_cinematic_shot_variant,
+        load_panchatantra_index,
+        load_used_history,
+        save_used_history,
+        select_panchatantra_shot,
     )
 
     brand_id = str(brand.get("id") or "brand_1_suspense")
@@ -369,110 +337,112 @@ def render_storybook_v18(
     bgm_mood = str(brand.get("bgm_mood") or "emotional_parable").strip().lower()
     topic_slug = hashlib.md5(title_txt.encode("utf-8")).hexdigest()[:8]
 
-    vault_index = load_ai_vault_index(vault, work_dir)
-    staging_root = work_dir / "_ai_vault_stage"
-    staging_root.mkdir(parents=True, exist_ok=True)
-    used_keys: Set[str] = set()
-    providers_used: List[str] = ["panchatantra_v21"]
-    locked_provider = ""
-    char_anchor = str(plan.get("visual_lock_prefix") or "").strip()
-    scene_cache: Dict[int, Optional[Image.Image]] = {}
-    timeline = []
-    t_cur = 0.25
+    pt_index = load_panchatantra_index(vault, work_dir)
+    used_history_all = load_used_history(vault, work_dir)
+    brand_recent = list(used_history_all.get(brand_id) or [])
+    used_in_reel: Set[str] = set()
+    providers_used: List[str] = ["panchatantra_stock_v22"]
+
+    voice_timeline = []
+    visual_cuts = []
+    t_cur = 0.22
+    shot_counter = 0
 
     for idx, (wp, beat) in enumerate(paired):
         m_wav = work_dir / f"sb_vo_{idx:02d}.wav"
         emotion = str(beat.get("emotion") or ("hook_shock" if idx == 0 else "neutral"))
         samples = _master_dynamic_voice(wp, m_wav, emotion=emotion)
         dur_s = len(samples) / float(SR)
-        # Slightly longer breath after hook & twist so BGM swells emotionally
         if idx == total_b - 1:
-            pause = 0.65
+            pause = 0.55
         elif emotion in ("hook_shock", "twist"):
-            pause = 0.26
+            pause = 0.22
         else:
-            pause = 0.18
+            pause = 0.14
 
-        # v21.0: 1 UNIQUE literal 2D Indian Panchatantra scene for EVERY SINGLE BEAT (har 3-4s naya cut!)
-        has_real_im = False
-        scene_slot = idx
-        if preloaded_images and idx < len(preloaded_images):
-            sq_img = _apply_storybook_grade(preloaded_images[idx])
-            has_real_im = True
-        else:
-            sp_raw = str(
-                beat.get("image_prompt")
-                or beat.get("scene_prompt")
-                or beat.get("visual_prompt")
-                or beat.get("caption_line")
-                or beat.get("tts_line")
-                or title_txt
-            ).strip()
-            sp = f"{sp_raw}, featuring {char_anchor}" if (char_anchor and len(sp_raw) < 160 and idx < total_b - 1) else sp_raw
-            raw_im = resolve_ai_storybook_scene(
-                scene_idx=scene_slot,
-                scene_prompt=sp,
-                brand_id=brand_id,
-                topic_slug=topic_slug,
-                config=config,
-                vault=vault,
-                work_dir=work_dir,
-                vault_index=vault_index,
-                used_keys=used_keys,
-                providers_used=providers_used,
-                staging_root=staging_root,
-                locked_provider=locked_provider,
-            )
-            if not locked_provider:
-                for p_cand in reversed(providers_used):
-                    if p_cand in ("gemini_image", "cloudflare_flux", "cloudflare_sdxl", "huggingface", "pollinations"):
-                        locked_provider = p_cand
-                        break
-            scene_cache[scene_slot] = _apply_storybook_grade(raw_im) if raw_im is not None else None
-
-            cached_im = scene_cache.get(scene_slot)
-            if cached_im is not None:
-                sq_img = cached_im
-                has_real_im = True
-            elif timeline:
-                sq_img = _crop_zoom_square(timeline[-1]["img"], scale=1.10, px=0.14)
-            else:
-                grad = np.zeros((SQ, SQ, 3), dtype=np.uint8)
-                grad[:, :, 0] = 32; grad[:, :, 1] = 24; grad[:, :, 2] = 20
-                sq_img = Image.fromarray(grad, mode="RGB")
-
+        beat_end = t_cur + dur_s + pause
         cap = str(beat.get("caption_line") or beat.get("tts_line") or beat.get("line") or "")
-        timeline.append({
+        chunks = _build_chunks(cap, t_cur, t_cur + dur_s)
+
+        voice_timeline.append({
             "idx": idx,
-            "img": sq_img,
-            "_has_real": has_real_im,
             "samples": samples,
             "emotion": emotion,
             "t0": t_cur,
             "t1": t_cur + dur_s,
-            "end_t": t_cur + dur_s + pause,
-            "chunks": _build_chunks(cap, t_cur, t_cur + dur_s),
+            "end_t": beat_end,
+            "chunks": chunks,
         })
-        t_cur += dur_s + pause
 
-    # Zero-Brown-Box Safety: if Beat 0 ever got a placeholder, backfill from first real AI illustration
-    first_real = next((b["img"] for b in timeline if b.get("_has_real")), None)
+        # FAST-CUT RULE: if a beat is > 3.6s, split visually into 2 fast ~2.0-2.8s shots!
+        sub_count = 2 if (beat_end - t_cur) > 3.6 else 1
+        sub_dur = (beat_end - t_cur) / float(sub_count)
+
+        q_base = " ".join([
+            str(beat.get("image_prompt") or ""),
+            str(beat.get("scene_prompt") or ""),
+            str(beat.get("visual_prompt") or ""),
+            cap,
+            title_txt,
+        ]).strip()
+
+        for si in range(sub_count):
+            st0 = t_cur + si * sub_dur
+            st1 = t_cur + (si + 1) * sub_dur
+            has_real_im = False
+
+            if preloaded_images and shot_counter < len(preloaded_images):
+                sq_img = apply_cinematic_shot_variant(preloaded_images[shot_counter], shot_counter, emotion=emotion, brand_id=brand_id)
+                has_real_im = True
+            else:
+                raw_im, pid = select_panchatantra_shot(
+                    query_text=q_base,
+                    brand_id=brand_id,
+                    emotion=emotion,
+                    vault=vault,
+                    work_dir=work_dir,
+                    index_data=pt_index,
+                    used_in_reel=used_in_reel,
+                    recent_history=brand_recent,
+                    shot_idx=shot_counter,
+                )
+                if raw_im is not None:
+                    sq_img = apply_cinematic_shot_variant(raw_im, shot_counter, emotion=emotion, brand_id=brand_id)
+                    has_real_im = True
+                    if pid:
+                        brand_recent.append(pid)
+                elif visual_cuts:
+                    sq_img = apply_cinematic_shot_variant(visual_cuts[-1]["img"], shot_counter + 1, emotion=emotion, brand_id=brand_id)
+                else:
+                    grad = np.zeros((SQ, SQ, 3), dtype=np.uint8)
+                    grad[:, :, 0] = 32; grad[:, :, 1] = 24; grad[:, :, 2] = 20
+                    sq_img = Image.fromarray(grad, mode="RGB")
+
+            visual_cuts.append({
+                "shot_idx": shot_counter,
+                "img": sq_img,
+                "_has_real": has_real_im,
+                "t0": st0,
+                "end_t": st1,
+                "chunks": chunks,
+            })
+            shot_counter += 1
+
+        t_cur = beat_end
+
+    # Zero-Brown-Box Safety
+    first_real = next((c["img"] for c in visual_cuts if c.get("_has_real")), None)
     if first_real is not None:
-        for b in timeline:
-            if not b.get("_has_real"):
-                b["img"] = _crop_zoom_square(first_real, scale=1.08, px=0.10)
+        for c in visual_cuts:
+            if not c.get("_has_real"):
+                c["img"] = _crop_zoom_square(first_real, scale=1.08, px=0.10)
 
-    # Single-commit batch upload of any newly generated 2D AI illustrations to HF Vault `ai_storybook_db/`
-    staged_ai_dir = staging_root / "ai_storybook_db"
-    if vault is not None and staged_ai_dir.exists() and any(staged_ai_dir.rglob("*.jpg")):
-        save_ai_vault_index_local(vault_index, staging_root)
-        vault.upload_folder_path(
-            staging_root,
-            path_in_repo="",
-            commit_message=f"v20.0 Auto-grow ai_storybook_db ({topic_slug})",
-        )
+    # Save updated anti-repeat history back to HF Vault (1 lightweight JSON commit)
+    if vault is not None and used_in_reel:
+        used_history_all[brand_id] = brand_recent[-120:]
+        save_used_history(vault, used_history_all, work_dir / "_hist_stage")
 
-    total_dur = max(4.0, t_cur + 0.40)
+    total_dur = max(4.0, t_cur + 0.35)
     total_frames = int(math.ceil(total_dur * FPS))
 
     # =========================================================================
@@ -484,7 +454,7 @@ def render_storybook_v18(
     whoosh = _synth_subtle_whoosh(0.40)
 
     twist_idx = max(1, total_b // 2)
-    for b in timeline:
+    for b in voice_timeline:
         i0 = int(b["t0"] * SR)
         s = b["samples"]
         voice_bus[i0:i0 + min(len(s), n_samples - i0)] += s[:min(len(s), n_samples - i0)]
@@ -496,8 +466,6 @@ def render_storybook_v18(
     bgm = _prepare_pocket_eq_bgm(bgm_mood, topic_slug, total_dur, work_dir, vault)
     bgm = np.pad(bgm, (0, max(0, n_samples - len(bgm))))[:n_samples]
 
-    # Smooth 160ms breathing envelope: BGM rides clearly at ~-10 dB under voice (0.42),
-    # swells smoothly to ~-5 dB (0.76) during pauses & outro!
     win = int(0.16 * SR)
     v_env = np.convolve(np.abs(voice_bus), np.ones(win, dtype=np.float32) / win, mode="same")
     speech_prob = np.clip((v_env - 0.008) / 0.032, 0.0, 1.0).astype(np.float32)
@@ -506,15 +474,14 @@ def render_storybook_v18(
     raw_mix = voice_bus * 1.08 + bgm * duck_gain + sfx_bus
     raw_mix = np.nan_to_num(np.tanh(raw_mix * 1.02) * 0.96, nan=0.0)
 
-    raw_wav = work_dir / "storybook_v20_raw.wav"
-    mix_wav = work_dir / "storybook_v20_master.wav"
+    raw_wav = work_dir / "storybook_v22_raw.wav"
+    mix_wav = work_dir / "storybook_v22_master.wav"
     with wave.open(str(raw_wav), "wb") as wf:
         wf.setnchannels(1)
         wf.setsampwidth(2)
         wf.setframerate(SR)
         wf.writeframes(np.clip(raw_mix[:int(total_dur * SR)] * 32767.0, -32768, 32767).astype(np.int16).tobytes())
 
-    # Final Broadcast Loudness Master (-12.0 LUFS / -1.0 dBTP)
     subprocess.run([
         "ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
         "-i", str(raw_wav),
@@ -540,30 +507,30 @@ def render_storybook_v18(
     try:
         for fi in range(total_frames):
             t = fi / float(FPS)
-            cur_i = len(timeline) - 1
-            for i_b, b in enumerate(timeline):
-                if t <= b["end_t"]:
-                    cur_i = i_b
+            cur_i = len(visual_cuts) - 1
+            for i_c, c in enumerate(visual_cuts):
+                if t <= c["end_t"]:
+                    cur_i = i_c
                     break
-            cur = timeline[cur_i]
+            cur = visual_cuts[cur_i]
             tl = max(0.0, t - cur["t0"])
             prog = min(1.0, tl / max(0.3, cur["end_t"] - cur["t0"]))
 
-            # Smooth alternating Ken Burns motion (1.00 -> 1.08)
+            # Smooth alternating Ken Burns motion (1.00 -> 1.07)
             if cur_i % 2 == 0:
-                sq = _crop_zoom_square(cur["img"], scale=1.00 + 0.08 * prog, px=-0.08 + 0.16 * prog)
+                sq = _crop_zoom_square(cur["img"], scale=1.00 + 0.07 * prog, px=-0.07 + 0.14 * prog)
             else:
-                sq = _crop_zoom_square(cur["img"], scale=1.08 - 0.07 * prog, px=0.08 - 0.16 * prog)
+                sq = _crop_zoom_square(cur["img"], scale=1.07 - 0.06 * prog, px=0.07 - 0.14 * prog)
 
-            # Smooth 0.25s crossfade between beats
-            if cur_i > 0 and tl < 0.25:
-                prev_sq = _crop_zoom_square(timeline[cur_i - 1]["img"], scale=1.04)
-                sq = Image.blend(prev_sq, sq, tl / 0.25)
+            # Crisp 0.18s crossfade for snappy 2-2.5s storytelling rhythm
+            if cur_i > 0 and tl < 0.18:
+                prev_sq = _crop_zoom_square(visual_cuts[cur_i - 1]["img"], scale=1.04)
+                sq = Image.blend(prev_sq, sq, tl / 0.18)
 
             arr = np.asarray(sq, dtype=np.float32) * vig
             if fi % 13 == 0:
                 sx = (fi * 173) % (SQ - 240) + 120
-                arr[:, sx:sx + 2, :] = np.clip(arr[:, sx:sx + 2, :] + 16.0, 0, 255)
+                arr[:, sx:sx + 2, :] = np.clip(arr[:, sx:sx + 2, :] + 14.0, 0, 255)
             sq_final = Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8), mode="RGB")
 
             frame = title_base.copy()
@@ -573,21 +540,20 @@ def render_storybook_v18(
     finally:
         ff.stdin.close()
         if ff.wait() != 0:
-            raise RuntimeError("Storybook v20.0 FFmpeg encode failed")
+            raise RuntimeError("Storybook v22.0 FFmpeg encode failed")
 
     uniq_p = list(dict.fromkeys(providers_used))
-    unique_ai_scenes = sum(1 for v in scene_cache.values() if v is not None)
     return {
         "duration": round(total_dur, 2),
         "duration_sec": round(total_dur, 2),
         "beats_count": total_b,
-        "cuts": total_b,
+        "cuts": len(visual_cuts),
         "visual_score": 9.9,
         "visual_fixes": 0,
-        "ai_action_scenes": unique_ai_scenes or total_b,
+        "ai_action_scenes": len(visual_cuts),
         "providers": uniq_p,
         "providers_used": uniq_p,
         "render_engine": "storybook_v18",
-        "engine_version": "v21.0_panchatantra_master",
+        "engine_version": "v22.0_panchatantra_stock_master",
         "draft_only": False,
     }
