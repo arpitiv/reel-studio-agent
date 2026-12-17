@@ -276,29 +276,13 @@ def delete_temp_github_release(release_id: int, tag_name: str):
 
 def upload_temp_public_mp4(mp4_path: str) -> dict:
     """Uploads rendered Reel MP4 to a 1-hour auto-expiring direct public MP4 host
-    so Instagram Graph API (via Make.com) can fetch the raw MP4 cleanly even from a private GitHub repo."""
-    ua = {"User-Agent": "Mozilla/5.0 (compatible; AIRA-Studio-OS/22.2)"}
+    so Instagram Graph API (via Make.com) can fetch the raw MP4 fast and cleanly.
+    v22.5: tmpfiles.org is primary (fast direct /dl/ CDN for Meta crawlers); litterbox & 0x0.st fallbacks."""
+    ua = {"User-Agent": "Mozilla/5.0 (compatible; AIRA-Studio-OS/22.5)"}
     filename = os.path.basename(mp4_path)
     errors = []
 
-    # Primary: Litterbox (1h auto-expiring direct .mp4, up to 1GB, zero auth)
-    try:
-        with open(mp4_path, "rb") as f:
-            r = requests.post(
-                "https://litterbox.catbox.moe/resources/internals/api.php",
-                data={"reqtype": "fileupload", "time": "1h"},
-                files={"fileToUpload": (filename, f, "video/mp4")},
-                headers=ua,
-                timeout=120,
-            )
-        url = (r.text or "").strip()
-        if r.status_code == 200 and url.startswith("https://") and url.endswith(".mp4"):
-            return {"status": "ok", "url": url, "host": "litterbox"}
-        errors.append(f"litterbox:{r.status_code}:{url[:80]}")
-    except Exception as exc:
-        errors.append(f"litterbox:{str(exc)[:80]}")
-
-    # Fallback 1: tmpfiles.org (1h auto-expiring, direct /dl/ link)
+    # Primary: tmpfiles.org (1h auto-expiring, direct fast /dl/ link — avoids Meta throttling on litterbox)
     try:
         with open(mp4_path, "rb") as f:
             r = requests.post(
@@ -316,6 +300,23 @@ def upload_temp_public_mp4(mp4_path: str) -> dict:
     except Exception as exc:
         errors.append(f"tmpfiles:{str(exc)[:80]}")
 
+    # Fallback 1: Litterbox (1h auto-expiring direct .mp4, up to 1GB, zero auth)
+    try:
+        with open(mp4_path, "rb") as f:
+            r = requests.post(
+                "https://litterbox.catbox.moe/resources/internals/api.php",
+                data={"reqtype": "fileupload", "time": "1h"},
+                files={"fileToUpload": (filename, f, "video/mp4")},
+                headers=ua,
+                timeout=120,
+            )
+        url = (r.text or "").strip()
+        if r.status_code == 200 and url.startswith("https://") and url.endswith(".mp4"):
+            return {"status": "ok", "url": url, "host": "litterbox"}
+        errors.append(f"litterbox:{r.status_code}:{url[:80]}")
+    except Exception as exc:
+        errors.append(f"litterbox:{str(exc)[:80]}")
+
     # Fallback 2: 0x0.st
     try:
         with open(mp4_path, "rb") as f:
@@ -332,7 +333,7 @@ def upload_temp_public_mp4(mp4_path: str) -> dict:
     except Exception as exc:
         errors.append(f"0x0:{str(exc)[:80]}")
 
-    return {"status": "error", "reason": "Public MP4 hosting failed: " + " | ".join(errors)}
+    return {"status": "error", "error": "; ".join(errors) or "All temp public hosts failed"}
 
 
 def publish_instagram_via_make(

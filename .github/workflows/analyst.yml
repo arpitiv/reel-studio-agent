@@ -2,7 +2,7 @@ name: Agent 2 - Daily Pulse, Study Roundtable & Weekly Analyst
 
 on:
   schedule:
-    - cron: '0 4 * * *'   # 9:30 AM IST daily pulse (or All-5 Team Study if Study Mode ON)
+    - cron: '0 21 * * *'  # 2:30 AM IST daily pulse (analyzes full 18-21h views before 4:00 AM Scout)
     - cron: '30 4 * * 0'  # 10:00 AM IST every Sunday (weekly competitor & CEO Board Report)
   workflow_dispatch:
     inputs:

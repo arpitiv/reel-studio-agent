@@ -526,7 +526,7 @@ def render_storybook_v18(
         "ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
         "-i", str(raw_wav),
         "-af", "loudnorm=I=-12.0:TP=-1.0:LRA=6.5",
-        "-ar", str(SR), "-ac", "1", "-c:a", "pcm_s16le", str(mix_wav),
+        "-ar", "48000", "-ac", "2", "-c:a", "pcm_s16le", str(mix_wav),
     ], check=True)
 
     vig = _make_square_vignette(SQ)
@@ -538,8 +538,9 @@ def render_storybook_v18(
         "-f", "rawvideo", "-vcodec", "rawvideo", "-pix_fmt", "rgb24",
         "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
         "-i", str(mix_wav),
-        "-c:v", "libx264", "-preset", "medium", "-crf", "22", "-maxrate", "4.2M", "-bufsize", "8.4M",
-        "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart",
+        "-c:v", "libx264", "-preset", "medium", "-profile:v", "main", "-level", "4.0",
+        "-crf", "23", "-maxrate", "2.2M", "-bufsize", "4.4M",
+        "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k", "-ar", "48000", "-ac", "2", "-movflags", "+faststart",
         "-shortest", str(out_mp4),
     ], stdin=subprocess.PIPE)
     assert ff.stdin is not None
