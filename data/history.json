@@ -1178,6 +1178,61 @@
         "likes": null,
         "comments": null
       }
+    },
+    {
+      "timestamp": "2026-12-16T19:52:10.411225+00:00",
+      "brand_id": "brand_2_whatif",
+      "blueprint_id": "original",
+      "title": "Fake Dost Ko Pakadne Ka Secret Test",
+      "hook": "Kya aapko lagta hai ki aapka sabse close dost sach mein loyal shubhchintak hai?",
+      "caption": "Fake dost ko 10 second mein pakadne ki secret dark psychology trick. Learn how the canary trap exposes fake loyalty immediately. #psychologytricks #darkpsychology #friendshipgoals #mindset",
+      "tags": [
+        "fake friends",
+        "dark psychology",
+        "canary trap",
+        "manipulation defense",
+        "human behavior"
+      ],
+      "topic": "The 48-hour canary trap test to expose fake friends using harmless fabricated secrets",
+      "summary": "Expose fake friends instantly using the psychological canary trap technique. Learn how planting a harmless secret reveals two-faced loyalty in forty-eight hours.",
+      "template": "mohalla_paradox",
+      "recovery_mode": false,
+      "duration": 62.03,
+      "beats_count": 12,
+      "quality_score": 6,
+      "visual_score": 9.9,
+      "visual_fixes": 0,
+      "aira_verdict": "Clear step-by-step psychological framework with a foolproof test logic that creates high replay and comment debate.",
+      "image_providers": [
+        "dark_glow_v18_2",
+        "pollinations",
+        "dark_glow_vector_fallback"
+      ],
+      "tts_engine": "gemini_1call",
+      "publish": {
+        "vault": {
+          "status": "ok",
+          "asset_id": 892174225,
+          "blob_sha": "786f898fe46e92bdfc316d0b7bac6e1284e78c11",
+          "filename": "brand_2_whatif_20261216_1946_Fake_Dost_Ko_Pakadne_Ka_Secret_Test.mp4",
+          "asset_api_url": "https://api.github.com/repos/arpitiv/reel-studio-agent/releases/assets/892174225",
+          "download_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/reels-vault/brand_2_whatif_20261216_1946_Fake_Dost_Ko_Pakadne_Ka_Secret_Test.mp4",
+          "size_bytes": 14393773
+        },
+        "drive": {
+          "status": "skipped",
+          "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy."
+        },
+        "youtube": {
+          "status": "ok",
+          "video_id": "mruRPtWllpo"
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
     }
   ]
 }
