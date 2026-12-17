@@ -1928,6 +1928,65 @@
         "likes": null,
         "comments": null
       }
+    },
+    {
+      "timestamp": "2026-12-17T17:08:00.501420+00:00",
+      "brand_id": "brand_5_cinedecode",
+      "blueprint_id": "original",
+      "title": "15 Ki Umar Mein Budhapa Kyun?",
+      "hook": "Ek purani copy ke aakhiri panne par chhupe nishan ne bada sach khol diya!",
+      "caption": "Jaldi samajhdar hona koi shauk nahi hota, ghar ke haalaat sikha dete hain. Agar tumne bhi apni khwahishein chupchaap maari hain toh comment zaroor karna! #SochBadloYouth #StudentMindset #MiddleClassReality #YouthPsychology",
+      "tags": [
+        "middle class boy reality",
+        "student mindset india",
+        "growing up too fast",
+        "indian youth psychology",
+        "soch badlo youth"
+      ],
+      "topic": "How financial stress and silent family pressure force Indian teenagers to sacrifice childhood desires and become prematurely mature.",
+      "summary": "An old folded slip inside Aarav's school notebook reveals why everyone praised him for being unusually mature at fifteen. Behind that calm smile was a teenager quietly killing his own wishes after hearing his father count coins late at night.",
+      "template": "zack_rapid",
+      "recovery_mode": false,
+      "duration": 55.72,
+      "beats_count": 12,
+      "quality_score": 4,
+      "visual_score": 9.9,
+      "visual_fixes": 0,
+      "aira_verdict": "Anchoring an emotional youth struggle inside a forensic notebook-slip mystery hooks curiosity in 1.8 seconds and drives deep comment resonance.",
+      "image_providers": [
+        "panchatantra_stock_v22"
+      ],
+      "tts_engine": "gemini_1call",
+      "publish": {
+        "vault": {
+          "status": "ok",
+          "asset_id": 896877163,
+          "blob_sha": "e6626ff1626bb64aaa66cd70495ff46cffc4f878",
+          "filename": "brand_5_cinedecode_20261217_1704_15_Ki_Umar_Mein_Budhapa_Kyun.mp4",
+          "asset_api_url": "https://api.github.com/repos/arpitiv/reel-studio-agent/releases/assets/896877163",
+          "download_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/reels-vault/brand_5_cinedecode_20261217_1704_15_Ki_Umar_Mein_Budhapa_Kyun.mp4",
+          "size_bytes": 21048133
+        },
+        "drive": {
+          "status": "skipped",
+          "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy."
+        },
+        "instagram": {
+          "status": "ok",
+          "provider": "make_webhook",
+          "ig_user_id": "17841475136584035",
+          "response": "Accepted"
+        },
+        "youtube": {
+          "status": "ok",
+          "video_id": "pfOt3pNDudo"
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
     }
   ]
 }
