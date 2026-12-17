@@ -1233,6 +1233,60 @@
         "likes": null,
         "comments": null
       }
+    },
+    {
+      "timestamp": "2026-12-17T03:46:42.486459+00:00",
+      "brand_id": "brand_3_thriller",
+      "blueprint_id": "original",
+      "title": "Middle Class Papa Ka Joota Secret",
+      "hook": "Yaar, sab maante hain Papa pyaar nahi jatate, par ye bada jhooth hai.",
+      "caption": "Jo Papa kabhi gale nahi lagate, unki khamoshi ka hisab kabhi lagaya hai? Middle class family ki sabse badi reality. #MiddleClassFamily #FathersLove #IndianParents #GharAurSamaaj",
+      "tags": [
+        "middle class family reality",
+        "sad reality of middle class family",
+        "papa silent love",
+        "indian middle class father",
+        "emotional hindi story"
+      ],
+      "topic": "Middle-class Indian fathers show deep love not through hugs, but through silent daily financial sacrifices.",
+      "summary": "Most people think Indian middle-class fathers are emotionally distant because they rarely hug or express love. Behind their worn-out stitched shoes lies the silent math of sacrificing their own needs to fund their child's dreams.",
+      "template": "unturned_suspense",
+      "recovery_mode": false,
+      "duration": 58.46,
+      "beats_count": 14,
+      "quality_score": 8,
+      "visual_score": 9.9,
+      "visual_fixes": 0,
+      "aira_verdict": "Sharp visual contrast between the worn-out stitched shoes and the Rs 80000 laptop receipt delivers an undeniable emotional payoff.",
+      "image_providers": [
+        "storybook_v18",
+        "pollinations"
+      ],
+      "tts_engine": "gemini_1call",
+      "publish": {
+        "vault": {
+          "status": "ok",
+          "asset_id": 893845751,
+          "blob_sha": "011522bb8c6b47a90eab9e87149a0caf4061b695",
+          "filename": "brand_3_thriller_20261217_0342_Middle_Class_Papa_Ka_Joota_Secret.mp4",
+          "asset_api_url": "https://api.github.com/repos/arpitiv/reel-studio-agent/releases/assets/893845751",
+          "download_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/reels-vault/brand_3_thriller_20261217_0342_Middle_Class_Papa_Ka_Joota_Secret.mp4",
+          "size_bytes": 4670975
+        },
+        "drive": {
+          "status": "skipped",
+          "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy."
+        },
+        "youtube": {
+          "status": "ok",
+          "video_id": "ikDlGzG2ULY"
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
     }
   ]
 }
