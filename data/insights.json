@@ -1,28 +1,28 @@
 {
-  "last_daily_pulse": "2026-12-16T04:40:20.552205+00:00",
+  "last_daily_pulse": "2026-12-17T04:39:48.559452+00:00",
   "last_weekly_analysis": null,
   "trending_seeds": [
     {
       "source": "GoogleNews-IN",
-      "title": "India coal mine blast death toll rises to 8; army joins rescue effort - Reuters"
+      "title": "PM Modi four-nation tour HIGHLIGHTS: ‘A historic turning point’ in India-EU relations, says PM as FTA is signed - The Hindu"
     },
     {
       "source": "GoogleNews-IN",
-      "title": "Energy Security, Fossil Fuels, AI: What PM Modi Said At G20 Summit In Miami - NDTV"
+      "title": "India coal mine blast toll rises to 18, hopes of survivors fade - Reuters"
     },
     {
       "source": "GoogleNews-IN",
-      "title": "Ukraine, AI, energy security dominate final day of G20 discussions - Al Jazeera"
+      "title": "2 Indian men steal Nvidia chips worth $200 million in California; arrested - India Today"
     },
     {
       "source": "GoogleNews-IN",
-      "title": "India-US trade deal: What do Delhi and Washington gain from the $500bn pact? - BBC"
+      "title": "Tribal protesters demanding land and jobs storm India state parliament - Al Jazeera"
     }
   ],
   "brand_insights": {
     "brand_1_suspense": {
       "recovery_mode": false,
-      "reels_count": 0,
+      "reels_count": 3,
       "total_views": 0,
       "ig_views": 0,
       "fb_views": 0,
@@ -34,7 +34,7 @@
     },
     "brand_2_whatif": {
       "recovery_mode": false,
-      "reels_count": 1,
+      "reels_count": 5,
       "total_views": 0,
       "ig_views": 0,
       "fb_views": 0,
@@ -46,7 +46,7 @@
     },
     "brand_3_thriller": {
       "recovery_mode": false,
-      "reels_count": 2,
+      "reels_count": 5,
       "total_views": 0,
       "ig_views": 0,
       "fb_views": 0,
@@ -58,7 +58,7 @@
     },
     "brand_4_paisa": {
       "recovery_mode": false,
-      "reels_count": 3,
+      "reels_count": 6,
       "total_views": 0,
       "ig_views": 0,
       "fb_views": 0,
@@ -70,7 +70,7 @@
     },
     "brand_5_cinedecode": {
       "recovery_mode": false,
-      "reels_count": 1,
+      "reels_count": 2,
       "total_views": 0,
       "ig_views": 0,
       "fb_views": 0,
@@ -82,7 +82,7 @@
     },
     "brand_6_world_en": {
       "recovery_mode": false,
-      "reels_count": 3,
+      "reels_count": 4,
       "total_views": 0,
       "ig_views": 0,
       "fb_views": 0,
@@ -94,7 +94,7 @@
     }
   },
   "network_summary": {
-    "total_reels_rendered": 10,
+    "total_reels_rendered": 25,
     "total_views": 0,
     "total_likes": 0,
     "total_comments": 0,
