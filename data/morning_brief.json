@@ -1,74 +1,71 @@
 {
   "date_ist": "2026-12-17",
-  "generated_at": "2026-12-17T04:31:17.833115+05:30",
+  "generated_at": "2026-12-17T09:05:08.868089+05:30",
   "brands": {
     "brand_1_suspense": {
       "brand_id": "brand_1_suspense",
       "brand_name": "Asli Sach Stories",
       "leads_scanned": 7,
       "seo_keywords": [
-        "college love story movie",
-        "college love story",
-        "college love story movie hindi",
-        "college love story drama",
-        "college love story chinese drama",
-        "college love story with romance",
-        "hostel storytime",
-        "hostel feelings",
-        "hostel diary",
-        "indian college story"
+        "zindagi ka kadwa sach",
+        "zindagi ka kadwa sach ragni",
+        "zindagi ka kadwa sach status",
+        "zindagi ka kadwa sach song",
+        "zindagi ka kadwa sach movie",
+        "zindagi ka kadwa sach punjabi song",
+        "reality of life short video",
+        "sad reality of life shots",
+        "life lesson short video",
+        "life reality motivational"
       ],
       "top3": [
         {
           "rank": 1,
-          "topic": "Hostel Ki Raat Aur Wo Sannata",
-          "hook": "Raat ke 2 baje girls hostel ki corridor se aayi aisi cheekh, jise sunke pure campus me curfew lag gaya!",
-          "twist": "Jab sach saamne aaya, toh pata chala ki wo 'bhoot' koi aur nahi balki khud wahi log the jo rumor faila rahe the.",
-          "choice_a": "Darr",
-          "choice_b": "Sach",
+          "topic": "पिंजरे का प्यार: अपनों की खतरनाक हिफाज़त",
+          "hook": "जिन्हें हमने सोने के पिंजरे में रखा, वो उड़ना भूल गए या हमने उन्हें उड़ाना ही नहीं चाहा?",
+          "twist": "जब पिंजरा खुला, तो तोता आसमान देखने के बजाय वापस अपने मालिक के कंधे पर आकर बैठ गया।",
+          "choice_a": "सुरक्षा",
+          "choice_b": "आज़ादी",
           "seo_tags": [
-            "hostel storytime",
-            "hostel feelings",
-            "hostel diary",
-            "indian college story"
+            "zindagi ka kadwa sach",
+            "life lesson short video",
+            "life reality motivational"
           ],
-          "fact_notes": "Punjab University and LPU campus incidents where rumors and unverified reports triggered massive student protests and late-night hostel chaos.",
-          "source_note": "Google News: 'Ghost' Rumour Triggers Massive Protests At Punjab University",
+          "fact_notes": "Inspired by the tragic life and death story of Punch the monkey, highlighting how over-protection strips away natural survival instincts.",
+          "source_note": "google_news (In Punch the monkey’s life and death, a human story)",
           "predicted_score": 9.6
         },
         {
           "rank": 2,
-          "topic": "College Romance Ka Khaufnak Anjaam",
-          "hook": "Din ke ujaale me jo haath thama tha, wahi insaan raat ko SUV me zabardasti kheech kar le gaya!",
-          "twist": "Pyar ke naam par bharosa todne wala wo shakhs koi dushman nahi, balki wahi tha jise wo apni jaan se zyada maanti thi.",
-          "choice_a": "Bharosa",
-          "choice_b": "Dhokha",
+          "topic": "मीठे बोलने वाले लोग सबसे खतरनाक क्यों",
+          "hook": "हर मुस्कुराता चेहरा तुम्हारा शुभचिंतक नहीं होता, कुछ लोग सिर्फ वक्त काटने आते हैं।",
+          "twist": "जिसने सबसे ज्यादा मीठी बातें कीं, मुसीबत के वक्त वही इंसान सबसे पहले गायब मिला।",
+          "choice_a": "धोखा",
+          "choice_b": "मजबूरी",
           "seo_tags": [
-            "college love story",
-            "college love story movie hindi",
-            "college love story drama",
-            "indian college story"
+            "zindagi ka kadwa sach status",
+            "reality of life short video",
+            "sad reality of life shots"
           ],
-          "fact_notes": "Karnataka medical student dragged into SUV in broad daylight, captured on viral campus CCTV sparking police probe.",
-          "source_note": "Google News: Karnataka medical student dragged into SUV, viral campus video sparks probe",
-          "predicted_score": 9.5
+          "fact_notes": "Built on the viral success mechanism of food-based and emotional melodramas that remain safe yet psychologically piercing.",
+          "source_note": "google_news (Why AI-driven food-based melodramas go viral —and stay safe)",
+          "predicted_score": 9.3
         },
         {
           "rank": 3,
-          "topic": "Scholarship Se Jantar Mantar Tak",
-          "hook": "Jo ladki kabhi university ki sabse brilliant scholar thi, wo aaj police van me akele kyu baithi hai?",
-          "twist": "Sistem ke khilaf ladte-ladte wo khud ek aise mor par aa gayi jaha apne hi paraye ho gaye.",
-          "choice_a": "Bagawat",
-          "choice_b": "Samjhauta",
+          "topic": "सस्ता बनने की सबसे बड़ी गलती",
+          "hook": "जो हर किसी के लिए हमेशा उपलब्ध रहता है, लोग उसकी कीमत कचरे से भी कम क्यों आंकते हैं?",
+          "twist": "खुद को सस्ता करके तुमने दूसरों का काम तो आसान कर दिया, पर अपनी इज्जत हमेशा के लिए गिरा दी।",
+          "choice_a": "इज्जत",
+          "choice_b": "जरूरत",
           "seo_tags": [
-            "college love story with romance",
-            "hostel diary",
-            "hostel feelings",
-            "indian college story"
+            "zindagi ka kadwa sach",
+            "life lesson short video",
+            "zindagi ka kadwa sach ragni"
           ],
-          "fact_notes": "JNU scholar turned activist Neha Bora's detention at Jantar Mantar following protests by student bodies like AISA and CJP.",
-          "source_note": "Google News: Who is Neha Bora? AISA, CJP protest and latest Jantar Mantar detention",
-          "predicted_score": 9.2
+          "fact_notes": "Rooted in human relationship dynamics where over-availability leads to emotional devaluation, reflecting real daily struggles.",
+          "source_note": "google_trends_IN (ganna trend context applied to human value)",
+          "predicted_score": 9.1
         }
       ]
     },
@@ -77,60 +74,64 @@
       "brand_name": "Dimag Ki Chaal",
       "leads_scanned": 7,
       "seo_keywords": [
-        "kya hota agar tum laut ke aa jate",
-        "kya hota agar yah gana papa ke liye hota",
-        "kya hota agar yah gana man ke liye hota",
-        "kya hota agar",
-        "kya hota agar ye gana papa ke liye hota",
-        "kya hota agar yah gana papa ke liye hota song"
+        "dark psychology hindi",
+        "dark psychology hindi audiobook",
+        "dark psychology hindi video",
+        "dark psychology hindi movie",
+        "dark psychology hindi me",
+        "dark psychology podcast hindi",
+        "fake friend kaise pahchane"
       ],
       "top3": [
         {
           "rank": 1,
-          "topic": "Jab Apne Hi Dhokha De, Toh Kya Hoga?",
-          "hook": "Kya hota agar tum laut ke aa jate aur tumhara sabse khaas dost hi tumhein barbaad karne wala 'devil flower' nikalta?",
-          "twist": "Jaise Thai forest mein bina patton wala 'devil flower' chupke se sab kuch kha jata hai, waise hi fake dost tumhari peeth ke peeche game bajate hain!",
-          "choice_a": "Bhag",
-          "choice_b": "Badla",
+          "topic": "Koi Tumhe Apno Se Door Kyun Karta?",
+          "hook": "Jo insaan tumhe sabse zyada samajhta lagta hai, aksar wahi tumhe sabse akela kar deta hai.",
+          "twist": "Peer psychology research batati hai ki log popular group mein fit hone ke chakkar mein apne best friend se bhi door ho jaate hain—aur manipulators isi divide trap ka fayda uthate hain.",
+          "choice_a": "Dost",
+          "choice_b": "Group",
           "seo_tags": [
-            "kya hota agar",
-            "kya hota agar tum laut ke aa jate",
-            "kya hota agar yah gana papa ke liye hota"
+            "dark psychology hindi",
+            "fake friend kaise pahchane",
+            "dark psychology hindi video",
+            "dark psychology hindi me"
           ],
-          "fact_notes": "A devil flower with no leaves, no branches, and no green parts was discovered in a Thai forest, acting as a parasite.",
-          "source_note": "Google News lead about the devil flower discovery",
-          "predicted_score": 9.6
+          "fact_notes": "EurekAlert report 'Science of fitting in' examines whether best friends or popular peers shape behavior more strongly, highlighting how social status pressure shifts loyalty and decisions.",
+          "source_note": "Google News EurekAlert lead (Science of fitting in) + Weekly Theme: The Divide Trap",
+          "predicted_score": 9.5
         },
         {
           "rank": 2,
-          "topic": "Duniya Ka Sabse Khatarnak Snake Trap",
-          "hook": "Kya hota agar tumhare raste mein ek giant prehistoric snake aa jaye aur tumhein pata chale ki yeh sab tumhare 'apne' hi kar rahe hain?",
-          "twist": "Yeh sirf ek saap nahi, balki ek social trap hai jo tumhein dheere-dheere khatam kar raha hai—bilkul Boiling Frog Effect ki tarah!",
-          "choice_a": "Lado",
-          "choice_b": "Bhago",
+          "topic": "Log Tumhe Khud Par Shak Kyun Karate?",
+          "hook": "Socho tumne apni aankhon se sach dekha, par saamne wale ne tumhe hi pagal sabit kar diya.",
+          "twist": "Famous psychology experiments dikhate hain ki social pressure mein aakar normal log bhi apni aankhon dekhe sach par shak karne lagte hain—aur gaslighters isi kamzori ka fayda uthate hain.",
+          "choice_a": "Sach",
+          "choice_b": "Bheed",
           "seo_tags": [
-            "kya hota agar",
-            "kya hota agar yah gana man ke liye hota",
-            "kya hota agar ye gana papa ke liye hota"
+            "dark psychology hindi",
+            "dark psychology hindi video",
+            "dark psychology hindi me",
+            "dark psychology podcast hindi"
           ],
-          "fact_notes": "Gigantic prehistoric snakes discovered in India may have been among the largest ever recorded in history.",
-          "source_note": "Google News lead about gigantic prehistoric snake discovered in India",
+          "fact_notes": "Verywell Mind's '8 Famous Social Experiments in Psychology' details classic studies on social conformity and obedience showing how external pressure makes people doubt their own judgment.",
+          "source_note": "Google News Verywell Mind lead (8 Famous Social Experiments in Psychology) + Weekly Theme: Gaslighting",
           "predicted_score": 9.3
         },
         {
           "rank": 3,
-          "topic": "Cockroach Milk Aur Fake Doston ka Sach",
-          "hook": "Kya hota agar tumhein pata chalta ki jis milk par tum bharosa kar rahe ho, woh asal mein cockroach ka milk hai aur dost bhi wahi zeher hain?",
-          "twist": "Science ne prove kiya hai ki cockroach ka milk high protein hota hai, par iska matlab yeh nahi ki har zeher wali cheez tumhare fayde ki ho!",
-          "choice_a": "Piyo",
-          "choice_b": "Phenko",
+          "topic": "Sirf Ek Handshake Se Respect Kaise Jeetein?",
+          "hook": "Ek 2 second ka handshake bina ek shabd bole bata deta hai ki room ka asli boss kaun hai.",
+          "twist": "UCLA ki Science of Connection research aur viral sports handshakes dikhate hain ki eye contact aur haath pakadne ka tarika saamne wale ke dimaag mein turant trust ya dominance set kar deta hai.",
+          "choice_a": "Respect",
+          "choice_b": "Dominance",
           "seo_tags": [
-            "kya hota agar",
-            "kya hota agar yah gana papa ke liye hota song",
-            "kya hota agar tum laut ke aa jate"
+            "dark psychology hindi",
+            "dark psychology hindi video",
+            "dark psychology hindi me",
+            "dark psychology hindi audiobook"
           ],
-          "fact_notes": "Cockroaches' milk won the Ig Nobel Chemistry prize after scientists from India and other nations analyzed its crystalline structure.",
-          "source_note": "Google News lead on Cockroaches' milk winning Ig Nobel Chemistry prize",
+          "fact_notes": "Google Trends India 'virat kohli rohit sharma handshake' reflects intense curiosity around subtle body language cues, paired with UCLA Newsroom's 'The Science of Connection' on human social bonding.",
+          "source_note": "Google Trends IN (virat kohli rohit sharma handshake) + UCLA Science of Connection + Weekly Theme: Body Language Hacks",
           "predicted_score": 9.1
         }
       ]
@@ -140,68 +141,59 @@
       "brand_name": "Ghar Aur Samaaj",
       "leads_scanned": 7,
       "seo_keywords": [
-        "horror story hindi",
-        "horror story hindi urdu",
-        "horror story hindi movie",
-        "horror story hindi podcast",
-        "horror story hindi animated",
-        "horror story hindi movie with english subtitles",
-        "scary night shift rules",
-        "horror night shift rules",
-        "creepy night shift rules",
-        "scary night shift job rules"
+        "middle class family reality",
+        "middle class family reality movie",
+        "middle class family sad reality before bakra eid",
+        "sad reality of middle class family"
       ],
       "top3": [
         {
           "rank": 1,
-          "topic": "Raat 3 Baje Night Shift Rules: Akele Office Me Mat Ruko",
-          "hook": "Raat ke 3 baje agar night shift ki desk par phone ghanti baje aur screen par sirf 'iPhone' flash ho, toh uthana mat!",
-          "twist": "Jab security guard ne camera check kiya, toh wahan koi nahi tha, sirf paanchon bhaiyon ke ghar me aag khud-ba-khud lag rahi thi!",
-          "choice_a": "Bhagwan",
-          "choice_b": "Kismat",
+          "topic": "₹500 ki coffee aur middle class parents",
+          "hook": "Gen Z ki ₹500 wali coffee aur 25 hazar ka gym dekh kar, aaj bhi papa ko apna wahi purana Bajaj scooter yaad aa jata hai.",
+          "twist": "Jab beta wahi expensive coffee papa ke haath me deta hai, toh papa peene se pehle bill dekhte hain aur bolte hain — 'Itne me toh mera mahine ka petrol aa jata.'",
+          "choice_a": "Luxury",
+          "choice_b": "Zidd",
           "seo_tags": [
-            "horror story hindi",
-            "scary night shift rules",
-            "horror night shift rules",
-            "creepy night shift rules"
+            "middle class family reality",
+            "middle class family sad reality before bakra eid",
+            "sad reality of middle class family"
           ],
-          "fact_notes": "Inspired by Maharashtra cliff mystery involving phone tension and mystery fires hitting 5 brothers' homes simultaneously, blended with night shift survival horror tropes.",
-          "source_note": "Google News (Maharashtra cliff mystery & 5 brothers mystery fires)",
+          "fact_notes": "Based on Moneycontrol report decoding how Gen Z's normal lifestyle expenses (₹500 coffee, ₹25k gym) feel like pure luxury to middle-class parents who saved every penny.",
+          "source_note": "google_news: Rs 500 coffee, Rs 25,000 gym: Man explains why Gen Z's normal life seems like luxury to their parents",
           "predicted_score": 9.6
         },
         {
           "rank": 2,
-          "topic": "Gujrat Ka Haunted Well Aur Raat Ke 12 Baje Ka Sach",
-          "hook": "Gujrat ke us 'Haunted Well' me jab pehla patthar giraya gaya, toh andar se kisi bachhe ke rone ki awaaz nahi, balki phone ringtone aayi!",
-          "twist": "Kuan khali nahi tha; andar ek aisa insaan chhupa tha jo pichle 3 saal se ghar walon ki nazar se bach kar wahi reh raha tha.",
-          "choice_a": "Sach",
-          "choice_b": "Dhokha",
+          "topic": "Kya bachhe sach me financial trap hain?",
+          "hook": "Log kehte hain ki aaj ke bachhe ek financial trap hain, par koi ye nahi batata ki maa-baap ne apni poori zindagi sirf khwahishen maar kar kya banaya.",
+          "twist": "Jab bachha bada hokar saari salary apne sapno par kharch karta hai, tab ghar ke kone me baitha baap chup-chaap apna tuta hua chashma theek kar raha hota hai.",
+          "choice_a": "Azadi",
+          "choice_b": "Karz",
           "seo_tags": [
-            "horror story hindi urdu",
-            "horror story hindi podcast",
-            "scary night shift job rules",
-            "horror story hindi animated"
+            "middle class family reality",
+            "middle class family reality movie",
+            "sad reality of middle class family"
           ],
-          "fact_notes": "Derived from the Gujarat Morbi haunted well viral news combined with Cooch Behar stone pelting mystery and family tension reports.",
-          "source_note": "Google News (Morbi Haunted Well & Cooch Behar Stone Pelting)",
-          "predicted_score": 9.3
+          "fact_notes": "Inspired by viral social media debates questioning if children are financial traps, colliding with the deep economic anxieties of Indian middle-class parents.",
+          "source_note": "google_news: Children a financial trap? Woman's viral post sparks debate on earning more",
+          "predicted_score": 9.4
         },
         {
           "rank": 3,
-          "topic": "Night Shift Security Guard: 3 Rules jo Kabhi Mat Todo",
-          "hook": "Night shift ki pehli hi raat, boss ne ek hi rule bataya: 'Raat 2 baje ke baad mirror me mat dekhna, warna wahan koi aur dikhega.'",
-          "twist": "Mirror me jo shakhs dikha, woh koi aur nahi balki wahi purana rishtedaar tha jisne ghar ka sabse bada raaz chupaya tha!",
-          "choice_a": "Apna",
-          "choice_b": "Paraya",
+          "topic": "Middle class ki economic ankahe dar",
+          "hook": "Salary kitni bhi badh jaye, par mid-month aate hi dukan ka udhaar aur bijli ka bill dekh kar saari khushi gayab ho jati hai.",
+          "twist": "Asli dukh ye nahi ki paise kam hain, asli dukh ye hai ki bachhe bade ho gaye hain aur hum aaj bhi unke samne hasne ka natak kar rahe hain.",
+          "choice_a": "Khamoshi",
+          "choice_b": "Dikahwa",
           "seo_tags": [
-            "horror story hindi movie",
-            "creepy night shift rules",
-            "horror story hindi animated",
-            "scary night shift rules"
+            "middle class family reality",
+            "middle class family sad reality before bakra eid",
+            "middle class family reality movie"
           ],
-          "fact_notes": "Blends high-search night shift rule tropes with middle-class family privacy themes, isolation, and societal pressure tropes.",
-          "source_note": "Google Trends (white/doom) + YouTube High-Search SEO Rules",
-          "predicted_score": 9.1
+          "fact_notes": "Grounded in economic anxiety reports highlighting how earning more does not erase the deep-seated financial trauma and middle-class mutiny of Indian households.",
+          "source_note": "google_news: The Middle-Class Mutiny: Decoding Economic Anxieties of Gen-Z's Parents",
+          "predicted_score": 9.2
         }
       ]
     },
@@ -210,54 +202,54 @@
       "brand_name": "Paisa & Dimag IN",
       "leads_scanned": 7,
       "seo_keywords": [
-        "upi scam in india",
-        "credit card trap hindi"
+        "middle class money mistakes",
+        "middle class financial mistakes"
       ],
       "top3": [
         {
           "rank": 1,
-          "topic": "Bank Account Freezed By Police? The UPI Fraud Trap",
-          "hook": "Ek galat UPI transfer aur aapka poora bank account freeze! Kya police ya bank aisa kar sakte hain?",
-          "twist": "Aapka 10 rupaye ka cashback ya galat transfer seedha cyber crime syndicate ke account se jud gaya, aur bank ne bina soche poori life ki savings block kar di!",
-          "choice_a": "Lado",
-          "choice_b": "Chup",
+          "topic": "Salary aate hi bills kyu gayab?",
+          "hook": "1 tareekh ko salary aayi aur 10 tareekh tak account mein sirf zero bach gaya.",
+          "twist": "Asal mein tum gareeb nahi ho, bas system ne tumhein har mahine ki EMI aur rent ka ghulam bana diya hai.",
+          "choice_a": "EMI",
+          "choice_b": "Savings",
           "seo_tags": [
-            "upi scam in india",
-            "credit card trap hindi"
+            "middle class money mistakes",
+            "middle class financial mistakes"
           ],
-          "fact_notes": "Recent legal frameworks and Indian Express reports highlight how disputed transfers lead to police freezing entire bank accounts under cyber fraud rules.",
-          "source_note": "Google News - The Indian Express & Livemint RBI Fraud Rules",
+          "fact_notes": "NDTV report highlights that salary comes, bills take over, and the Indian middle class is constantly struggling to save anything.",
+          "source_note": "Google News - NDTV: Salary Comes, Bills Take Over",
           "predicted_score": 9.6
         },
         {
           "rank": 2,
-          "topic": "RBI New Stop Switch Rule vs Digital Fraud Wave",
-          "hook": "Aapka account bachane aa raha hai RBI ka 'Stop Switch'! Lekin kya ye digital fraud rok payega?",
-          "twist": "Rule aane se pehle, scammer aapke phone par trusted person approval bypass karne ke naye tareeqe dhoond chuke hain!",
-          "choice_a": "Safe",
-          "choice_b": "Risk",
+          "topic": "Easy loan ya EMI ka nightmare?",
+          "hook": "Phone ho ya bike, 'No-Cost EMI' dekh kar lagta hai sab kuch afford kar sakte hain.",
+          "twist": "Jab hidden charges aur processing fee samne aati hai, tab samajh aata hai ki yeh loan nahi, ek financial trap hai.",
+          "choice_a": "Loan",
+          "choice_b": "Cash",
           "seo_tags": [
-            "upi scam in india",
-            "credit card trap hindi"
+            "middle class money mistakes",
+            "middle class financial mistakes"
           ],
-          "fact_notes": "RBI's proposed new rules introduce Stop Switch and trusted person approval to combat surging digital banking and UPI scams in India.",
-          "source_note": "Google News - Livemint RBI Rules to Protect Bank Accounts",
-          "predicted_score": 9.3
+          "fact_notes": "India Today and Value Research reports warn that easy loans and mounting debt are turning into an EMI nightmare, killing middle-class wealth.",
+          "source_note": "Google News - India Today & Value Research",
+          "predicted_score": 9.4
         },
         {
           "rank": 3,
-          "topic": "Digital Banking Consumer Liability: Who Pays?",
-          "hook": "Account se paise gayab hone par bank mana kar deta hai — kya aapko 1 rupya bhi wapas milega?",
-          "twist": "Consumer liability law kehti hai ki agar aapne 3 din ke andar report nahi kiya, toh poora nuksaan aapka hi hoga, bank ka nahi!",
-          "choice_a": "Report",
-          "choice_b": "Ignore",
+          "topic": "Chote shehron mein credit card craze",
+          "hook": "Ab Tier-2 aur Tier-3 cities mein bhi har dukaan par credit card swipe ho raha hai.",
+          "twist": "Cash dene mein dard hota hai, par plastic card swipe karne par lagta hai paise jeb se gaye hi nahi.",
+          "choice_a": "Swipe",
+          "choice_b": "Cash",
           "seo_tags": [
-            "upi scam in india",
-            "credit card trap hindi"
+            "middle class money mistakes",
+            "middle class financial mistakes"
           ],
-          "fact_notes": "Digital banking framework in India specifies strict consumer liability timelines and reporting windows for unauthorized electronic transactions.",
-          "source_note": "Google News - Law.asia Digital Banking Framework",
-          "predicted_score": 9.1
+          "fact_notes": "SBI Card report indicates a massive surge in credit card adoption across Tier-II and Tier-III Indian cities.",
+          "source_note": "Google News - Business Standard: SBI Card report",
+          "predicted_score": 9.2
         }
       ]
     },
@@ -265,135 +257,120 @@
       "brand_id": "brand_5_cinedecode",
       "brand_name": "Soch Badlo Youth",
       "leads_scanned": 7,
-      "seo_keywords": [
-        "movie story explained hindi",
-        "platform movie ending explained hindi",
-        "prisoners movie ending explained hindi",
-        "hereditary movie ending explained hindi",
-        "obsession movie ending explained hindi",
-        "salute movie ending explained hindi",
-        "from web series hidden details",
-        "octopus web series hidden details",
-        "muthassi web series hidden details"
-      ],
+      "seo_keywords": [],
       "top3": [
         {
           "rank": 1,
-          "topic": "Platform Movie Ending Explained in Hindi",
-          "hook": "Jab 333 floors ke niche sirf ek hi plate mein khana bachta hai, toh insaan jaanwar banne se kaise roke khud ko?",
-          "twist": "Asli khana kabhi niche pahunchta hi nahi tha, woh top floor ke logo ki bhook nahi, unka ego tha!",
-          "choice_a": "Fight",
-          "choice_b": "Starve",
+          "topic": "Raat 2 Baje Wala Motivation aur Subah Ka Alsi",
+          "hook": "Raat ko 2 baje lagta hai poori duniya badal denge, subah aath baje alarm band karke wahi kambal me?",
+          "twist": "Yeh aalas nahi, tumhare phone ke dopamine trap ka chemical poison hai jo raton raat tumhare focus ko khkha raha hai.",
+          "choice_a": "Motivation",
+          "choice_b": "Aalas",
           "seo_tags": [
-            "platform movie ending explained hindi",
-            "movie story explained hindi",
-            "obsession movie ending explained hindi"
+            "Sleep",
+            "Dopamine Trap",
+            "Mental Health"
           ],
-          "fact_notes": "The movie Platform depicts a vertical prison where food descends on a platform, leaving lower levels to starve and resort to cannibalism, mirroring deep societal inequality and comfort zone traps.",
-          "source_note": "google_news (OTT releases & thrillers)",
+          "fact_notes": "Recent CDC Youth Risk Behavior reports highlight massive sleep deprivation among youth directly linked to late-night digital media consumption.",
+          "source_note": "google_news (Sleep | Youth Risk Behavior Surveillance System - CDC)",
           "predicted_score": 9.6
         },
         {
           "rank": 2,
-          "topic": "Prisoners Movie Ending Explained Hindi",
-          "hook": "Waqt se pehle bade hone wale bacho ka sach: jab dark room ka andhera aapke dimaag ko hamesha ke liye tod deta hai!",
-          "twist": "Woh police wala khud ussi maze ka hissa tha jahan se bachane ki kasam khayi thi.",
-          "choice_a": "Trust",
-          "choice_b": "Doubt",
+          "topic": "Social Media Ne Brain Ka Focus Tod Diya",
+          "hook": "15 second ki reels scroll karte karte kab 2 ghante nikal gaye, pata bhi chala kya?",
+          "twist": "Hum social media ko use nahi kar rahe, algorithm humare dimaag ko train kar raha hai bina kisi direction ke.",
+          "choice_a": "Scroll",
+          "choice_b": "Focus",
           "seo_tags": [
-            "prisoners movie ending explained hindi",
-            "movie story explained hindi",
-            "salute movie ending explained hindi"
+            "Social Media",
+            "Mental Health",
+            "College Students"
           ],
-          "fact_notes": "Prisoners explores moral decay, parental obsession, and psychological trauma under extreme stress, fitting the 'vakt se pehle bade hone wale bache' mindset theme.",
-          "source_note": "google_news (Indian Crime Thriller Web Series & Filmfare)",
-          "predicted_score": 9.4
+          "fact_notes": "Frontiers narrative review highlights the damaging impact of excessive social media scrolling on college students' daily mental health and attention spans.",
+          "source_note": "google_news (The impact of social media use on college students’ mental health - Frontiers)",
+          "predicted_score": 9.3
         },
         {
           "rank": 3,
-          "topic": "Hereditary Movie Ending Explained Hindi",
-          "hook": "Nazar is real! Jab aapka apna parivaar aapke har ek secret plan ko pehle se hi control kar raha ho!",
-          "twist": "Jis gudiya ko aap khilona samajh rahe thay, wahi aapki zindagi ki dor chala rahi thi.",
-          "choice_a": "Escape",
-          "choice_b": "Surrender",
+          "topic": "Viksit Bharat @ 2047: Asli Youth Power Kahan Hai?",
+          "hook": "Desh ko 2047 me superpower banana hai, par hum khud subah uth kar apna bed thik nahi kar paate.",
+          "twist": "Bade sapne dekhna tabhi shuru hota hai jab hum chote distraction aur phone ki lat ko chod kar khud ko empower karte hain.",
+          "choice_a": "Vikas",
+          "choice_b": "Distraction",
           "seo_tags": [
-            "hereditary movie ending explained hindi",
-            "from web series hidden details",
-            "octopus web series hidden details"
+            "Empowered Youth",
+            "Viksit Bharat",
+            "Real Self-Growth"
           ],
-          "fact_notes": "Hereditary details generational trauma, hidden curses, and the psychological weight of ancestral expectations, perfectly matching the Nazar & obsession niche.",
-          "source_note": "google_news (New OTT Releases This Week)",
-          "predicted_score": 9.2
+          "fact_notes": "PIB releases emphasize India's vision for Viksit Bharat @ 2047 driven primarily by empowered youth mental resilience and strong personal vision.",
+          "source_note": "google_news (Empowered Youth, Stronger Nation: India’s Vision for Viksit Bharat @ 2047 - PIB)",
+          "predicted_score": 9.1
         }
       ]
     },
     "brand_6_world_en": {
       "brand_id": "brand_6_world_en",
       "brand_name": "The Quiet Mind",
-      "leads_scanned": 7,
+      "leads_scanned": 3,
       "seo_keywords": [
-        "how skyscrapers work",
-        "how do skyscrapers work",
-        "how skyscraper crane work",
-        "how liquid dampers in skyscrapers work",
-        "how skyscrapers withstand wind",
-        "how does a skyscraper work",
-        "engineering marvels shorts",
-        "how planes fly explained",
-        "how airplanes fly explained",
-        "how airplanes fly explained simply"
+        "stoic mindset shorts",
+        "stoic mindset",
+        "stoic mindset quotes",
+        "stoic mindset motivation",
+        "dark psychology defense",
+        "dark psychology summary",
+        "how to stop overthinking psychology",
+        "how to stop overthinking psychology in tamil"
       ],
       "top3": [
         {
           "rank": 1,
-          "topic": "Why Skyscrapers Don't Snap in Half",
-          "hook": "Why do 100-story skyscrapers not snap when hurricane winds slam them?",
-          "twist": "Inside the roof swings a massive 700-ton steel pendulum that fights gravity in real-time.",
-          "choice_a": "Rigid",
-          "choice_b": "Flexible",
+          "topic": "Why Smart People Stay Quiet in Loud Rooms",
+          "hook": "The loudest person in the room is usually the weakest one.",
+          "twist": "When you stop defending yourself against every attack, people suddenly start second-guessing their own power.",
+          "choice_a": "Speak",
+          "choice_b": "Silence",
           "seo_tags": [
-            "how skyscrapers work",
-            "how skyscrapers withstand wind",
-            "engineering marvels shorts",
-            "how do skyscrapers work"
+            "stoic mindset",
+            "stoic mindset shorts",
+            "dark psychology defense"
           ],
-          "fact_notes": "Skyscrapers use tuned mass dampers (liquid dampers) and massive steel frames to sway up to several feet without structural failure during high winds.",
-          "source_note": "Google Trends & Engineering Marvels ecosystem",
+          "fact_notes": "Rooted in human social intelligence principles where silence creates tactical ambiguity and projects high-status quiet confidence.",
+          "source_note": "Stoic Wisdom & Social Intelligence niche baseline trend",
           "predicted_score": 9.6
         },
         {
           "rank": 2,
-          "topic": "The 90-Meter Mountain Death Trap",
-          "hook": "What happens when workers are only 90 meters away from daylight inside a mountain?",
-          "twist": "Millions of tons of crushing Himalayan rock press down, risking total collapse right before breakthrough.",
-          "choice_a": "Drill",
-          "choice_b": "Evacuate",
+          "topic": "How to Stop Overthinking in 60 Seconds",
+          "hook": "Your overthinking isn't intelligence; it's a fear response disguised as planning.",
+          "twist": "The exact moment you write down your worst-case scenario, your brain realizes the monster was just a shadow.",
+          "choice_a": "Overthink",
+          "choice_b": "Release",
           "seo_tags": [
-            "how skyscrapers work",
-            "engineering marvels shorts",
-            "how liquid dampers in skyscrapers work",
-            "how does a skyscraper work"
+            "how to stop overthinking psychology",
+            "stoic mindset motivation",
+            "stoic mindset"
           ],
-          "fact_notes": "The Zojila Tunnel features only 90 metres left to a historic breakthrough, representing the world's longest bi-directional road tunnel at high altitude under extreme geological pressure.",
-          "source_note": "Google News lead: Zojila Tunnel breakthrough",
-          "predicted_score": 9.3
+          "fact_notes": "Built on cognitive psychological frameworks for interrupting rumination loops and panic patterns.",
+          "source_note": "Global Human Psychology high-search query trend",
+          "predicted_score": 9.4
         },
         {
           "rank": 3,
-          "topic": "Inside Bill Gates' $645M Hydrogen Ghost Ship",
-          "hook": "How does a $645 million superyacht float entirely on volatile liquid hydrogen?",
-          "twist": "One microscopic fuel leak turns the luxury vessel into a floating bomb.",
-          "choice_a": "Hydrogen",
-          "choice_b": "Diesel",
+          "topic": "Marcus Aurelius's 10-Second Trick to Kill Anger",
+          "hook": "An emperor wrote this in his tent at midnight to stop himself from hating his enemies.",
+          "twist": "You aren't mad at what they did; you're mad that your expectations didn't protect you.",
+          "choice_a": "React",
+          "choice_b": "Observe",
           "seo_tags": [
-            "how liquid dampers in skyscrapers work",
-            "engineering marvels shorts",
-            "how skyscrapers withstand wind",
-            "how skyscrapers work"
+            "stoic mindset quotes",
+            "stoic mindset",
+            "dark psychology summary"
           ],
-          "fact_notes": "Bill Gates' $645 million superyacht is the first ever to be powered by hydrogen, hailed as a modern engineering marvel by yachties.",
-          "source_note": "Google News lead: Bill Gates' hydrogen superyacht for sale",
-          "predicted_score": 9.1
+          "fact_notes": "Derived from Marcus Aurelius's Meditations focusing on emotional self-mastery and radical detachment.",
+          "source_note": "Stoic Wisdom weekly theme alignment",
+          "predicted_score": 9.2
         }
       ]
     }
@@ -462,6 +439,6 @@
     "render_engine": "Zero-Browser 2D (Pillow+FFmpeg)",
     "voice_engine": "Edge Podcast Master (hi-IN/en-US)",
     "seo_sources": "YT Outliers + YT Autocomplete + Reddit + Google Trends/News",
-    "checked_at": "2026-12-17T04:32:49.823662+05:30"
+    "checked_at": "2026-12-17T09:06:12.457117+05:30"
   }
 }
