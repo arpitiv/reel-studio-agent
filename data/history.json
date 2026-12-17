@@ -1868,6 +1868,66 @@
         "likes": null,
         "comments": null
       }
+    },
+    {
+      "timestamp": "2026-12-17T16:34:30.910834+00:00",
+      "brand_id": "brand_6_world_en",
+      "blueprint_id": "original",
+      "title": "Why Slow Habits Ruin You",
+      "hook": "Most people believe massive disasters destroy lives, but silent micro habits act",
+      "caption": "How slow bad habits quietly ruin your life without you noticing. #stoicmindset #psychologyfacts #habitsofsuccess #mindsetshift",
+      "tags": [
+        "stoic mindset shorts",
+        "stoic mindset",
+        "dark psychology defense",
+        "habit loops",
+        "psychology facts"
+      ],
+      "topic": "The boiling frog psychology trap where tiny daily compromises destroy potential unnoticed.",
+      "summary": "Sudden disasters trigger instant survival instincts, while slow decline passes completely undetected by our psychology. Real burnout happens not from sudden shock, but from constantly normalizing tiny micro-failures.",
+      "template": "zack_rapid",
+      "recovery_mode": false,
+      "duration": 49.25,
+      "beats_count": 8,
+      "quality_score": 4,
+      "visual_score": 9.9,
+      "visual_fixes": 0,
+      "aira_verdict": "Subverting the classic boiling frog fable into a biological energy-depletion insight guarantees high completion and comment debates.",
+      "image_providers": [
+        "panchatantra_stock_v22",
+        "gemini_photo_director_v22_1"
+      ],
+      "tts_engine": "gemini_1call",
+      "publish": {
+        "vault": {
+          "status": "ok",
+          "asset_id": 896732487,
+          "blob_sha": "9a45ca3bb9522308afaec12fbeb9c98306cb024a",
+          "filename": "brand_6_world_en_20261217_1630_Why_Slow_Habits_Ruin_You.mp4",
+          "asset_api_url": "https://api.github.com/repos/arpitiv/reel-studio-agent/releases/assets/896732487",
+          "download_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/reels-vault/brand_6_world_en_20261217_1630_Why_Slow_Habits_Ruin_You.mp4",
+          "size_bytes": 18554382
+        },
+        "drive": {
+          "status": "skipped",
+          "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy."
+        },
+        "instagram": {
+          "status": "ok",
+          "provider": "make_webhook",
+          "ig_user_id": "17841438646086027",
+          "response": "Accepted"
+        },
+        "youtube": {
+          "status": "ok",
+          "video_id": "dnjh_PGLBDM"
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
     }
   ]
 }
