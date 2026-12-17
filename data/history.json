@@ -2046,6 +2046,63 @@
         "likes": null,
         "comments": null
       }
+    },
+    {
+      "timestamp": "2026-12-17T18:24:35.515259+00:00",
+      "brand_id": "brand_2_whatif",
+      "blueprint_id": "original",
+      "title": "Door-in-the-Face Trick Ka Sach",
+      "hook": "Kya tumhe pata hai ki log tumse manchaha kaam kaise karwa lete hain?",
+      "caption": "Log aapke saath yeh trick roz use karte hain aur aapko pata bhi nahi chalta! #DarkPsychology #HumanBehavior #MindGames #SocialSkills",
+      "tags": [
+        "dark psychology hindi",
+        "dark psychology hindi video",
+        "dark psychology podcast hindi",
+        "psychology tricks",
+        "social intelligence"
+      ],
+      "topic": "Door-in-the-Face Trick: kisi se bhi apni baat manwane ki dark psychology.",
+      "summary": " Yeh video door-in-the-face psychological trick ko step by step decode karta hai jisse log apne kaam nikalwate hain.",
+      "template": "mohalla_paradox",
+      "recovery_mode": false,
+      "duration": 40.07,
+      "beats_count": 8,
+      "quality_score": 4,
+      "visual_score": 9.9,
+      "visual_fixes": 0,
+      "aira_verdict": "Yeh real-world psychological trigger hook aur logical escalation ke sath viewer retention 85% tak badhata hai.",
+      "image_providers": [
+        "panchatantra_stock_v22"
+      ],
+      "tts_engine": "gemini_1call",
+      "publish": {
+        "vault": {
+          "status": "ok",
+          "asset_id": 897188729,
+          "blob_sha": "d2e5a48d7afad4e046afaa37fbfa5772d0805990",
+          "filename": "brand_2_whatif_20261217_1821_Door-in-the-Face_Trick_Ka_Sach.mp4",
+          "asset_api_url": "https://api.github.com/repos/arpitiv/reel-studio-agent/releases/assets/897188729",
+          "download_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/reels-vault/brand_2_whatif_20261217_1821_Door-in-the-Face_Trick_Ka_Sach.mp4",
+          "size_bytes": 11191723
+        },
+        "drive": {
+          "status": "skipped",
+          "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy."
+        },
+        "instagram": {
+          "status": "skipped",
+          "reason": "Missing MAKE_IG_WEBHOOK_URL or BRAND_2_IG_USER_ID"
+        },
+        "youtube": {
+          "status": "ok",
+          "video_id": "u28Qx-belT8"
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
     }
   ]
 }
