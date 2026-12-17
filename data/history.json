@@ -1811,6 +1811,63 @@
         "likes": null,
         "comments": null
       }
+    },
+    {
+      "timestamp": "2026-12-17T15:53:17.406087+00:00",
+      "brand_id": "brand_1_suspense",
+      "blueprint_id": "original",
+      "title": "Meethe Bol Ka Asli Sach",
+      "hook": "Duniya mein jo insaan sabse zyada meetha bolta hai, wahi peeth peeche war karta ",
+      "caption": "Zindagi mein meethe bolne wale aksar sabse bade dhokhebaaz hote hain. Is sach ko samjho aur safe raho! #kadwasach #lifelessons #psychology #zindagi",
+      "tags": [
+        "zindagi ka kadwa sach",
+        "lifelessons",
+        "psychology",
+        "humanbehavior",
+        "relationshipgoals"
+      ],
+      "topic": "Why excessively sweet talkers in life often hide selfish intentions behind polite smiles.",
+      "summary": "This script explores the psychological trap of overly sweet talkers and reveals why real well-wishers give bitter truth instead of fake praise.",
+      "template": "psychology_mental_model",
+      "recovery_mode": false,
+      "duration": 42.66,
+      "beats_count": 6,
+      "quality_score": 4,
+      "visual_score": 9.9,
+      "visual_fixes": 0,
+      "aira_verdict": "Deep psychological contrast combined with conversational Hinglish keeps retention glued from second one.",
+      "image_providers": [
+        "panchatantra_stock_v22"
+      ],
+      "tts_engine": "gemini_1call",
+      "publish": {
+        "vault": {
+          "status": "ok",
+          "asset_id": 896566854,
+          "blob_sha": "03f845c39d2d76d14aa358028ff490e0886aa0a7",
+          "filename": "brand_1_suspense_20261217_1550_Meethe_Bol_Ka_Asli_Sach.mp4",
+          "asset_api_url": "https://api.github.com/repos/arpitiv/reel-studio-agent/releases/assets/896566854",
+          "download_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/reels-vault/brand_1_suspense_20261217_1550_Meethe_Bol_Ka_Asli_Sach.mp4",
+          "size_bytes": 13161329
+        },
+        "drive": {
+          "status": "skipped",
+          "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy."
+        },
+        "instagram": {
+          "status": "error",
+          "error": "Make webhook HTTP 404: Not found"
+        },
+        "youtube": {
+          "status": "ok",
+          "video_id": "-2qlqBQMm8Q"
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
     }
   ]
 }
