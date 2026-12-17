@@ -382,7 +382,7 @@ async def synth_edge_tts(text: str, voice: str, out_mp3: Path, mood: str = "neut
         rate, pitch = "+2%", "+16Hz"  # Cute Doraemon-style buddy voice!
     else:
         rate, pitch = ("+0%", "-5Hz") if m in ("calm", "emotional", "suspense", "serious") else ("+4%", "-6Hz")   # v19.0 Calm heartfelt Storybook / Natural bold Dark-Glow
-    comm = edge_tts.Communicate(text, voice, rate=rate, pitch=pitch)
+    comm = edge_tts.Communicate(text, voice, rate=rate, pitch=pitch, volume="+20%")
     await comm.save(str(out_mp3))
 
 

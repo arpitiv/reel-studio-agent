@@ -101,11 +101,11 @@ def _strip_emoji(text: str) -> str:
 # ============================================================================
 def _master_bold_voice(in_wav: Path, out_wav: Path) -> Tuple[np.ndarray, np.ndarray]:
     af = (
-        "atempo=1.05,highpass=f=70,"
-        "equalizer=f=145:t=q:w=1.1:g=2.6,"
-        "equalizer=f=3100:t=q:w=1.2:g=2.2,"
-        "acompressor=threshold=-19dB:ratio=2.7:attack=7:release=105:makeup=2.0,"
-        "loudnorm=I=-14.8:TP=-1.5:LRA=7.5"
+        "atempo=1.04,highpass=f=75,"
+        "equalizer=f=140:t=q:w=1.1:g=3.6,"
+        "equalizer=f=2800:t=q:w=1.2:g=3.4,"
+        "acompressor=threshold=-20dB:ratio=3.3:attack=5:release=90:makeup=3.8,"
+        "loudnorm=I=-11.2:TP=-1.0:LRA=5.8"
     )
     subprocess.run([
         "ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
@@ -137,7 +137,7 @@ def _load_real_bgm_mp3(mood: str, total_dur: float, work_dir: Path, vault: Any =
                 with wave.open(str(wav_p), "rb") as wf:
                     arr = np.frombuffer(wf.readframes(wf.getnframes()), dtype=np.int16).astype(np.float32) / 32768.0
                 pk = float(np.max(np.abs(arr))) if len(arr) else 1.0
-                return arr / max(pk, 1e-4) * 0.55
+                return arr / max(pk, 1e-4) * 0.80
             except Exception:
                 pass
     # Try HF Vault BGM
@@ -155,7 +155,7 @@ def _load_real_bgm_mp3(mood: str, total_dur: float, work_dir: Path, vault: Any =
                 with wave.open(str(wav_p), "rb") as wf:
                     arr = np.frombuffer(wf.readframes(wf.getnframes()), dtype=np.int16).astype(np.float32) / 32768.0
                 pk = float(np.max(np.abs(arr))) if len(arr) else 1.0
-                return arr / max(pk, 1e-4) * 0.55
+                return arr / max(pk, 1e-4) * 0.80
         except Exception:
             pass
     return None
@@ -208,7 +208,10 @@ def _synth_soulful_parable_bgm(total_dur: float) -> np.ndarray:
     fo = min(n, int(1.8 * SR))
     out[:fi] *= np.linspace(0, 1, fi, dtype=np.float32)
     out[n - fo:] *= np.linspace(1, 0, fo, dtype=np.float32)
-    return np.clip(out, -0.85, 0.85).astype(np.float32)
+    pk = float(np.max(np.abs(out))) if len(out) else 1.0
+    if pk > 1e-4:
+        out = out / pk * 0.78
+    return np.clip(out, -0.90, 0.90).astype(np.float32)
 
 
 # ============================================================================
@@ -337,7 +340,7 @@ def _get_or_gen_storybook_square(
 
     cache_key = f"sb18_{topic_slug}_{beat_idx:02d}"
     local_p = work_dir / f"{cache_key}.jpg"
-    vault_remote = f"storybook_v19_2/{cache_key}.jpg"
+    vault_remote = f"storybook_v19_3/{cache_key}.jpg"
 
     if os.environ.get("AIRA_OFFLINE_SMOKE", "").strip() != "1":
         if _vault_is_enabled(vault):
@@ -352,12 +355,12 @@ def _get_or_gen_storybook_square(
         try:
             from video_producer import generate_image_with_fallback
             fallback_order = list((config.get("global") or {}).get("image_fallback_order") or ["cloudflare", "huggingface", "pollinations"])
+            lead_style = art_style or "Warm hand-drawn 2D Indian storybook illustration, clean ink lineart, soft watercolor shading, warm golden shadows"
             full_prompt = (
-                f"Warm hand-drawn 2D Indian storybook illustration, square 1:1 composition, "
-                f"{scene_prompt.strip()}. "
-                f"Consistent character & world: {char_bible}. "
-                f"Style: {art_style or 'Studio Ghibli meets warm Indian illustrated storybook, clean ink lineart, soft watercolor shading, warm golden shadows'}. "
-                f"Strictly NO text, NO speech bubbles, NO watermarks."
+                f"{lead_style}, square 1:1 composition. "
+                f"Scene: {scene_prompt.strip()}. "
+                f"Characters: {char_bible}. "
+                f"Strictly NO text, NO letters, NO speech bubbles, NO watermarks."
             )
             prov = generate_image_with_fallback(
                 prompt=full_prompt,
@@ -475,10 +478,10 @@ def render_storybook_v18(
         bgm = _synth_soulful_parable_bgm(total_dur)
     bgm = np.pad(bgm, (0, max(0, n_samples - len(bgm))))[:n_samples]
 
-    v_env = np.convolve(np.abs(voice_bus), np.ones(int(0.22 * SR), dtype=np.float32) / int(0.22 * SR), mode="same")
-    duck = np.where(v_env > 0.014, 0.66, 0.98).astype(np.float32)
-    bgm_vol = max(0.56, float((config.get("global") or {}).get("default_bgm_volume") or 0.24) * 2.40)
-    mix = np.nan_to_num(np.tanh((voice_bus * 0.96 + bgm * duck * bgm_vol) * 1.04) * 0.95, nan=0.0)
+    v_env = np.convolve(np.abs(voice_bus), np.ones(int(0.20 * SR), dtype=np.float32) / int(0.20 * SR), mode="same")
+    duck = np.where(v_env > 0.016, 0.72, 1.00).astype(np.float32)
+    bgm_vol = max(0.74, float((config.get("global") or {}).get("default_bgm_volume") or 0.32) * 2.45)
+    mix = np.nan_to_num(np.tanh((voice_bus * 1.24 + bgm * duck * bgm_vol) * 1.12) * 0.97, nan=0.0)
 
     mix_wav = work_dir / "storybook_v18_audio.wav"
     with wave.open(str(mix_wav), "wb") as wf:
@@ -552,6 +555,6 @@ def render_storybook_v18(
         "providers": uniq_p,
         "providers_used": uniq_p,
         "render_engine": "storybook_v18",
-        "engine_version": "v18.2_storybook_cinema",
+        "engine_version": "v19.3_unified_storybook",
         "draft_only": False,
     }

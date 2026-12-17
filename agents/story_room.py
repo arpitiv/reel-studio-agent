@@ -710,7 +710,7 @@ def _aira_hard_script_gate(plan: dict, brand: dict, config: dict) -> dict:
     ]
     prompt = f"""You are AIRA, Chief of Staff & Supreme Quality Gate for '{brand['name']}'.
 Audit this fast-cut screenplay brutally honestly (viewer will swipe in 2s if slow, repetitive, low-stakes, or illogical!).
-IMPORTANT: If brand is CineDecode 2D (movie/web-series commentary & breakdowns), naming real shows/characters (Stranger Things, Dark, Money Heist, etc.) for transformative analysis is 100% ALLOWED — DO NOT deduct points or block for IP names! Conversely, if ANY brand's story feels tame/low-stakes (like a silly samosa fight with no real emotional or logical punch), score <= 6 and demand higher stakes!
+IMPORTANT: If a Hinglish script uses robotic/formal ChatGPT Hindi (like "shubhchintak", "benakaab", "kya aapko lagta hai", "vyakti") OR feels like generic WhatsApp motivation with zero emotional gut-punch, score <= 5 and demand raw everyday spoken Hinglish ("tum/yaar")!
 TITLE: {plan.get('title')}
 CLUE: {plan.get('logical_clue')}
 TWIST: {plan.get('mind_blowing_twist')}
@@ -863,6 +863,21 @@ EMPTY_FILLER_PHRASES = (
     "hosh uda dega",
 )
 
+STIFF_HINDI_BANNED = (
+    "shubhchintak",
+    "benakaab",
+    "kya aapko lagta hai",
+    "mool rakam",
+    "niskarsh",
+    "arthvyavastha",
+    "vishleshan",
+    "chakit",
+    "aapko pata hai",
+    "vyakti",
+    "humein samajhna chahiye",
+    "jivan mein safalta",
+)
+
 HINGLISH_MARKERS = {
     "hai", "hain", "tha", "thi", "the", "mein", "me", "ke", "ka", "ki", "ko",
     "se", "par", "pe", "toh", "aur", "nahi", "kya", "kyun", "jab", "tab",
@@ -943,8 +958,13 @@ def _deterministic_script_qa(plan: dict, recent_titles: list, lang: str = "hingl
         low_all = (all_cap + " " + str(plan.get("cta_keyword") or "")).lower()
         for ef in EMPTY_FILLER_PHRASES:
             if ef in low_all:
-                issues.append(f"Banned essay/filler phrase '{ef}' found — replace with real logic/mechanism and topic-specific CTA!")
+                issues.append(f"Banned essay/filler phrase '{ef}' found — replace with real human truth and topic-specific CTA!")
                 break
+        if not is_en:
+            for sh in STIFF_HINDI_BANNED:
+                if sh in low_all:
+                    issues.append(f"Robotic/stiff Hindi word '{sh}' found! Rewrite in raw, natural everyday spoken Hinglish (use tum/yaar/bhai, NEVER news-anchor Hindi)!")
+                    break
 
         # Anti-Repeated-Twist Check: Twist beat must not recycle the same key nouns from earlier beats
         if len(cap_texts) >= 6:
@@ -1011,7 +1031,7 @@ def create_approved_script(brand: dict, config: dict, history: dict, insights: d
         use_duo_dialogue = is_duo_brand or (chosen_fmt_id == "dialogue_clash" and not is_en)
 
     # Pull Morning Scout intel if available
-    scout_p = ROOT / "data/morning_scout.json"
+    scout_p = ROOT / "data/morning_brief.json"
     scout_hint = ""
     if scout_p.exists():
         try:
@@ -1110,7 +1130,11 @@ CAST & STAGE ASSETS:
 ELITE v15.0 DEEP LEARNING SCRIPTWRITING LAWS (STRICTLY 11 TO 14 BEATS, 145-215 TOTAL WORDS -> CALM 55-85s DOCUMENTARY RUNTIME):
 1. {lang_rule}
 2. CALM STEP-BY-STEP PACING (HARD LAW): Every single beat MUST be **11 to 17 conversational words** — explain EVERY step like a calm, smart friend ("Ye kaise possible hai? Chalo step by step samajhte hain... Asli kamaal ab dekho!"). NEVER rush through the topic like a 30s formality!
-3. VIRAL POETIC-CONTRAST & REAL STORY LAW (ZERO GENERIC WHATSAPP GYAAN!): For Storybook brands, use EITHER (a) @sochozaratv/@thoughtsover.life Poetic Emotional Mirror-Contrast ("Zinda rehte hue koi haal nahi poochta... aur marne ke baad har koi aansu bahane aa jata hai", pairing EVERY line with its exact literal 1:1 visual mirror) OR (b) a vivid real Indian human story with named characters and an emotional twist across 12-15 beats (145-210 words -> 50-70s)! For Dark-Glow brands, teach a concrete 3-step Gen-Z psychology trick (Hook + Warning "iska galat istemal mat karna" + Step 1, Step 2, Step 3 + Payoff) across 12-14 beats!
+3. RAW SPOKEN HINGLISH & POETIC-CONTRAST LAW (ZERO ROBOTIC AI HINDI!):
+   - STRICTLY BAN formal/textbook Hindi words: NEVER use "shubhchintak", "benakaab", "kya aapko lagta hai", "vyakti", "mool rakam", "niskarsh", "arthvyavastha", "aapka sabse close". Speak directly with "tum", "yaar", "log", "dost" like a real late-night conversation!
+   - BAD (Cringe AI): "Kya aapko lagta hai ki aapka sabse close dost sach mein loyal shubhchintak hai?"
+   - GOOD (Viral @sochozaratv / @thoughtsover.life): "Asli dost aur matlabi dost mein sirf ek farq hota hai... Jab jeb khali ho, tab kaun call uthata hai aur kaun busy ho jata hai?"
+   - Use EITHER (a) Poetic Emotional Mirror-Contrast (every beat pairs a sharp real-life truth with its exact literal 1:1 storybook scene) OR (b) a gripping real human story / concrete 3-step psychology breakdown across 12-15 beats (145-215 words -> 55-75s)!
 4. BEAT 1 (`role: "hook"`, `emotion: "hook_shock"`): Drop straight into the conflict, forbidden rule, or rupee stake in 0-2 seconds.
 5. BEATS 2-5 (Logical Escalation): Each beat advances the real mechanism, witty comeback, or physical clue.
 6. BEAT 6 (`role: "twist"`, `emotion: "twist"`, `mood: "intense"`): Deliver a GENUINELY NEW twist/rule NEVER mentioned in Beats 1-5!
@@ -1146,7 +1170,7 @@ Return ONLY valid JSON:
       "sfx": "pop",
       "action_type": "For stickman_v18 ONLY: intro_group_tension | psych_question_burst | two_face_door | network_scan | fake_secret_briefcase | fake_secret_city | fake_secret_business | clock_calendar_wait | leak_web_reveal | mask_reveal | walk_away_boundary | phone_comment_cta",
       "act": "story | truth | cta",
-      "scene_prompt": "Concrete visual scene WITH the characters & their exact action/emotion for THIS beat (for Storybook: warm 2D Indian storybook scene with consistent characters; for Dark-Glow: pitch-black chalkboard classroom/cafe/office with glowing golden-yellow hero and monochrome white sketch supporting character performing this exact beat). STRICTLY NO text, NO words!",
+      "scene_prompt": "Concrete 1:1 Storybook illustrated scene showing the exact character, action, emotion, and warm lighting for THIS beat (e.g. 'young Indian man sitting alone on dark terrace looking at phone with missed call, warm streetlight glow'). STRICTLY NO text, NO words, NO chalkboards!",
       "expression": "explain | shock | smirk",
       "step_tag": "Short 2-3 word step label (e.g. 'ASLI KAMAAL', 'HIDDEN TRAP', 'STEP 2 MATH')",
       "proof_title": "Short 3-5 word proof card header (e.g. 'BANK EMI STATEMENT', 'CIBIL SCORE METER', '12-MONTH TIMELINE')",

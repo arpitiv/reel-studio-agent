@@ -1,5 +1,5 @@
 {
-  "version": "18.1",
+  "version": "19.3",
   "team": {
     "founder_name": "Arpit",
     "aira": {
@@ -49,7 +49,7 @@
     "max_jitter_minutes": 1,
     "stuck_views_threshold": 500,
     "stuck_views_streak": 5,
-    "default_bgm_volume": 0.14,
+    "default_bgm_volume": 0.32,
     "keep_history_limit": 1200
   },
   "brands": [
@@ -65,8 +65,8 @@
       "content_mode": "standalone_explainer",
       "narrator_mode": "single",
       "ai_label": false,
-      "art_style": "Warm hand-drawn 2D Indian storybook illustration, clean dark ink outlines, soft watercolor & golden evening shading, expressive rustic Indian village and modern life scenes",
-      "niche": "Moral Parables, Ego, Karma & Hard Life Truths told through warm 1:1 Indian storybook tales (@avi_thinks_09 style). Complete unhurried story + real-life punch.",
+      "art_style": "Warm hand-drawn 2D Indian storybook illustration, clean dark ink outlines, soft watercolor and golden evening lighting, expressive relatable Indian characters",
+      "niche": "Hard Life Truths, Ego, Karma & Real Human Relationships told in crisp 1:1 Indian storybook style (@sochozaratv & @thoughtsover.life vibe).",
       "voices": {
         "speaker_a": "hi-IN-MadhurNeural",
         "speaker_b": "hi-IN-MadhurNeural"
@@ -95,7 +95,7 @@
         "youtube": true
       },
       "publish_slot_ist": "20:00 IST",
-      "short_name": "KAHAANI & BOOKS",
+      "short_name": "ASLI SACH",
       "accent_hex": "#EF4444",
       "bgm_mood": "emotional_parable",
       "youtube_synthetic_media": false,
@@ -113,9 +113,9 @@
         "desk_outro"
       ],
       "topic_queue": [],
-      "character_bible": "Sharp expressive Indian narrator & symbolic visual metaphors in warm Studio-Ghibli inspired 2D graphic-novel style — NO college romance, NO Kabir/Meera canteen skits",
+      "character_bible": "Relatable everyday Indian characters in warm natural clothing, expressive faces, consistent 2D hand-drawn storybook ink and watercolor aesthetic",
       "cast_style": "animal",
-      "target_duration_sec": "70-90",
+      "target_duration_sec": "55-75",
       "visual_engine": "storybook_v18"
     },
     {
@@ -130,8 +130,8 @@
       "content_mode": "standalone_explainer",
       "narrator_mode": "single",
       "ai_label": false,
-      "art_style": "Cinematic sci-fi editorial 2D anime graphic-novel style, electric cyan highlights and deep space navy shadows, crisp clean lineart, dramatic wide-angle scale",
-      "niche": "Dark Psychology, Fake Friends Detection, Manipulation Defense & Sharp Human Behavior Tricks in 30fps glowing neon yellow stickman motion style.",
+      "art_style": "Moody atmospheric 2D Indian graphic-novel illustration, deep twilight indigo shadows with warm amber highlights, sharp ink outlines, expressive human psychology scenes",
+      "niche": "Real-Life Human Psychology, Fake Friends Detection, Manipulation Defense & Sharp Social Intelligence in everyday conversational Hinglish.",
       "voices": {
         "speaker_a": "hi-IN-MadhurNeural",
         "speaker_b": "hi-IN-MadhurNeural"
@@ -160,7 +160,7 @@
         "youtube": true
       },
       "publish_slot_ist": "13:45 IST",
-      "short_name": "KYA HOTA AGAR",
+      "short_name": "DIMAG KI CHAAL",
       "accent_hex": "#FACC15",
       "bgm_mood": "dark_psychology",
       "youtube_synthetic_media": false,
@@ -179,7 +179,8 @@
       "topic_queue": [],
       "cast_style": "animal",
       "target_duration_sec": "55-75",
-      "visual_engine": "stickman_v18"
+      "visual_engine": "storybook_v18",
+      "character_bible": "Sharp observant young Indian narrator and friends in modern casual hoodies/shirts, expressive eyes, moody warm-amber vs deep-indigo 2D graphic-novel style"
     },
     {
       "id": "brand_3_thriller",
@@ -193,8 +194,8 @@
       "content_mode": "standalone_dilemma",
       "narrator_mode": "single",
       "ai_label": false,
-      "art_style": "Warm cozy 2D Indian slice-of-life graphic novel illustration, middle-class Indian home, veranda, chai, twilight windows, gentle ink outlines and nostalgic warm tones",
-      "niche": "Relatable Indian Middle-Class Family, Society, Privacy, Parents & Relationships Reality (@sochozaratv & @unkahi_truth_ style). Deep emotional resonance.",
+      "art_style": "Warm nostalgic 2D Indian slice-of-life storybook illustration, middle-class Indian home, veranda, chai, twilight window light, gentle ink outlines and warm emotional palette",
+      "niche": "Relatable Indian Middle-Class Family, Parents' Silent Love, Privacy & 'Log Kya Kahenge' Reality (@sochozaratv & @unkahi_truth_ style).",
       "voices": {
         "speaker_a": "hi-IN-MadhurNeural",
         "speaker_b": "hi-IN-MadhurNeural"
@@ -223,7 +224,7 @@
         "youtube": true
       },
       "publish_slot_ist": "22:45 IST",
-      "short_name": "AAGE KYA HOGA",
+      "short_name": "GHAR & SAMAAJ",
       "accent_hex": "#F59E0B",
       "bgm_mood": "nostalgia_family",
       "youtube_synthetic_media": false,
@@ -242,8 +243,9 @@
       ],
       "topic_queue": [],
       "cast_style": "animal",
-      "target_duration_sec": "70-90",
-      "visual_engine": "storybook_v18"
+      "target_duration_sec": "55-75",
+      "visual_engine": "storybook_v18",
+      "character_bible": "Authentic middle-class Indian family (father in simple shirt, mother in cotton saree, young son/daughter) in warm nostalgic 2D storybook ink illustration"
     },
     {
       "id": "brand_4_paisa",
@@ -257,8 +259,8 @@
       "content_mode": "standalone_explainer",
       "narrator_mode": "single",
       "ai_label": false,
-      "art_style": "High-end modern 2D anime graphic-novel illustration, clean sharp lineart, rich teal and warm golden amber cinematic lighting, crisp editorial depth",
-      "niche": "Indian Money Psychology, Middle-Class EMI/Show-Off Traps, Wealth Mindset & Smart Financial Behavior in crisp 30fps glowing stickman motion style.",
+      "art_style": "Clean modern 2D urban Indian editorial storybook illustration, rich teal and warm golden amber lighting, crisp ink lineart, relatable office/city/wallet scenes",
+      "niche": "Indian Middle-Class Money Psychology, EMI & Show-Off Traps, Salary Reality & Smart Financial Mindset in raw relatable Hinglish.",
       "voices": {
         "speaker_a": "hi-IN-MadhurNeural",
         "speaker_b": "hi-IN-MadhurNeural"
@@ -289,7 +291,7 @@
       "publish_slot_ist": "09:00 IST",
       "short_name": "PAISA & DIMAG",
       "accent_hex": "#22C55E",
-      "bgm_mood": "dark_psychology",
+      "bgm_mood": "stoic_piano",
       "youtube_synthetic_media": false,
       "gemini_voice": "Charon",
       "banned_cliches": [
@@ -306,7 +308,8 @@
       "topic_queue": [],
       "cast_style": "animal",
       "target_duration_sec": "55-75",
-      "visual_engine": "stickman_v18"
+      "visual_engine": "storybook_v18",
+      "character_bible": "Relatable young salaried Indian professional in crisp casual office shirt, modern urban apartment/cafe scenes, clean teal-and-gold 2D editorial illustration"
     },
     {
       "id": "brand_5_cinedecode",
@@ -320,8 +323,8 @@
       "content_mode": "standalone_documentary",
       "narrator_mode": "single",
       "ai_label": false,
-      "art_style": "Warm 2D Indian illustrated storybook style, cozy study lamp, hostel room, 2000s Indian childhood nostalgia, crisp ink lineart and soft warm palette",
-      "niche": "Student Mindset, Bachpan Nostalgia, Comfort Zone, Nazar Psychology & Real Self-Growth (@wisereveryday_ & @zaragaurkaroo style).",
+      "art_style": "Warm 2D Indian youth & nostalgia storybook illustration, cozy late-night study lamp, hostel desk, 2000s childhood memories, crisp ink lineart and soft warm palette",
+      "niche": "Student Mindset, Comfort Zone, Phone/Dopamine Trap, Hostel Life, Nazar Psychology & Real Self-Growth for Indian youth.",
       "voices": {
         "speaker_a": "hi-IN-MadhurNeural",
         "speaker_b": "hi-IN-MadhurNeural"
@@ -350,7 +353,7 @@
         "youtube": true
       },
       "publish_slot_ist": "18:00 IST",
-      "short_name": "CINEDECODE 2D",
+      "short_name": "SOCH BADLO",
       "accent_hex": "#FACC15",
       "bgm_mood": "stoic_piano",
       "youtube_synthetic_media": false,
@@ -367,8 +370,9 @@
       ],
       "topic_queue": [],
       "cast_style": "human",
-      "target_duration_sec": "70-90",
-      "visual_engine": "storybook_v18"
+      "target_duration_sec": "55-75",
+      "visual_engine": "storybook_v18",
+      "character_bible": "Relatable Indian college/hostel student in casual t-shirt or hoodie at a late-night study desk or rooftop, warm atmospheric 2D storybook illustration"
     },
     {
       "id": "brand_6_world_en",
@@ -382,8 +386,8 @@
       "content_mode": "standalone_engineering",
       "narrator_mode": "single",
       "ai_label": false,
-      "art_style": "Clean crisp 2D isometric and technical cutaway graphic-novel illustration, blueprint cobalt blue and warm white studio lighting with emerald accents, sharp architectural lineart",
-      "niche": "Global Human Psychology, Stoic Mental Models, Social Intelligence & Dark Psychology Defense (High-RPM English) in 30fps glowing neon stickman motion style.",
+      "art_style": "Warm atmospheric modern 2D editorial storybook illustration, charcoal ink outlines, golden lamp glow against muted twilight tones, minimalist soulful human scenes",
+      "niche": "Global Human Psychology, Stoic Wisdom, Quiet Confidence, Overthinking & Social Intelligence in crisp, calm, high-retention English.",
       "voices": {
         "speaker_a": "en-US-AndrewNeural",
         "speaker_b": "en-US-AndrewNeural"
@@ -412,9 +416,9 @@
         "youtube": true
       },
       "publish_slot_ist": "21:15 IST",
-      "short_name": "WORLD WORKS",
+      "short_name": "QUIET MIND",
       "accent_hex": "#FACC15",
-      "bgm_mood": "dark_psychology",
+      "bgm_mood": "stoic_piano",
       "youtube_synthetic_media": false,
       "gemini_voice": "Zephyr",
       "banned_cliches": [
@@ -430,7 +434,8 @@
       "topic_queue": [],
       "cast_style": "human",
       "target_duration_sec": "55-75",
-      "visual_engine": "stickman_v18"
+      "visual_engine": "storybook_v18",
+      "character_bible": "Calm, observant modern person in minimalist dark coat or sweater in quiet urban rain, library, or evening cafe scenes, soulful 2D ink-and-wash storybook art"
     }
   ]
 }

@@ -36,49 +36,48 @@ IST = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
 
 BRAND_SOURCES = {
     "brand_1_suspense": {
-        "yt_queries": ["indian college love story short", "hostel crush story hindi shorts"],
-        "seo_seeds": ["college love story", "hostel crush story", "indian campus story"],
-        "subreddits": ["IndianTeenagers", "confession"],
-        "news_query": "Indian college campus viral story",
+        "yt_queries": ["zindagi ka kadwa sach hindi shorts", "real life truth emotional hindi shorts"],
+        "seo_seeds": ["zindagi ka kadwa sach", "life reality hindi shorts", "fake people karma hindi"],
+        "subreddits": ["india", "TrueOffMyChest"],
+        "news_query": "viral emotional real life human story India",
         "trends_geo": "IN",
     },
     "brand_2_whatif": {
-        "yt_queries": ["what if hindi shorts", "kya hota agar shorts"],
-        "seo_seeds": ["kya hota agar", "what if science hindi", "crazy science facts hindi"],
-        "subreddits": ["explainlikeimfive", "Showerthoughts"],
-        "news_query": "weird science discovery India",
+        "yt_queries": ["dark psychology hindi shorts", "fake friends psychology hindi shorts"],
+        "seo_seeds": ["dark psychology hindi", "fake friend kaise pehchane", "human behavior tricks hindi"],
+        "subreddits": ["psychology", "socialskills"],
+        "news_query": "human psychology social behavior study",
         "trends_geo": "IN",
     },
     "brand_3_thriller": {
-        "yt_queries": ["scary night shift rules hindi shorts", "horror twist story hindi shorts"],
-        "seo_seeds": ["horror story hindi", "scary night shift rules", "creepy mystery hindi"],
-        "subreddits": ["TwoSentenceHorror", "nosleep"],
-        "news_query": "unexplained mystery incident India",
+        "yt_queries": ["middle class family reality hindi shorts", "indian parents silent love shorts"],
+        "seo_seeds": ["middle class family reality", "indian parents emotional shorts", "log kya kahenge reality"],
+        "subreddits": ["india", "IndianTeenagers"],
+        "news_query": "Indian middle class family parenting lifestyle",
         "trends_geo": "IN",
     },
     "brand_4_paisa": {
-        "yt_queries": ["upi scam exposed hindi shorts", "emi credit card trap india shorts"],
-        "seo_seeds": ["upi scam india", "credit card trap hindi", "personal finance india shorts"],
+        "yt_queries": ["middle class money trap hindi shorts", "emi show off trap india shorts"],
+        "seo_seeds": ["middle class money mistakes", "emi trap india hindi", "salary saving psychology hindi"],
         "subreddits": ["PersonalFinanceIndia", "IndiaInvestments"],
-        "news_query": "UPI scam RBI bank rule India",
+        "news_query": "Indian middle class EMI credit card personal finance",
         "trends_geo": "IN",
     },
     "brand_5_cinedecode": {
-        "yt_queries": ["movie hidden detail breakdown hindi shorts", "web series ending explained shorts"],
-        "seo_seeds": ["movie ending explained hindi", "web series hidden details", "bollywood mystery breakdown"],
-        "subreddits": ["FanTheories", "bollywood", "television"],
-        "news_query": "trending Bollywood OTT web series mystery",
+        "yt_queries": ["student mindset comfort zone hindi shorts", "phone dopamine addiction hindi shorts"],
+        "seo_seeds": ["student motivation reality hindi", "hostel life truth hindi", "dopamine detox hindi shorts"],
+        "subreddits": ["IndianTeenagers", "selfimprovement"],
+        "news_query": "Indian youth mental focus student life habits",
         "trends_geo": "IN",
     },
     "brand_6_world_en": {
-        "yt_queries": ["how engineering mega structures work shorts", "how skyscrapers survive shorts"],
-        "seo_seeds": ["how skyscrapers work", "engineering marvels shorts", "how planes fly explained"],
-        "subreddits": ["Damnthatsinteresting", "todayilearned"],
-        "news_query": "mega engineering marvel breakthrough",
+        "yt_queries": ["stoic psychology life lessons shorts", "quiet confidence human psychology shorts"],
+        "seo_seeds": ["stoic mindset shorts", "dark psychology defense", "how to stop overthinking psychology"],
+        "subreddits": ["Stoicism", "psychology", "selfimprovement"],
+        "news_query": "psychology mental clarity stoicism habit science",
         "trends_geo": "US",
     },
 }
-
 
 def fetch_youtube_outliers(queries: list, max_items: int = 18) -> list:
     api_key = os.environ.get("YT_API_KEY", "").strip()
@@ -428,11 +427,12 @@ LIVE REAL-WORLD STORY LEADS HARVESTED TODAY (YouTube Outliers + Reddit + Google 
 DO NOT REPEAT THESE PAST TITLES:
 {json.dumps(recent_titles[-25:], ensure_ascii=False)}
 
-Pick the TOP 3 HIGH-STAKES, 2D-CARTOON-FRIENDLY story ideas inspired by these live leads & SEO keywords (NEVER boring/low-stakes fluff!).
+Pick the TOP 3 RAW, RELATABLE, HIGH-RETENTION story/truth ideas strictly matching THIS BRAND NICHE (NEVER suggest horror stories, movie endings, or skyscraper/engineering trivia!).
 Each idea MUST have:
-- Scroll-stopping 2 AM hook (instant shock, money threat, emotional betrayal, or mind-blowing detail)
-- Clear visual conflict/comparison that shines in 2D cartoon animation
-- Sharp 2-choice debate CTA (choice_a & choice_b)
+- Short, punchy 4-7 word emotional title in natural everyday Hinglish (or crisp English if language=english) — ZERO stiff formal Hindi words like shubhchintak/benakaab/vyakti!
+- Scroll-stopping human truth or poetic contrast hook (like @sochozaratv / @thoughtsover.life)
+- Clear 1:1 storybook visual scenes that hit real emotion
+- Sharp comment-trigger debate question (choice_a & choice_b)
 - 3-4 exact YouTube SEO keywords from the list above
 
 Return ONLY valid JSON:
