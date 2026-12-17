@@ -1287,6 +1287,60 @@
         "likes": null,
         "comments": null
       }
+    },
+    {
+      "timestamp": "2026-12-17T04:16:12.388172+00:00",
+      "brand_id": "brand_4_paisa",
+      "blueprint_id": "original",
+      "title": "Middle Class Show Off Loan Trap",
+      "hook": "Teen hazar ki naukri aur assi hazar ka phone, yeh kaun sa ganit hai yaar?",
+      "caption": "The bitter truth about modern middle-class loans and lifestyle inflation. #MoneyMistakes #PersonalFinance #MiddleClass #FinancialTips",
+      "tags": [
+        "middle class money mistakes",
+        "financial mindset",
+        "emi trap",
+        "salary reality",
+        "money psychology"
+      ],
+      "topic": "The financial illusion of buying luxury items on EMI just to look rich.",
+      "summary": "An analytical look into why the Indian middle class falls into the show-off poverty trap through easy loans.",
+      "template": "mohalla_paradox",
+      "recovery_mode": false,
+      "duration": 30.28,
+      "beats_count": 7,
+      "quality_score": 4,
+      "visual_score": 9.9,
+      "visual_fixes": 0,
+      "aira_verdict": "Relatable financial reality check combined with strong psychological contrast keeps viewers hooked till the very last second.",
+      "image_providers": [
+        "storybook_v18",
+        "pollinations"
+      ],
+      "tts_engine": "gemini_1call",
+      "publish": {
+        "vault": {
+          "status": "ok",
+          "asset_id": 893938413,
+          "blob_sha": "46f7ebe6da9db4eb2017ea62eff2e420a9cc4d36",
+          "filename": "brand_4_paisa_20261217_0413_Middle_Class_Show_Off_Loan_Trap.mp4",
+          "asset_api_url": "https://api.github.com/repos/arpitiv/reel-studio-agent/releases/assets/893938413",
+          "download_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/reels-vault/brand_4_paisa_20261217_0413_Middle_Class_Show_Off_Loan_Trap.mp4",
+          "size_bytes": 2269618
+        },
+        "drive": {
+          "status": "skipped",
+          "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy."
+        },
+        "youtube": {
+          "status": "ok",
+          "video_id": "Gy0IYvEIPbI"
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
     }
   ]
 }
