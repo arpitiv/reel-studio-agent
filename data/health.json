@@ -1,55 +1,55 @@
 {
-  "last_check": "2026-12-16T15:12:12.126132+00:00",
+  "last_check": "2026-12-17T15:08:45.461221+00:00",
   "overall_status": "ALERT",
   "auto_retried_date": "2026-12-15",
   "auto_retried_brands": [],
   "alerts": [
-    "[CineDecode 2D] Publish error on: youtube"
+    "[The Quiet Mind] Publish error on: youtube"
   ],
   "brand_status": {
     "brand_1_suspense": {
       "status": "HEALTHY",
-      "last_run_hours_ago": 1.5,
-      "last_title": "Sunk Cost Ka 50000 Trap",
+      "last_run_hours_ago": 2.2,
+      "last_title": "Pinjre Ka Tota: Kadwa Sach",
       "recovery_mode": false,
       "publish_errors": []
     },
     "brand_2_whatif": {
       "status": "HEALTHY",
-      "last_run_hours_ago": 3.0,
-      "last_title": "Prithvi 1 Second Ghoomna Band Kar De?",
+      "last_run_hours_ago": 5.8,
+      "last_title": "Bina Bole Samane Wale Ko Kaise Harayein",
       "recovery_mode": false,
       "publish_errors": []
     },
     "brand_3_thriller": {
       "status": "HEALTHY",
-      "last_run_hours_ago": 20.3,
-      "last_title": "Forest Watchtower 11: 3 Rules Hidden in Radio Log",
+      "last_run_hours_ago": 11.4,
+      "last_title": "Middle Class Papa Ka Joota Secret",
       "recovery_mode": false,
       "publish_errors": []
     },
     "brand_4_paisa": {
       "status": "HEALTHY",
-      "last_run_hours_ago": 10.7,
-      "last_title": "No-Cost EMI Ka Asli Sach",
+      "last_run_hours_ago": 10.9,
+      "last_title": "Middle Class Show Off Loan Trap",
       "recovery_mode": false,
       "publish_errors": []
     },
     "brand_5_cinedecode": {
+      "status": "HEALTHY",
+      "last_run_hours_ago": 1.4,
+      "last_title": "Comfort Zone Ka Slow Poison",
+      "recovery_mode": false,
+      "publish_errors": []
+    },
+    "brand_6_world_en": {
       "status": "PARTIAL_ERROR",
-      "last_run_hours_ago": 1.6,
-      "last_title": "₹500 Toll Trick: Zero Fee for Smart Drivers",
+      "last_run_hours_ago": 22.5,
+      "last_title": "Why Airplane Windows Have Tiny Holes",
       "recovery_mode": false,
       "publish_errors": [
         "youtube"
       ]
-    },
-    "brand_6_world_en": {
-      "status": "HEALTHY",
-      "last_run_hours_ago": 22.0,
-      "last_title": "Why Dam Walls Are Curved",
-      "recovery_mode": false,
-      "publish_errors": []
     }
   },
   "alert_channels": {
