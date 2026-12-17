@@ -1392,6 +1392,56 @@
         "likes": null,
         "comments": null
       }
+    },
+    {
+      "timestamp": "2026-12-17T07:06:24.022664+00:00",
+      "brand_id": "brand_2_whatif",
+      "blueprint_id": "original",
+      "title": "Dost Ke Beech Chhipe Gaddar Ka Test",
+      "hook": "Tumhare group mein kaun sach mein apna hai aur kaun peeth peeche chugli karta ha",
+      "caption": "Dark psychology tricks to spot fake friends and protect your circle instantly. #darkpsychology #fakedriends #psychologytricks #lifehacks",
+      "tags": [
+        "dark psychology hindi",
+        "dark psychology hindi audiobook",
+        "dark psychology hindi video",
+        "dark psychology hindi movie",
+        "dark psychology hindi me"
+      ],
+      "topic": "How to identify a fake friend using a psychological leak test in everyday conversations.",
+      "summary": "Discover how a simple conversational trap exposes fake friends and hidden backstabbers in your inner circle.",
+      "template": "mohalla_paradox",
+      "recovery_mode": false,
+      "duration": 39.52,
+      "beats_count": 8,
+      "quality_score": 4,
+      "visual_score": 9.9,
+      "visual_fixes": 0,
+      "aira_verdict": "Sharp real-life psychological insight combined with a relatable test format guarantees strong viewer retention.",
+      "image_providers": [
+        "photo_vault_v19_5",
+        "hf_vault_photo_db"
+      ],
+      "tts_engine": "gemini_1call",
+      "publish": {
+        "vault": {
+          "status": "ok",
+          "asset_id": 894514359,
+          "blob_sha": "5d6abd0e07913c6d2cd10f392ff3660f4bda5764",
+          "filename": "brand_2_whatif_20261217_0704_Dost_Ke_Beech_Chhipe_Gaddar_Ka_Test.mp4",
+          "asset_api_url": "https://api.github.com/repos/arpitiv/reel-studio-agent/releases/assets/894514359",
+          "download_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/reels-vault/brand_2_whatif_20261217_0704_Dost_Ke_Beech_Chhipe_Gaddar_Ka_Test.mp4",
+          "size_bytes": 6843043
+        },
+        "drive": {
+          "status": "skipped",
+          "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy."
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
     }
   ]
 }
