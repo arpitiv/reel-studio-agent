@@ -278,9 +278,10 @@ def upload_temp_public_mp4(mp4_path: str) -> dict:
     """Uploads rendered Reel MP4 to a public AWS CloudFront-backed Hugging Face temp dataset
     (<hf_owner>/aira-ig-temp) using the existing HF_TOKEN so Meta/Instagram Graph API (via Make.com)
     downloads the raw .mp4 in <2s with HTTP 200 + Accept-Ranges: bytes (fixes tmpfiles text/html & litterbox 5-min timeout)."""
+    import re as _re
     import time as _time
     filename = os.path.basename(mp4_path)
-    safe_name = re.sub(r"[^a-zA-Z0-9._-]+", "_", filename)
+    safe_name = _re.sub(r"[^a-zA-Z0-9._-]+", "_", filename)
     if not safe_name.lower().endswith(".mp4"):
         safe_name += ".mp4"
     remote_path = f"reels/{int(_time.time())}_{safe_name}"

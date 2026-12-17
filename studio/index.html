@@ -649,7 +649,7 @@ nav.bottom-nav, .bottom-nav {
     </svg>
     <div style="min-width:0">
       <div class="brand-title">AIRA Studio</div>
-      <span class="brand-sub">Autonomous OS · v22.6</span>
+      <span class="brand-sub">Autonomous OS · v22.7</span>
     </div>
   </div>
   <div class="header-actions">
@@ -715,7 +715,7 @@ nav.bottom-nav, .bottom-nav {
       <div class="row between" style="gap:8px;align-items:center">
         <div>
           <div style="font-size:13px;font-weight:700">6 Active Channels</div>
-          <div class="mute" style="font-size:11px" id="studyModeNote">v22.6 · Gemini Photo Director + 441 Panchatantra Vault · Tap channel to open drawer</div>
+          <div class="mute" style="font-size:11px" id="studyModeNote">v22.7 · Gemini Photo Director + 441 Panchatantra Vault · Tap channel to open drawer</div>
         </div>
         <button class="pri sm" onclick="triggerWorkflow('daily_creator.yml',{})">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
@@ -2218,7 +2218,7 @@ function renderStudyUI() {
   if (b2) { b2.textContent = on ? 'Study ON' : 'Study OFF'; b2.className = on ? 'sm pri' : 'sm'; }
   if (note) note.textContent = on
     ? 'Study Mode ON · Auto-publish paused while All-5 agents train'
-    : 'AIRA Studio OS v22.6 · Gemini Photo Director + 441 Panchatantra Vault';
+    : 'AIRA Studio OS v22.7 · Gemini Photo Director + 441 Panchatantra Vault';
 }
 
 async function toggleStudyMode() {
@@ -3323,7 +3323,7 @@ function _getBrandExactStats() {
     const ins = bIns[b.id] || {};
     const ch = chBrands[b.id] || {};
     const bReels = reels.filter((r) => r.brand_id === b.id && !r.error);
-    // v22.6: Strictly real live platform uploads (YT + IG + FB) — excludes old Vault-only test renders
+    // v22.7: Strictly real live platform uploads (YT + IG + FB) — excludes old Vault-only test renders
     const ytLiveCount = bReels.filter((r) => r.publish?.youtube?.status === 'ok').length;
     const igLiveCount = bReels.filter((r) => r.publish?.instagram?.status === 'ok').length;
     const fbLiveCount = bReels.filter((r) => r.publish?.facebook?.status === 'ok' || r.publish?.instagram?.status === 'ok').length;
