@@ -1603,6 +1603,55 @@
         "likes": null,
         "comments": null
       }
+    },
+    {
+      "timestamp": "2026-12-17T12:41:01.796427+00:00",
+      "brand_id": "brand_1_suspense",
+      "blueprint_id": "original",
+      "title": "5:02 AM Logbook Ka Sach",
+      "hook": "Rohit ne gusse mein resign phenka, bola mere bina subah ki shift nahi chalegi!",
+      "caption": "Jab hume lagta hai humare bina kaam ruk jayega, tab yeh 5:02 AM ka sach aankhein khol deta hai. #ZindagiKaKadwaSach #AsliSachStories #EgoTruth #LifeLessons",
+      "tags": [
+        "zindagi ka kadwa sach",
+        "ego reality story",
+        "workplace truth hindi",
+        "asli sach stories",
+        "hard life truths"
+      ],
+      "topic": "False ego of irreplaceability exposed by a tiny 5:02 AM register timestamp clue",
+      "summary": "Rohit angrily quits believing his morning shift will collapse without him, only to discover through a 5:02 AM logbook clue that his team smoothly replaced him at 5:00 AM. A hard truth on how confusing daily noise with real importance blinds us.",
+      "template": "",
+      "recovery_mode": false,
+      "duration": 52.41,
+      "beats_count": 13,
+      "quality_score": 8,
+      "visual_score": 9.9,
+      "visual_fixes": 0,
+      "aira_verdict": "Opening mid-resignation with a concrete 5:02 AM forensic timestamp clue flips ego into an unforgettable self-reflection.",
+      "image_providers": [
+        "panchatantra_stock_v22"
+      ],
+      "tts_engine": "gemini_1call",
+      "publish": {
+        "vault": {
+          "status": "ok",
+          "asset_id": 895783219,
+          "blob_sha": "76e7758e323a2c12106f05a9a688edaa2aefef85",
+          "filename": "brand_1_suspense_20261217_1238_5_02_AM_Logbook_Ka_Sach.mp4",
+          "asset_api_url": "https://api.github.com/repos/arpitiv/reel-studio-agent/releases/assets/895783219",
+          "download_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/reels-vault/brand_1_suspense_20261217_1238_5_02_AM_Logbook_Ka_Sach.mp4",
+          "size_bytes": 19698476
+        },
+        "drive": {
+          "status": "skipped",
+          "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy."
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
     }
   ]
 }
