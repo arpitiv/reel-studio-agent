@@ -2103,6 +2103,59 @@
         "likes": null,
         "comments": null
       }
+    },
+    {
+      "timestamp": "2026-12-17T18:37:34.455042+00:00",
+      "brand_id": "brand_1_suspense",
+      "blueprint_id": "original",
+      "title": "Zindagi Ka Kadwa Sach: 2 Roti Trap",
+      "hook": "Socho agar sirf ek galat zidd ki wajah se poori azaadi chhin jaye!",
+      "caption": "Zindagi ka sabse kadwa sach yehi hai ki humein halaat nahi, hamari apni band mutthi qaid karti hai. Dekho kaise ek chhota lalach sab tabah karta hai! #zindagikakadwasach #lifelessons #motivation #aslisach",
+      "tags": [
+        "zindagi ka kadwa sach",
+        "zindagi ka kadwa sach status",
+        "life lessons",
+        "hindi stories",
+        "moral story"
+      ],
+      "topic": "How clinging to ego and greed traps a person far worse than any physical cage.",
+      "summary": "A hungry monkey grabs two rotis from a narrow-necked earthen pot, only to find his closed fist hopelessly stuck. When the hunter approaches, the monkey's refusal to let go of the food turns a tiny temptation into total lifelong captivity.",
+      "template": "",
+      "recovery_mode": false,
+      "duration": 68.55,
+      "beats_count": 14,
+      "quality_score": 8,
+      "visual_score": 9.9,
+      "visual_fixes": 0,
+      "aira_verdict": "The escalating domino structure creates visceral psychological tension that seamlessly mirrors human relationship traps into an unforgettable animal parable.",
+      "image_providers": [
+        "panchatantra_stock_v22"
+      ],
+      "tts_engine": "gemini_1call",
+      "publish": {
+        "vault": {
+          "status": "ok",
+          "asset_id": 897241429,
+          "blob_sha": "ab1309ce90b8d1e3afdc4160b72b9943aad34f4c",
+          "filename": "brand_1_suspense_20261217_1833_Zindagi_Ka_Kadwa_Sach_2_Roti_Trap.mp4",
+          "asset_api_url": "https://api.github.com/repos/arpitiv/reel-studio-agent/releases/assets/897241429",
+          "download_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/reels-vault/brand_1_suspense_20261217_1833_Zindagi_Ka_Kadwa_Sach_2_Roti_Trap.mp4",
+          "size_bytes": 19507524
+        },
+        "drive": {
+          "status": "skipped",
+          "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy."
+        },
+        "meta_hosting": {
+          "status": "error",
+          "error": "name 're' is not defined"
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
     }
   ]
 }
