@@ -127,7 +127,7 @@
       "language": "hinglish",
       "target_region": "IN",
       "template": "mohalla_paradox",
-      "content_mode": "standalone_explainer",
+      "content_mode": "",
       "narrator_mode": "single",
       "ai_label": false,
       "art_style": "Moody atmospheric 2D Indian graphic-novel illustration, deep twilight indigo shadows with warm amber highlights, sharp ink outlines, expressive human psychology scenes",
@@ -157,7 +157,7 @@
         "drive": true,
         "instagram": false,
         "facebook": false,
-        "youtube": true
+        "youtube": false
       },
       "publish_slot_ist": "13:45 IST",
       "short_name": "DIMAG KI CHAAL",
@@ -180,7 +180,8 @@
       "cast_style": "animal",
       "target_duration_sec": "55-75",
       "visual_engine": "storybook_v18",
-      "character_bible": "Sharp observant young Indian narrator and friends in modern casual hoodies/shirts, expressive eyes, moody warm-amber vs deep-indigo 2D graphic-novel style"
+      "character_bible": "Sharp observant young Indian narrator and friends in modern casual hoodies/shirts, expressive eyes, moody warm-amber vs deep-indigo 2D graphic-novel style",
+      "book_theme": ""
     },
     {
       "id": "brand_3_thriller",
