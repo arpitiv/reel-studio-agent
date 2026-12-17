@@ -1,5 +1,5 @@
 {
-  "version": "20.0",
+  "version": "21.0",
   "team": {
     "founder_name": "Arpit",
     "aira": {
@@ -40,6 +40,7 @@
       "gemini-4-neon"
     ],
     "image_fallback_order": [
+      "gemini_image",
       "cloudflare",
       "huggingface",
       "pollinations"
@@ -65,7 +66,7 @@
       "content_mode": "standalone_explainer",
       "narrator_mode": "single",
       "ai_label": false,
-      "art_style": "Warm hand-drawn 2D Indian storybook illustration, clean dark ink outlines, soft watercolor and golden evening lighting, expressive relatable Indian characters",
+      "art_style": "Classic Indian Panchatantra hand-drawn 2D storybook illustration, thick black ink outlines, warm ochre terracotta watercolor, expressive Indian characters, zero anime",
       "niche": "Hard Life Truths, Ego, Karma & Real Human Relationships told in crisp 1:1 Indian storybook style (@sochozaratv & @thoughtsover.life vibe).",
       "voices": {
         "speaker_a": "hi-IN-MadhurNeural",
@@ -130,7 +131,7 @@
       "content_mode": "standalone_explainer",
       "narrator_mode": "single",
       "ai_label": false,
-      "art_style": "Moody atmospheric 2D Indian graphic-novel illustration, deep twilight indigo shadows with warm amber highlights, sharp ink outlines, expressive human psychology scenes",
+      "art_style": "Classic Indian Panchatantra hand-drawn 2D storybook illustration, thick black ink outlines, warm ochre terracotta watercolor, expressive Indian characters, zero anime",
       "niche": "Real-Life Human Psychology, Fake Friends Detection, Manipulation Defense & Sharp Social Intelligence in everyday conversational Hinglish.",
       "voices": {
         "speaker_a": "hi-IN-MadhurNeural",
@@ -164,7 +165,7 @@
       "accent_hex": "#FACC15",
       "bgm_mood": "dark_psychology",
       "youtube_synthetic_media": false,
-      "gemini_voice": "Fenrir",
+      "gemini_voice": "Charon",
       "banned_cliches": [
         "chocolate rain",
         "superpowers for kids",
@@ -194,7 +195,7 @@
       "content_mode": "standalone_dilemma",
       "narrator_mode": "single",
       "ai_label": false,
-      "art_style": "Warm nostalgic 2D Indian slice-of-life storybook illustration, middle-class Indian home, veranda, chai, twilight window light, gentle ink outlines and warm emotional palette",
+      "art_style": "Classic Indian Panchatantra hand-drawn 2D storybook illustration, thick black ink outlines, warm ochre terracotta watercolor, expressive Indian characters, zero anime",
       "niche": "Relatable Indian Middle-Class Family, Parents' Silent Love, Privacy & 'Log Kya Kahenge' Reality (@sochozaratv & @unkahi_truth_ style).",
       "voices": {
         "speaker_a": "hi-IN-MadhurNeural",
@@ -228,7 +229,7 @@
       "accent_hex": "#F59E0B",
       "bgm_mood": "nostalgia_family",
       "youtube_synthetic_media": false,
-      "gemini_voice": "Orus",
+      "gemini_voice": "Charon",
       "banned_cliches": [
         "fake ghost story",
         "haunted bungalow",
@@ -259,7 +260,7 @@
       "content_mode": "standalone_explainer",
       "narrator_mode": "single",
       "ai_label": false,
-      "art_style": "Clean modern 2D urban Indian editorial storybook illustration, rich teal and warm golden amber lighting, crisp ink lineart, relatable office/city/wallet scenes",
+      "art_style": "Classic Indian Panchatantra hand-drawn 2D storybook illustration, thick black ink outlines, warm ochre terracotta watercolor, expressive Indian characters, zero anime",
       "niche": "Indian Middle-Class Money Psychology, EMI & Show-Off Traps, Salary Reality & Smart Financial Mindset in raw relatable Hinglish.",
       "voices": {
         "speaker_a": "hi-IN-MadhurNeural",
@@ -323,7 +324,7 @@
       "content_mode": "standalone_documentary",
       "narrator_mode": "single",
       "ai_label": false,
-      "art_style": "Warm 2D Indian youth & nostalgia storybook illustration, cozy late-night study lamp, hostel desk, 2000s childhood memories, crisp ink lineart and soft warm palette",
+      "art_style": "Classic Indian Panchatantra hand-drawn 2D storybook illustration, thick black ink outlines, warm ochre terracotta watercolor, expressive Indian characters, zero anime",
       "niche": "Student Mindset, Comfort Zone, Phone/Dopamine Trap, Hostel Life, Nazar Psychology & Real Self-Growth for Indian youth.",
       "voices": {
         "speaker_a": "hi-IN-MadhurNeural",
@@ -357,7 +358,7 @@
       "accent_hex": "#FACC15",
       "bgm_mood": "stoic_piano",
       "youtube_synthetic_media": false,
-      "gemini_voice": "Puck",
+      "gemini_voice": "Charon",
       "banned_cliches": [
         "boring wikipedia summary",
         "plain movie rating review"
@@ -386,7 +387,7 @@
       "content_mode": "standalone_engineering",
       "narrator_mode": "single",
       "ai_label": false,
-      "art_style": "Warm atmospheric modern 2D editorial storybook illustration, charcoal ink outlines, golden lamp glow against muted twilight tones, minimalist soulful human scenes",
+      "art_style": "Classic Indian Panchatantra hand-drawn 2D storybook illustration, thick black ink outlines, warm ochre terracotta watercolor, expressive Indian characters, zero anime",
       "niche": "Global Human Psychology, Stoic Wisdom, Quiet Confidence, Overthinking & Social Intelligence in crisp, calm, high-retention English.",
       "voices": {
         "speaker_a": "en-US-AndrewNeural",
@@ -420,7 +421,7 @@
       "accent_hex": "#FACC15",
       "bgm_mood": "stoic_piano",
       "youtube_synthetic_media": false,
-      "gemini_voice": "Zephyr",
+      "gemini_voice": "Charon",
       "banned_cliches": [
         "shallow top 5 fun facts",
         "vague trivia without mechanism"

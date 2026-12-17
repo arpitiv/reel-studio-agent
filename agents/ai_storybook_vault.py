@@ -29,9 +29,10 @@ ROOT = Path(__file__).resolve().parent.parent
 SQ = 1080
 
 STORYBOOK_STYLE_CORE = (
-    "Warm hand-drawn 2D Indian storybook comic illustration, Studio Ghibli meets modern Indian graphic novel, "
-    "clean dark ink outlines, soft warm watercolor shading, rich atmospheric lighting, expressive characters, "
-    "square 1:1 composition. Strictly NO text, NO letters, NO speech bubbles, NO watermarks."
+    "Classic Indian Panchatantra hand-drawn 2D storybook illustration, Amar Chitra Katha meets modern Indian folklore art, "
+    "thick clean black ink outlines, warm ochre terracotta and golden watercolor shading, rustic Indian village and household textures, "
+    "expressive brown-skinned Indian characters, square 1:1 composition. Strictly NO anime, NO manga, NO pale Japanese characters, "
+    "NO 3D CGI, NO text, NO letters, NO speech bubbles, NO watermarks."
 )
 
 # 48 Curated @sochozaratv / @unkahi_truth_ / @avi_thinks_09 style AI 2D Storybook scenes
@@ -144,12 +145,12 @@ def save_ai_vault_index_local(index_data: Dict[str, Any], staging_root: Path):
         pass
 
 
-def _generate_one_storybook_art(scene_prompt: str, out_path: Path, seed: int, config: Dict[str, Any]) -> Tuple[Optional[Image.Image], str]:
-    """Generates a single 1:1 Warm 2D Indian Storybook AI illustration with scene action FIRST."""
+def _generate_one_storybook_art(scene_prompt: str, out_path: Path, seed: int, config: Dict[str, Any], locked_provider: str = "") -> Tuple[Optional[Image.Image], str]:
+    """Generates a single 1:1 Classic Indian Panchatantra Bold-Ink 2D Storybook illustration with scene action FIRST."""
     from video_producer import generate_image_with_fallback
-    fallback_order = list((config.get("global") or {}).get("image_fallback_order") or ["cloudflare", "huggingface", "pollinations"])
+    fallback_order = list((config.get("global") or {}).get("image_fallback_order") or ["gemini_image", "cloudflare", "huggingface", "pollinations"])
     clean_scene = re.sub(r"\s+", " ", str(scene_prompt or "")).strip()
-    # CRITICAL: Scene subject FIRST, then concise 2D Indian storybook art style (prevents balcony repetition!)
+    # CRITICAL: Exact literal scene FIRST, then Indian Panchatantra Bold-Ink style (ZERO anime / ZERO Ghibli!)
     prompt = f"{clean_scene}. {STORYBOOK_STYLE_CORE}"
     try:
         prov = generate_image_with_fallback(
@@ -157,7 +158,8 @@ def _generate_one_storybook_art(scene_prompt: str, out_path: Path, seed: int, co
             out_path=out_path,
             fallback_order=fallback_order,
             seed=seed,
-            art_style="Warm 2D Indian comic storybook illustration, clean black ink outlines, soft watercolor",
+            locked_provider=locked_provider,
+            art_style="Classic Indian Panchatantra 2D hand-drawn storybook illustration, thick black ink outlines, warm ochre watercolor",
             aspect="1:1",
         )
         if out_path.exists() and out_path.stat().st_size > 15_000:
@@ -230,6 +232,7 @@ def resolve_ai_storybook_scene(
     used_keys: Set[str],
     providers_used: List[str],
     staging_root: Path,
+    locked_provider: str = "",
 ) -> Optional[Image.Image]:
     """
     100% Pure AI 2D Storybook Scene Resolver:
@@ -250,6 +253,7 @@ def resolve_ai_storybook_scene(
         out_path=local_p,
         seed=2000 + int(hashlib.md5(f"{topic_slug}_{scene_idx}".encode()).hexdigest()[:6], 16) % 90000,
         config=config,
+        locked_provider=locked_provider,
     )
     if im is not None:
         providers_used.append(prov or "ai_storybook_live")

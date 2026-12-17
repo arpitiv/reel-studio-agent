@@ -218,15 +218,17 @@ def _apply_storybook_grade(im: Image.Image) -> Image.Image:
 
 
 def _make_square_vignette(size: int = SQ) -> np.ndarray:
-    """Soft feathered black vignette around all 4 edges of the 1:1 square artwork."""
+    """Authentic @avi_thinks_09 smooth radial dark vignette blending seamlessly into pure black bars (zero hard bevel)."""
     yy, xx = np.mgrid[0:size, 0:size].astype(np.float32)
-    nx = np.abs(xx - size * 0.5) / (size * 0.5)
-    ny = np.abs(yy - size * 0.5) / (size * 0.5)
-    edge = np.maximum(nx, ny)
-    border_fade = np.clip((1.0 - edge) / 0.11, 0.0, 1.0) ** 0.78
-    r2 = (nx * nx + ny * ny) * 0.5
-    rad_fade = np.clip(1.0 - 0.24 * np.maximum(0.0, r2 - 0.38), 0.62, 1.0)
-    return (border_fade * rad_fade)[:, :, None].astype(np.float32)
+    nx = (xx - size * 0.5) / (size * 0.5)
+    ny = (yy - size * 0.5) / (size * 0.5)
+    # Smooth super-elliptical edge fade (no sharp metallic rectangle corner!)
+    r_soft = np.sqrt(nx * nx + ny * ny)
+    rad = np.clip(1.0 - np.maximum(0.0, (r_soft - 0.58) / 0.68) ** 1.85, 0.0, 1.0)
+    top_bot = np.clip((1.0 - np.abs(ny)) / 0.16, 0.0, 1.0) ** 1.35
+    left_right = np.clip((1.0 - np.abs(nx)) / 0.10, 0.0, 1.0) ** 1.25
+    mask = rad * top_bot * left_right
+    return mask[:, :, None].astype(np.float32)
 
 
 def _crop_zoom_square(img: Image.Image, scale: float, px: float = 0.0, py: float = 0.0) -> Image.Image:
@@ -371,7 +373,9 @@ def render_storybook_v18(
     staging_root = work_dir / "_ai_vault_stage"
     staging_root.mkdir(parents=True, exist_ok=True)
     used_keys: Set[str] = set()
-    providers_used: List[str] = ["ai_storybook_v20"]
+    providers_used: List[str] = ["panchatantra_v21"]
+    locked_provider = ""
+    char_anchor = str(plan.get("visual_lock_prefix") or "").strip()
     scene_cache: Dict[int, Optional[Image.Image]] = {}
     timeline = []
     t_cur = 0.25
@@ -385,47 +389,50 @@ def render_storybook_v18(
         if idx == total_b - 1:
             pause = 0.65
         elif emotion in ("hook_shock", "twist"):
-            pause = 0.28
+            pause = 0.26
         else:
-            pause = 0.20
+            pause = 0.18
 
-        # Resolve 1 fresh 2D AI Storybook scene per 2 beats (6-8 unique AI scenes/reel!)
-        # Alternating beats in each pair get a distinct Ken Burns framing for crisp motion.
+        # v21.0: 1 UNIQUE literal 2D Indian Panchatantra scene for EVERY SINGLE BEAT (har 3-4s naya cut!)
         has_real_im = False
-        scene_slot = idx // 2
+        scene_slot = idx
         if preloaded_images and idx < len(preloaded_images):
             sq_img = _apply_storybook_grade(preloaded_images[idx])
             has_real_im = True
         else:
-            if scene_slot not in scene_cache:
-                sp = str(
-                    beat.get("scene_prompt")
-                    or beat.get("visual_prompt")
-                    or beat.get("caption_line")
-                    or beat.get("tts_line")
-                    or title_txt
-                )
-                raw_im = resolve_ai_storybook_scene(
-                    scene_idx=scene_slot,
-                    scene_prompt=sp,
-                    brand_id=brand_id,
-                    topic_slug=topic_slug,
-                    config=config,
-                    vault=vault,
-                    work_dir=work_dir,
-                    vault_index=vault_index,
-                    used_keys=used_keys,
-                    providers_used=providers_used,
-                    staging_root=staging_root,
-                )
-                scene_cache[scene_slot] = _apply_storybook_grade(raw_im) if raw_im is not None else None
+            sp_raw = str(
+                beat.get("image_prompt")
+                or beat.get("scene_prompt")
+                or beat.get("visual_prompt")
+                or beat.get("caption_line")
+                or beat.get("tts_line")
+                or title_txt
+            ).strip()
+            sp = f"{sp_raw}, featuring {char_anchor}" if (char_anchor and len(sp_raw) < 160 and idx < total_b - 1) else sp_raw
+            raw_im = resolve_ai_storybook_scene(
+                scene_idx=scene_slot,
+                scene_prompt=sp,
+                brand_id=brand_id,
+                topic_slug=topic_slug,
+                config=config,
+                vault=vault,
+                work_dir=work_dir,
+                vault_index=vault_index,
+                used_keys=used_keys,
+                providers_used=providers_used,
+                staging_root=staging_root,
+                locked_provider=locked_provider,
+            )
+            if not locked_provider:
+                for p_cand in reversed(providers_used):
+                    if p_cand in ("gemini_image", "cloudflare_flux", "cloudflare_sdxl", "huggingface", "pollinations"):
+                        locked_provider = p_cand
+                        break
+            scene_cache[scene_slot] = _apply_storybook_grade(raw_im) if raw_im is not None else None
 
             cached_im = scene_cache.get(scene_slot)
             if cached_im is not None:
-                if idx % 2 == 1:
-                    sq_img = _crop_zoom_square(cached_im, scale=1.09, px=0.14 if (scene_slot % 2 == 0) else -0.14)
-                else:
-                    sq_img = cached_im
+                sq_img = cached_im
                 has_real_im = True
             elif timeline:
                 sq_img = _crop_zoom_square(timeline[-1]["img"], scale=1.10, px=0.14)
@@ -581,6 +588,6 @@ def render_storybook_v18(
         "providers": uniq_p,
         "providers_used": uniq_p,
         "render_engine": "storybook_v18",
-        "engine_version": "v20.0_ai_storybook_master",
+        "engine_version": "v21.0_panchatantra_master",
         "draft_only": False,
     }

@@ -1,4 +1,4 @@
-name: Harvest AI Storybook Vault (v20.0 Pure 2D Indian Art)
+name: Harvest AI Storybook Vault (v21.0 Panchatantra 2D Ink Art)
 
 on:
   schedule:
@@ -32,6 +32,7 @@ jobs:
           HF_VAULT_REPO: ${{ secrets.HF_VAULT_REPO }}
           CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
           CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
           COUNT="${{ github.event.inputs.count || '48' }}"
           python3 agents/ai_storybook_vault.py --count "$COUNT"

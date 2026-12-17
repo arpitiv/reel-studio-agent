@@ -114,6 +114,34 @@ def find_font(bold=True, devanagari=False):
 
 def _call_single_image_provider(provider: str, clean_prompt: str, out_path: Path, seed: int, aspect: str = "9:16") -> bool:
     try:
+        if provider == "gemini_image":
+            g_keys = _get_gemini_tts_keys()
+            if not g_keys:
+                return False
+            g_url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image:generateContent"
+            for gk in g_keys[:2]:
+                rg = requests.post(
+                    g_url,
+                    headers={"x-goog-api-key": gk, "Content-Type": "application/json"},
+                    json={
+                        "contents": [{"parts": [{"text": clean_prompt}]}],
+                        "generationConfig": {"responseModalities": ["IMAGE"]},
+                    },
+                    timeout=60,
+                )
+                if rg.status_code == 200:
+                    for pt in (rg.json().get("candidates", [{}])[0].get("content", {}).get("parts") or []):
+                        inl = pt.get("inlineData") or {}
+                        if inl.get("data"):
+                            raw_g = base64.b64decode(inl["data"])
+                            Image.open(io.BytesIO(raw_g)).convert("RGB").save(out_path, "PNG")
+                            return True
+                else:
+                    print(f"[LYRA IMG WARN] gemini_image HTTP {rg.status_code}: {rg.text[:110]}")
+                    if rg.status_code in (400, 403, 404):
+                        break
+            return False
+
         if provider == "cloudflare_flux" or provider == "cloudflare":
             acct = os.environ.get("CF_ACCOUNT_ID", "").strip()
             tok = os.environ.get("CF_API_TOKEN", "").strip()
@@ -122,7 +150,7 @@ def _call_single_image_provider(provider: str, clean_prompt: str, out_path: Path
             r = requests.post(
                 f"https://api.cloudflare.com/client/v4/accounts/{acct}/ai/run/@cf/black-forest-labs/flux-1-schnell",
                 headers={"Authorization": f"Bearer {tok}"},
-                json={"prompt": clean_prompt, "steps": 6},
+                json={"prompt": clean_prompt, "steps": 8},
                 timeout=90,
             )
             if r.status_code == 200:
@@ -209,7 +237,10 @@ def generate_image_with_fallback(
     style_head = (art_style or "2D graphic novel comic panel, bold ink outlines, cinematic lighting").strip()[:140]
     clean_body = sanitize_image_prompt(prompt)[:440]
     frame_hint = "Square 1:1 comic panel" if aspect == "1:1" else "Vertical 9:16 frame"
-    clean_prompt = f"{style_head}. {clean_body}. {frame_hint}, zero text, no words, no watermark."
+    if aspect == "1:1":
+        clean_prompt = f"{clean_body}. {style_head}. {frame_hint}, zero text, no words, no watermark, no anime, no manga."
+    else:
+        clean_prompt = f"{style_head}. {clean_body}. {frame_hint}, zero text, no words, no watermark."
 
     # Normalize provider list so cloudflare expands cleanly without silently switching mid-reel
     expanded = []
@@ -670,11 +701,11 @@ def synthesize_full_script_gemini_tts(beats: list, work_dir: Path, brand: dict):
     full_script = " ... ".join(ln.rstrip(".") + "." for ln in lines if ln)
     lang = str(brand.get("language") or "hinglish").lower()
     style = str(brand.get("motion_style") or "").lower()
-    voice_name = "Charon" if style in ("interactive_thriller", "cinema_decode", "finance_visual") else "Puck"
+    voice_name = str(brand.get("gemini_voice") or "Charon").strip() or "Charon"
     if lang == "english":
-        act_prompt = f"Narrate this viral YouTube Short like a charismatic, fast-paced, deeply engaging documentary storyteller (natural human breath, dramatic pauses, rising tension, zero robotic tone, no intro—read only the script): {full_script}"
+        act_prompt = f"Narrate this viral YouTube Short like a warm, deeply engaging documentary storyteller (natural human breath, expressive emotion, dramatic pauses, zero robotic newsreader tone, no intro—read only the script): {full_script}"
     else:
-        act_prompt = f"Narrate this viral Indian Hinglish Reel like a sharp, gripping, natural young Indian storyteller (fast-paced, expressive human cadence, dramatic tension, conversational Delhi/Mumbai Hinglish—NOT a stiff newsreader, no intro—read only the script): {full_script}"
+        act_prompt = f"Narrate this viral Indian Hindi-Hinglish animated story Reel like a warm, expressive, gripping Indian storyteller (@avi_thinks_09 style: rich chest voice, genuine emotion, crisp dramatic pauses, natural everyday Indian delivery—NEVER a stiff robotic newsreader, no intro—read only the script): {full_script}"
 
     raw_full = work_dir / "gemini_full_raw.wav"
     url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent"
@@ -689,7 +720,7 @@ def synthesize_full_script_gemini_tts(beats: list, work_dir: Path, brand: dict):
     for attempt in range(len(keys)):
         api_key = keys[attempt]
         try:
-            r = requests.post(url, headers={"x-goog-api-key": api_key, "Content-Type": "application/json"}, json=payload, timeout=25)
+            r = requests.post(url, headers={"x-goog-api-key": api_key, "Content-Type": "application/json"}, json=payload, timeout=95)
             if r.status_code == 200:
                 parts = r.json()["candidates"][0]["content"]["parts"]
                 for pt in parts:
