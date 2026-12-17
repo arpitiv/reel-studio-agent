@@ -1,5 +1,5 @@
 {
-  "version": "19.3",
+  "version": "19.4",
   "team": {
     "founder_name": "Arpit",
     "aira": {
@@ -381,9 +381,9 @@
       "render_engine": "cinema_v15",
       "motion_style": "engineering_cutaway",
       "language": "english",
-      "target_region": "GLOBAL",
+      "target_region": "US",
       "template": "zack_rapid",
-      "content_mode": "",
+      "content_mode": "standalone_engineering",
       "narrator_mode": "single",
       "ai_label": false,
       "art_style": "Warm atmospheric modern 2D editorial storybook illustration, charcoal ink outlines, golden lamp glow against muted twilight tones, minimalist soulful human scenes",

@@ -649,7 +649,7 @@ nav.bottom-nav, .bottom-nav {
     </svg>
     <div style="min-width:0">
       <div class="brand-title">AIRA Studio</div>
-      <span class="brand-sub">Autonomous OS · v19.3</span>
+      <span class="brand-sub">Autonomous OS · v19.4</span>
     </div>
   </div>
   <div class="header-actions">
@@ -715,7 +715,7 @@ nav.bottom-nav, .bottom-nav {
       <div class="row between" style="gap:8px;align-items:center">
         <div>
           <div style="font-size:13px;font-weight:700">6 Active Channels</div>
-          <div class="mute" style="font-size:11px" id="studyModeNote">v19.0 · Storybook 1:1 + Dark-Glow · Tap channel to open drawer</div>
+          <div class="mute" style="font-size:11px" id="studyModeNote">v19.4 · Photo & BGM Vault Cinema · Tap channel to open drawer</div>
         </div>
         <button class="pri sm" onclick="triggerWorkflow('daily_creator.yml',{})">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
@@ -943,6 +943,7 @@ nav.bottom-nav, .bottom-nav {
       <button class="sm" id="studyModeBtn" onclick="toggleStudyMode()">Study: OFF</button>
       <button class="sm ghost" onclick="triggerWorkflow('analyst.yml',{mode:'study'});closeModal('settingsModal')">Team Study</button>
       <button class="sm ghost" onclick="triggerWorkflow('morning_scout.yml',{});closeModal('settingsModal')">Sync YT &amp; Scout</button>
+        <button class="sm ghost" onclick="triggerWorkflow('vault_seeder.yml',{photos_per_tag:'12',max_tags:'54'});closeModal('settingsModal')">Harvest Media Vault</button>
       <button class="sm ghost" onclick="triggerWorkflow('watchdog.yml',{test_alert:'false'});closeModal('settingsModal')">Health Check</button>
       <button class="sm pri" style="grid-column:1/-1" onclick="closeModal('settingsModal');openBrandEditor(-1)">+ Add New Brand</button>
     </div>
@@ -2218,7 +2219,7 @@ function renderStudyUI() {
   if (b2) { b2.textContent = on ? 'Study ON' : 'Study OFF'; b2.className = on ? 'sm pri' : 'sm'; }
   if (note) note.textContent = on
     ? 'Study Mode ON · Auto-publish paused while All-5 agents train'
-    : 'AIRA Studio OS v19.3 · Unified 1:1 Storybook Cinema';
+    : 'AIRA Studio OS v19.4 · Photo & BGM Vault Cinema';
 }
 
 async function toggleStudyMode() {

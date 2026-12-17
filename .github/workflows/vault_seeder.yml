@@ -1,36 +1,24 @@
-name: Studio Vault Seeder (v12 Mega Hugging Face Hub)
+name: Harvest Media Vault (v19.4 Thousands of Photos + Real BGM)
 
 on:
   schedule:
-    # Monthly autonomous Vault refresh on the 1st of every month at 02:00 UTC (7:30 AM IST)
-    - cron: '0 2 1 * *'
+    # Weekly Sunday 3:00 AM IST autonomous Vault expansion (adds fresh moody photos + CC0 BGM)
+    - cron: '30 21 * * 6'
   workflow_dispatch:
     inputs:
-      mode:
-        description: 'Seeder mode (mega, full, sync_local, bgs, poses, broll)'
-        required: true
-        default: 'mega'
-        type: choice
-        options:
-          - mega
-          - full
-          - sync_local
-          - bgs
-          - poses
-          - broll
-      bgs_per_brand:
-        description: 'Target 2D backgrounds per brand (up to 15)'
+      photos_per_tag:
+        description: 'New moody photos to harvest per category (54 categories × 12 = ~650 photos/run)'
         required: false
-        default: '15'
-      broll_count:
-        description: 'Target vertical HD B-roll clips (220+ for 1-2 GB Mega Vault)'
+        default: '12'
+      max_tags:
+        description: 'Number of visual categories to scan (max 54)'
         required: false
-        default: '220'
+        default: '54'
 
 jobs:
-  seed-vault:
+  harvest-media-vault:
     runs-on: ubuntu-24.04
-    timeout-minutes: 90
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
 
@@ -38,25 +26,17 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Install FFmpeg
-        run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq ffmpeg
-
       - name: Install Python Dependencies
         run: pip install -q -r requirements.txt
 
-      - name: Run Studio Vault Seeder (v12 Mega)
+      - name: Harvest 1,000+ Moody Photos & Real CC0 BGM to HF Vault
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
           HF_API_TOKEN: ${{ secrets.HF_API_TOKEN }}
           HF_VAULT_REPO: ${{ secrets.HF_VAULT_REPO }}
-          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
-          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
         run: |
-          MODE="${{ github.event.inputs.mode || 'mega' }}"
-          BGS="${{ github.event.inputs.bgs_per_brand || '15' }}"
-          BROLL="${{ github.event.inputs.broll_count || '220' }}"
-          python3 agents/vault_seeder.py             --mode "$MODE"             --bgs-per-brand "$BGS"             --broll-count "$BROLL"
+          PHOTOS="${{ github.event.inputs.photos_per_tag || '12' }}"
+          TAGS="${{ github.event.inputs.max_tags || '54' }}"
+          python3 agents/media_vault_harvester.py --photos-per-tag "$PHOTOS" --max-tags "$TAGS"

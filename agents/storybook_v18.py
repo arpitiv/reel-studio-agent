@@ -1,17 +1,19 @@
 """
-AIRA Studio OS v18.0 — Engine A: 1:1 Storybook Parable Cinema Engine
-====================================================================
-Exact 10M-22M View Proven Format (@avi_thinks_09 / @unkahi_truth_ / @sochozaratv):
+AIRA Studio OS v19.4 — Photo & Real-BGM Vault 1:1 Cinema Engine
+===============================================================
+100% ₹0, Fast-Cut, Zero-Rate-Limit Proven Format (@sochozaratv / @unkahi_truth_ / @thoughtsover.life):
   - Pure Black 9:16 vertical canvas (1080x1920)
-  - Centered 1:1 Square (1080x1080, y=420..1500) warm 2D Indian storybook illustration
-    with soft feathered black vignette blending smoothly into the black bars
+  - Centered 1:1 Square (1080x1080, y=420..1500) UNIQUE moody real photograph per beat (12-16 cuts/reel!)
+    fetched from HF Vault `visual_db/` + Pexels/Pixabay/Openverse/Wikimedia (auto-saved to Vault!)
+  - Cinematic Warm Storybook Film Grade (golden highlights, deep moody shadows, subtle 35mm grain,
+    feathered black vignette blending seamlessly into pure black bars)
   - Top Black Bar (y=0..420): Crisp 1-2 line Title with 1 accent highlight word (Red or Gold)
-  - Bottom Black Bar (y=1500..1920): Clean, minimal 1-line subtitle directly below the artwork
-    (ZERO boxes or text cluttering the illustration!)
-  - Fast 1-to-1 Scene-to-Line Cuts (14-22 beats, 70-90s unhurried storytelling) with
-    consistent Character & Art Style Bible injected into every beat's FLUX prompt + HF Vault cache
-  - Smooth 0.25s crossfade + gentle 1.00x -> 1.07x push-in + subtle 35mm film scratch
-  - Bold Deep Single Narrator Voice + Soulful Emotional Instrumental BGM (-9 dB ducking).
+  - Bottom Black Bar (y=1500..1920): Clean minimal subtitle directly below the 1:1 frame
+  - Pro Voice-BGM Mastering (-12.0 LUFS):
+      * Per-beat dynamic voice tone (bold hook/twist vs warm emotional delivery)
+      * REAL MP3 BGM from HF Vault `audio_db/bgm/` or mood-mapped `assets/bgm/bgm_*.mp3`
+      * Voice-Pocket EQ (-3.8 dB at 2.4 kHz on BGM) so BGM is loud & rich while voice stays razor-sharp
+      * Smooth breathing ducking (-10 dB under voice, swells to -5 dB during pauses) + Twist Whoosh SFX.
 """
 
 from __future__ import annotations
@@ -23,7 +25,7 @@ import re
 import subprocess
 import wave
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Optional, Set, Tuple
 
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageOps
@@ -97,15 +99,30 @@ def _strip_emoji(text: str) -> str:
 
 
 # ============================================================================
-# 1. BOLD DEEP STORYTELLER VOICE + SOULFUL EMOTIONAL PIANO/FLUTE BGM
+# 1. PRO STUDIO AUDIO: DYNAMIC VOICE + VOICE-POCKET EQ BGM + BREATHING DUCKING
 # ============================================================================
-def _master_bold_voice(in_wav: Path, out_wav: Path) -> Tuple[np.ndarray, np.ndarray]:
+def _master_dynamic_voice(in_wav: Path, out_wav: Path, emotion: str = "neutral") -> np.ndarray:
+    """Dynamic per-beat voice mastering: crisp/bold on hook & twist, warm/unhurried on emotional beats."""
+    em = str(emotion or "neutral").strip().lower()
+    if em in ("hook_shock", "twist", "warning", "angry", "intense", "cta"):
+        tempo = "1.05"
+        bass_g = "3.4"
+        pres_g = "3.4"
+    elif em in ("suspense", "serious", "sad", "emotional"):
+        tempo = "1.00"
+        bass_g = "3.6"
+        pres_g = "2.6"
+    else:
+        tempo = "1.03"
+        bass_g = "3.2"
+        pres_g = "3.0"
+
     af = (
-        "atempo=1.04,highpass=f=75,"
-        "equalizer=f=140:t=q:w=1.1:g=3.6,"
-        "equalizer=f=2800:t=q:w=1.2:g=3.4,"
-        "acompressor=threshold=-20dB:ratio=3.3:attack=5:release=90:makeup=3.8,"
-        "loudnorm=I=-11.2:TP=-1.0:LRA=5.8"
+        f"atempo={tempo},highpass=f=75,"
+        f"equalizer=f=140:t=q:w=1.1:g={bass_g},"
+        f"equalizer=f=2800:t=q:w=1.2:g={pres_g},"
+        "acompressor=threshold=-20dB:ratio=3.0:attack=6:release=95:makeup=3.2,"
+        "loudnorm=I=-12.0:TP=-1.0:LRA=6.0"
     )
     subprocess.run([
         "ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
@@ -117,118 +134,110 @@ def _master_bold_voice(in_wav: Path, out_wav: Path) -> Tuple[np.ndarray, np.ndar
     samples = np.frombuffer(raw, dtype=np.int16).astype(np.float32) / 32768.0
     nz = np.where(np.abs(samples) > 0.010)[0]
     if len(nz) > 0:
-        samples = samples[max(0, int(nz[0]) - int(0.05 * SR)): min(len(samples), int(nz[-1]) + int(0.08 * SR))]
-    return samples, np.ones(1, dtype=np.float32)
+        samples = samples[max(0, int(nz[0]) - int(0.04 * SR)): min(len(samples), int(nz[-1]) + int(0.07 * SR))]
+    return samples
 
 
-def _load_real_bgm_mp3(mood: str, total_dur: float, work_dir: Path, vault: Any = None) -> Optional[np.ndarray]:
-    bgm_dir = _repo_root() / "assets" / "bgm"
-    # Try local MP3 first
-    for name in (f"{mood}.mp3", "emotional_parable.mp3", "stoic_piano.mp3", "nostalgia_family.mp3"):
-        fp = bgm_dir / name
-        if fp.exists() and fp.stat().st_size > 20_000:
-            try:
-                wav_p = work_dir / f"bgm_{fp.stem}.wav"
-                subprocess.run([
-                    "ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
-                    "-stream_loop", "-1", "-i", str(fp), "-t", f"{total_dur + 0.5:.2f}",
-                    "-ar", str(SR), "-ac", "1", "-c:a", "pcm_s16le", str(wav_p),
-                ], check=True)
-                with wave.open(str(wav_p), "rb") as wf:
-                    arr = np.frombuffer(wf.readframes(wf.getnframes()), dtype=np.int16).astype(np.float32) / 32768.0
-                pk = float(np.max(np.abs(arr))) if len(arr) else 1.0
-                return arr / max(pk, 1e-4) * 0.80
-            except Exception:
-                pass
-    # Try HF Vault BGM
-    if _vault_is_enabled(vault):
+def _prepare_pocket_eq_bgm(mood: str, topic_slug: str, total_dur: float, work_dir: Path, vault: Any = None) -> np.ndarray:
+    """
+    Loads REAL MP3 BGM from HF Vault `audio_db/bgm/` or mapped `assets/bgm/bgm_*.mp3`
+    and applies Voice-Pocket EQ (-3.8 dB at 2.4 kHz) + -16 LUFS normalization so the music
+    sounds loud, warm, and cinematic while NEVER muddying the narrator's voice!
+    """
+    mp3_path: Optional[Path] = None
+    try:
+        from media_vault_harvester import resolve_real_bgm_mp3
+        mp3_path = resolve_real_bgm_mp3(mood, topic_slug, work_dir, vault)
+    except Exception:
+        mp3_path = None
+
+    if mp3_path is None:
+        bgm_dir = _repo_root() / "assets" / "bgm"
+        if bgm_dir.exists():
+            cands = sorted(bgm_dir.glob("*.mp3"))
+            if cands:
+                mp3_path = cands[0]
+
+    n_target = int((total_dur + 1.0) * SR)
+    if mp3_path is not None and mp3_path.exists():
         try:
-            loc = work_dir / f"v_bgm_{mood}.mp3"
-            dl = vault.download_asset(f"bgm/{mood}.mp3", loc)
-            if dl and Path(dl).exists():
-                wav_p = work_dir / f"v_bgm_{mood}.wav"
-                subprocess.run([
-                    "ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
-                    "-stream_loop", "-1", "-i", str(dl), "-t", f"{total_dur + 0.5:.2f}",
-                    "-ar", str(SR), "-ac", "1", "-c:a", "pcm_s16le", str(wav_p),
-                ], check=True)
-                with wave.open(str(wav_p), "rb") as wf:
-                    arr = np.frombuffer(wf.readframes(wf.getnframes()), dtype=np.int16).astype(np.float32) / 32768.0
-                pk = float(np.max(np.abs(arr))) if len(arr) else 1.0
-                return arr / max(pk, 1e-4) * 0.80
-        except Exception:
-            pass
-    return None
+            wav_p = work_dir / f"bgm_pocket_{mp3_path.stem}.wav"
+            fade_out_t = max(1.0, total_dur - 1.6)
+            af = (
+                "highpass=f=45,"
+                "equalizer=f=2400:t=q:w=1.0:g=-3.8,"
+                "equalizer=f=110:t=q:w=1.2:g=1.8,"
+                "loudnorm=I=-16.0:TP=-1.5:LRA=7.0,"
+                f"afade=t=in:st=0:d=1.0,afade=t=out:st={fade_out_t:.2f}:d=1.6"
+            )
+            subprocess.run([
+                "ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
+                "-stream_loop", "-1", "-i", str(mp3_path), "-t", f"{total_dur + 0.5:.2f}",
+                "-af", af, "-ar", str(SR), "-ac", "1", "-c:a", "pcm_s16le", str(wav_p),
+            ], check=True)
+            with wave.open(str(wav_p), "rb") as wf:
+                arr = np.frombuffer(wf.readframes(wf.getnframes()), dtype=np.int16).astype(np.float32) / 32768.0
+            return np.pad(arr, (0, max(0, n_target - len(arr))))[:n_target]
+        except Exception as exc:
+            print(f"[BGM WARN] Failed to decode {mp3_path}: {exc}")
+
+    # Ultimate safety fallback (only if assets/bgm/ was completely deleted)
+    t = np.linspace(0, n_target / SR, n_target, dtype=np.float32)
+    pad = (0.35 * np.sin(2 * np.pi * 146.83 * t) + 0.20 * np.sin(2 * np.pi * 220.0 * t)) * 0.28
+    return pad.astype(np.float32)
 
 
-def _synth_soulful_parable_bgm(total_dur: float) -> np.ndarray:
-    """Warm soulful felt-piano + breathy bansuri/flute emotional Indian storytelling underscore."""
-    n = int((total_dur + 1.0) * SR)
-    out = np.zeros(n, dtype=np.float32)
-    # Emotional Indian-inspired minor pentatonic / Dm - Bb - F - C progression
-    chords = [
-        [146.83, 293.66, 349.23, 440.00, 523.25],  # Dm7
-        [116.54, 233.08, 293.66, 349.23, 440.00],  # Bbmaj7
-        [174.61, 261.63, 349.23, 440.00, 523.25],  # Fmaj7
-        [130.81, 261.63, 329.63, 392.00, 440.00],  # C6
-    ]
-    flute_melody = [587.33, 523.25, 440.00, 392.00, 440.00, 523.25, 440.00, 349.23]
-    bar_s = 3.6
-    t_cur = 0.0
-    bi = 0
-    while t_cur < total_dur:
-        ch = chords[bi % len(chords)]
-        i0 = int(t_cur * SR)
-        pad_n = min(n - i0, int(bar_s * SR))
-        if pad_n > 0:
-            tp = np.linspace(0, pad_n / SR, pad_n, dtype=np.float32)
-            env = np.minimum(1.0, tp / 0.55) * np.minimum(1.0, (pad_n / SR - tp) / 0.70)
-            out[i0:i0 + pad_n] += (0.48 * np.sin(2 * np.pi * ch[0] * tp) + 0.24 * np.sin(2 * np.pi * ch[2] * tp)) * env * 0.16
-        for k, freq in enumerate(ch[1:]):
-            ni = int((t_cur + k * 0.90) * SR)
-            nl = min(n - ni, int(2.4 * SR))
-            if nl > 0:
-                tn = np.linspace(0, nl / SR, nl, dtype=np.float32)
-                tone = (0.70 * np.sin(2 * np.pi * freq * tn) + 0.20 * np.sin(2 * np.pi * freq * 2 * tn) * np.exp(-tn * 4.5)) * np.minimum(1.0, tn / 0.03) * np.exp(-tn * 1.9) * 0.18
-                out[ni:ni + nl] += tone
-        # Gentle singing flute/bansuri phrase every 2nd bar
-        if bi % 2 == 1:
-            ff = flute_melody[(bi // 2) % len(flute_melody)]
-            fi0 = int((t_cur + 0.4) * SR)
-            fl = min(n - fi0, int(2.6 * SR))
-            if fl > 0:
-                tf = np.linspace(0, fl / SR, fl, dtype=np.float32)
-                vib = 1.0 + 0.008 * np.sin(2 * np.pi * 5.2 * tf)
-                f_env = np.minimum(1.0, tf / 0.35) * np.minimum(1.0, (fl / SR - tf) / 0.55)
-                out[fi0:fi0 + fl] += np.sin(2 * np.pi * ff * vib * tf) * f_env * 0.10
-        t_cur += bar_s
-        bi += 1
-
-    fi = min(n, int(1.2 * SR))
-    fo = min(n, int(1.8 * SR))
-    out[:fi] *= np.linspace(0, 1, fi, dtype=np.float32)
-    out[n - fo:] *= np.linspace(1, 0, fo, dtype=np.float32)
-    pk = float(np.max(np.abs(out))) if len(out) else 1.0
-    if pk > 1e-4:
-        out = out / pk * 0.78
-    return np.clip(out, -0.90, 0.90).astype(np.float32)
+def _synth_subtle_whoosh(dur_s: float = 0.42) -> np.ndarray:
+    """Crisp subtle cinematic whoosh transition for twist beats."""
+    n = int(dur_s * SR)
+    rng = np.random.default_rng(194)
+    noise = rng.normal(0.0, 1.0, n).astype(np.float32)
+    # Smooth low-pass sweep via moving average
+    k = 18
+    smooth = np.convolve(noise, np.ones(k, dtype=np.float32) / k, mode="same")
+    t = np.linspace(0.0, 1.0, n, dtype=np.float32)
+    env = np.sin(np.pi * t) ** 1.6
+    sub = 0.25 * np.sin(2 * np.pi * (85.0 + 55.0 * t) * (t * dur_s)) * env
+    return np.clip((smooth * env * 0.24 + sub * 0.22), -0.35, 0.35).astype(np.float32)
 
 
 # ============================================================================
-# 2. 1:1 SQUARE STORYBOOK FRAME, FEATHERED VIGNETTE, TITLE & SUBTITLES
+# 2. CINEMATIC WARM STORYBOOK GRADE, VIGNETTE, TITLE & SUBTITLES
 # ============================================================================
+def _apply_storybook_grade(im: Image.Image) -> Image.Image:
+    """
+    Transforms any real photograph into a cohesive, emotional 1:1 Storybook Film Frame:
+      - Deepens blacks & boosts midtone S-curve contrast
+      - Applies warm golden highlights + rich twilight shadows (eliminates cheap stock-photo glare)
+      - Subtle organic 35mm texture.
+    """
+    arr = np.asarray(im.convert("RGB"), dtype=np.float32) / 255.0
+    # Gentle S-curve contrast for cinematic depth
+    arr = np.clip((arr - 0.5) * 1.16 + 0.48, 0.0, 1.0)
+    # Warm golden-amber tint in highlights, slight cool-charcoal depth in shadows
+    r = np.clip(arr[:, :, 0] * 1.06 + 0.015, 0.0, 1.0)
+    g = np.clip(arr[:, :, 1] * 1.00 + 0.005, 0.0, 1.0)
+    b = np.clip(arr[:, :, 2] * 0.90, 0.0, 1.0)
+    # Subtle desaturation (12%) for editorial film mood
+    lum = 0.299 * r + 0.587 * g + 0.114 * b
+    out = np.stack([
+        r * 0.88 + lum * 0.12,
+        g * 0.88 + lum * 0.12,
+        b * 0.88 + lum * 0.12,
+    ], axis=-1)
+    return Image.fromarray(np.clip(out * 255.0, 0, 255).astype(np.uint8), mode="RGB")
+
+
 def _make_square_vignette(size: int = SQ) -> np.ndarray:
     """Soft feathered black vignette around all 4 edges of the 1:1 square artwork."""
     yy, xx = np.mgrid[0:size, 0:size].astype(np.float32)
     nx = np.abs(xx - size * 0.5) / (size * 0.5)
     ny = np.abs(yy - size * 0.5) / (size * 0.5)
     edge = np.maximum(nx, ny)
-    # Smooth fade to pure black at outer 10% border + gentle radial corner darkening
-    border_fade = np.clip((1.0 - edge) / 0.11, 0.0, 1.0) ** 0.75
+    border_fade = np.clip((1.0 - edge) / 0.12, 0.0, 1.0) ** 0.78
     r2 = (nx * nx + ny * ny) * 0.5
-    rad_fade = np.clip(1.0 - 0.30 * np.maximum(0.0, r2 - 0.35), 0.55, 1.0)
-    mask = (border_fade * rad_fade)[:, :, None].astype(np.float32)
-    return mask
+    rad_fade = np.clip(1.0 - 0.34 * np.maximum(0.0, r2 - 0.32), 0.52, 1.0)
+    return (border_fade * rad_fade)[:, :, None].astype(np.float32)
 
 
 def _crop_zoom_square(img: Image.Image, scale: float, px: float = 0.0, py: float = 0.0) -> Image.Image:
@@ -243,7 +252,6 @@ def _crop_zoom_square(img: Image.Image, scale: float, px: float = 0.0, py: float
 
 
 def _draw_top_title_bar(d: ImageDraw.ImageDraw, title: str, highlight_word: str, accent_rgb: Tuple[int, int, int]):
-    """Exact @avi_thinks_09 / @unkahi_truth_ crisp top title with 1 Red or Gold highlight word."""
     clean = _strip_emoji(title)
     if not clean:
         return
@@ -251,7 +259,6 @@ def _draw_top_title_bar(d: ImageDraw.ImageDraw, title: str, highlight_word: str,
     words = clean.split()
     hl = _strip_emoji(highlight_word).lower()
 
-    # Wrap cleanly into 1 or 2 lines inside top black bar
     lines: List[List[str]] = []
     cur: List[str] = []
     for w in words:
@@ -281,7 +288,6 @@ def _draw_top_title_bar(d: ImageDraw.ImageDraw, title: str, highlight_word: str,
 
 
 def _draw_bottom_subtitle(d: ImageDraw.ImageDraw, chunks: List[Tuple[float, float, str]], t: float, accent_rgb: Tuple[int, int, int]):
-    """Clean, minimal 1-line subtitle directly below the 1:1 square artwork (exact @sochozaratv / @unkahi_truth_ style)."""
     active = ""
     for c0, c1, txt in chunks:
         if c0 - 0.04 <= t <= c1 + 0.06:
@@ -296,7 +302,8 @@ def _draw_bottom_subtitle(d: ImageDraw.ImageDraw, chunks: List[Tuple[float, floa
         if d.textlength(f"{cur} {w}", font=font) <= W - 160:
             cur = f"{cur} {w}"
         else:
-            lines.append(cur); cur = w
+            lines.append(cur)
+            cur = w
     lines.append(cur)
     lines = lines[:2]
     y0 = 1545
@@ -321,80 +328,7 @@ def _build_chunks(text: str, t0: float, t1: float) -> List[Tuple[float, float, s
 
 
 # ============================================================================
-# 3. LIVE 1:1 STORYBOOK IMAGE GENERATOR WITH LOCKED ART BIBLE + HF VAULT
-# ============================================================================
-def _get_or_gen_storybook_square(
-    beat_idx: int,
-    scene_prompt: str,
-    char_bible: str,
-    art_style: str,
-    topic_slug: str,
-    config: Dict[str, Any],
-    vault: Any,
-    work_dir: Path,
-    providers_used: List[str],
-    preloaded_images: Optional[List[Image.Image]] = None,
-) -> Image.Image:
-    if preloaded_images and beat_idx < len(preloaded_images):
-        return preloaded_images[beat_idx]
-
-    cache_key = f"sb18_{topic_slug}_{beat_idx:02d}"
-    local_p = work_dir / f"{cache_key}.jpg"
-    vault_remote = f"storybook_v19_3/{cache_key}.jpg"
-
-    if os.environ.get("AIRA_OFFLINE_SMOKE", "").strip() != "1":
-        if _vault_is_enabled(vault):
-            try:
-                dl = vault.download_asset(vault_remote, local_p)
-                if dl and Path(dl).exists() and Path(dl).stat().st_size > 15_000:
-                    providers_used.append("hf_vault_cache")
-                    return ImageOps.fit(Image.open(dl).convert("RGB"), (SQ, SQ), method=Image.Resampling.LANCZOS)
-            except Exception:
-                pass
-
-        try:
-            from video_producer import generate_image_with_fallback
-            fallback_order = list((config.get("global") or {}).get("image_fallback_order") or ["cloudflare", "huggingface", "pollinations"])
-            lead_style = art_style or "Warm hand-drawn 2D Indian storybook illustration, clean ink lineart, soft watercolor shading, warm golden shadows"
-            full_prompt = (
-                f"{lead_style}, square 1:1 composition. "
-                f"Scene: {scene_prompt.strip()}. "
-                f"Characters: {char_bible}. "
-                f"Strictly NO text, NO letters, NO speech bubbles, NO watermarks."
-            )
-            prov = generate_image_with_fallback(
-                prompt=full_prompt,
-                out_path=local_p,
-                fallback_order=fallback_order,
-                seed=1800 + beat_idx * 17,
-                art_style=art_style or "Warm 2D Indian storybook illustration",
-                aspect="1:1",
-            )
-            if local_p.exists() and local_p.stat().st_size > 15_000:
-                im = ImageOps.fit(Image.open(local_p).convert("RGB"), (SQ, SQ), method=Image.Resampling.LANCZOS)
-                im.save(local_p, "JPEG", quality=86, optimize=True)
-                if prov:
-                    providers_used.append(str(prov))
-                if _vault_is_enabled(vault):
-                    try:
-                        vault.upload_asset(local_p, vault_remote)
-                    except Exception:
-                        pass
-                return im
-        except Exception:
-            pass
-
-    # v18.2 Clean warm atmospheric storybook canvas fallback (NEVER pulls old Fox/CRT/B&W study_db!)
-    grad = np.zeros((SQ, SQ, 3), dtype=np.uint8)
-    y_lin = np.linspace(0.0, 1.0, SQ)[:, None]
-    grad[:, :, 0] = np.clip(48 + 34 * (1.0 - y_lin), 0, 255).astype(np.uint8)
-    grad[:, :, 1] = np.clip(32 + 24 * (1.0 - y_lin), 0, 255).astype(np.uint8)
-    grad[:, :, 2] = np.clip(22 + 16 * (1.0 - y_lin), 0, 255).astype(np.uint8)
-    return Image.fromarray(grad, mode="RGB")
-
-
-# ============================================================================
-# 4. MAIN ENTRY POINT (v18.0 1:1 STORYBOOK CINEMA ENGINE)
+# 3. MAIN ENTRY POINT (v19.4 PHOTO & REAL-BGM VAULT 1:1 CINEMA ENGINE)
 # ============================================================================
 def render_storybook_v18(
     brand: Dict[str, Any],
@@ -425,71 +359,145 @@ def render_storybook_v18(
     vault = None
     try:
         from studio_vault import StudioVault
-        vault = StudioVault()
+        v = StudioVault()
+        if _vault_is_enabled(v):
+            vault = v
     except Exception:
         vault = None
 
+    from media_vault_harvester import (
+        _load_vault_index,
+        _save_vault_index,
+        resolve_photo_for_beat,
+    )
+
+    brand_id = str(brand.get("id") or "brand_1_suspense")
     title_txt = str(plan.get("title") or "Zindagi Ka Asli Sach").strip()
     hl_word = str(plan.get("highlight_word") or "").strip()
     accent_rgb = _hex_to_rgb(brand.get("accent_hex") or "#EF4444", default=(239, 68, 68))
     bgm_mood = str(brand.get("bgm_mood") or "emotional_parable").strip().lower()
-    char_bible = str(plan.get("character_bible") or brand.get("character_bible") or "Warm relatable Indian characters in consistent clothing").strip()
-    art_style = str(brand.get("art_style") or "Warm 2D Indian illustrated storybook, clean ink outlines, soft watercolor shading, golden cinematic lighting").strip()
     topic_slug = hashlib.md5(title_txt.encode("utf-8")).hexdigest()[:8]
 
-    providers_used: List[str] = ["storybook_v18"]
+    vault_index = _load_vault_index(vault, work_dir)
+    used_keys: Set[str] = set()
+    providers_used: List[str] = ["photo_vault_v19_4"]
     timeline = []
     t_cur = 0.25
 
     for idx, (wp, beat) in enumerate(paired):
         m_wav = work_dir / f"sb_vo_{idx:02d}.wav"
-        samples, _ = _master_bold_voice(wp, m_wav)
+        emotion = str(beat.get("emotion") or ("hook_shock" if idx == 0 else "neutral"))
+        samples = _master_dynamic_voice(wp, m_wav, emotion=emotion)
         dur_s = len(samples) / float(SR)
-        pause = 0.18 if idx < total_b - 1 else 0.45
-
-        if idx % 2 == 1 and timeline:
-            sq_img = timeline[-1]["img"]
+        # Slightly longer breath after hook & twist so BGM swells emotionally
+        if idx == total_b - 1:
+            pause = 0.65
+        elif emotion in ("hook_shock", "twist"):
+            pause = 0.28
         else:
-            sp = str(beat.get("scene_prompt") or beat.get("visual_action") or beat.get("caption_line") or title_txt)
-            sq_img = _get_or_gen_storybook_square(
-                idx // 2, sp, char_bible, art_style, topic_slug, config, vault, work_dir, providers_used, preloaded_images
+            pause = 0.20
+
+        # Resolve 1 UNIQUE, graded 1:1 photo for EVERY SINGLE BEAT (12-16 unique cuts/reel!)
+        if preloaded_images and idx < len(preloaded_images):
+            sq_img = _apply_storybook_grade(preloaded_images[idx])
+        else:
+            vtags = beat.get("visual_tags") or []
+            pq = str(
+                beat.get("photo_query")
+                or (" ".join(str(x) for x in vtags[:4]) if isinstance(vtags, list) and vtags else "")
+                or beat.get("broll_keyword")
+                or beat.get("scene_prompt")
+                or title_txt
             )
+            raw_im = resolve_photo_for_beat(
+                beat_idx=idx,
+                photo_query=pq,
+                brand_id=brand_id,
+                vault=vault,
+                work_dir=work_dir,
+                vault_index=vault_index,
+                used_keys=used_keys,
+                providers_used=providers_used,
+            )
+            if raw_im is not None:
+                sq_img = _apply_storybook_grade(raw_im)
+            elif timeline:
+                # Re-crop previous real photo slightly zoomed rather than EVER showing an empty brown box!
+                sq_img = _crop_zoom_square(timeline[-1]["img"], scale=1.12, px=0.15)
+            else:
+                grad = np.zeros((SQ, SQ, 3), dtype=np.uint8)
+                grad[:, :, 0] = 32; grad[:, :, 1] = 24; grad[:, :, 2] = 20
+                sq_img = Image.fromarray(grad, mode="RGB")
+
         cap = str(beat.get("caption_line") or beat.get("tts_line") or beat.get("line") or "")
         timeline.append({
-            "idx": idx, "img": sq_img, "samples": samples,
-            "t0": t_cur, "t1": t_cur + dur_s, "end_t": t_cur + dur_s + pause,
+            "idx": idx,
+            "img": sq_img,
+            "samples": samples,
+            "emotion": emotion,
+            "t0": t_cur,
+            "t1": t_cur + dur_s,
+            "end_t": t_cur + dur_s + pause,
             "chunks": _build_chunks(cap, t_cur, t_cur + dur_s),
         })
         t_cur += dur_s + pause
 
-    total_dur = max(4.0, t_cur + 0.35)
+    # Persist any newly harvested photos back to HF Vault index!
+    if "photo_db_live" in providers_used:
+        _save_vault_index(vault, vault_index, work_dir)
+
+    total_dur = max(4.0, t_cur + 0.40)
     total_frames = int(math.ceil(total_dur * FPS))
 
-    # Mix bold storyteller voice + soulful BGM (-9 dB ducking)
+    # =========================================================================
+    # PRO VOICE-BGM MIXING (-12.0 LUFS MASTER, CLEAR VOICE + RICH AUDIBLE BGM)
+    # =========================================================================
     n_samples = int(total_dur * SR) + SR
     voice_bus = np.zeros(n_samples, dtype=np.float32)
+    sfx_bus = np.zeros(n_samples, dtype=np.float32)
+    whoosh = _synth_subtle_whoosh(0.40)
+
+    twist_idx = max(1, total_b // 2)
     for b in timeline:
         i0 = int(b["t0"] * SR)
         s = b["samples"]
         voice_bus[i0:i0 + min(len(s), n_samples - i0)] += s[:min(len(s), n_samples - i0)]
+        if b["idx"] == twist_idx or b.get("emotion") == "twist":
+            w0 = max(0, i0 - int(0.18 * SR))
+            wl = min(len(whoosh), n_samples - w0)
+            sfx_bus[w0:w0 + wl] += whoosh[:wl] * 0.45
 
-    bgm = _load_real_bgm_mp3(bgm_mood, total_dur, work_dir, vault)
-    if bgm is None:
-        bgm = _synth_soulful_parable_bgm(total_dur)
+    bgm = _prepare_pocket_eq_bgm(bgm_mood, topic_slug, total_dur, work_dir, vault)
     bgm = np.pad(bgm, (0, max(0, n_samples - len(bgm))))[:n_samples]
 
-    v_env = np.convolve(np.abs(voice_bus), np.ones(int(0.20 * SR), dtype=np.float32) / int(0.20 * SR), mode="same")
-    duck = np.where(v_env > 0.016, 0.72, 1.00).astype(np.float32)
-    bgm_vol = max(0.74, float((config.get("global") or {}).get("default_bgm_volume") or 0.32) * 2.45)
-    mix = np.nan_to_num(np.tanh((voice_bus * 1.24 + bgm * duck * bgm_vol) * 1.12) * 0.97, nan=0.0)
+    # Smooth 160ms breathing envelope: BGM rides clearly at ~-10 dB under voice (0.42),
+    # swells smoothly to ~-5 dB (0.76) during pauses & outro!
+    win = int(0.16 * SR)
+    v_env = np.convolve(np.abs(voice_bus), np.ones(win, dtype=np.float32) / win, mode="same")
+    # Smooth continuous ducking curve (zero harsh clicking/pumping)
+    speech_prob = np.clip((v_env - 0.008) / 0.032, 0.0, 1.0).astype(np.float32)
+    duck_gain = 0.76 - 0.34 * speech_prob  # 0.42 under voice, 0.76 in pauses!
 
-    mix_wav = work_dir / "storybook_v18_audio.wav"
-    with wave.open(str(mix_wav), "wb") as wf:
-        wf.setnchannels(1); wf.setsampwidth(2); wf.setframerate(SR)
-        wf.writeframes(np.clip(mix[:int(total_dur * SR)] * 32767.0, -32768, 32767).astype(np.int16).tobytes())
+    raw_mix = voice_bus * 1.08 + bgm * duck_gain + sfx_bus
+    raw_mix = np.nan_to_num(np.tanh(raw_mix * 1.02) * 0.96, nan=0.0)
+
+    raw_wav = work_dir / "storybook_v19_4_raw.wav"
+    mix_wav = work_dir / "storybook_v19_4_master.wav"
+    with wave.open(str(raw_wav), "wb") as wf:
+        wf.setnchannels(1)
+        wf.setsampwidth(2)
+        wf.setframerate(SR)
+        wf.writeframes(np.clip(raw_mix[:int(total_dur * SR)] * 32767.0, -32768, 32767).astype(np.int16).tobytes())
+
+    # Final Broadcast Loudness Master (-12.0 LUFS / -1.0 dBTP)
+    subprocess.run([
+        "ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
+        "-i", str(raw_wav),
+        "-af", "loudnorm=I=-12.0:TP=-1.0:LRA=6.5",
+        "-ar", str(SR), "-ac", "1", "-c:a", "pcm_s16le", str(mix_wav),
+    ], check=True)
 
     vig = _make_square_vignette(SQ)
-    # Pre-render static pure-black base with crisp top title bar!
     title_base = Image.new("RGB", (W, H), (0, 0, 0))
     _draw_top_title_bar(ImageDraw.Draw(title_base), title_txt, hl_word, accent_rgb)
 
@@ -516,22 +524,21 @@ def render_storybook_v18(
             tl = max(0.0, t - cur["t0"])
             prog = min(1.0, tl / max(0.3, cur["end_t"] - cur["t0"]))
 
-            # Gentle alternating slow zoom (1.00 -> 1.07)
+            # Smooth alternating Ken Burns motion (1.00 -> 1.08)
             if cur_i % 2 == 0:
-                sq = _crop_zoom_square(cur["img"], scale=1.00 + 0.07 * prog, px=-0.06 + 0.12 * prog)
+                sq = _crop_zoom_square(cur["img"], scale=1.00 + 0.08 * prog, px=-0.08 + 0.16 * prog)
             else:
-                sq = _crop_zoom_square(cur["img"], scale=1.07 - 0.06 * prog, px=0.06 - 0.12 * prog)
+                sq = _crop_zoom_square(cur["img"], scale=1.08 - 0.07 * prog, px=0.08 - 0.16 * prog)
 
-            # Smooth 0.25s crossfade from previous beat
+            # Smooth 0.25s crossfade between beats
             if cur_i > 0 and tl < 0.25:
                 prev_sq = _crop_zoom_square(timeline[cur_i - 1]["img"], scale=1.04)
                 sq = Image.blend(prev_sq, sq, tl / 0.25)
 
-            # Apply feathered black vignette + subtle vintage vertical hair-scratch
             arr = np.asarray(sq, dtype=np.float32) * vig
             if fi % 13 == 0:
                 sx = (fi * 173) % (SQ - 240) + 120
-                arr[:, sx:sx + 2, :] = np.clip(arr[:, sx:sx + 2, :] + 24.0, 0, 255)
+                arr[:, sx:sx + 2, :] = np.clip(arr[:, sx:sx + 2, :] + 20.0, 0, 255)
             sq_final = Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8), mode="RGB")
 
             frame = title_base.copy()
@@ -541,7 +548,7 @@ def render_storybook_v18(
     finally:
         ff.stdin.close()
         if ff.wait() != 0:
-            raise RuntimeError("Storybook v18 FFmpeg encode failed")
+            raise RuntimeError("Storybook v19.4 FFmpeg encode failed")
 
     uniq_p = list(dict.fromkeys(providers_used))
     return {
@@ -555,6 +562,6 @@ def render_storybook_v18(
         "providers": uniq_p,
         "providers_used": uniq_p,
         "render_engine": "storybook_v18",
-        "engine_version": "v19.3_unified_storybook",
+        "engine_version": "v19.4_photo_bgm_vault",
         "draft_only": False,
     }

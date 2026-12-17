@@ -1188,7 +1188,8 @@ Return ONLY valid JSON:
       "split_bottom": "Short 2-4 word label for bottom half (only if visual_mode=split_screen, e.g. 'NO-COST EMI TRAP')",
       "process_steps": ["STEP 1 SHORT LABEL", "STEP 2 SHORT LABEL", "STEP 3 SHORT LABEL"],
       "callout": "Optional 2-4 word stat or punch badge (e.g. '+18% HIDDEN GST', '37.7X IN 1 YEAR')",
-      "visual_tags": ["highway", "toll", "traffic"],
+      "photo_query": "3-5 concrete English visual words for real emotional photo search matching THIS exact beat (e.g. 'old worn leather shoes dark', 'tired father desk night lamp', 'rain drops window evening')",
+      "visual_tags": ["shoes", "rain", "evening"],
       "tts_line": "{tts_spec}",
       "caption_line": "{cap_spec}"
     }}

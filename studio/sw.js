@@ -1,4 +1,4 @@
-const CACHE = 'aira-studio-os-v19-3-0';
+const CACHE = 'aira-studio-os-v19-4-0';
 self.addEventListener('install', (e) => {
   self.skipWaiting();
 });
