@@ -1987,6 +1987,65 @@
         "likes": null,
         "comments": null
       }
+    },
+    {
+      "timestamp": "2026-12-17T18:03:11.830869+00:00",
+      "brand_id": "brand_3_thriller",
+      "blueprint_id": "original",
+      "title": "Middle Class Shaadi Ka Sach",
+      "hook": "Sirf ek coffee photo se, ek ghante mein Kabir ke ghar matam chha gaya!",
+      "caption": "Middle class ghar mein pasand ki shaadi aaj bhi itna bada mudda kyun hai? Dekho kaise ek silent decision ne sabka chehra dikha diya! #MiddleClassFamily #IndianParents #LogKyaKahenge #GharAurSamaaj",
+      "tags": [
+        "middle class family reality",
+        "sad reality of middle class family",
+        "indian parents",
+        "love marriage india",
+        "log kya kahenge"
+      ],
+      "topic": "How one photo triggers a domino chain of 'log kya kahenge' panic in an Indian middle-class family until silent parental love breaks society's hypocrisy.",
+      "summary": "Ek coffee photo ke baad Kabir ke middle-class ghar mein rishtedaron ka shor aur samaj ka dar chha jata hai. Par asli twist tab aata hai jab Papa taanon ko tod kar apno ki khushi chunte hain.",
+      "template": "unturned_suspense",
+      "recovery_mode": false,
+      "duration": 53.59,
+      "beats_count": 12,
+      "quality_score": 4,
+      "visual_score": 9.9,
+      "visual_fixes": 0,
+      "aira_verdict": "A rapid minute-to-night domino chain builds relatable middle-class tension before flipping expectations with a warm parental twist.",
+      "image_providers": [
+        "panchatantra_stock_v22"
+      ],
+      "tts_engine": "gemini_1call",
+      "publish": {
+        "vault": {
+          "status": "ok",
+          "asset_id": 897104953,
+          "blob_sha": "834944dcee66ef3765e9607f191c0d9b3601c878",
+          "filename": "brand_3_thriller_20261217_1759_Middle_Class_Shaadi_Ka_Sach.mp4",
+          "asset_api_url": "https://api.github.com/repos/arpitiv/reel-studio-agent/releases/assets/897104953",
+          "download_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/reels-vault/brand_3_thriller_20261217_1759_Middle_Class_Shaadi_Ka_Sach.mp4",
+          "size_bytes": 15476437
+        },
+        "drive": {
+          "status": "skipped",
+          "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy."
+        },
+        "instagram": {
+          "status": "ok",
+          "provider": "make_webhook",
+          "ig_user_id": "17841460487644024",
+          "response": "Accepted"
+        },
+        "youtube": {
+          "status": "ok",
+          "video_id": "dcuyFyRZYXU"
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
     }
   ]
 }
