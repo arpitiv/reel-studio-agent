@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17T21:24:35.353758+00:00",
+  "updated_at": "2026-12-18T21:21:06.112839+00:00",
   "youtube_api_active": false,
   "benchmark_videos": [],
   "youtube_trending_in": [],
@@ -16,32 +16,7 @@
     "facts"
   ],
   "reddit_high_interaction": [],
-  "google_news_in": [
-    {
-      "source": "GoogleNews-IN",
-      "title": "Modi’s mega trade deals could turn India into a $2 trillion export powerhouse - CNBC"
-    },
-    {
-      "source": "GoogleNews-IN",
-      "title": "Bengal mine explosion HIGHLIGHTS: Officials say 18 more bodies recovered, death toll rises to 36 - The Hindu"
-    },
-    {
-      "source": "GoogleNews-IN",
-      "title": "Zelenskyy meets PM Modi in Brussels, says ‘ready for de-escalation and appropriate reciprocal steps’ - The Hindu"
-    },
-    {
-      "source": "GoogleNews-IN",
-      "title": "'HC Is Broadly Correct, But It's Better We Also Say Something': Supreme Court On Plea Against... - Live Law"
-    },
-    {
-      "source": "GoogleNews-IN",
-      "title": "What to Know as Howard Lutnick Testifies About Nvidia and Chip Controls - Gizmodo"
-    },
-    {
-      "source": "GoogleNews-IN",
-      "title": "Trump’s new H-1B wage rule explained: The road to a US job gets steep for Indian techies - The Times of India"
-    }
-  ],
+  "google_news_in": [],
   "recent_mistakes_summary": [],
   "brand_directives": {
     "brand_1_suspense": {
