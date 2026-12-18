@@ -2271,6 +2271,65 @@
         "likes": null,
         "comments": null
       }
+    },
+    {
+      "timestamp": "2026-12-18T00:30:37.613049+00:00",
+      "brand_id": "brand_2_whatif",
+      "blueprint_id": "original",
+      "title": "Apno Ka Control Trap",
+      "hook": "Socho agar tumhara sabhi kareebi insaan hi tumhe duniya se alag karne lage!",
+      "caption": "Dark psychology reality check: How people use subtle isolation to control your life. Watch till the end! #DarkPsychology #MentalHealth #MindGames #LifeLessons",
+      "tags": [
+        "dark psychology hindi",
+        "dark psychology hindi audiobook",
+        "dark psychology hindi video",
+        "dark psychology hindi movie",
+        "dark psychology hindi me",
+        "dark psychology podcast hindi"
+      ],
+      "topic": "How emotional manipulation and isolation traps work in everyday relationships.",
+      "summary": "This deep psychological breakdown exposes how close people subtly isolate you by making you doubt your own decisions, creating a silent emotional cage.",
+      "template": "mohalla_paradox",
+      "recovery_mode": false,
+      "duration": 41.15,
+      "beats_count": 8,
+      "quality_score": 5,
+      "visual_score": 9.9,
+      "visual_fixes": 0,
+      "aira_verdict": "Deep emotional pacing and relatable psychological beats guarantee high retention and endless comment debates.",
+      "image_providers": [
+        "panchatantra_stock_v22",
+        "gemini_photo_director_v22_1"
+      ],
+      "tts_engine": "gemini_1call",
+      "publish": {
+        "vault": {
+          "status": "ok",
+          "asset_id": 898566929,
+          "blob_sha": "1121e3188712014941381b36f7ca3dbc1fe93a45",
+          "filename": "brand_2_whatif_20261218_0028_Apno_Ka_Control_Trap.mp4",
+          "asset_api_url": "https://api.github.com/repos/arpitiv/reel-studio-agent/releases/assets/898566929",
+          "download_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/reels-vault/brand_2_whatif_20261218_0028_Apno_Ka_Control_Trap.mp4",
+          "size_bytes": 11910462
+        },
+        "drive": {
+          "status": "skipped",
+          "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy."
+        },
+        "instagram": {
+          "status": "skipped",
+          "reason": "Missing MAKE_IG_WEBHOOK_URL or BRAND_2_IG_USER_ID"
+        },
+        "youtube": {
+          "status": "ok",
+          "video_id": "ffBXuOW_Fr4"
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
     }
   ]
 }
