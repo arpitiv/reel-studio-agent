@@ -6,12 +6,12 @@ on:
       drive_file_id:
         description: 'Google Drive File ID of compressed Panchatantra zip pack'
         required: false
-        default: '1d6oqtbke9DQaEjCDkFtbye8O4V4t6LHb'
+        default: '1lqYm6LeGlLQOBqu6bUAYFC1QtF6dl6e0,14-UyS_ZuYjx7cgTLJNE2ddr1BpOIiEhp,1bDPjGd1mhwoa-ssdtWRSxzW-IRVvLKPl,1jX_uqIJgz8ouKdJWDtQzXhyCnT0zDXHF,1ipJIJk3qadH90U-TXZOoHsgKlIvw4Xi0,1RxTOPG3pTTi7BSnkSmkLpZMikIDpMyXE'
 
 jobs:
   import-panchatantra-pack:
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 55
     steps:
       - uses: actions/checkout@v4
 
@@ -36,5 +36,5 @@ jobs:
           DRIVE_CLIENT_SECRET: ${{ secrets.DRIVE_CLIENT_SECRET }}
           DRIVE_REFRESH_TOKEN: ${{ secrets.DRIVE_REFRESH_TOKEN }}
         run: |
-          FILE_ID="${{ github.event.inputs.drive_file_id || '1d6oqtbke9DQaEjCDkFtbye8O4V4t6LHb' }}"
+          FILE_ID="${{ github.event.inputs.drive_file_id || '1lqYm6LeGlLQOBqu6bUAYFC1QtF6dl6e0,14-UyS_ZuYjx7cgTLJNE2ddr1BpOIiEhp,1bDPjGd1mhwoa-ssdtWRSxzW-IRVvLKPl,1jX_uqIJgz8ouKdJWDtQzXhyCnT0zDXHF,1ipJIJk3qadH90U-TXZOoHsgKlIvw4Xi0,1RxTOPG3pTTi7BSnkSmkLpZMikIDpMyXE' }}"
           python3 agents/panchatantra_vault.py --drive-file-id "$FILE_ID"

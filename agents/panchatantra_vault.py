@@ -150,8 +150,8 @@ def _download_pack_zip(drive_file_id: str, dest_zip: Path, vault: Any) -> bool:
       2. Google Drive API via `DRIVE_REFRESH_TOKEN` (if scope allows)
       3. Direct Google Drive `usercontent.google.com` download (works when file is shared as Viewer)
     """
-    # Tier 1: Private HF inbox
-    if vault is not None:
+    # Tier 1: Private HF inbox (ONLY when default/empty drive_file_id; custom Drive IDs download directly from Drive!)
+    if vault is not None and (not drive_file_id or drive_file_id == DEFAULT_DRIVE_PACK_ID):
         try:
             dl = vault.download_asset("panchatantra_db/inbox/panchatantra_441_small.zip", dest_zip)
             if dl and Path(dl).exists() and zipfile.is_zipfile(dl):
@@ -721,4 +721,9 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--drive-file-id", type=str, default=DEFAULT_DRIVE_PACK_ID)
     args = ap.parse_args()
-    import_and_tag_pack(drive_file_id=args.drive_file_id)
+    file_ids = [x.strip() for x in str(args.drive_file_id or "").split(",") if x.strip()]
+    if not file_ids:
+        file_ids = [DEFAULT_DRIVE_PACK_ID]
+    for idx_i, fid in enumerate(file_ids, 1):
+        print(f"\n=== [PANCHATANTRA MULTI-IMPORT {idx_i}/{len(file_ids)}] drive_file_id={fid} ===")
+        import_and_tag_pack(drive_file_id=fid)
