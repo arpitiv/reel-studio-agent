@@ -1,5 +1,5 @@
 {
-  "last_check": "2026-12-18T04:12:59.979144+00:00",
+  "last_check": "2026-12-18T15:05:06.063959+00:00",
   "overall_status": "HEALTHY",
   "auto_retried_date": "2026-12-15",
   "auto_retried_brands": [],
@@ -7,42 +7,42 @@
   "brand_status": {
     "brand_1_suspense": {
       "status": "HEALTHY",
-      "last_run_hours_ago": 4.2,
+      "last_run_hours_ago": 15.1,
       "last_title": "Sabko Khush Rakhne Wala Akela Kyun?",
       "recovery_mode": false,
       "publish_errors": []
     },
     "brand_2_whatif": {
       "status": "HEALTHY",
-      "last_run_hours_ago": 3.7,
+      "last_run_hours_ago": 14.6,
       "last_title": "Apno Ka Control Trap",
       "recovery_mode": false,
       "publish_errors": []
     },
     "brand_3_thriller": {
       "status": "HEALTHY",
-      "last_run_hours_ago": 2.6,
+      "last_run_hours_ago": 13.5,
       "last_title": "Middle Class Maa Ki Sachi Thakan",
       "recovery_mode": false,
       "publish_errors": []
     },
     "brand_4_paisa": {
       "status": "HEALTHY",
-      "last_run_hours_ago": 2.4,
+      "last_run_hours_ago": 13.3,
       "last_title": "Udhar Diya Toh Paisa Aur Rishta Dono Gaye",
       "recovery_mode": false,
       "publish_errors": []
     },
     "brand_5_cinedecode": {
       "status": "HEALTHY",
-      "last_run_hours_ago": 1.9,
+      "last_run_hours_ago": 12.8,
       "last_title": "Nazar Ka Asli Scientific Naam",
       "recovery_mode": false,
       "publish_errors": []
     },
     "brand_6_world_en": {
       "status": "HEALTHY",
-      "last_run_hours_ago": 1.4,
+      "last_run_hours_ago": 12.2,
       "last_title": "Why Nobody Is Watching You",
       "recovery_mode": false,
       "publish_errors": []
