@@ -2448,6 +2448,65 @@
         "likes": null,
         "comments": null
       }
+    },
+    {
+      "timestamp": "2026-12-18T02:17:09.123731+00:00",
+      "brand_id": "brand_5_cinedecode",
+      "blueprint_id": "original",
+      "title": "Nazar Ka Asli Scientific Naam",
+      "hook": "Tumhare plans kyun fail hote hain, jaise kal ki baat ho.",
+      "caption": "Why do your plans fail the moment you tell everyone? It’s not magic, it’s neuroscience. Learn the trick to actually finish what you start. #StudentMindset #Nazar #Productivity #SochBadlo",
+      "tags": [
+        "nazar psychology",
+        "student motivation",
+        "dopamine trap",
+        "self growth",
+        "hindiscience"
+      ],
+      "topic": "How sharing plans triggers dopamine and lowers actual execution effort, mislabeled as Nazar.",
+      "summary": "Stop blaming bad luck for failed plans. Your brain releases dopamine when you talk about success, making you feel done before you even start.",
+      "template": "zack_rapid",
+      "recovery_mode": false,
+      "duration": 11.22,
+      "beats_count": 3,
+      "quality_score": 3,
+      "visual_score": 9.9,
+      "visual_fixes": 0,
+      "aira_verdict": "This wins retention by validly reframing a cultural belief into a concrete, actionable neuroscience mechanism, empowering the viewer.",
+      "image_providers": [
+        "panchatantra_stock_v22"
+      ],
+      "tts_engine": "gemini_1call",
+      "publish": {
+        "vault": {
+          "status": "ok",
+          "asset_id": 898924627,
+          "blob_sha": "d4130f6aeceb8305988cb88d76a4e8119193db5a",
+          "filename": "brand_5_cinedecode_20261218_0215_Nazar_Ka_Asli_Scientific_Naam.mp4",
+          "asset_api_url": "https://api.github.com/repos/arpitiv/reel-studio-agent/releases/assets/898924627",
+          "download_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/reels-vault/brand_5_cinedecode_20261218_0215_Nazar_Ka_Asli_Scientific_Naam.mp4",
+          "size_bytes": 3007553
+        },
+        "drive": {
+          "status": "skipped",
+          "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy."
+        },
+        "instagram": {
+          "status": "ok",
+          "provider": "make_webhook",
+          "ig_user_id": "17841475136584035",
+          "response": "Accepted"
+        },
+        "youtube": {
+          "status": "ok",
+          "video_id": "afdLGe0Ntos"
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
     }
   ]
 }
