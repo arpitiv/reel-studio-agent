@@ -2330,6 +2330,65 @@
         "likes": null,
         "comments": null
       }
+    },
+    {
+      "timestamp": "2026-12-18T01:34:08.252718+00:00",
+      "brand_id": "brand_3_thriller",
+      "blueprint_id": "original",
+      "title": "Middle Class Maa Ki Sachi Thakan",
+      "hook": "Raat ke barah baj chuke hain, aur ghar ka har shakhs chain ki neend so raha hai.",
+      "caption": "Maa ki thakan ko koi nahi dekhta kyunki sab yeh maankar chalte hain ki woh kabhi thakti nahi hain. Yeh kahaani hai har us ghar ki jahan pyaar toh bahut hai par shukriya kehna koi nahi jaanta.\n\n#middleclassfamily #motherlove #emotionalstory #familyreality",
+      "tags": [
+        "middle class family reality",
+        "mother sacrifice",
+        "emotional story",
+        "family reality",
+        "silent warrior"
+      ],
+      "topic": "The invisible emotional and physical exhaustion of middle-class mothers that goes unnoticed by the family.",
+      "summary": "An emotional deep dive into the silent sacrifices and unacknowledged tiredness of middle-class mothers who put everyone else before themselves.",
+      "template": "unturned_suspense",
+      "recovery_mode": false,
+      "duration": 46.44,
+      "beats_count": 8,
+      "quality_score": 4,
+      "visual_score": 9.9,
+      "visual_fixes": 0,
+      "aira_verdict": "Deep emotional resonance paired with stark middle-class realism guarantees high retention and comment section debates.",
+      "image_providers": [
+        "panchatantra_stock_v22"
+      ],
+      "tts_engine": "gemini_1call",
+      "publish": {
+        "vault": {
+          "status": "ok",
+          "asset_id": 898783794,
+          "blob_sha": "74bfc41ac98f8a329688c892487c2c31dc245cfe",
+          "filename": "brand_3_thriller_20261218_0131_Middle_Class_Maa_Ki_Sachi_Thakan.mp4",
+          "asset_api_url": "https://api.github.com/repos/arpitiv/reel-studio-agent/releases/assets/898783794",
+          "download_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/reels-vault/brand_3_thriller_20261218_0131_Middle_Class_Maa_Ki_Sachi_Thakan.mp4",
+          "size_bytes": 13016057
+        },
+        "drive": {
+          "status": "skipped",
+          "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy."
+        },
+        "instagram": {
+          "status": "ok",
+          "provider": "make_webhook",
+          "ig_user_id": "17841460487644024",
+          "response": "Accepted"
+        },
+        "youtube": {
+          "status": "ok",
+          "video_id": "1ONhv4T_fxg"
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
     }
   ]
 }
