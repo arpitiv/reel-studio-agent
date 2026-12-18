@@ -2507,6 +2507,66 @@
         "likes": null,
         "comments": null
       }
+    },
+    {
+      "timestamp": "2026-12-18T02:51:04.753801+00:00",
+      "brand_id": "brand_6_world_en",
+      "blueprint_id": "original",
+      "title": "Why Nobody Is Watching You",
+      "hook": "Have you ever walked into a room and felt like every single eye was judging you?",
+      "caption": "Most people spend their entire lives worrying about what others think, forgetting one simple truth. Stoic mindset breakdown for overthinkers. #stoicmindset #psychology #overthinking #confidence",
+      "tags": [
+        "stoic mindset",
+        "psychology",
+        "overthinking",
+        "confidence",
+        "mental health"
+      ],
+      "topic": "The Spotlight Effect: Why Nobody Is Judging You As Much As You Think",
+      "summary": "An exploration of the spotlight effect and how to overcome social anxiety through stoic self-awareness.",
+      "template": "zack_rapid",
+      "recovery_mode": false,
+      "duration": 50.66,
+      "beats_count": 8,
+      "quality_score": 4,
+      "visual_score": 9.9,
+      "visual_fixes": 0,
+      "aira_verdict": "Relatable psychological insight paired with calm pacing delivers high retention and comment engagement.",
+      "image_providers": [
+        "panchatantra_stock_v22",
+        "gemini_photo_director_v22_1"
+      ],
+      "tts_engine": "gemini_1call",
+      "publish": {
+        "vault": {
+          "status": "ok",
+          "asset_id": 899032159,
+          "blob_sha": "89462717151a3275762d4d29ac9f558fa043f84b",
+          "filename": "brand_6_world_en_20261218_0247_Why_Nobody_Is_Watching_You.mp4",
+          "asset_api_url": "https://api.github.com/repos/arpitiv/reel-studio-agent/releases/assets/899032159",
+          "download_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/reels-vault/brand_6_world_en_20261218_0247_Why_Nobody_Is_Watching_You.mp4",
+          "size_bytes": 14625729
+        },
+        "drive": {
+          "status": "skipped",
+          "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy."
+        },
+        "instagram": {
+          "status": "ok",
+          "provider": "make_webhook",
+          "ig_user_id": "17841438646086027",
+          "response": "Accepted"
+        },
+        "youtube": {
+          "status": "ok",
+          "video_id": "pEQruBZ3j-k"
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
     }
   ]
 }
