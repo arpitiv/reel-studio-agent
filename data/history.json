@@ -2389,6 +2389,65 @@
         "likes": null,
         "comments": null
       }
+    },
+    {
+      "timestamp": "2026-12-18T01:49:56.397742+00:00",
+      "brand_id": "brand_4_paisa",
+      "blueprint_id": "original",
+      "title": "Udhar Diya Toh Paisa Aur Rishta Dono Gaye",
+      "hook": "Jab koi dost ya rishtedaar paise maange, toh samajh lo rishta khatre mein hai!",
+      "caption": "Paisa aur dosti dono bachane hain toh ye rule jaan lo! #MoneyMindset #MiddleClass #FinanceTips #Relationships",
+      "tags": [
+        "middle class money mistakes",
+        "middle class financial mistakes",
+        "money psychology",
+        "loan trap",
+        "personal finance india"
+      ],
+      "topic": "The psychological trap of lending money to friends and relatives without clear boundaries.",
+      "summary": "An insightful look into why lending money to close circles ruins personal bonds and financial peace.",
+      "template": "mohalla_paradox",
+      "recovery_mode": false,
+      "duration": 46.64,
+      "beats_count": 7,
+      "quality_score": 5,
+      "visual_score": 9.9,
+      "visual_fixes": 0,
+      "aira_verdict": "Relatable emotional storytelling combined with a sharp psychological truth guarantees high watch time and shares.",
+      "image_providers": [
+        "panchatantra_stock_v22"
+      ],
+      "tts_engine": "gemini_1call",
+      "publish": {
+        "vault": {
+          "status": "ok",
+          "asset_id": 898840274,
+          "blob_sha": "bf4fc6d3c6b4ffd4260f359f2e8d16374ccb1be4",
+          "filename": "brand_4_paisa_20261218_0147_Udhar_Diya_Toh_Paisa_Aur_Rishta_Dono.mp4",
+          "asset_api_url": "https://api.github.com/repos/arpitiv/reel-studio-agent/releases/assets/898840274",
+          "download_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/reels-vault/brand_4_paisa_20261218_0147_Udhar_Diya_Toh_Paisa_Aur_Rishta_Dono.mp4",
+          "size_bytes": 12192597
+        },
+        "drive": {
+          "status": "skipped",
+          "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy."
+        },
+        "instagram": {
+          "status": "ok",
+          "provider": "make_webhook",
+          "ig_user_id": "17841427547834387",
+          "response": "Accepted"
+        },
+        "youtube": {
+          "status": "ok",
+          "video_id": "_BqSSWrbCvo"
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
     }
   ]
 }
