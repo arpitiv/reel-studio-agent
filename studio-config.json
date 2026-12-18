@@ -65,8 +65,8 @@
       "motion_style": "psychology_editorial",
       "language": "hinglish",
       "target_region": "IN",
-      "template": "",
-      "content_mode": "",
+      "template": "psychology_mental_model",
+      "content_mode": "standalone_explainer",
       "narrator_mode": "single",
       "ai_label": false,
       "art_style": "Classic Indian Panchatantra hand-drawn 2D storybook illustration, thick black ink outlines, warm ochre terracotta watercolor, expressive Indian characters, zero anime",
@@ -96,7 +96,7 @@
         "drive": true,
         "instagram": true,
         "facebook": false,
-        "youtube": false
+        "youtube": true
       },
       "publish_slot_ist": "05:00 IST",
       "short_name": "ASLI SACH",
@@ -120,9 +120,7 @@
       "character_bible": "Relatable everyday Indian characters in warm natural clothing, expressive faces, consistent 2D hand-drawn storybook ink and watercolor aesthetic",
       "cast_style": "animal",
       "target_duration_sec": "55-75",
-      "visual_engine": "storybook_v18",
-      "book_theme": "",
-      "_synced_theme_sig": "||Hard Life Truths, Ego, Karma & Real Human Relationships told in crisp 1:1 Indian storybook style (@sochozaratv & @thoughtsover.life vibe)."
+      "visual_engine": "storybook_v18"
     },
     {
       "id": "brand_2_whatif",
@@ -186,8 +184,7 @@
       "cast_style": "animal",
       "target_duration_sec": "55-75",
       "visual_engine": "storybook_v18",
-      "character_bible": "Sharp observant young Indian narrator and friends in modern casual hoodies/shirts, expressive eyes, moody warm-amber vs deep-indigo 2D graphic-novel style",
-      "_synced_theme_sig": "||Real-Life Human Psychology, Fake Friends Detection, Manipulation Defense & Sharp Social Intelligence in everyday conversational Hinglish."
+      "character_bible": "Sharp observant young Indian narrator and friends in modern casual hoodies/shirts, expressive eyes, moody warm-amber vs deep-indigo 2D graphic-novel style"
     },
     {
       "id": "brand_3_thriller",

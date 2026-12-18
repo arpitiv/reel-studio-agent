@@ -127,13 +127,19 @@ def _master_dynamic_voice(in_wav: Path, out_wav: Path, emotion: str = "neutral")
     return samples
 
 
-def _prepare_pocket_eq_bgm(mood: str, topic_slug: str, total_dur: float, work_dir: Path, vault: Any = None) -> np.ndarray:
+def _prepare_pocket_eq_bgm(mood: str, topic_slug: str, total_dur: float, work_dir: Path, vault: Any = None, brand_id: str = "") -> np.ndarray:
     mp3_path: Optional[Path] = None
-    try:
-        from ai_storybook_vault import resolve_strong_bgm_mp3
-        mp3_path = resolve_strong_bgm_mp3(mood)
-    except Exception:
-        mp3_path = None
+    if brand_id:
+        brand_bgm = _repo_root() / "assets" / "bgm" / f"bgm_{brand_id}.mp3"
+        if brand_bgm.exists():
+            mp3_path = brand_bgm
+            print(f"[v22.8 BGM] Using signature channel track: {brand_bgm.name}")
+    if mp3_path is None:
+        try:
+            from ai_storybook_vault import resolve_strong_bgm_mp3
+            mp3_path = resolve_strong_bgm_mp3(mood)
+        except Exception:
+            mp3_path = None
 
     if mp3_path is None:
         bgm_dir = _repo_root() / "assets" / "bgm"
@@ -503,7 +509,7 @@ def render_storybook_v18(
             wl = min(len(whoosh), n_samples - w0)
             sfx_bus[w0:w0 + wl] += whoosh[:wl] * 0.45
 
-    bgm = _prepare_pocket_eq_bgm(bgm_mood, topic_slug, total_dur, work_dir, vault)
+    bgm = _prepare_pocket_eq_bgm(bgm_mood, topic_slug, total_dur, work_dir, vault, brand_id=str(brand.get("id") or ""))
     bgm = np.pad(bgm, (0, max(0, n_samples - len(bgm))))[:n_samples]
 
     win = int(0.16 * SR)
