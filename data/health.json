@@ -1,55 +1,51 @@
 {
-  "last_check": "2026-12-17T15:08:45.461221+00:00",
-  "overall_status": "ALERT",
+  "last_check": "2026-12-18T04:12:59.979144+00:00",
+  "overall_status": "HEALTHY",
   "auto_retried_date": "2026-12-15",
   "auto_retried_brands": [],
-  "alerts": [
-    "[The Quiet Mind] Publish error on: youtube"
-  ],
+  "alerts": [],
   "brand_status": {
     "brand_1_suspense": {
       "status": "HEALTHY",
-      "last_run_hours_ago": 2.2,
-      "last_title": "Pinjre Ka Tota: Kadwa Sach",
+      "last_run_hours_ago": 4.2,
+      "last_title": "Sabko Khush Rakhne Wala Akela Kyun?",
       "recovery_mode": false,
       "publish_errors": []
     },
     "brand_2_whatif": {
       "status": "HEALTHY",
-      "last_run_hours_ago": 5.8,
-      "last_title": "Bina Bole Samane Wale Ko Kaise Harayein",
+      "last_run_hours_ago": 3.7,
+      "last_title": "Apno Ka Control Trap",
       "recovery_mode": false,
       "publish_errors": []
     },
     "brand_3_thriller": {
       "status": "HEALTHY",
-      "last_run_hours_ago": 11.4,
-      "last_title": "Middle Class Papa Ka Joota Secret",
+      "last_run_hours_ago": 2.6,
+      "last_title": "Middle Class Maa Ki Sachi Thakan",
       "recovery_mode": false,
       "publish_errors": []
     },
     "brand_4_paisa": {
       "status": "HEALTHY",
-      "last_run_hours_ago": 10.9,
-      "last_title": "Middle Class Show Off Loan Trap",
+      "last_run_hours_ago": 2.4,
+      "last_title": "Udhar Diya Toh Paisa Aur Rishta Dono Gaye",
       "recovery_mode": false,
       "publish_errors": []
     },
     "brand_5_cinedecode": {
       "status": "HEALTHY",
-      "last_run_hours_ago": 1.4,
-      "last_title": "Comfort Zone Ka Slow Poison",
+      "last_run_hours_ago": 1.9,
+      "last_title": "Nazar Ka Asli Scientific Naam",
       "recovery_mode": false,
       "publish_errors": []
     },
     "brand_6_world_en": {
-      "status": "PARTIAL_ERROR",
-      "last_run_hours_ago": 22.5,
-      "last_title": "Why Airplane Windows Have Tiny Holes",
+      "status": "HEALTHY",
+      "last_run_hours_ago": 1.4,
+      "last_title": "Why Nobody Is Watching You",
       "recovery_mode": false,
-      "publish_errors": [
-        "youtube"
-      ]
+      "publish_errors": []
     }
   },
   "alert_channels": {
