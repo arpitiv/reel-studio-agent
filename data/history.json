@@ -2860,6 +2860,66 @@
         "likes": null,
         "comments": null
       }
+    },
+    {
+      "timestamp": "2026-12-19T02:44:27.516847+00:00",
+      "brand_id": "brand_6_world_en",
+      "blueprint_id": "original",
+      "title": "10-Second Stoic Mindset Anger Trick",
+      "hook": "Most people believe screaming into a pillow or venting rage calms you down.",
+      "caption": "Venting rage does not heal you—it trains your brain to stay angry. Use Marcus Aurelius's 10-second Stoic Impression Audit to protect your peace. #stoicmindset #marcusaurelius #darkpsychology #emotionalcontrol",
+      "tags": [
+        "stoic mindset shorts",
+        "stoic mindset",
+        "stoic mindset quotes",
+        "dark psychology defense",
+        "marcus aurelius anger"
+      ],
+      "topic": "Marcus Aurelius's 2,000-year-old Stoic Impression Audit kills anger in 10 seconds by separating raw facts from reactive ego judgment.",
+      "summary": "Most people think venting rage cools them down, but neuroscience proves it only wires stronger anger loops during a 90-second chemical hijack. Marcus Aurelius's 10-second Stoic method strips every insult down to neutral physical facts so manipulators lose all control over you.",
+      "template": "zack_rapid",
+      "recovery_mode": false,
+      "duration": 68.86,
+      "beats_count": 12,
+      "quality_score": 4,
+      "visual_score": 9.9,
+      "visual_fixes": 0,
+      "aira_verdict": "Dismantling the venting myth with the 90-second chemical window sets up Marcus Aurelius's Stoic Impression Audit as an actionable dark psychology defense.",
+      "image_providers": [
+        "panchatantra_stock_v22",
+        "gemini_photo_director_v22_1"
+      ],
+      "tts_engine": "gemini_1call",
+      "publish": {
+        "vault": {
+          "status": "ok",
+          "asset_id": 904107939,
+          "blob_sha": "90a39a813fb58c5da373f1dbafa23c90b62093d4",
+          "filename": "brand_6_world_en_20261219_0240_10-Second_Stoic_Mindset_Anger_Trick.mp4",
+          "asset_api_url": "https://api.github.com/repos/arpitiv/reel-studio-agent/releases/assets/904107939",
+          "download_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/reels-vault/brand_6_world_en_20261219_0240_10-Second_Stoic_Mindset_Anger_Trick.mp4",
+          "size_bytes": 17883948
+        },
+        "drive": {
+          "status": "skipped",
+          "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy."
+        },
+        "instagram": {
+          "status": "ok",
+          "provider": "make_webhook",
+          "ig_user_id": "17841438646086027",
+          "response": "Accepted"
+        },
+        "youtube": {
+          "status": "ok",
+          "video_id": "GWFXP2XdnN8"
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
     }
   ]
 }
