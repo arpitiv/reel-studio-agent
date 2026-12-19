@@ -120,7 +120,8 @@
       "character_bible": "Relatable everyday Indian characters in warm natural clothing, expressive faces, consistent 2D hand-drawn storybook ink and watercolor aesthetic",
       "cast_style": "animal",
       "target_duration_sec": "55-75",
-      "visual_engine": "storybook_v18"
+      "visual_engine": "storybook_v18",
+      "_synced_theme_sig": "||Hard Life Truths, Ego, Karma & Real Human Relationships told in crisp 1:1 Indian storybook style (@sochozaratv & @thoughtsover.life vibe)."
     },
     {
       "id": "brand_2_whatif",
@@ -184,7 +185,8 @@
       "cast_style": "animal",
       "target_duration_sec": "55-75",
       "visual_engine": "storybook_v18",
-      "character_bible": "Sharp observant young Indian narrator and friends in modern casual hoodies/shirts, expressive eyes, moody warm-amber vs deep-indigo 2D graphic-novel style"
+      "character_bible": "Sharp observant young Indian narrator and friends in modern casual hoodies/shirts, expressive eyes, moody warm-amber vs deep-indigo 2D graphic-novel style",
+      "_synced_theme_sig": "||Real-Life Human Psychology, Fake Friends Detection, Manipulation Defense & Sharp Social Intelligence in everyday conversational Hinglish."
     },
     {
       "id": "brand_3_thriller",
@@ -249,7 +251,8 @@
       "cast_style": "animal",
       "target_duration_sec": "55-75",
       "visual_engine": "storybook_v18",
-      "character_bible": "Authentic middle-class Indian family (father in simple shirt, mother in cotton saree, young son/daughter) in warm nostalgic 2D storybook ink illustration"
+      "character_bible": "Authentic middle-class Indian family (father in simple shirt, mother in cotton saree, young son/daughter) in warm nostalgic 2D storybook ink illustration",
+      "_synced_theme_sig": "||Relatable Indian Middle-Class Family, Parents' Silent Love, Privacy & 'Log Kya Kahenge' Reality (@sochozaratv & @unkahi_truth_ style)."
     },
     {
       "id": "brand_4_paisa",
@@ -313,7 +316,8 @@
       "cast_style": "animal",
       "target_duration_sec": "55-75",
       "visual_engine": "storybook_v18",
-      "character_bible": "Relatable young salaried Indian professional in crisp casual office shirt, modern urban apartment/cafe scenes, clean teal-and-gold 2D editorial illustration"
+      "character_bible": "Relatable young salaried Indian professional in crisp casual office shirt, modern urban apartment/cafe scenes, clean teal-and-gold 2D editorial illustration",
+      "_synced_theme_sig": "||Indian Middle-Class Money Psychology, EMI & Show-Off Traps, Salary Reality & Smart Financial Mindset in raw relatable Hinglish."
     },
     {
       "id": "brand_5_cinedecode",
@@ -376,7 +380,8 @@
       "cast_style": "human",
       "target_duration_sec": "55-75",
       "visual_engine": "storybook_v18",
-      "character_bible": "Relatable Indian college/hostel student in casual t-shirt or hoodie at a late-night study desk or rooftop, warm atmospheric 2D storybook illustration"
+      "character_bible": "Relatable Indian college/hostel student in casual t-shirt or hoodie at a late-night study desk or rooftop, warm atmospheric 2D storybook illustration",
+      "_synced_theme_sig": "||Student Mindset, Comfort Zone, Phone/Dopamine Trap, Hostel Life, Nazar Psychology & Real Self-Growth for Indian youth."
     },
     {
       "id": "brand_6_world_en",
@@ -439,7 +444,8 @@
       "cast_style": "human",
       "target_duration_sec": "55-75",
       "visual_engine": "storybook_v18",
-      "character_bible": "Calm, observant modern person in minimalist dark coat or sweater in quiet urban rain, library, or evening cafe scenes, soulful 2D ink-and-wash storybook art"
+      "character_bible": "Calm, observant modern person in minimalist dark coat or sweater in quiet urban rain, library, or evening cafe scenes, soulful 2D ink-and-wash storybook art",
+      "_synced_theme_sig": "||Global Human Psychology, Stoic Wisdom, Quiet Confidence, Overthinking & Social Intelligence in crisp, calm, high-retention English."
     }
   ]
 }

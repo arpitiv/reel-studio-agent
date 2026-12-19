@@ -1,5 +1,5 @@
 {
-  "last_check": "2026-12-18T15:05:06.063959+00:00",
+  "last_check": "2026-12-19T14:55:31.534830+00:00",
   "overall_status": "HEALTHY",
   "auto_retried_date": "2026-12-15",
   "auto_retried_brands": [],
@@ -7,43 +7,43 @@
   "brand_status": {
     "brand_1_suspense": {
       "status": "HEALTHY",
-      "last_run_hours_ago": 15.1,
-      "last_title": "Sabko Khush Rakhne Wala Akela Kyun?",
+      "last_run_hours_ago": 14.7,
+      "last_title": "Zindagi Ka Kadwa Sach: Sasta Rishta",
       "recovery_mode": false,
       "publish_errors": []
     },
     "brand_2_whatif": {
       "status": "HEALTHY",
-      "last_run_hours_ago": 14.6,
-      "last_title": "Apno Ka Control Trap",
+      "last_run_hours_ago": 14.3,
+      "last_title": "Dark Psychology Hindi: Gaslighting Test",
       "recovery_mode": false,
       "publish_errors": []
     },
     "brand_3_thriller": {
       "status": "HEALTHY",
-      "last_run_hours_ago": 13.5,
-      "last_title": "Middle Class Maa Ki Sachi Thakan",
+      "last_run_hours_ago": 13.3,
+      "last_title": "Middle Class Reality: Ek Yellow Parchi",
       "recovery_mode": false,
       "publish_errors": []
     },
     "brand_4_paisa": {
       "status": "HEALTHY",
-      "last_run_hours_ago": 13.3,
-      "last_title": "Udhar Diya Toh Paisa Aur Rishta Dono Gaye",
+      "last_run_hours_ago": 13.1,
+      "last_title": "10 Tarikh Ko Bank Balance Zero",
       "recovery_mode": false,
       "publish_errors": []
     },
     "brand_5_cinedecode": {
       "status": "HEALTHY",
-      "last_run_hours_ago": 12.8,
-      "last_title": "Nazar Ka Asli Scientific Naam",
+      "last_run_hours_ago": 12.6,
+      "last_title": "Phone Ka Dopamine Trap Aur Focus Ki Barbadi",
       "recovery_mode": false,
       "publish_errors": []
     },
     "brand_6_world_en": {
       "status": "HEALTHY",
       "last_run_hours_ago": 12.2,
-      "last_title": "Why Nobody Is Watching You",
+      "last_title": "10-Second Stoic Mindset Anger Trick",
       "recovery_mode": false,
       "publish_errors": []
     }

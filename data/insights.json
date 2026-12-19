@@ -1,28 +1,11 @@
 {
-  "last_daily_pulse": "2026-12-17T21:24:34.539503+00:00",
+  "last_daily_pulse": "2026-12-18T21:21:05.227705+00:00",
   "last_weekly_analysis": null,
-  "trending_seeds": [
-    {
-      "source": "GoogleNews-IN",
-      "title": "Modi’s mega trade deals could turn India into a $2 trillion export powerhouse - CNBC"
-    },
-    {
-      "source": "GoogleNews-IN",
-      "title": "Bengal mine explosion HIGHLIGHTS: Officials say 18 more bodies recovered, death toll rises to 36 - The Hindu"
-    },
-    {
-      "source": "GoogleNews-IN",
-      "title": "Zelenskyy meets PM Modi in Brussels, says ‘ready for de-escalation and appropriate reciprocal steps’ - The Hindu"
-    },
-    {
-      "source": "GoogleNews-IN",
-      "title": "'HC Is Broadly Correct, But It's Better We Also Say Something': Supreme Court On Plea Against... - Live Law"
-    }
-  ],
+  "trending_seeds": [],
   "brand_insights": {
     "brand_1_suspense": {
       "recovery_mode": false,
-      "reels_count": 10,
+      "reels_count": 11,
       "total_views": 0,
       "ig_views": 0,
       "fb_views": 0,
@@ -34,7 +17,7 @@
     },
     "brand_2_whatif": {
       "recovery_mode": false,
-      "reels_count": 9,
+      "reels_count": 10,
       "total_views": 0,
       "ig_views": 0,
       "fb_views": 0,
@@ -46,7 +29,7 @@
     },
     "brand_3_thriller": {
       "recovery_mode": false,
-      "reels_count": 6,
+      "reels_count": 7,
       "total_views": 0,
       "ig_views": 0,
       "fb_views": 0,
@@ -58,7 +41,7 @@
     },
     "brand_4_paisa": {
       "recovery_mode": false,
-      "reels_count": 6,
+      "reels_count": 7,
       "total_views": 0,
       "ig_views": 0,
       "fb_views": 0,
@@ -70,7 +53,7 @@
     },
     "brand_5_cinedecode": {
       "recovery_mode": false,
-      "reels_count": 4,
+      "reels_count": 5,
       "total_views": 0,
       "ig_views": 0,
       "fb_views": 0,
@@ -82,7 +65,7 @@
     },
     "brand_6_world_en": {
       "recovery_mode": false,
-      "reels_count": 5,
+      "reels_count": 6,
       "total_views": 0,
       "ig_views": 0,
       "fb_views": 0,
@@ -94,7 +77,7 @@
     }
   },
   "network_summary": {
-    "total_reels_rendered": 40,
+    "total_reels_rendered": 46,
     "total_views": 0,
     "total_likes": 0,
     "total_comments": 0,

@@ -2567,6 +2567,359 @@
         "likes": null,
         "comments": null
       }
+    },
+    {
+      "timestamp": "2026-12-19T00:13:28.244671+00:00",
+      "brand_id": "brand_1_suspense",
+      "blueprint_id": "original",
+      "title": "Zindagi Ka Kadwa Sach: Sasta Rishta",
+      "hook": "Raat ke gyarah baje Rohit ne do hazar maange aur maine bina soche haan bol di.",
+      "caption": "Zindagi ka kadwa sach yahi hai: jab tum har kisi ke liye hamesha free rehte ho, toh log tumhari keemat bhool jaate hain. Apni self-respect aur waqt ki boundary banana seekho. #zindagikakadwasach #selfrespect #lifelessons #hindistories",
+      "tags": [
+        "zindagi ka kadwa sach",
+        "self respect hindi",
+        "fake friends reality",
+        "psychology facts hindi",
+        "asli sach stories"
+      ],
+      "topic": "Being overly available and saying yes to every favor trains people to disrespect your time and lower your self-worth.",
+      "summary": "Kabir sacrifices his time, money, and exam prep to prove his loyalty to his college friend Rohit. When Kabir faces a real crisis, he learns the harsh truth that being endlessly available only makes people value you less.",
+      "template": "psychology_mental_model",
+      "recovery_mode": false,
+      "duration": 57.27,
+      "beats_count": 12,
+      "quality_score": 8,
+      "visual_score": 9.9,
+      "visual_fixes": 0,
+      "aira_verdict": "Opens with a concrete late-night rupee stake, escalates through relatable college betrayal, and delivers a sharp 3-step self-worth breakdown with high comment debate potential.",
+      "image_providers": [
+        "panchatantra_stock_v22"
+      ],
+      "tts_engine": "gemini_1call",
+      "publish": {
+        "vault": {
+          "status": "ok",
+          "asset_id": 903658034,
+          "blob_sha": "97b6a312a1d64585f19c434597891d1089c562d2",
+          "filename": "brand_1_suspense_20261219_0008_Zindagi_Ka_Kadwa_Sach_Sasta_Rishta.mp4",
+          "asset_api_url": "https://api.github.com/repos/arpitiv/reel-studio-agent/releases/assets/903658034",
+          "download_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/reels-vault/brand_1_suspense_20261219_0008_Zindagi_Ka_Kadwa_Sach_Sasta_Rishta.mp4",
+          "size_bytes": 15651107
+        },
+        "drive": {
+          "status": "skipped",
+          "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy."
+        },
+        "instagram": {
+          "status": "ok",
+          "provider": "make_webhook",
+          "ig_user_id": "17841435994968607",
+          "response": "Accepted"
+        },
+        "youtube": {
+          "status": "ok",
+          "video_id": "eHrIA7liVWo"
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
+    },
+    {
+      "timestamp": "2026-12-19T00:37:43.063249+00:00",
+      "brand_id": "brand_2_whatif",
+      "blueprint_id": "original",
+      "title": "Dark Psychology Hindi: Gaslighting Test",
+      "hook": "Maine kab aisa bola? Jab koi yeh bolke tumhe apni yaad pe shak karaaye!",
+      "caption": "Kya koi tumhe baar-baar bolta hai ki tumhe har baat galat yaad rehti hai? Yeh dark psychology ka gaslighting trap ho sakta hai! Comment mein batao — ABHI HAI ya NAHI? #DarkPsychologyHindi #Gaslighting #PsychologyFacts #DimagKiChaal",
+      "tags": [
+        "dark psychology hindi",
+        "gaslighting kaise pakde",
+        "manipulation signs hindi",
+        "psychology facts hindi",
+        "fake friends test"
+      ],
+      "topic": "How to catch gaslighting when someone makes you doubt your own memory",
+      "summary": "Gaslighters make you doubt your own memory by calling you over-sensitive and flipping the blame when confronted. By calmly documenting dates and showing proof without shouting, their manipulation mask falls off instantly.",
+      "template": "mohalla_paradox",
+      "recovery_mode": false,
+      "duration": 58.58,
+      "beats_count": 12,
+      "quality_score": 5,
+      "visual_score": 9.9,
+      "visual_fixes": 0,
+      "aira_verdict": "Opens directly inside a relatable memory-doubt argument, counters the viewer's self-blame objection, and lands a crisp 2-step proof test with a high-retention debate CTA.",
+      "image_providers": [
+        "panchatantra_stock_v22"
+      ],
+      "tts_engine": "gemini_1call",
+      "publish": {
+        "vault": {
+          "status": "ok",
+          "asset_id": 903732500,
+          "blob_sha": "d634e82b4d75aebc218fb9bdf98faf03d8147877",
+          "filename": "brand_2_whatif_20261219_0034_Dark_Psychology_Hindi_Gaslighting_Te.mp4",
+          "asset_api_url": "https://api.github.com/repos/arpitiv/reel-studio-agent/releases/assets/903732500",
+          "download_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/reels-vault/brand_2_whatif_20261219_0034_Dark_Psychology_Hindi_Gaslighting_Te.mp4",
+          "size_bytes": 15755363
+        },
+        "drive": {
+          "status": "skipped",
+          "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy."
+        },
+        "instagram": {
+          "status": "skipped",
+          "reason": "Missing MAKE_IG_WEBHOOK_URL or BRAND_2_IG_USER_ID"
+        },
+        "youtube": {
+          "status": "ok",
+          "video_id": "exofkM_0hKU"
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
+    },
+    {
+      "timestamp": "2026-12-19T01:36:01.096851+00:00",
+      "brand_id": "brand_3_thriller",
+      "blueprint_id": "original",
+      "title": "Middle Class Reality: Ek Yellow Parchi",
+      "hook": "Bade bhai ki jeans se nikli peeli parchi ne ghar ka poora sach khol diya!",
+      "caption": "Ek peeli parchi ne middle class bade bete ki sabse badi kurbani samne la di. Tumhare ghar mein chupchaap sab kaun sambhalta hai? Comment mein zaroor batana.\n\n#MiddleClassFamilyReality #BadaBeta #IndianFamily #GharAurSamaaj",
+      "tags": [
+        "middle class family reality",
+        "sad reality of middle class family",
+        "bada beta reality",
+        "indian middle class family",
+        "emotional hindi story"
+      ],
+      "topic": "The unspoken burden of being the eldest child in a middle-class Indian family unpacked backward from a forgotten yellow receipt.",
+      "summary": "When Ananya finds a crumpled yellow 2:15 AM receipt in her elder brother Aarav's old jeans, everyone suspects a secret party. Zooming into the hospital emblem reveals Aarav quietly spent his entire Diwali bonus saving their father without waking anyone at home.",
+      "template": "unturned_suspense",
+      "recovery_mode": false,
+      "duration": 56.51,
+      "beats_count": 12,
+      "quality_score": 8,
+      "visual_score": 9.9,
+      "visual_fixes": 0,
+      "aira_verdict": "Forensically unpacking a 2:15 AM yellow receipt hooks curiosity immediately and lands a raw, relatable middle-class emotional payoff.",
+      "image_providers": [
+        "panchatantra_stock_v22"
+      ],
+      "tts_engine": "gemini_1call",
+      "publish": {
+        "vault": {
+          "status": "ok",
+          "asset_id": 903918100,
+          "blob_sha": "845fad1feb6e3d43304de6365f2887f241499214",
+          "filename": "brand_3_thriller_20261219_0132_Middle_Class_Reality_Ek_Yellow_Parch.mp4",
+          "asset_api_url": "https://api.github.com/repos/arpitiv/reel-studio-agent/releases/assets/903918100",
+          "download_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/reels-vault/brand_3_thriller_20261219_0132_Middle_Class_Reality_Ek_Yellow_Parch.mp4",
+          "size_bytes": 15234981
+        },
+        "drive": {
+          "status": "skipped",
+          "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy."
+        },
+        "instagram": {
+          "status": "ok",
+          "provider": "make_webhook",
+          "ig_user_id": "17841460487644024",
+          "response": "Accepted"
+        },
+        "youtube": {
+          "status": "ok",
+          "video_id": "c7XCd72AkCc"
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
+    },
+    {
+      "timestamp": "2026-12-19T01:52:25.472505+00:00",
+      "brand_id": "brand_4_paisa",
+      "blueprint_id": "original",
+      "title": "10 Tarikh Ko Bank Balance Zero",
+      "hook": "10 tarikh ki subah, aur 50,000 salary wala bank account phir se ZERO!",
+      "caption": "Har mahine 10 tarikh aate hi account zero kyon ho jata hai? Asli math aur middle class money mistakes ka sach dekho! #MiddleClassMoney #SalaryTrap #PersonalFinanceIndia #PaisaAurDimag",
+      "tags": [
+        "middle class money mistakes",
+        "salary management india",
+        "emi trap india",
+        "upi spending habits",
+        "personal finance hinglish"
+      ],
+      "topic": "Middle-class salary disappears by the 10th due to 40,000 in pre-committed auto-debits and 1,000 daily frictionless UPI leaks.",
+      "summary": "A 50,000 monthly salary hits zero by the 10th because 40,000 disappears into rent, EMIs, and credit cards by day five, while 1,000 daily UPI taps drain the rest. Reversing the sequence with an automatic 20 percent split and a capped UPI account breaks the trap.",
+      "template": "mohalla_paradox",
+      "recovery_mode": false,
+      "duration": 61.14,
+      "beats_count": 12,
+      "quality_score": 8,
+      "visual_score": 9.9,
+      "visual_fixes": 0,
+      "aira_verdict": "Opens on a tense 10th-of-the-month zero-balance crisis with airtight 40k plus 10k math, flips blame from inflation to past lifestyle debt on Beat 6, and uses varied POV, object, and wide shots throughout.",
+      "image_providers": [
+        "panchatantra_stock_v22"
+      ],
+      "tts_engine": "gemini_1call",
+      "publish": {
+        "vault": {
+          "status": "ok",
+          "asset_id": 903965283,
+          "blob_sha": "199c0f21d96e297c9ebdf2abd82b9d35428a29de",
+          "filename": "brand_4_paisa_20261219_0149_10_Tarikh_Ko_Bank_Balance_Zero.mp4",
+          "asset_api_url": "https://api.github.com/repos/arpitiv/reel-studio-agent/releases/assets/903965283",
+          "download_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/reels-vault/brand_4_paisa_20261219_0149_10_Tarikh_Ko_Bank_Balance_Zero.mp4",
+          "size_bytes": 16476338
+        },
+        "drive": {
+          "status": "skipped",
+          "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy."
+        },
+        "instagram": {
+          "status": "ok",
+          "provider": "make_webhook",
+          "ig_user_id": "17841427547834387",
+          "response": "Accepted"
+        },
+        "youtube": {
+          "status": "ok",
+          "video_id": "CGQ3T3eEHM4"
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
+    },
+    {
+      "timestamp": "2026-12-19T02:22:30.118584+00:00",
+      "brand_id": "brand_5_cinedecode",
+      "blueprint_id": "original",
+      "title": "Phone Ka Dopamine Trap Aur Focus Ki Barbadi",
+      "hook": "Raat ke do baj chuke hain aur haath se phone chhootne ka naam nahi le raha!",
+      "caption": "Find out how the dopamine trap in your phone is silently destroying your ability to focus on real goals. #DopamineDetox #Focus #StudentLife #Mindset",
+      "tags": [
+        "dopamine",
+        "phone addiction",
+        "focus",
+        "student mindset",
+        "hostel life"
+      ],
+      "topic": "How reels and continuous phone scrolling destroy natural human focus and attention span.",
+      "summary": "An eye-opening breakdown of how social media reels and endless notifications destroy our concentration and trap our minds.",
+      "template": "zack_rapid",
+      "recovery_mode": false,
+      "duration": 46.12,
+      "beats_count": 8,
+      "quality_score": 4,
+      "visual_score": 9.9,
+      "visual_fixes": 0,
+      "aira_verdict": "Deeply relatable psychological breakdown that hits every student and youth right in their daily habit loop.",
+      "image_providers": [
+        "panchatantra_stock_v22"
+      ],
+      "tts_engine": "gemini_1call",
+      "publish": {
+        "vault": {
+          "status": "ok",
+          "asset_id": 904046451,
+          "blob_sha": "319ff572feccc2dbb30b014645604eaeeee33a32",
+          "filename": "brand_5_cinedecode_20261219_0219_Phone_Ka_Dopamine_Trap_Aur_Focus_Ki.mp4",
+          "asset_api_url": "https://api.github.com/repos/arpitiv/reel-studio-agent/releases/assets/904046451",
+          "download_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/reels-vault/brand_5_cinedecode_20261219_0219_Phone_Ka_Dopamine_Trap_Aur_Focus_Ki.mp4",
+          "size_bytes": 11562181
+        },
+        "drive": {
+          "status": "skipped",
+          "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy."
+        },
+        "instagram": {
+          "status": "ok",
+          "provider": "make_webhook",
+          "ig_user_id": "17841475136584035",
+          "response": "Accepted"
+        },
+        "youtube": {
+          "status": "ok",
+          "video_id": "rvCIoCKUves"
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
+    },
+    {
+      "timestamp": "2026-12-19T02:44:27.516847+00:00",
+      "brand_id": "brand_6_world_en",
+      "blueprint_id": "original",
+      "title": "10-Second Stoic Mindset Anger Trick",
+      "hook": "Most people believe screaming into a pillow or venting rage calms you down.",
+      "caption": "Venting rage does not heal you—it trains your brain to stay angry. Use Marcus Aurelius's 10-second Stoic Impression Audit to protect your peace. #stoicmindset #marcusaurelius #darkpsychology #emotionalcontrol",
+      "tags": [
+        "stoic mindset shorts",
+        "stoic mindset",
+        "stoic mindset quotes",
+        "dark psychology defense",
+        "marcus aurelius anger"
+      ],
+      "topic": "Marcus Aurelius's 2,000-year-old Stoic Impression Audit kills anger in 10 seconds by separating raw facts from reactive ego judgment.",
+      "summary": "Most people think venting rage cools them down, but neuroscience proves it only wires stronger anger loops during a 90-second chemical hijack. Marcus Aurelius's 10-second Stoic method strips every insult down to neutral physical facts so manipulators lose all control over you.",
+      "template": "zack_rapid",
+      "recovery_mode": false,
+      "duration": 68.86,
+      "beats_count": 12,
+      "quality_score": 4,
+      "visual_score": 9.9,
+      "visual_fixes": 0,
+      "aira_verdict": "Dismantling the venting myth with the 90-second chemical window sets up Marcus Aurelius's Stoic Impression Audit as an actionable dark psychology defense.",
+      "image_providers": [
+        "panchatantra_stock_v22",
+        "gemini_photo_director_v22_1"
+      ],
+      "tts_engine": "gemini_1call",
+      "publish": {
+        "vault": {
+          "status": "ok",
+          "asset_id": 904107939,
+          "blob_sha": "90a39a813fb58c5da373f1dbafa23c90b62093d4",
+          "filename": "brand_6_world_en_20261219_0240_10-Second_Stoic_Mindset_Anger_Trick.mp4",
+          "asset_api_url": "https://api.github.com/repos/arpitiv/reel-studio-agent/releases/assets/904107939",
+          "download_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/reels-vault/brand_6_world_en_20261219_0240_10-Second_Stoic_Mindset_Anger_Trick.mp4",
+          "size_bytes": 17883948
+        },
+        "drive": {
+          "status": "skipped",
+          "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy."
+        },
+        "instagram": {
+          "status": "ok",
+          "provider": "make_webhook",
+          "ig_user_id": "17841438646086027",
+          "response": "Accepted"
+        },
+        "youtube": {
+          "status": "ok",
+          "video_id": "GWFXP2XdnN8"
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
     }
   ]
 }
