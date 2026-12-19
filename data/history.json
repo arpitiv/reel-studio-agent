@@ -2801,6 +2801,65 @@
         "likes": null,
         "comments": null
       }
+    },
+    {
+      "timestamp": "2026-12-19T02:22:30.118584+00:00",
+      "brand_id": "brand_5_cinedecode",
+      "blueprint_id": "original",
+      "title": "Phone Ka Dopamine Trap Aur Focus Ki Barbadi",
+      "hook": "Raat ke do baj chuke hain aur haath se phone chhootne ka naam nahi le raha!",
+      "caption": "Find out how the dopamine trap in your phone is silently destroying your ability to focus on real goals. #DopamineDetox #Focus #StudentLife #Mindset",
+      "tags": [
+        "dopamine",
+        "phone addiction",
+        "focus",
+        "student mindset",
+        "hostel life"
+      ],
+      "topic": "How reels and continuous phone scrolling destroy natural human focus and attention span.",
+      "summary": "An eye-opening breakdown of how social media reels and endless notifications destroy our concentration and trap our minds.",
+      "template": "zack_rapid",
+      "recovery_mode": false,
+      "duration": 46.12,
+      "beats_count": 8,
+      "quality_score": 4,
+      "visual_score": 9.9,
+      "visual_fixes": 0,
+      "aira_verdict": "Deeply relatable psychological breakdown that hits every student and youth right in their daily habit loop.",
+      "image_providers": [
+        "panchatantra_stock_v22"
+      ],
+      "tts_engine": "gemini_1call",
+      "publish": {
+        "vault": {
+          "status": "ok",
+          "asset_id": 904046451,
+          "blob_sha": "319ff572feccc2dbb30b014645604eaeeee33a32",
+          "filename": "brand_5_cinedecode_20261219_0219_Phone_Ka_Dopamine_Trap_Aur_Focus_Ki.mp4",
+          "asset_api_url": "https://api.github.com/repos/arpitiv/reel-studio-agent/releases/assets/904046451",
+          "download_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/reels-vault/brand_5_cinedecode_20261219_0219_Phone_Ka_Dopamine_Trap_Aur_Focus_Ki.mp4",
+          "size_bytes": 11562181
+        },
+        "drive": {
+          "status": "skipped",
+          "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy."
+        },
+        "instagram": {
+          "status": "ok",
+          "provider": "make_webhook",
+          "ig_user_id": "17841475136584035",
+          "response": "Accepted"
+        },
+        "youtube": {
+          "status": "ok",
+          "video_id": "rvCIoCKUves"
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
     }
   ]
 }
