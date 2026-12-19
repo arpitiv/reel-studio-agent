@@ -2567,6 +2567,65 @@
         "likes": null,
         "comments": null
       }
+    },
+    {
+      "timestamp": "2026-12-19T00:13:28.244671+00:00",
+      "brand_id": "brand_1_suspense",
+      "blueprint_id": "original",
+      "title": "Zindagi Ka Kadwa Sach: Sasta Rishta",
+      "hook": "Raat ke gyarah baje Rohit ne do hazar maange aur maine bina soche haan bol di.",
+      "caption": "Zindagi ka kadwa sach yahi hai: jab tum har kisi ke liye hamesha free rehte ho, toh log tumhari keemat bhool jaate hain. Apni self-respect aur waqt ki boundary banana seekho. #zindagikakadwasach #selfrespect #lifelessons #hindistories",
+      "tags": [
+        "zindagi ka kadwa sach",
+        "self respect hindi",
+        "fake friends reality",
+        "psychology facts hindi",
+        "asli sach stories"
+      ],
+      "topic": "Being overly available and saying yes to every favor trains people to disrespect your time and lower your self-worth.",
+      "summary": "Kabir sacrifices his time, money, and exam prep to prove his loyalty to his college friend Rohit. When Kabir faces a real crisis, he learns the harsh truth that being endlessly available only makes people value you less.",
+      "template": "psychology_mental_model",
+      "recovery_mode": false,
+      "duration": 57.27,
+      "beats_count": 12,
+      "quality_score": 8,
+      "visual_score": 9.9,
+      "visual_fixes": 0,
+      "aira_verdict": "Opens with a concrete late-night rupee stake, escalates through relatable college betrayal, and delivers a sharp 3-step self-worth breakdown with high comment debate potential.",
+      "image_providers": [
+        "panchatantra_stock_v22"
+      ],
+      "tts_engine": "gemini_1call",
+      "publish": {
+        "vault": {
+          "status": "ok",
+          "asset_id": 903658034,
+          "blob_sha": "97b6a312a1d64585f19c434597891d1089c562d2",
+          "filename": "brand_1_suspense_20261219_0008_Zindagi_Ka_Kadwa_Sach_Sasta_Rishta.mp4",
+          "asset_api_url": "https://api.github.com/repos/arpitiv/reel-studio-agent/releases/assets/903658034",
+          "download_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/reels-vault/brand_1_suspense_20261219_0008_Zindagi_Ka_Kadwa_Sach_Sasta_Rishta.mp4",
+          "size_bytes": 15651107
+        },
+        "drive": {
+          "status": "skipped",
+          "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy."
+        },
+        "instagram": {
+          "status": "ok",
+          "provider": "make_webhook",
+          "ig_user_id": "17841435994968607",
+          "response": "Accepted"
+        },
+        "youtube": {
+          "status": "ok",
+          "video_id": "eHrIA7liVWo"
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
     }
   ]
 }
