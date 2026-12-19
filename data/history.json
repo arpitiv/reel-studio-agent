@@ -2742,6 +2742,65 @@
         "likes": null,
         "comments": null
       }
+    },
+    {
+      "timestamp": "2026-12-19T01:52:25.472505+00:00",
+      "brand_id": "brand_4_paisa",
+      "blueprint_id": "original",
+      "title": "10 Tarikh Ko Bank Balance Zero",
+      "hook": "10 tarikh ki subah, aur 50,000 salary wala bank account phir se ZERO!",
+      "caption": "Har mahine 10 tarikh aate hi account zero kyon ho jata hai? Asli math aur middle class money mistakes ka sach dekho! #MiddleClassMoney #SalaryTrap #PersonalFinanceIndia #PaisaAurDimag",
+      "tags": [
+        "middle class money mistakes",
+        "salary management india",
+        "emi trap india",
+        "upi spending habits",
+        "personal finance hinglish"
+      ],
+      "topic": "Middle-class salary disappears by the 10th due to 40,000 in pre-committed auto-debits and 1,000 daily frictionless UPI leaks.",
+      "summary": "A 50,000 monthly salary hits zero by the 10th because 40,000 disappears into rent, EMIs, and credit cards by day five, while 1,000 daily UPI taps drain the rest. Reversing the sequence with an automatic 20 percent split and a capped UPI account breaks the trap.",
+      "template": "mohalla_paradox",
+      "recovery_mode": false,
+      "duration": 61.14,
+      "beats_count": 12,
+      "quality_score": 8,
+      "visual_score": 9.9,
+      "visual_fixes": 0,
+      "aira_verdict": "Opens on a tense 10th-of-the-month zero-balance crisis with airtight 40k plus 10k math, flips blame from inflation to past lifestyle debt on Beat 6, and uses varied POV, object, and wide shots throughout.",
+      "image_providers": [
+        "panchatantra_stock_v22"
+      ],
+      "tts_engine": "gemini_1call",
+      "publish": {
+        "vault": {
+          "status": "ok",
+          "asset_id": 903965283,
+          "blob_sha": "199c0f21d96e297c9ebdf2abd82b9d35428a29de",
+          "filename": "brand_4_paisa_20261219_0149_10_Tarikh_Ko_Bank_Balance_Zero.mp4",
+          "asset_api_url": "https://api.github.com/repos/arpitiv/reel-studio-agent/releases/assets/903965283",
+          "download_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/reels-vault/brand_4_paisa_20261219_0149_10_Tarikh_Ko_Bank_Balance_Zero.mp4",
+          "size_bytes": 16476338
+        },
+        "drive": {
+          "status": "skipped",
+          "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy."
+        },
+        "instagram": {
+          "status": "ok",
+          "provider": "make_webhook",
+          "ig_user_id": "17841427547834387",
+          "response": "Accepted"
+        },
+        "youtube": {
+          "status": "ok",
+          "video_id": "CGQ3T3eEHM4"
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
     }
   ]
 }
