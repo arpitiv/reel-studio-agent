@@ -2626,6 +2626,63 @@
         "likes": null,
         "comments": null
       }
+    },
+    {
+      "timestamp": "2026-12-19T00:37:43.063249+00:00",
+      "brand_id": "brand_2_whatif",
+      "blueprint_id": "original",
+      "title": "Dark Psychology Hindi: Gaslighting Test",
+      "hook": "Maine kab aisa bola? Jab koi yeh bolke tumhe apni yaad pe shak karaaye!",
+      "caption": "Kya koi tumhe baar-baar bolta hai ki tumhe har baat galat yaad rehti hai? Yeh dark psychology ka gaslighting trap ho sakta hai! Comment mein batao — ABHI HAI ya NAHI? #DarkPsychologyHindi #Gaslighting #PsychologyFacts #DimagKiChaal",
+      "tags": [
+        "dark psychology hindi",
+        "gaslighting kaise pakde",
+        "manipulation signs hindi",
+        "psychology facts hindi",
+        "fake friends test"
+      ],
+      "topic": "How to catch gaslighting when someone makes you doubt your own memory",
+      "summary": "Gaslighters make you doubt your own memory by calling you over-sensitive and flipping the blame when confronted. By calmly documenting dates and showing proof without shouting, their manipulation mask falls off instantly.",
+      "template": "mohalla_paradox",
+      "recovery_mode": false,
+      "duration": 58.58,
+      "beats_count": 12,
+      "quality_score": 5,
+      "visual_score": 9.9,
+      "visual_fixes": 0,
+      "aira_verdict": "Opens directly inside a relatable memory-doubt argument, counters the viewer's self-blame objection, and lands a crisp 2-step proof test with a high-retention debate CTA.",
+      "image_providers": [
+        "panchatantra_stock_v22"
+      ],
+      "tts_engine": "gemini_1call",
+      "publish": {
+        "vault": {
+          "status": "ok",
+          "asset_id": 903732500,
+          "blob_sha": "d634e82b4d75aebc218fb9bdf98faf03d8147877",
+          "filename": "brand_2_whatif_20261219_0034_Dark_Psychology_Hindi_Gaslighting_Te.mp4",
+          "asset_api_url": "https://api.github.com/repos/arpitiv/reel-studio-agent/releases/assets/903732500",
+          "download_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/reels-vault/brand_2_whatif_20261219_0034_Dark_Psychology_Hindi_Gaslighting_Te.mp4",
+          "size_bytes": 15755363
+        },
+        "drive": {
+          "status": "skipped",
+          "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy."
+        },
+        "instagram": {
+          "status": "skipped",
+          "reason": "Missing MAKE_IG_WEBHOOK_URL or BRAND_2_IG_USER_ID"
+        },
+        "youtube": {
+          "status": "ok",
+          "video_id": "exofkM_0hKU"
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
     }
   ]
 }
