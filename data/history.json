@@ -2683,6 +2683,65 @@
         "likes": null,
         "comments": null
       }
+    },
+    {
+      "timestamp": "2026-12-19T01:36:01.096851+00:00",
+      "brand_id": "brand_3_thriller",
+      "blueprint_id": "original",
+      "title": "Middle Class Reality: Ek Yellow Parchi",
+      "hook": "Bade bhai ki jeans se nikli peeli parchi ne ghar ka poora sach khol diya!",
+      "caption": "Ek peeli parchi ne middle class bade bete ki sabse badi kurbani samne la di. Tumhare ghar mein chupchaap sab kaun sambhalta hai? Comment mein zaroor batana.\n\n#MiddleClassFamilyReality #BadaBeta #IndianFamily #GharAurSamaaj",
+      "tags": [
+        "middle class family reality",
+        "sad reality of middle class family",
+        "bada beta reality",
+        "indian middle class family",
+        "emotional hindi story"
+      ],
+      "topic": "The unspoken burden of being the eldest child in a middle-class Indian family unpacked backward from a forgotten yellow receipt.",
+      "summary": "When Ananya finds a crumpled yellow 2:15 AM receipt in her elder brother Aarav's old jeans, everyone suspects a secret party. Zooming into the hospital emblem reveals Aarav quietly spent his entire Diwali bonus saving their father without waking anyone at home.",
+      "template": "unturned_suspense",
+      "recovery_mode": false,
+      "duration": 56.51,
+      "beats_count": 12,
+      "quality_score": 8,
+      "visual_score": 9.9,
+      "visual_fixes": 0,
+      "aira_verdict": "Forensically unpacking a 2:15 AM yellow receipt hooks curiosity immediately and lands a raw, relatable middle-class emotional payoff.",
+      "image_providers": [
+        "panchatantra_stock_v22"
+      ],
+      "tts_engine": "gemini_1call",
+      "publish": {
+        "vault": {
+          "status": "ok",
+          "asset_id": 903918100,
+          "blob_sha": "845fad1feb6e3d43304de6365f2887f241499214",
+          "filename": "brand_3_thriller_20261219_0132_Middle_Class_Reality_Ek_Yellow_Parch.mp4",
+          "asset_api_url": "https://api.github.com/repos/arpitiv/reel-studio-agent/releases/assets/903918100",
+          "download_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/reels-vault/brand_3_thriller_20261219_0132_Middle_Class_Reality_Ek_Yellow_Parch.mp4",
+          "size_bytes": 15234981
+        },
+        "drive": {
+          "status": "skipped",
+          "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy."
+        },
+        "instagram": {
+          "status": "ok",
+          "provider": "make_webhook",
+          "ig_user_id": "17841460487644024",
+          "response": "Accepted"
+        },
+        "youtube": {
+          "status": "ok",
+          "video_id": "c7XCd72AkCc"
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
     }
   ]
 }
