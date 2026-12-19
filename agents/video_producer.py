@@ -1445,7 +1445,11 @@ def produce_and_publish(brand: dict, config: dict, plan: dict, skip_jitter: bool
     with tempfile.TemporaryDirectory() as td:
         work_dir = Path(td)
         out_mp4 = work_dir / f"{base_title}.mp4"
-        render_meta = render_reel(brand, config, plan, work_dir, out_mp4)
+        if plan.get("song_mode"):
+            from song_reel_v23 import render_song_reel_v23
+            render_meta = render_song_reel_v23(brand, config, plan, work_dir, out_mp4)
+        else:
+            render_meta = render_reel(brand, config, plan, work_dir, out_mp4)
 
         if not skip_jitter:
             # Cap scheduled organic stagger to 25-70s per brand so all 6 brands ALWAYS finish well inside timeout!

@@ -8,6 +8,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "agents"))
 from agent3_watchdog import format_ceo_dispatch, send_email_alert, send_telegram
 from story_room import advance_series_state, call_gemini_json, create_approved_script, load_json, log_mistake, sanitize_err, save_json
+from song_reel_v23 import mark_song_posted, pick_scheduled_song_for_brand
 from video_producer import produce_and_publish
 
 
@@ -54,19 +55,28 @@ Return ONLY valid JSON:
         print(f"[AIRA SELF-HEAL WARN] {sanitize_err(exc)[:140]}")
         return ""
 
-def run_brand(brand: dict, config: dict, history: dict, insights: dict, custom_topic: str = "", skip_jitter: bool = False) -> dict:
-    print(f"\n=== [AIRA STUDIO OS v3.4] Brand: {brand['id']} ({brand['name']}) ===")
-    # Department 1: Story Room (Kael + Soren Intel + Playbook + Board Council Vote + AIRA Hard >=8/10 Gate)
-    plan = create_approved_script(brand, config, history, insights, custom_topic)
+def run_brand(brand: dict, config: dict, history: dict, insights: dict, custom_topic: str = "", skip_jitter: bool = False, force_song: bool = False) -> dict:
+    print(f"\n=== [AIRA STUDIO OS v23.0] Brand: {brand['id']} ({brand['name']}) ===")
+    # Department 1: Song Vault Weekly Autopilot (Tue/Thu/Sun) -> falls back cleanly to Story Room
+    plan = None
+    if not custom_topic:
+        plan = pick_scheduled_song_for_brand(brand, history, force_song=force_song)
+    if plan is not None:
+        print(f"[SONG VAULT v23.0] Scheduled rap reel selected: {plan['song_id']} -> {plan['title']}")
+    else:
+        plan = create_approved_script(brand, config, history, insights, custom_topic)
 
     # Department 2: Video Producer (Lyra Fast-Cut Cinema + Locked Voice/Style + 2-Pass AIRA Vision Gate)
     prod = produce_and_publish(brand, config, plan, skip_jitter=skip_jitter)
     render_meta = prod["render_meta"]
     pub_results = prod["publish"]
 
-    if not custom_topic and brand.get("custom_topic_queue"):
-        brand["custom_topic_queue"].pop(0)
-    advance_series_state(brand, plan)
+    if plan.get("song_mode"):
+        mark_song_posted(plan["song_id"], brand["id"])
+    else:
+        if not custom_topic and brand.get("custom_topic_queue"):
+            brand["custom_topic_queue"].pop(0)
+        advance_series_state(brand, plan)
 
     audit = plan.get("aira_audit") or {}
     first_hook = (
@@ -78,6 +88,8 @@ def run_brand(brand: dict, config: dict, history: dict, insights: dict, custom_t
         "timestamp": datetime.datetime.now(datetime.timezone.utc).isoformat(),
         "brand_id": brand["id"],
         "blueprint_id": plan.get("blueprint_id", "original"),
+        "song_mode": bool(plan.get("song_mode", False)),
+        "song_id": plan.get("song_id", ""),
         "title": plan["title"],
         "hook": first_hook,
         "caption": plan.get("caption", plan["title"]),
@@ -120,6 +132,7 @@ def main():
     parser.add_argument("--brand", default="", help="Run a specific brand_id only")
     parser.add_argument("--topic", default="", help="Override topic for manual run")
     parser.add_argument("--now", action="store_true", help="Skip human jitter delay / manual trigger")
+    parser.add_argument("--song-mode", action="store_true", help="Force Song Vault reel mode for targeted brand(s)")
     args = parser.parse_args()
 
     cfg_path = ROOT / "studio-config.json"
@@ -144,7 +157,7 @@ def main():
     run_results = []
     for b in targets:
         try:
-            run_results.append(run_brand(b, config, history, insights, custom_topic=args.topic, skip_jitter=args.now))
+            run_results.append(run_brand(b, config, history, insights, custom_topic=args.topic, skip_jitter=args.now, force_song=args.song_mode))
         except Exception as exc:
             err_txt = sanitize_err(exc)[:300]
             print(f"[ERROR] Brand {b['id']} failed: {err_txt}")
