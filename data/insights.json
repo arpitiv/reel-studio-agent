@@ -1,11 +1,28 @@
 {
-  "last_daily_pulse": "2026-12-18T21:21:05.227705+00:00",
+  "last_daily_pulse": "2026-12-19T21:15:52.984522+00:00",
   "last_weekly_analysis": null,
-  "trending_seeds": [],
+  "trending_seeds": [
+    {
+      "source": "GoogleNews-IN",
+      "title": "Grief and anger mount as death toll rises to 50 in India mine blast - Reuters"
+    },
+    {
+      "source": "GoogleNews-IN",
+      "title": "'False And Baseless': India Border Force Rebuffs Pak's 'Civilian Killed' Claim - NDTV"
+    },
+    {
+      "source": "GoogleNews-IN",
+      "title": "Sonia Gandhi booked over alleged fraudulent inclusion of name in 1980 voter list, FIR registered - The Hindu"
+    },
+    {
+      "source": "GoogleNews-IN",
+      "title": "US planning possible military operation in Cuba, high-level meeting held: Report - India Today"
+    }
+  ],
   "brand_insights": {
     "brand_1_suspense": {
       "recovery_mode": false,
-      "reels_count": 11,
+      "reels_count": 12,
       "total_views": 0,
       "ig_views": 0,
       "fb_views": 0,
@@ -17,7 +34,7 @@
     },
     "brand_2_whatif": {
       "recovery_mode": false,
-      "reels_count": 10,
+      "reels_count": 11,
       "total_views": 0,
       "ig_views": 0,
       "fb_views": 0,
@@ -29,7 +46,7 @@
     },
     "brand_3_thriller": {
       "recovery_mode": false,
-      "reels_count": 7,
+      "reels_count": 8,
       "total_views": 0,
       "ig_views": 0,
       "fb_views": 0,
@@ -41,7 +58,7 @@
     },
     "brand_4_paisa": {
       "recovery_mode": false,
-      "reels_count": 7,
+      "reels_count": 8,
       "total_views": 0,
       "ig_views": 0,
       "fb_views": 0,
@@ -53,7 +70,7 @@
     },
     "brand_5_cinedecode": {
       "recovery_mode": false,
-      "reels_count": 5,
+      "reels_count": 6,
       "total_views": 0,
       "ig_views": 0,
       "fb_views": 0,
@@ -65,7 +82,7 @@
     },
     "brand_6_world_en": {
       "recovery_mode": false,
-      "reels_count": 6,
+      "reels_count": 7,
       "total_views": 0,
       "ig_views": 0,
       "fb_views": 0,
@@ -77,7 +94,7 @@
     }
   },
   "network_summary": {
-    "total_reels_rendered": 46,
+    "total_reels_rendered": 52,
     "total_views": 0,
     "total_likes": 0,
     "total_comments": 0,

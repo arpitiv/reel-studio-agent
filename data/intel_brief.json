@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18T21:21:06.112839+00:00",
+  "updated_at": "2026-12-19T21:15:53.937945+00:00",
   "youtube_api_active": false,
   "benchmark_videos": [],
   "youtube_trending_in": [],
@@ -16,7 +16,32 @@
     "facts"
   ],
   "reddit_high_interaction": [],
-  "google_news_in": [],
+  "google_news_in": [
+    {
+      "source": "GoogleNews-IN",
+      "title": "Grief and anger mount as death toll rises to 50 in India mine blast - Reuters"
+    },
+    {
+      "source": "GoogleNews-IN",
+      "title": "'False And Baseless': India Border Force Rebuffs Pak's 'Civilian Killed' Claim - NDTV"
+    },
+    {
+      "source": "GoogleNews-IN",
+      "title": "Sonia Gandhi booked over alleged fraudulent inclusion of name in 1980 voter list, FIR registered - The Hindu"
+    },
+    {
+      "source": "GoogleNews-IN",
+      "title": "US planning possible military operation in Cuba, high-level meeting held: Report - India Today"
+    },
+    {
+      "source": "GoogleNews-IN",
+      "title": "The Don is done: Trump empire begins to crumble - The Times of India"
+    },
+    {
+      "source": "GoogleNews-IN",
+      "title": "India to allow 15 EU bank branches over four years under FTA - The Hindu"
+    }
+  ],
   "recent_mistakes_summary": [],
   "brand_directives": {
     "brand_1_suspense": {

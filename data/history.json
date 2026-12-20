@@ -2920,6 +2920,313 @@
         "likes": null,
         "comments": null
       }
+    },
+    {
+      "timestamp": "2026-12-20T00:16:16.827347+00:00",
+      "brand_id": "brand_1_suspense",
+      "blueprint_id": "original",
+      "song_mode": false,
+      "song_id": "",
+      "title": "Achaayi Ka Anjaam",
+      "hook": "Jab aap bina soche har kisi ki madad karte hain, toh log bewakoof samajhte hain!",
+      "caption": "Zindagi ka sabse bada kadwa sach. Kya achaayi ka sila hamesha dard hota hai? Janiye is kahani mein. #ZindagiKaSach #Karma #LifeLessons #DeepThoughts",
+      "tags": [
+        "zindagi ka kadwa sach",
+        "karma",
+        "life lessons",
+        "emotional story",
+        "deep truths"
+      ],
+      "topic": "Har jagah apni achaayi lutane ka kadwa sach aur uske anjaam.",
+      "summary": "Ek vyakti jo sabki bhalai karta raha, use aakhiri mein apno se hi dhokha mila. Yeh kahani hai us kadwi sachai ki jo har achhe insaan ko pata honi chahiye.",
+      "template": "psychology_mental_model",
+      "recovery_mode": false,
+      "duration": 31.46,
+      "beats_count": 6,
+      "quality_score": 3,
+      "visual_score": 9.9,
+      "visual_fixes": 0,
+      "aira_verdict": "Deep emotional tone with poetic pacing guarantees high retention and comment debate.",
+      "image_providers": [
+        "panchatantra_stock_v22"
+      ],
+      "tts_engine": "gemini_1call",
+      "publish": {
+        "vault": {
+          "status": "ok",
+          "asset_id": 908302854,
+          "blob_sha": "b6be1e1e8ad976c0f0e43ad2c82d41ead5fc50f8",
+          "filename": "brand_1_suspense_20261220_0012_Achaayi_Ka_Anjaam.mp4",
+          "asset_api_url": "https://api.github.com/repos/arpitiv/reel-studio-agent/releases/assets/908302854",
+          "download_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/reels-vault/brand_1_suspense_20261220_0012_Achaayi_Ka_Anjaam.mp4",
+          "size_bytes": 8671834
+        },
+        "drive": {
+          "status": "skipped",
+          "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy."
+        },
+        "instagram": {
+          "status": "ok",
+          "provider": "make_webhook",
+          "ig_user_id": "17841435994968607",
+          "response": "Accepted"
+        },
+        "youtube": {
+          "status": "ok",
+          "video_id": "7x727fvrOsA"
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
+    },
+    {
+      "timestamp": "2026-12-20T01:33:50.078429+00:00",
+      "brand_id": "brand_3_thriller",
+      "blueprint_id": "original",
+      "song_mode": false,
+      "song_id": "",
+      "title": "Ghar Chhode Bina Roti Ki Keemat",
+      "hook": "Jab tak hum ghar par rehte hain, maa ke haath ki roti ki kadar nahi hoti.",
+      "caption": "Ghar se door rehne wale hi samajh sakte hain is dard ko. #MiddleClassFamily #MaaKiRoti #EmotionalReality #HomeSick",
+      "tags": [
+        "middle class family reality",
+        "middle class family sad reality",
+        "mother love",
+        "home cooked food",
+        "indian household"
+      ],
+      "topic": "The hidden emotional reality of leaving home and realizing the value of parents' silent sacrifices.",
+      "summary": "An emotional look into the silent sacrifices of Indian parents and how distance changes our perspective on home-cooked meals.",
+      "template": "unturned_suspense",
+      "recovery_mode": false,
+      "duration": 39.12,
+      "beats_count": 7,
+      "quality_score": 4,
+      "visual_score": 9.9,
+      "visual_fixes": 0,
+      "aira_verdict": "This deep emotional contrast guarantees high retention and heartfelt engagement from middle-class audiences.",
+      "image_providers": [
+        "panchatantra_stock_v22"
+      ],
+      "tts_engine": "gemini_1call",
+      "publish": {
+        "vault": {
+          "status": "ok",
+          "asset_id": 908538115,
+          "blob_sha": "88c065c1a2b0aa3dd46816995cbf62b0bbffe8fb",
+          "filename": "brand_3_thriller_20261220_0130_Ghar_Chhode_Bina_Roti_Ki_Keemat.mp4",
+          "asset_api_url": "https://api.github.com/repos/arpitiv/reel-studio-agent/releases/assets/908538115",
+          "download_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/reels-vault/brand_3_thriller_20261220_0130_Ghar_Chhode_Bina_Roti_Ki_Keemat.mp4",
+          "size_bytes": 10461401
+        },
+        "drive": {
+          "status": "skipped",
+          "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy."
+        },
+        "instagram": {
+          "status": "ok",
+          "provider": "make_webhook",
+          "ig_user_id": "17841460487644024",
+          "response": "Accepted"
+        },
+        "youtube": {
+          "status": "ok",
+          "video_id": "oFgSeYZPaM0"
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
+    },
+    {
+      "timestamp": "2026-12-20T01:48:44.048836+00:00",
+      "brand_id": "brand_4_paisa",
+      "blueprint_id": "original",
+      "song_mode": false,
+      "song_id": "",
+      "title": "No Cost EMI Ka Asli Jahar",
+      "hook": "Kya tumhe sach mein lagta hai ki zero percent byaj par koi bank saman de raha ha",
+      "caption": "No-cost EMI is not free money, it is a psychological trap! Watch how banks make you pay extra without you even realizing it. Share this with your friends!\n\n#NoCostEMI #FinancialMistakes #MoneyMindset #SmartFinance",
+      "tags": [
+        "middle class money mistakes",
+        "middle class financial mistakes",
+        "credit card trap",
+        "no cost emi truth",
+        "personal finance india"
+      ],
+      "topic": "The hidden financial mathematics and traps behind no-cost EMI offers in India.",
+      "summary": "This script exposes how banks and brands use clever accounting to mask the real high costs of no-cost EMI schemes.",
+      "template": "mohalla_paradox",
+      "recovery_mode": false,
+      "duration": 47.68,
+      "beats_count": 8,
+      "quality_score": 4,
+      "visual_score": 9.9,
+      "visual_fixes": 0,
+      "aira_verdict": "Clear step-by-step math breakdown with strong conversational tone guarantees massive middle-class retention.",
+      "image_providers": [
+        "panchatantra_stock_v22"
+      ],
+      "tts_engine": "gemini_1call",
+      "publish": {
+        "vault": {
+          "status": "ok",
+          "asset_id": 908582883,
+          "blob_sha": "98d7a104f9957fc6ca070143963a01f2f08c852b",
+          "filename": "brand_4_paisa_20261220_0145_No_Cost_EMI_Ka_Asli_Jahar.mp4",
+          "asset_api_url": "https://api.github.com/repos/arpitiv/reel-studio-agent/releases/assets/908582883",
+          "download_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/reels-vault/brand_4_paisa_20261220_0145_No_Cost_EMI_Ka_Asli_Jahar.mp4",
+          "size_bytes": 12430681
+        },
+        "drive": {
+          "status": "skipped",
+          "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy."
+        },
+        "instagram": {
+          "status": "ok",
+          "provider": "make_webhook",
+          "ig_user_id": "17841427547834387",
+          "response": "Accepted"
+        },
+        "youtube": {
+          "status": "ok",
+          "video_id": "-W-Umqa5O7c"
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
+    },
+    {
+      "timestamp": "2026-12-20T02:06:13.943463+00:00",
+      "brand_id": "brand_5_cinedecode",
+      "blueprint_id": "song_vault_v23",
+      "song_mode": true,
+      "song_id": "song_youth_01_maa_ke_sapne",
+      "title": "Tere Kadmon Mein Kainaat | Maa Ke Liye Mehnat",
+      "hook": "Tere Kadmon Mein Kainaat | Maa Ke Liye Mehnat TERE KADMON MEIN KAINAAT  •  HUSTLE",
+      "caption": "Aankhein laal par khwaab tere jaage hain Maa — ek din tera beta itihaas badlega. 🔥❤️\n\nSave for late-night study motivation.\n\n#study #hustle #maa #motivation #studentlife #hindirap #sochbadloyouth #shorts",
+      "tags": [
+        "maa",
+        "hustle",
+        "student motivation",
+        "hindi rap",
+        "hard work",
+        "soch badlo youth"
+      ],
+      "topic": "Tere Kadmon Mein Kainaat | Maa Ke Liye Mehnat",
+      "summary": "Original Hindi storytelling rap reel: Tere Kadmon Mein Kainaat | Maa Ke Liye Mehnat",
+      "template": "zack_rapid",
+      "recovery_mode": false,
+      "duration": 64.0,
+      "beats_count": 21,
+      "quality_score": 9.5,
+      "visual_score": 9.5,
+      "visual_fixes": 0,
+      "aira_verdict": "Song Vault v23.0 Scheduled Rap Drop",
+      "image_providers": [
+        "song_vault_v23",
+        "panchatantra_vault"
+      ],
+      "tts_engine": "lyria_original_rap",
+      "publish": {
+        "vault": {
+          "status": "ok",
+          "asset_id": 908629524,
+          "blob_sha": "997f9f13b1a1b995e7ea3bf91930d305d656a6f8",
+          "filename": "brand_5_cinedecode_20261220_0203_Tere_Kadmon_Mein_Kainaat_Maa_Ke_Liye.mp4",
+          "asset_api_url": "https://api.github.com/repos/arpitiv/reel-studio-agent/releases/assets/908629524",
+          "download_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/reels-vault/brand_5_cinedecode_20261220_0203_Tere_Kadmon_Mein_Kainaat_Maa_Ke_Liye.mp4",
+          "size_bytes": 8610966
+        },
+        "drive": {
+          "status": "skipped",
+          "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy."
+        },
+        "instagram": {
+          "status": "ok",
+          "provider": "make_webhook",
+          "ig_user_id": "17841475136584035",
+          "response": "Accepted"
+        },
+        "youtube": {
+          "status": "ok",
+          "video_id": "d56ofrC_Rl4"
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
+    },
+    {
+      "timestamp": "2026-12-20T02:40:42.544339+00:00",
+      "brand_id": "brand_6_world_en",
+      "blueprint_id": "original",
+      "song_mode": false,
+      "song_id": "",
+      "title": "Master The Door In The Face Technique",
+      "hook": "Have you ever wondered why people instantly say no to your biggest requests?",
+      "caption": "Master the dark psychology of negotiation and learn how to get a yes every time. #psychology #negotiation #stoicmindset #darkpsychology",
+      "tags": [
+        "stoic mindset shorts",
+        "stoic mindset",
+        "stoic mindset motivation",
+        "dark psychology defense",
+        "dark psychology summary"
+      ],
+      "topic": "The Door-in-the-Face psychological persuasion technique and how to use it ethically.",
+      "summary": "Discover how the door-in-the-face technique leverages human guilt and contrast to flip rejections into instant approvals.",
+      "template": "zack_rapid",
+      "recovery_mode": false,
+      "duration": 55.63,
+      "beats_count": 10,
+      "quality_score": 4,
+      "visual_score": 9.9,
+      "visual_fixes": 0,
+      "aira_verdict": "This 12-beat calm psychological breakdown maximizes retention through step-by-step logic and high-contrast visuals.",
+      "image_providers": [
+        "panchatantra_stock_v22"
+      ],
+      "tts_engine": "gemini_1call",
+      "publish": {
+        "vault": {
+          "status": "ok",
+          "asset_id": 908728851,
+          "blob_sha": "08529f8b942dee99ac0fb7987ea2995b4689a8a2",
+          "filename": "brand_6_world_en_20261220_0237_Master_The_Door_In_The_Face_Techniqu.mp4",
+          "asset_api_url": "https://api.github.com/repos/arpitiv/reel-studio-agent/releases/assets/908728851",
+          "download_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/reels-vault/brand_6_world_en_20261220_0237_Master_The_Door_In_The_Face_Techniqu.mp4",
+          "size_bytes": 14645196
+        },
+        "drive": {
+          "status": "skipped",
+          "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy."
+        },
+        "instagram": {
+          "status": "ok",
+          "provider": "make_webhook",
+          "ig_user_id": "17841438646086027",
+          "response": "Accepted"
+        },
+        "youtube": {
+          "status": "ok",
+          "video_id": "PLFg4_dHZ3g"
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
     }
   ]
 }
