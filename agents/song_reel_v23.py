@@ -164,96 +164,121 @@ def _fetch_vault_scenes_for_song(
     target_count: int = 20,
 ) -> List[Path]:
     """
-    Pulls 18-22 unique, lyric/emotion-matched photos from the 2,511-photo HF Vault
-    using panchatantra_vault.py so every ~3 seconds transitions to a fresh matching scene.
+    v23.1 Fixed Vault Scene Selector:
+    Pulls 18-22 unique, lyric/emotion-matched Indian illustrations from the 2,511-photo
+    Panchatantra HF Vault (`panchatantra_db/` via `index["items"]` + `vault.download_asset()`).
+    Uses the 1-call Gemini Photo Director (`assign_reel_shots_with_gemini`) first, with
+    Hinglish keyword matcher (`select_panchatantra_shot`) as backup.
+    NEVER falls back to boardroom avatars or overlay PNGs.
     """
-    scene_paths: List[Path] = []
+    from panchatantra_vault import (
+        _get_vault,
+        assign_reel_shots_with_gemini,
+        load_panchatantra_index,
+        load_used_history,
+        save_used_history,
+        select_panchatantra_shot,
+    )
+
+    vault = _get_vault()
+    if vault is None:
+        raise RuntimeError("[SONG VAULT v23.1] HF Vault is not enabled/reachable; aborting to avoid broken visuals.")
+
+    index = load_panchatantra_index(vault, work_dir)
+    items = (index or {}).get("items") or {}
+    if not items:
+        raise RuntimeError("[SONG VAULT v23.1] Panchatantra index has 0 items; aborting to avoid broken visuals.")
+
+    used_hist = load_used_history(vault, work_dir)
+    brand_id = brand.get("id", "song_vault")
+    recent_hist = list(used_hist.get(brand_id, []))
+    used_in_reel: set = set()
+    dl_dir = work_dir / "vault_scenes"
+    dl_dir.mkdir(parents=True, exist_ok=True)
+
     vault_tags = song_meta.get("vault_tags") or ["family", "emotional", "home"]
     lyrics = song_meta.get("lyrics") or []
+    title_txt = str(song_meta.get("title") or "")
+
+    slots: List[Dict[str, Any]] = []
+    for i in range(target_count):
+        lyr_idx = min(len(lyrics) - 1, int(i * len(lyrics) / max(1, target_count))) if lyrics else 0
+        lyr_txt = f"{lyrics[lyr_idx][2]} {lyrics[lyr_idx][3]}" if lyrics else ""
+        tag_sample = " ".join(vault_tags[i % len(vault_tags) : i % len(vault_tags) + 3] + vault_tags[:2])
+        slots.append({
+            "slot_idx": i,
+            "emotion": "emotional",
+            "line": f"{lyr_txt} ({tag_sample})".strip(),
+        })
+
+    # Tier 1: 1-Call Gemini Photo Director across the entire Panchatantra catalog
+    gemini_map: Dict[int, str] = {}
+    try:
+        gemini_map = assign_reel_shots_with_gemini(
+            slots=slots,
+            brand_id=brand_id,
+            title_txt=title_txt,
+            index_data=index,
+            recent_history=recent_hist,
+        ) or {}
+    except Exception as exc:
+        print(f"[SONG VAULT v23.1 WARN] Gemini Photo Director skipped: {exc}")
+
+    scene_paths: List[Path] = []
+    for i in range(target_count):
+        picked_path: Optional[Path] = None
+
+        # Try Gemini-directed photo ID first
+        pid = gemini_map.get(i)
+        if pid and pid in items and pid not in used_in_reel:
+            remote_p = items[pid].get("path")
+            if remote_p:
+                loc = dl_dir / f"scene_{i:02d}_{pid}.jpg"
+                try:
+                    dl = vault.download_asset(remote_p, loc)
+                    if dl and Path(dl).exists() and Path(dl).stat().st_size > 10_000:
+                        used_in_reel.add(pid)
+                        picked_path = Path(dl)
+                except Exception as dl_err:
+                    print(f"[SONG VAULT v23.1 WARN] Download failed for {pid}: {dl_err}")
+
+        # Tier 2: Real Hinglish+English keyword matcher (`select_panchatantra_shot`)
+        if picked_path is None:
+            try:
+                im, spid = select_panchatantra_shot(
+                    query_text=f"{slots[i]['line']} {title_txt}",
+                    brand_id=brand_id,
+                    emotion="emotional",
+                    vault=vault,
+                    work_dir=dl_dir,
+                    index_data=index,
+                    used_in_reel=used_in_reel,
+                    recent_history=recent_hist,
+                    shot_idx=i,
+                )
+                if im is not None and spid:
+                    loc = dl_dir / f"scene_{i:02d}_{spid}.jpg"
+                    im.save(loc, format="JPEG", quality=92)
+                    picked_path = loc
+            except Exception as sel_err:
+                print(f"[SONG VAULT v23.1 WARN] Keyword selector failed at slot {i}: {sel_err}")
+
+        if picked_path is not None:
+            scene_paths.append(picked_path)
+
+    if len(scene_paths) < 8:
+        raise RuntimeError(
+            f"[SONG VAULT v23.1] Only {len(scene_paths)} real HF Vault photos fetched (<8); aborting to protect visual quality."
+        )
 
     try:
-        from panchatantra_vault import (
-            _get_vault,
-            load_panchatantra_index,
-            load_used_history,
-            save_used_history,
-            select_panchatantra_shot,
-        )
-        vault = _get_vault()
-        if vault is not None:
-            index = load_panchatantra_index(vault, work_dir)
-            if index and index.get("photos"):
-                used_hist = load_used_history(vault, work_dir)
-                brand_id = brand.get("id", "song_vault")
-                used_in_reel: set = set()
-                dl_dir = work_dir / "vault_scenes"
-                dl_dir.mkdir(parents=True, exist_ok=True)
+        used_hist.setdefault(brand_id, []).extend(list(used_in_reel))
+        used_hist[brand_id] = used_hist[brand_id][-600:]
+        save_used_history(vault, used_hist, work_dir / "hist_stage")
+    except Exception:
+        pass
 
-                for i in range(target_count):
-                    # Build a rich query from the matching lyric line + song vault tags
-                    lyr_idx = min(len(lyrics) - 1, int(i * len(lyrics) / max(1, target_count))) if lyrics else 0
-                    lyr_txt = f"{lyrics[lyr_idx][2]} {lyrics[lyr_idx][3]}" if lyrics else ""
-                    tag_sample = " ".join(vault_tags[i % len(vault_tags) : i % len(vault_tags) + 3] + vault_tags[:2])
-                    query_text = f"{lyr_txt} {tag_sample} {song_meta.get('title', '')}"
-
-                    picked = select_panchatantra_shot(
-                        index=index,
-                        brand_id=brand_id,
-                        beat_text=query_text,
-                        emotion="emotional",
-                        used_in_reel=used_in_reel,
-                        global_used=used_hist,
-                    )
-                    if not picked:
-                        continue
-                    fname = picked.get("filename") or picked.get("id") or ""
-                    if not fname:
-                        continue
-                    used_in_reel.add(fname)
-                    local_img = dl_dir / f"scene_{i:02d}_{Path(fname).name}"
-                    try:
-                        # Download from HF Vault
-                        rel_path = picked.get("vault_path") or f"panchatantra_vault/images/{fname}"
-                        if hasattr(vault, "download_file") and vault.download_file(rel_path, str(local_img)):
-                            scene_paths.append(local_img)
-                        elif hasattr(vault, "hf_hub_download"):
-                            p = vault.hf_hub_download(rel_path, local_dir=str(dl_dir))
-                            if p and os.path.exists(p):
-                                scene_paths.append(Path(p))
-                    except Exception as dl_err:
-                        print(f"[SONG VAULT WARN] Failed to download {fname}: {dl_err}")
-
-                if scene_paths:
-                    try:
-                        used_hist.setdefault(brand_id, []).extend(list(used_in_reel))
-                        used_hist[brand_id] = used_hist[brand_id][-600:]
-                        save_used_history(vault, used_hist, work_dir / "hist_stage")
-                    except Exception:
-                        pass
-                    print(f"[SONG VAULT] Selected {len(scene_paths)} unique tag-matched photos from HF Vault!")
-    except Exception as exc:
-        print(f"[SONG VAULT WARN] HF Vault lookup fallback: {exc}")
-
-    # Graceful local fallback if HF Vault wasn't reachable (e.g., offline test)
-    if len(scene_paths) < 4:
-        for fallback_glob in [ROOT / "studio" / "avatars" / "*.jpg", ROOT / "resources" / "overlays" / "*.png"]:
-            for p in sorted(fallback_glob.parent.glob(fallback_glob.name)):
-                if p.exists() and p not in scene_paths:
-                    scene_paths.append(p)
-        if not scene_paths:
-            # Generate 4 moody gradient fallback frames so renderer never crashes
-            fb_dir = work_dir / "fb_scenes"
-            fb_dir.mkdir(parents=True, exist_ok=True)
-            palettes = [((45, 22, 15), (12, 8, 16)), ((18, 28, 48), (8, 10, 18)), ((52, 30, 14), (16, 10, 10)), ((26, 20, 42), (10, 8, 14))]
-            for idx, (c1, c2) in enumerate(palettes):
-                arr = np.zeros((H, W, 3), dtype=np.uint8)
-                t_arr = np.linspace(0.0, 1.0, H)[:, None]
-                for ch in range(3):
-                    arr[:, :, ch] = (c1[ch] * (1 - t_arr) + c2[ch] * t_arr).astype(np.uint8)
-                fp = fb_dir / f"fb_{idx}.jpg"
-                Image.fromarray(arr, "RGB").save(fp, quality=88)
-                scene_paths.append(fp)
-
+    print(f"[SONG VAULT v23.1] Verified {len(scene_paths)} unique Panchatantra Vault scenes downloaded!")
     return scene_paths
 
 
