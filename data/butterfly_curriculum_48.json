@@ -1,0 +1,774 @@
+{
+  "version": "40.0",
+  "total": 48,
+  "lessons": [
+    {
+      "seq": 1,
+      "id": "T1_L0_1",
+      "level_idx": 0,
+      "level_name": "0. Start",
+      "level_title": "Zero-to-Disciplined Orientation",
+      "pat": "uptrend",
+      "badge": "SIMULATED: Daily Compounding Skill",
+      "title": "Your 10-Minute Daily Blueprint",
+      "title_hi": "आपका 10-मिनट डेली ब्लूप्रिंट",
+      "summary_pts": [
+        "No prior finance background needed — just 10 focused minutes daily.",
+        "Daily loop: 1 visual lesson + 1 simulated drill + 1 Mistake Journal check.",
+        "AIRA watches your 4-Bar Readiness Score and coaches your weakest skill first."
+      ]
+    },
+    {
+      "seq": 2,
+      "id": "T1_L0_2",
+      "level_idx": 0,
+      "level_name": "0. Start",
+      "level_title": "Zero-to-Disciplined Orientation",
+      "pat": "sip_growth",
+      "badge": "SIMULATED: Steady Investing Curve",
+      "title": "Trading vs Investing: Where Wealth Is Made",
+      "title_hi": "ट्रेडिंग बनाम इन्वेस्टिंग",
+      "summary_pts": [
+        "Most beginners lose by rushing into fast intraday/F&O without risk math.",
+        "Long-term investing (Index Funds + quality businesses) builds calm core wealth.",
+        "Active trading is a skill — test it on Butterfly's Simulator before using real cash."
+      ]
+    },
+    {
+      "seq": 3,
+      "id": "T1_L0_3",
+      "level_idx": 0,
+      "level_name": "0. Start",
+      "level_title": "Zero-to-Disciplined Orientation",
+      "pat": "rr_zone",
+      "badge": "SIMULATED: Readiness Gate",
+      "title": "The Real-Money Readiness Gate",
+      "title_hi": "असली पैसा लगाने से पहले तैयारी टेस्ट",
+      "summary_pts": [
+        "Commit to zero real-money trading until your simulated capstone and risk discipline are proven.",
+        "Even experienced traders lose 40%+ of trades — survival comes from respecting Stop-Loss.",
+        "No course guarantees profits; real edge comes from disciplined execution over time."
+      ]
+    },
+    {
+      "seq": 4,
+      "id": "T1_L1_1",
+      "level_idx": 1,
+      "level_name": "1. Basics",
+      "level_title": "Market Basics, Demat & Jargon",
+      "pat": "uptrend",
+      "badge": "SIMULATED: Demand > Supply",
+      "title": "Shares, Indices (NIFTY/SENSEX) & Price Discovery",
+      "title_hi": "शेयर, इंडेक्स और दाम कैसे चलते हैं",
+      "summary_pts": [
+        "A share is real part-ownership in a business; price rises when buyer demand exceeds supply.",
+        "Broad indices (NIFTY 50 / SENSEX) track top Indian companies and show overall market mood.",
+        "Always check broad market mood before studying individual stock setups."
+      ]
+    },
+    {
+      "seq": 5,
+      "id": "T1_L1_2",
+      "level_idx": 1,
+      "level_name": "1. Basics",
+      "level_title": "Market Basics, Demat & Jargon",
+      "pat": "sip_growth",
+      "badge": "SEBI Safety & Demat Shield",
+      "title": "Demat Account, SEBI & Scam Shield",
+      "title_hi": "डीमैट अकाउंट, SEBI और स्कैम से बचाव",
+      "summary_pts": [
+        "You need a SEBI-registered broker + CDSL/NSDL Demat account (PAN, Aadhaar & bank link) to hold shares.",
+        "SEBI regulates Indian markets to protect investors — verify any advisor's SEBI registration first.",
+        "Red flag: Any Telegram/WhatsApp group promising 'guaranteed 20% monthly' or 'sure-shot calls' is a scam."
+      ]
+    },
+    {
+      "seq": 6,
+      "id": "T1_L1_3",
+      "level_idx": 1,
+      "level_name": "1. Basics",
+      "level_title": "Market Basics, Demat & Jargon",
+      "pat": "support_volume",
+      "badge": "SIMULATED: Market Jargon Map",
+      "title": "Essential Market Jargon (Bid/Ask, Liquidity, Circuits, Cap)",
+      "title_hi": "ज़रूरी मार्केट शब्द (लिक्विडिटी, सर्किट, कैप)",
+      "summary_pts": [
+        "Bid = highest buyer price; Ask = lowest seller price. Tight Bid-Ask spread means high liquidity.",
+        "Upper/Lower Circuit = exchange freeze limit when a stock moves too sharply in one day.",
+        "Delivery (CNC) = hold for days/years; Intraday (MIS) = square off same day. Market Cap splits Large, Mid & Small caps."
+      ]
+    },
+    {
+      "seq": 7,
+      "id": "T1_L1_4",
+      "level_idx": 1,
+      "level_name": "1. Basics",
+      "level_title": "Market Basics, Demat & Jargon",
+      "pat": "ema",
+      "badge": "SIMULATED: Controlled Order Entry",
+      "title": "Order Types: Market, Limit, SL & SL-M",
+      "title_hi": "ऑर्डर के प्रकार: मार्केट, लिमिट और SL",
+      "summary_pts": [
+        "Market Order fills immediately at whatever price is available — risky during sudden spikes.",
+        "Limit Order lets you set the exact maximum buy price (or minimum sell price) you accept.",
+        "SL (Stop-Loss Limit) triggers an automatic exit if price moves against your plan."
+      ]
+    },
+    {
+      "seq": 8,
+      "id": "T1_L1_5",
+      "level_idx": 1,
+      "level_name": "1. Basics",
+      "level_title": "Market Basics, Demat & Jargon",
+      "pat": "news_spike",
+      "badge": "SIMULATED: 9:15–3:30 Session Flow",
+      "title": "Market Timings (9:15–3:30) & Session Behavior",
+      "title_hi": "मार्केट टाइमिंग (9:15–3:30) और सेशन मूड",
+      "summary_pts": [
+        "9:00–9:15 AM IST = Pre-Open session where opening price is discovered.",
+        "9:15–9:45 AM = High opening volatility (beginners should observe, not chase random candles).",
+        "11:30 AM–1:30 PM = Often quiet/choppy mid-day; 2:15–3:30 PM = Institutional closing activity."
+      ]
+    },
+    {
+      "seq": 9,
+      "id": "T1_L2_1",
+      "level_idx": 2,
+      "level_name": "2. Charts",
+      "level_title": "Candlesticks & Price Action",
+      "pat": "support_volume",
+      "badge": "SIMULATED: Live Candle Anatomy",
+      "title": "Reading Any Candlestick in 10 Seconds",
+      "title_hi": "10 सेकंड में कोई भी कैंडल पढ़ें",
+      "summary_pts": [
+        "Green candle = Close above Open (buyers won); Red candle = Close below Open (sellers won).",
+        "Long lower wick = buyers aggressively rejected lower prices; long upper wick = sellers pushed price down.",
+        "A big solid body with small wicks shows strong directional conviction."
+      ]
+    },
+    {
+      "seq": 10,
+      "id": "T1_L2_2",
+      "level_idx": 2,
+      "level_name": "2. Charts",
+      "level_title": "Candlesticks & Price Action",
+      "pat": "uptrend",
+      "badge": "SIMULATED: Higher Highs & Higher Lows",
+      "title": "Market Structure: Trends (HH/HL vs LH/LL)",
+      "title_hi": "मार्केट ट्रेंड: हायर हाई और लोअर लो",
+      "summary_pts": [
+        "Uptrend = Higher Highs (HH) and Higher Lows (HL) — buyers defend every pullback higher.",
+        "Downtrend = Lower Highs (LH) and Lower Lows (LL) — rallies keep getting sold.",
+        "Never fight the dominant trend; a broken Higher Low is your first warning that an uptrend is weakening."
+      ]
+    },
+    {
+      "seq": 11,
+      "id": "T1_L2_3",
+      "level_idx": 2,
+      "level_name": "2. Charts",
+      "level_title": "Candlesticks & Price Action",
+      "pat": "support_volume",
+      "badge": "SIMULATED: Signals at Key S/R",
+      "title": "Support, Resistance & Key Candle Signals",
+      "title_hi": "सपोर्ट, रेज़िस्टेंस और कैंडल सिग्नल",
+      "summary_pts": [
+        "Support = price floor where buyers repeatedly step in; Resistance = ceiling where sellers appear.",
+        "Key signals (Hammer, Bullish Engulfing, Doji) ONLY matter when they appear at Support or Resistance.",
+        "The same Hammer in the middle of nowhere has very low reliability — location comes before pattern."
+      ]
+    },
+    {
+      "seq": 12,
+      "id": "T1_L2_4",
+      "level_idx": 2,
+      "level_name": "2. Charts",
+      "level_title": "Candlesticks & Price Action",
+      "pat": "breakout_trap",
+      "badge": "SIMULATED: Breakout vs Fakeout Trap",
+      "title": "Breakouts, Retests & Fakeout Traps",
+      "title_hi": "ब्रेकआउट, रीटेस्ट और फेकआउट ट्रैप",
+      "summary_pts": [
+        "Real breakout = strong candle close ABOVE resistance backed by above-average volume.",
+        "Fakeout (bull trap) = weak candle pokes above resistance on low volume and snaps right back inside.",
+        "Safer entry: wait for a calm 'Retest' where old resistance turns into new support."
+      ]
+    },
+    {
+      "seq": 13,
+      "id": "T1_L3_1",
+      "level_idx": 3,
+      "level_name": "3. Tools",
+      "level_title": "Indicators, Volume & Volatility Tools",
+      "pat": "ema",
+      "badge": "SIMULATED: Clean EMA 9 & 21",
+      "title": "Moving Averages (EMA 9 & 21) Without Clutter",
+      "title_hi": "EMA 9 और 21 से साफ ट्रेंड रीडिंग",
+      "summary_pts": [
+        "EMA 9 tracks fast momentum; EMA 21 tracks medium trend health — keep charts clean with just 2 lines.",
+        "In a strong uptrend, price pulls back near EMA 21 and resumes upward; flat/tangled EMAs warn of chop.",
+        "Indicators lag price — use EMAs to confirm structure, never as a blind robot."
+      ]
+    },
+    {
+      "seq": 14,
+      "id": "T1_L3_2",
+      "level_idx": 3,
+      "level_name": "3. Tools",
+      "level_title": "Indicators, Volume & Volatility Tools",
+      "pat": "support_volume",
+      "badge": "SIMULATED: Volume & VWAP",
+      "title": "Volume-Price Confirmation & VWAP",
+      "title_hi": "वॉल्यूम कन्फर्मेशन और VWAP",
+      "summary_pts": [
+        "Volume is fuel: rising price + rising volume = healthy move; rising price + shrinking volume = caution.",
+        "VWAP (Volume Weighted Average Price) shows the average price institutions paid during the day.",
+        "Above VWAP = intraday buyers have the upper hand; below VWAP = sellers control intraday bias."
+      ]
+    },
+    {
+      "seq": 15,
+      "id": "T1_L3_3",
+      "level_idx": 3,
+      "level_name": "3. Tools",
+      "level_title": "Indicators, Volume & Volatility Tools",
+      "pat": "choppy",
+      "badge": "SIMULATED: RSI Momentum",
+      "title": "RSI, Momentum & Divergence",
+      "title_hi": "RSI, मोमेंटम और डाइवर्जेंस",
+      "summary_pts": [
+        "RSI measures recent upward vs downward momentum (0–100 scale, typically 14-period).",
+        "Myth buster: RSI > 70 does NOT mean 'sell immediately' — strong trends can stay above 70 for weeks!",
+        "Bearish Divergence (Price makes Higher High, RSI makes Lower High) warns momentum is fading."
+      ]
+    },
+    {
+      "seq": 16,
+      "id": "T1_L3_4",
+      "level_idx": 3,
+      "level_name": "3. Tools",
+      "level_title": "Indicators, Volume & Volatility Tools",
+      "pat": "rr_zone",
+      "badge": "SIMULATED: ATR & Multi-Timeframe",
+      "title": "ATR, Slippage & Multi-Timeframe Alignment",
+      "title_hi": "ATR, स्लिपेज और मल्टी-टाइमफ्रेम",
+      "summary_pts": [
+        "ATR (Average True Range) measures normal candle size — volatile stocks need wider SL & smaller qty.",
+        "Slippage = difference between expected price and actual fill price (higher in fast/illiquid moves).",
+        "Top-Down rule: check Daily chart for main trend, then zoom to 15m/1H for clean entry timing."
+      ]
+    },
+    {
+      "seq": 17,
+      "id": "T2_L4_1",
+      "level_idx": 4,
+      "level_name": "4. Risk 🔒",
+      "level_title": "Risk Math & Portfolio Protection (Mandatory)",
+      "pat": "rr_zone",
+      "badge": "SIMULATED: 1%–2% Position Sizing",
+      "title": "The 1%–2% Position Sizing Rule",
+      "title_hi": "1%–2% रिस्क नियम (क्वांटिटी कैसे चुनें)",
+      "summary_pts": [
+        "Never risk more than 1%–2% of total capital on a single trade.",
+        "Formula: Quantity = Risk ₹ ÷ (Entry − Stop-Loss). Example: ₹1,000 risk ÷ ₹20 SL = 50 shares.",
+        "Small controlled losses keep you alive through inevitable 5-trade losing streaks."
+      ]
+    },
+    {
+      "seq": 18,
+      "id": "T2_L4_2",
+      "level_idx": 4,
+      "level_name": "4. Risk 🔒",
+      "level_title": "Risk Math & Portfolio Protection (Mandatory)",
+      "pat": "rr_zone",
+      "badge": "SIMULATED: 1:2 R:R & Trailing SL",
+      "title": "Mandatory Stop-Loss, 1:2 R:R & Trailing SL",
+      "title_hi": "स्टॉप-लॉस, 1:2 R:R और ट्रेलिंग SL",
+      "summary_pts": [
+        "At 1:2 R:R, winning just 4 out of 10 trades still leaves you ahead mathematically (+2R before charges).",
+        "Place Stop-Loss right below chart structure (swing low/support), never widen SL out of hope.",
+        "Use a Trailing Stop-Loss (moving SL to breakeven/higher lows) to protect profits on big trends."
+      ]
+    },
+    {
+      "seq": 19,
+      "id": "T2_L4_3",
+      "level_idx": 4,
+      "level_name": "4. Risk 🔒",
+      "level_title": "Risk Math & Portfolio Protection (Mandatory)",
+      "pat": "falling_knife",
+      "badge": "SIMULATED: Portfolio Risk Caps",
+      "title": "Portfolio Risk: Sector Exposure & Daily/Monthly Loss Limits",
+      "title_hi": "पोर्टफोलियो रिस्क: सेक्टर कैप और लॉस लिमिट",
+      "summary_pts": [
+        "Buying 4 different banking stocks is NOT diversification — one RBI shock hits all 4 together (correlated risk).",
+        "Cap exposure to max 25%–30% per sector and never average down a broken short-term trade.",
+        "Set hard kill-switches: stop for the day at −2% daily loss, and pause/halve size at −6% monthly drawdown."
+      ]
+    },
+    {
+      "seq": 20,
+      "id": "T2_L4_4",
+      "level_idx": 4,
+      "level_name": "4. Risk 🔒",
+      "level_title": "Risk Math & Portfolio Protection (Mandatory)",
+      "pat": "rr_zone",
+      "badge": "VERIFIED: FY 2026–27 Indian Tax Rules",
+      "title": "Real Indian Charges, Slippage & Tax Reality (STT, STCG, LTCG)",
+      "title_hi": "भारतीय चार्ज, स्लिपेज और टैक्स (STCG/LTCG)",
+      "summary_pts": [
+        "Every order pays Brokerage + STT + Exchange + SEBI + GST + Stamp Duty — overtrading silently bleeds small accounts.",
+        "Finance (No. 2) Act, 2024 (effective 23 July 2024; unchanged for FY 2026–27): Listed Equity STCG (≤12m, Sec 111A) = 20%; LTCG (>12m, Sec 112A) = 12.5% above ₹1.25L/FY.",
+        "Intraday/F&O profits are taxed as business income (slab rate); Crypto/VDA gains face flat 30% (Sec 115BBH)."
+      ]
+    },
+    {
+      "seq": 21,
+      "id": "T2_L5_1",
+      "level_idx": 5,
+      "level_name": "5. Select",
+      "level_title": "Stock Selection & Market Regimes",
+      "pat": "choppy",
+      "badge": "SIMULATED: Trending vs Sideways",
+      "title": "Market Regimes: Trending vs Sideways (When NOT to Trade)",
+      "title_hi": "ट्रेंडिंग बनाम साइडवेज़ (कब ट्रेड न करें)",
+      "summary_pts": [
+        "Markets spend ~60%–70% of the time sideways/choppy — breakout strategies bleed badly in chop!",
+        "Check broad index structure first: trending index = press clean setups; choppy index = sit in cash or cut size.",
+        "Sitting in cash on a low-edge day IS an active, disciplined trading position."
+      ]
+    },
+    {
+      "seq": 22,
+      "id": "T2_L5_2",
+      "level_idx": 5,
+      "level_name": "5. Select",
+      "level_title": "Stock Selection & Market Regimes",
+      "pat": "support_volume",
+      "badge": "SIMULATED: Liquidity Screener",
+      "title": "Liquidity & Stock Screener Filters",
+      "title_hi": "लिक्विडिटी और स्टॉक स्क्रीनर फ़िल्टर",
+      "summary_pts": [
+        "Filter out illiquid penny stocks: look for strong average daily turnover, tight Bid-Ask spread, and clean candles.",
+        "Avoid stocks stuck in repeated 5% Upper/Lower circuits where you cannot exit when needed.",
+        "Good screener filters narrow 2,000+ stocks down to 20–30 clean, institutional-grade names."
+      ]
+    },
+    {
+      "seq": 23,
+      "id": "T2_L5_3",
+      "level_idx": 5,
+      "level_name": "5. Select",
+      "level_title": "Stock Selection & Market Regimes",
+      "pat": "uptrend",
+      "badge": "SIMULATED: Relative Strength",
+      "title": "Sector Strength & Relative Strength (RS)",
+      "title_hi": "सेक्टर स्ट्रेंथ और रिलेटिव स्ट्रेंथ",
+      "summary_pts": [
+        "When the broad index falls −1% but a sector/stock holds flat or green, that's Relative Strength (institutional demand).",
+        "Pick strong stocks inside strong sectors — swimming with sector tailwinds boosts win rate.",
+        "Avoid buying the weakest 'cheap-looking' laggard in a falling sector."
+      ]
+    },
+    {
+      "seq": 24,
+      "id": "T2_L5_4",
+      "level_idx": 5,
+      "level_name": "5. Select",
+      "level_title": "Stock Selection & Market Regimes",
+      "pat": "uptrend",
+      "badge": "SIMULATED: 5–8 Stock Watchlist",
+      "title": "Building a Focused Daily/Weekly Watchlist",
+      "title_hi": "फोकस्ड 5–8 स्टॉक वॉचलिस्ट बनाना",
+      "summary_pts": [
+        "Track a tight list of 5–8 liquid leaders instead of 100 random noisy tickers.",
+        "Prep your watchlist AFTER market close (calm mind) with exact key S/R levels marked in advance.",
+        "During market hours, only execute pre-planned alerts — no impulsive mid-day hunting."
+      ]
+    },
+    {
+      "seq": 25,
+      "id": "T2_L6_1",
+      "level_idx": 6,
+      "level_name": "6. Strategy",
+      "level_title": "Strategy Building & Backtesting",
+      "pat": "rr_zone",
+      "badge": "SIMULATED: Written Rulebook",
+      "title": "Writing Unambiguous Rules (Entry, Stop, Target, Invalidation)",
+      "title_hi": "लिखे हुए नियम: एंट्री, स्टॉप और टार्गेट",
+      "summary_pts": [
+        "If you can't write your setup rules in 4 clear bullet points, you don't have a strategy — you have a hunch.",
+        "Every written rulebook defines: (1) Regime filter, (2) Exact Entry trigger, (3) Hard SL/Invalidation, (4) Exit/Target rule.",
+        "Written rules eliminate hesitation and let you test whether your edge is real."
+      ]
+    },
+    {
+      "seq": 26,
+      "id": "T2_L6_2",
+      "level_idx": 6,
+      "level_name": "6. Strategy",
+      "level_title": "Strategy Building & Backtesting",
+      "pat": "support_volume",
+      "badge": "SIMULATED: 3 Core Sample Setups",
+      "title": "3 Core Sample Setups (Pullback, Breakout-Retest, Range)",
+      "title_hi": "3 कोर सैंपल सेटअप (पुलबैक, ब्रेकआउट, रेंज)",
+      "summary_pts": [
+        "Setup 1 (Trend Pullback): Uptrend (above EMA 21) → calm pullback to EMA/Support → bullish rejection candle → SL below swing low.",
+        "Setup 2 (Breakout + Retest): Multi-week resistance breaks on >1.5× volume → low-volume retest of old resistance → enter on bounce.",
+        "Setup 3 (Range Reversal): Well-defined horizontal box → fade extreme support/resistance with tight SL outside the box. Master ONE first!"
+      ]
+    },
+    {
+      "seq": 27,
+      "id": "T2_L6_3",
+      "level_idx": 6,
+      "level_name": "6. Strategy",
+      "level_title": "Strategy Building & Backtesting",
+      "pat": "uptrend",
+      "badge": "SIMULATED: Expectancy & Drawdown",
+      "title": "Backtesting: Win Rate, Expectancy & Max Drawdown",
+      "title_hi": "बैकटेस्टिंग: विन रेट, एक्सपेक्टेंसी और ड्रॉडाउन",
+      "summary_pts": [
+        "Backtesting = applying your exact written rules to 50–100 past historical charts BEFORE risking money.",
+        "Expectancy = (Win% × Avg Win) − (Loss% × Avg Loss). Positive expectancy = mathematical edge!",
+        "Track Max Drawdown (worst peak-to-trough losing streak) so you know the pain your system can cause."
+      ]
+    },
+    {
+      "seq": 28,
+      "id": "T2_L6_4",
+      "level_idx": 6,
+      "level_name": "6. Strategy",
+      "level_title": "Strategy Building & Backtesting",
+      "pat": "choppy",
+      "badge": "SIMULATED: Net Edge & Overfitting",
+      "title": "Net Edge After Charges & Avoiding Overfitting",
+      "title_hi": "चार्ज के बाद नेट एज और ओवरफिटिंग से बचाव",
+      "summary_pts": [
+        "Always deduct realistic brokerage, STT, GST & slippage from backtest results — tiny 0.3% scalps often turn negative after costs!",
+        "Overfitting = tweaking 10 parameters until past data looks '100% perfect', which then fails completely on fresh data.",
+        "Test across BOTH a bull year and a choppy/bear year (out-of-sample testing) to prove real robustness."
+      ]
+    },
+    {
+      "seq": 29,
+      "id": "T2_L7_1",
+      "level_idx": 7,
+      "level_name": "7. Execute",
+      "level_title": "Execution Playbook & Trading Psychology",
+      "pat": "ema",
+      "badge": "SIMULATED: Intraday vs Swing",
+      "title": "Intraday vs Swing vs Positional: Picking Your Style",
+      "title_hi": "इंट्राडे बनाम स्विंग बनाम पोज़िशनल",
+      "summary_pts": [
+        "Intraday (minutes–hours): high screen stress, fast noise, high transaction cost — hardest for students/working people.",
+        "Swing Trading (2 days–3 weeks): uses Daily/1H charts, calmer evening prep, cleaner R:R — ideal for most learners.",
+        "Positional (weeks–months): rides big structural/earnings trends with minimal daily screen time."
+      ]
+    },
+    {
+      "seq": 30,
+      "id": "T2_L7_2",
+      "level_idx": 7,
+      "level_name": "7. Execute",
+      "level_title": "Execution Playbook & Trading Psychology",
+      "pat": "news_spike",
+      "badge": "SIMULATED: Gaps, Shorting & Circuits",
+      "title": "Gap Up/Down, Overnight Risk, Shorting & Circuit Rules",
+      "title_hi": "गैप अप/डाउन, शॉर्ट सेलिंग और सर्किट नियम",
+      "summary_pts": [
+        "Overnight news can cause a Gap Down BELOW your Stop-Loss — size swing trades so even a surprise gap doesn't break you.",
+        "Short Selling in Indian cash equities is strictly Intraday (MIS) — failing to cover before 3:15 PM triggers auction penalties!",
+        "Never chase a huge +5% Gap Up open; let the first 15–30 minutes reveal whether buyers hold or book profit."
+      ]
+    },
+    {
+      "seq": 31,
+      "id": "T2_L7_3",
+      "level_idx": 7,
+      "level_name": "7. Execute",
+      "level_title": "Execution Playbook & Trading Psychology",
+      "pat": "fomo_trap",
+      "badge": "SIMULATED: FOMO & 2-Loss Rule",
+      "title": "Beating FOMO, Revenge Trading & The 2-Loss Rule",
+      "title_hi": "FOMO, रिवेंज ट्रेडिंग और 2-लॉस नियम",
+      "summary_pts": [
+        "Chasing a +6% vertical green candle puts you right where early buyers book profit — missing a move costs ₹0!",
+        "After a Stop-Loss hit, ego demands instant payback (Revenge Trading) — always your worst trade.",
+        "Hard Rule: 2 consecutive losses in a session = close the screen immediately (2-Loss Cooldown)."
+      ]
+    },
+    {
+      "seq": 32,
+      "id": "T2_L7_4",
+      "level_idx": 7,
+      "level_name": "7. Execute",
+      "level_title": "Execution Playbook & Trading Psychology",
+      "pat": "uptrend",
+      "badge": "SIMULATED: Mistake Journal Loop",
+      "title": "Mistake Journaling & Weekly Self-Review",
+      "title_hi": "मिस्टेक जर्नल और वीकली रिव्यू",
+      "summary_pts": [
+        "Separate 'Good Loss' (followed rules, SL hit cleanly) from 'Bad Loss' (FOMO, No SL, Revenge, Over-sized).",
+        "Tag every virtual trade in Butterfly's Journal tab (Mistake Notebook) and add a 1-line lesson.",
+        "Eliminating just your top 2 behavioral leaks improves results faster than adding any new indicator."
+      ]
+    },
+    {
+      "seq": 33,
+      "id": "T3_L8_1",
+      "level_idx": 8,
+      "level_name": "8. Macro",
+      "level_title": "News → Sector Impact & Macro Engine",
+      "pat": "news_spike",
+      "badge": "SIMULATED: RBI Rate Ripple",
+      "title": "RBI Policy, Interest Rates & Banking/Auto Ripple",
+      "title_hi": "RBI पॉलिसी और ब्याज दरों का असर",
+      "summary_pts": [
+        "Lower repo rates reduce borrowing cost → tailwind for Banks, NBFCs, Auto & Realty; higher rates cool inflation but tighten credit.",
+        "Watch RBI's commentary/stance (Accommodative vs Hawkish), not just the headline rate cut.",
+        "Wait 10–15 mins after policy headlines for two-way algo whipsaws to settle."
+      ]
+    },
+    {
+      "seq": 34,
+      "id": "T3_L8_2",
+      "level_idx": 8,
+      "level_name": "8. Macro",
+      "level_title": "News → Sector Impact & Macro Engine",
+      "pat": "support_volume",
+      "badge": "SIMULATED: Crude, Gold & Rupee",
+      "title": "Crude Oil, Gold & Rupee (USD/INR) Chain Reaction",
+      "title_hi": "कच्चा तेल, सोना और रुपया चेन रिएक्शन",
+      "summary_pts": [
+        "India imports ~85% of its crude oil — sharp crude spikes squeeze Aviation, Paints & Tyre margins.",
+        "Weaker Rupee (rising USD/INR) lifts USD-billing IT & Pharma exporters while raising import bills.",
+        "Gold typically acts as a fear/inflation hedge when real yields fall or geopolitical risk rises."
+      ]
+    },
+    {
+      "seq": 35,
+      "id": "T3_L8_3",
+      "level_idx": 8,
+      "level_name": "8. Macro",
+      "level_title": "News → Sector Impact & Macro Engine",
+      "pat": "news_spike",
+      "badge": "SIMULATED: Fed, Bonds & FII/DII",
+      "title": "US Fed, Global Cues, Bond Yields & FII/DII Flows",
+      "title_hi": "US फेड, बॉन्ड यील्ड और FII/DII फ्लो",
+      "summary_pts": [
+        "Rising US 10Y Treasury yields and strong Dollar Index (DXY) often pull FII flows out of emerging markets.",
+        "India's domestic SIP/DII flows increasingly cushion FII selling during sharp dips.",
+        "Track multi-week FII/DII trend rather than obsessing over a single day's buy/sell figure."
+      ]
+    },
+    {
+      "seq": 36,
+      "id": "T3_L8_4",
+      "level_idx": 8,
+      "level_name": "8. Macro",
+      "level_title": "News → Sector Impact & Macro Engine",
+      "pat": "choppy",
+      "badge": "SIMULATED: Earnings & Event Risk",
+      "title": "Earnings Surprises, Budget & High-Volatility Events",
+      "title_hi": "रिज़ल्ट्स, बजट और हाई-वोलैटिलिटी इवेंट",
+      "summary_pts": [
+        "Markets price the NEXT 12 months: beating last quarter's profit while cutting future guidance often causes a sell-off!",
+        "Union Budget, Elections & Earnings days create huge overnight gaps and wide Bid-Ask spreads.",
+        "Safest rule: reduce position size or wait until post-event price structure stabilizes."
+      ]
+    },
+    {
+      "seq": 37,
+      "id": "T3_L9_1",
+      "level_idx": 9,
+      "level_name": "9. Invest",
+      "level_title": "Deep Fundamental Investing (Varsity-Grade)",
+      "pat": "sip_growth",
+      "badge": "SIMULATED: Financial Statements",
+      "title": "Income Statement & Balance Sheet Essentials",
+      "title_hi": "इनकम स्टेटमेंट और बैलेंस शीट की समझ",
+      "summary_pts": [
+        "Income Statement (P&L) shows Revenue, Operating Margin (EBITDA), and Net Profit growth over 3–5 years.",
+        "Balance Sheet shows Assets vs Liabilities: check Debt-to-Equity (<0.5–1 preferred for non-banks) and Reserves.",
+        "Consistent sales growth + stable margins + low debt = resilient business foundation."
+      ]
+    },
+    {
+      "seq": 38,
+      "id": "T3_L9_2",
+      "level_idx": 9,
+      "level_name": "9. Invest",
+      "level_title": "Deep Fundamental Investing (Varsity-Grade)",
+      "pat": "uptrend",
+      "badge": "SIMULATED: Cash Flow & Valuation",
+      "title": "Cash Flow Reality & Valuation (P/E, P/B, ROE, ROCE)",
+      "title_hi": "कैश फ्लो और वैल्यूएशन (P/E, ROE, ROCE)",
+      "summary_pts": [
+        "Profit on paper can be manipulated — Operating Cash Flow (OCF) and Free Cash Flow (FCF) prove real cash entered the bank!",
+        "Quality ratios: ROCE & ROE (>15% healthy) show how efficiently management compounds capital.",
+        "Valuation: Compare P/E, P/B & EV/EBITDA against the company's own growth (PEG) and sector peers — never overpay for hype."
+      ]
+    },
+    {
+      "seq": 39,
+      "id": "T3_L9_3",
+      "level_idx": 9,
+      "level_name": "9. Invest",
+      "level_title": "Deep Fundamental Investing (Varsity-Grade)",
+      "pat": "sip_growth",
+      "badge": "SIMULATED: Corporate Actions",
+      "title": "Corporate Actions: Dividends, Splits, Bonus & Buybacks",
+      "title_hi": "डिविडेंड, स्प्लिट, बोनस और बायबैक",
+      "summary_pts": [
+        "Dividend = share of company profits paid directly to your bank account (check Ex-Dividend date).",
+        "Stock Split (e.g., 1:5) & Bonus (e.g., 1:1) increase your share count while reducing share price proportionally — total value stays SAME!",
+        "Buyback = company repurchases its own shares (often signaling management believes shares are undervalued)."
+      ]
+    },
+    {
+      "seq": 40,
+      "id": "T3_L9_4",
+      "level_idx": 9,
+      "level_name": "9. Invest",
+      "level_title": "Deep Fundamental Investing (Varsity-Grade)",
+      "pat": "falling_knife",
+      "badge": "SIMULATED: IPOs & Red Flags",
+      "title": "IPOs, Red Flags & Penny-Stock Pump Traps",
+      "title_hi": "IPO, रेड फ्लैग्स और पेनी स्टॉक ट्रैप",
+      "summary_pts": [
+        "In an IPO, check Fresh Issue (money grows the business) vs OFS (existing owners cashing out) and compare valuation to listed peers.",
+        "Major red flags: High promoter pledging, frequent auditor resignations, falling promoter holding, and unexplained related-party loans.",
+        "Avoid ₹5–₹20 'penny stock tips' pushed via SMS/YouTube — classic pump-and-dump traps."
+      ]
+    },
+    {
+      "seq": 41,
+      "id": "T3_L9_5",
+      "level_idx": 9,
+      "level_name": "9. Invest",
+      "level_title": "Deep Fundamental Investing (Varsity-Grade)",
+      "pat": "sip_growth",
+      "badge": "SIMULATED: Asset Allocation & SIP",
+      "title": "Core Wealth Engine: Index Funds, SIP & Asset Allocation",
+      "title_hi": "इंडेक्स फंड, SIP और एसेट एलोकेशन",
+      "summary_pts": [
+        "Before investing a rupee: build a 6-month Emergency Fund + basic Health/Term insurance so you never sell stocks in panic.",
+        "Low-cost Index Fund SIPs beat inflation (~6%+) over 10–15 years via rupee-cost averaging without stock-picking stress.",
+        "Balance Asset Allocation (Equity for growth + Debt for stability + 5–10% Gold hedge) and rebalance once a year."
+      ]
+    },
+    {
+      "seq": 42,
+      "id": "T3_L10_1",
+      "level_idx": 10,
+      "level_name": "10. F&O Shield",
+      "level_title": "F&O Reality & Survival Shield (Educational)",
+      "pat": "choppy",
+      "badge": "SIMULATED: Derivatives Basics",
+      "title": "Futures & Options Decoded Simply (Calls, Puts, Lot Size)",
+      "title_hi": "फ्यूचर्स और ऑप्शंस को सरल भाषा में समझें",
+      "summary_pts": [
+        "Derivatives derive value from an underlying stock/index and trade in fixed Lot Sizes with an Expiry Date.",
+        "Call Option = right to buy at a Strike Price (bullish bet); Put Option = right to sell (bearish/hedge bet).",
+        "Unlike delivery shares (which you can hold forever), Options expire worthless if wrong on direction OR timing."
+      ]
+    },
+    {
+      "seq": 43,
+      "id": "T3_L10_2",
+      "level_idx": 10,
+      "level_name": "10. F&O Shield",
+      "level_title": "F&O Reality & Survival Shield (Educational)",
+      "pat": "falling_knife",
+      "badge": "MANDATORY (Lesson 43): Theta & IV Crush",
+      "title": "Time Decay (Theta), IV Crush & Expiry Traps",
+      "title_hi": "टाइम डिके (थीटा), IV क्रश और एक्सपायरी ट्रैप (अनिवार्य)",
+      "summary_pts": [
+        "Option Greeks in plain English: Delta (speed), Theta (daily time decay), Vega (volatility sensitivity), Gamma (expiry whip).",
+        "Theta melts an option buyer's premium EVERY day — even if the market stays flat, buyers lose money!",
+        "'Hero-Zero' expiry gambles suffer brutal Theta + IV Crush; most OTM options expire at ₹0.05."
+      ]
+    },
+    {
+      "seq": 44,
+      "id": "T3_L10_3",
+      "level_idx": 10,
+      "level_name": "10. F&O Shield",
+      "level_title": "F&O Reality & Survival Shield (Educational)",
+      "pat": "falling_knife",
+      "badge": "MANDATORY (Lesson 44): Official SEBI Study",
+      "title": "SEBI's 93% F&O Loss Reality & Leverage Danger",
+      "title_hi": "SEBI की 93% F&O लॉस रिपोर्ट और लिवरेज का ख़तरा (अनिवार्य)",
+      "summary_pts": [
+        "Official SEBI Study (Press Release No. 22/2024 & 37/2024, 23 Sep 2024): 93% of >1 crore individual equity F&O traders incurred net losses between FY22–FY24 (total losses > ₹1.8 lakh crore; avg ~₹2 lakh/trader incl. costs).",
+        "SEBI's July 2025 follow-up found ~91% of individual equity derivatives traders still lost money in FY25 (net losses ~₹1.06 lakh crore).",
+        "Most F&O profits went to algorithmic Prop desks & FPIs — beginners should master cash equity discipline first and avoid F&O speculation."
+      ]
+    },
+    {
+      "seq": 45,
+      "id": "T3_L10_4",
+      "level_idx": 10,
+      "level_name": "10. F&O Shield",
+      "level_title": "F&O Reality & Survival Shield (Educational)",
+      "pat": "rr_zone",
+      "badge": "SIMULATED: Hedging & Survival",
+      "title": "Strict Survival Rules (If You Ever Study Hedging Later)",
+      "title_hi": "हेजिंग और सख्त सर्वाइवल नियम",
+      "summary_pts": [
+        "Derivatives were originally invented for Hedging (insuring an existing portfolio), NOT naked lottery speculation.",
+        "Defined-risk structures (like Protective Puts or spreads) cap max loss, whereas naked option selling carries unlimited tail risk.",
+        "Golden Shield: Never trade F&O with borrowed money, emergency funds, or without years of cash-market discipline."
+      ]
+    },
+    {
+      "seq": 46,
+      "id": "T3_L11_1",
+      "level_idx": 11,
+      "level_name": "11. Capstone 🔒",
+      "level_title": "Final Capstone & Readiness Gate (Mandatory)",
+      "pat": "uptrend",
+      "badge": "CAPSTONE STEP 1: Personal Plan",
+      "title": "Your Written Personal Trading & Investing Plan",
+      "title_hi": "आपका लिखित ट्रेडिंग और इन्वेस्टिंग प्लान",
+      "summary_pts": [
+        "Lock your core split: e.g., 70%–80% calm long-term Index/Quality Investing + small simulated learning allocation.",
+        "Write your exact 1 setup, max risk per trade (≤1%–2%), daily kill-switch (−2%), and weekly review day.",
+        "Consistency comes from executing ONE boring, written plan — not chasing excitement."
+      ]
+    },
+    {
+      "seq": 47,
+      "id": "T3_L11_2",
+      "level_idx": 11,
+      "level_name": "11. Capstone 🔒",
+      "level_title": "Final Capstone & Readiness Gate (Mandatory)",
+      "pat": "rr_zone",
+      "badge": "CAPSTONE STEP 2: 50-Trade Audit",
+      "title": "The 50–100 Trade Simulated Capstone & Journal Audit",
+      "title_hi": "50–100 सिम्युलेटेड ट्रेड और जर्नल ऑडिट",
+      "summary_pts": [
+        "Before ever risking real money, execute 50–100 disciplined virtual trades in Butterfly's Practice & Drills.",
+        "Log EVERY trade in your Mistake Notebook (Journal tab) and audit your real Win Rate, Avg R:R, and Top Behavioral Leak.",
+        "Only real logged data — not feelings — tells you whether your execution is disciplined."
+      ]
+    },
+    {
+      "seq": 48,
+      "id": "T3_L11_3",
+      "level_idx": 11,
+      "level_name": "11. Capstone 🔒",
+      "level_title": "Final Capstone & Readiness Gate (Mandatory)",
+      "pat": "sip_growth",
+      "badge": "CAPSTONE STEP 3: Graduation",
+      "title": "Final Graduation Exam & Realistic Next Steps",
+      "title_hi": "फाइनल ग्रेजुएशन और अगले कदम",
+      "summary_pts": [
+        "Passing the Graduation Exam proves you understand market structure, risk math, taxes, macro & psychology.",
+        "Realistic expectation: Markets always carry risk — no app or certificate guarantees profit.",
+        "Keep your Mistake Notebook active, start small if/when you invest later, and consult a SEBI-registered advisor for personal advice."
+      ]
+    }
+  ]
+}

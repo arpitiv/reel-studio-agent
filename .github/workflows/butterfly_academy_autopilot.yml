@@ -1,0 +1,54 @@
+name: Butterfly Academy & Trading Shorts Autopilot
+
+on:
+  schedule:
+    - cron: '30 3 * * *'  # 9:00 AM IST daily -> 2 Academy lessons/day until 48 done, then 1 Trading Short/day forever
+  workflow_dispatch:
+    inputs:
+      max_lessons:
+        description: 'Max Academy lessons to render in this run (Phase 1)'
+        required: false
+        default: '2'
+
+permissions:
+  contents: read
+
+jobs:
+  butterfly-video-autopilot:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install FFmpeg & Fonts
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-noto-core fonts-dejavu-core
+
+      - name: Install Python Dependencies
+        run: |
+          pip install -q -r requirements.txt
+          pip install -q edge-tts
+
+      - name: Run Butterfly 48-Lesson -> Infinite Shorts Autopilot
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+          GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_API_TOKEN: ${{ secrets.HF_API_TOKEN }}
+          HF_VAULT_REPO: ${{ secrets.HF_VAULT_REPO }}
+          MAKE_IG_WEBHOOK_URL: ${{ secrets.MAKE_IG_WEBHOOK_URL }}
+          BRAND_4_IG_USER_ID: ${{ secrets.BRAND_4_IG_USER_ID }}
+          BRAND_4_YT_REFRESH_TOKEN: ${{ secrets.BRAND_4_YT_REFRESH_TOKEN }}
+          BUTTERFLY_IG_USER_ID: ${{ secrets.BUTTERFLY_IG_USER_ID }}
+          BUTTERFLY_YT_REFRESH_TOKEN: ${{ secrets.BUTTERFLY_YT_REFRESH_TOKEN }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+        run: |
+          MAX_L="${{ github.event.inputs.max_lessons || '2' }}"
+          python3 agents/butterfly_video_autopilot.py --max-lessons "$MAX_L"
