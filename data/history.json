@@ -3103,6 +3103,69 @@
         "likes": null,
         "comments": null
       }
+    },
+    {
+      "timestamp": "2026-12-20T02:06:13.943463+00:00",
+      "brand_id": "brand_5_cinedecode",
+      "blueprint_id": "song_vault_v23",
+      "song_mode": true,
+      "song_id": "song_youth_01_maa_ke_sapne",
+      "title": "Tere Kadmon Mein Kainaat | Maa Ke Liye Mehnat",
+      "hook": "Tere Kadmon Mein Kainaat | Maa Ke Liye Mehnat TERE KADMON MEIN KAINAAT  •  HUSTLE",
+      "caption": "Aankhein laal par khwaab tere jaage hain Maa — ek din tera beta itihaas badlega. 🔥❤️\n\nSave for late-night study motivation.\n\n#study #hustle #maa #motivation #studentlife #hindirap #sochbadloyouth #shorts",
+      "tags": [
+        "maa",
+        "hustle",
+        "student motivation",
+        "hindi rap",
+        "hard work",
+        "soch badlo youth"
+      ],
+      "topic": "Tere Kadmon Mein Kainaat | Maa Ke Liye Mehnat",
+      "summary": "Original Hindi storytelling rap reel: Tere Kadmon Mein Kainaat | Maa Ke Liye Mehnat",
+      "template": "zack_rapid",
+      "recovery_mode": false,
+      "duration": 64.0,
+      "beats_count": 21,
+      "quality_score": 9.5,
+      "visual_score": 9.5,
+      "visual_fixes": 0,
+      "aira_verdict": "Song Vault v23.0 Scheduled Rap Drop",
+      "image_providers": [
+        "song_vault_v23",
+        "panchatantra_vault"
+      ],
+      "tts_engine": "lyria_original_rap",
+      "publish": {
+        "vault": {
+          "status": "ok",
+          "asset_id": 908629524,
+          "blob_sha": "997f9f13b1a1b995e7ea3bf91930d305d656a6f8",
+          "filename": "brand_5_cinedecode_20261220_0203_Tere_Kadmon_Mein_Kainaat_Maa_Ke_Liye.mp4",
+          "asset_api_url": "https://api.github.com/repos/arpitiv/reel-studio-agent/releases/assets/908629524",
+          "download_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/reels-vault/brand_5_cinedecode_20261220_0203_Tere_Kadmon_Mein_Kainaat_Maa_Ke_Liye.mp4",
+          "size_bytes": 8610966
+        },
+        "drive": {
+          "status": "skipped",
+          "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy."
+        },
+        "instagram": {
+          "status": "ok",
+          "provider": "make_webhook",
+          "ig_user_id": "17841475136584035",
+          "response": "Accepted"
+        },
+        "youtube": {
+          "status": "ok",
+          "video_id": "d56ofrC_Rl4"
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
     }
   ]
 }
