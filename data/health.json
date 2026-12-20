@@ -1,48 +1,50 @@
 {
-  "last_check": "2026-12-20T04:05:06.090571+00:00",
-  "overall_status": "HEALTHY",
+  "last_check": "2026-12-20T15:06:38.859508+00:00",
+  "overall_status": "ALERT",
   "auto_retried_date": "2026-12-15",
   "auto_retried_brands": [],
-  "alerts": [],
+  "alerts": [
+    "[Dimag Ki Chaal] No new reel produced in 38.5 hours."
+  ],
   "brand_status": {
     "brand_1_suspense": {
       "status": "HEALTHY",
-      "last_run_hours_ago": 3.8,
+      "last_run_hours_ago": 14.8,
       "last_title": "Achaayi Ka Anjaam",
       "recovery_mode": false,
       "publish_errors": []
     },
     "brand_2_whatif": {
-      "status": "HEALTHY",
-      "last_run_hours_ago": 27.5,
+      "status": "STALE",
+      "last_run_hours_ago": 38.5,
       "last_title": "Dark Psychology Hindi: Gaslighting Test",
       "recovery_mode": false,
       "publish_errors": []
     },
     "brand_3_thriller": {
       "status": "HEALTHY",
-      "last_run_hours_ago": 2.5,
+      "last_run_hours_ago": 13.5,
       "last_title": "Ghar Chhode Bina Roti Ki Keemat",
       "recovery_mode": false,
       "publish_errors": []
     },
     "brand_4_paisa": {
       "status": "HEALTHY",
-      "last_run_hours_ago": 2.3,
+      "last_run_hours_ago": 13.3,
       "last_title": "No Cost EMI Ka Asli Jahar",
       "recovery_mode": false,
       "publish_errors": []
     },
     "brand_5_cinedecode": {
       "status": "HEALTHY",
-      "last_run_hours_ago": 2.0,
+      "last_run_hours_ago": 13.0,
       "last_title": "Tere Kadmon Mein Kainaat | Maa Ke Liye Mehnat",
       "recovery_mode": false,
       "publish_errors": []
     },
     "brand_6_world_en": {
       "status": "HEALTHY",
-      "last_run_hours_ago": 1.4,
+      "last_run_hours_ago": 12.4,
       "last_title": "Master The Door In The Face Technique",
       "recovery_mode": false,
       "publish_errors": []
