@@ -1,28 +1,28 @@
 {
-  "last_daily_pulse": "2026-12-19T21:15:52.984522+00:00",
-  "last_weekly_analysis": null,
+  "last_daily_pulse": "2026-12-20T05:01:42.453975+00:00",
+  "last_weekly_analysis": "2026-12-20T05:03:49.371312+00:00",
   "trending_seeds": [
+    {
+      "source": "GoogleNews-IN",
+      "title": "BSF rejects Pakistan's claim of killing civilian, says intruder was armed with weapon, drugs - The Hindu"
+    },
     {
       "source": "GoogleNews-IN",
       "title": "Grief and anger mount as death toll rises to 50 in India mine blast - Reuters"
     },
     {
       "source": "GoogleNews-IN",
-      "title": "'False And Baseless': India Border Force Rebuffs Pak's 'Civilian Killed' Claim - NDTV"
+      "title": "Thousands join Israel’s biggest protest yet against new government - Al Jazeera"
     },
     {
       "source": "GoogleNews-IN",
-      "title": "Sonia Gandhi booked over alleged fraudulent inclusion of name in 1980 voter list, FIR registered - The Hindu"
-    },
-    {
-      "source": "GoogleNews-IN",
-      "title": "US planning possible military operation in Cuba, high-level meeting held: Report - India Today"
+      "title": "Delhi Court Orders FIR Against Sonia Gandhi Over Alleged Voter Roll Entry Before Citizenship - Live Law"
     }
   ],
   "brand_insights": {
     "brand_1_suspense": {
       "recovery_mode": false,
-      "reels_count": 12,
+      "reels_count": 13,
       "total_views": 0,
       "ig_views": 0,
       "fb_views": 0,
@@ -30,7 +30,32 @@
       "views_7d": 0,
       "growth_pct_7d": 0.0,
       "recent_avg_views": 0,
-      "recovery_reason": ""
+      "recovery_reason": "",
+      "winning_patterns": [
+        "Psychological‑twist hooks with mystery & moral twist",
+        "High visual scores (9.9+) paired with concise Hindi‑English titles",
+        "Stories exposing ego, greed, or hidden motives in 1‑line punchlines"
+      ],
+      "weak_patterns": [
+        "Repeated or low‑quality titles (e.g., duplicate Meethe Bol entries)",
+        "Topics with quality ≤5 that lack a clear conflict or visual hook"
+      ],
+      "next_week_guidance": "Blend the suspense of a midnight reveal with a stark ego‑lesson, and shoot in high‑contrast lighting to amplify tension. Keep the script under 45 seconds, ending with a punchy one‑liner that forces viewers to comment their own experience.",
+      "suggested_hooks": [
+        "Night Hostel Identity",
+        "Ego Trap Unveiled",
+        "Silent Money Lies"
+      ],
+      "recommended_tags": [
+        "#PsychologyShorts",
+        "#KadwaSach",
+        "#EgoTrap",
+        "#StorytellingIndia",
+        "#ShortsViral",
+        "#MindHack",
+        "#IGReelsTrend",
+        "#HindiStory"
+      ]
     },
     "brand_2_whatif": {
       "recovery_mode": false,
@@ -42,11 +67,36 @@
       "views_7d": 0,
       "growth_pct_7d": 0.0,
       "recent_avg_views": 0,
-      "recovery_reason": ""
+      "recovery_reason": "",
+      "winning_patterns": [
+        "Bold 'What If' scenarios with national scale",
+        "Mix of Hindi & English for cultural resonance",
+        "High‑contrast thumbnails with numeric or shocking visual hooks"
+      ],
+      "weak_patterns": [
+        "Repeating fake‑friend tests without fresh twist",
+        "Low‑quality titles lacking clear curiosity or visual promise"
+      ],
+      "next_week_guidance": "Kael should open with a punchy 5‑second hook that poses a massive ‘what‑if’ question, while Lyra layers vivid, high‑contrast visuals that highlight the core paradox. Keep the script under 45 seconds and end with a rapid call‑to‑action asking viewers to comment their own theory.",
+      "suggested_hooks": [
+        "India’s Giant Dosa Challenge",
+        "Internet Vanishes For Week",
+        "Detect Fake Friends Instantly"
+      ],
+      "recommended_tags": [
+        "#WhatIf",
+        "#PsychologyHacks",
+        "#FakeFriends",
+        "#MindGames",
+        "#SocialIntelligence",
+        "#HindiShorts",
+        "#ViralReels",
+        "#PsychologyTips"
+      ]
     },
     "brand_3_thriller": {
       "recovery_mode": false,
-      "reels_count": 8,
+      "reels_count": 9,
       "total_views": 0,
       "ig_views": 0,
       "fb_views": 0,
@@ -54,11 +104,36 @@
       "views_7d": 0,
       "growth_pct_7d": 0.0,
       "recent_avg_views": 0,
-      "recovery_reason": ""
+      "recovery_reason": "",
+      "winning_patterns": [
+        "Relatable middle‑class sacrifice narratives that tug emotions",
+        "High‑contrast visuals paired with suspenseful premises",
+        "Story arcs that reveal hidden societal rules"
+      ],
+      "weak_patterns": [
+        "Generic titles lacking curiosity hooks",
+        "Overly long intros that drop retention"
+      ],
+      "next_week_guidance": "Focus on a single, emotionally charged moment—show the silent love in a 5‑second visual burst, then cut to a surprising twist. Use tight pacing and bold color grading to keep viewers glued.",
+      "suggested_hooks": [
+        "Secret rule hidden tonight",
+        "Dad's silent sacrifice revealed",
+        "Elevator free‑fall truth"
+      ],
+      "recommended_tags": [
+        "#MiddleClassStories",
+        "#IndianFamily",
+        "#LogKyaKehenge",
+        "#SilentLove",
+        "#LifeHacksIndia",
+        "#Storytime",
+        "#ViralShorts",
+        "#DesiDrama"
+      ]
     },
     "brand_4_paisa": {
       "recovery_mode": false,
-      "reels_count": 8,
+      "reels_count": 9,
       "total_views": 0,
       "ig_views": 0,
       "fb_views": 0,
@@ -66,21 +141,34 @@
       "views_7d": 0,
       "growth_pct_7d": 0.0,
       "recent_avg_views": 0,
-      "recovery_reason": ""
+      "recovery_reason": "",
+      "winning_patterns": [
+        "Scam alerts with instant action steps",
+        "Hidden math behind popular financial offers",
+        "Relatable salary disappearance stories"
+      ],
+      "weak_patterns": [
+        "Overly generic show‑off loan narratives",
+        "Low‑quality visual execution"
+      ],
+      "next_week_guidance": "Kael should film a tight 15‑second reel using bold on‑screen text that dramatizes a daily money leak, while Lyra adds punchy voice‑over stats to boost retention. Pair high‑contrast colors with fast cuts to keep viewers glued and eager to comment.",
+      "suggested_hooks": [
+        "Bank Balance Vanish Instantly",
+        "EMI Trap Exposed Today",
+        "Fake Refund Scam Alert"
+      ],
+      "recommended_tags": [
+        "#MoneyMatters",
+        "#UPIScam",
+        "#NoCostEMI",
+        "#SalaryTips",
+        "#MiddleClassFinance",
+        "#SmartSpending",
+        "#FinancialFreedom",
+        "#IndiaFinance"
+      ]
     },
     "brand_5_cinedecode": {
-      "recovery_mode": false,
-      "reels_count": 6,
-      "total_views": 0,
-      "ig_views": 0,
-      "fb_views": 0,
-      "yt_views": 0,
-      "views_7d": 0,
-      "growth_pct_7d": 0.0,
-      "recent_avg_views": 0,
-      "recovery_reason": ""
-    },
-    "brand_6_world_en": {
       "recovery_mode": false,
       "reels_count": 7,
       "total_views": 0,
@@ -90,11 +178,73 @@
       "views_7d": 0,
       "growth_pct_7d": 0.0,
       "recent_avg_views": 0,
-      "recovery_reason": ""
+      "recovery_reason": "",
+      "winning_patterns": [
+        "High visual scores (≥9) paired with neuroscience‑based hooks that promise quick self‑growth insights",
+        "Titles that juxtapose cultural concepts (e.g., ‘Nazar’, ‘Comfort Zone’) with scientific explanations",
+        "Use of numeric or age‑related triggers (e.g., ‘15’, ‘₹500’) that spark curiosity and shareability"
+      ],
+      "weak_patterns": [
+        "Low quality scores (<5) that dilute credibility",
+        "Overly vague titles lacking a clear benefit or emotional hook"
+      ],
+      "next_week_guidance": "Kael should film in bright, kinetic campus settings while Lyra overlays fast‑cut graphics that visualize dopamine spikes; both must end each reel with a 2‑second “What’s your next step?” prompt.",
+      "suggested_hooks": [
+        "Dopamine Hijacks Your Dreams",
+        "Comfort Zone Kills Ambition",
+        "Nazar’s Hidden Brain Trick"
+      ],
+      "recommended_tags": [
+        "#YouthGrowth",
+        "#DopamineTrap",
+        "#ComfortZone",
+        "#IndianYouth",
+        "#MindsetShift",
+        "#ScienceBehindHabits",
+        "#SelfImprovement",
+        "#ViralReels"
+      ]
+    },
+    "brand_6_world_en": {
+      "recovery_mode": false,
+      "reels_count": 8,
+      "total_views": 0,
+      "ig_views": 0,
+      "fb_views": 0,
+      "yt_views": 0,
+      "views_7d": 0,
+      "growth_pct_7d": 0.0,
+      "recent_avg_views": 0,
+      "recovery_reason": "",
+      "winning_patterns": [
+        "High‑impact “Why/How” engineering hooks paired with vivid visual descriptors",
+        "Quick‑action psychological tricks framed in 10‑second promises",
+        "Contrast‑driven titles that juxtapose common belief vs hidden truth"
+      ],
+      "weak_patterns": [
+        "Overly generic self‑help titles lacking concrete visual promise",
+        "Repeating low‑quality formats without clear value proposition"
+      ],
+      "next_week_guidance": "Kael should spotlight a striking visual paradox in engineering, while Lyra delivers a bite‑size stoic hack that flips a common mental trap; both must embed a clear “why it matters” hook in the first 3 seconds.",
+      "suggested_hooks": [
+        "What Holds Up?",
+        "Silent Forces Revealed",
+        "Mind Over Chaos"
+      ],
+      "recommended_tags": [
+        "#EngineeringMarvels",
+        "#StoicTips",
+        "#PsychologyHacks",
+        "#QuickFix",
+        "#VisualScience",
+        "#HiddenMechanics",
+        "#MindsetShift",
+        "#CuriosityLoop"
+      ]
     }
   },
   "network_summary": {
-    "total_reels_rendered": 52,
+    "total_reels_rendered": 57,
     "total_views": 0,
     "total_likes": 0,
     "total_comments": 0,

@@ -1,48 +1,52 @@
 {
-  "updated_at": "2026-12-13T06:37",
+  "updated_at": "2026-12-20T05:02",
   "story_rules": [
-    "Design 0-2s scroll-stop hooks featuring high-stakes real-world dilemmas like hidden trackers and smart device anomalies.",
-    "Embed clear physical clues within the first 10 seconds to reward attentive viewers before dropping the logical twist.",
-    "Ensure every script builds psychological tension steadily toward a final revelation without relying on cheap jump scares.",
-    "Incorporate high-comment trigger questions mid-script to drive viewer engagement and debate in the comment section."
+    "Start each reel with a 0‑2s visual hook that poses a concrete personal loss (e.g., “Your bank balance vanished in 3 seconds”) to trigger immediate curiosity",
+    "Introduce a tangible physical clue (a notification badge, a blinking router LED) within the first 8 seconds that viewers can spot and later reference",
+    "Build tension through a three‑beat escalation: problem reveal → hidden mechanism hint → logical twist that flips the premise",
+    "Insert a single, open‑ended comment prompt at the narrative midpoint that directly ties to the twist (“What would you do if your data was sold?”)",
+    "Conclude with a concise, actionable takeaway that reinforces the core lesson and encourages share‑ability"
   ],
   "visual_rules": [
-    "Lock the single art style across all scenes to completely eliminate visual drift and maintain character continuity.",
-    "Enforce strict character bibles to prevent recurring errors like unauthorized eyeglasses appearing mid-sequence.",
-    "Utilize strict shot-variety including wide, object, POV, and reaction frames to keep visual interest exceptionally high.",
-    "Apply unified lighting templates across all beats to maintain atmospheric consistency and professional polish."
+    "Lock the entire reel to one cohesive art style (e.g., flat‑vector with neon accents) and enforce it across all frames to avoid visual drift",
+    "Apply a shot‑variety cadence of wide‑establishing → object‑focus → POV → reaction, repeating every 4‑5 cuts to sustain visual interest",
+    "Standardize lighting to a three‑point key‑fill‑rim template with a cool‑blue temperature for tech scenes and warm‑orange for emotional beats",
+    "Mandate that any on‑screen text uses the same kinetic‑type animation preset and color palette for brand consistency",
+    "Prohibit any unauthorized accessories (glasses, hats) unless explicitly listed in the character bible for that reel"
   ],
   "pacing_rules": [
-    "Maintain a fast hard-cut frequency averaging every 1.8 to 2.3 seconds to prevent viewer drop-off.",
-    "Sync visual cut-points tightly with audio beat drops and dialogue inflection spikes for maximum rhythm impact.",
-    "Eliminate all slow transitions and cross-dissolves to ensure zero ghosting between consecutive shots."
+    "Maintain an average cut interval of 1.9‑2.2 seconds; no individual cut may exceed 2.5 seconds",
+    "Synchronize each cut to a distinct audio beat or vocal inflection, creating a tight visual‑audio rhythm",
+    "Eliminate all cross‑dissolves; transitions must be hard‑cuts or instant snap‑zooms to avoid ghosting",
+    "Insert a micro‑beat pause (0.2‑0.3 s) before the final twist to heighten anticipation without breaking overall speed"
   ],
   "audio_rules": [
-    "Enforce a strict single-gender voice lock and consistent vocal emotion profile across the entire duration of the reel.",
-    "Layer immersive, low-frequency sound effects under tension points to heighten perceived stakes without drowning dialogue."
+    "Use a single‑gender voice‑over (male or female) throughout the reel; the chosen timbre must remain constant from start to finish",
+    "Voice delivery should follow a three‑level intensity curve: calm intro, rising urgency, decisive climax, matching the script’s tension arc",
+    "Layer subtle SFX (notification dings, keyboard clicks) that align with visual cuts, and keep background music at a steady 120‑BPM tempo"
   ],
   "aira_chief_rubric": [
-    "Pass/Fail: Are zero visual drifts or unauthorized character accessories present across all generated frames?",
-    "Pass/Fail: Does the opening 0-2 second hook immediately establish high stakes and stop the scroll?",
-    "Pass/Fail: Is the hard-cut rhythm maintained strictly between 1.8 and 2.3 seconds without cross-dissolve ghosting?",
-    "Pass/Fail: Does the audio track utilize a locked single-gender voice with proper tonal consistency?"
+    "Pass/Fail: No visual drift or unauthorized character accessories appear in any frame",
+    "Pass/Fail: The opening 0‑2 s hook establishes a high‑stakes scenario that stops scrolling",
+    "Pass/Fail: All cuts fall within the 1.8‑2.3 s window with no cross‑dissolve ghosting",
+    "Pass/Fail: Audio uses a locked single‑gender voice with consistent tonal emotion and synchronized SFX"
   ],
   "cross_team_notes": [
     {
       "agent": "Kael",
-      "observation": "Lyra, ensure every physical clue I script is given dedicated macro-shot focus so viewers spot the logic instantly."
+      "observation": "Lyra’s shot‑variety rhythm can be timed to my narrative beats to amplify the twist impact"
     },
     {
       "agent": "Lyra",
-      "observation": "Kael, keep your dialogue pacing tight so my 1.8-2.3s hard-cut cadence never feels rushed against the voiceover."
+      "observation": "Kael’s mid‑script comment prompts give Orion clear anchor points for voice‑lock timing"
     },
     {
       "agent": "Soren",
-      "observation": "Kael and Lyra, front-load comment triggers in the first 15 seconds alongside the hook to maximize early algorithmic velocity."
+      "observation": "Embedding a physical clue early boosts retention metrics, so Kael should script it as a visual cue"
     },
     {
       "agent": "Orion",
-      "observation": "Lyra, enforce FLUX single-provider locks rigorously to eradicate the recurring glasses drift error once and for all."
+      "observation": "Enforcing the single‑voice lock will prevent the occasional gender‑swap glitch we saw in the last reel"
     }
   ],
   "study_sessions": [
@@ -50,6 +54,11 @@
       "timestamp": "2026-12-13T06:37",
       "source": "Auto Roundtable (0 benchmark + YT/Reddit)",
       "aira_debrief": "Arpit, our roundtable successfully resolved the recurring visual drift errors by tightening our art-style and character locks while synchronizing our 1.8-2.3s cutting rhythm with high-stakes hooks. With Orion monitoring technical consistency and Soren driving "
+    },
+    {
+      "timestamp": "2026-12-20T05:02",
+      "source": "Auto Roundtable (0 benchmark + YT/Reddit)",
+      "aira_debrief": "The team refined the playbook with tighter hook structures, stricter visual‑style enforcement, and precise audio pacing, all backed by cross‑department insights. We now have a unified rubric that guarantees consistency, engagement, and technical reliability fo"
     }
   ]
 }
