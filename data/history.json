@@ -3166,6 +3166,67 @@
         "likes": null,
         "comments": null
       }
+    },
+    {
+      "timestamp": "2026-12-20T02:40:42.544339+00:00",
+      "brand_id": "brand_6_world_en",
+      "blueprint_id": "original",
+      "song_mode": false,
+      "song_id": "",
+      "title": "Master The Door In The Face Technique",
+      "hook": "Have you ever wondered why people instantly say no to your biggest requests?",
+      "caption": "Master the dark psychology of negotiation and learn how to get a yes every time. #psychology #negotiation #stoicmindset #darkpsychology",
+      "tags": [
+        "stoic mindset shorts",
+        "stoic mindset",
+        "stoic mindset motivation",
+        "dark psychology defense",
+        "dark psychology summary"
+      ],
+      "topic": "The Door-in-the-Face psychological persuasion technique and how to use it ethically.",
+      "summary": "Discover how the door-in-the-face technique leverages human guilt and contrast to flip rejections into instant approvals.",
+      "template": "zack_rapid",
+      "recovery_mode": false,
+      "duration": 55.63,
+      "beats_count": 10,
+      "quality_score": 4,
+      "visual_score": 9.9,
+      "visual_fixes": 0,
+      "aira_verdict": "This 12-beat calm psychological breakdown maximizes retention through step-by-step logic and high-contrast visuals.",
+      "image_providers": [
+        "panchatantra_stock_v22"
+      ],
+      "tts_engine": "gemini_1call",
+      "publish": {
+        "vault": {
+          "status": "ok",
+          "asset_id": 908728851,
+          "blob_sha": "08529f8b942dee99ac0fb7987ea2995b4689a8a2",
+          "filename": "brand_6_world_en_20261220_0237_Master_The_Door_In_The_Face_Techniqu.mp4",
+          "asset_api_url": "https://api.github.com/repos/arpitiv/reel-studio-agent/releases/assets/908728851",
+          "download_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/reels-vault/brand_6_world_en_20261220_0237_Master_The_Door_In_The_Face_Techniqu.mp4",
+          "size_bytes": 14645196
+        },
+        "drive": {
+          "status": "skipped",
+          "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy."
+        },
+        "instagram": {
+          "status": "ok",
+          "provider": "make_webhook",
+          "ig_user_id": "17841438646086027",
+          "response": "Accepted"
+        },
+        "youtube": {
+          "status": "ok",
+          "video_id": "PLFg4_dHZ3g"
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
     }
   ]
 }
