@@ -2981,6 +2981,67 @@
         "likes": null,
         "comments": null
       }
+    },
+    {
+      "timestamp": "2026-12-20T01:33:50.078429+00:00",
+      "brand_id": "brand_3_thriller",
+      "blueprint_id": "original",
+      "song_mode": false,
+      "song_id": "",
+      "title": "Ghar Chhode Bina Roti Ki Keemat",
+      "hook": "Jab tak hum ghar par rehte hain, maa ke haath ki roti ki kadar nahi hoti.",
+      "caption": "Ghar se door rehne wale hi samajh sakte hain is dard ko. #MiddleClassFamily #MaaKiRoti #EmotionalReality #HomeSick",
+      "tags": [
+        "middle class family reality",
+        "middle class family sad reality",
+        "mother love",
+        "home cooked food",
+        "indian household"
+      ],
+      "topic": "The hidden emotional reality of leaving home and realizing the value of parents' silent sacrifices.",
+      "summary": "An emotional look into the silent sacrifices of Indian parents and how distance changes our perspective on home-cooked meals.",
+      "template": "unturned_suspense",
+      "recovery_mode": false,
+      "duration": 39.12,
+      "beats_count": 7,
+      "quality_score": 4,
+      "visual_score": 9.9,
+      "visual_fixes": 0,
+      "aira_verdict": "This deep emotional contrast guarantees high retention and heartfelt engagement from middle-class audiences.",
+      "image_providers": [
+        "panchatantra_stock_v22"
+      ],
+      "tts_engine": "gemini_1call",
+      "publish": {
+        "vault": {
+          "status": "ok",
+          "asset_id": 908538115,
+          "blob_sha": "88c065c1a2b0aa3dd46816995cbf62b0bbffe8fb",
+          "filename": "brand_3_thriller_20261220_0130_Ghar_Chhode_Bina_Roti_Ki_Keemat.mp4",
+          "asset_api_url": "https://api.github.com/repos/arpitiv/reel-studio-agent/releases/assets/908538115",
+          "download_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/reels-vault/brand_3_thriller_20261220_0130_Ghar_Chhode_Bina_Roti_Ki_Keemat.mp4",
+          "size_bytes": 10461401
+        },
+        "drive": {
+          "status": "skipped",
+          "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy."
+        },
+        "instagram": {
+          "status": "ok",
+          "provider": "make_webhook",
+          "ig_user_id": "17841460487644024",
+          "response": "Accepted"
+        },
+        "youtube": {
+          "status": "ok",
+          "video_id": "oFgSeYZPaM0"
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
     }
   ]
 }
