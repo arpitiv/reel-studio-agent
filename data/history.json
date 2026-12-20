@@ -3042,6 +3042,67 @@
         "likes": null,
         "comments": null
       }
+    },
+    {
+      "timestamp": "2026-12-20T01:48:44.048836+00:00",
+      "brand_id": "brand_4_paisa",
+      "blueprint_id": "original",
+      "song_mode": false,
+      "song_id": "",
+      "title": "No Cost EMI Ka Asli Jahar",
+      "hook": "Kya tumhe sach mein lagta hai ki zero percent byaj par koi bank saman de raha ha",
+      "caption": "No-cost EMI is not free money, it is a psychological trap! Watch how banks make you pay extra without you even realizing it. Share this with your friends!\n\n#NoCostEMI #FinancialMistakes #MoneyMindset #SmartFinance",
+      "tags": [
+        "middle class money mistakes",
+        "middle class financial mistakes",
+        "credit card trap",
+        "no cost emi truth",
+        "personal finance india"
+      ],
+      "topic": "The hidden financial mathematics and traps behind no-cost EMI offers in India.",
+      "summary": "This script exposes how banks and brands use clever accounting to mask the real high costs of no-cost EMI schemes.",
+      "template": "mohalla_paradox",
+      "recovery_mode": false,
+      "duration": 47.68,
+      "beats_count": 8,
+      "quality_score": 4,
+      "visual_score": 9.9,
+      "visual_fixes": 0,
+      "aira_verdict": "Clear step-by-step math breakdown with strong conversational tone guarantees massive middle-class retention.",
+      "image_providers": [
+        "panchatantra_stock_v22"
+      ],
+      "tts_engine": "gemini_1call",
+      "publish": {
+        "vault": {
+          "status": "ok",
+          "asset_id": 908582883,
+          "blob_sha": "98d7a104f9957fc6ca070143963a01f2f08c852b",
+          "filename": "brand_4_paisa_20261220_0145_No_Cost_EMI_Ka_Asli_Jahar.mp4",
+          "asset_api_url": "https://api.github.com/repos/arpitiv/reel-studio-agent/releases/assets/908582883",
+          "download_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/reels-vault/brand_4_paisa_20261220_0145_No_Cost_EMI_Ka_Asli_Jahar.mp4",
+          "size_bytes": 12430681
+        },
+        "drive": {
+          "status": "skipped",
+          "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy."
+        },
+        "instagram": {
+          "status": "ok",
+          "provider": "make_webhook",
+          "ig_user_id": "17841427547834387",
+          "response": "Accepted"
+        },
+        "youtube": {
+          "status": "ok",
+          "video_id": "-W-Umqa5O7c"
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
     }
   ]
 }
