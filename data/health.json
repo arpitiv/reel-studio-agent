@@ -1,51 +1,49 @@
 {
-  "last_check": "2026-12-20T15:06:38.859508+00:00",
-  "overall_status": "ALERT",
+  "last_check": "2026-12-21T04:21:44.906867+00:00",
+  "overall_status": "HEALTHY",
   "auto_retried_date": "2026-12-15",
   "auto_retried_brands": [],
-  "alerts": [
-    "[Dimag Ki Chaal] No new reel produced in 38.5 hours."
-  ],
+  "alerts": [],
   "brand_status": {
     "brand_1_suspense": {
       "status": "HEALTHY",
-      "last_run_hours_ago": 14.8,
-      "last_title": "Achaayi Ka Anjaam",
+      "last_run_hours_ago": 3.8,
+      "last_title": "Ache Waqt Mein Asli Log",
       "recovery_mode": false,
       "publish_errors": []
     },
     "brand_2_whatif": {
-      "status": "STALE",
-      "last_run_hours_ago": 38.5,
-      "last_title": "Dark Psychology Hindi: Gaslighting Test",
+      "status": "HEALTHY",
+      "last_run_hours_ago": 3.5,
+      "last_title": "Log Tumhare Baare Mein Kya Sochte Hain?",
       "recovery_mode": false,
       "publish_errors": []
     },
     "brand_3_thriller": {
       "status": "HEALTHY",
-      "last_run_hours_ago": 13.5,
-      "last_title": "Ghar Chhode Bina Roti Ki Keemat",
+      "last_run_hours_ago": 2.4,
+      "last_title": "Rishtedaar Result Ke Din Hi Kyon Aate Hain",
       "recovery_mode": false,
       "publish_errors": []
     },
     "brand_4_paisa": {
       "status": "HEALTHY",
-      "last_run_hours_ago": 13.3,
-      "last_title": "No Cost EMI Ka Asli Jahar",
+      "last_run_hours_ago": 2.0,
+      "last_title": "Middle Class Money Mistakes",
       "recovery_mode": false,
       "publish_errors": []
     },
     "brand_5_cinedecode": {
       "status": "HEALTHY",
-      "last_run_hours_ago": 13.0,
-      "last_title": "Tere Kadmon Mein Kainaat | Maa Ke Liye Mehnat",
+      "last_run_hours_ago": 1.8,
+      "last_title": "Dikhave Ki Bhakti Ya Asli Insaaniyat",
       "recovery_mode": false,
       "publish_errors": []
     },
     "brand_6_world_en": {
       "status": "HEALTHY",
-      "last_run_hours_ago": 12.4,
-      "last_title": "Master The Door In The Face Technique",
+      "last_run_hours_ago": 1.4,
+      "last_title": "Why Smart People Stay Quiet",
       "recovery_mode": false,
       "publish_errors": []
     }
