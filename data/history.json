@@ -3408,6 +3408,67 @@
         "likes": null,
         "comments": null
       }
+    },
+    {
+      "timestamp": "2026-12-21T02:19:20.667183+00:00",
+      "brand_id": "brand_4_paisa",
+      "blueprint_id": "original",
+      "song_mode": false,
+      "song_id": "",
+      "title": "Middle Class Money Mistakes",
+      "hook": "Tumne koi ghatiya share kharid liya ya bekaar course mein paise fasa diye?",
+      "caption": "Are you falling for the sunk cost trap? Here is why middle-class families struggle to let go of bad financial decisions. #MoneyMistakes #PersonalFinance #FinancialFreedom #SmartSpending",
+      "tags": [
+        "middle class money mistakes",
+        "financial mindset",
+        "sunk cost fallacy",
+        "money psychology",
+        "savings tips"
+      ],
+      "topic": "The psychology of sunk cost fallacy and why middle-class people keep paying for bad investments.",
+      "summary": "Exploring the sunk cost trap in middle-class spending habits and how to break free from bad financial attachments.",
+      "template": "mohalla_paradox",
+      "recovery_mode": false,
+      "duration": 41.42,
+      "beats_count": 8,
+      "quality_score": 6,
+      "visual_score": 9.9,
+      "visual_fixes": 0,
+      "aira_verdict": "Relatable financial psychology combined with step-by-step logical breakdown drives instant retention.",
+      "image_providers": [
+        "panchatantra_stock_v22"
+      ],
+      "tts_engine": "gemini_1call",
+      "publish": {
+        "vault": {
+          "status": "ok",
+          "asset_id": 913573408,
+          "blob_sha": "5d6dc90063cd327b4552d76c181550dd8daa75e8",
+          "filename": "brand_4_paisa_20261221_0217_Middle_Class_Money_Mistakes.mp4",
+          "asset_api_url": "https://api.github.com/repos/arpitiv/reel-studio-agent/releases/assets/913573408",
+          "download_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/reels-vault/brand_4_paisa_20261221_0217_Middle_Class_Money_Mistakes.mp4",
+          "size_bytes": 11538958
+        },
+        "drive": {
+          "status": "skipped",
+          "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy."
+        },
+        "instagram": {
+          "status": "ok",
+          "provider": "make_webhook",
+          "ig_user_id": "17841427547834387",
+          "response": "Accepted"
+        },
+        "youtube": {
+          "status": "ok",
+          "video_id": "BaGxxkV3trI"
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
     }
   ]
 }
