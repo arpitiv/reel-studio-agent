@@ -3347,6 +3347,67 @@
         "likes": null,
         "comments": null
       }
+    },
+    {
+      "timestamp": "2026-12-21T02:00:31.983781+00:00",
+      "brand_id": "brand_3_thriller",
+      "blueprint_id": "original",
+      "song_mode": false,
+      "song_id": "",
+      "title": "Rishtedaar Result Ke Din Hi Kyon Aate Hain",
+      "hook": "Saal bhar koi haalchaal nahi poochta, par result wale din phone ki ghanti bajna ",
+      "caption": "Middle class family reality during result season. Why do relatives only remember you when the marksheet comes out? \n\n#MiddleClassReality #FamilyDrama #ResultDay #Relatable",
+      "tags": [
+        "middle class family reality",
+        "result day",
+        "relatable",
+        "indian parents",
+        "family pressure"
+      ],
+      "topic": "Why relatives only care about exam marks and career success milestones in Indian middle class families.",
+      "summary": "An exploration of why middle-class families face intense social scrutiny during exam result seasons and how silent parental love shields them.",
+      "template": "unturned_suspense",
+      "recovery_mode": false,
+      "duration": 47.89,
+      "beats_count": 8,
+      "quality_score": 5,
+      "visual_score": 9.9,
+      "visual_fixes": 0,
+      "aira_verdict": "Relatable emotional hook with a sharp satirical twist that drives high comment engagement.",
+      "image_providers": [
+        "panchatantra_stock_v22"
+      ],
+      "tts_engine": "gemini_1call",
+      "publish": {
+        "vault": {
+          "status": "ok",
+          "asset_id": 913509769,
+          "blob_sha": "a19bf6cfa8074ddd118c82738bfc391de9513330",
+          "filename": "brand_3_thriller_20261221_0157_Rishtedaar_Result_Ke_Din_Hi_Kyon_Aat.mp4",
+          "asset_api_url": "https://api.github.com/repos/arpitiv/reel-studio-agent/releases/assets/913509769",
+          "download_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/reels-vault/brand_3_thriller_20261221_0157_Rishtedaar_Result_Ke_Din_Hi_Kyon_Aat.mp4",
+          "size_bytes": 12608309
+        },
+        "drive": {
+          "status": "skipped",
+          "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy."
+        },
+        "instagram": {
+          "status": "ok",
+          "provider": "make_webhook",
+          "ig_user_id": "17841460487644024",
+          "response": "Accepted"
+        },
+        "youtube": {
+          "status": "ok",
+          "video_id": "zd12K8KkJUY"
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
     }
   ]
 }
