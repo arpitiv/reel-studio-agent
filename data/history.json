@@ -3227,6 +3227,67 @@
         "likes": null,
         "comments": null
       }
+    },
+    {
+      "timestamp": "2026-12-21T00:32:21.386171+00:00",
+      "brand_id": "brand_1_suspense",
+      "blueprint_id": "original",
+      "song_mode": false,
+      "song_id": "",
+      "title": "Ache Waqt Mein Asli Log",
+      "hook": "Jab tumhara waqt acha ho, tab sab log apne banne ki koshish karte hain!",
+      "caption": "Zindagi ka sabse bada sach! Ache waqt mein sab sath hote hain, par asli dost kaun hai? Yeh video dekho aur comment mein batao! #ZindagiKaKadwaSach #LifeLessons #RealFriends #DeepThoughts",
+      "tags": [
+        "zindagi ka kadwa sach",
+        "life truth",
+        "fake friends",
+        "human psychology",
+        "emotional intelligence"
+      ],
+      "topic": "How to identify genuine and fake people when your life is going through a good or successful phase.",
+      "summary": "A deep psychological exploration of human relationships, ego, and how success filters out fake friends in life.",
+      "template": "psychology_mental_model",
+      "recovery_mode": false,
+      "duration": 33.82,
+      "beats_count": 7,
+      "quality_score": 4,
+      "visual_score": 9.9,
+      "visual_fixes": 0,
+      "aira_verdict": "Poetic contrast and stark emotional truth drive massive audience retention and comment debate.",
+      "image_providers": [
+        "panchatantra_stock_v22"
+      ],
+      "tts_engine": "gemini_1call",
+      "publish": {
+        "vault": {
+          "status": "ok",
+          "asset_id": 913222447,
+          "blob_sha": "a21dca2064bac29b3c331c9f3b9ac60cb33931b7",
+          "filename": "brand_1_suspense_20261221_0029_Ache_Waqt_Mein_Asli_Log.mp4",
+          "asset_api_url": "https://api.github.com/repos/arpitiv/reel-studio-agent/releases/assets/913222447",
+          "download_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/reels-vault/brand_1_suspense_20261221_0029_Ache_Waqt_Mein_Asli_Log.mp4",
+          "size_bytes": 9471876
+        },
+        "drive": {
+          "status": "skipped",
+          "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy."
+        },
+        "instagram": {
+          "status": "ok",
+          "provider": "make_webhook",
+          "ig_user_id": "17841435994968607",
+          "response": "Accepted"
+        },
+        "youtube": {
+          "status": "ok",
+          "video_id": "Og1kC54OZSw"
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
     }
   ]
 }
