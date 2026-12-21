@@ -3288,6 +3288,65 @@
         "likes": null,
         "comments": null
       }
+    },
+    {
+      "timestamp": "2026-12-21T00:49:45.860486+00:00",
+      "brand_id": "brand_2_whatif",
+      "blueprint_id": "original",
+      "song_mode": false,
+      "song_id": "",
+      "title": "Log Tumhare Baare Mein Kya Sochte Hain?",
+      "hook": "Kya tumhe bhi lagta hai ki raste mein har aadmi sirf tumhari galtiyan notice kar",
+      "caption": "Unlock the secret of dark psychology and overcome social anxiety instantly. #DarkPsychology #SpotlightEffect #MindGames #SelfImprovement",
+      "tags": [
+        "dark psychology hindi",
+        "dark psychology hindi audiobook",
+        "dark psychology hindi video",
+        "dark psychology hindi movie",
+        "dark psychology hindi me"
+      ],
+      "topic": "Psychological analysis of the spotlight effect and social anxiety in everyday life.",
+      "summary": "Exploring the dark psychology behind the spotlight effect and how to stop caring about public judgment.",
+      "template": "mohalla_paradox",
+      "recovery_mode": false,
+      "duration": 40.76,
+      "beats_count": 7,
+      "quality_score": 5,
+      "visual_score": 9.9,
+      "visual_fixes": 0,
+      "aira_verdict": "This sharp psychological breakdown connects instantly with universal viewer insecurities and drives comments.",
+      "image_providers": [
+        "panchatantra_stock_v22"
+      ],
+      "tts_engine": "gemini_1call",
+      "publish": {
+        "vault": {
+          "status": "ok",
+          "asset_id": 913280065,
+          "blob_sha": "ee46ab544883f62055da014b6c581484a2d48c95",
+          "filename": "brand_2_whatif_20261221_0047_Log_Tumhare_Baare_Mein_Kya_Sochte_Ha.mp4",
+          "asset_api_url": "https://api.github.com/repos/arpitiv/reel-studio-agent/releases/assets/913280065",
+          "download_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/reels-vault/brand_2_whatif_20261221_0047_Log_Tumhare_Baare_Mein_Kya_Sochte_Ha.mp4",
+          "size_bytes": 10812177
+        },
+        "drive": {
+          "status": "skipped",
+          "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy."
+        },
+        "instagram": {
+          "status": "skipped",
+          "reason": "Missing MAKE_IG_WEBHOOK_URL or BRAND_2_IG_USER_ID"
+        },
+        "youtube": {
+          "status": "ok",
+          "video_id": "HsvvPZSDFo0"
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
     }
   ]
 }
