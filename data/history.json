@@ -3530,6 +3530,67 @@
         "likes": null,
         "comments": null
       }
+    },
+    {
+      "timestamp": "2026-12-21T02:56:06.412113+00:00",
+      "brand_id": "brand_6_world_en",
+      "blueprint_id": "original",
+      "song_mode": false,
+      "song_id": "",
+      "title": "Why Smart People Stay Quiet",
+      "hook": "Have you ever noticed how the quietest person in the room holds all the power?",
+      "caption": "Master the art of strategic silence and watch how quickly people reveal their true intentions. #stoicmindset #psychology #quietconfidence #socialintelligence",
+      "tags": [
+        "stoic mindset shorts",
+        "stoic mindset",
+        "dark psychology defense",
+        "quiet confidence",
+        "social intelligence"
+      ],
+      "topic": "Strategic silence as a tool for social intelligence and psychological power.",
+      "summary": "Discover why mastering strategic silence gives you absolute psychological control in any social or professional room.",
+      "template": "zack_rapid",
+      "recovery_mode": false,
+      "duration": 49.32,
+      "beats_count": 7,
+      "quality_score": 6,
+      "visual_score": 9.9,
+      "visual_fixes": 0,
+      "aira_verdict": "A deeply engaging psychological breakdown with precise pacing and high retention value.",
+      "image_providers": [
+        "panchatantra_stock_v22"
+      ],
+      "tts_engine": "gemini_1call",
+      "publish": {
+        "vault": {
+          "status": "ok",
+          "asset_id": 913696512,
+          "blob_sha": "215e5061afa1b6113a7cc25c55c312fb0fc69afd",
+          "filename": "brand_6_world_en_20261221_0252_Why_Smart_People_Stay_Quiet.mp4",
+          "asset_api_url": "https://api.github.com/repos/arpitiv/reel-studio-agent/releases/assets/913696512",
+          "download_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/reels-vault/brand_6_world_en_20261221_0252_Why_Smart_People_Stay_Quiet.mp4",
+          "size_bytes": 13000736
+        },
+        "drive": {
+          "status": "skipped",
+          "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy."
+        },
+        "instagram": {
+          "status": "ok",
+          "provider": "make_webhook",
+          "ig_user_id": "17841438646086027",
+          "response": "Accepted"
+        },
+        "youtube": {
+          "status": "ok",
+          "video_id": "bD3wlj_5-qA"
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
     }
   ]
 }
