@@ -1,5 +1,5 @@
 {
-  "last_check": "2026-12-21T04:21:44.906867+00:00",
+  "last_check": "2026-12-21T15:13:38.090504+00:00",
   "overall_status": "HEALTHY",
   "auto_retried_date": "2026-12-15",
   "auto_retried_brands": [],
@@ -7,42 +7,42 @@
   "brand_status": {
     "brand_1_suspense": {
       "status": "HEALTHY",
-      "last_run_hours_ago": 3.8,
+      "last_run_hours_ago": 14.7,
       "last_title": "Ache Waqt Mein Asli Log",
       "recovery_mode": false,
       "publish_errors": []
     },
     "brand_2_whatif": {
       "status": "HEALTHY",
-      "last_run_hours_ago": 3.5,
+      "last_run_hours_ago": 14.4,
       "last_title": "Log Tumhare Baare Mein Kya Sochte Hain?",
       "recovery_mode": false,
       "publish_errors": []
     },
     "brand_3_thriller": {
       "status": "HEALTHY",
-      "last_run_hours_ago": 2.4,
+      "last_run_hours_ago": 13.2,
       "last_title": "Rishtedaar Result Ke Din Hi Kyon Aate Hain",
       "recovery_mode": false,
       "publish_errors": []
     },
     "brand_4_paisa": {
       "status": "HEALTHY",
-      "last_run_hours_ago": 2.0,
+      "last_run_hours_ago": 12.9,
       "last_title": "Middle Class Money Mistakes",
       "recovery_mode": false,
       "publish_errors": []
     },
     "brand_5_cinedecode": {
       "status": "HEALTHY",
-      "last_run_hours_ago": 1.8,
+      "last_run_hours_ago": 12.7,
       "last_title": "Dikhave Ki Bhakti Ya Asli Insaaniyat",
       "recovery_mode": false,
       "publish_errors": []
     },
     "brand_6_world_en": {
       "status": "HEALTHY",
-      "last_run_hours_ago": 1.4,
+      "last_run_hours_ago": 12.3,
       "last_title": "Why Smart People Stay Quiet",
       "recovery_mode": false,
       "publish_errors": []
