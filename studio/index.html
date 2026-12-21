@@ -12,50 +12,54 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <style>
 :root {
-  --bg: #0F1117;
-  --surface: #171A22;
-  --surface-2: #1E222D;
-  --surface-3: #262B38;
-  --border: #282D3B;
-  --border-strong: #394054;
-  --text: #F4F6FA;
-  --text-2: #A4ABB9;
-  --text-3: #737B8C;
-  --accent: #FFFFFF;
-  --accent-inv: #0F1117;
-  --green: #22C55E;
-  --green-bg: rgba(34,197,94,.14);
-  --amber: #F59E0B;
-  --amber-bg: rgba(245,158,11,.14);
-  --red: #EF4444;
-  --red-bg: rgba(239,68,68,.14);
-  --blue: #3B82F6;
-  --blue-bg: rgba(59,130,246,.14);
-  --radius: 14px;
-  --radius-sm: 10px;
-  --shadow: 0 12px 32px rgba(0,0,0,.42);
+  --bg: #08090C;
+  --surface: #111318;
+  --surface-2: #171A21;
+  --surface-3: #20242E;
+  --border: rgba(255,255,255,.08);
+  --border-strong: rgba(255,255,255,.16);
+  --text: #F5F5F7;
+  --text-2: #A6ADBB;
+  --text-3: #6F7787;
+  --accent: #E8C984;
+  --accent-inv: #090A0D;
+  --gold: #E8C984;
+  --gold-soft: rgba(232,201,132,.14);
+  --green: #34D399;
+  --green-bg: rgba(52,211,153,.13);
+  --amber: #F5B841;
+  --amber-bg: rgba(245,184,65,.13);
+  --red: #F87171;
+  --red-bg: rgba(248,113,113,.13);
+  --blue: #93A8FF;
+  --blue-bg: rgba(147,168,255,.13);
+  --radius: 16px;
+  --radius-sm: 11px;
+  --shadow: 0 14px 36px rgba(0,0,0,.52);
 }
 [data-theme="light"] {
-  --bg: #F4F6FA;
+  --bg: #F6F5F1;
   --surface: #FFFFFF;
-  --surface-2: #EEF1F6;
-  --surface-3: #E4E8F0;
-  --border: #DCE2EC;
-  --border-strong: #C5CEDD;
-  --text: #0F172A;
-  --text-2: #475569;
-  --text-3: #64748B;
-  --accent: #0F172A;
+  --surface-2: #F0EEE8;
+  --surface-3: #E6E3DA;
+  --border: #E2DFD6;
+  --border-strong: #CCC7BA;
+  --text: #111318;
+  --text-2: #4A505E;
+  --text-3: #717888;
+  --accent: #111318;
   --accent-inv: #FFFFFF;
-  --green: #16A34A;
-  --green-bg: rgba(22,163,74,.10);
-  --amber: #D97706;
-  --amber-bg: rgba(217,119,6,.10);
+  --gold: #B6862C;
+  --gold-soft: rgba(182,134,44,.12);
+  --green: #0F9D6E;
+  --green-bg: rgba(15,157,110,.10);
+  --amber: #C98212;
+  --amber-bg: rgba(201,130,18,.10);
   --red: #DC2626;
   --red-bg: rgba(220,38,38,.10);
-  --blue: #2563EB;
-  --blue-bg: rgba(37,99,235,.10);
-  --shadow: 0 8px 24px rgba(10,10,14,.08);
+  --blue: #4F63D8;
+  --blue-bg: rgba(79,99,216,.10);
+  --shadow: 0 8px 24px rgba(17,19,24,.07);
 }
 
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -395,22 +399,32 @@ nav.bottom-nav {
   margin-top: -16px;
   padding: 8px 6px 7px;
   border-radius: 16px;
-  background: linear-gradient(135deg, #10b981, #0ea5e9);
-  color: #fff !important;
-  box-shadow: 0 8px 22px rgba(16, 185, 129, 0.36);
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  font-weight: 700;
+  background: linear-gradient(145deg, #F2D79B, #C89F4E);
+  color: #090A0D !important;
+  box-shadow: 0 8px 24px rgba(232, 201, 132, 0.28);
+  border: 1px solid rgba(255, 245, 214, 0.42);
+  font-weight: 800;
 }
-.nav-item.cinema-center svg { width: 22px; height: 22px; }
+.nav-item.cinema-center svg { width: 21px; height: 21px; stroke: #090A0D; }
 .nav-item.cinema-center.active {
-  background: linear-gradient(135deg, #059669, #2563eb);
-  box-shadow: 0 10px 26px rgba(14, 165, 233, 0.45);
+  background: linear-gradient(145deg, #F9E3AE, #D9AE59);
+  box-shadow: 0 10px 28px rgba(232, 201, 132, 0.42);
   transform: translateY(-2px);
 }
 .cc-stat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 12px; }
 .cc-stat-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; padding: 12px; }
-.cc-bar { height: 7px; border-radius: 99px; background: rgba(148,163,184,0.18); overflow: hidden; margin-top: 7px; }
-.cc-bar i { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, #10b981, #38bdf8); transition: width .35s ease; }
+.cc-bar { height: 6px; border-radius: 99px; background: rgba(255,255,255,0.08); overflow: hidden; margin-top: 8px; }
+.cc-bar i { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, #E8C984, #34D399); transition: width .35s ease; }
+.cc-btn-gold { width:100%; padding:12px 14px; border-radius:12px; font-weight:800; font-size:13.5px; background:linear-gradient(135deg,#F2D79B,#C89F4E); color:#090A0D; border:none; cursor:pointer; box-shadow:0 6px 20px rgba(232,201,132,.22); }
+.cc-btn-gold:active { transform:scale(.98); }
+.cc-run-card { background:var(--surface-2); border:1px solid var(--border); border-radius:13px; padding:11px 12px; margin-top:8px; }
+.cc-run-top { display:flex; align-items:flex-start; justify-content:space-between; gap:8px; }
+.cc-run-acts { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
+.cc-act-btn { font-size:11.5px; font-weight:700; padding:6px 10px; border-radius:9px; border:1px solid var(--border-strong); background:var(--surface-3); color:var(--text); cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; gap:4px; }
+.cc-act-btn.dl { background:var(--gold-soft); border-color:rgba(232,201,132,.42); color:var(--gold); }
+.cc-act-btn.danger { background:var(--red-bg); border-color:rgba(248,113,113,.35); color:var(--red); }
+.cc-live-step { margin-top:7px; padding:6px 9px; border-radius:8px; background:rgba(232,201,132,.08); border:1px solid rgba(232,201,132,.22); font-size:11px; color:var(--gold); }
+.cc-ap-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:8px; }
 .cc-field { width: 100%; padding: 9px 11px; border-radius: 10px; border: 1px solid var(--border-strong); background: var(--surface-2); color: var(--text); font-size: 13px; margin-top: 4px; }
 .cc-run-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 9px 11px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--border); margin-top: 7px; font-size: 12px; }
 .nav-item {
@@ -934,43 +948,43 @@ nav.bottom-nav, .bottom-nav {
   <!-- TAB 4: ENGINE (AUTO-CLOSE ACCORDION DRAWERS) -->
   
 
-  <!-- TAB 5: CINEMA CORE (CENTER HUB FOR BUTTERFLY ACADEMY + RANDOM TOPIC ENGINE) -->
+  <!-- TAB 5: CINEMA CORE (FULL IN-APP STUDIO CONTROL HUB — v23.4) -->
   <section id="tab-cinema" class="tab-view">
     <div class="card" style="margin-bottom:12px">
       <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px">
         <div>
-          <h2 style="margin:0;font-size:17px">🎬 Cinema Core</h2>
-          <div style="font-size:11.5px;color:var(--text-3);margin-top:2px">AIRA Cinema Engine v2.6.1 · Butterfly Academy CDN &amp; Random-Topic OS</div>
+          <h2 style="margin:0;font-size:17px;letter-spacing:-.01em">Cinema Core</h2>
+          <div style="font-size:11.5px;color:var(--text-3);margin-top:2px">AIRA Engine v2.6.2 · In-App Render, Download &amp; Butterfly CDN</div>
         </div>
         <button class="sm" onclick="refreshCinemaCore(true)">↻ Sync</button>
       </div>
 
       <div class="cc-stat-grid">
         <div class="cc-stat-card">
-          <div style="font-size:11px;color:var(--text-3);text-transform:uppercase;letter-spacing:.04em">Butterfly Lessons</div>
-          <div style="font-size:20px;font-weight:800;margin-top:3px"><span id="ccLessonCount">0</span> <span style="font-size:12px;font-weight:600;color:var(--text-3)">/ 135</span></div>
+          <div style="font-size:10.5px;color:var(--text-3);text-transform:uppercase;letter-spacing:.06em">Butterfly Lessons</div>
+          <div style="font-size:21px;font-weight:800;margin-top:3px"><span id="ccLessonCount">0</span> <span style="font-size:12px;font-weight:600;color:var(--text-3)">/ 135</span></div>
           <div class="cc-bar"><i id="ccLessonBar" style="width:0%"></i></div>
         </div>
         <div class="cc-stat-card">
-          <div style="font-size:11px;color:var(--text-3);text-transform:uppercase;letter-spacing:.04em">Evergreen Shorts</div>
-          <div style="font-size:20px;font-weight:800;margin-top:3px"><span id="ccShortCount">0</span> <span style="font-size:12px;font-weight:600;color:var(--text-3)">/ 60</span></div>
+          <div style="font-size:10.5px;color:var(--text-3);text-transform:uppercase;letter-spacing:.06em">Evergreen Shorts</div>
+          <div style="font-size:21px;font-weight:800;margin-top:3px"><span id="ccShortCount">0</span> <span style="font-size:12px;font-weight:600;color:var(--text-3)">/ 60</span></div>
           <div class="cc-bar"><i id="ccShortBar" style="width:0%"></i></div>
         </div>
       </div>
 
-      <div style="display:flex;align-items:center;justify-content:space-between;font-size:11.5px;color:var(--text-2);padding:8px 10px;border-radius:10px;background:var(--surface-2);border:1px solid var(--border)">
-        <span>📡 Telegram Render Alerts: <b style="color:#10b981">Active in Engine v2.6.1</b></span>
-        <span id="ccCdnSync" style="color:var(--text-3)">Syncing…</span>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11.5px;color:var(--text-2);padding:8px 11px;border-radius:11px;background:var(--surface-2);border:1px solid var(--border)">
+        <span id="ccPollState">Live Monitor: <b style="color:var(--gold)">Ready</b></span>
+        <span id="ccCdnSync" style="color:var(--text-3)">Checking CDN…</span>
       </div>
     </div>
 
     <div class="card" style="margin-bottom:12px">
-      <div style="font-size:14.5px;font-weight:700;margin-bottom:8px">⚡ 1-Tap Cloud Render (arpitiv/aira-cinema-engine)</div>
-      <div style="margin-bottom:8px">
-        <label style="font-size:11px;color:var(--text-3)">Topic (leave as RANDOM for Anti-Repetition Creative DNA!)</label>
+      <div style="font-size:14.5px;font-weight:700;margin-bottom:8px">⚡ 1-Tap Cinema Render (30fps HD)</div>
+      <div style="margin-bottom:9px">
+        <label style="font-size:11px;color:var(--text-3)">Topic (leave as RANDOM for Anti-Repetition Creative DNA)</label>
         <input id="ccTopicInput" class="cc-field" type="text" value="RANDOM" placeholder="RANDOM or type any custom topic...">
       </div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px">
+      <div style="display:grid;grid-template-columns:1.35fr .65fr;gap:8px;margin-bottom:9px">
         <div>
           <label style="font-size:11px;color:var(--text-3)">Genre (Random Mode)</label>
           <select id="ccCatSelect" class="cc-field">
@@ -986,41 +1000,62 @@ nav.bottom-nav, .bottom-nav {
           </select>
         </div>
         <div>
-          <label style="font-size:11px;color:var(--text-3)">Preset &amp; Language</label>
-          <div style="display:flex;gap:6px">
-            <select id="ccPresetSelect" class="cc-field" style="flex:1">
-              <option value="auto">Auto DNA</option>
-              <option value="butterfly_academy">Butterfly Academy</option>
-              <option value="book_wisdom">Book Wisdom</option>
-              <option value="psych_trap">Mind Traps</option>
-              <option value="sebi_reality">Market Reality</option>
-              <option value="silicon_launch">Silicon Launch</option>
-              <option value="finance_noir">Finance Noir</option>
-              <option value="startup_vox">Startup Vox</option>
-              <option value="visual_story">Visual Story</option>
-            </select>
-            <select id="ccLangSelect" class="cc-field" style="width:76px">
-              <option value="hi-IN">HI</option>
-              <option value="en-US">EN</option>
-            </select>
-          </div>
+          <label style="font-size:11px;color:var(--text-3)">Language</label>
+          <select id="ccLangSelect" class="cc-field">
+            <option value="hi-IN">Hindi (HI)</option>
+            <option value="en-US">English (EN)</option>
+          </select>
         </div>
       </div>
-      <button class="pri" style="width:100%;padding:11px;font-weight:700;background:linear-gradient(135deg,#10b981,#0ea5e9);border:none;color:#fff" onclick="triggerCinemaEngineRender()">🚀 Launch 30fps Cinema Render</button>
+      <div style="margin-bottom:11px">
+        <label style="font-size:11px;color:var(--text-3)">Visual Preset</label>
+        <select id="ccPresetSelect" class="cc-field">
+          <option value="auto">Auto Creative DNA (Best Match)</option>
+          <option value="butterfly_academy">Butterfly Academy</option>
+          <option value="book_wisdom">Book Wisdom</option>
+          <option value="psych_trap">Mind Traps</option>
+          <option value="sebi_reality">Market Reality</option>
+          <option value="silicon_launch">Silicon Launch</option>
+          <option value="finance_noir">Finance Noir</option>
+          <option value="startup_vox">Startup Vox</option>
+          <option value="visual_story">Visual Story</option>
+        </select>
+      </div>
+      <button class="cc-btn-gold" onclick="triggerCinemaEngineRender()">▶ Launch 30fps Cinema Render</button>
       <div id="ccTriggerOut" style="font-size:11.5px;color:var(--text-2);margin-top:8px"></div>
     </div>
 
     <div class="card" style="margin-bottom:12px">
-      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px">
-        <div style="font-size:14px;font-weight:700">🎞️ Recent Cinema Engine Runs</div>
-        <a href="https://github.com/arpitiv/aira-cinema-engine/actions" target="_blank" style="font-size:11.5px;color:#38bdf8;text-decoration:none">Open Actions ↗</a>
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px">
+        <div style="font-size:14px;font-weight:700">🦋 Butterfly Academy Autopilot (v2.6.2)</div>
+        <span style="font-size:10.5px;color:var(--gold);font-weight:700">120 Lessons · 60 Shorts</span>
       </div>
-      <div id="ccRunsList" style="font-size:12px;color:var(--text-3)">Tap Sync to load live runs from arpitiv/aira-cinema-engine…</div>
+      <div style="font-size:11.5px;color:var(--text-3)">Run daily video batch or wipe old legacy videos directly from here.</div>
+      <div class="cc-ap-grid">
+        <button class="cc-act-btn dl" style="justify-content:center;padding:9px 8px" onclick="triggerButterflyAutopilot('both')">▶ Run Daily Batch</button>
+        <button class="cc-act-btn danger" style="justify-content:center;padding:9px 8px" onclick="triggerButterflyAutopilot('reset-legacy')">🧹 Wipe Legacy CDN</button>
+      </div>
+      <div id="ccApOut" style="font-size:11.5px;color:var(--text-2);margin-top:7px"></div>
     </div>
 
-    <div class="card">
-      <div style="font-size:14px;font-weight:700;margin-bottom:6px">🦋 Uploaded Butterfly CDN Videos</div>
-      <div id="ccButterflyList" style="font-size:12px;color:var(--text-3)">Loading Butterfly Academy CDN…</div>
+    <div class="card" style="margin-bottom:12px">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px">
+        <div style="font-size:14px;font-weight:700">🎞️ Live Renders &amp; In-App Download</div>
+        <button class="sm" onclick="refreshCinemaCore(true)" style="font-size:11px;padding:4px 9px">↻ Refresh</button>
+      </div>
+      <div style="font-size:11px;color:var(--text-3);margin-bottom:6px">Auto-updates every 8s while rendering · Download MP4/ZIP directly without leaving the app.</div>
+      <div id="ccRunsList" style="font-size:12px;color:var(--text-3)">Loading live runs…</div>
+    </div>
+
+    <div class="card" style="margin-bottom:12px">
+      <div style="font-size:14px;font-weight:700;margin-bottom:6px">📦 Butterfly CDN Videos (v2.6+ Only)</div>
+      <div id="ccButterflyList" style="font-size:12px;color:var(--text-3)">Checking Butterfly Academy CDN…</div>
+    </div>
+
+    <div class="card" style="background:var(--surface-2)">
+      <div style="font-size:12px;color:var(--text-2);line-height:1.45">
+        <b style="color:var(--gold)">📡 Telegram Alerts Setup:</b> Add <code>TELEGRAM_BOT_TOKEN</code> &amp; <code>TELEGRAM_CHAT_ID</code> in <a href="https://github.com/arpitiv/aira-cinema-engine/settings/secrets/actions" target="_blank" style="color:var(--gold)">aira-cinema-engine → Secrets ↗</a> to receive instant Telegram pings + MP4 links when renders finish.
+      </div>
     </div>
   </section>
 
@@ -3721,26 +3756,64 @@ renderPipelineStepper = function (latestRun) {
 };
 
 
-// ===== AIRA CINEMA CORE v2.6.1 INTEGRATION (0% impact on 6 priority channels) =====
+// ===== AIRA CINEMA CORE v2.6.2 FULL IN-APP CONTROL OS (0% impact on 6 priority channels) =====
 const CINEMA_ENGINE_REPO = 'arpitiv/aira-cinema-engine';
 const BUTTERFLY_CDN_URL = 'https://huggingface.co/datasets/airastudieo/butterfly-academy-cdn/resolve/main/butterfly_videos.json';
 let _cinemaCoreLoaded = false;
+let _ccPollTimer = null;
+
+function ccGhHeaders(extra = {}) {
+  const h = Object.assign({ Accept: 'application/vnd.github+json' }, extra);
+  if (typeof S !== 'undefined' && S.pat) h.Authorization = `Bearer ${S.pat}`;
+  return h;
+}
+
+function ccSchedulePoll(hasActive) {
+  if (_ccPollTimer) { clearTimeout(_ccPollTimer); _ccPollTimer = null; }
+  const ps = document.getElementById('ccPollState');
+  if (hasActive) {
+    if (ps) ps.innerHTML = 'Live Monitor: <b style="color:var(--amber)">Rendering · Auto-sync 8s</b>';
+    _ccPollTimer = setTimeout(() => {
+      const tab = document.getElementById('tab-cinema');
+      if (tab && tab.classList.contains('active')) refreshCinemaCore(true);
+    }, 8000);
+  } else {
+    if (ps) ps.innerHTML = 'Live Monitor: <b style="color:var(--green)">Idle · Ready</b>';
+  }
+}
+
+async function fetchActiveRunStep(runId) {
+  try {
+    const r = await fetch(`https://api.github.com/repos/${CINEMA_ENGINE_REPO}/actions/runs/${runId}/jobs`, { headers: ccGhHeaders(), cache: 'no-store' });
+    if (!r.ok) return '';
+    const d = await r.json();
+    const job = (d.jobs || [])[0];
+    if (!job || !Array.isArray(job.steps)) return '';
+    const active = job.steps.find(s => s.status === 'in_progress') || job.steps.filter(s => s.status === 'completed').slice(-1)[0];
+    if (!active) return '';
+    const done = job.steps.filter(s => s.status === 'completed').length;
+    return `Step ${done}/${job.steps.length}: ${active.name}`;
+  } catch (_) { return ''; }
+}
 
 async function refreshCinemaCore(force = false) {
   if (_cinemaCoreLoaded && !force) return;
   _cinemaCoreLoaded = true;
   const syncEl = document.getElementById('ccCdnSync');
+  const listEl = document.getElementById('ccButterflyList');
   if (syncEl) syncEl.textContent = 'Syncing…';
 
-  // 1. Live Butterfly CDN video stats
+  // 1. Live Butterfly CDN video stats (strict v2.6+ filter + clean fallback)
   try {
-    const r = await fetch(BUTTERFLY_CDN_URL + '?_t=' + Math.floor(Date.now() / 30000));
+    const ctrl = new AbortController(), tm = setTimeout(() => ctrl.abort(), 6000);
+    const r = await fetch(BUTTERFLY_CDN_URL + '?_t=' + Math.floor(Date.now() / 30000), { signal: ctrl.signal }).finally(() => clearTimeout(tm));
     if (r.ok) {
       const d = await r.json();
-      const lessonsObj = (d && d.lessons && typeof d.lessons === 'object') ? d.lessons : {};
-      const shortsArr = Array.isArray(d && d.shorts) ? d.shorts.filter(x => x && x.video_url) : [];
-      const lCount = Object.keys(lessonsObj).length;
-      const sCount = shortsArr.length;
+      const rawLessons = (d && d.lessons && typeof d.lessons === 'object') ? d.lessons : {};
+      const v26Lessons = Object.entries(rawLessons).filter(([, v]) => v && v.video_url && String(v.engine || '').startsWith('v2.6'));
+      const v26Shorts = Array.isArray(d && d.shorts) ? d.shorts.filter(x => x && x.video_url && String(x.engine || '').startsWith('v2.6')) : [];
+      const lCount = v26Lessons.length;
+      const sCount = v26Shorts.length;
       const lEl = document.getElementById('ccLessonCount');
       const sEl = document.getElementById('ccShortCount');
       const lBar = document.getElementById('ccLessonBar');
@@ -3749,55 +3822,157 @@ async function refreshCinemaCore(force = false) {
       if (sEl) sEl.textContent = sCount;
       if (lBar) lBar.style.width = Math.min(100, Math.round((lCount / 135) * 100)) + '%';
       if (sBar) sBar.style.width = Math.min(100, Math.round((sCount / 60) * 100)) + '%';
-      if (syncEl) syncEl.textContent = d.updated_at ? ('Updated ' + String(d.updated_at).slice(0, 10)) : 'CDN Live';
-
-      const listEl = document.getElementById('ccButterflyList');
+      if (syncEl) syncEl.textContent = d.updated_at ? ('CDN · ' + String(d.updated_at).slice(0, 10)) : 'CDN Live';
       if (listEl) {
-        const entries = Object.entries(lessonsObj).slice(-6).reverse();
-        if (!entries.length && !shortsArr.length) {
-          listEl.innerHTML = '<div style="padding:8px 0;color:var(--text-3)">Clean CDN ready for AIRA Cinema Engine v2.6.1 renders (0 legacy videos).</div>';
+        const recent = v26Lessons.slice(-6).reverse();
+        if (!recent.length && !v26Shorts.length) {
+          listEl.innerHTML = '<div style="padding:6px 0;color:var(--text-3)">0 v2.6+ videos uploaded yet. Tap <b>▶ Run Daily Batch</b> above to start populating Butterfly!</div>';
         } else {
-          listEl.innerHTML = entries.map(([id, v]) =>
-            `<div class="cc-run-row"><span><b>${id}</b> · ${(v.title || 'Lesson Video').slice(0, 34)}</span><span style="color:#10b981">${v.duration ? Math.round(v.duration)+'s' : 'HD'}</span></div>`
+          listEl.innerHTML = recent.map(([id, v]) =>
+            `<div class="cc-run-card" style="display:flex;align-items:center;justify-content:space-between;gap:8px"><span><b>${id}</b> · ${(v.title || 'Lesson Video').slice(0, 34)}</span><a class="cc-act-btn dl" href="${v.video_url}" target="_blank">▶ Watch</a></div>`
           ).join('');
         }
       }
+    } else {
+      if (syncEl) syncEl.textContent = 'CDN empty (' + r.status + ')';
+      if (listEl) listEl.innerHTML = '<div style="padding:6px 0;color:var(--text-3)">Butterfly CDN has 0 published v2.6+ videos yet. Tap <b>▶ Run Daily Batch</b> above to render the first set.</div>';
     }
   } catch (e) {
-    if (syncEl) syncEl.textContent = 'CDN offline';
+    if (syncEl) syncEl.textContent = 'CDN unreachable';
+    if (listEl) listEl.innerHTML = '<div style="padding:6px 0;color:var(--text-3)">Could not reach HuggingFace CDN right now. Tap ↻ Sync to retry.</div>';
   }
 
-  // 2. Live GitHub Actions runs on public arpitiv/aira-cinema-engine
+  // 2. Live GitHub Actions runs with in-app Download, Cancel, Re-run & Live Step Progress
   const runsEl = document.getElementById('ccRunsList');
   if (runsEl) {
     try {
-      const hdrs = { Accept: 'application/vnd.github+json' };
-      if (typeof S !== 'undefined' && S.pat) hdrs.Authorization = `Bearer ${S.pat}`;
-      const rr = await fetch(`https://api.github.com/repos/${CINEMA_ENGINE_REPO}/actions/runs?per_page=6`, { headers: hdrs, cache: 'no-store' });
+      const rr = await fetch(`https://api.github.com/repos/${CINEMA_ENGINE_REPO}/actions/runs?per_page=6`, { headers: ccGhHeaders(), cache: 'no-store' });
       if (rr.ok) {
         const data = await rr.json();
         const runs = (data.workflow_runs || []).slice(0, 6);
+        const hasActive = runs.some(r => r.status === 'queued' || r.status === 'in_progress');
+        ccSchedulePoll(hasActive);
         if (!runs.length) {
           runsEl.innerHTML = '<div style="padding:6px 0">No cloud renders triggered yet. Tap Launch above!</div>';
         } else {
-          runsEl.innerHTML = runs.map(run => {
+          const cards = await Promise.all(runs.map(async run => {
+            const isAct = run.status === 'queued' || run.status === 'in_progress';
             const st = run.conclusion || run.status || 'queued';
-            const col = st === 'success' ? '#10b981' : (st === 'failure' ? '#ef4444' : '#f59e0b');
+            const col = st === 'success' ? 'var(--green)' : (st === 'failure' || st === 'cancelled' ? 'var(--red)' : 'var(--amber)');
             const dt = (run.created_at || '').replace('T', ' ').slice(0, 16);
-            return `<a class="cc-run-row" href="${run.html_url}" target="_blank" style="text-decoration:none;color:inherit"><span><b>${(run.display_title || run.name).slice(0, 32)}</b><br><small style="color:var(--text-3)">${dt} UTC</small></span><span style="color:${col};font-weight:700;text-transform:uppercase">${st}</span></a>`;
-          }).join('');
+            const stepText = isAct ? await fetchActiveRunStep(run.id) : '';
+            const title = (run.display_title || run.name || 'Cinema Render').slice(0, 44);
+            return `<div class="cc-run-card">`
+              + `<div class="cc-run-top">`
+                + `<div style="min-width:0"><div style="font-weight:700;font-size:12.5px;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${title}</div><div style="font-size:11px;color:var(--text-3);margin-top:2px">${dt} UTC</div></div>`
+                + `<span style="color:${col};font-weight:800;font-size:11px;text-transform:uppercase;flex-shrink:0">${st}</span>`
+              + `</div>`
+              + (stepText ? `<div class="cc-live-step">⚡ ${stepText}</div>` : '')
+              + `<div class="cc-run-acts">`
+                + (st === 'success' ? `<button class="cc-act-btn dl" onclick="downloadCinemaArtifact(${run.id}, this)">↓ Download Video</button>` : '')
+                + (isAct ? `<button class="cc-act-btn danger" onclick="cancelCinemaRun(${run.id})">✕ Cancel</button>` : `<button class="cc-act-btn" onclick="rerunCinemaRun(${run.id})">↻ Re-run</button>`)
+                + `<a class="cc-act-btn" href="${run.html_url}" target="_blank">Logs ↗</a>`
+              + `</div>`
+            + `</div>`;
+          }));
+          runsEl.innerHTML = cards.join('');
         }
+      } else {
+        runsEl.innerHTML = `<div style="padding:6px 0;color:var(--red)">GitHub API error (${rr.status}). Check PAT in Settings (⚙).</div>`;
       }
     } catch (e) {
-      runsEl.textContent = 'Could not load Actions runs right now.';
+      runsEl.innerHTML = '<div style="padding:6px 0;color:var(--text-3)">Could not load live runs right now. Tap ↻ Refresh.</div>';
     }
+  }
+}
+
+async function downloadCinemaArtifact(runId, btn) {
+  if (typeof S === 'undefined' || !S.pat) {
+    toast('Connect GitHub PAT in Settings (⚙) to download videos in-app');
+    return;
+  }
+  const orig = btn ? btn.textContent : '';
+  if (btn) { btn.disabled = true; btn.textContent = 'Fetching…'; }
+  try {
+    const r = await fetch(`https://api.github.com/repos/${CINEMA_ENGINE_REPO}/actions/runs/${runId}/artifacts`, { headers: ccGhHeaders(), cache: 'no-store' });
+    if (!r.ok) throw new Error('Artifacts API ' + r.status);
+    const d = await r.json();
+    const art = (d.artifacts || []).find(a => !a.expired);
+    if (!art) {
+      toast('No downloadable video artifact found for this run');
+      if (btn) { btn.disabled = false; btn.textContent = orig; }
+      return;
+    }
+    if (btn) btn.textContent = 'Downloading…';
+    const dl = await fetch(art.archive_download_url, { headers: ccGhHeaders() });
+    if (!dl.ok) throw new Error('Download ' + dl.status);
+    const blob = await dl.blob();
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `${art.name || 'aira_cinema_video'}.zip`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 15000);
+    toast('Video ZIP downloaded!');
+  } catch (e) {
+    toast('Download failed: ' + e.message);
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = orig; }
+  }
+}
+
+async function cancelCinemaRun(runId) {
+  if (typeof S === 'undefined' || !S.pat) { toast('Add GitHub PAT in Settings first'); return; }
+  try {
+    const r = await fetch(`https://api.github.com/repos/${CINEMA_ENGINE_REPO}/actions/runs/${runId}/cancel`, { method: 'POST', headers: ccGhHeaders() });
+    if (r.status === 202 || r.ok) { toast('Run cancelled'); setTimeout(() => refreshCinemaCore(true), 1500); }
+    else toast('Cancel failed (' + r.status + ')');
+  } catch (e) { toast('Cancel error: ' + e.message); }
+}
+
+async function rerunCinemaRun(runId) {
+  if (typeof S === 'undefined' || !S.pat) { toast('Add GitHub PAT in Settings first'); return; }
+  try {
+    const r = await fetch(`https://api.github.com/repos/${CINEMA_ENGINE_REPO}/actions/runs/${runId}/rerun`, { method: 'POST', headers: ccGhHeaders() });
+    if (r.status === 201 || r.ok) { toast('Re-run queued!'); setTimeout(() => refreshCinemaCore(true), 2000); }
+    else toast('Re-run failed (' + r.status + ')');
+  } catch (e) { toast('Re-run error: ' + e.message); }
+}
+
+async function triggerButterflyAutopilot(mode) {
+  const out = document.getElementById('ccApOut');
+  if (typeof S === 'undefined' || !S.pat) {
+    if (out) out.innerHTML = '<span style="color:var(--amber)">Add your GitHub PAT in Settings (⚙) first.</span>';
+    toast('Connect GitHub PAT in Settings first');
+    return;
+  }
+  if (mode === 'reset-legacy' && !confirm('Wipe all old legacy videos from Butterfly HuggingFace CDN?')) return;
+  if (out) out.textContent = `Dispatching Butterfly Autopilot (${mode})…`;
+  try {
+    const r = await fetch(`https://api.github.com/repos/${CINEMA_ENGINE_REPO}/actions/workflows/butterfly_autopilot.yml/dispatches`, {
+      method: 'POST',
+      headers: ccGhHeaders({ 'Content-Type': 'application/json' }),
+      body: JSON.stringify({ ref: 'main', inputs: { mode } }),
+    });
+    if (r.status === 204 || r.ok) {
+      if (out) out.innerHTML = `<span style="color:var(--green)">✅ Butterfly Autopilot (${mode}) started! Live progress will appear below in ~5s.</span>`;
+      toast('Butterfly Autopilot triggered!');
+      setTimeout(() => refreshCinemaCore(true), 3000);
+    } else {
+      const txt = await r.text();
+      if (out) out.innerHTML = `<span style="color:var(--red)">Error (${r.status}): ${txt.slice(0, 120)}</span>`;
+    }
+  } catch (e) {
+    if (out) out.innerHTML = `<span style="color:var(--red)">Network error: ${e.message}</span>`;
   }
 }
 
 async function triggerCinemaEngineRender() {
   const out = document.getElementById('ccTriggerOut');
   if (typeof S === 'undefined' || !S.pat) {
-    if (out) out.innerHTML = '<span style="color:#f59e0b">Add your GitHub PAT in Settings (⚙) once to trigger cloud renders.</span>';
+    if (out) out.innerHTML = '<span style="color:var(--amber)">Add your GitHub PAT in Settings (⚙) once to trigger cloud renders.</span>';
     toast('Connect GitHub PAT in Settings first');
     return;
   }
@@ -3806,30 +3981,25 @@ async function triggerCinemaEngineRender() {
   const preset = document.getElementById('ccPresetSelect')?.value || 'auto';
   const lang = document.getElementById('ccLangSelect')?.value || 'hi-IN';
 
-  if (out) out.textContent = 'Dispatching to arpitiv/aira-cinema-engine…';
+  if (out) out.textContent = 'Dispatching 30fps render…';
   try {
     const r = await fetch(`https://api.github.com/repos/${CINEMA_ENGINE_REPO}/actions/workflows/cinema_render.yml/dispatches`, {
       method: 'POST',
-      headers: {
-        Authorization: `Bearer ${S.pat}`,
-        Accept: 'application/vnd.github+json',
-        'Content-Type': 'application/json',
-      },
+      headers: ccGhHeaders({ 'Content-Type': 'application/json' }),
       body: JSON.stringify({ ref: 'main', inputs: { topic, category, preset, lang } }),
     });
     if (r.status === 204 || r.ok) {
-      if (out) out.innerHTML = `<span style="color:#10b981">✅ Render queued! (${topic} · ${category} · 30fps) — Telegram alert will arrive when ready.</span>`;
+      if (out) out.innerHTML = `<span style="color:var(--green)">✅ Render queued (${topic} · ${category} · 30fps) — live step tracker below will auto-update!</span>`;
       toast('Cinema Core render launched!');
       setTimeout(() => refreshCinemaCore(true), 2500);
     } else {
       const txt = await r.text();
-      if (out) out.innerHTML = `<span style="color:#ef4444">Dispatch error (${r.status}): ${txt.slice(0, 120)}</span>`;
+      if (out) out.innerHTML = `<span style="color:var(--red)">Dispatch error (${r.status}): ${txt.slice(0, 120)}</span>`;
     }
   } catch (e) {
-    if (out) out.innerHTML = `<span style="color:#ef4444">Network error: ${e.message}</span>`;
+    if (out) out.innerHTML = `<span style="color:var(--red)">Network error: ${e.message}</span>`;
   }
 }
-
 </script>
 </body>
 </html>
