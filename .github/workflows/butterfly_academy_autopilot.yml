@@ -1,8 +1,9 @@
 name: Butterfly Academy & Trading Shorts Autopilot
 
 on:
-  schedule:
-    - cron: '30 3 * * *'  # 9:00 AM IST daily -> 2 Academy lessons/day until 48 done, then 1 Trading Short/day forever
+  # PAUSED: Superseded by AIRA Cinema Engine v2.6.3 Butterfly Autopilot (manual only)
+  # schedule:
+  #   - cron: '30 3 * * *'  # 9:00 AM IST daily -> 2 Academy lessons/day until 48 done, then 1 Trading Short/day forever
   workflow_dispatch:
     inputs:
       max_lessons:

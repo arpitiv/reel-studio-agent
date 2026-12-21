@@ -726,7 +726,7 @@ nav.bottom-nav, .bottom-nav {
     <div class="v19-chart-card">
       <div class="v19-chart-hdr">
         <span>6-Channel Views &amp; Reels Breakdown</span>
-        <span class="pill info" id="statsTotalTag">Exact 6-Ch Sum</span>
+        <div style="display:flex;align-items:center;gap:6px"><button class="sm" style="font-size:11px;padding:4px 9px" onclick="syncLiveYouTubeViews(this)">↻ Sync Views</button><span class="pill info" id="statsTotalTag">Exact 6-Ch Sum</span></div>
       </div>
       <div id="statsChannelBars"><div class="mute">Syncing channel analytics...</div></div>
     </div>
@@ -4000,6 +4000,32 @@ async function triggerCinemaEngineRender() {
     if (out) out.innerHTML = `<span style="color:var(--red)">Network error: ${e.message}</span>`;
   }
 }
+
+async function syncLiveYouTubeViews(btn) {
+  if (typeof S === 'undefined' || !S.pat) {
+    toast('Connect GitHub PAT in Settings (⚙) to trigger live views sync');
+    return;
+  }
+  const orig = btn ? btn.textContent : '';
+  if (btn) { btn.disabled = true; btn.textContent = 'Syncing…'; }
+  try {
+    const r = await fetch(`https://api.github.com/repos/${S.owner}/${S.repo}/actions/workflows/morning_scout.yml/dispatches`, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${S.pat}`, Accept: 'application/vnd.github+json', 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ref: 'main' })
+    });
+    if (r.status === 204 || r.ok) {
+      toast('Live YouTube Views sync started! Stats update in ~60s.');
+    } else {
+      toast('Sync dispatch error (' + r.status + ')');
+    }
+  } catch (e) {
+    toast('Sync failed: ' + e.message);
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = orig; }
+  }
+}
+
 </script>
 </body>
 </html>
