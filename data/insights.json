@@ -1,28 +1,28 @@
 {
-  "last_daily_pulse": "2026-12-20T21:29:59.928056+00:00",
+  "last_daily_pulse": "2026-12-21T21:25:58.807385+00:00",
   "last_weekly_analysis": "2026-12-20T05:03:49.371312+00:00",
   "trending_seeds": [
     {
       "source": "GoogleNews-IN",
-      "title": "West Bengal mine explosion updates: Compensation to be disbursed through DMs, says Minister; 35 of 42 bodies brought to surface - The Hindu"
+      "title": "Desperate families clash with police as India mine rescue drags into ninth day - Reuters"
     },
     {
       "source": "GoogleNews-IN",
-      "title": "PM Modi's 'Biscuits From Varanasi' Example On What Trade Deals Can Do For India - NDTV"
+      "title": "Eight killed, 35 injured as speeding DTC bus ploughs into vehicles, pedestrians in south Delhi’s Sangam Vihar - The Hindu"
     },
     {
       "source": "GoogleNews-IN",
-      "title": "Pakistan and India summon diplomats over border incident - Al Jazeera"
+      "title": "Immigration Rules Amended: Foreigners Banned From Protesting Against Government, Its Projects - NDTV"
     },
     {
       "source": "GoogleNews-IN",
-      "title": "Exclusive: IAF plans massive Tejas Mk2 order, to seek Defence Ministry nod - Firstpost"
+      "title": "Killing of Pakistani man by India border forces deepens diplomatic tensions - Al Jazeera"
     }
   ],
   "brand_insights": {
     "brand_1_suspense": {
       "recovery_mode": false,
-      "reels_count": 13,
+      "reels_count": 14,
       "total_views": 0,
       "ig_views": 0,
       "fb_views": 0,
@@ -59,7 +59,7 @@
     },
     "brand_2_whatif": {
       "recovery_mode": false,
-      "reels_count": 11,
+      "reels_count": 12,
       "total_views": 0,
       "ig_views": 0,
       "fb_views": 0,
@@ -96,7 +96,7 @@
     },
     "brand_3_thriller": {
       "recovery_mode": false,
-      "reels_count": 9,
+      "reels_count": 10,
       "total_views": 0,
       "ig_views": 0,
       "fb_views": 0,
@@ -133,7 +133,7 @@
     },
     "brand_4_paisa": {
       "recovery_mode": false,
-      "reels_count": 9,
+      "reels_count": 10,
       "total_views": 0,
       "ig_views": 0,
       "fb_views": 0,
@@ -170,7 +170,7 @@
     },
     "brand_5_cinedecode": {
       "recovery_mode": false,
-      "reels_count": 7,
+      "reels_count": 8,
       "total_views": 0,
       "ig_views": 0,
       "fb_views": 0,
@@ -207,7 +207,7 @@
     },
     "brand_6_world_en": {
       "recovery_mode": false,
-      "reels_count": 8,
+      "reels_count": 9,
       "total_views": 0,
       "ig_views": 0,
       "fb_views": 0,
@@ -244,7 +244,7 @@
     }
   },
   "network_summary": {
-    "total_reels_rendered": 57,
+    "total_reels_rendered": 63,
     "total_views": 0,
     "total_likes": 0,
     "total_comments": 0,
