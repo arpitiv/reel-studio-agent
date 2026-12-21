@@ -3469,6 +3469,67 @@
         "likes": null,
         "comments": null
       }
+    },
+    {
+      "timestamp": "2026-12-21T02:32:12.723445+00:00",
+      "brand_id": "brand_5_cinedecode",
+      "blueprint_id": "original",
+      "song_mode": false,
+      "song_id": "",
+      "title": "Dikhave Ki Bhakti Ya Asli Insaaniyat",
+      "hook": "Bade mandir mein lambi line aur bahar bhookha insaan, ye kaisa ganit hai yaar?",
+      "caption": "Dikhava ya asli insaaniyat? Socho is baare mein. #LifeLessons #Humanity #DeepThoughts #SochoZara",
+      "tags": [
+        "life lessons",
+        "humanity",
+        "mindset",
+        "philosophy",
+        "youth"
+      ],
+      "topic": "Comparing outward religious rituals with genuine human empathy and kindness.",
+      "summary": "Exploring the thin line between religious display and true human kindness in daily life.",
+      "template": "zack_rapid",
+      "recovery_mode": false,
+      "duration": 46.03,
+      "beats_count": 8,
+      "quality_score": 5,
+      "visual_score": 9.9,
+      "visual_fixes": 0,
+      "aira_verdict": "Deep philosophical contrast combined with emotional reality creates high viewer retention.",
+      "image_providers": [
+        "panchatantra_stock_v22"
+      ],
+      "tts_engine": "gemini_1call",
+      "publish": {
+        "vault": {
+          "status": "ok",
+          "asset_id": 913619726,
+          "blob_sha": "4ef295d7fb9ff2a5a6fb721d7e0cb7bcf445aa0f",
+          "filename": "brand_5_cinedecode_20261221_0229_Dikhave_Ki_Bhakti_Ya_Asli_Insaaniyat.mp4",
+          "asset_api_url": "https://api.github.com/repos/arpitiv/reel-studio-agent/releases/assets/913619726",
+          "download_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/reels-vault/brand_5_cinedecode_20261221_0229_Dikhave_Ki_Bhakti_Ya_Asli_Insaaniyat.mp4",
+          "size_bytes": 12776124
+        },
+        "drive": {
+          "status": "skipped",
+          "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy."
+        },
+        "instagram": {
+          "status": "ok",
+          "provider": "make_webhook",
+          "ig_user_id": "17841475136584035",
+          "response": "Accepted"
+        },
+        "youtube": {
+          "status": "ok",
+          "video_id": "UOAjBOw90A8"
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
     }
   ]
 }
