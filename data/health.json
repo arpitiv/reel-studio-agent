@@ -1,5 +1,5 @@
 {
-  "last_check": "2026-12-21T15:13:38.090504+00:00",
+  "last_check": "2026-12-22T04:15:35.713800+00:00",
   "overall_status": "HEALTHY",
   "auto_retried_date": "2026-12-15",
   "auto_retried_brands": [],
@@ -7,43 +7,43 @@
   "brand_status": {
     "brand_1_suspense": {
       "status": "HEALTHY",
-      "last_run_hours_ago": 14.7,
-      "last_title": "Ache Waqt Mein Asli Log",
+      "last_run_hours_ago": 3.9,
+      "last_title": "60 Second Chup Ka Kadwa Sach",
       "recovery_mode": false,
       "publish_errors": []
     },
     "brand_2_whatif": {
       "status": "HEALTHY",
-      "last_run_hours_ago": 14.4,
-      "last_title": "Log Tumhare Baare Mein Kya Sochte Hain?",
+      "last_run_hours_ago": 3.6,
+      "last_title": "Dark Psychology: Bina Bole Respect Jeeto",
       "recovery_mode": false,
       "publish_errors": []
     },
     "brand_3_thriller": {
       "status": "HEALTHY",
-      "last_run_hours_ago": 13.2,
-      "last_title": "Rishtedaar Result Ke Din Hi Kyon Aate Hain",
+      "last_run_hours_ago": 2.6,
+      "last_title": "Zameen Par Chalti Dua | Maa Ka Chupchaap Pyaar",
       "recovery_mode": false,
       "publish_errors": []
     },
     "brand_4_paisa": {
       "status": "HEALTHY",
-      "last_run_hours_ago": 12.9,
-      "last_title": "Middle Class Money Mistakes",
+      "last_run_hours_ago": 2.2,
+      "last_title": "Salary Badhi Par Jeb Khali Kyon",
       "recovery_mode": false,
       "publish_errors": []
     },
     "brand_5_cinedecode": {
       "status": "HEALTHY",
-      "last_run_hours_ago": 12.7,
-      "last_title": "Dikhave Ki Bhakti Ya Asli Insaaniyat",
+      "last_run_hours_ago": 1.8,
+      "last_title": "2 AM Motivation Ka Asli Jhoot",
       "recovery_mode": false,
       "publish_errors": []
     },
     "brand_6_world_en": {
       "status": "HEALTHY",
-      "last_run_hours_ago": 12.3,
-      "last_title": "Why Smart People Stay Quiet",
+      "last_run_hours_ago": 1.3,
+      "last_title": "Stop Overthinking In 60 Seconds",
       "recovery_mode": false,
       "publish_errors": []
     }
