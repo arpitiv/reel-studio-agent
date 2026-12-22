@@ -3899,6 +3899,67 @@
         "likes": null,
         "comments": null
       }
+    },
+    {
+      "timestamp": "2026-12-22T02:55:01.655694+00:00",
+      "brand_id": "brand_6_world_en",
+      "blueprint_id": "original",
+      "song_mode": false,
+      "song_id": "",
+      "title": "Stop Overthinking In 60 Seconds",
+      "hook": "Have you ever stared at the ceiling at night replaying every single awkward mist",
+      "caption": "Master your mind with this simple stoic mental switch. Stop overthinking today! #stoicmindset #mentalhealth #psychology #mindfulness",
+      "tags": [
+        "stoic mindset shorts",
+        "stoic mindset",
+        "stoic mindset motivation",
+        "dark psychology defense",
+        "dark psychology summary"
+      ],
+      "topic": "How to stop overthinking in 60 seconds using a mental switch.",
+      "summary": "Discover the single mental switch to clear mental clutter and regain instant calm in under a minute.",
+      "template": "zack_rapid",
+      "recovery_mode": false,
+      "duration": 52.42,
+      "beats_count": 8,
+      "quality_score": 6,
+      "visual_score": 9.9,
+      "visual_fixes": 0,
+      "aira_verdict": "Calm, deliberate pacing paired with deep psychological insights guarantees massive retention.",
+      "image_providers": [
+        "panchatantra_stock_v22"
+      ],
+      "tts_engine": "gemini_1call",
+      "publish": {
+        "vault": {
+          "status": "ok",
+          "asset_id": 919186344,
+          "blob_sha": "e141239bab57c1c9765bf360cb8cb4113b8993a9",
+          "filename": "brand_6_world_en_20261222_0251_Stop_Overthinking_In_60_Seconds.mp4",
+          "asset_api_url": "https://api.github.com/repos/arpitiv/reel-studio-agent/releases/assets/919186344",
+          "download_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/reels-vault/brand_6_world_en_20261222_0251_Stop_Overthinking_In_60_Seconds.mp4",
+          "size_bytes": 13625533
+        },
+        "drive": {
+          "status": "skipped",
+          "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy."
+        },
+        "instagram": {
+          "status": "ok",
+          "provider": "make_webhook",
+          "ig_user_id": "17841438646086027",
+          "response": "Accepted"
+        },
+        "youtube": {
+          "status": "ok",
+          "video_id": "gWydkP72964"
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
     }
   ]
 }
