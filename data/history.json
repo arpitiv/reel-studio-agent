@@ -3837,6 +3837,68 @@
         "likes": null,
         "comments": null
       }
+    },
+    {
+      "timestamp": "2026-12-22T02:28:49.726483+00:00",
+      "brand_id": "brand_5_cinedecode",
+      "blueprint_id": "original",
+      "song_mode": false,
+      "song_id": "",
+      "title": "2 AM Motivation Ka Asli Jhoot",
+      "hook": "Raat ke 2 baje sher aur subah 8 baje bistar mein dher kyun?",
+      "caption": "Raat ko lagta hai duniya badal denge, par subah achanak kya ho jata hai? Samjho dimag ka sabse bada dopamine trap! #StudentMindset #DopamineTrap #SelfGrowth #SochBadloYouth",
+      "tags": [
+        "dopamine trap",
+        "student motivation",
+        "psychology tricks",
+        "self discipline",
+        "procrastination"
+      ],
+      "topic": "Why intense motivation hits at 2 AM but vanishes completely by 8 AM due to zero-cost dopamine projection",
+      "summary": "Explains the real neuroscience behind why we feel invincible at 2 AM but exhausted at 8 AM. Reveals how cheap dopamine tricks the brain into feeling productive without doing real work.",
+      "template": "zack_rapid",
+      "recovery_mode": false,
+      "duration": 43.43,
+      "beats_count": 8,
+      "quality_score": 5,
+      "visual_score": 9.9,
+      "visual_fixes": 0,
+      "aira_verdict": "Directly confronts an everyday youth habit with neuroscience and relatable hostel/student imagery, driving high retention and debate comments.",
+      "image_providers": [
+        "panchatantra_stock_v22",
+        "gemini_photo_director_v22_1"
+      ],
+      "tts_engine": "gemini_1call",
+      "publish": {
+        "vault": {
+          "status": "ok",
+          "asset_id": 919089622,
+          "blob_sha": "387e28dc91b8f12d798dda741acdf10b8ad90043",
+          "filename": "brand_5_cinedecode_20261222_0225_2_AM_Motivation_Ka_Asli_Jhoot.mp4",
+          "asset_api_url": "https://api.github.com/repos/arpitiv/reel-studio-agent/releases/assets/919089622",
+          "download_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/reels-vault/brand_5_cinedecode_20261222_0225_2_AM_Motivation_Ka_Asli_Jhoot.mp4",
+          "size_bytes": 11991262
+        },
+        "drive": {
+          "status": "skipped",
+          "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy."
+        },
+        "instagram": {
+          "status": "ok",
+          "provider": "make_webhook",
+          "ig_user_id": "17841475136584035",
+          "response": "Accepted"
+        },
+        "youtube": {
+          "status": "ok",
+          "video_id": "G8N8YshPRyY"
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
     }
   ]
 }
