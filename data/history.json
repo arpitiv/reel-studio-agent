@@ -3591,6 +3591,67 @@
         "likes": null,
         "comments": null
       }
+    },
+    {
+      "timestamp": "2026-12-22T00:22:39.260110+00:00",
+      "brand_id": "brand_1_suspense",
+      "blueprint_id": "original",
+      "song_mode": false,
+      "song_id": "",
+      "title": "60 Second Chup Ka Kadwa Sach",
+      "hook": "Office canteen mein sabke saamne senior ne Aarav ki report par chai gira di.",
+      "caption": "Gusse mein chillana kamzori hai, par sahi waqt ki shanti poora game palat deti hai. #zindagikakadwasach #motivation #hindistory #lifelesson",
+      "tags": [
+        "zindagi ka kadwa sach",
+        "silent power story",
+        "office life lesson",
+        "hindi motivational shorts",
+        "calm mindset"
+      ],
+      "topic": "Real strength lies in staying calm under humiliation and letting silent preparation win the room.",
+      "summary": "After his senior spills tea on his report and humiliates him in the canteen, Aarav stays completely silent and prepares quietly. Hours later, the senior panics during a client call, and Aarav's morning email flips the entire office power dynamic.",
+      "template": "psychology_mental_model",
+      "recovery_mode": false,
+      "duration": 63.26,
+      "beats_count": 13,
+      "quality_score": 8,
+      "visual_score": 9.9,
+      "visual_fixes": 0,
+      "aira_verdict": "The escalating domino timeline from canteen humiliation to boardroom reversal hooks viewers immediately and rewards them with a sharp preparation twist.",
+      "image_providers": [
+        "panchatantra_stock_v22"
+      ],
+      "tts_engine": "gemini_1call",
+      "publish": {
+        "vault": {
+          "status": "ok",
+          "asset_id": 918631371,
+          "blob_sha": "e861c57351fa8407d8d5fe6242d4f4b849ceb552",
+          "filename": "brand_1_suspense_20261222_0017_60_Second_Chup_Ka_Kadwa_Sach.mp4",
+          "asset_api_url": "https://api.github.com/repos/arpitiv/reel-studio-agent/releases/assets/918631371",
+          "download_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/reels-vault/brand_1_suspense_20261222_0017_60_Second_Chup_Ka_Kadwa_Sach.mp4",
+          "size_bytes": 17615332
+        },
+        "drive": {
+          "status": "skipped",
+          "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy."
+        },
+        "instagram": {
+          "status": "ok",
+          "provider": "make_webhook",
+          "ig_user_id": "17841435994968607",
+          "response": "Accepted"
+        },
+        "youtube": {
+          "status": "ok",
+          "video_id": "37A4wHcWauI"
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
     }
   ]
 }
