@@ -3776,6 +3776,67 @@
         "likes": null,
         "comments": null
       }
+    },
+    {
+      "timestamp": "2026-12-22T02:02:15.906204+00:00",
+      "brand_id": "brand_4_paisa",
+      "blueprint_id": "original",
+      "song_mode": false,
+      "song_id": "",
+      "title": "Salary Badhi Par Jeb Khali Kyon",
+      "hook": "Salary 50 hazaar se 1 lakh hui, par bank balance phir bhi zero hai!",
+      "caption": "Salary badhne par bhi mahine ke end mein account khali kyon rehta hai? Ye middle class money mistakes aur middle class financial mistakes har salaried dost ko samajhni chahiye. #MiddleClassMoneyMistakes #LifestyleInflation #PersonalFinanceIndia #SalarySaving",
+      "tags": [
+        "middle class money mistakes",
+        "middle class financial mistakes",
+        "lifestyle inflation",
+        "salary saving tips",
+        "paisa aur dimag"
+      ],
+      "topic": "Why middle-class professionals stay broke even after big salary hikes due to lifestyle inflation.",
+      "summary": "Many salaried Indians wonder why their bank balance stays empty even after getting a big raise. This breakdown exposes the lifestyle inflation trap and gives a simple rule to keep your increment.",
+      "template": "mohalla_paradox",
+      "recovery_mode": false,
+      "duration": 58.55,
+      "beats_count": 12,
+      "quality_score": 4,
+      "visual_score": 9.9,
+      "visual_fixes": 0,
+      "aira_verdict": "Sharp objection-clash pacing counters the viewer's exact excuse mid-video and locks in a practical 50 percent saving rule.",
+      "image_providers": [
+        "panchatantra_stock_v22"
+      ],
+      "tts_engine": "gemini_1call",
+      "publish": {
+        "vault": {
+          "status": "ok",
+          "asset_id": 918994122,
+          "blob_sha": "0bf91aadf047946db4c5b99920981dbef9af7d81",
+          "filename": "brand_4_paisa_20261222_0157_Salary_Badhi_Par_Jeb_Khali_Kyon.mp4",
+          "asset_api_url": "https://api.github.com/repos/arpitiv/reel-studio-agent/releases/assets/918994122",
+          "download_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/reels-vault/brand_4_paisa_20261222_0157_Salary_Badhi_Par_Jeb_Khali_Kyon.mp4",
+          "size_bytes": 16576841
+        },
+        "drive": {
+          "status": "skipped",
+          "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy."
+        },
+        "instagram": {
+          "status": "ok",
+          "provider": "make_webhook",
+          "ig_user_id": "17841427547834387",
+          "response": "Accepted"
+        },
+        "youtube": {
+          "status": "ok",
+          "video_id": "qcikVFxaw5c"
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
     }
   ]
 }
