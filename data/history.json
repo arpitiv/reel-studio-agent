@@ -3712,6 +3712,70 @@
         "likes": null,
         "comments": null
       }
+    },
+    {
+      "timestamp": "2026-12-22T01:39:48.636160+00:00",
+      "brand_id": "brand_3_thriller",
+      "blueprint_id": "song_vault_v23",
+      "song_mode": true,
+      "song_id": "song_ghar_01_maa_dua",
+      "title": "Zameen Par Chalti Dua | Maa Ka Chupchaap Pyaar",
+      "hook": "Zameen Par Chalti Dua | Maa Ka Chupchaap Pyaar ZAMEEN PAR CHALTI DUA  •  MAA",
+      "caption": "Maa ki thakaan koi nahi dekhta, par har dua unhi ke kadmon me hoti hai. ❤️\n\nSend this to someone who misses Maa today.\n\n#maa #indianfamily #middleclass #emotionalrap #gharaursamaaj #hindirap #shorts #reels",
+      "tags": [
+        "maa",
+        "mother",
+        "indian family",
+        "emotional rap",
+        "hindi rap",
+        "middle class",
+        "ghar aur samaaj"
+      ],
+      "topic": "Zameen Par Chalti Dua | Maa Ka Chupchaap Pyaar",
+      "summary": "Original Hindi storytelling rap reel: Zameen Par Chalti Dua | Maa Ka Chupchaap Pyaar",
+      "template": "unturned_suspense",
+      "recovery_mode": false,
+      "duration": 64.0,
+      "beats_count": 21,
+      "quality_score": 9.5,
+      "visual_score": 9.5,
+      "visual_fixes": 0,
+      "aira_verdict": "Song Vault v23.0 Scheduled Rap Drop",
+      "image_providers": [
+        "song_vault_v23",
+        "panchatantra_vault"
+      ],
+      "tts_engine": "lyria_original_rap",
+      "publish": {
+        "vault": {
+          "status": "ok",
+          "asset_id": 918913107,
+          "blob_sha": "0cae9c7016ee8cb4a46ad44f0122211e1c12cc8b",
+          "filename": "brand_3_thriller_20261222_0135_Zameen_Par_Chalti_Dua_Maa_Ka_Chupcha.mp4",
+          "asset_api_url": "https://api.github.com/repos/arpitiv/reel-studio-agent/releases/assets/918913107",
+          "download_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/reels-vault/brand_3_thriller_20261222_0135_Zameen_Par_Chalti_Dua_Maa_Ka_Chupcha.mp4",
+          "size_bytes": 17154304
+        },
+        "drive": {
+          "status": "skipped",
+          "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy."
+        },
+        "instagram": {
+          "status": "ok",
+          "provider": "make_webhook",
+          "ig_user_id": "17841460487644024",
+          "response": "Accepted"
+        },
+        "youtube": {
+          "status": "ok",
+          "video_id": "WcnG8yXyTlo"
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
     }
   ]
 }
