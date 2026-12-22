@@ -3652,6 +3652,66 @@
         "likes": null,
         "comments": null
       }
+    },
+    {
+      "timestamp": "2026-12-22T00:37:37.858943+00:00",
+      "brand_id": "brand_2_whatif",
+      "blueprint_id": "original",
+      "song_mode": false,
+      "song_id": "",
+      "title": "Dark Psychology: Bina Bole Respect Jeeto",
+      "hook": "Socho bhari mehfil mein koi tumhara mazaak uda kar tumhari izzat giraye.",
+      "caption": "Bina chillaye aur bina lade log tumhari respect tab karte hain jab tumhara reaction unke control mein na ho. Ye dark psychology body language rule har jagah kaam aata hai. #darkpsychologyhindi #bodylanguage #respect #psychologyfacts",
+      "tags": [
+        "dark psychology hindi",
+        "dark psychology hindi video",
+        "body language respect",
+        "social intelligence",
+        "dimag ki chaal"
+      ],
+      "topic": "Using calm non-verbal dominance and strategic silence in a high-stakes social confrontation to flip disrespect into instant authority.",
+      "summary": "When Vikram tries to humiliate Rohan in front of their group, Rohan skips loud arguments and uses grounded posture, steady eye contact, and three seconds of silence. That subtle shift flips the room's energy and makes Vikram look insecure without Rohan raising his voice.",
+      "template": "mohalla_paradox",
+      "recovery_mode": false,
+      "duration": 66.2,
+      "beats_count": 12,
+      "quality_score": 8,
+      "visual_score": 9.9,
+      "visual_fixes": 0,
+      "aira_verdict": "Replacing a generic 3-hack listicle with a tense confrontation and Beat 6 silence twist keeps viewers locked through the emotional payoff.",
+      "image_providers": [
+        "panchatantra_stock_v22",
+        "gemini_photo_director_v22_1"
+      ],
+      "tts_engine": "gemini_1call",
+      "publish": {
+        "vault": {
+          "status": "ok",
+          "asset_id": 918689435,
+          "blob_sha": "3c3820599766a2f0b1194995e25fe78bee7b4151",
+          "filename": "brand_2_whatif_20261222_0033_Dark_Psychology_Bina_Bole_Respect_Je.mp4",
+          "asset_api_url": "https://api.github.com/repos/arpitiv/reel-studio-agent/releases/assets/918689435",
+          "download_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/reels-vault/brand_2_whatif_20261222_0033_Dark_Psychology_Bina_Bole_Respect_Je.mp4",
+          "size_bytes": 17634396
+        },
+        "drive": {
+          "status": "skipped",
+          "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy."
+        },
+        "instagram": {
+          "status": "skipped",
+          "reason": "Missing MAKE_IG_WEBHOOK_URL or BRAND_2_IG_USER_ID"
+        },
+        "youtube": {
+          "status": "ok",
+          "video_id": "XGsTBOlA8CE"
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
     }
   ]
 }
