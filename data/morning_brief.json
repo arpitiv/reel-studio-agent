@@ -1,11 +1,11 @@
 {
   "date_ist": "2026-12-23",
-  "generated_at": "2026-12-23T16:44:00.329707+05:30",
+  "generated_at": "2026-12-23T22:48:19.029916+05:30",
   "brands": {
     "brand_1_suspense": {
       "brand_id": "brand_1_suspense",
       "brand_name": "Asli Sach Stories",
-      "leads_scanned": 3,
+      "leads_scanned": 7,
       "seo_keywords": [
         "zindagi ka kadwa sach",
         "zindagi ka kadwa sach status",
@@ -13,59 +13,62 @@
         "zindagi ka kadwa sach movie",
         "zindagi ka kadwa sach punjabi song",
         "tum saala zindagi ka kadwa sach",
-        "life reality story",
-        "life reality shorts",
         "life related shorts",
+        "life reality shorts",
+        "life reality story",
         "reality of life short video"
       ],
       "top3": [
         {
           "rank": 1,
-          "topic": "Apne Hi Log Kyun Dete Hain Dhokha?",
-          "hook": "Jab matlab khatam hota hai, toh apnon ke chehre se mask utar jata hai.",
-          "twist": "Jisne zindagi bhar madad ki, aakhiri waqt mein wahi sabse pehle pichhe hata.",
-          "choice_a": "Dhokha",
-          "choice_b": "Matlab",
+          "topic": "Matlabi Duniya Aur Meethe Bol",
+          "hook": "Jo log samne sabse jyada meetha bolte hain, vahi peeth peeche sabse bada khanjar kyu chalate hain?",
+          "twist": "Jab aapko unki asliyat pata chalti hai, tab tak bohot der ho chuki hoti hai aur aap akela mehsoos karte ho.",
+          "choice_a": "Meethe",
+          "choice_b": "Kadwe",
           "seo_tags": [
             "zindagi ka kadwa sach",
+            "life reality shorts",
             "life reality story",
-            "life reality shorts"
+            "reality of life short video"
           ],
-          "fact_notes": "Analyzed behavioral patterns of social distancing and betrayal in modern relationships, drawing from everyday relationship reality trends.",
-          "source_note": "Google Trends & YouTube Outlier Patterns",
+          "fact_notes": "Inspired by everyday human behavioral psychology on toxic sweetness and hidden motives in relationships.",
+          "source_note": "Google News hinterland culture & human relationships trend",
           "predicted_score": 9.5
         },
         {
           "rank": 2,
-          "topic": "Sasta Banoge Toh Duniya Rundi Kregi",
-          "hook": "Jinki koi keemat nahi hoti, unhe sabse pehle radd ki tarah bech diya jata hai.",
-          "twist": "Aap jitna zyada jhukoge, log utna hi zyada aapko pairon ke neeche raundenge.",
-          "choice_a": "Self-Respect",
-          "choice_b": "Compromise",
+          "topic": "Ache Waqt Mein Asli Chehre",
+          "hook": "Bura waqt toh sabka dukh bata deta hai, par asli pariksha toh ache waqt mein hoti hai jab apne badal jaate hain.",
+          "twist": "Jis dost ko aapne sabse qareeb mana, wahi aapki kamyabi dekh kar sabse pehle door ho gaya.",
+          "choice_a": "Sath",
+          "choice_b": "Akele",
           "seo_tags": [
             "zindagi ka kadwa sach status",
             "life related shorts",
-            "reality of life short video"
+            "life reality shorts",
+            "zindagi ka kadwa sach"
           ],
-          "fact_notes": "Examined the psychological trap of over-accommodation and losing personal boundaries in Indian household dynamics.",
-          "source_note": "Reddit Relationship and Life Advice Trends",
-          "predicted_score": 9.2
+          "fact_notes": "Grounded in raw emotional shifts observed during high-stress situations vs sudden personal success.",
+          "source_note": "Google News emotional athlete support & public empathy trends",
+          "predicted_score": 9.3
         },
         {
           "rank": 3,
-          "topic": "Ache Waqt Mein Pehchane Asli Log",
-          "hook": "Bura waqt apnon ki pehchan karata hai, aur achha waqt nakli chehron ki.",
-          "twist": "Jinke liye jaan dete the, wahi aapki khushiyon se sabse zyada jale.",
-          "choice_a": "Asli",
-          "choice_b": "Nakli",
+          "topic": "Zindagi Ka Sabse Bada Kadwa Sach",
+          "hook": "Aakhiri waqt mein na paisa sath jata hai aur na hi kisi ka diya hua dhokha, sirf yaadien reh jaati hain.",
+          "twist": "Hum poori umar jinko khush karne mein nikal dete hain, aakhir mein vahi sabse anjaan nikalte hain.",
+          "choice_a": "Paisa",
+          "choice_b": "Rishte",
           "seo_tags": [
             "zindagi ka kadwa sach",
-            "life reality shorts",
-            "reality of life short video"
+            "life reality story",
+            "reality of life short video",
+            "life related shorts"
           ],
-          "fact_notes": "Synthesized observational data on fake friendships during financial or social elevation, matching high-retention storytelling hooks.",
-          "source_note": "Google Trends Community Behavior Analysis",
-          "predicted_score": 9.3
+          "fact_notes": "Reflects the timeless realization of human mortality and superficial priorities in modern fast-paced Indian lives.",
+          "source_note": "Google News ordinary Indian lives literary features",
+          "predicted_score": 9.2
         }
       ]
     },
@@ -85,53 +88,50 @@
       "top3": [
         {
           "rank": 1,
-          "topic": "Musibat Mein Dost Gayab Kyun Hote Hain?",
-          "hook": "Jis group ke saath tum roz haste ho, asli mushkil aate hi unmein se ek bhi saath khada nahi milega.",
-          "twist": "Famous Bystander Effect psychology experiment dikhata hai ki jitne zyada log aas-paas hote hain, madad karne ki zimmedari utni hi kam ho jaati hai—aur fake dost bheed mein chhup kar khud ko bacha lete hain.",
-          "choice_a": "Matlabi",
-          "choice_b": "Darpok",
+          "topic": "Teen Best Friend Ka Asli Chehra",
+          "hook": "Wohi dost jo sabse zyada support karta hai, wahi tumhari popularity aur peer pressure ko control karta hai!",
+          "twist": "Jab tumhara group tumhe kisi naye friend se milne par ignore kare, samajh lo dark psychology ka peer pressure trap shuru ho chuka hai.",
+          "choice_a": "Accept",
+          "choice_b": "Rebel",
           "seo_tags": [
             "fake friend kaise pahchane",
             "dark psychology hindi",
-            "dark psychology hindi video",
-            "dark psychology podcast hindi"
+            "dark psychology hindi video"
           ],
-          "fact_notes": "Verywell Mind's report on 8 famous social experiments details the Bystander Effect (Darley and Latane), demonstrating that individuals are significantly less likely to help someone in trouble when other people are around due to diffusion of responsibility.",
-          "source_note": "Google News Lead: 8 Famous Social Experiments in Psychology - Verywell Mind",
+          "fact_notes": "Science of fitting in research by EurekAlert shows best friends and popular peers heavily shape and manipulate teen behavior through subtle social exclusion.",
+          "source_note": "Google News EurekAlert Teen Behavior Science",
           "predicted_score": 9.5
         },
         {
           "rank": 2,
-          "topic": "Log Apni Haar Se Salah Dete Hain",
-          "hook": "Jo insaan tumhe har naye kaam se rokta hai, wo tumhara bhala nahi chahta—wo sirf apna darr tum par daal raha hai.",
-          "twist": "Classic social conformity experiments prove karte hain ki log sahi galat dekhne ke bajay sirf group mein fit hone aur apne past ke dar ko justify karne ke liye galat salah bhi confidence se dete hain.",
-          "choice_a": "Bharosa",
-          "choice_b": "Shaq",
+          "topic": "Gaslighting Aur Tumhari Yaaddast Ka Khel",
+          "hook": "Jab koi tumhare samne saaf mukar jaye aur bole — 'Maine aesa kabhi bola hi nahi tha!'",
+          "twist": "Yeh koi bhulakkad pan nahi hai, yeh ek systematic dark psychology trick hai jo tumhara confidence todne ke liye use hoti hai.",
+          "choice_a": "Doubt",
+          "choice_b": "Expose",
           "seo_tags": [
-            "dark psychology hindi",
             "dark psychology hindi me",
-            "dark psychology hindi video",
-            "fake friend kaise pahchane"
+            "dark psychology hindi audiobook",
+            "dark psychology podcast hindi"
           ],
-          "fact_notes": "Covered in Verywell Mind's famous social experiments, Solomon Asch's conformity study proved that people knowingly give wrong answers and follow flawed group opinions just to avoid social rejection or standing alone.",
-          "source_note": "Google News Lead: 8 Famous Social Experiments in Psychology - Verywell Mind + Weekly Theme on Bad Advice",
+          "fact_notes": "Verywell Mind social experiments outline how cognitive manipulation and gaslighting alter human perception of memory under pressure.",
+          "source_note": "Google News Verywell Mind Social Experiments",
           "predicted_score": 9.3
         },
         {
           "rank": 3,
-          "topic": "Khud Sochna Band Kiya To Phasoge",
-          "hook": "Agar har chhota faisla tum dusron ya AI se pooch kar lete ho, to samajh lo tumhara dimaag koi aur chala raha hai.",
-          "twist": "American Psychological Association ki nayi report kehti hai ki jab hum apna dimaag lagana chhod dete hain, to hamari critical thinking kamzor pad jaati hai—aur yahi cheez manipulators ko tumhe control karne ka mauka deti hai.",
-          "choice_a": "Azaad",
-          "choice_b": "Control",
+          "topic": "AI Ke Zamane Mein Human Trust Ka Fall",
+          "hook": "Jab tumhara sabse kareeb dost ya partner tumse zyada kisi algorithm ya fake social image par bharosa karne lage!",
+          "twist": "Technology sirf communication nahi badal rahi, yeh human relationship ke andar dark manipulation ke naye raaste khol rahi hai.",
+          "choice_a": "Trust",
+          "choice_b": "Doubt",
           "seo_tags": [
             "dark psychology hindi",
-            "dark psychology hindi me",
-            "dark psychology hindi audiobook",
-            "dark psychology hindi video"
+            "dark psychology hindi movie",
+            "dark friend kaise pahchane"
           ],
-          "fact_notes": "The American Psychological Association (APA) reports that increasing dependence on AI is reshaping human skills and thinking, weakening independent problem-solving and critical judgment when people outsource mental effort.",
-          "source_note": "Google News Lead: How AI is reshaping human skills and thinking - American Psychological Association (APA)",
+          "fact_notes": "American Psychological Association (APA) report highlights how AI and modern technology are reshaping human thinking, emotional skills, and interpersonal trust.",
+          "source_note": "Google News APA Human Skills Report",
           "predicted_score": 9.1
         }
       ]
@@ -147,48 +147,51 @@
       "top3": [
         {
           "rank": 1,
-          "topic": "Papa Medical Test Se Kyun Darte Hain?",
-          "hook": "Papa har saal bolte hain 'mujhe koi bimari nahi hai', par sach dard se nahi, kharche se darna tha...",
-          "twist": "Drawer mein pain balm aur purane parchon ka dher tha; papa test isliye nahi karate kyunki agar report mein kuch nikla, toh bete ki fees ruk jayegi.",
-          "choice_a": "Pyaar",
-          "choice_b": "Majboori",
+          "topic": "Papa Ko 500 Ki Coffee Kyon Chubhti?",
+          "hook": "Tumhare liye woh sirf ek 500 ki coffee hai, par Papa ko usmein apni hafta bhar ki mehnat dikhti hai.",
+          "twist": "Papa kanjoos nahi hain—unhone apni jawani EMI aur bachon ki fees mein itni khamoshi se bechi ki aaj bhi khud par 100 rupaye kharch karne se pehle 10 baar sochte hain.",
+          "choice_a": "Zaroorat",
+          "choice_b": "Dikhaava",
           "seo_tags": [
             "middle class family reality",
-            "sad reality of middle class family"
+            "sad reality of middle class family",
+            "indian middle class parents"
           ],
-          "fact_notes": "Indian middle class parents regularly postpone doctor checkups and blood tests to save money for children's future expenses, normalizing chronic pain.",
-          "source_note": "The Times of India report on why Indian parents actively avoid routine medical tests",
-          "predicted_score": 9.6
+          "fact_notes": "A viral Moneycontrol report highlighted how Gen Z norms like Rs 500 coffee and Rs 25,000 gym memberships look like extreme luxury to middle-class Indian parents. TheWire also noted deepening economic anxiety between Gen Z and their parents/grandparents over spending vs saving.",
+          "source_note": "Moneycontrol (Rs 500 coffee, Rs 25,000 gym) + TheWire (The Middle-Class Mutiny)",
+          "predicted_score": 9.5
         },
         {
           "rank": 2,
-          "topic": "Bade Bete Ki Pehli Salary Ka Sach",
-          "hook": "Jab ghar ka bada beta pehli baar kamata hai, toh woh paisa uska kabhi rehta hi nahi...",
-          "twist": "Woh office cab chod kar paidal metro pakadta hai taaki behen ki coaching fees chali jaye, par rishtedaar sochte hain shahar jaakar ghamandi ho gaya.",
-          "choice_a": "Farz",
-          "choice_b": "Bojh",
+          "topic": "Zyada Salary Mein Bhi Jeb Khali Kyon?",
+          "hook": "Lagta tha salary badhegi toh sab theek hoga—aaj pehle se zyada kamakar bhi chain ki neend kyon nahi aati?",
+          "twist": "Kyunki middle class ka bada beta ya beti sirf apne liye nahi kamata—uski har kamai mein ghar ki ummeed, maa-baap ki umar aur bina bole uthaya gaya bojh chhupa hota hai.",
+          "choice_a": "Zimmedari",
+          "choice_b": "Azaadi",
           "seo_tags": [
             "middle class family reality",
-            "sad reality of middle class family"
+            "sad reality of middle class family",
+            "middle class responsibilities"
           ],
-          "fact_notes": "First-generation earning youth in Indian families face the unseen weight of family dependency, where personal savings are delayed by years for family needs.",
-          "source_note": "TheWire.in lead on the economic anxieties of Gen-Z parents and breadwinners",
-          "predicted_score": 9.4
+          "fact_notes": "A viral Times of India debate sparked by a woman's post questioned why earning more does not always make middle-class families feel financially secure, pointing to rising childcare, education, and household costs.",
+          "source_note": "The Times of India (Viral post: Why earning more does not always make people feel secure)",
+          "predicted_score": 9.3
         },
         {
           "rank": 3,
-          "topic": "Kamra Band Karna Badtameezi Nahi Hoti",
-          "hook": "Indian gharon mein agar kamre ka darwaza band kar lo, toh sabko lagta hai koi galti ho rahi hai...",
-          "twist": "Woh phone par timepass nahi kar rahi thi, bas office ke pressure mein bina mummy ko dikhaye akele rona chahti thi taaki maa pareshan na ho.",
-          "choice_a": "Privacy",
-          "choice_b": "Gaur-Zaroori",
+          "topic": "Badi Naukri Chhodi Toh Samaaj Kyon Bhadka?",
+          "hook": "Lakho ki corporate job chhodna aasaan tha, par padosiyon aur rishtedaaron ke taane sunna sabse mushkil.",
+          "twist": "Jinke 'Log Kya Kahenge' ke dar se hum apni poori zindagi race mein bhaagte hain, woh log tumhare tootne par sirf ek din baat karte hain aur agle din bhool jaate hain.",
+          "choice_a": "Sukoon",
+          "choice_b": "Status",
           "seo_tags": [
             "middle class family reality",
-            "sad reality of middle class family"
+            "sad reality of middle class family",
+            "log kya kahenge reality"
           ],
-          "fact_notes": "In joint and nuclear middle-class setups, emotional overload is frequently kept secret due to total lack of physical boundaries and stigma around needing alone time.",
-          "source_note": "Weekly Theme on Privacy vs Badtameezi in typical Indian households",
-          "predicted_score": 9.2
+          "fact_notes": "The Economic Times reported on an Indian family who walked away from high-paying corporate life in Singapore to raise their child without rigid school syllabi or screens, prioritizing family presence over status.",
+          "source_note": "The Economic Times (Indian family leaves corporate life in Singapore to raise child)",
+          "predicted_score": 9.1
         }
       ]
     },
@@ -203,47 +206,47 @@
       "top3": [
         {
           "rank": 1,
-          "topic": "Salary aate hi bills khatam kyon?",
-          "hook": "1 tarik ko account mein salary aati hai, aur 10 tarik tak sirf notification bachte hain.",
-          "twist": "Asli dushman job loss nahi, balki woh hidden subscriptions aur EMI hain jo tumne bina soche le li.",
-          "choice_a": "EMI",
-          "choice_b": "Rent",
+          "topic": "Salary aate hi 10 din mein khatam",
+          "hook": "Pehle 10 din raja, baaki ke 20 din udhaar ka raja!",
+          "twist": "Asli dukh yeh nahi ki kharche zyada hain, asli dukh yeh hai ki paisa kahan gaya yeh bank statement bhi nahi bata sakti.",
+          "choice_a": "Rent",
+          "choice_b": "EMI",
           "seo_tags": [
-            "middle class money mistakes",
-            "middle class financial mistakes"
+            "middle class financial mistakes",
+            "middle class money mistakes"
           ],
-          "fact_notes": "NDTV report highlights how salary comes and bills take over, leaving the middle class struggling to save anything by mid-month.",
-          "source_note": "Google News: Salary Comes, Bills Take Over - NDTV",
+          "fact_notes": "NDTV report highlights how salary comes and bills take over, leaving the middle class struggling to save anything.",
+          "source_note": "Google News NDTV Lead",
           "predicted_score": 9.6
         },
         {
           "rank": 2,
-          "topic": "Middle class kyun fass raha hai EMI mein?",
-          "hook": "Phone ho ya gaadi, 'choti si installment' ke chakkar mein poori zindagi bank ki ghulaami ban jaati hai.",
-          "twist": "Bank ko tumhare interest se matlab nahi, unhe pata hai tum status maintain karne ke liye kuch bhi karoge.",
+          "topic": "EMI ka jaal aur middle class wealth",
+          "hook": "Phone iPhone ka, bank balance zero ka!",
+          "twist": "Tumhe lagta hai tumne phone kharida hai, sach toh yeh hai ki phone ne tumhari agli 12 mahine ki salary kharid li hai.",
           "choice_a": "Show-off",
-          "choice_b": "Need",
+          "choice_b": "Savings",
           "seo_tags": [
             "middle class money mistakes",
             "middle class financial mistakes"
           ],
-          "fact_notes": "Value Research report warns about the growing EMI trap in India and how debt is actively killing middle-class wealth creation.",
-          "source_note": "Google News: EMI Trap in India: Is Debt Killing Middle-Class Wealth? - Value Research",
+          "fact_notes": "Value Research report exposes how the EMI trap in India is systematically killing middle-class wealth creation.",
+          "source_note": "Google News Value Research Lead",
           "predicted_score": 9.4
         },
         {
           "rank": 3,
-          "topic": "Tier-2 cities mein badhta credit card craze",
-          "hook": "Chote shahar ke naye youth ke haath mein jab plastic money aata hai, toh lagta hai woh raaton-raat amir ban gaye.",
-          "twist": "Cash dene mein dard hota hai, par swipe karne par dimaag ko lagta hai paisa gaya hi nahi.",
-          "choice_a": "Cash",
-          "choice_b": "Swipe",
+          "topic": "Tier-2 aur Tier-3 mein Credit Card ka bhukamp",
+          "hook": "Chote shahar, bade kharche, aur plastic ka paisa!",
+          "twist": "Cash dete waqt dil dukhata tha, card swipe karte waqt sirf 'beep' ki aawaz aati hai aur jeb khali ho jaati hai.",
+          "choice_a": "Swipe",
+          "choice_b": "Cash",
           "seo_tags": [
-            "middle class money mistakes",
-            "middle class financial mistakes"
+            "middle class financial mistakes",
+            "middle class money mistakes"
           ],
-          "fact_notes": "SBI Card report shows a sharp rise in credit card adoption across Tier-II and Tier-III cities, driving impulse buying habits.",
-          "source_note": "Google News: Credit card adoption rises in Tier-II, -III cities: SBI Card report - Business Standard",
+          "fact_notes": "SBI Card report shows rapid credit card adoption rising sharply across Tier-II and Tier-III cities in India.",
+          "source_note": "Google News Business Standard Lead",
           "predicted_score": 9.2
         }
       ]
@@ -256,54 +259,51 @@
       "top3": [
         {
           "rank": 1,
-          "topic": "95% Number Laakar Bhi Zindagi Fail Kyun?",
-          "hook": "98% laane wala ladka pehle interview mein ek sawaal par chup ho gaya...",
-          "twist": "Asli kami marks ki nahi thi, ratta maarne ke chakkar mein usne khud sochna hi chhod diya tha.",
+          "topic": "IIT Director Ka Blueprint: Mental Health Crisis",
+          "hook": "Jab 99% laane wala bachha room ka darwaza andar se band kar leta hai...",
+          "twist": "Problem syllabus ki nahi, us pressure ki hai jo har student chup chap seh raha hai.",
           "choice_a": "Marks",
-          "choice_b": "Skills",
+          "choice_b": "MentalHealth",
           "seo_tags": [
-            "student mindset hindi",
-            "marks vs real life",
-            "student mental health india",
-            "soch badlo youth"
+            "student mental health crisis",
+            "IIT director blueprint",
+            "wellbeing programme students"
           ],
-          "fact_notes": "Grounded in Forbes India coverage of a former IIT director's blueprint to tackle the student mental health crisis and The Hans India report stressing that emotional and mental well-being matter as much as academic grades.",
-          "source_note": "Google News: Forbes India (IIT director blueprint on student mental health) & The Hans India",
-          "predicted_score": 9.5
+          "fact_notes": "Recent Forbes India and Hans India reports highlight the rising mental health crisis among students and former IIT directors releasing blueprints for wellbeing.",
+          "source_note": "Google News (Forbes India & The Hans India student well-being reports)",
+          "predicted_score": 9.6
         },
         {
           "rank": 2,
-          "topic": "Shuru Karne Se Pehle Haar Kyun Maani?",
-          "hook": "Tum fail hone se nahi darte, tum log kya kahenge is baat se darte ho.",
-          "twist": "College aur life ke pressure mein hum try hi nahi karte, kyunki bina koshish ke haar jaana humein kam sharmnak lagta hai.",
-          "choice_a": "Try",
-          "choice_b": "Wait",
+          "topic": "Hostel Ka Akela Kamra Aur Toota Focus",
+          "hook": "Ghar ka khana chhoota, doston ki hasi gayab, bas raat ke 3 baje phone ki blue light.",
+          "twist": "Hostel sirf degree nahi deta, yeh sikhata hai ki akelepan se kaise ladte hain.",
+          "choice_a": "Freedom",
+          "choice_b": "Loneliness",
           "seo_tags": [
-            "fear of failure hindi",
-            "college student stress",
-            "overthinking youth india",
-            "self growth hinglish"
+            "university life mental health",
+            "hostel life",
+            "student mindset"
           ],
-          "fact_notes": "Based on The Daily Star feature on how university life and constant academic comparison take a toll on students' mental health, paired with the fear-of-failure mindset.",
-          "source_note": "Google News: The Daily Star (How university life takes a toll on students' mental health)",
-          "predicted_score": 9.2
+          "fact_notes": "Daily Star and educational reports emphasize how university life and hostel shifts trigger severe isolation and mental toll on young adults.",
+          "source_note": "Google News (The Daily Star university life impact)",
+          "predicted_score": 9.3
         },
         {
           "rank": 3,
-          "topic": "1998 Ka Bachpan Aur Aaj Ka Stress",
-          "hook": "Jab garmi ki chhuttiyon mein phone nahi, sirf cycle aur maidan hote the...",
-          "twist": "Aaj schools ko healthy habits sikhane ke liye special programme chalane pad rahe hain, jo hum bina soche bachpan mein jee lete the.",
-          "choice_a": "Bachpan",
-          "choice_b": "Aaj",
+          "topic": "Delhi Schools Ka Wellbeing Plan: Kitna Asar?",
+          "hook": "School ki bell bajti hai, par dimag ke andar ek alag hi daud chal rahi hoti hai.",
+          "twist": "Asli padhai tab shuru hoti hai jab marks sheet ke bahar bhi zindagi hoti hai.",
+          "choice_a": "RattuTota",
+          "choice_b": "AsliSamajh",
           "seo_tags": [
-            "90s childhood memories india",
-            "bachpan ki yaadein",
-            "screen addiction youth",
-            "student wellbeing india"
+            "Delhi schools wellbeing programme",
+            "student health habits",
+            "youth mindset"
           ],
-          "fact_notes": "Inspired by ET Education reporting that Delhi schools are launching a dedicated wellbeing programme to teach children basic healthy habits, contrasting today's lifestyle with 1998-2010 outdoor childhoods.",
-          "source_note": "Google News: ET Education (Delhi schools launch wellbeing programme to teach children healthy habits)",
-          "predicted_score": 9.0
+          "fact_notes": "ET Education reported on Delhi schools launching new wellbeing programmes to teach children healthy habits early on.",
+          "source_note": "Google News (ET Education Delhi schools wellbeing programme)",
+          "predicted_score": 9.1
         }
       ]
     },
@@ -324,53 +324,53 @@
       "top3": [
         {
           "rank": 1,
-          "topic": "How To Spot A Fake Friend",
-          "hook": "Want to know who secretly resents you? Share one harmless, controlled secret with them.",
-          "twist": "A loyal friend buries it in private—a fake friend leaks it within days because your quiet life feels like currency to them.",
-          "choice_a": "Test",
-          "choice_b": "Cut",
+          "topic": "Why Quiet Stoics Never Burn Out",
+          "hook": "You aren't exhausted from working hard—you're drained from fighting things you cannot control.",
+          "twist": "Modern psychologists confirm Stoic 'dichotomy of control' acts like a mental circuit-breaker, stopping rumination before burnout hits.",
+          "choice_a": "Control",
+          "choice_b": "Release",
           "seo_tags": [
-            "dark psychology defense",
-            "dark psychology summary",
             "stoic mindset shorts",
-            "stoic mindset"
+            "stoic mindset",
+            "how to stop overthinking psychology",
+            "stoic mindset motivation"
           ],
-          "fact_notes": "Combines the social psychology selective-leak trust check with Stoic discernment of character and emotional boundaries highlighted in Psychology Today's 'The Science Behind Stoicism'.",
-          "source_note": "Weekly Theme: How to Spot a Fake Friend Instantly + Psychology Today: The Science Behind Stoicism",
-          "predicted_score": 9.6
+          "fact_notes": "Psychology Today and Yahoo Health highlight that ancient Stoic cognitive reframing mirrors modern CBT principles. Separating controllable actions from uncontrollable outcomes reduces chronic stress and emotional exhaustion.",
+          "source_note": "Google News: Yahoo Health 'The Stoics Had Surprisingly Modern Advice for Avoiding Burnout' & Psychology Today 'The Science Behind Stoicism'",
+          "predicted_score": 9.5
         },
         {
           "rank": 2,
-          "topic": "The 3-Second Silence Argument Rule",
-          "hook": "When someone tries to bait you into anger, do not defend yourself—hold eye contact for three seconds.",
-          "twist": "Those three silent seconds force their own words to echo back at them, shifting all the discomfort off your shoulders onto theirs.",
+          "topic": "The 3-Second Silence That Wins Arguments",
+          "hook": "When someone tries to provoke you, never reply right away—give them three seconds of cold silence.",
+          "twist": "That tiny pause starves their anger of reaction and forces their own words to echo awkwardly back at them.",
           "choice_a": "Silence",
-          "choice_b": "Respond",
+          "choice_b": "Confront",
           "seo_tags": [
+            "dark psychology defense",
             "stoic mindset shorts",
-            "stoic mindset",
-            "stoic mindset motivation",
-            "dark psychology defense"
+            "stoic mindset quotes",
+            "dark psychology summary"
           ],
-          "fact_notes": "Draws on Stoic stimulus-response pausing to prevent emotional burnout, aligning with Yahoo Health's report on Stoic advice for avoiding burnout and Psychology Today's breakdown of Stoic emotional regulation.",
-          "source_note": "Weekly Theme: The 3-Second Silence Rule + Yahoo Health: Stoic Advice for Avoiding Burnout",
-          "predicted_score": 9.4
+          "fact_notes": "Aligned with the 3-Second Silence Rule weekly theme and Stoic impulse-delay principles. Pausing interrupts the amygdala hijack, shifts control of the room's pace, and reveals manipulative intent.",
+          "source_note": "Weekly Theme: 'The 3-Second Silence Rule That Wins Almost Any Argument' + Psychology Today Stoicism lead",
+          "predicted_score": 9.3
         },
         {
           "rank": 3,
-          "topic": "First 7 Seconds Decide Respect",
-          "hook": "Before you speak your first real sentence, strangers have already decided how much respect you deserve.",
-          "twist": "Psychologists call it the Halo Effect: unhurried posture and calm tone make people assume competence long before you prove a single point.",
-          "choice_a": "Calm",
-          "choice_b": "Prove",
+          "topic": "How To Spot Fake Friends Instantly",
+          "hook": "Never test a friend during your worst days—watch their face the second you share good news.",
+          "twist": "True friends light up without effort, while hidden envy leaks out in a half-second hesitation before forced applause.",
+          "choice_a": "Loyalty",
+          "choice_b": "Distance",
           "seo_tags": [
-            "stoic mindset",
-            "stoic mindset quotes",
+            "dark psychology defense",
             "dark psychology summary",
+            "stoic mindset",
             "how to stop overthinking psychology"
           ],
-          "fact_notes": "Grounded in the Halo Effect cognitive bias in social psychology and intentional daily mental habits from Real Simple's brain-training piece alongside Psychology Today's 'The Science Behind Stoicism'.",
-          "source_note": "Weekly Theme: The Halo Effect + Real Simple: 12 Habits to Train Your Brain",
+          "fact_notes": "Grounded in social psychology research on active-constructive responding and micro-expressions. Real Simple's daily happiness habits also note that authentic, supportive social bonds measurably protect emotional resilience.",
+          "source_note": "Weekly Theme: 'How to Spot a Fake Friend Instantly' + Google News Real Simple '12 Habits That Can Help Train Your Brain to Feel Happier'",
           "predicted_score": 9.2
         }
       ]
@@ -440,6 +440,6 @@
     "render_engine": "Zero-Browser 2D (Pillow+FFmpeg)",
     "voice_engine": "Edge Podcast Master (hi-IN/en-US)",
     "seo_sources": "YT Outliers + YT Autocomplete + Reddit + Google Trends/News",
-    "checked_at": "2026-12-23T16:53:49.409746+05:30"
+    "checked_at": "2026-12-23T22:52:42.374089+05:30"
   }
 }
