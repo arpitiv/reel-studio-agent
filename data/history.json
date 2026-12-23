@@ -4022,6 +4022,66 @@
         "likes": null,
         "comments": null
       }
+    },
+    {
+      "timestamp": "2026-12-23T00:31:57.976439+00:00",
+      "brand_id": "brand_2_whatif",
+      "blueprint_id": "original",
+      "song_mode": false,
+      "song_id": "",
+      "title": "Dark Psychology: Overthinking Ka Switch",
+      "hook": "Raat ke 2 baje ek message ne tumhara poora dimag jaam kar diya!",
+      "caption": "Raat 2 baje ek blue tick poori neend uda deta hai? Yeh 60-second psychology switch try karo! #DarkPsychologyHindi #Overthinking #PsychologyFacts #DimagKiChaal",
+      "tags": [
+        "dark psychology hindi",
+        "overthinking kaise roke",
+        "human psychology",
+        "dimag ki chaal",
+        "mental reset"
+      ],
+      "topic": "Overthinking is an incomplete threat alarm in the nervous system that can be shut off in 60 seconds using cold-water sensory reset and brain-dumping.",
+      "summary": "Late-night overthinking after an ignored message feels like a mental trap, but psychology shows it is actually a stuck threat alarm in your nervous system. By resetting your body with cold water and offloading the fear onto paper, you can shut down the loop in 60 seconds.",
+      "template": "mohalla_paradox",
+      "recovery_mode": false,
+      "duration": 56.17,
+      "beats_count": 12,
+      "quality_score": 8,
+      "visual_score": 9.9,
+      "visual_fixes": 0,
+      "aira_verdict": "Drops straight into a relatable 2 AM blue-tick crisis, reframes overthinking as a biological alarm on Beat 6, and delivers a concrete two-step 60-second reset.",
+      "image_providers": [
+        "panchatantra_stock_v22",
+        "gemini_photo_director_v22_1"
+      ],
+      "tts_engine": "gemini_1call",
+      "publish": {
+        "vault": {
+          "status": "ok",
+          "asset_id": 924794000,
+          "blob_sha": "29c54beba525a76e62c9a627a8f0332ff82eb120",
+          "filename": "brand_2_whatif_20261223_0028_Dark_Psychology_Overthinking_Ka_Swit.mp4",
+          "asset_api_url": "https://api.github.com/repos/arpitiv/reel-studio-agent/releases/assets/924794000",
+          "download_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/reels-vault/brand_2_whatif_20261223_0028_Dark_Psychology_Overthinking_Ka_Swit.mp4",
+          "size_bytes": 16021904
+        },
+        "drive": {
+          "status": "skipped",
+          "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy."
+        },
+        "instagram": {
+          "status": "skipped",
+          "reason": "Missing MAKE_IG_WEBHOOK_URL or BRAND_2_IG_USER_ID"
+        },
+        "youtube": {
+          "status": "ok",
+          "video_id": "XK0WKQPbGgA"
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
     }
   ]
 }
