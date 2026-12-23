@@ -4143,6 +4143,67 @@
         "likes": null,
         "comments": null
       }
+    },
+    {
+      "timestamp": "2026-12-23T02:02:12.993293+00:00",
+      "brand_id": "brand_4_paisa",
+      "blueprint_id": "original",
+      "song_mode": false,
+      "song_id": "",
+      "title": "Credit Card Swipe Ka Dard",
+      "hook": "Jab pocket se panch sau ka not nikalta hai, toh seene mein dard hota hai!",
+      "caption": "Credit card swipe karte waqt jeb se paisa jaane ka dard kyun nahi hota? Is psychological jaal ko samjho! #MoneyMindset #CreditCard #PersonalFinance #MiddleClass",
+      "tags": [
+        "credit card",
+        "money psychology",
+        "middle class money mistakes",
+        "finance tips",
+        "spending habits"
+      ],
+      "topic": "Credit Card Psychology: Why swiping plastic feels painless compared to handing over physical cash.",
+      "summary": "Exploring the psychological trap of credit cards where digital swipes bypass the physical pain of spending hard-earned cash.",
+      "template": "mohalla_paradox",
+      "recovery_mode": false,
+      "duration": 42.64,
+      "beats_count": 8,
+      "quality_score": 5,
+      "visual_score": 9.9,
+      "visual_fixes": 0,
+      "aira_verdict": "Relatable financial psychology combined with sharp pacing drives instant engagement and shares.",
+      "image_providers": [
+        "panchatantra_stock_v22"
+      ],
+      "tts_engine": "gemini_1call",
+      "publish": {
+        "vault": {
+          "status": "ok",
+          "asset_id": 925160034,
+          "blob_sha": "8db42b2e401733f1f70d2ef5787138c328fbf3d0",
+          "filename": "brand_4_paisa_20261223_0159_Credit_Card_Swipe_Ka_Dard.mp4",
+          "asset_api_url": "https://api.github.com/repos/arpitiv/reel-studio-agent/releases/assets/925160034",
+          "download_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/reels-vault/brand_4_paisa_20261223_0159_Credit_Card_Swipe_Ka_Dard.mp4",
+          "size_bytes": 12082378
+        },
+        "drive": {
+          "status": "skipped",
+          "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy."
+        },
+        "instagram": {
+          "status": "ok",
+          "provider": "make_webhook",
+          "ig_user_id": "17841427547834387",
+          "response": "Accepted"
+        },
+        "youtube": {
+          "status": "ok",
+          "video_id": "N9rtuTiddO0"
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
     }
   ]
 }
