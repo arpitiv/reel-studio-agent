@@ -4082,6 +4082,67 @@
         "likes": null,
         "comments": null
       }
+    },
+    {
+      "timestamp": "2026-12-23T01:46:20.893260+00:00",
+      "brand_id": "brand_3_thriller",
+      "blueprint_id": "original",
+      "song_mode": false,
+      "song_id": "",
+      "title": "Dosti Umar Ke Saath Kam Kyon?",
+      "hook": "Bachpan ke wo pakke yaar, aaj sirf ek unseen message bankar kyun reh gaye hain?",
+      "caption": "Jab zindagi ki daud mein dost peeche chhootne lagen... #middleclassreality #dosti #emotional #life",
+      "tags": [
+        "middle class family reality",
+        "middle class family reality movie",
+        "sad reality of middle class family",
+        "dosti",
+        "life reality"
+      ],
+      "topic": "Why childhood friendships fade as we grow older and take on adult responsibilities.",
+      "summary": "Exploring the silent drift in lifelong friendships as middle-class pressures take over. A deep dive into modern adult loneliness.",
+      "template": "unturned_suspense",
+      "recovery_mode": false,
+      "duration": 42.01,
+      "beats_count": 7,
+      "quality_score": 3,
+      "visual_score": 9.9,
+      "visual_fixes": 0,
+      "aira_verdict": "Deep emotional resonance paired with real middle-class solitude ensures maximum organic shares.",
+      "image_providers": [
+        "panchatantra_stock_v22"
+      ],
+      "tts_engine": "gemini_1call",
+      "publish": {
+        "vault": {
+          "status": "ok",
+          "asset_id": 925094710,
+          "blob_sha": "7eae9ec50bed93a398364baec1dbcf28d3056696",
+          "filename": "brand_3_thriller_20261223_0143_Dosti_Umar_Ke_Saath_Kam_Kyon.mp4",
+          "asset_api_url": "https://api.github.com/repos/arpitiv/reel-studio-agent/releases/assets/925094710",
+          "download_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/reels-vault/brand_3_thriller_20261223_0143_Dosti_Umar_Ke_Saath_Kam_Kyon.mp4",
+          "size_bytes": 11434178
+        },
+        "drive": {
+          "status": "skipped",
+          "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy."
+        },
+        "instagram": {
+          "status": "ok",
+          "provider": "make_webhook",
+          "ig_user_id": "17841460487644024",
+          "response": "Accepted"
+        },
+        "youtube": {
+          "status": "ok",
+          "video_id": "pCqlhMmo_Q4"
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
     }
   ]
 }
