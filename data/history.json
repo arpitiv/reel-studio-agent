@@ -3960,6 +3960,68 @@
         "likes": null,
         "comments": null
       }
+    },
+    {
+      "timestamp": "2026-12-23T00:11:01.404064+00:00",
+      "brand_id": "brand_1_suspense",
+      "blueprint_id": "original",
+      "song_mode": false,
+      "song_id": "",
+      "title": "Zindagi Ka Kadwa Sach: Purane Zakhm",
+      "hook": "Raat ke do baje hain aur tum phir purane screenshots zoom kar rahe ho.",
+      "caption": "Raat ke 2 baje purane screenshots dekh kar sukoon nahi, naya dard milta hai. Zindagi ka kadwa sach samjho aur khud ko azaad karo. #zindagikakadwasach #emotionalhealing #hindistory #overthinking",
+      "tags": [
+        "zindagi ka kadwa sach",
+        "overthinking hindi",
+        "emotional healing",
+        "purane zakhm",
+        "hindi motivation"
+      ],
+      "topic": "Why repeatedly reopening old emotional memories tricks the brain into reliving past pain as fresh trauma.",
+      "summary": "At 2 AM, Kabir breaks down why zooming into old screenshots for closure actually traps your brain in fresh pain. Neurologically, every recall forces the mind to re-save old hurt as if it happened today.",
+      "template": "psychology_mental_model",
+      "recovery_mode": false,
+      "duration": 54.89,
+      "beats_count": 12,
+      "quality_score": 8,
+      "visual_score": 9.9,
+      "visual_fixes": 0,
+      "aira_verdict": "Starting mid-action at 2 AM hooks overthinkers instantly, while the memory-rewriting twist reframes closure from romantic to self-destructive.",
+      "image_providers": [
+        "panchatantra_stock_v22",
+        "gemini_photo_director_v22_1"
+      ],
+      "tts_engine": "gemini_1call",
+      "publish": {
+        "vault": {
+          "status": "ok",
+          "asset_id": 924710213,
+          "blob_sha": "19ea35a9dd54a5f5b4481ced288838bcd0b4d160",
+          "filename": "brand_1_suspense_20261223_0007_Zindagi_Ka_Kadwa_Sach_Purane_Zakhm.mp4",
+          "asset_api_url": "https://api.github.com/repos/arpitiv/reel-studio-agent/releases/assets/924710213",
+          "download_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/reels-vault/brand_1_suspense_20261223_0007_Zindagi_Ka_Kadwa_Sach_Purane_Zakhm.mp4",
+          "size_bytes": 15252165
+        },
+        "drive": {
+          "status": "skipped",
+          "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy."
+        },
+        "instagram": {
+          "status": "ok",
+          "provider": "make_webhook",
+          "ig_user_id": "17841435994968607",
+          "response": "Accepted"
+        },
+        "youtube": {
+          "status": "ok",
+          "video_id": "qAOG0YC_-gs"
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
     }
   ]
 }
