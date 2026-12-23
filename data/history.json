@@ -4266,6 +4266,67 @@
         "likes": null,
         "comments": null
       }
+    },
+    {
+      "timestamp": "2026-12-23T02:53:01.754407+00:00",
+      "brand_id": "brand_6_world_en",
+      "blueprint_id": "original",
+      "song_mode": false,
+      "song_id": "",
+      "title": "Make Anyone Like You Instantly",
+      "hook": "Want someone to like you instantly? Stop doing favors for them.",
+      "caption": "The psychology trick that turns strangers into friends using one simple favor. #Psychology #StoicMindset #SocialSkills #MindHacks",
+      "tags": [
+        "stoic mindset shorts",
+        "stoic mindset",
+        "stoic mindset motivation",
+        "dark psychology defense",
+        "dark psychology summary"
+      ],
+      "topic": "The Ben Franklin Effect in social psychology",
+      "summary": "Discover why asking someone for a small favor secretly makes them trust and like you more.",
+      "template": "zack_rapid",
+      "recovery_mode": false,
+      "duration": 44.91,
+      "beats_count": 8,
+      "quality_score": 5,
+      "visual_score": 9.9,
+      "visual_fixes": 0,
+      "aira_verdict": "This sharp psychological counter-intuition drives massive comment engagement and watch time.",
+      "image_providers": [
+        "panchatantra_stock_v22"
+      ],
+      "tts_engine": "gemini_1call",
+      "publish": {
+        "vault": {
+          "status": "ok",
+          "asset_id": 925367872,
+          "blob_sha": "cce5eeaa0ff296b7cd6ea525846ff04294c30a9b",
+          "filename": "brand_6_world_en_20261223_0250_Make_Anyone_Like_You_Instantly.mp4",
+          "asset_api_url": "https://api.github.com/repos/arpitiv/reel-studio-agent/releases/assets/925367872",
+          "download_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/reels-vault/brand_6_world_en_20261223_0250_Make_Anyone_Like_You_Instantly.mp4",
+          "size_bytes": 12244904
+        },
+        "drive": {
+          "status": "skipped",
+          "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy."
+        },
+        "instagram": {
+          "status": "ok",
+          "provider": "make_webhook",
+          "ig_user_id": "17841438646086027",
+          "response": "Accepted"
+        },
+        "youtube": {
+          "status": "ok",
+          "video_id": "VnCzQOIietU"
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
     }
   ]
 }
