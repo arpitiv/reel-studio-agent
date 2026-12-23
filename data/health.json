@@ -1,5 +1,5 @@
 {
-  "last_check": "2026-12-22T15:12:52.271721+00:00",
+  "last_check": "2026-12-23T04:17:45.606040+00:00",
   "overall_status": "HEALTHY",
   "auto_retried_date": "2026-12-15",
   "auto_retried_brands": [],
@@ -7,43 +7,43 @@
   "brand_status": {
     "brand_1_suspense": {
       "status": "HEALTHY",
-      "last_run_hours_ago": 14.8,
-      "last_title": "60 Second Chup Ka Kadwa Sach",
+      "last_run_hours_ago": 4.1,
+      "last_title": "Zindagi Ka Kadwa Sach: Purane Zakhm",
       "recovery_mode": false,
       "publish_errors": []
     },
     "brand_2_whatif": {
       "status": "HEALTHY",
-      "last_run_hours_ago": 14.6,
-      "last_title": "Dark Psychology: Bina Bole Respect Jeeto",
+      "last_run_hours_ago": 3.8,
+      "last_title": "Dark Psychology: Overthinking Ka Switch",
       "recovery_mode": false,
       "publish_errors": []
     },
     "brand_3_thriller": {
       "status": "HEALTHY",
-      "last_run_hours_ago": 13.6,
-      "last_title": "Zameen Par Chalti Dua | Maa Ka Chupchaap Pyaar",
+      "last_run_hours_ago": 2.5,
+      "last_title": "Dosti Umar Ke Saath Kam Kyon?",
       "recovery_mode": false,
       "publish_errors": []
     },
     "brand_4_paisa": {
       "status": "HEALTHY",
-      "last_run_hours_ago": 13.2,
-      "last_title": "Salary Badhi Par Jeb Khali Kyon",
+      "last_run_hours_ago": 2.3,
+      "last_title": "Credit Card Swipe Ka Dard",
       "recovery_mode": false,
       "publish_errors": []
     },
     "brand_5_cinedecode": {
       "status": "HEALTHY",
-      "last_run_hours_ago": 12.7,
-      "last_title": "2 AM Motivation Ka Asli Jhoot",
+      "last_run_hours_ago": 1.9,
+      "last_title": "27 Rupaye Wali Hostel Ki Raat",
       "recovery_mode": false,
       "publish_errors": []
     },
     "brand_6_world_en": {
       "status": "HEALTHY",
-      "last_run_hours_ago": 12.3,
-      "last_title": "Stop Overthinking In 60 Seconds",
+      "last_run_hours_ago": 1.4,
+      "last_title": "Make Anyone Like You Instantly",
       "recovery_mode": false,
       "publish_errors": []
     }
