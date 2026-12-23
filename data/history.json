@@ -4204,6 +4204,68 @@
         "likes": null,
         "comments": null
       }
+    },
+    {
+      "timestamp": "2026-12-23T02:24:53.182874+00:00",
+      "brand_id": "brand_5_cinedecode",
+      "blueprint_id": "original",
+      "song_mode": false,
+      "song_id": "",
+      "title": "27 Rupaye Wali Hostel Ki Raat",
+      "hook": "Raat ke do baje Aarav ghabra kar steel bed par 27 khurach raha tha!",
+      "caption": "Har ladke ki zindagi mein ek aisi hostel raat aati hai jo use andar se poora badal deti hai. Tumhara turning point kya tha? #SochBadloYouth #HostelLife #StudentMindset #SelfGrowth",
+      "tags": [
+        "hostel life",
+        "student mindset",
+        "self growth",
+        "comfort zone",
+        "indian youth"
+      ],
+      "topic": "How a cramped hostel room and a 27-rupee rock-bottom night strip away comfort excuses and forge real self-reliance.",
+      "summary": "At 2 AM, Aarav panics with only 27 rupees left in his UPI balance and scratches the metal bedpost inside his cramped hostel room. Instead of breaking down, he turns that metal scar into a midnight oath that transforms him from a sheltered boy into a self-made provider.",
+      "template": "zack_rapid",
+      "recovery_mode": false,
+      "duration": 56.07,
+      "beats_count": 12,
+      "quality_score": 8,
+      "visual_score": 9.9,
+      "visual_fixes": 0,
+      "aira_verdict": "Opening mid-action on the physical steel scratch hooks curiosity in 1.5 seconds before flipping panic into a grounded, high-retention self-reliance twist.",
+      "image_providers": [
+        "panchatantra_stock_v22",
+        "gemini_photo_director_v22_1"
+      ],
+      "tts_engine": "gemini_1call",
+      "publish": {
+        "vault": {
+          "status": "ok",
+          "asset_id": 925250980,
+          "blob_sha": "39c9c4035cb5a14edf055570e2b6a79d14d0f686",
+          "filename": "brand_5_cinedecode_20261223_0221_27_Rupaye_Wali_Hostel_Ki_Raat.mp4",
+          "asset_api_url": "https://api.github.com/repos/arpitiv/reel-studio-agent/releases/assets/925250980",
+          "download_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/reels-vault/brand_5_cinedecode_20261223_0221_27_Rupaye_Wali_Hostel_Ki_Raat.mp4",
+          "size_bytes": 15806110
+        },
+        "drive": {
+          "status": "skipped",
+          "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy."
+        },
+        "instagram": {
+          "status": "ok",
+          "provider": "make_webhook",
+          "ig_user_id": "17841475136584035",
+          "response": "Accepted"
+        },
+        "youtube": {
+          "status": "ok",
+          "video_id": "uVGGuSY62ow"
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
     }
   ]
 }
