@@ -1,28 +1,28 @@
 {
-  "last_daily_pulse": "2026-12-22T21:23:18.604219+00:00",
+  "last_daily_pulse": "2026-12-23T21:25:02.349912+00:00",
   "last_weekly_analysis": "2026-12-20T05:03:49.371312+00:00",
   "trending_seeds": [
     {
       "source": "GoogleNews-IN",
-      "title": "Grieving families clash with police over mine recovery efforts - Reuters"
+      "title": "'Booking Tickets For December 27 To Dhaka': Sheikh Hasina's Spokesperson To NDTV - NDTV"
     },
     {
       "source": "GoogleNews-IN",
-      "title": "The year India struck big bargains: What its biggest trade breakthroughs bring to the table - The Times of India"
+      "title": "Flooded tunnels prolong agony for families after deadly India mine blast - Reuters"
     },
     {
       "source": "GoogleNews-IN",
-      "title": "DTC bus accident: Rekha Gupta announces 10-point safety plan; proposes speed governors, driver checks - The Hindu"
+      "title": "Pakistan launches deadly air raids on Afghanistan - Al Jazeera"
     },
     {
       "source": "GoogleNews-IN",
-      "title": "Sheikh Hasina plans return to Bangladesh, around 100 Awami League leaders book flights for Dhaka between Dec 25-27 - ANI News"
+      "title": "'Courage knows no altitude': PM Modi meets 'hero' pilot Smit Machchhar - The Times of India"
     }
   ],
   "brand_insights": {
     "brand_1_suspense": {
       "recovery_mode": false,
-      "reels_count": 15,
+      "reels_count": 16,
       "total_views": 0,
       "ig_views": 0,
       "fb_views": 0,
@@ -59,7 +59,7 @@
     },
     "brand_2_whatif": {
       "recovery_mode": false,
-      "reels_count": 13,
+      "reels_count": 14,
       "total_views": 0,
       "ig_views": 0,
       "fb_views": 0,
@@ -96,7 +96,7 @@
     },
     "brand_3_thriller": {
       "recovery_mode": false,
-      "reels_count": 11,
+      "reels_count": 12,
       "total_views": 0,
       "ig_views": 0,
       "fb_views": 0,
@@ -133,7 +133,7 @@
     },
     "brand_4_paisa": {
       "recovery_mode": false,
-      "reels_count": 11,
+      "reels_count": 12,
       "total_views": 0,
       "ig_views": 0,
       "fb_views": 0,
@@ -170,7 +170,7 @@
     },
     "brand_5_cinedecode": {
       "recovery_mode": false,
-      "reels_count": 9,
+      "reels_count": 10,
       "total_views": 0,
       "ig_views": 0,
       "fb_views": 0,
@@ -207,7 +207,7 @@
     },
     "brand_6_world_en": {
       "recovery_mode": false,
-      "reels_count": 10,
+      "reels_count": 11,
       "total_views": 0,
       "ig_views": 0,
       "fb_views": 0,
@@ -244,7 +244,7 @@
     }
   },
   "network_summary": {
-    "total_reels_rendered": 69,
+    "total_reels_rendered": 75,
     "total_views": 0,
     "total_likes": 0,
     "total_comments": 0,
