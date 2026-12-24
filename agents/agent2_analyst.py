@@ -636,13 +636,30 @@ def main():
         wv_path = ROOT / "data/winners_vault.json"
         wv = load_json(wv_path, {"winners": []})
         existing_titles = {str(x.get("title", "")).lower() for x in (wv.get("winners") or [])}
-        for r in (history.get("reels") or [])[-30:]:
+        # v23.6 Learning Loop: promote >=300 views globally PLUS top 2 per brand (>=50 views) so newer channels learn immediately!
+        recent_reels = [r for r in (history.get("reels") or [])[-60:] if r.get("title") and r.get("title") != "FAILED_RUN"]
+        per_brand_top = {}
+        for r in recent_reels:
+            bid = r.get("brand_id")
+            v_cnt = int((r.get("metrics") or {}).get("views") or 0)
+            if bid and v_cnt >= 50:
+                per_brand_top.setdefault(bid, []).append((v_cnt, r))
+        candidates = []
+        for r in recent_reels:
+            if int((r.get("metrics") or {}).get("views") or 0) >= 300:
+                candidates.append(r)
+        for bid, items in per_brand_top.items():
+            items.sort(key=lambda x: x[0], reverse=True)
+            for _, r in items[:2]:
+                candidates.append(r)
+        for r in candidates:
             v_cnt = int((r.get("metrics") or {}).get("views") or 0)
             t_str = str(r.get("title") or "").strip()
-            if v_cnt >= 400 and t_str and t_str.lower() not in existing_titles:
+            if t_str and t_str.lower() not in existing_titles:
                 wv.setdefault("winners", []).append({
                     "brand_id": r.get("brand_id"),
                     "title": t_str,
+                    "topic": r.get("topic", ""),
                     "format_id": r.get("format_id", ""),
                     "views": v_cnt,
                     "hook": r.get("hook", ""),

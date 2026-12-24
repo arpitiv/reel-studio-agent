@@ -55,16 +55,17 @@ Return ONLY valid JSON:
         print(f"[AIRA SELF-HEAL WARN] {sanitize_err(exc)[:140]}")
         return ""
 
-def run_brand(brand: dict, config: dict, history: dict, insights: dict, custom_topic: str = "", skip_jitter: bool = False, force_song: bool = False) -> dict:
-    print(f"\n=== [AIRA STUDIO OS v23.0] Brand: {brand['id']} ({brand['name']}) ===")
+def run_brand(brand: dict, config: dict, history: dict, insights: dict, custom_topic: str = "", skip_jitter: bool = False, force_song: bool = False, story_ad_mode: bool = False) -> dict:
+    mode_tag = " [SUNDAY BUTTERFLY STORY-AD]" if story_ad_mode else ""
+    print(f"\n=== [AIRA STUDIO OS v23.6]{mode_tag} Brand: {brand['id']} ({brand['name']}) ===")
     # Department 1: Song Vault Weekly Autopilot (Tue/Thu/Sun) -> falls back cleanly to Story Room
     plan = None
-    if not custom_topic:
+    if not custom_topic and not story_ad_mode:
         plan = pick_scheduled_song_for_brand(brand, history, force_song=force_song)
     if plan is not None:
-        print(f"[SONG VAULT v23.0] Scheduled rap reel selected: {plan['song_id']} -> {plan['title']}")
+        print(f"[SONG VAULT v23.6] Scheduled rap reel selected: {plan['song_id']} -> {plan['title']}")
     else:
-        plan = create_approved_script(brand, config, history, insights, custom_topic)
+        plan = create_approved_script(brand, config, history, insights, custom_topic, story_ad_mode=story_ad_mode)
 
     # Department 2: Video Producer (Lyra Fast-Cut Cinema + Locked Voice/Style + 2-Pass AIRA Vision Gate)
     prod = produce_and_publish(brand, config, plan, skip_jitter=skip_jitter)
@@ -89,6 +90,7 @@ def run_brand(brand: dict, config: dict, history: dict, insights: dict, custom_t
         "brand_id": brand["id"],
         "blueprint_id": plan.get("blueprint_id", "original"),
         "song_mode": bool(plan.get("song_mode", False)),
+        "story_ad_mode": bool(story_ad_mode),
         "song_id": plan.get("song_id", ""),
         "title": plan["title"],
         "hook": first_hook,
@@ -133,6 +135,7 @@ def main():
     parser.add_argument("--topic", default="", help="Override topic for manual run")
     parser.add_argument("--now", action="store_true", help="Skip human jitter delay / manual trigger")
     parser.add_argument("--song-mode", action="store_true", help="Force Song Vault reel mode for targeted brand(s)")
+    parser.add_argument("--story-ad", action="store_true", help="Run weekly unique emotional Butterfly Story-Ad (85% story + 15% natural mention)")
     args = parser.parse_args()
 
     cfg_path = ROOT / "studio-config.json"
@@ -157,7 +160,7 @@ def main():
     run_results = []
     for b in targets:
         try:
-            run_results.append(run_brand(b, config, history, insights, custom_topic=args.topic, skip_jitter=args.now, force_song=args.song_mode))
+            run_results.append(run_brand(b, config, history, insights, custom_topic=args.topic, skip_jitter=args.now, force_song=args.song_mode, story_ad_mode=args.story_ad))
         except Exception as exc:
             err_txt = sanitize_err(exc)[:300]
             print(f"[ERROR] Brand {b['id']} failed: {err_txt}")

@@ -988,7 +988,90 @@ def _deterministic_script_qa(plan: dict, recent_titles: list, lang: str = "hingl
     return (len(issues) == 0, " | ".join(issues))
 
 
-def create_approved_script(brand: dict, config: dict, history: dict, insights: dict, custom_topic: str = "") -> dict:
+
+def _build_learning_loop_context(brand_id: str, history: dict, insights: dict) -> str:
+    """v23.6 Self-Improving Learning Loop: feeds top weekly YouTube winners, weak angles, and Soren guidance into Kael's prompt."""
+    lines = []
+    # 1. Pull proven winners from winners_vault.json + history.json (works even for newer channels!)
+    winners = []
+    wv_p = ROOT / "data/winners_vault.json"
+    if wv_p.exists():
+        try:
+            wv = json.loads(wv_p.read_text(encoding="utf-8"))
+            for x in (wv.get("winners") or []):
+                if x.get("brand_id") == brand_id:
+                    winners.append({
+                        "title": str(x.get("title") or "").strip(),
+                        "views": int(x.get("views") or 0),
+                        "hook": str(x.get("hook") or "").strip(),
+                        "topic": str(x.get("topic") or "").strip(),
+                    })
+        except Exception:
+            pass
+
+    brand_reels = [
+        r for r in (history.get("reels") or [])
+        if r.get("brand_id") == brand_id and r.get("title") and r.get("title") != "FAILED_RUN"
+    ]
+    seen_t = {w["title"].lower() for w in winners if w["title"]}
+    scored_hist = []
+    for r in brand_reels[-40:]:
+        v = int((r.get("metrics") or {}).get("views") or 0)
+        if v > 0:
+            scored_hist.append({
+                "title": str(r.get("title") or "").strip(),
+                "views": v,
+                "hook": str(r.get("hook") or "").strip(),
+                "topic": str(r.get("topic") or "").strip(),
+            })
+            if r["title"].strip().lower() not in seen_t:
+                winners.append(scored_hist[-1])
+                seen_t.add(r["title"].strip().lower())
+
+    winners.sort(key=lambda x: x["views"], reverse=True)
+    top3 = [w for w in winners if w["views"] > 0][:3]
+    if top3:
+        top_str = " | ".join(
+            f"'{w['title']}' ({w['views']:,} views" + (f", hook: {w['hook'][:55]}" if w["hook"] else "") + ")"
+            for w in top3
+        )
+        lines.append(f"LEARNING LOOP — TOP WINNERS TO MODEL (double down on this emotional tension & hook energy, NEVER copy topic): {top_str}")
+
+    if len(scored_hist) >= 5:
+        scored_hist.sort(key=lambda x: x["views"])
+        weak2 = scored_hist[:2]
+        weak_str = " | ".join(f"'{w['title']}' ({w['views']:,} views)" for w in weak2)
+        lines.append(f"LEARNING LOOP — LOW-VIEW ANGLES TO AVOID: {weak_str}")
+
+    b_ins = (insights.get("brand_insights") or {}).get(brand_id) or {}
+    if b_ins.get("winning_patterns"):
+        lines.append("SOREN WINNING PATTERN: " + "; ".join(str(x) for x in b_ins["winning_patterns"][:2]))
+    if b_ins.get("next_week_guidance"):
+        lines.append("SOREN NEXT-WEEK GUIDANCE: " + str(b_ins["next_week_guidance"])[:220])
+
+    return "\n".join(lines)
+
+
+def _pick_butterfly_story_angle(brand_id: str, history: dict) -> str:
+    """Picks a fresh, unused weekly Sunday emotional Butterfly story-ad angle unique to this channel."""
+    ang_p = ROOT / "config/butterfly_story_angles.json"
+    if not ang_p.exists():
+        return ""
+    try:
+        data = json.loads(ang_p.read_text(encoding="utf-8"))
+        pool = list((data.get("brands") or {}).get(brand_id) or [])
+        if not pool:
+            return ""
+        prior_ads = [
+            r for r in (history.get("reels") or [])
+            if r.get("brand_id") == brand_id and r.get("story_ad_mode")
+        ]
+        return pool[len(prior_ads) % len(pool)]
+    except Exception:
+        return ""
+
+
+def create_approved_script(brand: dict, config: dict, history: dict, insights: dict, custom_topic: str = "", story_ad_mode: bool = False) -> dict:
     """
     v12.0 5-Agent Skilled Studio Brain (Soren + Kael + AIRA QA Gate):
     - Loads live 5-Agent skill bibles from skills/*.md
@@ -1093,13 +1176,32 @@ def create_approved_script(brand: dict, config: dict, history: dict, insights: d
     except Exception:
         pass
     v_eng = str(brand.get("visual_engine") or "storybook_v18").strip().lower()
-    if custom_topic:
+    story_ad_directive = ""
+    if story_ad_mode:
+        ad_angle = custom_topic or _pick_butterfly_story_angle(brand_id, history)
+        topic_directive = f"MANDATORY SUNDAY EMOTIONAL STORY-AD ANGLE (UNIQUE TO {brand['name']}): {ad_angle}\nNICHE: {brand.get('niche')}"
+        if is_en:
+            story_ad_directive = (
+                "SUNDAY EMOTIONAL STORY-AD LAW (85% PURE STORY / 15% NATURAL BUTTERFLY MENTION — ZERO SALESY CRINGE):\n"
+                "- Beats 1-10 (85% of video): Tell a gripping, authentic, high-retention human story matching this channel's calm psychology voice. Do NOT mention any app in the first 85%!\n"
+                "- Final 1-2 beats (last 5-7 seconds ONLY): Transition naturally to the practical solution: 'That is why I study real market history and practice chart logic free on the Butterfly app (link in pinned comment) — zero tips, pure education.'\n"
+                "- Final Comment Keyword CTA: End with 'Comment BUTTERFLY if you want to learn markets calmly without losing real money.' and set cta_keyword to 'COMMENT BUTTERFLY'."
+            )
+        else:
+            story_ad_directive = (
+                "SUNDAY EMOTIONAL STORY-AD LAW (85% PURE INDIAN STORY / 15% NATURAL BUTTERFLY MENTION — ZERO SALESY CRINGE):\n"
+                "- Beats 1-10 (85% of video): Ek real, dil ko chhoone wali Indian story ya psychology truth sunao jo is channel ke exact vibe se match kare. Pehle 85% mein kisi app ka naam BILKUL mat lo!\n"
+                "- Final 1-2 beats (sirf last 5-7 seconds): Naturally solution connect karo: 'Isiliye bina kisi ki tip liye, main free Butterfly app par real crash history aur chart logic practice karta hoon — link bio aur pinned comment mein hai.' (Strictly educational, ZERO buy/sell tips, ZERO guaranteed profit claims!)\n"
+                "- Final Comment Keyword CTA: 'Comment karo BUTTERFLY agar tum bhi bina paisa duboye real market seekhna chahte ho!' aur cta_keyword ko 'COMMENT BUTTERFLY' set karo."
+            )
+    elif custom_topic:
         topic_directive = f"MANDATORY USER TOPIC: {custom_topic}"
     elif vault_topic_pick:
         topic_directive = f"SELECTED RELATABLE TOPIC FROM LIVING VAULT: {vault_topic_pick}\nNICHE: {brand.get('niche')}"
     else:
         topic_directive = f"NICHE: {brand.get('niche')} | WEEKLY ANGLES: {brand.get('weekly_topics', [])[:6]}"
     vault_ref = _fetch_vault_example(brand_id, chosen_fmt_id)
+    learning_loop_ctx = _build_learning_loop_context(brand_id, history, insights)
     skills_digest = _load_studio_skills()[:2600]
 
     def _build_prompt(repair_note: str = "") -> str:
@@ -1115,6 +1217,10 @@ MANDATORY NARRATIVE FORMAT FOR TODAY:
 -> {chosen_fmt_desc}
 
 {vault_ref}
+
+{learning_loop_ctx}
+
+{story_ad_directive}
 
 STRICT 1-3 YEAR ANTI-REPETITION BAN (NEVER repeat or closely resemble these recent titles):
 {recent_titles[-25:] or ['None yet']}
@@ -1139,7 +1245,7 @@ ELITE v15.0 DEEP LEARNING SCRIPTWRITING LAWS (STRICTLY 11 TO 14 BEATS, 145-215 T
 5. BEATS 2-5 (Logical Escalation): Each beat advances the real mechanism, witty comeback, or physical clue.
 6. BEAT 6 (`role: "twist"`, `emotion: "twist"`, `mood: "intense"`): Deliver a GENUINELY NEW twist/rule NEVER mentioned in Beats 1-5!
 7. BEAT 7 (`role: "payoff"`): Sharp practical takeaway or punchline viewers want to share.
-8. BEAT 8 (`role: "cta"`, `emotion: "cta"`): Topic-specific binary debate question + short `cta_keyword` (MAX 20 chars, e.g. "DRIVER SAHI ya GALAT?").
+8. FINAL BEAT (`role: "cta"`, `emotion: "cta"`): High-engagement Comment Keyword CTA! Ask viewers to comment a crisp 1-word keyword or binary vote (e.g. "COMMENT: SAHI ya GALAT", "COMMENT: UP ya DOWN", or "COMMENT BUTTERFLY" in story-ad mode) + short `cta_keyword` (MAX 20 chars).
 9. VISUAL TAGS PER BEAT: Every beat MUST include `visual_tags` (3-4 English keywords matching THAT exact line, e.g. ["highway", "toll", "car", "traffic"]) so Lyra matches real Vault BGs & HD B-roll to every single beat!
 {f"AIRA QA REPAIR FIX REQUIRED (FIX EVERY POINT): {repair_note}" if repair_note else ""}
 

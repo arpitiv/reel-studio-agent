@@ -1,0 +1,36 @@
+name: Weekly CEO Brief (Monday 7:30 AM IST) & 1-Yr Keep-Alive
+
+on:
+  schedule:
+    - cron: '0 2 * * 1'  # 7:30 AM IST every Monday
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  weekly-ceo-brief:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Send Monday 7:30 AM IST CEO Brief & Write Heartbeat
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python3 agents/weekly_ceo_brief.py
+
+      - name: Commit Keep-Alive Heartbeat (Prevents 60-Day Pause)
+        if: always()
+        run: |
+          git config user.name "AIRA Studio Bot"
+          git config user.email "bot@reelstudio.local"
+          git add data/studio_heartbeat.json 2>/dev/null || true
+          git diff --cached --quiet || git commit -m "chore(heartbeat): weekly CEO brief & keep-alive [skip ci]"
+          git pull --rebase --autostash origin main || true
+          git push
