@@ -1,5 +1,5 @@
 {
-  "last_check": "2026-12-23T15:14:55.353408+00:00",
+  "last_check": "2026-12-24T04:18:04.878292+00:00",
   "overall_status": "HEALTHY",
   "auto_retried_date": "2026-12-15",
   "auto_retried_brands": [],
@@ -7,43 +7,43 @@
   "brand_status": {
     "brand_1_suspense": {
       "status": "HEALTHY",
-      "last_run_hours_ago": 15.1,
-      "last_title": "Zindagi Ka Kadwa Sach: Purane Zakhm",
+      "last_run_hours_ago": 4.1,
+      "last_title": "11:42 PM Seen Ka Kadwa Sach",
       "recovery_mode": false,
       "publish_errors": []
     },
     "brand_2_whatif": {
       "status": "HEALTHY",
-      "last_run_hours_ago": 14.7,
-      "last_title": "Dark Psychology: Overthinking Ka Switch",
+      "last_run_hours_ago": 3.7,
+      "last_title": "Dark Psychology: Jhooth Kaise Pakde?",
       "recovery_mode": false,
       "publish_errors": []
     },
     "brand_3_thriller": {
       "status": "HEALTHY",
-      "last_run_hours_ago": 13.5,
-      "last_title": "Dosti Umar Ke Saath Kam Kyon?",
+      "last_run_hours_ago": 2.6,
+      "last_title": "Middle Class Paisa Aur Rishtedaar",
       "recovery_mode": false,
       "publish_errors": []
     },
     "brand_4_paisa": {
       "status": "HEALTHY",
-      "last_run_hours_ago": 13.2,
-      "last_title": "Credit Card Swipe Ka Dard",
+      "last_run_hours_ago": 2.4,
+      "last_title": "Baap Ki Thaki Aankhein | Paise Ki Asli Reality",
       "recovery_mode": false,
       "publish_errors": []
     },
     "brand_5_cinedecode": {
       "status": "HEALTHY",
-      "last_run_hours_ago": 12.8,
-      "last_title": "27 Rupaye Wali Hostel Ki Raat",
+      "last_run_hours_ago": 1.9,
+      "last_title": "Asfarta Ka Asli Dar Kyun Hai",
       "recovery_mode": false,
       "publish_errors": []
     },
     "brand_6_world_en": {
       "status": "HEALTHY",
-      "last_run_hours_ago": 12.4,
-      "last_title": "Make Anyone Like You Instantly",
+      "last_run_hours_ago": 1.4,
+      "last_title": "Why Saying YES Destroys Respect",
       "recovery_mode": false,
       "publish_errors": []
     }
