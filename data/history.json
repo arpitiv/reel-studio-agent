@@ -4510,6 +4510,69 @@
         "likes": null,
         "comments": null
       }
+    },
+    {
+      "timestamp": "2026-12-24T01:56:10.058011+00:00",
+      "brand_id": "brand_4_paisa",
+      "blueprint_id": "song_vault_v23",
+      "song_mode": true,
+      "song_id": "song_paisa_01_paisa_reality",
+      "title": "Baap Ki Thaki Aankhein | Paise Ki Asli Reality",
+      "hook": "Baap Ki Thaki Aankhein | Paise Ki Asli Reality PAISA BOLTA HAI  •  REALITY",
+      "caption": "Jeb khali ho toh dost aur rishtedaar sab badal jaate hain — paise ki asli reality. 💯\n\nSave & share.\n\n#paisa #money #middleclass #struggle #hindirap #paisadimag #shorts #reels",
+      "tags": [
+        "paisa",
+        "money",
+        "middle class",
+        "struggle",
+        "hindi rap",
+        "financial mindset"
+      ],
+      "topic": "Baap Ki Thaki Aankhein | Paise Ki Asli Reality",
+      "summary": "Original Hindi storytelling rap reel: Baap Ki Thaki Aankhein | Paise Ki Asli Reality",
+      "template": "mohalla_paradox",
+      "recovery_mode": false,
+      "duration": 64.0,
+      "beats_count": 21,
+      "quality_score": 9.5,
+      "visual_score": 9.5,
+      "visual_fixes": 0,
+      "aira_verdict": "Song Vault v23.0 Scheduled Rap Drop",
+      "image_providers": [
+        "song_vault_v23",
+        "panchatantra_vault"
+      ],
+      "tts_engine": "lyria_original_rap",
+      "publish": {
+        "vault": {
+          "status": "ok",
+          "asset_id": 931706786,
+          "blob_sha": "07eaff2d5e4a5083fbe1a9912d5510dc33c6c46b",
+          "filename": "brand_4_paisa_20261224_0154_Baap_Ki_Thaki_Aankhein_Paise_Ki_Asli.mp4",
+          "asset_api_url": "https://api.github.com/repos/arpitiv/reel-studio-agent/releases/assets/931706786",
+          "download_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/reels-vault/brand_4_paisa_20261224_0154_Baap_Ki_Thaki_Aankhein_Paise_Ki_Asli.mp4",
+          "size_bytes": 15880032
+        },
+        "drive": {
+          "status": "skipped",
+          "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy."
+        },
+        "instagram": {
+          "status": "ok",
+          "provider": "make_webhook",
+          "ig_user_id": "17841427547834387",
+          "response": "Accepted"
+        },
+        "youtube": {
+          "status": "ok",
+          "video_id": "2ATBnP_TKdU"
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
     }
   ]
 }
