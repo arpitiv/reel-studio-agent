@@ -4634,6 +4634,67 @@
         "likes": null,
         "comments": null
       }
+    },
+    {
+      "timestamp": "2026-12-24T02:56:16.741140+00:00",
+      "brand_id": "brand_6_world_en",
+      "blueprint_id": "original",
+      "song_mode": false,
+      "song_id": "",
+      "title": "Why Saying YES Destroys Respect",
+      "hook": "Have you ever noticed how the people who always say yes are the least respected?",
+      "caption": "Why constantly agreeing with everyone ruins your value. Master the power of boundaries. #stoicmindset #darkpsychology #psychology #boundaries",
+      "tags": [
+        "stoic mindset shorts",
+        "stoic mindset",
+        "stoic mindset quotes",
+        "dark psychology defense",
+        "dark psychology summary"
+      ],
+      "topic": "The psychological trap of constant agreeableness and how boundaries build silent respect.",
+      "summary": "Constant agreeableness signals low self-worth, while calm boundaries instantly command organic social respect.",
+      "template": "zack_rapid",
+      "recovery_mode": false,
+      "duration": 51.93,
+      "beats_count": 7,
+      "quality_score": 4,
+      "visual_score": 9.9,
+      "visual_fixes": 0,
+      "aira_verdict": "This sharp psychological breakdown leverages strong emotional contrast to drive high retention and comment debate.",
+      "image_providers": [
+        "panchatantra_stock_v22"
+      ],
+      "tts_engine": "gemini_1call",
+      "publish": {
+        "vault": {
+          "status": "ok",
+          "asset_id": 931954673,
+          "blob_sha": "21e8f737f660319e094e3f7449ce2a6eeafd4e44",
+          "filename": "brand_6_world_en_20261224_0253_Why_Saying_YES_Destroys_Respect.mp4",
+          "asset_api_url": "https://api.github.com/repos/arpitiv/reel-studio-agent/releases/assets/931954673",
+          "download_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/reels-vault/brand_6_world_en_20261224_0253_Why_Saying_YES_Destroys_Respect.mp4",
+          "size_bytes": 12866113
+        },
+        "drive": {
+          "status": "skipped",
+          "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy."
+        },
+        "instagram": {
+          "status": "ok",
+          "provider": "make_webhook",
+          "ig_user_id": "17841438646086027",
+          "response": "Accepted"
+        },
+        "youtube": {
+          "status": "ok",
+          "video_id": "mi1lphBUgLk"
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
     }
   ]
 }
