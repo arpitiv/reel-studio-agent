@@ -1,5 +1,5 @@
 {
-  "last_check": "2026-12-24T04:18:04.878292+00:00",
+  "last_check": "2026-12-24T15:12:48.637042+00:00",
   "overall_status": "HEALTHY",
   "auto_retried_date": "2026-12-15",
   "auto_retried_brands": [],
@@ -7,42 +7,42 @@
   "brand_status": {
     "brand_1_suspense": {
       "status": "HEALTHY",
-      "last_run_hours_ago": 4.1,
+      "last_run_hours_ago": 15.0,
       "last_title": "11:42 PM Seen Ka Kadwa Sach",
       "recovery_mode": false,
       "publish_errors": []
     },
     "brand_2_whatif": {
       "status": "HEALTHY",
-      "last_run_hours_ago": 3.7,
+      "last_run_hours_ago": 14.6,
       "last_title": "Dark Psychology: Jhooth Kaise Pakde?",
       "recovery_mode": false,
       "publish_errors": []
     },
     "brand_3_thriller": {
       "status": "HEALTHY",
-      "last_run_hours_ago": 2.6,
+      "last_run_hours_ago": 13.5,
       "last_title": "Middle Class Paisa Aur Rishtedaar",
       "recovery_mode": false,
       "publish_errors": []
     },
     "brand_4_paisa": {
       "status": "HEALTHY",
-      "last_run_hours_ago": 2.4,
+      "last_run_hours_ago": 13.3,
       "last_title": "Baap Ki Thaki Aankhein | Paise Ki Asli Reality",
       "recovery_mode": false,
       "publish_errors": []
     },
     "brand_5_cinedecode": {
       "status": "HEALTHY",
-      "last_run_hours_ago": 1.9,
+      "last_run_hours_ago": 12.8,
       "last_title": "Asfarta Ka Asli Dar Kyun Hai",
       "recovery_mode": false,
       "publish_errors": []
     },
     "brand_6_world_en": {
       "status": "HEALTHY",
-      "last_run_hours_ago": 1.4,
+      "last_run_hours_ago": 12.3,
       "last_title": "Why Saying YES Destroys Respect",
       "recovery_mode": false,
       "publish_errors": []
