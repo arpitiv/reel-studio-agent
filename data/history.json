@@ -4327,6 +4327,68 @@
         "likes": null,
         "comments": null
       }
+    },
+    {
+      "timestamp": "2026-12-24T00:12:30.538747+00:00",
+      "brand_id": "brand_1_suspense",
+      "blueprint_id": "original",
+      "song_mode": false,
+      "song_id": "",
+      "title": "11:42 PM Seen Ka Kadwa Sach",
+      "hook": "Arjun ki job gayi thi, aur subah usne mujhe har jagah se block kar diya.",
+      "caption": "Ek chhoti si galti jo sabse kareebi dost ko bhi door kar deti hai. Poori kahani dekho aur batao tum kya karte! #zindagikakadwasach #hindistories #lifelessons #relationshipadvice",
+      "tags": [
+        "zindagi ka kadwa sach",
+        "bina maange salah",
+        "hindi moral story",
+        "friendship truth",
+        "psychology facts hindi"
+      ],
+      "topic": "Why giving unsolicited advice during someone's painful moment quietly destroys trust and cuts your respect in half.",
+      "summary": "Kabir's closest friend Arjun blocks him overnight right after losing his job. Tracing back a tiny 11:42 PM chat clue reveals how unsolicited advice in a crisis quietly kills respect.",
+      "template": "psychology_mental_model",
+      "recovery_mode": false,
+      "duration": 61.39,
+      "beats_count": 12,
+      "quality_score": 8,
+      "visual_score": 9.9,
+      "visual_fixes": 0,
+      "aira_verdict": "Zooming into the tiny 11:42 PM typing-dot clue turns an everyday relationship truth into a gripping forensic story with a sharp debate.",
+      "image_providers": [
+        "panchatantra_stock_v22",
+        "gemini_photo_director_v22_1"
+      ],
+      "tts_engine": "gemini_1call",
+      "publish": {
+        "vault": {
+          "status": "ok",
+          "asset_id": 931281352,
+          "blob_sha": "481e3fc350ef452801966f3f0e927ed6456176df",
+          "filename": "brand_1_suspense_20261224_0008_11_42_PM_Seen_Ka_Kadwa_Sach.mp4",
+          "asset_api_url": "https://api.github.com/repos/arpitiv/reel-studio-agent/releases/assets/931281352",
+          "download_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/reels-vault/brand_1_suspense_20261224_0008_11_42_PM_Seen_Ka_Kadwa_Sach.mp4",
+          "size_bytes": 16660533
+        },
+        "drive": {
+          "status": "skipped",
+          "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy."
+        },
+        "instagram": {
+          "status": "ok",
+          "provider": "make_webhook",
+          "ig_user_id": "17841435994968607",
+          "response": "Accepted"
+        },
+        "youtube": {
+          "status": "ok",
+          "video_id": "MjPfaArBE4M"
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
     }
   ]
 }
