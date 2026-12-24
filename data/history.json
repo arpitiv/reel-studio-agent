@@ -4573,6 +4573,67 @@
         "likes": null,
         "comments": null
       }
+    },
+    {
+      "timestamp": "2026-12-24T02:25:52.544445+00:00",
+      "brand_id": "brand_5_cinedecode",
+      "blueprint_id": "original",
+      "song_mode": false,
+      "song_id": "",
+      "title": "Asfarta Ka Asli Dar Kyun Hai",
+      "hook": "Hum koi bhi kaam shuru karne se pehle sau baar sochte hain ki kya hoga agar hum ",
+      "caption": "Asfarta ka asli dar humein kahan rokta hai? Dekhiye yeh sachai aur comment mein bataiye apna view. #SelfGrowth #StudentMindset #Motivation #SochBadlo",
+      "tags": [
+        "student mindset",
+        "fear of failure",
+        "overthinking",
+        "self growth",
+        "hindi motivation"
+      ],
+      "topic": "How the fear of failure traps youth in overthinking before taking action.",
+      "summary": "Exploring the psychology behind the fear of failure and how youth can break the cycle of overthinking and start building their goals.",
+      "template": "zack_rapid",
+      "recovery_mode": false,
+      "duration": 39.82,
+      "beats_count": 6,
+      "quality_score": 4,
+      "visual_score": 9.9,
+      "visual_fixes": 0,
+      "aira_verdict": "Relatable psychological breakdown keeps viewers hooked till the very last second.",
+      "image_providers": [
+        "panchatantra_stock_v22"
+      ],
+      "tts_engine": "gemini_1call",
+      "publish": {
+        "vault": {
+          "status": "ok",
+          "asset_id": 931827515,
+          "blob_sha": "77a12d7f69913c71918e421ffb607edde8ec394b",
+          "filename": "brand_5_cinedecode_20261224_0223_Asfarta_Ka_Asli_Dar_Kyun_Hai.mp4",
+          "asset_api_url": "https://api.github.com/repos/arpitiv/reel-studio-agent/releases/assets/931827515",
+          "download_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/reels-vault/brand_5_cinedecode_20261224_0223_Asfarta_Ka_Asli_Dar_Kyun_Hai.mp4",
+          "size_bytes": 9924223
+        },
+        "drive": {
+          "status": "skipped",
+          "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy."
+        },
+        "instagram": {
+          "status": "ok",
+          "provider": "make_webhook",
+          "ig_user_id": "17841475136584035",
+          "response": "Accepted"
+        },
+        "youtube": {
+          "status": "ok",
+          "video_id": "mHLPQerBNbw"
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
     }
   ]
 }
