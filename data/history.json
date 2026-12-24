@@ -4389,6 +4389,66 @@
         "likes": null,
         "comments": null
       }
+    },
+    {
+      "timestamp": "2026-12-24T00:34:14.371176+00:00",
+      "brand_id": "brand_2_whatif",
+      "blueprint_id": "original",
+      "song_mode": false,
+      "song_id": "",
+      "title": "Dark Psychology: Jhooth Kaise Pakde?",
+      "hook": "Mere dost ne aankhon mein dekh kar kasam khayi, par woh jhooth bol raha tha!",
+      "caption": "Koi tumhari aankhon mein dekh kar bhi jhooth bol sakta hai! Yeh 3 micro-expressions seekh lo aur kabhi dhokha mat khao. #darkpsychologyhindi #psychologyfacts #bodylanguage #hindishorts",
+      "tags": [
+        "dark psychology hindi",
+        "lie detection",
+        "micro expressions",
+        "fake friends",
+        "body language"
+      ],
+      "topic": "Why the eye-contact myth fails and the three real micro-expressions that expose hidden lies.",
+      "summary": "Most people believe liars avoid eye contact, but skilled manipulators actually stare harder to fake honesty. By checking a person's baseline and spotting lip compression, one-sided shoulder shrugs, and delayed blinking, you can catch deception in seconds.",
+      "template": "mohalla_paradox",
+      "recovery_mode": false,
+      "duration": 57.41,
+      "beats_count": 12,
+      "quality_score": 8,
+      "visual_score": 9.9,
+      "visual_fixes": 0,
+      "aira_verdict": "Swapping the overused eye-contact cliché for an urgent personal betrayal hook and 12 varied cinematic cutaways locks viewer retention to the twist.",
+      "image_providers": [
+        "panchatantra_stock_v22",
+        "gemini_photo_director_v22_1"
+      ],
+      "tts_engine": "gemini_1call",
+      "publish": {
+        "vault": {
+          "status": "ok",
+          "asset_id": 931373686,
+          "blob_sha": "1879672235b336b976bca718a52e5c0c84e983fa",
+          "filename": "brand_2_whatif_20261224_0031_Dark_Psychology_Jhooth_Kaise_Pakde.mp4",
+          "asset_api_url": "https://api.github.com/repos/arpitiv/reel-studio-agent/releases/assets/931373686",
+          "download_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/reels-vault/brand_2_whatif_20261224_0031_Dark_Psychology_Jhooth_Kaise_Pakde.mp4",
+          "size_bytes": 16124858
+        },
+        "drive": {
+          "status": "skipped",
+          "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy."
+        },
+        "instagram": {
+          "status": "skipped",
+          "reason": "Missing MAKE_IG_WEBHOOK_URL or BRAND_2_IG_USER_ID"
+        },
+        "youtube": {
+          "status": "ok",
+          "video_id": "2BHDdKz19m0"
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
     }
   ]
 }
