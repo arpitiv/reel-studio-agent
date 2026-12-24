@@ -1027,13 +1027,13 @@ nav.bottom-nav, .bottom-nav {
 
     <div class="card" style="margin-bottom:12px">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px">
-        <div style="font-size:14px;font-weight:700">🦋 Butterfly Academy Autopilot (v2.6.2)</div>
-        <span style="font-size:10.5px;color:var(--gold);font-weight:700">120 Lessons · 60 Shorts</span>
+        <div style="font-size:14px;font-weight:700">🦋 Butterfly Academy Autopilot (v2.7.2)</div>
+        <span style="font-size:10.5px;color:var(--gold);font-weight:700">121 Lessons · 60 Shorts</span>
       </div>
-      <div style="font-size:11.5px;color:var(--text-3)">Run daily video batch or wipe old legacy videos directly from here.</div>
+      <div style="font-size:11.5px;color:var(--text-3)">Run daily video batch or wipe old legacy CDN manifest safely (cancels active runs).</div>
       <div class="cc-ap-grid">
-        <button class="cc-act-btn dl" style="justify-content:center;padding:9px 8px" onclick="triggerButterflyAutopilot('both')">▶ Run Daily Batch</button>
-        <button class="cc-act-btn danger" style="justify-content:center;padding:9px 8px" onclick="triggerButterflyAutopilot('reset-legacy')">🧹 Wipe Legacy CDN</button>
+        <button id="ccApRunBtn" class="cc-act-btn dl" style="justify-content:center;padding:9px 8px" onclick="triggerButterflyAutopilot('both')">▶ Run Daily Batch</button>
+        <button id="ccApWipeBtn" class="cc-act-btn danger" style="justify-content:center;padding:9px 8px" onclick="triggerButterflyAutopilot('reset-legacy')">🧹 Wipe Legacy CDN</button>
       </div>
       <div id="ccApOut" style="font-size:11.5px;color:var(--text-2);margin-top:7px"></div>
     </div>
@@ -3943,14 +3943,56 @@ async function rerunCinemaRun(runId) {
 
 async function triggerButterflyAutopilot(mode) {
   const out = document.getElementById('ccApOut');
+  const runBtn = document.getElementById('ccApRunBtn');
+  const wipeBtn = document.getElementById('ccApWipeBtn');
   if (typeof S === 'undefined' || !S.pat) {
     if (out) out.innerHTML = '<span style="color:var(--amber)">Add your GitHub PAT in Settings (⚙) first.</span>';
     toast('Connect GitHub PAT in Settings first');
     return;
   }
-  if (mode === 'reset-legacy' && !confirm('Wipe all old legacy videos from Butterfly HuggingFace CDN?')) return;
-  if (out) out.textContent = `Dispatching Butterfly Autopilot (${mode})…`;
+  if (mode === 'reset-legacy' && !confirm('Cancel any running Butterfly batch and wipe HuggingFace CDN manifest? (No new videos will render.)')) return;
+  if (runBtn) runBtn.disabled = true;
+  if (wipeBtn) wipeBtn.disabled = true;
   try {
+    if (mode === 'reset-legacy') {
+      if (out) out.textContent = 'Stopping any running/queued Butterfly batch…';
+      try {
+        const listRes = await fetch(`https://api.github.com/repos/${CINEMA_ENGINE_REPO}/actions/runs?per_page=15`, { headers: ccGhHeaders() });
+        if (listRes.ok) {
+          const data = await listRes.json();
+          const active = (data.workflow_runs || []).filter(w =>
+            (w.status === 'in_progress' || w.status === 'queued' || w.status === 'waiting') &&
+            (w.path || '').includes('butterfly_autopilot')
+          );
+          for (const w of active) {
+            await fetch(`https://api.github.com/repos/${CINEMA_ENGINE_REPO}/actions/runs/${w.id}/cancel`, { method: 'POST', headers: ccGhHeaders() });
+          }
+        }
+      } catch (_) {}
+      if (out) out.textContent = 'Triggering dedicated CDN Wipe (zero renders)…';
+      let r = await fetch(`https://api.github.com/repos/${CINEMA_ENGINE_REPO}/actions/workflows/reset_legacy.yml/dispatches`, {
+        method: 'POST',
+        headers: ccGhHeaders({ 'Content-Type': 'application/json' }),
+        body: JSON.stringify({ ref: 'main' }),
+      });
+      if (r.status === 404) {
+        r = await fetch(`https://api.github.com/repos/${CINEMA_ENGINE_REPO}/actions/workflows/butterfly_autopilot.yml/dispatches`, {
+          method: 'POST',
+          headers: ccGhHeaders({ 'Content-Type': 'application/json' }),
+          body: JSON.stringify({ ref: 'main', inputs: { mode: 'reset-legacy' } }),
+        });
+      }
+      if (r.status === 204 || r.ok) {
+        if (out) out.innerHTML = '<span style="color:var(--green)">✅ CDN Wipe started (~15s). Active batches cancelled — zero videos will render.</span>';
+        toast('CDN Wipe started (zero renders)!');
+        setTimeout(() => refreshCinemaCore(true), 3000);
+      } else {
+        const txt = await r.text();
+        if (out) out.innerHTML = `<span style="color:var(--red)">Error (${r.status}): ${txt.slice(0, 120)}</span>`;
+      }
+      return;
+    }
+    if (out) out.textContent = `Dispatching Butterfly Autopilot (${mode})…`;
     const r = await fetch(`https://api.github.com/repos/${CINEMA_ENGINE_REPO}/actions/workflows/butterfly_autopilot.yml/dispatches`, {
       method: 'POST',
       headers: ccGhHeaders({ 'Content-Type': 'application/json' }),
@@ -3966,6 +4008,11 @@ async function triggerButterflyAutopilot(mode) {
     }
   } catch (e) {
     if (out) out.innerHTML = `<span style="color:var(--red)">Network error: ${e.message}</span>`;
+  } finally {
+    setTimeout(() => {
+      if (runBtn) runBtn.disabled = false;
+      if (wipeBtn) wipeBtn.disabled = false;
+    }, 3000);
   }
 }
 
