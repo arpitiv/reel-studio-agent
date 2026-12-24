@@ -4449,6 +4449,67 @@
         "likes": null,
         "comments": null
       }
+    },
+    {
+      "timestamp": "2026-12-24T01:41:51.852438+00:00",
+      "brand_id": "brand_3_thriller",
+      "blueprint_id": "original",
+      "song_mode": false,
+      "song_id": "",
+      "title": "Middle Class Paisa Aur Rishtedaar",
+      "hook": "20 hazar salary par jo Chacha taane maarte the, aaj wahi gale pad rahe hain!",
+      "caption": "Jab jeb khali thi toh taane mile, aur aaj wahi Chacha bheed mein gale pad rahe hain. Middle class life ka sabse kadwa sach! #middleclass #familyreality #rishtedaar #hindistories",
+      "tags": [
+        "middle class family reality",
+        "sad reality of middle class family",
+        "rishtedaar reality",
+        "indian family story",
+        "paise ki keemat"
+      ],
+      "topic": "Why mocking relatives suddenly become overly affectionate the moment a middle-class youngster starts earning well.",
+      "summary": "Vikram exposes how relatives who mocked his 20,000 salary suddenly shower fake praise at a crowded wedding after seeing his success. The story reveals that such sudden affection is driven by social status and bank balance rather than genuine family love.",
+      "template": "unturned_suspense",
+      "recovery_mode": false,
+      "duration": 57.23,
+      "beats_count": 12,
+      "quality_score": 8,
+      "visual_score": 9.9,
+      "visual_fixes": 0,
+      "aira_verdict": "Opens with a sharp family-status clash at a wedding and flips viewer assumptions with concrete everyday middle-class visuals and zero preachy filler.",
+      "image_providers": [
+        "panchatantra_stock_v22"
+      ],
+      "tts_engine": "gemini_1call",
+      "publish": {
+        "vault": {
+          "status": "ok",
+          "asset_id": 931649408,
+          "blob_sha": "1fed9246843aaabb821cf8eacc67f2cb160c89cd",
+          "filename": "brand_3_thriller_20261224_0137_Middle_Class_Paisa_Aur_Rishtedaar.mp4",
+          "asset_api_url": "https://api.github.com/repos/arpitiv/reel-studio-agent/releases/assets/931649408",
+          "download_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/reels-vault/brand_3_thriller_20261224_0137_Middle_Class_Paisa_Aur_Rishtedaar.mp4",
+          "size_bytes": 15815423
+        },
+        "drive": {
+          "status": "skipped",
+          "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy."
+        },
+        "instagram": {
+          "status": "ok",
+          "provider": "make_webhook",
+          "ig_user_id": "17841460487644024",
+          "response": "Accepted"
+        },
+        "youtube": {
+          "status": "ok",
+          "video_id": "7Vw7saAK30c"
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
     }
   ]
 }
