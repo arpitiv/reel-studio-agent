@@ -1,4 +1,4 @@
-const CACHE_NAME = 'aira-studio-os-v24-4';
+const CACHE_NAME = 'aira-studio-os-v24-6';
 const CORE_ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (event) => {
@@ -17,10 +17,12 @@ self.addEventListener('activate', (event) => {
 });
 
 self.addEventListener('fetch', (event) => {
-  const url = event.request.url;
-  if (event.request.method !== 'GET' || url.includes('api.github.com') || url.includes('googleapis.com') || url.includes('groq.com')) {
-    return;
-  }
+  if (event.request.method !== 'GET') return;
+  let reqOrigin = '';
+  try { reqOrigin = new URL(event.request.url).origin; } catch (_) { return; }
+  // Never intercept cross-origin APIs (HuggingFace CDN 307 redirects, GitHub API, Gemini, Groq)
+  if (reqOrigin !== self.location.origin) return;
+
   event.respondWith(
     fetch(event.request)
       .then((res) => {
