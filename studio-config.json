@@ -98,7 +98,7 @@
         "facebook": false,
         "youtube": true
       },
-      "publish_slot_ist": "05:00 IST",
+      "publish_slot_ist": "03:45 IST",
       "short_name": "ASLI SACH",
       "accent_hex": "#EF4444",
       "bgm_mood": "emotional_parable",
@@ -126,7 +126,7 @@
     },
     {
       "id": "brand_2_whatif",
-      "name": "Dimag Ki Chaal",
+      "name": "Kuro Chaal",
       "enabled": true,
       "render_engine": "cinema_v15",
       "motion_style": "what_if_host",
@@ -165,7 +165,7 @@
         "facebook": false,
         "youtube": true
       },
-      "publish_slot_ist": "05:30 IST",
+      "publish_slot_ist": "04:30 IST",
       "short_name": "DIMAG KI CHAAL",
       "accent_hex": "#FACC15",
       "bgm_mood": "dark_psychology",
@@ -194,7 +194,7 @@
     },
     {
       "id": "brand_3_thriller",
-      "name": "Ghar Aur Samaaj",
+      "name": "Rakt Ishq",
       "enabled": true,
       "render_engine": "cinema_v15",
       "motion_style": "interactive_thriller",
@@ -233,7 +233,7 @@
         "facebook": false,
         "youtube": true
       },
-      "publish_slot_ist": "06:00 IST",
+      "publish_slot_ist": "05:15 IST",
       "short_name": "GHAR & SAMAAJ",
       "accent_hex": "#F59E0B",
       "bgm_mood": "nostalgia_family",
@@ -263,7 +263,7 @@
     },
     {
       "id": "brand_4_paisa",
-      "name": "Paisa & Dimag IN",
+      "name": "Doosra Janam",
       "enabled": true,
       "render_engine": "cinema_v15",
       "motion_style": "finance_visual",
@@ -302,7 +302,7 @@
         "facebook": false,
         "youtube": true
       },
-      "publish_slot_ist": "06:30 IST",
+      "publish_slot_ist": "06:00 IST",
       "short_name": "PAISA & DIMAG",
       "accent_hex": "#22C55E",
       "bgm_mood": "stoic_piano",
@@ -331,7 +331,7 @@
     },
     {
       "id": "brand_5_cinedecode",
-      "name": "Soch Badlo Youth",
+      "name": "Zero To Apex",
       "enabled": true,
       "render_engine": "cinema_v15",
       "motion_style": "cinema_decode",
@@ -370,7 +370,7 @@
         "facebook": false,
         "youtube": true
       },
-      "publish_slot_ist": "07:00 IST",
+      "publish_slot_ist": "06:45 IST",
       "short_name": "SOCH BADLO",
       "accent_hex": "#FACC15",
       "bgm_mood": "stoic_piano",

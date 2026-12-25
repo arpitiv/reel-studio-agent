@@ -272,6 +272,21 @@ a { color: var(--accent); text-decoration: none; }
   font-size: 13px; font-weight: 600; z-index: 100;
   box-shadow: 0 8px 24px rgba(0,0,0,0.2); pointer-events: none;
 }
+
+/* v24.5 Finale Polish: Zero Header Truncation + Butterfly Vault */
+.brand-title { font-size: 15px !important; white-space: nowrap !important; }
+.brand-sub { font-size: 11px !important; white-space: nowrap !important; }
+.status-pill { padding: 5px 10px !important; font-size: 11.5px !important; flex-shrink: 0; }
+.badge-bf { background: #ECFDF5; color: #047857; border: 1px solid #A7F3D0; }
+.badge-bfyt { background: #EFF6FF; color: #1D4ED8; border: 1px solid #BFDBFE; }
+.prog.bf > i { background: #10B981; }
+.prog.bfyt > i { background: #2563EB; }
+.bf-dl-row { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:11px 12px; border:1px solid #E5E7EB; border-radius:14px; background:#FFFFFF; margin-bottom:8px; }
+.bf-dl-title { font-size:13px; font-weight:700; color:#0F172A; line-height:1.3; }
+.bf-dl-meta { font-size:11px; color:#64748B; margin-top:3px; display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+.bf-dl-btns { display:flex; gap:6px; flex-shrink:0; }
+.bf-dl-a { display:inline-flex; align-items:center; justify-content:center; padding:6px 10px; border-radius:10px; font-size:11.5px; font-weight:700; text-decoration:none; background:#EEF2FF; color:#4338CA; border:1px solid #C7D2FE; }
+.bf-dl-a.hi { background:#ECFDF5; color:#047857; border-color:#A7F3D0; }
 </style>
 </head>
 <body>
@@ -284,7 +299,7 @@ a { color: var(--accent); text-decoration: none; }
     </div>
     <div>
       <div class="brand-title" id="headerTitle">AIRA Studio</div>
-      <div class="brand-sub" id="headerSub">v24.3 · 2 Normal + 4 Anime</div>
+      <div class="brand-sub" id="headerSub">v24.5 · 6 Auto + 2 Butterfly</div>
     </div>
   </div>
   <div class="top-actions">
@@ -312,7 +327,7 @@ a { color: var(--accent); text-decoration: none; }
   </div>
 
   <div class="sec-head">
-    <span class="sec-label">Channels (6)</span>
+    <span class="sec-label">Channels &amp; Vaults (8)</span>
     <span class="sec-meta" id="istClock">IST --:--</span>
   </div>
   <div class="ch-grid" id="channelGrid"></div>
@@ -416,13 +431,16 @@ a { color: var(--accent); text-decoration: none; }
 
 <script>
 const CINEMA_REPO = 'arpitiv/aira-cinema-engine';
+const BF_MANIFEST_URL = 'https://huggingface.co/datasets/airastudieo/butterfly-academy-cdn/resolve/main/butterfly_videos.json';
 const DEFAULT_BRANDS = [
-  { id: 'brand_1_suspense', slot: 1, name: 'Asli Sach Stories', legacy: 'Kahaani & Books', engine: 'normal', sub: 'Hindi Stories · YT + IG', slot_ist: '05:00 IST', platforms: ['YT', 'IG'] },
-  { id: 'brand_2_whatif', slot: 2, name: 'Dimag Ki Chaal', legacy: 'Dark Psychology', engine: 'anime_series', category: 'mind_game', flavor: 'dark_gritty', sub: 'Mind-Game Thriller · Dark', slot_ist: '05:30 IST', platforms: ['YT'] },
-  { id: 'brand_3_thriller', slot: 3, name: 'Ghar Aur Samaaj', legacy: 'Relationships', engine: 'anime_series', category: 'action_romance', flavor: 'dark_gritty', sub: 'Action Romance · Dark', slot_ist: '06:00 IST', platforms: ['YT', 'IG'] },
-  { id: 'brand_4_paisa', slot: 4, name: 'Paisa & Dimag IN', legacy: 'Money / Middle-Class', engine: 'anime_series', category: 'revenge_regression', flavor: 'savage_fast', sub: 'Revenge Regression · Savage', slot_ist: '06:30 IST', platforms: ['YT', 'IG'] },
-  { id: 'brand_5_cinedecode', slot: 5, name: 'Soch Badlo Youth', legacy: 'Motivation / Grind', engine: 'anime_series', category: 'underdog_action', flavor: 'savage_fast', sub: 'Underdog Action · Savage', slot_ist: '07:00 IST', platforms: ['YT', 'IG'] },
-  { id: 'brand_6_world_en', slot: 6, name: 'The Quiet Mind', legacy: 'How The World Works', engine: 'normal', sub: 'English World/Psych · YT + IG', slot_ist: '07:30 IST', platforms: ['YT', 'IG'] }
+  { id: 'brand_1_suspense', slot: 1, name: 'Asli Sach Stories', legacy: 'Kahaani & Books', engine: 'normal', sub: 'Hindi Stories · YT + IG', slot_ist: '03:45 IST', platforms: ['YT', 'IG'] },
+  { id: 'brand_2_whatif', slot: 2, name: 'Kuro Chaal', legacy: 'Mind-Game Anime', engine: 'anime_series', category: 'mind_game', flavor: 'dark_gritty', sub: 'Mind-Game Thriller · Dark', slot_ist: '04:30 IST', platforms: ['YT'] },
+  { id: 'brand_3_thriller', slot: 3, name: 'Rakt Ishq', legacy: 'Action Romance Anime', engine: 'anime_series', category: 'action_romance', flavor: 'dark_gritty', sub: 'Action Romance · Dark', slot_ist: '05:15 IST', platforms: ['YT', 'IG'] },
+  { id: 'brand_4_paisa', slot: 4, name: 'Doosra Janam', legacy: 'Revenge Regression Anime', engine: 'anime_series', category: 'revenge_regression', flavor: 'savage_fast', sub: 'Revenge Regression · Savage', slot_ist: '06:00 IST', platforms: ['YT', 'IG'] },
+  { id: 'brand_5_cinedecode', slot: 5, name: 'Zero To Apex', legacy: 'Underdog Action Anime', engine: 'anime_series', category: 'underdog_action', flavor: 'savage_fast', sub: 'Underdog Action · Savage', slot_ist: '06:45 IST', platforms: ['YT', 'IG'] },
+  { id: 'brand_6_world_en', slot: 6, name: 'The Quiet Mind', legacy: 'How The World Works', engine: 'normal', sub: 'English World/Psych · YT + IG', slot_ist: '07:30 IST', platforms: ['YT', 'IG'] },
+  { id: 'bf_academy_vault', slot: 7, name: 'Butterfly Academy', legacy: '121 EN+HI Lessons Vault', engine: 'butterfly_academy', sub: 'EN + HI MP4 · Download Ready', slot_ist: '09:00 IST', platforms: ['App', 'YT'] },
+  { id: 'bf_deepdives_vault', slot: 8, name: 'Butterfly Deep-Dives', legacy: 'Crashes & Companies Vault', engine: 'butterfly_deepdives', sub: 'Crash & Company Analysis MP4', slot_ist: 'YT + App', platforms: ['App', 'YT', 'IG'] }
 ];
 
 let state = {
@@ -438,7 +456,10 @@ let state = {
   chatHistory: {},
   boardHistory: [],
   deferredInstallPrompt: null,
-  timerInterval: null
+  timerInterval: null,
+  pollTimer: null,
+  bfManifest: { lessons: {}, shorts: [], deep_dives: [] },
+  bfSearch: ''
 };
 
 const $ = (id) => document.getElementById(id);
@@ -517,6 +538,25 @@ async function refreshAll() {
   pollActiveRuns();
 }
 
+async function fetchButterflyManifest() {
+  try {
+    const r = await fetch(`${BF_MANIFEST_URL}?t=${Date.now()}`, { cache: 'no-store' });
+    if (!r.ok) return;
+    const d = await r.json();
+    if (d && typeof d === 'object') {
+      state.bfManifest = {
+        lessons: d.lessons && typeof d.lessons === 'object' ? d.lessons : {},
+        shorts: Array.isArray(d.shorts) ? d.shorts : [],
+        deep_dives: Array.isArray(d.deep_dives) ? d.deep_dives : []
+      };
+      if (state.tab === 'channels' && !state.activeChannelId) renderChannels();
+      if (state.activeChannelId === 'bf_academy_vault' || state.activeChannelId === 'bf_deepdives_vault') {
+        renderButterflyVault(state.activeChannelId);
+      }
+    }
+  } catch (_) {}
+}
+
 /* ---------------- LIVE STOPWATCH POLLING (IGNORES PAGES DEPLOY) ---------------- */
 async function pollActiveRuns() {
   if (!getPat()) return;
@@ -535,6 +575,13 @@ async function pollActiveRuns() {
     updateLiveTimerUI();
     renderStudioRuns();
   } catch (_) {}
+  scheduleSmartPoll();
+}
+
+function scheduleSmartPoll() {
+  clearTimeout(state.pollTimer);
+  const delay = state.activeRun ? 15000 : 45000;
+  state.pollTimer = setTimeout(() => { pollActiveRuns(); }, delay);
 }
 
 function updateLiveTimerUI() {
@@ -593,13 +640,31 @@ function getMergedBrands() {
 
 function renderChannels() {
   const list = getMergedBrands();
+  const bfLessonsCount = Object.keys(state.bfManifest?.lessons || {}).length;
+  const bfDeepCount = (state.bfManifest?.deep_dives || []).length + (state.bfManifest?.shorts || []).length;
   $('channelGrid').innerHTML = list.map((ch) => {
     const isAnime = ch.engine === 'anime_series';
+    const isBfAcad = ch.engine === 'butterfly_academy';
+    const isBfDeep = ch.engine === 'butterfly_deepdives';
     const isPaused = ch.anime?.status === 'paused';
-    const badgeCls = isPaused ? 'badge-paused' : (isAnime ? 'badge-anime' : 'badge-normal');
-    const badgeTxt = isPaused ? 'Paused' : (isAnime ? 'Anime 20-Pic' : 'Normal');
-    const pct = isAnime ? Math.min(100, Math.round((ch.epCount / 30) * 100)) : 100;
-    const footL = isAnime ? `${ch.epCount}/30 eps` : `${ch.reels.length} reels`;
+    let badgeCls = isPaused ? 'badge-paused' : (isAnime ? 'badge-anime' : 'badge-normal');
+    let badgeTxt = isPaused ? 'Paused' : (isAnime ? 'Anime 20-Pic' : 'Normal');
+    let progCls = isAnime ? '' : 'norm';
+    let pct = isAnime ? Math.min(100, Math.round((ch.epCount / 30) * 100)) : 100;
+    let footL = isAnime ? `${ch.epCount}/30 eps` : `${ch.reels.length} reels`;
+    if (isBfAcad) {
+      badgeCls = 'badge-bf';
+      badgeTxt = 'Academy CDN';
+      progCls = 'bf';
+      pct = Math.min(100, Math.round((bfLessonsCount / 121) * 100));
+      footL = `${bfLessonsCount}/121 EN+HI`;
+    } else if (isBfDeep) {
+      badgeCls = 'badge-bfyt';
+      badgeTxt = 'YT + App';
+      progCls = 'bfyt';
+      pct = bfDeepCount > 0 ? 100 : 12;
+      footL = `${bfDeepCount} deep-dives`;
+    }
     return `
       <button class="ch-card" onclick="openChannelDetail('${ch.id}')">
         <div class="ch-top">
@@ -608,7 +673,7 @@ function renderChannels() {
         </div>
         <div class="ch-name">${esc(ch.name)}</div>
         <div class="ch-sub">${esc(ch.sub)}</div>
-        <div class="prog ${isAnime ? '' : 'norm'}"><i style="width:${pct}%"></i></div>
+        <div class="prog ${progCls}"><i style="width:${pct}%"></i></div>
         <div class="ch-foot">
           <span>${esc(footL)}</span>
           <span>${esc(ch.slot_ist)}</span>
@@ -621,11 +686,97 @@ function renderChannels() {
 function openChannelDetail(id) {
   state.activeChannelId = id;
   state.channelSubTab = 'overview';
+  state.bfSearch = '';
   $('viewChannels').classList.add('hidden');
   $('viewStudio').classList.add('hidden');
-  $('viewBoardroom').classList.add('hidden');
   $('viewChannelDetail').classList.remove('hidden');
+  window.scrollTo({ top: 0, behavior: 'instant' });
+  const segEl = document.querySelector('#viewChannelDetail .seg');
+  if (id === 'bf_academy_vault' || id === 'bf_deepdives_vault') {
+    if (segEl) segEl.classList.add('hidden');
+    $('cdTabChat').classList.add('hidden');
+    $('cdTabEpisodes').classList.add('hidden');
+    $('cdTabOverview').classList.remove('hidden');
+    renderButterflyVault(id);
+    fetchButterflyManifest();
+    return;
+  }
+  if (segEl) segEl.classList.remove('hidden');
   renderChannelDetail();
+}
+
+function renderButterflyVault(vaultId) {
+  const isAcad = vaultId === 'bf_academy_vault';
+  $('cdTitle').textContent = isAcad ? 'Butterfly Academy Vault' : 'Butterfly Deep-Dives Vault';
+  $('cdSub').textContent = isAcad ? 'CH-07 · 121 EN + HI Lessons · Direct MP4 Download' : 'CH-08 · Crash Reports & Company Analysis · YT + App';
+  $('cdBadge').className = 'badge ' + (isAcad ? 'badge-bf' : 'badge-bfyt');
+  $('cdBadge').textContent = isAcad ? 'Academy CDN' : 'YT + App';
+
+  const q = (state.bfSearch || '').trim().toLowerCase();
+  if (isAcad) {
+    const entries = Object.values(state.bfManifest?.lessons || {})
+      .filter((x) => x && typeof x === 'object')
+      .sort((a, b) => String(a.chapter_num || a.id).localeCompare(String(b.chapter_num || b.id), undefined, { numeric: true }));
+    const filtered = q ? entries.filter((x) => `${x.chapter_num || ''} ${x.title || ''} ${x.id || ''}`.toLowerCase().includes(q)) : entries;
+    const rowsHtml = filtered.length ? filtered.map((ls) => {
+      const enUrl = ls.video_url_en || ls.video_url || '';
+      const hiUrl = ls.video_url_hi || '';
+      const ytTag = ls.yt_id ? `<span class="badge badge-bf">YT Live</span>` : `<span class="badge badge-paused">Pending YT</span>`;
+      const dur = ls.duration_en || ls.duration ? `${ls.duration_en || ls.duration}s` : '';
+      return `
+        <div class="bf-dl-row">
+          <div style="min-width:0;flex:1;">
+            <div class="bf-dl-title">Ch ${esc(ls.chapter_num || ls.id)} · ${esc(ls.title || ls.id)}</div>
+            <div class="bf-dl-meta">${ytTag} ${dur ? `<span>${esc(dur)}</span>` : ''} <span>${esc(ls.date || '')}</span></div>
+          </div>
+          <div class="bf-dl-btns">
+            ${enUrl ? `<a class="bf-dl-a" href="${esc(enUrl)}?download=true" target="_blank" rel="noopener">EN ↓</a>` : ''}
+            ${hiUrl ? `<a class="bf-dl-a hi" href="${esc(hiUrl)}?download=true" target="_blank" rel="noopener">HI ↓</a>` : ''}
+          </div>
+        </div>`;
+    }).join('') : `<div class="card" style="text-align:center;color:#64748B;font-size:13px;">${entries.length ? 'No matching chapters found.' : 'CDN abhi fresh wiped hai — Run Daily Batch chalate hi saare rendered EN + HI lessons yahan 1-tap download ke liye aa jayenge.'}</div>`;
+
+    $('cdTabOverview').innerHTML = `
+      <div class="card" style="margin-bottom:12px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+          <strong style="font-size:14px;">Rendered Lessons: ${entries.length} / 121</strong>
+          <button class="btn btn-soft btn-sm" style="width:auto;" onclick="fetchButterflyManifest();toast('Refreshed CDN');">Refresh</button>
+        </div>
+        <div class="prog bf" style="margin-bottom:10px;"><i style="width:${Math.min(100, Math.round((entries.length / 121) * 100))}%"></i></div>
+        <input type="text" placeholder="Search chapter (e.g. 0.1, Inflation, Survival)..." value="${esc(state.bfSearch || '')}" oninput="state.bfSearch=this.value;renderButterflyVault('bf_academy_vault');" style="width:100%;padding:9px 12px;border:1px solid #E2E8F0;border-radius:12px;font-size:13px;outline:none;" />
+      </div>
+      ${rowsHtml}
+    `;
+  } else {
+    const items = [...(state.bfManifest?.deep_dives || []), ...(state.bfManifest?.shorts || [])]
+      .filter((x) => x && typeof x === 'object');
+    const filtered = q ? items.filter((x) => `${x.title || ''} ${x.type || ''} ${x.id || ''}`.toLowerCase().includes(q)) : items;
+    const rowsHtml = filtered.length ? filtered.map((it) => {
+      const url = it.video_url || it.video_url_en || '';
+      const ytTag = it.yt_id ? `<span class="badge badge-bfyt">YT Live</span>` : `<span class="badge badge-paused">CDN Only</span>`;
+      return `
+        <div class="bf-dl-row">
+          <div style="min-width:0;flex:1;">
+            <div class="bf-dl-title">${esc(it.title || it.id)}</div>
+            <div class="bf-dl-meta">${ytTag} <span>${esc(it.type || 'Deep-Dive')}</span> <span>${esc(it.date || '')}</span></div>
+          </div>
+          <div class="bf-dl-btns">
+            ${url ? `<a class="bf-dl-a" href="${esc(url)}?download=true" target="_blank" rel="noopener">MP4 ↓</a>` : ''}
+          </div>
+        </div>`;
+    }).join('') : `<div class="card" style="text-align:center;color:#64748B;font-size:13px;line-height:1.5;"><strong>Phase 2 Vault Ready</strong><br/>Market Crash Deep-Dives aur Company Analysis (2–3 min) videos jaise hi publish honge, saare yahan 1-tap MP4 download ke liye dikhenge (YT + App + IG ready).</div>`;
+
+    $('cdTabOverview').innerHTML = `
+      <div class="card" style="margin-bottom:12px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+          <strong style="font-size:14px;">Deep-Dives Archive: ${items.length} videos</strong>
+          <button class="btn btn-soft btn-sm" style="width:auto;" onclick="fetchButterflyManifest();toast('Refreshed Vault');">Refresh</button>
+        </div>
+        <input type="text" placeholder="Search crash or company..." value="${esc(state.bfSearch || '')}" oninput="state.bfSearch=this.value;renderButterflyVault('bf_deepdives_vault');" style="width:100%;padding:9px 12px;border:1px solid #E2E8F0;border-radius:12px;font-size:13px;outline:none;" />
+      </div>
+      ${rowsHtml}
+    `;
+  }
 }
 
 function closeChannelDetail() {
@@ -915,6 +1066,7 @@ function switchTab(tab) {
   $('viewStudio').classList.toggle('hidden', tab !== 'studio');
   $('navChannels').classList.toggle('active', tab === 'channels');
   $('navStudio').classList.toggle('active', tab === 'studio');
+  if (tab === 'channels' && !$('channelGrid').children.length) renderChannels();
   if (tab === 'studio') pollActiveRuns();
 }
 
@@ -1168,13 +1320,13 @@ function submitPlanSeason(channelId) {
 }
 
 /* ---------------- ENCRYPTED GITHUB SECRETS SYNC ---------------- */
-async function syncGitHubSecret(name, value, pubKey) {
+async function syncGitHubSecret(name, value, pubKey, targetRepo = getRepo()) {
   if (!value || !window.nacl || !window.sealedBox) return false;
   const keyBytes = Uint8Array.from(atob(pubKey.key), (c) => c.charCodeAt(0));
   const valBytes = new TextEncoder().encode(value);
   const enc = window.sealedBox.seal(valBytes, keyBytes);
   const b64 = btoa(String.fromCharCode(...enc));
-  const r = await fetch(`https://api.github.com/repos/${getRepo()}/actions/secrets/${name}`, {
+  const r = await fetch(`https://api.github.com/repos/${targetRepo}/actions/secrets/${name}`, {
     method: 'PUT',
     headers: ghHeaders({ 'Content-Type': 'application/json' }),
     body: JSON.stringify({ encrypted_value: b64, key_id: pubKey.key_id })
@@ -1233,9 +1385,27 @@ async function saveSettings(syncToGh) {
         pairs.push(['CF_API_TOKEN', cfRows[0].token]);
       }
       for (const [k, v] of pairs) {
-        if (v && await syncGitHubSecret(k, v, pubKey)) count++;
+        if (v && await syncGitHubSecret(k, v, pubKey, getRepo())) count++;
       }
-      toast(`Synced ${count} encrypted secrets to GitHub!`);
+      // Also mirror Gemini/HF/Telegram pool secrets to aira-cinema-engine so Butterfly never hits 1-key 429!
+      let cinemaCount = 0;
+      try {
+        const cPkRes = await fetch(`https://api.github.com/repos/${CINEMA_REPO}/actions/secrets/public-key`, { headers: ghHeaders() });
+        if (cPkRes.ok) {
+          const cPubKey = await cPkRes.json();
+          const cPairs = [
+            ['GEMINI_API_KEYS', gemRows.map((x) => x.key).join('\n')],
+            ['GEMINI_API_KEY', gemRows[0]?.key || ''],
+            ['HF_TOKEN', hfRows[0]?.key || ''],
+            ['TELEGRAM_BOT_TOKEN', ls('rs_tg_tok')],
+            ['TELEGRAM_CHAT_ID', ls('rs_tg_chat')]
+          ];
+          for (const [k, v] of cPairs) {
+            if (v && await syncGitHubSecret(k, v, cPubKey, CINEMA_REPO)) cinemaCount++;
+          }
+        }
+      } catch (_) {}
+      toast(`Synced ${count} Studio + ${cinemaCount} Butterfly secrets!`);
     } catch (_) {
       toast('Saved locally (GitHub sync failed)');
     }
@@ -1271,8 +1441,9 @@ if ('serviceWorker' in navigator) {
 }
 
 updateClock();
+renderChannels();
 setInterval(updateClock, 30000);
-setInterval(pollActiveRuns, 20000);
+fetchButterflyManifest();
 refreshAll();
 </script>
 </body>

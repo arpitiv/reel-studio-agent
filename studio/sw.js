@@ -1,4 +1,4 @@
-const CACHE_NAME = 'aira-studio-os-v24-3';
+const CACHE_NAME = 'aira-studio-os-v24-4';
 const CORE_ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (event) => {
