@@ -5067,6 +5067,68 @@
         "likes": null,
         "comments": null
       }
+    },
+    {
+      "timestamp": "2026-12-25T22:57:22.764077+00:00",
+      "brand_id": "brand_1_suspense",
+      "blueprint_id": "original",
+      "song_mode": false,
+      "story_ad_mode": false,
+      "song_id": "",
+      "title": "9:15 AM Email Ka Kadwa Sach",
+      "hook": "Subah nau pandrah pe kaanpte haath se maine woh interview email delete kar diya!",
+      "caption": "Girna haar nahi hota, khud pe shak karke mauke se bhaag jaana asli haar hai. Kya aapke saath bhi kabhi aisa hua hai? #ZindagiKaKadwaSach #SelfDoubt #HindiStory #AsliSachStories",
+      "tags": [
+        "zindagi ka kadwa sach",
+        "self doubt story hindi",
+        "hindi motivational micro story",
+        "missed opportunity hindi",
+        "asli sach stories"
+      ],
+      "topic": "People don't lose when they fail or fall; they lose when self-doubt makes them reject their own hard-earned opportunity.",
+      "summary": "Aarav deletes an interview email at 9:15 AM without opening it because two years of rejections convinced him he failed again. By evening, he discovers it was actually his final job offer letter whose deadline expired just an hour ago.",
+      "template": "psychology_mental_model",
+      "recovery_mode": false,
+      "duration": 58.89,
+      "beats_count": 12,
+      "quality_score": 8,
+      "visual_score": 9.9,
+      "visual_fixes": 0,
+      "aira_verdict": "Cold-opening on a trembling 9:15 AM email deletion hooks viewers immediately, while the Trash-folder offer letter twist makes the self-doubt truth hit hard without feeling preachy.",
+      "image_providers": [
+        "panchatantra_stock_v22"
+      ],
+      "tts_engine": "gemini_1call",
+      "publish": {
+        "vault": {
+          "status": "ok",
+          "asset_id": 943190299,
+          "blob_sha": "5c72b51de667a23a5d666bfe6441c5c234326a1f",
+          "filename": "brand_1_suspense_20261225_2253_9_15_AM_Email_Ka_Kadwa_Sach.mp4",
+          "asset_api_url": "https://api.github.com/repos/arpitiv/reel-studio-agent/releases/assets/943190299",
+          "download_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/reels-vault/brand_1_suspense_20261225_2253_9_15_AM_Email_Ka_Kadwa_Sach.mp4",
+          "size_bytes": 16396459
+        },
+        "drive": {
+          "status": "skipped",
+          "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy."
+        },
+        "instagram": {
+          "status": "ok",
+          "provider": "make_webhook",
+          "ig_user_id": "17841435994968607",
+          "response": "Accepted"
+        },
+        "youtube": {
+          "status": "ok",
+          "video_id": "DsNpzzDuWG4"
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
     }
   ]
 }
