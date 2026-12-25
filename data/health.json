@@ -1,5 +1,5 @@
 {
-  "last_check": "2026-12-25T08:54:56.358477+00:00",
+  "last_check": "2026-12-25T15:05:47.444732+00:00",
   "overall_status": "HEALTHY",
   "auto_retried_date": "2026-12-15",
   "auto_retried_brands": [],
@@ -7,42 +7,42 @@
   "brand_status": {
     "brand_1_suspense": {
       "status": "HEALTHY",
-      "last_run_hours_ago": 8.7,
+      "last_run_hours_ago": 14.9,
       "last_title": "Crorepati Ki Gayab Neend Ka Sach",
       "recovery_mode": false,
       "publish_errors": []
     },
     "brand_2_whatif": {
       "status": "HEALTHY",
-      "last_run_hours_ago": 8.3,
+      "last_run_hours_ago": 14.5,
       "last_title": "Dushman Ko Dost Banane Ki Magic Trick",
       "recovery_mode": false,
       "publish_errors": []
     },
     "brand_3_thriller": {
       "status": "HEALTHY",
-      "last_run_hours_ago": 7.2,
+      "last_run_hours_ago": 13.4,
       "last_title": "Middle Class Family: Beti Mehmaan?",
       "recovery_mode": false,
       "publish_errors": []
     },
     "brand_4_paisa": {
       "status": "HEALTHY",
-      "last_run_hours_ago": 7.0,
+      "last_run_hours_ago": 13.1,
       "last_title": "Middle Class Money Trap Asli Sach",
       "recovery_mode": false,
       "publish_errors": []
     },
     "brand_5_cinedecode": {
       "status": "HEALTHY",
-      "last_run_hours_ago": 6.5,
+      "last_run_hours_ago": 12.7,
       "last_title": "Topper Kyun Haara Backbencher Se?",
       "recovery_mode": false,
       "publish_errors": []
     },
     "brand_6_world_en": {
       "status": "HEALTHY",
-      "last_run_hours_ago": 6.1,
+      "last_run_hours_ago": 12.3,
       "last_title": "Why You Stay In Toxic Habits",
       "recovery_mode": false,
       "publish_errors": []
