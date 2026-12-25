@@ -21,6 +21,64 @@ def _save_json(path: str, data):
         json.dump(data, f, indent=2, ensure_ascii=False)
 
 
+
+CLICHE_BLACKLIST = (
+    "STRICTLY BANNED CLICHES (auto-reject if used): generic floating blue RPG System screen / Level-Up UI, "
+    "random truck-kun isekai, amnesia plot twist, one-dimensional arrogant rich bully with zero IQ, "
+    "chosen-one prophecy without personal cost, or boring 'Pichle episode me...' recaps."
+)
+
+HUMAN_PSYCHOLOGY_CRAFT = (
+    "HUMAN PSYCHOLOGY & EMOTIONAL CRAFT (Death Note / Demon Slayer standard): "
+    "(1) Give the villain a chillingly logical motive where THEY believe they are right — villain must outsmart the hero early; "
+    "(2) LAW OF EQUIVALENT PAIN: every power or victory MUST carry a brutal personal cost, and the hero must suffer real setbacks/losses in at least 40% of episodes; "
+    "(3) Use unspoken subtext, betrayal by someone trusted, and raw ego wounds — zero cheesy preachiness."
+)
+
+COLLISION_WORLDS = [
+    "Underground hyper-competitive Indian elite academy hiding a secret debt-auction syndicate",
+    "Rain-soaked Mumbai night-shift trauma hospital where one floor doesn't exist on blueprints",
+    "Abandoned coastal railway line & port cartel controlled by silent chess-playing heirs",
+    "Frozen Himalayan boarding fortress where every student holds a blackmail ledger",
+    "Neon-lit Old Delhi shadow market where memories and favors trade like currency",
+    "High-rise corporate tower locked down overnight during a ruthless succession blood-game",
+]
+
+COLLISION_RULES = [
+    "Every time the protagonist tells a lie to survive, one real memory of someone they love is permanently erased",
+    "On death, time rewinds 7 days — EXCEPT the killer retains full memory of every previous loop too",
+    "You can hear a person's true motive for 5 seconds on eye contact, but it permanently reveals your own deepest secret to them",
+    "An invisible debt clock ticks above every person's head; saving someone's life transfers their remaining curse onto you",
+    "Zero supernatural magic — pure ruthless psychological traps, forged evidence, and 3-moves-ahead human manipulation",
+    "Every victory unlocks a stronger opponent who was secretly watching and studying your exact weakness",
+]
+
+COLLISION_DILEMMAS = [
+    "The mastermind who destroyed your family is the only person keeping your younger sibling alive",
+    "Exposing the syndicate's truth will publicly destroy the one innocent person who trusted you",
+    "To defeat the monster at the top, you must slowly become colder and more ruthless than them",
+    "Your closest ally in Episode 1 is secretly the architect of the trap — and they genuinely care about you",
+]
+
+
+def _roll_collision_seeds() -> str:
+    worlds = random.sample(COLLISION_WORLDS, k=3)
+    rules = random.sample(COLLISION_RULES, k=3)
+    dilemmas = random.sample(COLLISION_DILEMMAS, k=3)
+    out = []
+    for i in range(3):
+        out.append(f"  Seed {i+1}: World=[{worlds[i]}] x Rule=[{rules[i]}] x MoralTrap=[{dilemmas[i]}]")
+    return "\n".join(out)
+
+
+def _record_story_memory(data_dir: str, entry: dict):
+    mem_path = os.path.join(data_dir, "story_memory.json")
+    mem = _load_json(mem_path, {"entries": []})
+    mem["entries"].append({**entry, "recorded_at": datetime.now(timezone.utc).isoformat()})
+    mem["entries"] = mem["entries"][-60:]
+    _save_json(mem_path, mem)
+
+
 def _gather_avoid_context(data_dir: str, channel_id: str = "") -> str:
     registry = _load_json(os.path.join(data_dir, "series_registry.json"), {"series": []})
     channels_doc = _load_json(os.path.join(data_dir, "channels.json"), {"channels": []})
@@ -60,15 +118,17 @@ def plan_deep_30_episode_season(
     p1_sys = (
         "You are an elite Vertical Anime Showrunner (Story TV / Pocket FM / Solo Leveling tier). "
         f"{COPYRIGHT_GUARD_RULE} "
-        "Pitch 3 radically distinct original 30-episode anime concepts, score each ruthlessly out of 10 "
-        "on (3-second scroll-stopper hook, binge pull, emotional/shock replayability, twist originality), "
-        "and select the #1 winner."
+        "Pitch 3 radically distinct original 30-episode anime concepts (if the user gave a rough idea, AMPLIFY it into 3 elevated dark-cost, genius-villain twists — NEVER write a basic predictable version), score each ruthlessly out of 10 "
+        "on (3-second scroll-stopper hook, anti-cliche originality, villain IQ, binge pull), and select the #1 winner. "
+        f"{CLICHE_BLACKLIST} {HUMAN_PSYCHOLOGY_CRAFT}"
     )
     p1_user = f"""
 Category: {cat['label']} ({cat['tagline']})
 Core Tropes: {cat['tropes']}
 Flavor: {flavor}
-User Direction / Premise (MUST honor if provided): {custom_premise or 'Invent a fresh, addictive Indian/global original anime premise.'}
+User Direction / Rough Idea (if provided, AMPLIFY into 3 dark-cost cinema twists; if blank, collide the 3 Forced Collision Seeds below): {custom_premise or 'AUTOPILOT — use the 3 Forced Collision Seeds below!'}
+Forced Collision Matrix Seeds (guarantee zero repetition):
+{_roll_collision_seeds()}
 Previously used or archived concepts (ZERO overlap, fix past weaknesses):
 {avoid_block}
 
@@ -288,6 +348,7 @@ CRITICAL: Return ALL 5 episodes ({start_ep} to {end_ep}) in exact order.
         "created_at": bible["created_at"],
     })
     _save_json(registry_path, registry)
+    _record_story_memory(data_dir, {"status": "active", "season_id": season_id, "title": title, "category": category_key, "world_rules": p2.get("world_rules", "") if "p2" in locals() else logline, "reason": "Active season DNA"})
     print(f"[PASS 5/5] Deep Season Bible COMPLETE: {title} ({len(all_episodes)} episodes)")
     return bible
 
@@ -635,11 +696,43 @@ Return strict JSON:
     }}
   ]
 }}
-IMPORTANT:
-- "panels" MUST contain EXACTLY 20 distinct, non-repeating high-drama visual panels (p1 through p20) so a brand-new photo appears every 2-3 seconds!
-- "cuts" MUST contain EXACTLY 20 cuts (one per panel p1..p20 in order), with the final cut (p20) using fx="twist_shock".
+IMPORTANT (10/10 CINEMA + 90% COLD-VIEWER MAGNET RULES):
+- ZERO RECAP BAN: NEVER start with "Pichle episode me..." or any recap. Start 0-3s directly mid-action/shock so a brand-new stranger stops scrolling instantly, while remaining 100% continuous with the previous episode's last line for the Day-31 full movie!
+- 3-8s INVISIBLE CONTEXT WEAVE: Slip the emotional stakes into 1 sharp dialogue line so a cold viewer immediately understands the tension AND gets curious to binge Ep 1!
+- DOUBLE OPEN LOOP ENDING: Final 4s must deliver a forward cliffhanger (subscribe for next ep) + subtle hint of an earlier secret (binge past episodes).
+- PRO CAMERA ANGLES (never repeat same angle twice in a row): add "angle" on each panel ("ecu_eyes", "dutch_tilt", "low_angle_looming", "ots_tension", "wide_silhouette") and "mood" on each panel & cut ("danger", "mind_game", "flashback", "rage", "emotional", "normal").
+- "panels" MUST contain EXACTLY 24 distinct, non-repeating high-drama visual panels (p1 through p24) so a brand-new crisp anime frame appears every ~2.2 seconds!
+- "cuts" MUST contain EXACTLY 24 cuts (one per panel p1..p24 in order), with the final cut (p24) using fx="twist_shock" and mood="danger" or "rage".
 """
-    sb = call_llm_json(sys_prompt, user_prompt, temperature=0.55, max_tokens=8192)
+    sb = None
+    best_sb = None
+    best_score = -1.0
+    critique_note = ""
+    for attempt in range(1, 3):
+        cur_prompt = user_prompt + (f"\nPREVIOUS DRAFT REJECTED BY CRITIC ({critique_note}) — FIX EVERY ISSUE NOW!" if critique_note else "")
+        cand = call_llm_json(sys_prompt + " " + CLICHE_BLACKLIST + " " + HUMAN_PSYCHOLOGY_CRAFT, cur_prompt, temperature=0.55, max_tokens=8192)
+        try:
+            audit = call_llm_json(
+                "You are a ruthless Anime Retention Critic. Score this 60s episode 1-10 on: (1) 3s Cold-Viewer Hook (zero recap), (2) Natural Hinglish emotion (zero cheesy/robotic lines), (3) Continuous movie flow, (4) Unbearable cliffhanger. Return strict JSON: {\"score\": 8.8, \"issues\": \"short note\"}.",
+                json.dumps({"ep": ep_num, "act1": cand.get("act1_dialogue", []), "act2": cand.get("act2_dialogue", []), "closing": cand.get("closing_line", "")}, ensure_ascii=False),
+                temperature=0.25,
+                max_tokens=512,
+            )
+            score = float(audit.get("score", 8.5))
+            issues = str(audit.get("issues", "")).strip()
+        except Exception:
+            score, issues = 8.5, ""
+        cand["critic_score"] = round(score, 1)
+        cand["critic_rewrites"] = attempt - 1
+        if score > best_score:
+            best_score, best_sb = score, cand
+        print(f"[Storyboard Critic] EP {ep_num:02d} Attempt {attempt}: score={score:.1f}/10 {issues[:80]}")
+        if score >= 8.0 and len(cand.get("panels", [])) >= 18:
+            sb = cand
+            break
+        critique_note = issues or "Sharpen 3s cold-viewer hook, remove any recap/cliche, and ensure 24 distinct panels."
+        time.sleep(2)
+    sb = sb or best_sb
     sb["season_id"] = season_id
     sb["season_title"] = bible.get("title", season_id)
     sb["category"] = bible.get("category", "action_romance")

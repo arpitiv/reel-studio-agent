@@ -107,7 +107,7 @@ def _ensure_channel_season(brand: dict, custom_topic: str = "") -> tuple[dict, s
 def produce_anime_episode_for_brand(brand: dict, work_dir: Path, out_mp4: Path, custom_topic: str = "") -> tuple[dict, dict]:
     """Render a 20-photo 60s 9:16 Anime episode + 16:9 movie cut and return (plan, render_meta)."""
     ch, season_id, ep_num = _ensure_channel_season(brand, custom_topic=custom_topic)
-    print(f"[ANIME ENGINE v24.0] Rendering {brand['id']} -> {season_id} EP {ep_num:02d} (20 unique photos)")
+    print(f"[ANIME ENGINE v24.0] Rendering {brand['id']} -> {season_id} EP {ep_num:02d} (24 unique cinema panels)")
 
     sb = write_episode_storyboard(season_id, ep_num, str(DATA_DIR))
     cat_key = sb.get("category") or ch.get("category") or "action_romance"
@@ -118,7 +118,7 @@ def produce_anime_episode_for_brand(brand: dict, work_dir: Path, out_mp4: Path, 
     char_b_seed = int(sb.get("char_b", {}).get("seed", 848484))
     panel_paths = {}
     providers_used = set()
-    for idx, panel in enumerate(sb.get("panels", [])[:20], start=1):
+    for idx, panel in enumerate(sb.get("panels", [])[:28], start=1):
         pid = panel.get("id") or f"p{idx}"
         focus = (panel.get("focus_char") or "A").upper()
         base_seed = char_b_seed if focus == "B" else char_a_seed

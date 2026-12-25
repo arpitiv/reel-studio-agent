@@ -6,7 +6,7 @@ import argparse
 from datetime import datetime, timezone
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from anime_engine.showrunner import archive_channel_season, pivot_remaining_episodes
+from anime_engine.showrunner import archive_channel_season, pivot_remaining_episodes, plan_deep_30_episode_season
 from anime_engine.key_pool import send_telegram_message
 
 
@@ -16,7 +16,7 @@ def main():
     ap.add_argument(
         "--action",
         required=True,
-        choices=["archive", "pivot", "approve_and_activate", "pause", "resume", "update_schedule"],
+        choices=["archive", "kill_and_reboot", "pivot", "approve_and_activate", "pause", "resume", "update_schedule"],
     )
     ap.add_argument("--reason", default="")
     ap.add_argument("--from-ep", type=int, default=1)
@@ -31,6 +31,38 @@ def main():
     ch = next((c for c in doc.get("channels", []) if c.get("id") == args.channel_id), None)
     if not ch:
         raise ValueError(f"Channel not found: {args.channel_id}")
+
+
+    if args.action == "kill_and_reboot":
+        old_title = ch.get("active_series_title") or ch.get("active_series_id") or "Current Season"
+        reason = args.reason or "Low retention — killed mid-season for fresh deep-research reboot."
+        archive_channel_season(args.channel_id, reason, data_dir)
+        new_sid = f"{args.channel_id}_s{datetime.now(timezone.utc).strftime('%Y%m%d_%H%M')}"
+        bible = plan_deep_30_episode_season(
+            season_id=new_sid,
+            category_key=ch.get("category", "mind_game"),
+            flavor_key=ch.get("flavor", "dark_gritty"),
+            custom_premise="",
+            data_dir=data_dir,
+            channel_id=args.channel_id,
+        )
+        doc2 = json.load(open(ch_path, encoding="utf-8"))
+        for c2 in doc2.get("channels", []):
+            if c2.get("id") == args.channel_id:
+                c2["active_series_id"] = new_sid
+                c2["active_series_title"] = bible.get("title", new_sid)
+                c2["status"] = "active"
+                c2["autopilot_enabled"] = True
+        with open(ch_path, "w", encoding="utf-8") as f:
+            json.dump(doc2, f, indent=2, ensure_ascii=False)
+        send_telegram_message(
+            f"🔥 SEASON KILLED & DEEP-REBOOTED\n"
+            f"📺 {ch.get('name')}\n"
+            f"🛑 Archived: {old_title}\n"
+            f"✨ New Season: {bible.get('title', new_sid)} (30 Eps Ready)"
+        )
+        print(f"[Control] Kill & Reboot complete -> {new_sid}")
+        return
 
     if args.action == "archive":
         old_title = ch.get("active_series_title") or ch.get("active_series_id") or "Current Season"

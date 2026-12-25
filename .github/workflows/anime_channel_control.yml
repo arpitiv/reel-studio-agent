@@ -20,7 +20,7 @@ permissions:
 jobs:
   channel-control:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -44,7 +44,7 @@ jobs:
         run: |
           git config user.name "AIRA Studio Bot"
           git config user.email "bot@reelstudio.local"
-          git add data/channels.json data/series_registry.json data/catalog.json 2>/dev/null || true
+          git add data/channels.json data/series_registry.json data/catalog.json data/story_memory.json data/seasons/ 2>/dev/null || true
           git diff --cached --quiet || git commit -m "chore(anime): ${{ github.event.inputs.action }} on ${{ github.event.inputs.channel_id }} [skip ci]"
           git pull --rebase --autostash origin main || true
           git push

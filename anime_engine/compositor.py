@@ -37,6 +37,40 @@ def cinema_grade(img: Image.Image) -> Image.Image:
     return img
 
 
+
+def cinema_grade_mood(img: Image.Image, mood: str = "normal") -> Image.Image:
+    """Story-driven dynamic lighting & color grading per scene emotion."""
+    base = cinema_grade(img)
+    m = (mood or "normal").lower().strip()
+    if m == "normal":
+        return base
+    arr = np.array(base, dtype=np.float32)
+    h, w, _ = arr.shape
+    yy, xx = np.ogrid[:h, :w]
+    dist = np.sqrt(((xx - w / 2.0) / (w * 0.55)) ** 2 + ((yy - h / 2.0) / (h * 0.55)) ** 2)
+    vig = np.clip((dist - 0.55) * 0.85, 0.0, 0.65)
+    if m in ("danger", "betrayal"):
+        arr[:, :, 0] = np.clip(arr[:, :, 0] * (1.06 + 0.16 * vig), 0, 255)
+        arr[:, :, 1] = np.clip(arr[:, :, 1] * (0.90 - 0.35 * vig), 0, 255)
+        arr[:, :, 2] = np.clip(arr[:, :, 2] * (0.94 - 0.28 * vig), 0, 255)
+    elif m == "mind_game":
+        arr[:, :, 0] = np.clip(arr[:, :, 0] * 0.88 * (1.0 - 0.30 * vig), 0, 255)
+        arr[:, :, 1] = np.clip(arr[:, :, 1] * 1.02 * (1.0 - 0.22 * vig), 0, 255)
+        arr[:, :, 2] = np.clip(arr[:, :, 2] * 1.10 * (1.0 - 0.18 * vig), 0, 255)
+    elif m == "flashback":
+        gray = arr[:, :, 0] * 0.299 + arr[:, :, 1] * 0.587 + arr[:, :, 2] * 0.114
+        arr[:, :, 0] = np.clip(gray * 0.55 + arr[:, :, 0] * 0.52 + 12, 0, 255)
+        arr[:, :, 1] = np.clip(gray * 0.50 + arr[:, :, 1] * 0.48 + 4, 0, 255)
+        arr[:, :, 2] = np.clip(gray * 0.42 + arr[:, :, 2] * 0.38 - 8, 0, 255)
+    elif m == "rage":
+        arr = np.clip((arr - 128.0) * 1.22 + 128.0, 0, 255)
+        arr[:, :, 0] = np.clip(arr[:, :, 0] * 1.12, 0, 255)
+    elif m == "emotional":
+        arr[:, :, 0] = np.clip(arr[:, :, 0] * 1.04, 0, 255)
+        arr[:, :, 2] = np.clip(arr[:, :, 2] * 1.05, 0, 255)
+    return Image.fromarray(arr.astype(np.uint8), mode="RGB")
+
+
 def dual_crop_9x16(img: Image.Image, t_norm: float, mode: str = "zoom_in") -> Image.Image:
     W, H = img.size
     scale = max(0.64, min(1.0, 1.0 - 0.10 * t_norm))
@@ -305,7 +339,14 @@ def render_episode_dual(storyboard: dict, panel_paths: dict, act1_wav: str, act2
     ep_num = int(storyboard.get("ep", 1))
     cta = storyboard.get("comment_cta", f"Comment 'EP {ep_num+1}' for the next twist!")
 
-    imgs = {k: cinema_grade(Image.open(p).convert("RGB")) for k, p in panel_paths.items()}
+    mood_by_panel = {}
+    for _c in storyboard.get("cuts", []):
+        if _c.get("panel") and _c.get("mood"):
+            mood_by_panel[_c["panel"]] = _c["mood"]
+    for _p in storyboard.get("panels", []):
+        if _p.get("id") and _p.get("mood") and _p["id"] not in mood_by_panel:
+            mood_by_panel[_p["id"]] = _p["mood"]
+    imgs = {k: cinema_grade_mood(Image.open(p).convert("RGB"), mood_by_panel.get(k, "normal")) for k, p in panel_paths.items()}
     first_key = next(iter(imgs.keys()))
     cuts = storyboard.get("cuts", [])
     if not cuts:
@@ -329,7 +370,7 @@ def render_episode_dual(storyboard: dict, panel_paths: dict, act1_wav: str, act2
             "-s", f"{W}x{H}", "-r", str(fps), "-i", "-",
             "-i", mix_wav,
             "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-pix_fmt", "yuv420p",
-            "-af", "highpass=f=80,equalizer=f=220:t=q:w=1.2:g=1.8,acompressor=threshold=-18dB:ratio=2.8:attack=12:release=140,loudnorm=I=-14:TP=-1.5:LRA=9",
+            "-af", "highpass=f=32,equalizer=f=55:t=q:w=1.4:g=3.2,equalizer=f=220:t=q:w=1.2:g=1.4,acompressor=threshold=-18dB:ratio=2.8:attack=12:release=140,loudnorm=I=-14:TP=-1.5:LRA=9",
             "-c:a", "aac", "-b:a", "192k", "-shortest", out_mp4,
         ]
         proc = subprocess.Popen(cmd, stdin=subprocess.PIPE, stderr=subprocess.DEVNULL)
