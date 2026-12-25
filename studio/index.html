@@ -302,7 +302,7 @@ a { color: var(--accent); text-decoration: none; }
     </div>
     <div>
       <div class="brand-title" id="headerTitle">AIRA Studio</div>
-      <div class="brand-sub" id="headerSub">v24.7 · Showrunner v2</div>
+      <div class="brand-sub" id="headerSub">v24.8 · Showrunner v2</div>
     </div>
   </div>
   <div class="top-actions">
@@ -434,7 +434,8 @@ a { color: var(--accent); text-decoration: none; }
 
 <script>
 const CINEMA_REPO = 'arpitiv/aira-cinema-engine';
-const BF_MANIFEST_URL = 'https://huggingface.co/datasets/airastudieo/butterfly-academy-cdn/resolve/main/butterfly_videos.json';
+const BF_MANIFEST_URL = 'https://huggingface.co/datasets/airastudieo/butterfly-academy-cdn/raw/main/butterfly_videos.json';
+const BF_MANIFEST_FALLBACK_URL = 'https://huggingface.co/datasets/airastudieo/butterfly-academy-cdn/resolve/main/butterfly_videos.json';
 const DEFAULT_BRANDS = [
   { id: 'brand_1_suspense', slot: 1, name: 'Asli Sach Stories', legacy: 'Kahaani & Books', engine: 'normal', sub: 'Hindi Stories · YT + IG', slot_ist: '03:45 IST', platforms: ['YT', 'IG'] },
   { id: 'brand_2_whatif', slot: 2, name: 'Kuro Chaal', legacy: 'Mind-Game Anime', engine: 'anime_series', category: 'mind_game', flavor: 'dark_gritty', sub: 'Mind-Game Thriller · Dark', slot_ist: '04:30 IST', platforms: ['YT'] },
@@ -542,24 +543,38 @@ async function refreshAll() {
 }
 
 async function fetchButterflyManifest() {
-  try {
-    state.bfError = '';
-    const r = await fetch(`${BF_MANIFEST_URL}?t=${Date.now()}`);
-    if (!r.ok) throw new Error(`HTTP ${r.status}`);
-    const d = await r.json();
-    if (d && typeof d === 'object') {
-      state.bfManifest = {
-        lessons: d.lessons && typeof d.lessons === 'object' ? d.lessons : {},
-        shorts: Array.isArray(d.shorts) ? d.shorts : [],
-        deep_dives: Array.isArray(d.deep_dives) ? d.deep_dives : []
-      };
-      if (state.tab === 'channels' && !state.activeChannelId) renderChannels();
-      if (state.activeChannelId === 'bf_academy_vault' || state.activeChannelId === 'bf_deepdives_vault') {
-        renderButterflyVault(state.activeChannelId);
+  state.bfError = '';
+  let d = null;
+  const urls = [`${BF_MANIFEST_URL}?t=${Date.now()}`, `${BF_MANIFEST_FALLBACK_URL}?t=${Date.now()}`];
+  for (const u of urls) {
+    try {
+      const r = await fetch(u);
+      if (r.ok) {
+        d = await r.json();
+        break;
       }
+    } catch (_) {}
+  }
+  if (!d && getPat()) {
+    try {
+      const r = await fetch(`https://api.github.com/repos/${CINEMA_REPO}/contents/data/butterfly_videos.json?t=${Date.now()}`, {
+        headers: { Authorization: `Bearer ${getPat()}`, Accept: 'application/vnd.github.raw+json' }
+      });
+      if (r.ok) d = await r.json();
+    } catch (_) {}
+  }
+  if (d && typeof d === 'object') {
+    state.bfManifest = {
+      lessons: d.lessons && typeof d.lessons === 'object' ? d.lessons : {},
+      shorts: Array.isArray(d.shorts) ? d.shorts : [],
+      deep_dives: Array.isArray(d.deep_dives) ? d.deep_dives : []
+    };
+    if (state.tab === 'channels' && !state.activeChannelId) renderChannels();
+    if (state.activeChannelId === 'bf_academy_vault' || state.activeChannelId === 'bf_deepdives_vault') {
+      renderButterflyVault(state.activeChannelId);
     }
-  } catch (err) {
-    state.bfError = String(err && err.message ? err.message : 'CDN fetch failed');
+  } else {
+    state.bfError = 'CDN sync failed (check network)';
     if (state.activeChannelId === 'bf_academy_vault' || state.activeChannelId === 'bf_deepdives_vault') {
       renderButterflyVault(state.activeChannelId);
     }
@@ -761,16 +776,19 @@ function renderButterflyVault(vaultId) {
       .filter((x) => x && typeof x === 'object');
     const filtered = q ? items.filter((x) => `${x.title || ''} ${x.type || ''} ${x.id || ''}`.toLowerCase().includes(q)) : items;
     const rowsHtml = filtered.length ? filtered.map((it) => {
-      const url = it.video_url || it.video_url_en || '';
+      const enUrl = it.video_url_en || it.video_url || '';
+      const hiUrl = it.video_url_hi || '';
       const ytTag = it.yt_id ? `<span class="badge badge-bfyt">YT Live</span>` : `<span class="badge badge-paused">CDN Only</span>`;
+      const dur = it.duration_en || it.duration ? `${Math.round(it.duration_en || it.duration)}s` : '';
       return `
         <div class="bf-dl-row">
           <div style="min-width:0;flex:1;">
-            <div class="bf-dl-title">${esc(it.title || it.id)}</div>
-            <div class="bf-dl-meta">${ytTag} <span>${esc(it.type || 'Deep-Dive')}</span> <span>${esc(it.date || '')}</span></div>
+            <div class="bf-dl-title">${esc(it.short_title || it.title || it.id)}</div>
+            <div class="bf-dl-meta">${ytTag} <span>${esc(it.type || 'Deep-Dive')}</span> ${dur ? `<span>${esc(dur)}</span>` : ''} <span>${esc(it.date || '')}</span></div>
           </div>
           <div class="bf-dl-btns">
-            ${url ? `<a class="bf-dl-a" href="${esc(url)}?download=true" target="_blank" rel="noopener">MP4 ↓</a>` : ''}
+            ${enUrl ? `<a class="bf-dl-a" href="${esc(enUrl)}?download=true" target="_blank" rel="noopener">EN ↓</a>` : ''}
+            ${hiUrl ? `<a class="bf-dl-a hi" href="${esc(hiUrl)}?download=true" target="_blank" rel="noopener">HI ↓</a>` : ''}
           </div>
         </div>`;
     }).join('') : `<div class="card" style="text-align:center;color:#64748B;font-size:13px;line-height:1.5;"><strong>Phase 2 Vault Ready</strong><br/>Market Crash Deep-Dives aur Company Analysis (2–3 min) videos jaise hi publish honge, saare yahan 1-tap MP4 download ke liye dikhenge (YT + App + IG ready).</div>`;
@@ -778,8 +796,11 @@ function renderButterflyVault(vaultId) {
     $('cdTabOverview').innerHTML = `
       <div class="card" style="margin-bottom:12px;">
         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
-          <strong style="font-size:14px;">Deep-Dives Archive: ${items.length} videos</strong>
-          <button class="btn btn-soft btn-sm" style="width:auto;" onclick="fetchButterflyManifest();toast('Refreshed Vault');">Refresh</button>
+          <strong style="font-size:14px;">Deep-Dives: ${items.length} / 35</strong>
+          <div style="display:flex;gap:6px;">
+            <button class="btn btn-primary btn-sm" style="width:auto;padding:6px 10px;" onclick="triggerWorkflow(CINEMA_REPO,'butterfly_deep_dives.yml',{batch_size:'1'},'Butterfly Deep-Dive')">Run Now</button>
+            <button class="btn btn-soft btn-sm" style="width:auto;" onclick="fetchButterflyManifest();toast('Refreshed Vault');">Refresh</button>
+          </div>
         </div>
         <input type="text" placeholder="Search crash or company..." value="${esc(state.bfSearch || '')}" oninput="state.bfSearch=this.value;renderButterflyVault('bf_deepdives_vault');" style="width:100%;padding:9px 12px;border:1px solid #E2E8F0;border-radius:12px;font-size:13px;outline:none;" />
       </div>
