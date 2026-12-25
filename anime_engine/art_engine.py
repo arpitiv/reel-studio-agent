@@ -50,7 +50,7 @@ def _try_paid_gemini_image(prompt: str) -> bytes | None:
 
 
 def _try_cloudflare_flux(prompt: str, seed: int) -> bytes | None:
-    """Primary ₹0 High-Quality Engine: Rotates across all configured Cloudflare Workers AI accounts (FLUX.1-schnell, max steps=6)."""
+    """Primary ₹0 High-Quality Engine: Rotates across all configured Cloudflare Workers AI accounts (FLUX.1-schnell, max steps=8)."""
     global _CF_IDX
     if not _CF_ACCOUNTS:
         return None
@@ -64,7 +64,7 @@ def _try_cloudflare_flux(prompt: str, seed: int) -> bytes | None:
             r = requests.post(
                 url,
                 headers=headers,
-                json={"prompt": prompt, "steps": 6, "seed": seed},
+                json={"prompt": prompt, "steps": 8, "seed": seed},
                 timeout=90,
             )
             if r.status_code == 200:
@@ -127,25 +127,45 @@ def _stylized_fallback(out_path: str, accent_rgb: list[int]):
 
 
 def generate_square_panel(prompt: str, out_path: str, seed: int = 424242, accent_rgb: list[int] | None = None) -> str:
-    """Generates a 1024x1024 Option A Square Master panel: Paid -> Cloudflare Multi-Account FLUX (steps=6) -> HF -> Pollinations."""
+    """Generates a 1024x1024 Option A Square Master panel: Paid -> Cloudflare Multi-Account FLUX (steps=8) -> HF -> Pollinations."""
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
     accent = accent_rgb or [235, 45, 75]
 
-    raw = (
-        _try_paid_gemini_image(prompt)
-        or _try_cloudflare_flux(prompt, seed)
-        or _try_hf_flux(prompt, seed)
-        or _try_pollinations_flux(prompt, seed)
-    )
-    if raw:
+    def _decode_and_validate(raw_bytes: bytes | None):
+        if not raw_bytes:
+            return None
         try:
-            img = Image.open(io.BytesIO(raw)).convert("RGB")
-            if img.size != (1024, 1024):
-                img = img.resize((1024, 1024), Image.Resampling.LANCZOS)
-            img.save(out_path, format="PNG")
-            return out_path
+            im = Image.open(io.BytesIO(raw_bytes)).convert("RGB")
+            gray = im.convert("L")
+            extrema = gray.getextrema()
+            if extrema and (extrema[1] - extrema[0]) < 16:
+                print("[Art] Rejected flat/corrupt panel, retrying with fresh seed...")
+                return None
+            hist = gray.histogram()
+            total_px = sum(hist) or 1
+            mean_luma = sum(i * c for i, c in enumerate(hist)) / total_px
+            if mean_luma < 10.0 or mean_luma > 248.0:
+                print(f"[Art] Rejected extreme exposure panel (luma={mean_luma:.1f}), retrying...")
+                return None
+            if im.size != (1024, 1024):
+                im = im.resize((1024, 1024), Image.Resampling.LANCZOS)
+            return im
         except Exception as exc:
             print(f"[Art] Decode err: {exc}")
+            return None
+
+    for retry_idx in range(2):
+        cur_seed = seed + (retry_idx * 77)
+        raw = (
+            _try_paid_gemini_image(prompt)
+            or _try_cloudflare_flux(prompt, cur_seed)
+            or _try_hf_flux(prompt, cur_seed)
+            or _try_pollinations_flux(prompt, cur_seed)
+        )
+        img = _decode_and_validate(raw)
+        if img is not None:
+            img.save(out_path, format="PNG")
+            return out_path
 
     print(f"[Art] Using stylized fallback for {os.path.basename(out_path)}")
     _stylized_fallback(out_path, accent)

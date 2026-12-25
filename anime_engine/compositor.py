@@ -278,6 +278,13 @@ def build_soundtrack(act1_wav: str, act2_wav: str, bgm_mode: str, out_wav: str):
         phase = 2 * np.pi * np.cumsum(freq) / sr
         bgm[bd:bd + bd_len] += 0.56 * np.sin(phase) * np.exp(-tt * 1.2)
 
+    # Smooth envelope-following sidechain ducking: dip BGM by ~65% when narrator speaks, swell on pauses
+    win = max(1, int(0.08 * sr))
+    v_abs = np.abs(mix)
+    kernel = np.ones(win, dtype=np.float32) / float(win)
+    v_env = np.convolve(v_abs, kernel, mode="same")
+    duck = np.clip(1.0 - np.minimum(1.0, v_env / 0.06) * 0.65, 0.35, 1.0)
+    bgm = bgm * duck
     out = np.clip(mix + bgm, -0.96, 0.96)
     with wave.open(out_wav, "wb") as wf:
         wf.setnchannels(1)
@@ -307,7 +314,7 @@ def render_episode_dual(storyboard: dict, panel_paths: dict, act1_wav: str, act2
     mix_wav = os.path.join(work_dir, f"ep_{ep_num:02d}_mix.wav")
     mix_wav, twist_t, total_dur = build_soundtrack(act1_wav, act2_wav, cat["bgm_mode"], mix_wav)
 
-    fps = 24
+    fps = 30
     n_vo = int(twist_t * fps)
     n_end = int(3.2 * fps)
     fpc = n_vo / float(len(cuts))
@@ -321,7 +328,8 @@ def render_episode_dual(storyboard: dict, panel_paths: dict, act1_wav: str, act2
             "-f", "rawvideo", "-vcodec", "rawvideo", "-pix_fmt", "rgb24",
             "-s", f"{W}x{H}", "-r", str(fps), "-i", "-",
             "-i", mix_wav,
-            "-c:v", "libx264", "-preset", "fast", "-crf", "21", "-pix_fmt", "yuv420p",
+            "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-pix_fmt", "yuv420p",
+            "-af", "highpass=f=80,equalizer=f=220:t=q:w=1.2:g=1.8,acompressor=threshold=-18dB:ratio=2.8:attack=12:release=140,loudnorm=I=-14:TP=-1.5:LRA=9",
             "-c:a", "aac", "-b:a", "192k", "-shortest", out_mp4,
         ]
         proc = subprocess.Popen(cmd, stdin=subprocess.PIPE, stderr=subprocess.DEVNULL)

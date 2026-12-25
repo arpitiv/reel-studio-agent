@@ -512,7 +512,7 @@ def render_programmatic_motion_video(
         [
             "ffmpeg", "-y", "-i", str(voice_full), "-i", str(bgm_bed),
             "-filter_complex",
-            "[0:a]loudnorm=I=-15:TP=-1.5:LRA=8[v];[1:a]volume=0.88[b];[v][b]amix=inputs=2:duration=first:dropout_transition=0:normalize=0[a]",
+            "[0:a]highpass=f=80,acompressor=threshold=-18dB:ratio=2.6:attack=12:release=140,loudnorm=I=-14:TP=-1.5:LRA=8[v];[1:a]volume=0.82[b];[v][b]amix=inputs=2:duration=first:dropout_transition=0:normalize=0[a]",
             "-map", "[a]", "-c:a", "aac", "-b:a", "160k", "-ar", str(SR), str(mixed_audio),
         ],
         check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
@@ -558,7 +558,7 @@ def render_programmatic_motion_video(
                 "ffmpeg", "-y",
                 "-f", "image2pipe", "-vcodec", "mjpeg", "-framerate", str(FPS), "-i", "-",
                 "-i", str(mixed_audio),
-                "-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-pix_fmt", "yuv420p",
+                "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-pix_fmt", "yuv420p",
                 "-c:a", "copy", "-movflags", "+faststart",
                 str(out_mp4),
             ],
