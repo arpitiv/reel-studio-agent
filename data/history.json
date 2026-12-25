@@ -5005,6 +5005,68 @@
         "likes": null,
         "comments": null
       }
+    },
+    {
+      "timestamp": "2026-12-25T02:49:24.911500+00:00",
+      "brand_id": "brand_6_world_en",
+      "blueprint_id": "original",
+      "song_mode": false,
+      "story_ad_mode": false,
+      "song_id": "",
+      "title": "Why You Stay In Toxic Habits",
+      "hook": "Have you ever stayed in a terrible situation just because you spent years buildi",
+      "caption": "The sunk cost trap explains why we stay in bad situations too long. Watch till the end to break free. #StoicMindset #Psychology #Overthinking #SelfImprovement",
+      "tags": [
+        "stoic mindset shorts",
+        "stoic mindset",
+        "dark psychology defense",
+        "overthinking",
+        "psychology"
+      ],
+      "topic": "The psychology behind the sunk cost fallacy and toxic attachments.",
+      "summary": "An exploration of why humans cling to destructive habits simply because of past investments, and how to break free using stoic clarity.",
+      "template": "zack_rapid",
+      "recovery_mode": false,
+      "duration": 50.68,
+      "beats_count": 7,
+      "quality_score": 4,
+      "visual_score": 9.9,
+      "visual_fixes": 0,
+      "aira_verdict": "Deep psychological insights combined with clean pacing guarantee high audience retention and reflection.",
+      "image_providers": [
+        "panchatantra_stock_v22"
+      ],
+      "tts_engine": "gemini_1call",
+      "publish": {
+        "vault": {
+          "status": "ok",
+          "asset_id": 938126252,
+          "blob_sha": "d8ee282c669cf699abbc6ed035bfec2813befad6",
+          "filename": "brand_6_world_en_20261225_0246_Why_You_Stay_In_Toxic_Habits.mp4",
+          "asset_api_url": "https://api.github.com/repos/arpitiv/reel-studio-agent/releases/assets/938126252",
+          "download_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/reels-vault/brand_6_world_en_20261225_0246_Why_You_Stay_In_Toxic_Habits.mp4",
+          "size_bytes": 12603936
+        },
+        "drive": {
+          "status": "skipped",
+          "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy."
+        },
+        "instagram": {
+          "status": "ok",
+          "provider": "make_webhook",
+          "ig_user_id": "17841438646086027",
+          "response": "Accepted"
+        },
+        "youtube": {
+          "status": "ok",
+          "video_id": "0SuR1Z2vVgc"
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
     }
   ]
 }
