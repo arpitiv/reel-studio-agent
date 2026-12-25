@@ -4695,6 +4695,68 @@
         "likes": null,
         "comments": null
       }
+    },
+    {
+      "timestamp": "2026-12-25T00:13:03.933626+00:00",
+      "brand_id": "brand_1_suspense",
+      "blueprint_id": "original",
+      "song_mode": false,
+      "story_ad_mode": false,
+      "song_id": "",
+      "title": "Crorepati Ki Gayab Neend Ka Sach",
+      "hook": "Raat do baje Vikram ka call aaya—yaar bank mein do crore hain, par neend nahi aa",
+      "caption": "2 crore ke flat mein bhi neend nahi, aur gate par watchman chain se so raha tha! Aapke hisaab se asli ameer kaun hai? Comment mein likho. #zindagikakadwasach #hindistories #moralstory #lifelessons",
+      "tags": [
+        "zindagi ka kadwa sach",
+        "hindi moral story",
+        "true wealth meaning",
+        "emotional short story",
+        "asli sach stories"
+      ],
+      "topic": "Real wealth is measured by a clear conscience and peaceful sleep, not a big bank balance built on someone else's unpaid debt.",
+      "summary": "Millionaire builder Vikram calls Kabir at 2 AM because guilt over an unpaid friend's fifty-thousand-rupee debt keeps him wide awake. When the watchman reports Raju outside with the old red ledger, Vikram panics, only to discover Raju tore the ledger and forgave the debt.",
+      "template": "psychology_mental_model",
+      "recovery_mode": false,
+      "duration": 52.14,
+      "beats_count": 11,
+      "quality_score": 8,
+      "visual_score": 9.9,
+      "visual_fixes": 0,
+      "aira_verdict": "Sharp midnight conflict with a planted debt clue pays off cleanly through the watchman's message and forces a strong value debate.",
+      "image_providers": [
+        "panchatantra_stock_v22"
+      ],
+      "tts_engine": "gemini_1call",
+      "publish": {
+        "vault": {
+          "status": "ok",
+          "asset_id": 937497984,
+          "blob_sha": "15dce9f72e002fbd3e225dd360e1f210229235ca",
+          "filename": "brand_1_suspense_20261225_0010_Crorepati_Ki_Gayab_Neend_Ka_Sach.mp4",
+          "asset_api_url": "https://api.github.com/repos/arpitiv/reel-studio-agent/releases/assets/937497984",
+          "download_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/reels-vault/brand_1_suspense_20261225_0010_Crorepati_Ki_Gayab_Neend_Ka_Sach.mp4",
+          "size_bytes": 14519577
+        },
+        "drive": {
+          "status": "skipped",
+          "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy."
+        },
+        "instagram": {
+          "status": "ok",
+          "provider": "make_webhook",
+          "ig_user_id": "17841435994968607",
+          "response": "Accepted"
+        },
+        "youtube": {
+          "status": "ok",
+          "video_id": "sCRjC6HhSZE"
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
     }
   ]
 }
