@@ -4757,6 +4757,67 @@
         "likes": null,
         "comments": null
       }
+    },
+    {
+      "timestamp": "2026-12-25T00:37:33.168035+00:00",
+      "brand_id": "brand_2_whatif",
+      "blueprint_id": "original",
+      "song_mode": false,
+      "story_ad_mode": false,
+      "song_id": "",
+      "title": "Dushman Ko Dost Banane Ki Magic Trick",
+      "hook": "Socho agar tumhara sabse bada dushman achanak tumhara pakka dost ban jaye, toh k",
+      "caption": "Dushman ko dost banane ki ajeeb psychological trick jo tumhare life mein game badal degi! #DarkPsychology #BenFranklinEffect #HumanBehavior #MindTricks",
+      "tags": [
+        "dark psychology hindi",
+        "dark psychology hindi video",
+        "dark psychology podcast hindi",
+        "human psychology tricks",
+        "ben franklin effect"
+      ],
+      "topic": "The Ben Franklin Effect and how doing a small favor makes someone like you.",
+      "summary": "Discover the secret psychological trick called the Ben Franklin Effect that turns your worst enemies into loyal allies using a simple favor.",
+      "template": "mohalla_paradox",
+      "recovery_mode": false,
+      "duration": 32.21,
+      "beats_count": 7,
+      "quality_score": 4,
+      "visual_score": 9.9,
+      "visual_fixes": 0,
+      "aira_verdict": "Combines high-curiosity psychology with step-by-step practical implementation keeping viewer hooked for 60 seconds.",
+      "image_providers": [
+        "panchatantra_stock_v22",
+        "gemini_photo_director_v22_1"
+      ],
+      "tts_engine": "gemini_1call",
+      "publish": {
+        "vault": {
+          "status": "ok",
+          "asset_id": 937593990,
+          "blob_sha": "89a75842ccec4651b48523c55fcfab32aa31940d",
+          "filename": "brand_2_whatif_20261225_0035_Dushman_Ko_Dost_Banane_Ki_Magic_Tric.mp4",
+          "asset_api_url": "https://api.github.com/repos/arpitiv/reel-studio-agent/releases/assets/937593990",
+          "download_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/reels-vault/brand_2_whatif_20261225_0035_Dushman_Ko_Dost_Banane_Ki_Magic_Tric.mp4",
+          "size_bytes": 8887291
+        },
+        "drive": {
+          "status": "skipped",
+          "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy."
+        },
+        "instagram": {
+          "status": "skipped",
+          "reason": "Missing MAKE_IG_WEBHOOK_URL or BRAND_2_IG_USER_ID"
+        },
+        "youtube": {
+          "status": "ok",
+          "video_id": "Ei7Mcx76EcE"
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
     }
   ]
 }
