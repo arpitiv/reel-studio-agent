@@ -4818,6 +4818,69 @@
         "likes": null,
         "comments": null
       }
+    },
+    {
+      "timestamp": "2026-12-25T01:42:47.037305+00:00",
+      "brand_id": "brand_3_thriller",
+      "blueprint_id": "original",
+      "song_mode": false,
+      "story_ad_mode": false,
+      "song_id": "",
+      "title": "Middle Class Family: Beti Mehmaan?",
+      "hook": "Yaar, shadi ke baad mayke aate hi ek chhota sa clue dikhta hai!",
+      "caption": "Shadi ke baad mayke mein achanak itni formality kyun aa jaati hai? Is chhote se suitcase aur kaanch ke cup ke peeche chhupa hai middle class parents ka sabse bada darr. #middleclassfamilyreality #sadrealityofmiddleclassfamily #gharaursamaaj #indianparents",
+      "tags": [
+        "middle class family reality",
+        "sad reality of middle class family",
+        "indian daughter marriage truth",
+        "parents silent love",
+        "hindi emotional story"
+      ],
+      "topic": "Why a married daughter slowly gets treated like a formal guest in her own middle-class parents' home.",
+      "summary": "A newly married daughter notices tiny clues in her parents' home—her packed suitcase by the door and tea in guest cups. Behind that sudden formality lies a middle-class parent's silent sacrifice and fear of society's judgment.",
+      "template": "unturned_suspense",
+      "recovery_mode": false,
+      "duration": 61.55,
+      "beats_count": 14,
+      "quality_score": 8,
+      "visual_score": 9.9,
+      "visual_fixes": 0,
+      "aira_verdict": "Zooming into micro-clues like the unopened suitcase and guest teacup hooks viewers instantly while the Beat 6 parental-fear twist drives strong emotional shares and debate.",
+      "image_providers": [
+        "panchatantra_stock_v22",
+        "gemini_photo_director_v22_1"
+      ],
+      "tts_engine": "gemini_1call",
+      "publish": {
+        "vault": {
+          "status": "ok",
+          "asset_id": 937851849,
+          "blob_sha": "1664f1b7d4f903cded96217b903500447a446fe9",
+          "filename": "brand_3_thriller_20261225_0139_Middle_Class_Family_Beti_Mehmaan.mp4",
+          "asset_api_url": "https://api.github.com/repos/arpitiv/reel-studio-agent/releases/assets/937851849",
+          "download_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/reels-vault/brand_3_thriller_20261225_0139_Middle_Class_Family_Beti_Mehmaan.mp4",
+          "size_bytes": 17983414
+        },
+        "drive": {
+          "status": "skipped",
+          "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy."
+        },
+        "instagram": {
+          "status": "ok",
+          "provider": "make_webhook",
+          "ig_user_id": "17841460487644024",
+          "response": "Accepted"
+        },
+        "youtube": {
+          "status": "ok",
+          "video_id": "1K249RZFNKs"
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
     }
   ]
 }
