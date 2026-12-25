@@ -1,28 +1,28 @@
 {
-  "last_daily_pulse": "2026-12-24T21:23:20.593023+00:00",
+  "last_daily_pulse": "2026-12-25T21:22:36.069425+00:00",
   "last_weekly_analysis": "2026-12-20T05:03:49.371312+00:00",
   "trending_seeds": [
     {
       "source": "GoogleNews-IN",
-      "title": "Former Bangladesh PM Sheikh Hasina plans to end exile in India, return home on Dec. 26 - The Hindu"
+      "title": "Sheikh Hasina to return to Bangladesh on December 28: Awami League - The Hindu"
     },
     {
       "source": "GoogleNews-IN",
-      "title": "Akhilesh Yadav's Cryptic \"Villain\" Remark Amid Rahul Gandhi's \"Gaddar\" Jibes - NDTV"
+      "title": "5 workers from Assam killed in explosion at illegal Meghalaya coal mine, several feared trapped - Deccan Herald"
     },
     {
       "source": "GoogleNews-IN",
-      "title": "US, China Agree To Extend Their Trade Truce For 6 Months - NDTV"
+      "title": "Russia launches blitz on Ukraine before ceasefire, insists it is winning - Al Jazeera"
     },
     {
       "source": "GoogleNews-IN",
-      "title": "BJP Workers Sprinkle Gangajal On Road After Rahul Gandhi's Visit To Bengal - NDTV"
+      "title": "It’s official, Bharat Forge-led consortium confirms it has won Rs 15k cr AMCA project, will form new comp - The Times of India"
     }
   ],
   "brand_insights": {
     "brand_1_suspense": {
       "recovery_mode": false,
-      "reels_count": 17,
+      "reels_count": 18,
       "total_views": 0,
       "ig_views": 0,
       "fb_views": 0,
@@ -59,7 +59,7 @@
     },
     "brand_2_whatif": {
       "recovery_mode": false,
-      "reels_count": 15,
+      "reels_count": 16,
       "total_views": 0,
       "ig_views": 0,
       "fb_views": 0,
@@ -96,7 +96,7 @@
     },
     "brand_3_thriller": {
       "recovery_mode": false,
-      "reels_count": 13,
+      "reels_count": 14,
       "total_views": 0,
       "ig_views": 0,
       "fb_views": 0,
@@ -133,7 +133,7 @@
     },
     "brand_4_paisa": {
       "recovery_mode": false,
-      "reels_count": 13,
+      "reels_count": 14,
       "total_views": 0,
       "ig_views": 0,
       "fb_views": 0,
@@ -170,7 +170,7 @@
     },
     "brand_5_cinedecode": {
       "recovery_mode": false,
-      "reels_count": 11,
+      "reels_count": 12,
       "total_views": 0,
       "ig_views": 0,
       "fb_views": 0,
@@ -207,7 +207,7 @@
     },
     "brand_6_world_en": {
       "recovery_mode": false,
-      "reels_count": 12,
+      "reels_count": 13,
       "total_views": 0,
       "ig_views": 0,
       "fb_views": 0,
@@ -244,7 +244,7 @@
     }
   },
   "network_summary": {
-    "total_reels_rendered": 81,
+    "total_reels_rendered": 87,
     "total_views": 0,
     "total_likes": 0,
     "total_comments": 0,
