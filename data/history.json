@@ -4881,6 +4881,68 @@
         "likes": null,
         "comments": null
       }
+    },
+    {
+      "timestamp": "2026-12-25T01:57:36.826268+00:00",
+      "brand_id": "brand_4_paisa",
+      "blueprint_id": "original",
+      "song_mode": false,
+      "story_ad_mode": false,
+      "song_id": "",
+      "title": "Middle Class Money Trap Asli Sach",
+      "hook": "Ameer log hamesha apna samay kharigte hain, aur middle class insaan samay bechka",
+      "caption": "Paisa bachane ka yeh tareeka sabse galat hai! Save this video and share it with a friend. #MoneyMistakes #MiddleClass #FinancialMindset #WealthTips",
+      "tags": [
+        "middle class money mistakes",
+        "financial mindset",
+        "money psychology",
+        "saving vs earning",
+        "smart money habits"
+      ],
+      "topic": "Rich people buy time while middle class sells time to save money.",
+      "summary": "An eye-opening look into middle-class money psychology where saving tiny amounts of cash wastes valuable time.",
+      "template": "mohalla_paradox",
+      "recovery_mode": false,
+      "duration": 42.52,
+      "beats_count": 7,
+      "quality_score": 3,
+      "visual_score": 9.9,
+      "visual_fixes": 0,
+      "aira_verdict": "Relatable psychological contrast and deep real-life truth drive phenomenal completion rates.",
+      "image_providers": [
+        "panchatantra_stock_v22"
+      ],
+      "tts_engine": "gemini_1call",
+      "publish": {
+        "vault": {
+          "status": "ok",
+          "asset_id": 937907495,
+          "blob_sha": "7301d7c8baff1a58c462f5e240f6d8e3f3a5dc07",
+          "filename": "brand_4_paisa_20261225_0155_Middle_Class_Money_Trap_Asli_Sach.mp4",
+          "asset_api_url": "https://api.github.com/repos/arpitiv/reel-studio-agent/releases/assets/937907495",
+          "download_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/reels-vault/brand_4_paisa_20261225_0155_Middle_Class_Money_Trap_Asli_Sach.mp4",
+          "size_bytes": 10967865
+        },
+        "drive": {
+          "status": "skipped",
+          "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy."
+        },
+        "instagram": {
+          "status": "ok",
+          "provider": "make_webhook",
+          "ig_user_id": "17841427547834387",
+          "response": "Accepted"
+        },
+        "youtube": {
+          "status": "ok",
+          "video_id": "4VZN84pz_xw"
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
     }
   ]
 }
