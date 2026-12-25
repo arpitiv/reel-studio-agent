@@ -54,12 +54,14 @@ a { color: var(--accent); text-decoration: none; }
 .topbar {
   position: sticky; top: 0; z-index: 40;
   display: flex; align-items: center; justify-content: space-between; gap: 10px;
-  padding: 12px 16px;
+  padding: calc(14px + env(safe-area-inset-top, 0px)) 16px 12px;
+  min-height: 62px;
   background: rgba(255, 255, 255, 0.94);
   backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
   border-bottom: 1px solid var(--border);
 }
-.brand-row { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.brand-row { display: flex; align-items: center; gap: 10px; min-width: 0; overflow: visible; }
+.brand-row > div { min-width: 0; line-height: 1.25; }
 .brand-icon {
   width: 34px; height: 34px; border-radius: 10px;
   background: #F1F5F9; border: 1px solid var(--border);
@@ -206,30 +208,35 @@ a { color: var(--accent); text-decoration: none; }
 .pill-run { font-size: 11px; font-weight: 700; color: var(--accent); background: var(--accent-soft); padding: 3px 8px; border-radius: 999px; }
 .pill-err { font-size: 11px; font-weight: 700; color: var(--red); background: var(--red-soft); padding: 3px 8px; border-radius: 999px; }
 
-/* 3-Tab Bottom Bar (Center Studio Slightly Larger & Elevated) */
+/* Clean 2-Tab Bottom Bar (Channels + Studio) */
 .bottom-nav {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
-  display: grid; grid-template-columns: 1fr 1.25fr 1fr; align-items: end;
-  padding: 8px 14px calc(10px + var(--safe-b));
+  display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: center;
+  padding: 8px 16px calc(10px + var(--safe-b));
   background: rgba(255, 255, 255, 0.96);
   backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
   border-top: 1px solid var(--border);
 }
 .nav-btn {
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
-  padding: 6px 4px; color: var(--ink-3); font-size: 11px; font-weight: 600;
+  display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 7px;
+  padding: 10px 14px; border-radius: 14px;
+  color: var(--ink-2); background: var(--surface-2); border: 1px solid var(--border);
+  font-size: 13px; font-weight: 700;
 }
-.nav-btn.active { color: var(--ink); }
-.nav-btn.center {
-  background: var(--surface); border: 1.5px solid var(--border);
-  border-radius: 18px; padding: 9px 14px; margin-top: -16px;
-  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
-  color: var(--ink-2); font-size: 12px; font-weight: 700;
-}
-.nav-btn.center.active {
+.nav-btn.active {
   background: var(--accent); border-color: var(--accent); color: #FFFFFF;
-  box-shadow: 0 8px 20px rgba(79, 70, 229, 0.28);
+  box-shadow: 0 6px 16px rgba(79, 70, 229, 0.24);
 }
+.key-card {
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px;
+  padding: 9px; margin-bottom: 8px;
+}
+.key-card-top {
+  display: grid; grid-template-columns: 1fr auto; gap: 6px; margin-bottom: 6px; align-items: center;
+}
+.key-card input { padding: 8px 10px !important; font-size: 13px !important; background: #FFFFFF !important; }
+.key-card .key-label-inp { font-size: 12px !important; color: var(--ink); }
+.key-card .cf-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
 
 /* Single-Controller Bottom Sheet Drawer */
 .sheet-backdrop {
@@ -277,7 +284,7 @@ a { color: var(--accent); text-decoration: none; }
     </div>
     <div>
       <div class="brand-title" id="headerTitle">AIRA Studio</div>
-      <div class="brand-sub" id="headerSub">v24.1 · 2 Normal + 4 Anime</div>
+      <div class="brand-sub" id="headerSub">v24.2 · 2 Normal + 4 Anime</div>
     </div>
   </div>
   <div class="top-actions">
@@ -380,43 +387,23 @@ a { color: var(--accent); text-decoration: none; }
       </div>
     </div>
     <div class="btn-row">
-      <button class="btn btn-primary btn-sm" onclick="triggerCinemaWorkflow('butterfly_autopilot.yml', { mode: 'daily_batch' }, 'Butterfly Daily Batch')">Run Daily Batch</button>
+      <button class="btn btn-primary btn-sm" onclick="triggerCinemaWorkflow('butterfly_autopilot.yml', { mode: 'both', lesson_batch: '4', short_batch: '2', lang: 'en-US' }, 'Butterfly Daily Batch')">Run Daily Batch</button>
       <button class="btn btn-danger btn-sm" onclick="openSheet('confirmWipe')">Wipe Legacy CDN</button>
     </div>
     <div id="studioRecentRuns" style="margin-top:12px;"></div>
   </div>
 </main>
 
-<!-- PAGE 3: BOARDROOM (LIGHTWEIGHT, ZERO BACKGROUND LAG) -->
-<main class="page hidden" id="viewBoardroom">
-  <div class="card">
-    <div class="card-h">AI Boardroom</div>
-    <div class="card-p">AIRA (Chief of Staff) · Kael (Story) · Lyra (Visuals) · Soren (Growth) · Orion (Ops)</div>
-    <div class="chat-box" id="boardChatBox">
-      <div class="msg ai">Ready, Arpit. 2 Normal channels (Asli Sach & Quiet Mind) + 4 Anime 20-Photo channels are locked on v24.0. Ask anything about strategy, hooks, or scaling.</div>
-    </div>
-    <div class="chat-input-row">
-      <input id="boardInput" type="text" placeholder="Ask AIRA & team..." onkeydown="if(event.key==='Enter')sendBoardChat()" />
-      <button class="btn btn-primary btn-sm" style="width:auto;" onclick="sendBoardChat()">Ask</button>
-    </div>
-  </div>
-</main>
-
-<!-- 3-TAB BOTTOM NAV BAR (CENTER STUDIO SLIGHTLY LARGER) -->
+<!-- CLEAN 2-TAB BOTTOM NAV BAR (CHANNELS + STUDIO) -->
 <nav class="bottom-nav" id="bottomNav">
   <button class="nav-btn active" id="navChannels" onclick="switchTab('channels')">
-    <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
     <span>Channels</span>
   </button>
 
-  <button class="nav-btn center" id="navStudio" onclick="switchTab('studio')">
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><polygon points="10 9 15 12 10 15 10 9" fill="currentColor"/></svg>
+  <button class="nav-btn" id="navStudio" onclick="switchTab('studio')">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><polygon points="10 9 15 12 10 15 10 9" fill="currentColor"/></svg>
     <span>Studio</span>
-  </button>
-
-  <button class="nav-btn" id="navBoardroom" onclick="switchTab('boardroom')">
-    <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-    <span>Boardroom</span>
   </button>
 </nav>
 
@@ -824,8 +811,9 @@ function runChannelControl(channelId, action, feedback = '') {
 
 /* ---------------- AI CHAT (PER-CHANNEL & BOARDROOM) ---------------- */
 async function callAI(systemPrompt, userMsg) {
-  const gemKeys = [ls('rs_gemini'), ls('rs_gemini2'), ls('rs_gemini3')].filter(Boolean);
-  const groqKey = ls('rs_groq');
+  const gemKeys = getKeyPool('rs_gemini_keys', [ls('rs_gemini'), ls('rs_gemini2'), ls('rs_gemini3')]).map((x) => x.key).filter(Boolean);
+  const groqKeys = getKeyPool('rs_groq_keys', [ls('rs_groq')]).map((x) => x.key).filter(Boolean);
+  const groqKey = groqKeys[0] || '';
   for (const key of gemKeys) {
     try {
       const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(key)}`, {
@@ -917,30 +905,16 @@ function approveChatCard(id, idx) {
   }
 }
 
-async function sendBoardChat() {
-  const inp = $('boardInput');
-  const txt = inp.value.trim();
-  if (!txt) return;
-  inp.value = '';
-  const box = $('boardChatBox');
-  box.insertAdjacentHTML('beforeend', `<div class="msg user">${esc(txt)}</div>`);
-  box.scrollTop = box.scrollHeight;
-  const reply = await callAI('You are AIRA, Chief of Staff for Arpit\'s 6-channel YouTube & Instagram Studio (2 Normal + 4 20-Photo Anime channels). Reply concisely in natural Hinglish.', txt);
-  box.insertAdjacentHTML('beforeend', `<div class="msg ai">${esc(reply)}</div>`);
-  box.scrollTop = box.scrollHeight;
-}
-
 /* ---------------- NAVIGATION ---------------- */
 function switchTab(tab) {
+  if (tab !== 'channels' && tab !== 'studio') tab = 'channels';
   state.tab = tab;
   state.activeChannelId = null;
   $('viewChannelDetail').classList.add('hidden');
   $('viewChannels').classList.toggle('hidden', tab !== 'channels');
   $('viewStudio').classList.toggle('hidden', tab !== 'studio');
-  $('viewBoardroom').classList.toggle('hidden', tab !== 'boardroom');
   $('navChannels').classList.toggle('active', tab === 'channels');
   $('navStudio').classList.toggle('active', tab === 'studio');
-  $('navBoardroom').classList.toggle('active', tab === 'boardroom');
   if (tab === 'studio') pollActiveRuns();
 }
 
@@ -950,18 +924,33 @@ function closeSheet() {
   $('sheetBody').innerHTML = '';
 }
 
+function getKeyPool(storageKey, legacyKeys = []) {
+  try {
+    const arr = JSON.parse(ls(storageKey, '[]'));
+    if (Array.isArray(arr) && arr.length) {
+      return arr.map((x) => (typeof x === 'string' ? { label: '', key: x } : { label: x.label || '', key: x.key || '' }));
+    }
+  } catch (_) {}
+  const seed = legacyKeys.filter(Boolean).map((k) => ({ label: '', key: k }));
+  return seed.length ? seed : [{ label: '', key: '' }];
+}
+
 function getCfAccounts() {
   try {
     const arr = JSON.parse(ls('rs_cf_accounts', '[]'));
-    return Array.isArray(arr) && arr.length ? arr : [{ id: '', token: '' }];
-  } catch (_) {
-    return [{ id: '', token: '' }];
-  }
+    if (Array.isArray(arr) && arr.length) {
+      return arr.map((x) => ({ label: x.label || '', id: x.id || '', token: x.token || '' }));
+    }
+  } catch (_) {}
+  return [{ label: '', id: '', token: '' }];
 }
 
 function openSheet(kind, param = '') {
   const body = $('sheetBody');
   if (kind === 'settings') {
+    const gemList = getKeyPool('rs_gemini_keys', [ls('rs_gemini'), ls('rs_gemini2'), ls('rs_gemini3')]);
+    const groqList = getKeyPool('rs_groq_keys', [ls('rs_groq')]);
+    const hfList = getKeyPool('rs_hf_tokens', [ls('rs_hf_token')]);
     const cfList = getCfAccounts();
     body.innerHTML = `
       <div class="sheet-handle"></div>
@@ -978,13 +967,17 @@ function openSheet(kind, param = '') {
         <label><span>Repository</span><span>owner/repo</span></label>
         <input id="sRepo" type="text" value="${esc(getRepo())}" />
       </div>
+
       <div class="field">
-        <label><span>Gemini API Key #1</span><a href="https://aistudio.google.com/apikey" target="_blank">AI Studio ↗</a></label>
-        <input id="sGem1" type="password" value="${esc(ls('rs_gemini'))}" placeholder="AIza..." />
+        <label><span>Gemini API Keys (Unlimited Pool)</span><a href="https://aistudio.google.com/apikey" target="_blank">AI Studio ↗</a></label>
+        <div id="gemRows"></div>
+        <button class="btn btn-soft btn-sm" style="width:100%;margin-top:4px;" onclick="addKeyRow('gemRows', 'AIza...')">+ Add More Gemini Key</button>
       </div>
-      <div class="btn-row" style="margin-top:0;margin-bottom:10px;">
-        <div class="field" style="margin:0;"><label>Gemini Key #2</label><input id="sGem2" type="password" value="${esc(ls('rs_gemini2'))}" placeholder="Optional" /></div>
-        <div class="field" style="margin:0;"><label>Groq Key (Backup)</label><input id="sGroq" type="password" value="${esc(ls('rs_groq'))}" placeholder="gsk_..." /></div>
+
+      <div class="field">
+        <label><span>Groq API Keys (Backup Pool)</span><a href="https://console.groq.com/keys" target="_blank">Groq Console ↗</a></label>
+        <div id="groqRows"></div>
+        <button class="btn btn-soft btn-sm" style="width:100%;margin-top:4px;" onclick="addKeyRow('groqRows', 'gsk_...')">+ Add More Groq Key</button>
       </div>
 
       <div class="field">
@@ -993,7 +986,13 @@ function openSheet(kind, param = '') {
           <a href="https://dash.cloudflare.com" target="_blank">Cloudflare ↗</a>
         </label>
         <div id="cfRows"></div>
-        <button class="btn btn-soft btn-sm" style="width:100%;margin-top:4px;" onclick="addCfRow()">+ Add Cloudflare Account</button>
+        <button class="btn btn-soft btn-sm" style="width:100%;margin-top:4px;" onclick="addCfRow()">+ Add More Cloudflare Account</button>
+      </div>
+
+      <div class="field">
+        <label><span>HuggingFace Tokens (Optional CDN / Backup)</span><a href="https://huggingface.co/settings/tokens" target="_blank">HF Tokens ↗</a></label>
+        <div id="hfRows"></div>
+        <button class="btn btn-soft btn-sm" style="width:100%;margin-top:4px;" onclick="addKeyRow('hfRows', 'hf_...')">+ Add More HF Token</button>
       </div>
 
       <div class="btn-row" style="margin-top:0;margin-bottom:12px;">
@@ -1001,9 +1000,13 @@ function openSheet(kind, param = '') {
         <div class="field" style="margin:0;"><label>Telegram Chat ID</label><input id="sTgChat" type="text" value="${esc(ls('rs_tg_chat'))}" placeholder="Optional" /></div>
       </div>
 
+      <div style="font-size:11.5px;color:var(--ink-2);margin-bottom:10px;">Optional account labels stay only on this device so you always remember which Gmail/account is added.</div>
       <button class="btn btn-primary" onclick="saveSettings(false)">Save Locally</button>
       <button class="btn btn-soft" style="width:100%;margin-top:8px;" onclick="saveSettings(true)">Save & Sync Encrypted GitHub Secrets</button>
     `;
+    renderKeyRows('gemRows', gemList, 'AIza...');
+    renderKeyRows('groqRows', groqList, 'gsk_...');
+    renderKeyRows('hfRows', hfList, 'hf_...');
     renderCfRows(cfList);
   } else if (kind === 'cinemaRender') {
     body.innerHTML = `
@@ -1088,29 +1091,62 @@ function openSheet(kind, param = '') {
   $('sheetBackdrop').classList.remove('hidden');
 }
 
+function keyRowHtml(item, idx, placeholder) {
+  return `
+    <div class="key-card" data-key-row>
+      <div class="key-card-top">
+        <input class="key-label-inp" type="text" placeholder="Account / Gmail label #${idx + 1} (optional)" value="${esc(item.label || '')}" />
+        <button class="btn btn-danger btn-sm" type="button" onclick="this.closest('[data-key-row]').remove()">×</button>
+      </div>
+      <input class="key-val-inp" type="password" placeholder="${esc(placeholder)}" value="${esc(item.key || '')}" />
+    </div>
+  `;
+}
+
+function renderKeyRows(wrapId, list, placeholder) {
+  const wrap = $(wrapId);
+  if (!wrap) return;
+  wrap.innerHTML = list.map((item, i) => keyRowHtml(item, i, placeholder)).join('');
+}
+
+function addKeyRow(wrapId, placeholder) {
+  const wrap = $(wrapId);
+  if (!wrap) return;
+  wrap.insertAdjacentHTML('beforeend', keyRowHtml({ label: '', key: '' }, wrap.children.length, placeholder));
+}
+
+function collectKeyRows(wrapId) {
+  return [...document.querySelectorAll(`#${wrapId} [data-key-row]`)].map((row) => ({
+    label: (row.querySelector('.key-label-inp')?.value || '').trim(),
+    key: (row.querySelector('.key-val-inp')?.value || '').trim()
+  })).filter((x) => x.key);
+}
+
+function cfCardHtml(a, i) {
+  return `
+    <div class="key-card cf-row" data-cf-row>
+      <div class="key-card-top">
+        <input class="key-label-inp cf-label" type="text" placeholder="Account / Gmail label #${i + 1} (optional)" value="${esc(a.label || '')}" />
+        <button class="btn btn-danger btn-sm" type="button" onclick="this.closest('[data-cf-row]').remove()">×</button>
+      </div>
+      <div class="cf-pair">
+        <input class="cf-id" placeholder="Account ID #${i + 1}" value="${esc(a.id || '')}" />
+        <input class="cf-tok" type="password" placeholder="API Token #${i + 1}" value="${esc(a.token || '')}" />
+      </div>
+    </div>
+  `;
+}
+
 function renderCfRows(list) {
   const wrap = $('cfRows');
   if (!wrap) return;
-  wrap.innerHTML = list.map((a, i) => `
-    <div class="cf-row">
-      <input class="cf-id" placeholder="Account ID #${i + 1}" value="${esc(a.id || '')}" />
-      <input class="cf-tok" type="password" placeholder="API Token #${i + 1}" value="${esc(a.token || '')}" />
-      <button class="btn btn-danger btn-sm" onclick="this.parentElement.remove()">×</button>
-    </div>
-  `).join('');
+  wrap.innerHTML = list.map((a, i) => cfCardHtml(a, i)).join('');
 }
 
 function addCfRow() {
   const wrap = $('cfRows');
   if (!wrap) return;
-  const n = wrap.children.length + 1;
-  wrap.insertAdjacentHTML('beforeend', `
-    <div class="cf-row">
-      <input class="cf-id" placeholder="Account ID #${n}" />
-      <input class="cf-tok" type="password" placeholder="API Token #${n}" />
-      <button class="btn btn-danger btn-sm" onclick="this.parentElement.remove()">×</button>
-    </div>
-  `);
+  wrap.insertAdjacentHTML('beforeend', cfCardHtml({ label: '', id: '', token: '' }, wrap.children.length));
 }
 
 function launchCinemaRender() {
@@ -1149,16 +1185,26 @@ async function syncGitHubSecret(name, value, pubKey) {
 async function saveSettings(syncToGh) {
   lsSet('rs_pat', $('sPat').value.trim());
   lsSet('rs_repo', $('sRepo').value.trim() || 'arpitiv/reel-studio-agent');
-  lsSet('rs_gemini', $('sGem1').value.trim());
-  lsSet('rs_gemini2', $('sGem2').value.trim());
-  lsSet('rs_groq', $('sGroq').value.trim());
   lsSet('rs_tg_tok', $('sTgTok').value.trim());
   lsSet('rs_tg_chat', $('sTgChat').value.trim());
 
-  const cfRows = [...document.querySelectorAll('#cfRows .cf-row')].map((row) => ({
-    id: row.querySelector('.cf-id').value.trim(),
-    token: row.querySelector('.cf-tok').value.trim()
+  const gemRows = collectKeyRows('gemRows');
+  const groqRows = collectKeyRows('groqRows');
+  const hfRows = collectKeyRows('hfRows');
+  const cfRows = [...document.querySelectorAll('#cfRows [data-cf-row]')].map((row) => ({
+    label: (row.querySelector('.cf-label')?.value || '').trim(),
+    id: (row.querySelector('.cf-id')?.value || '').trim(),
+    token: (row.querySelector('.cf-tok')?.value || '').trim()
   })).filter((x) => x.id && x.token);
+
+  lsSet('rs_gemini_keys', JSON.stringify(gemRows));
+  lsSet('rs_gemini', gemRows[0]?.key || '');
+  lsSet('rs_gemini2', gemRows[1]?.key || '');
+  lsSet('rs_gemini3', gemRows[2]?.key || '');
+  lsSet('rs_groq_keys', JSON.stringify(groqRows));
+  lsSet('rs_groq', groqRows[0]?.key || '');
+  lsSet('rs_hf_tokens', JSON.stringify(hfRows));
+  lsSet('rs_hf_token', hfRows[0]?.key || '');
   lsSet('rs_cf_accounts', JSON.stringify(cfRows));
   updateConnBadge();
 
@@ -1170,9 +1216,14 @@ async function saveSettings(syncToGh) {
       const pubKey = await pkRes.json();
       let count = 0;
       const pairs = [
-        ['GEMINI_API_KEY', ls('rs_gemini')],
-        ['GEMINI_API_KEY_2', ls('rs_gemini2')],
-        ['GROQ_API_KEY', ls('rs_groq')],
+        ['GEMINI_API_KEYS', gemRows.map((x) => x.key).join('\n')],
+        ['GEMINI_API_KEY', gemRows[0]?.key || ''],
+        ['GEMINI_API_KEY_2', gemRows[1]?.key || ''],
+        ['GEMINI_API_KEY_3', gemRows[2]?.key || ''],
+        ['GROQ_API_KEYS', groqRows.map((x) => x.key).join('\n')],
+        ['GROQ_API_KEY', groqRows[0]?.key || ''],
+        ['HF_TOKENS', hfRows.map((x) => x.key).join('\n')],
+        ['HF_TOKEN', hfRows[0]?.key || ''],
         ['TELEGRAM_BOT_TOKEN', ls('rs_tg_tok')],
         ['TELEGRAM_CHAT_ID', ls('rs_tg_chat')]
       ];
@@ -1210,7 +1261,13 @@ async function installPWA() {
 }
 
 if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+  let _swReloaded = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (!_swReloaded) { _swReloaded = true; window.location.reload(); }
+  });
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').then((reg) => { reg.update().catch(() => {}); }).catch(() => {});
+  });
 }
 
 updateClock();
