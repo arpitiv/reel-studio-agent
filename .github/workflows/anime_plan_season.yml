@@ -1,0 +1,56 @@
+name: Anime Engine - Plan 30-Episode Season
+
+on:
+  workflow_dispatch:
+    inputs:
+      channel_id:
+        description: 'Brand/Channel ID (e.g. brand_2_whatif)'
+        required: true
+      category:
+        description: 'Anime category key'
+        required: true
+        default: 'action_romance'
+      flavor:
+        description: 'Narrative flavor'
+        required: false
+        default: 'savage_fast'
+      custom_brief:
+        description: 'Optional custom concept or showrunner brief'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+jobs:
+  plan-season:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -q requests
+      - name: Run 5-Pass Deep Writers Room
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+          GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          python3 scripts/run_plan_season.py \
+            --channel-id "${{ github.event.inputs.channel_id }}" \
+            --category "${{ github.event.inputs.category }}" \
+            --flavor "${{ github.event.inputs.flavor }}" \
+            --premise "${{ github.event.inputs.custom_brief }}"
+      - name: Commit Season Plan
+        run: |
+          git config user.name "AIRA Studio Bot"
+          git config user.email "bot@reelstudio.local"
+          git add data/channels.json data/series_registry.json data/catalog.json 2>/dev/null || true
+          git diff --cached --quiet || git commit -m "chore(anime): planned 30-ep season for ${{ github.event.inputs.channel_id }} [skip ci]"
+          git pull --rebase --autostash origin main || true
+          git push

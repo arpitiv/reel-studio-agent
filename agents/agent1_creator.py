@@ -5,11 +5,12 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "agents"))
 from agent3_watchdog import format_ceo_dispatch, send_email_alert, send_telegram
 from story_room import advance_series_state, call_gemini_json, create_approved_script, load_json, log_mistake, sanitize_err, save_json
 from song_reel_v23 import mark_song_posted, pick_scheduled_song_for_brand
-from video_producer import produce_and_publish
+from video_producer import produce_and_publish, produce_and_publish_anime
 
 
 
@@ -56,21 +57,28 @@ Return ONLY valid JSON:
         return ""
 
 def run_brand(brand: dict, config: dict, history: dict, insights: dict, custom_topic: str = "", skip_jitter: bool = False, force_song: bool = False, story_ad_mode: bool = False) -> dict:
-    mode_tag = " [SUNDAY BUTTERFLY STORY-AD]" if story_ad_mode else ""
-    print(f"\n=== [AIRA STUDIO OS v23.6]{mode_tag} Brand: {brand['id']} ({brand['name']}) ===")
-    # Department 1: Song Vault Weekly Autopilot (Tue/Thu/Sun) -> falls back cleanly to Story Room
-    plan = None
-    if not custom_topic and not story_ad_mode:
-        plan = pick_scheduled_song_for_brand(brand, history, force_song=force_song)
-    if plan is not None:
-        print(f"[SONG VAULT v23.6] Scheduled rap reel selected: {plan['song_id']} -> {plan['title']}")
-    else:
-        plan = create_approved_script(brand, config, history, insights, custom_topic, story_ad_mode=story_ad_mode)
+    is_anime = (brand.get("content_engine") == "anime_series") and not story_ad_mode and not force_song
+    mode_tag = " [SUNDAY BUTTERFLY STORY-AD]" if story_ad_mode else (" [20-PHOTO ANIME ENGINE]" if is_anime else " [NORMAL]")
+    print(f"\n=== [AIRA STUDIO OS v24.0]{mode_tag} Brand: {brand['id']} ({brand['name']}) ===")
 
-    # Department 2: Video Producer (Lyra Fast-Cut Cinema + Locked Voice/Style + 2-Pass AIRA Vision Gate)
-    prod = produce_and_publish(brand, config, plan, skip_jitter=skip_jitter)
-    render_meta = prod["render_meta"]
-    pub_results = prod["publish"]
+    if is_anime:
+        plan, prod = produce_and_publish_anime(brand, config, custom_topic=custom_topic, skip_jitter=skip_jitter)
+        render_meta = prod["render_meta"]
+        pub_results = prod["publish"]
+    else:
+        # Department 1: Song Vault Weekly Autopilot (Tue/Thu/Sun) -> falls back cleanly to Story Room
+        plan = None
+        if not custom_topic and not story_ad_mode:
+            plan = pick_scheduled_song_for_brand(brand, history, force_song=force_song)
+        if plan is not None:
+            print(f"[SONG VAULT v24.0] Scheduled rap reel selected: {plan['song_id']} -> {plan['title']}")
+        else:
+            plan = create_approved_script(brand, config, history, insights, custom_topic, story_ad_mode=story_ad_mode)
+
+        # Department 2: Video Producer (Lyra Fast-Cut Cinema + Locked Voice/Style + 2-Pass AIRA Vision Gate)
+        prod = produce_and_publish(brand, config, plan, skip_jitter=skip_jitter)
+        render_meta = prod["render_meta"]
+        pub_results = prod["publish"]
 
     if plan.get("song_mode"):
         mark_song_posted(plan["song_id"], brand["id"])

@@ -1,27 +1,35 @@
-const CACHE = 'aira-studio-os-v23-6-0';
-self.addEventListener('install', (e) => {
+const CACHE_NAME = 'aira-studio-os-v24-0';
+const CORE_ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
+
+self.addEventListener('install', (event) => {
   self.skipWaiting();
-});
-self.addEventListener('activate', (e) => {
-  e.waitUntil(
-    caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
-      .then(() => self.clients.claim())
+  event.waitUntil(
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(CORE_ASSETS).catch(() => {}))
   );
 });
-self.addEventListener('fetch', (e) => {
-  if (e.request.method !== 'GET') return;
-  const url = new URL(e.request.url);
-  if (url.origin !== self.location.origin) return;
-  // Network-first with no-store so app UI updates IMMEDIATELY after every push!
-  e.respondWith(
-    fetch(e.request, { cache: 'no-store' })
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    caches.keys().then((keys) =>
+      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
+    ).then(() => self.clients.claim())
+  );
+});
+
+self.addEventListener('fetch', (event) => {
+  const url = event.request.url;
+  if (event.request.method !== 'GET' || url.includes('api.github.com') || url.includes('googleapis.com') || url.includes('groq.com')) {
+    return;
+  }
+  event.respondWith(
+    fetch(event.request)
       .then((res) => {
-        if (res && res.ok) {
+        if (res && res.status === 200 && res.type === 'basic') {
           const clone = res.clone();
-          caches.open(CACHE).then((c) => c.put(e.request, clone)).catch(() => {});
+          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone)).catch(() => {});
         }
         return res;
       })
-      .catch(() => caches.match(e.request))
+      .catch(() => caches.match(event.request))
   );
 });

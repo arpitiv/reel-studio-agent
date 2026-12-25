@@ -1,5 +1,5 @@
 {
-  "version": "23.6",
+  "version": "24.0",
   "team": {
     "founder_name": "Arpit",
     "aira": {
@@ -40,8 +40,8 @@
       "gemini-4-neon"
     ],
     "image_fallback_order": [
-      "gemini_image",
       "cloudflare",
+      "gemini_image",
       "huggingface",
       "pollinations"
     ],
@@ -121,7 +121,8 @@
       "cast_style": "animal",
       "target_duration_sec": "55-75",
       "visual_engine": "storybook_v18",
-      "_synced_theme_sig": "||Hard Life Truths, Ego, Karma & Real Human Relationships told in crisp 1:1 Indian storybook style (@sochozaratv & @thoughtsover.life vibe)."
+      "content_engine": "normal",
+      "legacy_name": "Kahaani & Books IN"
     },
     {
       "id": "brand_2_whatif",
@@ -186,7 +187,10 @@
       "target_duration_sec": "55-75",
       "visual_engine": "storybook_v18",
       "character_bible": "Sharp observant young Indian narrator and friends in modern casual hoodies/shirts, expressive eyes, moody warm-amber vs deep-indigo 2D graphic-novel style",
-      "_synced_theme_sig": "||Real-Life Human Psychology, Fake Friends Detection, Manipulation Defense & Sharp Social Intelligence in everyday conversational Hinglish."
+      "content_engine": "anime_series",
+      "anime_category": "mind_game",
+      "anime_flavor": "dark_gritty",
+      "legacy_name": "Kya Hota Agar IN"
     },
     {
       "id": "brand_3_thriller",
@@ -252,7 +256,10 @@
       "target_duration_sec": "55-75",
       "visual_engine": "storybook_v18",
       "character_bible": "Authentic middle-class Indian family (father in simple shirt, mother in cotton saree, young son/daughter) in warm nostalgic 2D storybook ink illustration",
-      "_synced_theme_sig": "||Relatable Indian Middle-Class Family, Parents' Silent Love, Privacy & 'Log Kya Kahenge' Reality (@sochozaratv & @unkahi_truth_ style)."
+      "content_engine": "anime_series",
+      "anime_category": "action_romance",
+      "anime_flavor": "dark_gritty",
+      "legacy_name": "Aage Kya Hoga IN"
     },
     {
       "id": "brand_4_paisa",
@@ -317,7 +324,10 @@
       "target_duration_sec": "55-75",
       "visual_engine": "storybook_v18",
       "character_bible": "Relatable young salaried Indian professional in crisp casual office shirt, modern urban apartment/cafe scenes, clean teal-and-gold 2D editorial illustration",
-      "_synced_theme_sig": "||Indian Middle-Class Money Psychology, EMI & Show-Off Traps, Salary Reality & Smart Financial Mindset in raw relatable Hinglish."
+      "content_engine": "anime_series",
+      "anime_category": "revenge_regression",
+      "anime_flavor": "savage_fast",
+      "legacy_name": "Paisa & Dimag IN"
     },
     {
       "id": "brand_5_cinedecode",
@@ -381,7 +391,10 @@
       "target_duration_sec": "55-75",
       "visual_engine": "storybook_v18",
       "character_bible": "Relatable Indian college/hostel student in casual t-shirt or hoodie at a late-night study desk or rooftop, warm atmospheric 2D storybook illustration",
-      "_synced_theme_sig": "||Student Mindset, Comfort Zone, Phone/Dopamine Trap, Hostel Life, Nazar Psychology & Real Self-Growth for Indian youth."
+      "content_engine": "anime_series",
+      "anime_category": "underdog_action",
+      "anime_flavor": "savage_fast",
+      "legacy_name": "CineDecode 2D"
     },
     {
       "id": "brand_6_world_en",
@@ -445,7 +458,8 @@
       "target_duration_sec": "55-75",
       "visual_engine": "storybook_v18",
       "character_bible": "Calm, observant modern person in minimalist dark coat or sweater in quiet urban rain, library, or evening cafe scenes, soulful 2D ink-and-wash storybook art",
-      "_synced_theme_sig": "||Global Human Psychology, Stoic Wisdom, Quiet Confidence, Overthinking & Social Intelligence in crisp, calm, high-retention English."
+      "content_engine": "normal",
+      "legacy_name": "How The World Works EN"
     }
   ]
 }

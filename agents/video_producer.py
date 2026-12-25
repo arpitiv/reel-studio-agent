@@ -1533,3 +1533,97 @@ def produce_and_publish(brand: dict, config: dict, plan: dict, skip_jitter: bool
                 pub_results["youtube"] = {"status": "error", "error": err_s + hint}
 
     return {"render_meta": render_meta, "publish": pub_results}
+
+
+def produce_and_publish_anime(brand: dict, config: dict, custom_topic: str = "", skip_jitter: bool = False) -> tuple[dict, dict]:
+    """Render 20-photo Anime Episode via anime_engine.bridge and publish through existing YT/IG/Drive/Vault pipeline."""
+    from anime_engine.bridge import produce_anime_episode_for_brand
+
+    with tempfile.TemporaryDirectory() as td:
+        work_dir = Path(td)
+        stamp = datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%d_%H%M")
+        out_mp4 = work_dir / f"{brand['id']}_anime_{stamp}.mp4"
+        plan, render_meta = produce_anime_episode_for_brand(brand, work_dir, out_mp4, custom_topic=custom_topic)
+
+        safe_slug = re.sub(r"[^a-zA-Z0-9_-]+", "_", plan["title"])[:36].strip("_") or "anime_ep"
+        base_title = f"{brand['id']}_{stamp}_{safe_slug}"
+
+        if not skip_jitter:
+            max_j_sec = min(75, max(0, int(config["global"].get("max_jitter_minutes", 1)) * 60))
+            if max_j_sec >= 25:
+                delay_s = random.randint(25, max_j_sec)
+                print(f"[LYRA JITTER] Staggering anime publish by {delay_s}s...")
+                time.sleep(delay_s)
+
+        platforms = brand.get("platforms", {})
+        pub_results = {}
+        caption = plan.get("caption") or plan["title"]
+        seo_tags = plan.get("tags") or ["anime shorts", "hindi anime", "shorts"]
+        yt_cat_id = "1"  # Film & Animation
+
+        pub_results["vault"] = upload_to_github_vault(str(out_mp4), caption, base_title)
+
+        if platforms.get("drive", True):
+            try:
+                folder_id = os.environ.get(brand.get("drive_folder_secret", ""), "") or os.environ.get("DRIVE_FOLDER_DEFAULT", "")
+                pub_results["drive"] = upload_to_drive(str(out_mp4), caption, base_title, folder_id)
+            except Exception as exc:
+                pub_results["drive"] = {"status": "error", "error": str(exc)[:220]}
+
+        prefix = brand.get("secret_prefix", brand["id"].upper())
+        if platforms.get("instagram") or platforms.get("facebook"):
+            try:
+                make_webhook = os.environ.get("MAKE_IG_WEBHOOK_URL", "").strip()
+                ig_uid = os.environ.get(f"{prefix}_IG_USER_ID", "").strip()
+                fb_pid = os.environ.get(f"{prefix}_FB_PAGE_ID", "").strip()
+                meta_token = os.environ.get(f"{prefix}_META_TOKEN", "").strip() or os.environ.get("META_SYSTEM_USER_TOKEN", "").strip()
+                ig_tok = os.environ.get(f"{prefix}_IG_ACCESS_TOKEN", "").strip() or meta_token
+
+                need_ig_make = bool(platforms.get("instagram") and make_webhook and ig_uid)
+                need_ig_direct = bool(platforms.get("instagram") and not need_ig_make and ig_uid and ig_tok)
+                need_fb_direct = bool(platforms.get("facebook") and fb_pid and meta_token)
+
+                if need_ig_make or need_ig_direct or need_fb_direct:
+                    pub_host = upload_temp_public_mp4(str(out_mp4))
+                    if pub_host.get("status") == "ok":
+                        pub_url = pub_host["url"]
+                        if need_ig_make:
+                            try:
+                                pub_results["instagram"] = publish_instagram_via_make(
+                                    pub_url, caption, ig_uid, make_webhook,
+                                    brand_id=brand["id"], title=plan.get("title", ""),
+                                )
+                            except Exception as exc:
+                                pub_results["instagram"] = {"status": "error", "error": str(exc)[:220]}
+                        elif need_ig_direct:
+                            try:
+                                pub_results["instagram"] = publish_instagram_reel(pub_url, caption, ig_uid, ig_tok)
+                            except Exception as exc:
+                                pub_results["instagram"] = {"status": "error", "error": str(exc)[:220]}
+                        if need_fb_direct:
+                            try:
+                                pub_results["facebook"] = publish_facebook_reel(pub_url, caption, fb_pid, meta_token)
+                            except Exception as exc:
+                                pub_results["facebook"] = {"status": "error", "error": str(exc)[:220]}
+                    else:
+                        pub_results["meta_hosting"] = pub_host
+                else:
+                    if platforms.get("instagram"):
+                        pub_results["instagram"] = {"status": "skipped", "reason": f"Missing MAKE_IG_WEBHOOK_URL or {prefix}_IG_USER_ID"}
+            except Exception as exc:
+                pub_results["meta_hosting"] = {"status": "error", "error": str(exc)[:220]}
+
+        if platforms.get("youtube"):
+            try:
+                pub_results["youtube"] = publish_youtube_short(
+                    str(out_mp4), plan["title"], caption, seo_tags,
+                    os.environ.get("YT_CLIENT_ID", ""), os.environ.get("YT_CLIENT_SECRET", ""),
+                    os.environ.get(f"{prefix}_YT_REFRESH_TOKEN", ""), category_id=yt_cat_id,
+                )
+            except Exception as exc:
+                err_s = str(exc)[:220]
+                hint = f" (Update {prefix}_YT_REFRESH_TOKEN in GitHub Secrets)" if "invalid_grant" in err_s.lower() else ""
+                print(f"[PUBLISH WARN] YouTube upload failed for {brand['id']}: {err_s}{hint}")
+                pub_results["youtube"] = {"status": "error", "error": err_s + hint}
+
+    return plan, {"render_meta": render_meta, "publish": pub_results}

@@ -1,0 +1,57 @@
+{
+  "version": "24.0",
+  "channels": [
+    {
+      "id": "brand_2_whatif",
+      "slot": 2,
+      "name": "Dimag Ki Chaal",
+      "category": "mind_game",
+      "flavor": "dark_gritty",
+      "daily_time_ist": "05:30",
+      "autopilot_enabled": true,
+      "status": "active",
+      "active_season_id": "",
+      "archived_seasons": [],
+      "custom_brief": ""
+    },
+    {
+      "id": "brand_3_thriller",
+      "slot": 3,
+      "name": "Ghar Aur Samaaj",
+      "category": "action_romance",
+      "flavor": "dark_gritty",
+      "daily_time_ist": "06:00",
+      "autopilot_enabled": true,
+      "status": "active",
+      "active_season_id": "",
+      "archived_seasons": [],
+      "custom_brief": ""
+    },
+    {
+      "id": "brand_4_paisa",
+      "slot": 4,
+      "name": "Paisa & Dimag IN",
+      "category": "revenge_regression",
+      "flavor": "savage_fast",
+      "daily_time_ist": "06:30",
+      "autopilot_enabled": true,
+      "status": "active",
+      "active_season_id": "",
+      "archived_seasons": [],
+      "custom_brief": ""
+    },
+    {
+      "id": "brand_5_cinedecode",
+      "slot": 5,
+      "name": "Soch Badlo Youth",
+      "category": "underdog_action",
+      "flavor": "savage_fast",
+      "daily_time_ist": "07:00",
+      "autopilot_enabled": true,
+      "status": "active",
+      "active_season_id": "",
+      "archived_seasons": [],
+      "custom_brief": ""
+    }
+  ]
+}
