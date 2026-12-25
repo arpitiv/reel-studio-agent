@@ -304,7 +304,7 @@ a { color: var(--accent); text-decoration: none; }
     </div>
     <div>
       <div class="brand-title" id="headerTitle">AIRA Studio</div>
-      <div class="brand-sub" id="headerSub">v24.9 · Full Vault Control</div>
+      <div class="brand-sub" id="headerSub">v24.9.1 · Full Vault Control</div>
     </div>
   </div>
   <div class="top-actions">
@@ -1313,7 +1313,7 @@ function openSheet(kind, param = '') {
       <div class="field"><label>Improvement Note</label><textarea id="rcTxt" rows="3" placeholder="What to sharpen in script/cliffhanger?"></textarea></div>
       <button class="btn btn-primary" onclick="triggerWorkflow(getRepo(),'anime_recheck_episode.yml',{season_id:'${esc(sid)}',ep:'${esc(ep)}',feedback:$('rcTxt').value.trim()},'Recheck EP ${esc(ep)}');closeSheet();">Run Recheck</button>
     `;
-  } else if (type === 'deepDiveCustom') {
+  } else if (kind === 'deepDiveCustom') {
     const opts = BF_DEEP_DIVES_CATALOG.map((c) => `<option value="${esc(c.id)}">${esc(c.label)}</option>`).join('');
     body.innerHTML = `
       <div class="sheet-handle"></div>
@@ -1343,10 +1343,10 @@ function openSheet(kind, param = '') {
       </div>
       <button class="btn btn-primary" onclick="submitDeepDiveCustom()">Render for Butterfly + YouTube</button>
     `;
-  } else if (type === 'deepDiveDelete') {
-    const itemId = arg?.id || '';
-    const itemTitle = arg?.title || itemId;
-    const ytId = arg?.yt_id || '';
+  } else if (kind === 'deepDiveDelete') {
+    const itemId = param?.id || '';
+    const itemTitle = param?.title || itemId;
+    const ytId = param?.yt_id || '';
     body.innerHTML = `
       <div class="sheet-handle"></div>
       <div class="sheet-head"><div class="sheet-title" style="color:var(--red);">Delete Deep-Dive Permanently?</div><button class="btn btn-soft btn-sm" onclick="closeSheet()">Cancel</button></div>
