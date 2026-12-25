@@ -4943,6 +4943,68 @@
         "likes": null,
         "comments": null
       }
+    },
+    {
+      "timestamp": "2026-12-25T02:26:27.331176+00:00",
+      "brand_id": "brand_5_cinedecode",
+      "blueprint_id": "original",
+      "song_mode": false,
+      "story_ad_mode": false,
+      "song_id": "",
+      "title": "Topper Kyun Haara Backbencher Se?",
+      "hook": "College ke gold medalist topper ko teen saal baad ek job tak nahi mili!",
+      "caption": "College ke marks sirf gate kholte hain, par real life mein daily habits aur skill hi jeet dilati hain. Tumhara next step kya hai? #StudentMindset #SochBadloYouth #SelfGrowthIndia #DopamineTrap",
+      "tags": [
+        "topper vs average student",
+        "student mindset india",
+        "dopamine trap study",
+        "daily habits youth",
+        "soch badlo youth"
+      ],
+      "topic": "Consistent daily real-world habits and rejection tolerance beat exam-only marks and dopamine perfectionism.",
+      "summary": "A gold-medalist topper struggles for a job while a twice-failed classmate builds a thriving startup. The real gap is exam-marks dopamine versus consistent daily skill-building.",
+      "template": "zack_rapid",
+      "recovery_mode": false,
+      "duration": 60.06,
+      "beats_count": 13,
+      "quality_score": 8,
+      "visual_score": 9.9,
+      "visual_fixes": 0,
+      "aira_verdict": "Opens on a high-stakes placement crisis, contrasts dopamine-driven rote study with daily micro-habits, and lands a sharp founder-interview twist.",
+      "image_providers": [
+        "panchatantra_stock_v22"
+      ],
+      "tts_engine": "gemini_1call",
+      "publish": {
+        "vault": {
+          "status": "ok",
+          "asset_id": 938031488,
+          "blob_sha": "36ebd06219d869bd318f1edf55e2b7f10dad561c",
+          "filename": "brand_5_cinedecode_20261225_0222_Topper_Kyun_Haara_Backbencher_Se.mp4",
+          "asset_api_url": "https://api.github.com/repos/arpitiv/reel-studio-agent/releases/assets/938031488",
+          "download_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/reels-vault/brand_5_cinedecode_20261225_0222_Topper_Kyun_Haara_Backbencher_Se.mp4",
+          "size_bytes": 17060507
+        },
+        "drive": {
+          "status": "skipped",
+          "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy."
+        },
+        "instagram": {
+          "status": "ok",
+          "provider": "make_webhook",
+          "ig_user_id": "17841475136584035",
+          "response": "Accepted"
+        },
+        "youtube": {
+          "status": "ok",
+          "video_id": "5FfH8Y3yiwA"
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
     }
   ]
 }
