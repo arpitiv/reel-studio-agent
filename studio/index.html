@@ -290,6 +290,8 @@ a { color: var(--accent); text-decoration: none; }
 .bf-dl-btns { display:flex; gap:6px; flex-shrink:0; }
 .bf-dl-a { display:inline-flex; align-items:center; justify-content:center; padding:6px 10px; border-radius:10px; font-size:11.5px; font-weight:700; text-decoration:none; background:#EEF2FF; color:#4338CA; border:1px solid #C7D2FE; }
 .bf-dl-a.hi { background:#ECFDF5; color:#047857; border-color:#A7F3D0; }
+.bf-dl-a.yt { background:#FEF2F2; color:#DC2626; border-color:#FECACA; }
+.bf-dl-a.del { background:#FFF1F2; color:#BE123C; border-color:#FECDD3; cursor:pointer; }
 </style>
 </head>
 <body>
@@ -302,7 +304,7 @@ a { color: var(--accent); text-decoration: none; }
     </div>
     <div>
       <div class="brand-title" id="headerTitle">AIRA Studio</div>
-      <div class="brand-sub" id="headerSub">v24.8 · Showrunner v2</div>
+      <div class="brand-sub" id="headerSub">v24.9 · Full Vault Control</div>
     </div>
   </div>
   <div class="top-actions">
@@ -436,6 +438,31 @@ a { color: var(--accent); text-decoration: none; }
 const CINEMA_REPO = 'arpitiv/aira-cinema-engine';
 const BF_MANIFEST_URL = 'https://huggingface.co/datasets/airastudieo/butterfly-academy-cdn/raw/main/butterfly_videos.json';
 const BF_MANIFEST_FALLBACK_URL = 'https://huggingface.co/datasets/airastudieo/butterfly-academy-cdn/resolve/main/butterfly_videos.json';
+const BF_DEEP_DIVES_CATALOG = [{"id": "crash_1929", "type": "crash", "label": "#01 · 1929 Great Depression (-89%)"}, {"id": "crash_1987", "type": "crash", "label": "#02 · 1987 Black Monday (-22.6%/1d)"}, {"id": "crash_1992", "type": "crash", "label": "#03 · 1992 Harshad Mehta Scam (-54%)"}, {"id": "crash_1997", "type": "crash", "label": "#04 · 1997 Asian Financial Crisis (-60%)"}, {"id": "crash_2000", "type": "crash", "label": "#05 · 2000 Dot-Com Bubble (-78%)"}, {"id": "crash_2001", "type": "crash", "label": "#06 · 2001 Ketan Parekh Scam (-35%)"}, {"id": "crash_2008", "type": "crash", "label": "#07 · 2008 Global Financial Crisis (-60%)"}, {"id": "crash_2018", "type": "crash", "label": "#08 · 2018 IL&FS NBFC Crisis (-45%)"}, {"id": "crash_2020", "type": "crash", "label": "#09 · 2020 COVID Flash Crash (-38%)"}, {"id": "crash_2022", "type": "crash", "label": "#10 · 2022 Tech & Crypto Winter (-77%)"}, {"id": "comp_reliance", "type": "company", "label": "#11 · Reliance Industries Rise & Model"}, {"id": "comp_tcs", "type": "company", "label": "#12 · TCS Business Model & Moat"}, {"id": "comp_hdfcbank", "type": "company", "label": "#13 · HDFC Bank Rise & Moat"}, {"id": "comp_nvidia", "type": "company", "label": "#14 · NVIDIA Rise & CUDA Moat"}, {"id": "comp_apple", "type": "company", "label": "#15 · Apple Ecosystem & Margin Moat"}, {"id": "comp_bajajfin", "type": "company", "label": "#16 · Bajaj Finance Rise & Model"}, {"id": "comp_titan", "type": "company", "label": "#17 · Titan & Tanishq Rise"}, {"id": "comp_dmart", "type": "company", "label": "#18 · DMart Everyday Low Cost Model"}, {"id": "comp_asianpaints", "type": "company", "label": "#19 · Asian Paints Distribution Moat"}, {"id": "comp_airtel", "type": "company", "label": "#20 · Bharti Airtel Survival & Moat"}, {"id": "comp_tatamotors", "type": "company", "label": "#21 · Tata Motors Turnaround & EV"}, {"id": "comp_berkshire", "type": "company", "label": "#22 · Berkshire Hathaway Float Model"}, {"id": "comp_alphabet", "type": "company", "label": "#23 · Google Search & YouTube Moat"}, {"id": "comp_microsoft", "type": "company", "label": "#24 · Microsoft Cloud & Enterprise Moat"}, {"id": "comp_amazon", "type": "company", "label": "#25 · Amazon Flywheel & AWS Moat"}, {"id": "comp_zomato", "type": "company", "label": "#26 · Zomato & Blinkit Business Model"}, {"id": "comp_infosys", "type": "company", "label": "#27 · Infosys Rise & Global Delivery"}, {"id": "comp_lt", "type": "company", "label": "#28 · L&T Infra & Order-Book Moat"}, {"id": "comp_sbi", "type": "company", "label": "#29 · SBI Scale & Deposit Fortress"}, {"id": "comp_hul", "type": "company", "label": "#30 · HUL Distribution & Brand Moat"}, {"id": "comp_maruti", "type": "company", "label": "#31 · Maruti Suzuki Scale & Service Moat"}, {"id": "comp_sunpharma", "type": "company", "label": "#32 · Sun Pharma Specialty Moat"}, {"id": "comp_kotak", "type": "company", "label": "#33 · Kotak Bank Capital Discipline"}, {"id": "comp_tesla", "type": "company", "label": "#34 · Tesla Business Model & Risks"}, {"id": "comp_netflix", "type": "company", "label": "#35 · Netflix Disruption & Scale Moat"}];
+function buildDlUrl(dlUrl, hfUrl) {
+  if (dlUrl && String(dlUrl).trim()) return String(dlUrl).trim();
+  const base = String(hfUrl || '').split('?')[0].trim();
+  return base ? base + '?download=true' : '';
+}
+function downloadVaultMp4(dlUrl, hfUrl, fname) {
+  const hasMirror = Boolean(dlUrl && String(dlUrl).trim());
+  const url = buildDlUrl(dlUrl, hfUrl);
+  if (!url) return toast('MP4 URL not ready yet');
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = fname || 'butterfly_video.mp4';
+  if (!hasMirror) {
+    a.target = '_blank';
+    a.rel = 'noopener';
+    toast('Opening CDN — tap Sync Mirror once for instant Jio-proof MP4 download');
+  } else {
+    toast('Downloading ' + (fname || 'MP4') + '...');
+  }
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(() => a.remove(), 250);
+}
+
 const DEFAULT_BRANDS = [
   { id: 'brand_1_suspense', slot: 1, name: 'Asli Sach Stories', legacy: 'Kahaani & Books', engine: 'normal', sub: 'Hindi Stories · YT + IG', slot_ist: '03:45 IST', platforms: ['YT', 'IG'] },
   { id: 'brand_2_whatif', slot: 2, name: 'Kuro Chaal', legacy: 'Mind-Game Anime', engine: 'anime_series', category: 'mind_game', flavor: 'dark_gritty', sub: 'Mind-Game Thriller · Dark', slot_ist: '04:30 IST', platforms: ['YT'] },
@@ -745,8 +772,13 @@ function renderButterflyVault(vaultId) {
     const rowsHtml = filtered.length ? filtered.map((ls) => {
       const enUrl = ls.video_url_en || ls.video_url || '';
       const hiUrl = ls.video_url_hi || '';
-      const ytTag = ls.yt_id ? `<span class="badge badge-bf">YT Live</span>` : `<span class="badge badge-paused">Pending YT</span>`;
+      const dlEn = ls.dl_url_en || '';
+      const dlHi = ls.dl_url_hi || '';
+      const ytTag = ls.yt_id
+        ? `<a class="badge badge-bf" style="text-decoration:none;" href="https://youtube.com/watch?v=${esc(ls.yt_id)}" target="_blank" rel="noopener">YT Live ↗</a>`
+        : `<span class="badge badge-paused">Pending YT</span>`;
       const dur = ls.duration_en || ls.duration ? `${ls.duration_en || ls.duration}s` : '';
+      const lid = String(ls.id || 'lesson').replace(/[^a-zA-Z0-9_-]/g, '_');
       return `
         <div class="bf-dl-row">
           <div style="min-width:0;flex:1;">
@@ -754,17 +786,21 @@ function renderButterflyVault(vaultId) {
             <div class="bf-dl-meta">${ytTag} ${dur ? `<span>${esc(dur)}</span>` : ''} <span>${esc(ls.date || '')}</span></div>
           </div>
           <div class="bf-dl-btns">
-            ${enUrl ? `<a class="bf-dl-a" href="${esc(enUrl)}?download=true" target="_blank" rel="noopener">EN ↓</a>` : ''}
-            ${hiUrl ? `<a class="bf-dl-a hi" href="${esc(hiUrl)}?download=true" target="_blank" rel="noopener">HI ↓</a>` : ''}
+            ${(dlEn || enUrl) ? `<button type="button" class="bf-dl-a" onclick="downloadVaultMp4('${esc(dlEn)}','${esc(enUrl)}','butterfly_${esc(lid)}_en.mp4')">EN ↓</button>` : ''}
+            ${(dlHi || hiUrl) ? `<button type="button" class="bf-dl-a hi" onclick="downloadVaultMp4('${esc(dlHi)}','${esc(hiUrl)}','butterfly_${esc(lid)}_hi.mp4')">HI ↓</button>` : ''}
           </div>
         </div>`;
     }).join('') : `<div class="card" style="text-align:center;color:#64748B;font-size:13px;">${entries.length ? 'No matching chapters found.' : (state.bfError ? 'CDN sync error (' + esc(state.bfError) + ') — tap Refresh.' : 'No rendered lessons yet — Run Daily Batch chalate hi saare EN + HI lessons yahan 1-tap download ke liye aa jayenge.')}</div>`;
 
+    const missingMirror = entries.some((x) => !x.dl_url_en);
     $('cdTabOverview').innerHTML = `
       <div class="card" style="margin-bottom:12px;">
-        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
           <strong style="font-size:14px;">Rendered Lessons: ${entries.length} / 121</strong>
-          <button class="btn btn-soft btn-sm" style="width:auto;" onclick="fetchButterflyManifest();toast('Refreshed CDN');">Refresh</button>
+          <div style="display:flex;gap:6px;">
+            ${missingMirror ? `<button class="btn btn-primary btn-sm" style="width:auto;padding:6px 10px;" onclick="triggerWorkflow(CINEMA_REPO,'butterfly_deep_dives.yml',{action:'sync_mirrors'},'Sync MP4 Mirrors')">Sync Mirror</button>` : ''}
+            <button class="btn btn-soft btn-sm" style="width:auto;" onclick="fetchButterflyManifest();toast('Refreshed CDN');">Refresh</button>
+          </div>
         </div>
         <div class="prog bf" style="margin-bottom:10px;"><i style="width:${Math.min(100, Math.round((entries.length / 121) * 100))}%"></i></div>
         <input type="text" placeholder="Search chapter (e.g. 0.1, Inflation, Survival)..." value="${esc(state.bfSearch || '')}" oninput="state.bfSearch=this.value;renderButterflyVault('bf_academy_vault');" style="width:100%;padding:9px 12px;border:1px solid #E2E8F0;border-radius:12px;font-size:13px;outline:none;" />
@@ -778,27 +814,35 @@ function renderButterflyVault(vaultId) {
     const rowsHtml = filtered.length ? filtered.map((it) => {
       const enUrl = it.video_url_en || it.video_url || '';
       const hiUrl = it.video_url_hi || '';
-      const ytTag = it.yt_id ? `<span class="badge badge-bfyt">YT Live</span>` : `<span class="badge badge-paused">CDN Only</span>`;
+      const dlEn = it.dl_url_en || '';
+      const dlHi = it.dl_url_hi || '';
+      const ytTag = it.yt_id
+        ? `<a class="badge badge-bfyt" style="text-decoration:none;" href="https://youtube.com/watch?v=${esc(it.yt_id)}" target="_blank" rel="noopener">YT Live ↗</a>`
+        : `<span class="badge badge-paused">CDN Only</span>`;
       const dur = it.duration_en || it.duration ? `${Math.round(it.duration_en || it.duration)}s` : '';
+      const did = String(it.id || 'deepdive').replace(/[^a-zA-Z0-9_-]/g, '_');
+      const dispTitle = it.short_title || it.title || it.id;
       return `
         <div class="bf-dl-row">
           <div style="min-width:0;flex:1;">
-            <div class="bf-dl-title">${esc(it.short_title || it.title || it.id)}</div>
+            <div class="bf-dl-title">${esc(dispTitle)}</div>
             <div class="bf-dl-meta">${ytTag} <span>${esc(it.type || 'Deep-Dive')}</span> ${dur ? `<span>${esc(dur)}</span>` : ''} <span>${esc(it.date || '')}</span></div>
           </div>
           <div class="bf-dl-btns">
-            ${enUrl ? `<a class="bf-dl-a" href="${esc(enUrl)}?download=true" target="_blank" rel="noopener">EN ↓</a>` : ''}
-            ${hiUrl ? `<a class="bf-dl-a hi" href="${esc(hiUrl)}?download=true" target="_blank" rel="noopener">HI ↓</a>` : ''}
+            ${(dlEn || enUrl) ? `<button type="button" class="bf-dl-a" onclick="downloadVaultMp4('${esc(dlEn)}','${esc(enUrl)}','butterfly_${esc(did)}_en.mp4')">EN ↓</button>` : ''}
+            ${(dlHi || hiUrl) ? `<button type="button" class="bf-dl-a hi" onclick="downloadVaultMp4('${esc(dlHi)}','${esc(hiUrl)}','butterfly_${esc(did)}_hi.mp4')">HI ↓</button>` : ''}
+            <button type="button" class="bf-dl-a del" onclick="openSheet('deepDiveDelete',{id:'${esc(it.id)}',title:'${esc(dispTitle)}',yt_id:'${esc(it.yt_id || '')}'})" title="Delete from Butterfly App + YT">Del</button>
           </div>
         </div>`;
-    }).join('') : `<div class="card" style="text-align:center;color:#64748B;font-size:13px;line-height:1.5;"><strong>Phase 2 Vault Ready</strong><br/>Market Crash Deep-Dives aur Company Analysis (2–3 min) videos jaise hi publish honge, saare yahan 1-tap MP4 download ke liye dikhenge (YT + App + IG ready).</div>`;
+    }).join('') : `<div class="card" style="text-align:center;color:#64748B;font-size:13px;line-height:1.5;"><strong>Phase 2 Vault Ready</strong><br/>Market Crash Deep-Dives aur Company Analysis (2–3 min) videos jaise hi publish honge, saare yahan 1-tap MP4 download + Delete control ke saath dikhenge (YT + App + IG ready).</div>`;
 
     $('cdTabOverview').innerHTML = `
       <div class="card" style="margin-bottom:12px;">
-        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:8px;flex-wrap:wrap;">
           <strong style="font-size:14px;">Deep-Dives: ${items.length} / 35</strong>
           <div style="display:flex;gap:6px;">
-            <button class="btn btn-primary btn-sm" style="width:auto;padding:6px 10px;" onclick="triggerWorkflow(CINEMA_REPO,'butterfly_deep_dives.yml',{batch_size:'1'},'Butterfly Deep-Dive')">Run Now</button>
+            <button class="btn btn-primary btn-sm" style="width:auto;padding:6px 10px;" onclick="triggerWorkflow(CINEMA_REPO,'butterfly_deep_dives.yml',{action:'render_next',batch_size:'1'},'Next Deep-Dive')">Run Next</button>
+            <button class="btn btn-soft btn-sm" style="width:auto;padding:6px 10px;" onclick="openSheet('deepDiveCustom')">+ Custom</button>
             <button class="btn btn-soft btn-sm" style="width:auto;" onclick="fetchButterflyManifest();toast('Refreshed Vault');">Refresh</button>
           </div>
         </div>
@@ -1269,6 +1313,51 @@ function openSheet(kind, param = '') {
       <div class="field"><label>Improvement Note</label><textarea id="rcTxt" rows="3" placeholder="What to sharpen in script/cliffhanger?"></textarea></div>
       <button class="btn btn-primary" onclick="triggerWorkflow(getRepo(),'anime_recheck_episode.yml',{season_id:'${esc(sid)}',ep:'${esc(ep)}',feedback:$('rcTxt').value.trim()},'Recheck EP ${esc(ep)}');closeSheet();">Run Recheck</button>
     `;
+  } else if (type === 'deepDiveCustom') {
+    const opts = BF_DEEP_DIVES_CATALOG.map((c) => `<option value="${esc(c.id)}">${esc(c.label)}</option>`).join('');
+    body.innerHTML = `
+      <div class="sheet-handle"></div>
+      <div class="sheet-head"><div class="sheet-title">Create Specific / Custom Deep-Dive</div><button class="btn btn-soft btn-sm" onclick="closeSheet()">Close</button></div>
+      <p style="font-size:12.5px;color:#475569;margin-bottom:12px;line-height:1.45;">Renders <strong>BOTH EN + HI</strong> for Butterfly App &amp; CH-08 Vault, and uploads <strong>English</strong> to Butterfly Official YouTube.</p>
+      <div style="margin-bottom:12px;">
+        <label style="display:block;font-size:12px;font-weight:700;margin-bottom:5px;">Option A: Specific Catalog Crash / Company</label>
+        <select id="ddTargetId" style="width:100%;padding:10px;border:1px solid #E2E8F0;border-radius:12px;font-size:13px;background:#fff;">
+          <option value="">-- Or enter Custom Topic below --</option>
+          ${opts}
+        </select>
+      </div>
+      <div style="margin-bottom:10px;">
+        <label style="display:block;font-size:12px;font-weight:700;margin-bottom:5px;">Option B: Special-Case Custom Title</label>
+        <input id="ddCustomTitle" type="text" placeholder="e.g. 2026 Gold vs Nifty Crash Analysis" style="width:100%;padding:10px;border:1px solid #E2E8F0;border-radius:12px;font-size:13px;" />
+      </div>
+      <div style="margin-bottom:10px;">
+        <label style="display:block;font-size:12px;font-weight:700;margin-bottom:5px;">Type</label>
+        <select id="ddCustomType" style="width:100%;padding:10px;border:1px solid #E2E8F0;border-radius:12px;font-size:13px;background:#fff;">
+          <option value="crash">Crash Report Deep-Dive</option>
+          <option value="company">Company Analysis Deep-Dive</option>
+        </select>
+      </div>
+      <div style="margin-bottom:14px;">
+        <label style="display:block;font-size:12px;font-weight:700;margin-bottom:5px;">Key Numbers / Angle (Optional)</label>
+        <textarea id="ddCustomFocus" rows="3" placeholder="Exact crash %, timeline, root cause, key company moats..." style="width:100%;padding:10px;border:1px solid #E2E8F0;border-radius:12px;font-size:13px;"></textarea>
+      </div>
+      <button class="btn btn-primary" onclick="submitDeepDiveCustom()">Render for Butterfly + YouTube</button>
+    `;
+  } else if (type === 'deepDiveDelete') {
+    const itemId = arg?.id || '';
+    const itemTitle = arg?.title || itemId;
+    const ytId = arg?.yt_id || '';
+    body.innerHTML = `
+      <div class="sheet-handle"></div>
+      <div class="sheet-head"><div class="sheet-title" style="color:var(--red);">Delete Deep-Dive Permanently?</div><button class="btn btn-soft btn-sm" onclick="closeSheet()">Cancel</button></div>
+      <p style="font-size:13px;color:#334155;line-height:1.5;margin-bottom:14px;">
+        <strong>${esc(itemTitle)}</strong> (<code>${esc(itemId)}</code>) will be permanently deleted from:<br/>
+        • Butterfly App &amp; CH-08 Vault<br/>
+        • HuggingFace CDN + GitHub MP4 Mirror<br/>
+        • Butterfly Official YouTube ${ytId ? '(Video ID: ' + esc(ytId) + ')' : '(if uploaded)'}
+      </p>
+      <button class="btn" style="background:var(--red);color:#fff;width:100%;" onclick="triggerWorkflow(CINEMA_REPO,'butterfly_deep_dives.yml',{action:'delete_deep_dive',target_id:'${esc(itemId)}'},'Delete Deep-Dive');closeSheet();">Confirm Delete Everywhere</button>
+    `;
   }
   $('sheetBackdrop').classList.remove('hidden');
 }
@@ -1475,6 +1564,32 @@ renderChannels();
 setInterval(updateClock, 30000);
 fetchButterflyManifest();
 refreshAll();
+
+function submitDeepDiveCustom() {
+  const tid = ($('ddTargetId')?.value || '').trim();
+  const ctitle = ($('ddCustomTitle')?.value || '').trim();
+  const ctype = ($('ddCustomType')?.value || 'crash').trim();
+  const cfocus = ($('ddCustomFocus')?.value || '').trim();
+  if (!tid && !ctitle) return toast('Select a catalog item or enter a custom title');
+  if (ctitle) {
+    triggerWorkflow(CINEMA_REPO, 'butterfly_deep_dives.yml', {
+      action: 'render_custom',
+      batch_size: '1',
+      target_id: tid,
+      custom_title: ctitle,
+      custom_focus: cfocus,
+      custom_type: ctype,
+    }, 'Custom Deep-Dive');
+  } else {
+    triggerWorkflow(CINEMA_REPO, 'butterfly_deep_dives.yml', {
+      action: 'render_specific',
+      batch_size: '1',
+      target_id: tid,
+    }, 'Specific Deep-Dive');
+  }
+  closeSheet();
+}
+
 </script>
 </body>
 </html>
