@@ -277,7 +277,7 @@ a { color: var(--accent); text-decoration: none; }
     </div>
     <div>
       <div class="brand-title" id="headerTitle">AIRA Studio</div>
-      <div class="brand-sub" id="headerSub">v24.0 · 2 Normal + 4 Anime</div>
+      <div class="brand-sub" id="headerSub">v24.1 · 2 Normal + 4 Anime</div>
     </div>
   </div>
   <div class="top-actions">
@@ -381,7 +381,7 @@ a { color: var(--accent); text-decoration: none; }
     </div>
     <div class="btn-row">
       <button class="btn btn-primary btn-sm" onclick="triggerCinemaWorkflow('butterfly_autopilot.yml', { mode: 'daily_batch' }, 'Butterfly Daily Batch')">Run Daily Batch</button>
-      <button class="btn btn-danger btn-sm" onclick="triggerCinemaWorkflow('reset_legacy.yml', {}, 'Wipe Legacy CDN')">Wipe Legacy CDN</button>
+      <button class="btn btn-danger btn-sm" onclick="openSheet('confirmWipe')">Wipe Legacy CDN</button>
     </div>
     <div id="studioRecentRuns" style="margin-top:12px;"></div>
   </div>
@@ -809,6 +809,12 @@ function triggerDailyAll() {
 function triggerSundayStory() {
   triggerWorkflow(getRepo(), 'butterfly_sunday_story.yml', { brand_id: 'brand_4_paisa' }, 'Butterfly Sunday Ad');
 }
+function confirmAndRunWipe() {
+  const val = ($('wipeConfirmInput')?.value || '').trim().toUpperCase();
+  if (val !== 'WIPE') { toast('Type WIPE to confirm'); return; }
+  closeSheet();
+  triggerCinemaWorkflow('reset_legacy.yml', {}, 'Wipe Legacy CDN');
+}
 function triggerCinemaWorkflow(file, inputs, label) {
   triggerWorkflow(CINEMA_REPO, file, inputs, label);
 }
@@ -1055,6 +1061,20 @@ function openSheet(kind, param = '') {
       <div class="sheet-head"><div class="sheet-title">Custom Topic Render</div><button class="btn btn-soft btn-sm" onclick="closeSheet()">Close</button></div>
       <div class="field"><label>Topic / Title</label><input id="ctTxt" placeholder="Enter topic..." /></div>
       <button class="btn btn-primary" onclick="triggerDailyBrand('${esc(param)}',$('ctTxt').value.trim());closeSheet();">Render Now</button>
+    `;
+  } else if (kind === 'confirmWipe') {
+    body.innerHTML = `
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <div class="sheet-title" style="color:var(--red);">Danger: Wipe Butterfly CDN?</div>
+        <button class="btn btn-soft btn-sm" onclick="closeSheet()">Cancel</button>
+      </div>
+      <div class="card-p" style="color:var(--ink);margin-bottom:12px;">This resets <b>butterfly_videos.json</b> and clears all recorded lessons &amp; shorts from the app CDN. Only run this when you want a complete fresh restart.</div>
+      <div class="field">
+        <label>Type <b>WIPE</b> below to confirm</label>
+        <input id="wipeConfirmInput" type="text" placeholder="Type WIPE" autocomplete="off" />
+      </div>
+      <button class="btn btn-danger" style="width:100%;" onclick="confirmAndRunWipe()">Confirm &amp; Wipe Legacy CDN</button>
     `;
   } else if (kind === 'recheckEp') {
     const [sid, ep] = param.split('|');
