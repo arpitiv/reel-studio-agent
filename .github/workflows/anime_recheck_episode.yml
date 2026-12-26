@@ -1,4 +1,4 @@
-name: Anime Engine - Recheck Single Episode
+name: Anime Engine - Full Re-render Single Episode
 
 on:
   workflow_dispatch:
@@ -10,7 +10,7 @@ on:
         description: 'Episode number (1-30)'
         required: true
       feedback:
-        description: 'What to improve in this episode'
+        description: 'What to improve in this episode (optional)'
         required: false
         default: ''
 
@@ -20,29 +20,45 @@ permissions:
 jobs:
   recheck-ep:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: pip install -q requests
-      - name: Recheck Episode Outline
+      - name: Install FFmpeg & Python Engine Dependencies
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+          pip install -q requests pillow numpy
+      - name: Full Kaliyuga v26.1 Re-render (Fresh 2D Manga Art + Voice + MP4)
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
           GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
+          GEMINI_API_KEY_4: ${{ secrets.GEMINI_API_KEY_4 }}
+          GEMINI_API_KEY_5: ${{ secrets.GEMINI_API_KEY_5 }}
+          GEMINI_API_KEYS: ${{ secrets.GEMINI_API_KEYS }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GROQ_API_KEYS: ${{ secrets.GROQ_API_KEYS }}
+          CF_ACCOUNTS: ${{ secrets.CF_ACCOUNTS }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_TOKENS: ${{ secrets.HF_TOKENS }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
         run: |
-          python3 scripts/run_recheck_episode.py \
+          python3 -u scripts/run_recheck_episode.py \
             --season-id "${{ github.event.inputs.season_id }}" \
             --ep "${{ github.event.inputs.ep }}" \
             --feedback "${{ github.event.inputs.feedback }}"
-      - name: Commit Rechecked Episode
+      - name: Commit Re-rendered Episode Metadata
         run: |
           git config user.name "AIRA Studio Bot"
           git config user.email "bot@reelstudio.local"
-          git add data/series_registry.json 2>/dev/null || true
-          git diff --cached --quiet || git commit -m "chore(anime): rechecked ${{ github.event.inputs.season_id }} ep ${{ github.event.inputs.ep }} [skip ci]"
+          git add data/series_registry.json data/catalog.json data/seasons/ 2>/dev/null || true
+          git diff --cached --quiet || git commit -m "chore(anime): full v26.1 re-render ${{ github.event.inputs.season_id }} ep ${{ github.event.inputs.ep }} [skip ci]"
           git pull --rebase --autostash origin main || true
           git push

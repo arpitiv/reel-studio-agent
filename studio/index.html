@@ -304,7 +304,7 @@ a { color: var(--accent); text-decoration: none; }
     </div>
     <div>
       <div class="brand-title" id="headerTitle">AIRA Studio</div>
-      <div class="brand-sub" id="headerSub">v26.0 · Kaliyuga Master Engine</div>
+      <div class="brand-sub" id="headerSub">v26.1 · Kaliyuga + True Re-render</div>
     </div>
   </div>
   <div class="top-actions">
@@ -1503,7 +1503,7 @@ function openSheet(kind, param = '') {
       <div class="sheet-handle"></div>
       <div class="sheet-head"><div class="sheet-title">Fix Episode ${esc(ep)}</div><button class="btn btn-soft btn-sm" onclick="closeSheet()">Close</button></div>
       <div class="field"><label>Improvement Note</label><textarea id="rcTxt" rows="3" placeholder="What to sharpen in script/cliffhanger?"></textarea></div>
-      <button class="btn btn-primary" onclick="triggerWorkflow(getRepo(),'anime_recheck_episode.yml',{season_id:'${esc(sid)}',ep:'${esc(ep)}',feedback:$('rcTxt').value.trim()},'Recheck EP ${esc(ep)}');closeSheet();">Run Recheck</button>
+      <button class="btn btn-primary" onclick="triggerWorkflow(getRepo(),'anime_recheck_episode.yml',{season_id:'${esc(sid)}',ep:'${esc(ep)}',feedback:$('rcTxt').value.trim()},'Recheck EP ${esc(ep)}');closeSheet();">Run Full Re-render (Fresh Art + MP4)</button>
     `;
   } else if (kind === 'deepDiveCustom') {
     const opts = BF_DEEP_DIVES_CATALOG.map((c) => `<option value="${esc(c.id)}">${esc(c.label)}</option>`).join('');

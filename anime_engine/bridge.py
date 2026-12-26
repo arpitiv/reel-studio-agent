@@ -8,7 +8,7 @@ from pathlib import Path
 from datetime import datetime, timezone
 
 from anime_engine.categories import CATEGORIES
-from anime_engine.showrunner import plan_deep_30_episode_season, write_episode_storyboard
+from anime_engine.showrunner import plan_deep_30_episode_season, write_episode_storyboard, recheck_single_episode
 from anime_engine.art_engine import generate_square_panel
 from anime_engine.voice_engine import generate_act_audio, sanitize_dialogue_gender
 from anime_engine.compositor import render_episode_dual
@@ -258,3 +258,133 @@ def produce_anime_episode_for_brand(brand: dict, work_dir: Path, out_mp4: Path, 
         "movie_16x9_url": url_16,
     }
     return plan, render_meta
+
+
+def rerender_specific_episode(season_id: str, ep_num: int, feedback: str = "") -> dict:
+    """v26.1 True Full Re-render: updates beat (if feedback given), regenerates ALL 14-18 2D manga images fresh, voice, and both 9:16 & 16:9 MP4s."""
+    import tempfile
+    if (feedback or "").strip():
+        try:
+            recheck_single_episode(season_id, ep_num, feedback.strip(), str(DATA_DIR))
+            print(f"[Re-render v26.1] Applied feedback to {season_id} EP {ep_num:02d} outline.")
+        except Exception as exc:
+            print(f"[Re-render WARN] Outline feedback skipped ({exc}); continuing full video re-render.")
+
+    # Force fresh storyboard generation under v26.0 Kaliyuga rules
+    sb = write_episode_storyboard(season_id, ep_num, str(DATA_DIR))
+    cat_key = sb.get("category") or "action_romance"
+    cat_cfg = CATEGORIES.get(cat_key, CATEGORIES["action_romance"])
+
+    # Resolve brand_id from existing catalog or channels.json if present
+    brand_id = ""
+    ch_data = _load_json(DATA_DIR / "channels.json", {"channels": []})
+    for c in ch_data.get("channels", []):
+        if c.get("active_season_id") == season_id or season_id in (c.get("archived_seasons") or []):
+            brand_id = c.get("id", "")
+            break
+
+    panels_list = (sb.get("panels") or [])[:18]
+    if not panels_list:
+        raise RuntimeError("Storyboard returned 0 panels — aborting re-render cleanly.")
+
+    # Fresh seed salt so EVERY image regenerates brand-new instead of reusing old cached/same seeds!
+    seed_salt = int(time.time()) % 9973
+    char_a_seed = int(sb.get("char_a", {}).get("seed", 424242)) + seed_salt
+    char_b_seed = int(sb.get("char_b", {}).get("seed", 848484)) + seed_salt
+
+    with tempfile.TemporaryDirectory() as td:
+        work_dir = Path(td)
+        panel_paths = {}
+        real_panels = []
+        missing_pids = []
+        providers_used = set()
+
+        for idx, panel in enumerate(panels_list, start=1):
+            pid = panel.get("id") or f"p{idx}"
+            focus = (panel.get("focus_char") or "A").upper()
+            base_seed = char_b_seed if focus == "B" else char_a_seed
+            p_out = str(work_dir / f"{pid}.png")
+            res_path, prov = generate_square_panel(
+                prompt=panel.get("prompt", cat_cfg["art_style"]),
+                out_path=p_out,
+                seed=base_seed + idx,
+                accent_rgb=cat_cfg["accent_rgb"],
+                return_provider=True,
+            )
+            if res_path and os.path.exists(res_path) and os.path.getsize(res_path) >= 18000:
+                panel_paths[pid] = res_path
+                real_panels.append(res_path)
+                providers_used.add(str(prov))
+                print(f"[Re-render Art] Panel {pid} FRESH via {prov} ({len(real_panels)}/{len(panels_list)} real)")
+            else:
+                missing_pids.append((pid, p_out))
+                print(f"[Re-render Art] Panel {pid} FAILED all 7 real providers.")
+            time.sleep(0.45)
+
+        min_required = min(len(panels_list), max(10, int(math.ceil(len(panels_list) * 0.75))))
+        if len(real_panels) < min_required:
+            raise RuntimeError(
+                f"HARD ART GATE BLOCKED RE-RENDER: Only {len(real_panels)}/{len(panels_list)} fresh real panels generated "
+                f"(need >= {min_required}). Check CF_ACCOUNTS / GEMINI_API_KEYS / HF_TOKEN."
+            )
+
+        for m_idx, (pid, p_out) in enumerate(missing_pids):
+            reuse_src = real_panels[(m_idx * 3) % len(real_panels)]
+            shutil.copy2(reuse_src, p_out)
+            panel_paths[pid] = p_out
+
+        spk_a = sb.get("char_a", {}).get("name", "KAEL")
+        spk_b = sb.get("char_b", {}).get("name", "AIRA")
+        sb["act1_dialogue"] = sanitize_dialogue_gender(
+            sb.get("act1_dialogue", []), spk_a, cat_cfg["voices"]["A"], spk_b, cat_cfg["voices"]["B"]
+        )
+        sb["act2_dialogue"] = sanitize_dialogue_gender(
+            sb.get("act2_dialogue", []), spk_a, cat_cfg["voices"]["A"], spk_b, cat_cfg["voices"]["B"]
+        )
+
+        act1_wav = str(work_dir / "act1.wav")
+        act2_wav = str(work_dir / "act2.wav")
+        generate_act_audio(
+            sb["act1_dialogue"],
+            spk_a, cat_cfg["voices"]["A"],
+            spk_b, cat_cfg["voices"]["B"],
+            cat_cfg["edge_voices"]["A"], cat_cfg["edge_voices"]["B"],
+            act1_wav,
+        )
+        generate_act_audio(
+            sb["act2_dialogue"],
+            spk_a, cat_cfg["voices"]["A"],
+            spk_b, cat_cfg["voices"]["B"],
+            cat_cfg["edge_voices"]["A"], cat_cfg["edge_voices"]["B"],
+            act2_wav,
+        )
+
+        out_9 = str(work_dir / f"{season_id}_ep{ep_num:02d}_9x16.mp4")
+        out_16 = str(work_dir / f"{season_id}_ep{ep_num:02d}_16x9.mp4")
+        clean_dur, short_dur = render_episode_dual(sb, panel_paths, act1_wav, act2_wav, out_9, out_16, str(work_dir))
+
+        repo = os.environ.get("GITHUB_REPOSITORY", "").strip()
+        url_9, url_16 = "", ""
+        if repo and os.environ.get("GITHUB_TOKEN"):
+            rel = ensure_season_release(repo, season_id, sb.get("season_title", season_id))
+            url_9 = upload_release_asset(repo, rel, out_9, os.path.basename(out_9))
+            url_16 = upload_release_asset(repo, rel, out_16, os.path.basename(out_16))
+            print(f"[Re-render v26.1] Replaced GitHub Release MP4s: {url_9}")
+
+        ep_entry = {
+            "ep": ep_num,
+            "brand_id": brand_id,
+            "title": sb.get("episode_title", f"Episode {ep_num}"),
+            "youtube_title": sb.get("youtube_title", ""),
+            "caption_hashtags": sb.get("caption_hashtags", ""),
+            "short_9x16_url": url_9,
+            "movie_16x9_url": url_16,
+            "short_duration_s": short_dur,
+            "clean_duration_s": clean_dur,
+            "panels_count": len(panel_paths),
+            "real_panels_count": len(real_panels),
+            "providers": sorted(providers_used),
+            "rendered_at": datetime.now(timezone.utc).isoformat(),
+        }
+        update_catalog(str(DATA_DIR), season_id, sb.get("season_title", season_id), cat_key, ep_entry)
+        return ep_entry
