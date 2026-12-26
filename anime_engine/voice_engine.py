@@ -28,7 +28,7 @@ def _try_gemini_two_speaker_tts(
     out_wav: str,
 ) -> bool:
     keys = list(_parse_pool("GEMINI_API_KEYS", "GEMINI_API_KEY"))
-    for _extra in ("GEMINI_API_KEY_2", "GEMINI_API_KEY_3", "GEMINI_API_KEY_4"):
+    for _extra in ("GEMINI_API_KEY_2", "GEMINI_API_KEY_3", "GEMINI_API_KEY_4", "GEMINI_API_KEY_5"):
         _v = os.environ.get(_extra, "").strip()
         if _v and _v not in keys:
             keys.append(_v)
@@ -36,6 +36,15 @@ def _try_gemini_two_speaker_tts(
         return False
 
     tts_models = ["gemini-2.5-flash-preview-tts", "gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts"]
+    try:
+        mr = requests.get(f"https://generativelanguage.googleapis.com/v1beta/models?key={keys[0]}", timeout=12)
+        if mr.status_code == 200:
+            for item in (mr.json().get("models") or []):
+                nm = str(item.get("name", "")).replace("models/", "").strip()
+                if "tts" in nm.lower() and nm not in tts_models:
+                    tts_models.append(nm)
+    except Exception:
+        pass
     script_lines = []
     for item in dialogue_lines:
         spk = (item.get("speaker") or speaker_a).strip()

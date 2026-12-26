@@ -48,6 +48,8 @@ jobs:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
           GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
+          GEMINI_API_KEY_4: ${{ secrets.GEMINI_API_KEY_4 }}
+          GEMINI_API_KEY_5: ${{ secrets.GEMINI_API_KEY_5 }}
           YT_API_KEY: ${{ secrets.YT_API_KEY }}
           CF_ACCOUNTS: ${{ secrets.CF_ACCOUNTS }}
           CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
@@ -127,7 +129,7 @@ jobs:
         run: |
           git config user.name "AIRA Studio Bot"
           git config user.email "bot@reelstudio.local"
-          git add data/history.json data/mistakes_notebook.json data/approved_scripts.json data/reference_playbook.json data/series_state.json data/clip_usage.json data/channels.json data/catalog.json data/series_registry.json studio-config.json 2>/dev/null || true
+          git add data/history.json data/mistakes_notebook.json data/approved_scripts.json data/reference_playbook.json data/series_state.json data/clip_usage.json data/channels.json data/catalog.json data/series_registry.json data/story_memory.json data/seasons/ studio-config.json 2>/dev/null || true
           git diff --cached --quiet || git commit -m "chore(studio): update history, scripts & mistakes notebook"
           git pull --rebase --autostash origin main || true
           git push

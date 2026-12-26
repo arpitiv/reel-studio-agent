@@ -31,9 +31,10 @@ def main():
     channels_doc = json.load(open(ch_path, encoding="utf-8")) if os.path.exists(ch_path) else {"version": "2.1", "channels": []}
 
     ch = next((c for c in channels_doc.get("channels", []) if c.get("id") == args.channel_id), None)
-    if ch and ch.get("active_series_id"):
+    prev_sid = (ch.get("active_season_id") or ch.get("active_series_id") or "").strip() if ch else ""
+    if ch and prev_sid:
         reason = args.kill_reason.strip() or "Replaced with new season plan."
-        print(f"[Plan] Archiving previous active season {ch.get('active_series_id')} on {args.channel_id}...")
+        print(f"[Plan] Archiving previous active season {prev_sid} on {args.channel_id}...")
         archive_channel_season(args.channel_id, reason, data_dir)
         channels_doc = json.load(open(ch_path, encoding="utf-8"))
         ch = next((c for c in channels_doc.get("channels", []) if c.get("id") == args.channel_id), None)
@@ -60,15 +61,16 @@ def main():
             channel_id=args.channel_id,
         )
 
-    # Bind new season to channel (stays in REVIEW_READY until user clicks Finalize & Activate Autopilot!)
+    # Bind new season to channel cleanly (canonical active_season_id + keep daily autopilot active!)
     if ch:
         ch["category"] = args.category
         ch["flavor"] = args.flavor
+        ch["active_season_id"] = season_id
         ch["active_series_id"] = season_id
         ch["active_series_title"] = bible.get("title", season_id)
-        ch["status"] = "ready"
-        ch["bible_approved"] = False
-        ch["autopilot_enabled"] = False
+        ch["status"] = "active"
+        ch["bible_approved"] = True
+        ch["autopilot_enabled"] = True
         with open(ch_path, "w", encoding="utf-8") as f:
             json.dump(channels_doc, f, indent=2, ensure_ascii=False)
 

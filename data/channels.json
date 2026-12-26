@@ -1,5 +1,5 @@
 {
-  "version": "24.0",
+  "version": "25.0",
   "channels": [
     {
       "id": "brand_2_whatif",
@@ -17,7 +17,7 @@
     {
       "id": "brand_3_thriller",
       "slot": 3,
-      "name": "Rakt Ishq",
+      "name": "Aka Vow",
       "category": "action_romance",
       "flavor": "dark_gritty",
       "daily_time_ist": "05:15",
@@ -30,7 +30,7 @@
     {
       "id": "brand_4_paisa",
       "slot": 4,
-      "name": "Doosra Janam",
+      "name": "Rewind X",
       "category": "revenge_regression",
       "flavor": "savage_fast",
       "daily_time_ist": "06:00",
@@ -43,7 +43,7 @@
     {
       "id": "brand_5_cinedecode",
       "slot": 5,
-      "name": "Zero To Apex",
+      "name": "Kage Rise",
       "category": "underdog_action",
       "flavor": "savage_fast",
       "daily_time_ist": "06:45",

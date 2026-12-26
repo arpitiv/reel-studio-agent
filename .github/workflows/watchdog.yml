@@ -2,8 +2,9 @@ name: Agent 3 - Daily Health Watchdog
 
 on:
   schedule:
-    - cron: '30 3 * * *'  # 9:00 AM IST daily (post-morning 5:00-7:30 AM batch auto-retry check)
-    - cron: '30 14 * * *' # 8:00 PM IST daily evening health audit
+    - cron: '30 3 * * *'  # 9:00 AM IST Crawl Pass #1 (catches any missed/failed 3:45-7:30 AM daily runs)
+    - cron: '0 9 * * *'   # 2:30 PM IST Crawl Pass #2 (mid-day self-heal catch-up)
+    - cron: '30 14 * * *' # 8:00 PM IST Crawl Pass #3 (evening final audit & catch-up)
   workflow_dispatch:
     inputs:
       test_alert:

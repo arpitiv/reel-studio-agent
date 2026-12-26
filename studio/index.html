@@ -304,7 +304,7 @@ a { color: var(--accent); text-decoration: none; }
     </div>
     <div>
       <div class="brand-title" id="headerTitle">AIRA Studio</div>
-      <div class="brand-sub" id="headerSub">v24.9.2 · Full Vault Control</div>
+      <div class="brand-sub" id="headerSub">v25.0 · Full Vault Control</div>
     </div>
   </div>
   <div class="top-actions">
@@ -395,7 +395,7 @@ a { color: var(--accent); text-decoration: none; }
     </div>
     <div class="btn-row">
       <button class="btn btn-soft btn-sm" onclick="triggerSundayStory()">Sunday Butterfly Ad</button>
-      <button class="btn btn-soft btn-sm" onclick="triggerWorkflow(getRepo(), 'watchdog.yml', {}, 'System Health Check')">System Health Check</button>
+      <button class="btn btn-soft btn-sm" onclick="triggerWorkflow(getRepo(), 'watchdog.yml', {}, 'Crawl &amp; Health Check')">Crawl &amp; Health Check</button>
     </div>
   </div>
 
@@ -699,7 +699,7 @@ function renderChannels() {
     const isBfDeep = ch.engine === 'butterfly_deepdives';
     const isPaused = ch.anime?.status === 'paused';
     let badgeCls = isPaused ? 'badge-paused' : (isAnime ? 'badge-anime' : 'badge-normal');
-    let badgeTxt = isPaused ? 'Paused' : (isAnime ? 'Anime 20-Pic' : 'Normal');
+    let badgeTxt = isPaused ? 'Paused' : (isAnime ? 'Anime 25-30 Pic' : 'Normal');
     let progCls = isAnime ? '' : 'norm';
     let pct = isAnime ? Math.min(100, Math.round((ch.epCount / 30) * 100)) : 100;
     let footL = isAnime ? `${ch.epCount}/30 eps` : `${ch.reels.length} reels`;
@@ -876,7 +876,7 @@ function renderChannelDetail() {
   $('cdTitle').textContent = ch.name;
   $('cdSub').textContent = `CH-0${ch.slot} · ${ch.legacy} · ${ch.platforms.join(' + ')}`;
   $('cdBadge').className = 'badge ' + (isAnime ? 'badge-anime' : 'badge-normal');
-  $('cdBadge').textContent = isAnime ? 'Anime 20-Pic' : 'Normal';
+  $('cdBadge').textContent = isAnime ? 'Anime 25-30 Pic' : 'Normal';
 
   setChannelSubTab(state.channelSubTab);
 
@@ -1123,7 +1123,7 @@ async function sendChannelChat() {
   state.chatHistory[id].push({ role: 'user', text: txt });
   renderChannelChat();
 
-  const sys = `You are the crisp Hinglish AI Showrunner for "${ch.name}" (${ch.engine === 'anime_series' ? '20-Photo 30-Episode Anime Series: ' + ch.sub : 'Normal channel: ' + ch.sub}). Reply in 3-5 punchy lines with concrete hook/story ideas.`;
+  const sys = `You are the crisp Hinglish AI Showrunner for "${ch.name}" (${ch.engine === 'anime_series' ? '25-30 Panel 30-Episode Anime Series: ' + ch.sub : 'Normal channel: ' + ch.sub}). Reply in 3-5 punchy lines with concrete hook/story ideas.`;
   const reply = await callAI(sys, txt);
   state.chatHistory[id].push({
     role: 'ai',

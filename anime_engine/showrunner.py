@@ -701,8 +701,8 @@ IMPORTANT (10/10 CINEMA + 90% COLD-VIEWER MAGNET RULES):
 - 3-8s INVISIBLE CONTEXT WEAVE: Slip the emotional stakes into 1 sharp dialogue line so a cold viewer immediately understands the tension AND gets curious to binge Ep 1!
 - DOUBLE OPEN LOOP ENDING: Final 4s must deliver a forward cliffhanger (subscribe for next ep) + subtle hint of an earlier secret (binge past episodes).
 - PRO CAMERA ANGLES (never repeat same angle twice in a row): add "angle" on each panel ("ecu_eyes", "dutch_tilt", "low_angle_looming", "ots_tension", "wide_silhouette") and "mood" on each panel & cut ("danger", "mind_game", "flashback", "rage", "emotional", "normal").
-- "panels" MUST contain EXACTLY 24 distinct, non-repeating high-drama visual panels (p1 through p24) so a brand-new crisp anime frame appears every ~2.2 seconds!
-- "cuts" MUST contain EXACTLY 24 cuts (one per panel p1..p24 in order), with the final cut (p24) using fx="twist_shock" and mood="danger" or "rage".
+- "panels" MUST contain 25 to 30 distinct, non-repeating high-drama visual panels (p1 through p25..p30 — use 25-27 for suspense/mind-game tension, and 28-30 for intense fight/action/chase bursts) so a brand-new crisp anime frame appears every ~1.9-2.2 seconds!
+- "cuts" MUST match the EXACT number of panels (25 to 30 cuts, one per panel p1..pN in order), with the final cut using fx="twist_shock" and mood="danger" or "rage".
 """
     sb = None
     best_sb = None
@@ -727,10 +727,10 @@ IMPORTANT (10/10 CINEMA + 90% COLD-VIEWER MAGNET RULES):
         if score > best_score:
             best_score, best_sb = score, cand
         print(f"[Storyboard Critic] EP {ep_num:02d} Attempt {attempt}: score={score:.1f}/10 {issues[:80]}")
-        if score >= 8.0 and len(cand.get("panels", [])) >= 18:
+        if score >= 8.0 and len(cand.get("panels", [])) >= 25:
             sb = cand
             break
-        critique_note = issues or "Sharpen 3s cold-viewer hook, remove any recap/cliche, and ensure 24 distinct panels."
+        critique_note = issues or "Sharpen 3s cold-viewer hook, remove any recap/cliche, and ensure 25-30 distinct high-drama panels."
         time.sleep(2)
     sb = sb or best_sb
     sb["season_id"] = season_id

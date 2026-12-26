@@ -163,18 +163,54 @@ def main():
         print(f"[WATCHDOG TEST ALERT] {json.dumps(res)}")
         return
 
+    now_ist = now.astimezone(IST)
+    today_ist = now_ist.strftime("%Y-%m-%d")
+    channels_doc = load_json(ROOT / "data/channels.json", {"channels": []})
+    catalog_doc = load_json(ROOT / "data/catalog.json", {"seasons": {}})
+    paused_anime_ids = {
+        c.get("id") for c in channels_doc.get("channels", [])
+        if c.get("status") == "paused" or c.get("autopilot_enabled") is False
+    }
+
+    def _succeeded_today_ist(bid: str) -> bool:
+        for r in reversed(history.get("reels", [])):
+            if r.get("brand_id") != bid or r.get("error"):
+                continue
+            try:
+                rts = datetime.datetime.fromisoformat(str(r.get("timestamp", "")).replace("Z", "+00:00")).astimezone(IST)
+                if rts.strftime("%Y-%m-%d") == today_ist:
+                    return True
+            except Exception:
+                pass
+        # Also cross-check anime catalog.json rendered_at timestamps
+        for sdata in (catalog_doc.get("seasons") or {}).values():
+            for ep in (sdata.get("episodes") or []):
+                if ep.get("brand_id") == bid:
+                    try:
+                        ets = datetime.datetime.fromisoformat(str(ep.get("rendered_at", "")).replace("Z", "+00:00")).astimezone(IST)
+                        if ets.strftime("%Y-%m-%d") == today_ist:
+                            return True
+                    except Exception:
+                        pass
+        return False
+
     alerts = []
     brand_status = {}
+    missed_today_brands = []
 
     for b in config.get("brands", []):
         bid = b["id"]
-        if not b.get("enabled"):
+        if not b.get("enabled") or bid in paused_anime_ids:
             brand_status[bid] = {"status": "PAUSED"}
             continue
 
         runs = [r for r in history.get("reels", []) if r.get("brand_id") == bid]
+        ok_today = _succeeded_today_ist(bid)
+
         if not runs:
-            brand_status[bid] = {"status": "PENDING_FIRST_RUN"}
+            brand_status[bid] = {"status": "MISSED_TODAY" if not ok_today else "HEALTHY", "succeeded_today_ist": ok_today}
+            if not ok_today:
+                missed_today_brands.append((bid, b["name"], "No run recorded today (first run or dropped cron)"))
             continue
 
         last = runs[-1]
@@ -186,48 +222,63 @@ def main():
         rec_mode = bool((insights.get("brand_insights", {}).get(bid) or {}).get("recovery_mode"))
 
         st = "HEALTHY"
-        if has_err:
+        if has_err and not ok_today:
             st = "ERROR"
             alerts.append(f"[{b['name']}] Render failed: {last.get('error')}")
+            missed_today_brands.append((bid, b["name"], str(last.get("error") or "")))
         elif pub_errors:
             st = "PARTIAL_ERROR"
             alerts.append(f"[{b['name']}] Publish error on: {', '.join(pub_errors)}")
+        elif not ok_today and now_ist.hour >= 8:
+            st = "MISSED_TODAY"
+            alerts.append(f"[{b['name']}] Missed today's ({today_ist} IST) scheduled publish (last run {age_hrs}h ago).")
+            missed_today_brands.append((bid, b["name"], "Scheduled cron skipped or delayed by GitHub Actions"))
         elif age_hrs > 30:
             st = "STALE"
             alerts.append(f"[{b['name']}] No new reel produced in {age_hrs} hours.")
 
         brand_status[bid] = {
             "status": st,
+            "succeeded_today_ist": ok_today,
             "last_run_hours_ago": age_hrs,
             "last_title": last.get("title", ""),
             "recovery_mode": rec_mode,
             "publish_errors": pub_errors,
         }
 
+    # v25.0 CRAWL & AUTO-CATCH-UP SELF-HEAL ENGINE (Up to 2 auto-dispatches/brand/day IST)
     prev_health = load_json(ROOT / "data/health.json", {})
-    today_str = now.strftime("%Y-%m-%d")
-    retried_today = prev_health.get("auto_retried_date") == today_str
+    today_str = today_ist
+    prev_attempts = prev_health.get("crawl_attempts_today") if prev_health.get("auto_retried_date") == today_str else {}
+    if not isinstance(prev_attempts, dict):
+        prev_attempts = {}
+    crawl_attempts = dict(prev_attempts)
     auto_retried_brands = []
     config_mutated = False
-    if not retried_today:
-        for bid, info in brand_status.items():
-            if info.get("status") == "ERROR" and info.get("last_run_hours_ago", 99) < 14:
-                err_low = str((next((r for r in reversed(history.get("reels", [])) if r.get("brand_id") == bid), {}) or {}).get("error", "")).lower()
-                # Auth/token errors cannot be fixed by blind retry — report cleanly!
-                if any(k in err_low for k in ("invalid_grant", "oauth", "401", "unauthorized", "token expired")):
-                    alerts.append(f"[ORION DIAGNOSTIC] {bid} needs fresh platform OAuth token (auto-retry skipped).")
-                    continue
-                # Safe Provider Auto-Rotation if image provider caused failure
-                if any(k in err_low for k in ("cloudflare", "duplicat", "429", "image")):
-                    order = list(config.get("global", {}).get("image_fallback_order") or ["cloudflare", "huggingface", "pollinations"])
-                    if len(order) > 1:
-                        order.append(order.pop(0))
-                        config.setdefault("global", {})["image_fallback_order"] = order
-                        config_mutated = True
-                        alerts.append(f"[ORION SYSTEMS ENGINEER] Rotated image provider order -> {order[0]} first.")
-                if trigger_auto_retry(bid):
-                    auto_retried_brands.append(bid)
-                    alerts.append(f"[ORION AUTO-RETRY] Dispatched 1 clean recovery run for {bid}.")
+
+    if not config.get("global", {}).get("study_mode", False):
+        for bid, bname, reason in missed_today_brands:
+            err_low = reason.lower()
+            if any(k in err_low for k in ("invalid_grant", "oauth", "401", "unauthorized", "token expired")):
+                alerts.append(f"[ORION CRAWL] {bname} needs fresh platform OAuth token (auto-catch-up skipped).")
+                continue
+            tries = int(crawl_attempts.get(bid, 0) or 0)
+            if tries >= 2:
+                print(f"[ORION CRAWL] {bid} already reached max 2 catch-up attempts today ({today_str} IST).")
+                continue
+            if any(k in err_low for k in ("cloudflare", "duplicat", "429", "image")):
+                order = list(config.get("global", {}).get("image_fallback_order") or ["cloudflare", "huggingface", "pollinations"])
+                if len(order) > 1:
+                    order.append(order.pop(0))
+                    config.setdefault("global", {})["image_fallback_order"] = order
+                    config_mutated = True
+                    alerts.append(f"[ORION CRAWL] Rotated image provider order -> {order[0]} first.")
+            if trigger_auto_retry(bid):
+                crawl_attempts[bid] = tries + 1
+                auto_retried_brands.append(bid)
+                alerts.append(f"[ORION CRAWL CATCH-UP #{tries + 1}] Auto-dispatched daily_creator.yml for {bname} ({bid}).")
+                import time as _t
+                _t.sleep(2.5)
     if config_mutated:
         save_json(ROOT / "studio-config.json", config)
 
@@ -235,6 +286,7 @@ def main():
         "last_check": now.isoformat(),
         "overall_status": "ALERT" if alerts else "HEALTHY",
         "auto_retried_date": today_str if auto_retried_brands else prev_health.get("auto_retried_date", ""),
+        "crawl_attempts_today": crawl_attempts,
         "auto_retried_brands": auto_retried_brands,
         "alerts": alerts,
         "brand_status": brand_status,
