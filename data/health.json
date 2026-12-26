@@ -1,48 +1,78 @@
 {
-  "last_check": "2026-12-25T15:05:47.444732+00:00",
-  "overall_status": "HEALTHY",
-  "auto_retried_date": "2026-12-15",
-  "auto_retried_brands": [],
-  "alerts": [],
+  "last_check": "2026-12-26T14:56:55.687068+00:00",
+  "overall_status": "ALERT",
+  "auto_retried_date": "2026-12-26",
+  "crawl_attempts_today": {
+    "brand_2_whatif": 1,
+    "brand_3_thriller": 1,
+    "brand_4_paisa": 1,
+    "brand_5_cinedecode": 1,
+    "brand_6_world_en": 1
+  },
+  "auto_retried_brands": [
+    "brand_2_whatif",
+    "brand_3_thriller",
+    "brand_4_paisa",
+    "brand_5_cinedecode",
+    "brand_6_world_en"
+  ],
+  "alerts": [
+    "[Kuro Chaal] Missed today's (2026-12-26 IST) scheduled publish (last run 38.3h ago).",
+    "[Aka Vow] Missed today's (2026-12-26 IST) scheduled publish (last run 37.2h ago).",
+    "[Rewind X] Missed today's (2026-12-26 IST) scheduled publish (last run 37.0h ago).",
+    "[Kage Rise] Missed today's (2026-12-26 IST) scheduled publish (last run 36.5h ago).",
+    "[The Quiet Mind] Missed today's (2026-12-26 IST) scheduled publish (last run 36.1h ago).",
+    "[ORION CRAWL CATCH-UP #1] Auto-dispatched daily_creator.yml for Kuro Chaal (brand_2_whatif).",
+    "[ORION CRAWL CATCH-UP #1] Auto-dispatched daily_creator.yml for Aka Vow (brand_3_thriller).",
+    "[ORION CRAWL CATCH-UP #1] Auto-dispatched daily_creator.yml for Rewind X (brand_4_paisa).",
+    "[ORION CRAWL CATCH-UP #1] Auto-dispatched daily_creator.yml for Kage Rise (brand_5_cinedecode).",
+    "[ORION CRAWL CATCH-UP #1] Auto-dispatched daily_creator.yml for The Quiet Mind (brand_6_world_en)."
+  ],
   "brand_status": {
     "brand_1_suspense": {
       "status": "HEALTHY",
-      "last_run_hours_ago": 14.9,
-      "last_title": "Crorepati Ki Gayab Neend Ka Sach",
+      "succeeded_today_ist": true,
+      "last_run_hours_ago": 16.0,
+      "last_title": "9:15 AM Email Ka Kadwa Sach",
       "recovery_mode": false,
       "publish_errors": []
     },
     "brand_2_whatif": {
-      "status": "HEALTHY",
-      "last_run_hours_ago": 14.5,
+      "status": "MISSED_TODAY",
+      "succeeded_today_ist": false,
+      "last_run_hours_ago": 38.3,
       "last_title": "Dushman Ko Dost Banane Ki Magic Trick",
       "recovery_mode": false,
       "publish_errors": []
     },
     "brand_3_thriller": {
-      "status": "HEALTHY",
-      "last_run_hours_ago": 13.4,
+      "status": "MISSED_TODAY",
+      "succeeded_today_ist": false,
+      "last_run_hours_ago": 37.2,
       "last_title": "Middle Class Family: Beti Mehmaan?",
       "recovery_mode": false,
       "publish_errors": []
     },
     "brand_4_paisa": {
-      "status": "HEALTHY",
-      "last_run_hours_ago": 13.1,
+      "status": "MISSED_TODAY",
+      "succeeded_today_ist": false,
+      "last_run_hours_ago": 37.0,
       "last_title": "Middle Class Money Trap Asli Sach",
       "recovery_mode": false,
       "publish_errors": []
     },
     "brand_5_cinedecode": {
-      "status": "HEALTHY",
-      "last_run_hours_ago": 12.7,
+      "status": "MISSED_TODAY",
+      "succeeded_today_ist": false,
+      "last_run_hours_ago": 36.5,
       "last_title": "Topper Kyun Haara Backbencher Se?",
       "recovery_mode": false,
       "publish_errors": []
     },
     "brand_6_world_en": {
-      "status": "HEALTHY",
-      "last_run_hours_ago": 12.3,
+      "status": "MISSED_TODAY",
+      "succeeded_today_ist": false,
+      "last_run_hours_ago": 36.1,
       "last_title": "Why You Stay In Toxic Habits",
       "recovery_mode": false,
       "publish_errors": []
