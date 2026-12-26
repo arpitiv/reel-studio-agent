@@ -37,9 +37,9 @@ jobs:
           SMTP_APP_PASSWORD: ${{ secrets.SMTP_APP_PASSWORD }}
         run: |
           if [ "${{ github.event.inputs.test_alert }}" = "true" ]; then
-            python3 agents/agent3_watchdog.py --test-alert
+            python3 -u agents/agent3_watchdog.py --test-alert
           else
-            python3 agents/agent3_watchdog.py
+            python3 -u agents/agent3_watchdog.py
           fi
 
       - name: Commit Health Report

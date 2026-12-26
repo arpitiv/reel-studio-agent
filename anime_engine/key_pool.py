@@ -93,7 +93,7 @@ def _discover_live_gemini_models(api_key: str) -> list[str]:
     global _LIVE_GEMINI_CACHE
     if _LIVE_GEMINI_CACHE:
         return _LIVE_GEMINI_CACHE
-    skip_toks = ("tts", "image", "audio", "live", "embedding", "aqa", "imagen", "veo", "vision", "robotics", "computer-use")
+    skip_toks = ("tts", "image", "audio", "live", "embedding", "aqa", "imagen", "veo", "vision", "robotics", "computer-use", "pro", "thinking", "ultra", "exp", "preview-03", "preview-04")
     try:
         r = requests.get(
             f"https://generativelanguage.googleapis.com/v1beta/models?key={api_key}",
@@ -179,7 +179,7 @@ def _call_cf_workers_ai_json(system_prompt: str, user_prompt: str, temperature: 
             ],
         }
         try:
-            r = requests.post(url, headers={"Authorization": f"Bearer {tok}"}, json=payload, timeout=90)
+            r = requests.post(url, headers={"Authorization": f"Bearer {tok}"}, json=payload, timeout=45)
             if r.status_code == 200:
                 res = r.json().get("result") or {}
                 txt = res.get("response") or ""
@@ -207,7 +207,7 @@ def call_llm_json(system_prompt: str, user_prompt: str, temperature: float = 0.5
         if m and m not in gemini_models:
             gemini_models.append(m)
 
-    for model in gemini_models[:6]:
+    for model in gemini_models[:3]:
         for pos, key in GEMINI_POOL.iter_keys():
             url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={key}"
             payload = {
@@ -220,7 +220,7 @@ def call_llm_json(system_prompt: str, user_prompt: str, temperature: float = 0.5
                 },
             }
             try:
-                r = requests.post(url, json=payload, timeout=95)
+                r = requests.post(url, json=payload, timeout=45)
                 if r.status_code == 200:
                     data = r.json()
                     txt = data["candidates"][0]["content"]["parts"][0]["text"]
@@ -231,7 +231,7 @@ def call_llm_json(system_prompt: str, user_prompt: str, temperature: float = 0.5
                 if r.status_code in (429, 503):
                     errors.append(f"Gemini[{pos}]/{model} {r.status_code}")
                     GEMINI_POOL.advance(pos)
-                    time.sleep(1.5)
+                    time.sleep(0.6)
                     continue
                 errors.append(f"Gemini[{pos}]/{model} {r.status_code}: {r.text[:120]}")
             except Exception as exc:
@@ -254,13 +254,13 @@ def call_llm_json(system_prompt: str, user_prompt: str, temperature: float = 0.5
                 ],
             }
             try:
-                r = requests.post(url, headers=headers, json=payload, timeout=95)
+                r = requests.post(url, headers=headers, json=payload, timeout=45)
                 if r.status_code == 200:
                     txt = r.json()["choices"][0]["message"]["content"]
                     return _extract_json(txt)
                 if r.status_code in (429, 503):
                     GROQ_POOL.advance(pos)
-                    time.sleep(1.5)
+                    time.sleep(0.6)
                 errors.append(f"Groq[{pos}]/{gm} {r.status_code}: {r.text[:100]}")
             except Exception as exc:
                 errors.append(f"Groq[{pos}]/{gm} err: {str(exc)[:80]}")

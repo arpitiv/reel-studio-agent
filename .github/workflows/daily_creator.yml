@@ -121,8 +121,8 @@ jobs:
             if [ -n "${{ github.event.inputs.custom_topic }}" ]; then ARGS="$ARGS --topic \"${{ github.event.inputs.custom_topic }}\""; fi
             ARGS="$ARGS --now"
           fi
-          echo "[PRIME-TIME DISPATCH] Running: python3 agents/agent1_creator.py $ARGS"
-          eval python3 agents/agent1_creator.py $ARGS
+          echo "[PRIME-TIME DISPATCH] Running: python3 -u agents/agent1_creator.py $ARGS"
+          eval python3 -u agents/agent1_creator.py $ARGS
 
       - name: Commit History, Mistakes Notebook & Approved Scripts
         if: always()
