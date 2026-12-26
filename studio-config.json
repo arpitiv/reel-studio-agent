@@ -195,7 +195,7 @@
     },
     {
       "id": "brand_3_thriller",
-      "name": "Rakt Ishq",
+      "name": "Aka Vow",
       "enabled": true,
       "render_engine": "cinema_v15",
       "motion_style": "interactive_thriller",
@@ -264,7 +264,7 @@
     },
     {
       "id": "brand_4_paisa",
-      "name": "Doosra Janam",
+      "name": "Rewind X",
       "enabled": true,
       "render_engine": "cinema_v15",
       "motion_style": "finance_visual",
@@ -332,7 +332,7 @@
     },
     {
       "id": "brand_5_cinedecode",
-      "name": "Zero To Apex",
+      "name": "Kage Rise",
       "enabled": true,
       "render_engine": "cinema_v15",
       "motion_style": "cinema_decode",
