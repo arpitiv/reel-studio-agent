@@ -1,0 +1,330 @@
+{
+  "ep": 1,
+  "episode_title": "Pulse of Death",
+  "youtube_title": "Chrono Parasite EP1: Pulse of Death #Shorts",
+  "caption_hashtags": "Pulse of death, time fights back.\n#ChronoParasite #AnimeShort #Hinglish #DarkThriller #SciFi #Mystery #Epic #Shorts",
+  "comment_cta": "Kya RIV ka SCALPEL uski zindagi khatam karega?",
+  "closing_line": "Jab gauge freeze ho gaya, uski AANKHON mein X‑7 GLOW aaya—aur maine uska TRUE FACE dekhi!",
+  "act1_dialogue": [
+    {
+      "speaker": "RIV",
+      "line": "Yeh scalpel ka 0:00 flash... ABHI time kam hai, bhai, main intervene kar raha hoon!"
+    },
+    {
+      "speaker": "LINA",
+      "line": "Main scanner se ANOMALY X‑7 dekh rahi hoon, patient ke vitals abnormal hain!"
+    },
+    {
+      "speaker": "RIV",
+      "line": "Chrono Transfer karna padega, warna uski ZINDAGI ka SECOND khatam ho jayega!"
+    },
+    {
+      "speaker": "LINA",
+      "line": "Gauge spike 6 GHANTE... lekin tumhara vision blur ho raha hai, RIV!"
+    },
+    {
+      "speaker": "RIV",
+      "line": "Mujhe iski REHAT chahiye nahi, sirf uski SAANS bachani hai!"
+    }
+  ],
+  "act2_dialogue": [
+    {
+      "speaker": "RIV",
+      "line": "Scalpel se time cut kar raha hoon, lekin har cut ke saath meri ENERGY kam ho rahi hai!"
+    },
+    {
+      "speaker": "LINA",
+      "line": "Mere scanner ab RED tag X‑7 ko pulse kar raha hai, yeh koi normal patient nahi!"
+    },
+    {
+      "speaker": "RIV",
+      "line": "Agar gauge 68:00 tak pohonch gaya, toh hospital ka entire chrono network OVERLOAD ho jayega!"
+    },
+    {
+      "speaker": "LINA",
+      "line": "Main dekh rahi hoon... lights flicker, aur ek SHADOW figure hallway se aata hai!"
+    },
+    {
+      "speaker": "RIV",
+      "line": "Yeh... koi parasite hai? Main isse fight karunga, chahe meri SAANS bhi khatam ho!"
+    },
+    {
+      "speaker": "LINA",
+      "line": "RIV, uska HEART beat 00:00 pe reset ho raha hai—aur tumhara SCALPEL ab khud hi vibrate kar raha hai!"
+    },
+    {
+      "speaker": "LINA",
+      "line": "Jab gauge freeze ho gaya, uski AANKHON mein X‑7 GLOW aaya—aur maine uska TRUE FACE dekhi!"
+    }
+  ],
+  "panels": [
+    {
+      "id": "p1",
+      "shot_type": "eye_closeup",
+      "focus_char": "RIV",
+      "angle": "ecu_eyes",
+      "mood": "danger",
+      "prompt": "RIV, age 38, short cropped black hair with silver undercut, steel gray eyes, jagged scar across left cheek, navy-blue scrubs with blood-red trim under black leather medical coat, holding stainless steel scalpel engraved \"0:00\", extreme eye close‑up, 2D ink‑lined flat cel‑shaded dark psychological thriller anime, eerie emerald‑cyan spotlight, deep obsidian shadows, Dutch angle, razor‑sharp ink linework, intense eye reflections, centered composition, zero text, zero watermark"
+    },
+    {
+      "id": "p2",
+      "shot_type": "macro_insert",
+      "focus_char": "RIV",
+      "angle": "dutch_tilt",
+      "mood": "mind_game",
+      "prompt": "Close macro of RIV's scalpel blade, engraved \"0:00\", glinting under emerald‑cyan light, steel gleam contrasted with blood‑red trim of his scrubs, ink‑lined dark style, deep shadows, centered composition, zero text, zero watermark"
+    },
+    {
+      "id": "p3",
+      "shot_type": "wide_action",
+      "focus_char": "BOTH",
+      "angle": "low_angle_looming",
+      "mood": "danger",
+      "prompt": "Flooded ER corridor, water up to knees, RIV sprinting with scalpel, LINA hidden in shadow holding chrono scanner, teal‑dark teal hair flowing, amber eyes glint, 2D ink‑lined flat cel‑shaded, emerald‑cyan spotlights slicing through obsidian darkness, Dutch angles, razor‑sharp linework, centered composition, zero text, zero watermark"
+    },
+    {
+      "id": "p4",
+      "shot_type": "over_the_shoulder",
+      "focus_char": "LINA",
+      "angle": "ots_tension",
+      "mood": "mind_game",
+      "prompt": "Over‑the‑shoulder of LINA watching RIV, her chrono scanner screen flashing red anomaly X‑7, teal hair framing her face, gold hoop earring catching light, ink‑lined dark thriller style, emerald‑cyan glow, deep shadows, centered composition, zero text, zero watermark"
+    },
+    {
+      "id": "p5",
+      "shot_type": "eye_closeup",
+      "focus_char": "LINA",
+      "angle": "ecu_eyes",
+      "mood": "emotional",
+      "prompt": "LINA's amber eye, intense reflection of the red anomaly tag, thin gold hoop earring visible, ink‑lined style, emerald‑cyan spotlight, obsidian background, centered composition, zero text, zero watermark"
+    },
+    {
+      "id": "p6",
+      "shot_type": "macro_insert",
+      "focus_char": "RIV",
+      "angle": "dutch_tilt",
+      "mood": "danger",
+      "prompt": "RIV's hand gripping the scalpel, veins pulsing, steel gray eyes reflected in blade, scar visible, ink‑lined dark aesthetic, emerald‑cyan highlight, centered composition, zero text, zero watermark"
+    },
+    {
+      "id": "p7",
+      "shot_type": "wide_action",
+      "focus_char": "RIV",
+      "angle": "low_angle_looming",
+      "mood": "rage",
+      "prompt": "RIV performing Chrono Transfer on drowning teen, water splashing, gauge on his chest flashing, ink‑lined dark thriller, deep obsidian shadows, emerald‑cyan spotlights, Dutch tilt, centered composition, zero text, zero watermark"
+    },
+    {
+      "id": "p8",
+      "shot_type": "emotional",
+      "focus_char": "LINA",
+      "angle": "ots_tension",
+      "mood": "mind_game",
+      "prompt": "LINA watches as RIV's vision blurs, her scanner pinging anomalously, teal hair fluttering, amber eyes narrowed, ink‑lined style, emerald‑cyan glow, centered composition, zero text, zero watermark"
+    },
+    {
+      "id": "p9",
+      "shot_type": "macro_insert",
+      "focus_char": "LINA",
+      "angle": "dutch_tilt",
+      "mood": "danger",
+      "prompt": "Close‑up of LINA's chrono scanner displaying faint red tag \"X‑7\", tiny clock tattoo on left wrist visible, ink‑lined dark aesthetic, emerald‑cyan highlight, centered composition, zero text, zero watermark"
+    },
+    {
+      "id": "p10",
+      "shot_type": "wide_silhouette",
+      "focus_char": "BOTH",
+      "angle": "wide_silhouette",
+      "mood": "danger",
+      "prompt": "Silhouette of RIV and LINA against flickering lights, gauge reading 68:00 looming, dark shadows, ink‑lined style, emerald‑cyan backlight, centered composition, zero text, zero watermark"
+    },
+    {
+      "id": "p11",
+      "shot_type": "eye_closeup",
+      "focus_char": "RIV",
+      "angle": "ecu_eyes",
+      "mood": "danger",
+      "prompt": "RIV's steel gray eyes narrowed, fatigue evident, scar glinting, ink‑lined dark thriller, emerald‑cyan spotlight, centered composition, zero text, zero watermark"
+    },
+    {
+      "id": "p12",
+      "shot_type": "over_the_shoulder",
+      "focus_char": "RIV",
+      "angle": "ots_tension",
+      "mood": "rage",
+      "prompt": "Over‑the‑shoulder of RIV looking at the gauge spiking to 68:00, his hand trembling, ink‑lined style, emerald‑cyan glow, centered composition, zero text, zero watermark"
+    },
+    {
+      "id": "p13",
+      "shot_type": "wide_action",
+      "focus_char": "BOTH",
+      "angle": "dutch_tilt",
+      "mood": "danger",
+      "prompt": "Lights flicker, emergency generators hum, a SHADOW figure emerges from hallway, RIV and LINA tense, ink‑lined dark aesthetic, emerald‑cyan spotlights, centered composition, zero text, zero watermark"
+    },
+    {
+      "id": "p14",
+      "shot_type": "emotional",
+      "focus_char": "LINA",
+      "angle": "ots_tension",
+      "mood": "danger",
+      "prompt": "LINA's face illuminated by X‑7 GLOW in patient’s eyes, her expression frozen, clock tattoo glowing, ink‑lined style, emerald‑cyan highlight, centered composition, zero text, zero watermark"
+    }
+  ],
+  "cuts": [
+    {
+      "panel": "p1",
+      "mode": "zoom_in",
+      "fx": "normal",
+      "trans": "cut",
+      "speaker": "RIV",
+      "subtitle": "ABHI time kam!",
+      "mood": "danger"
+    },
+    {
+      "panel": "p2",
+      "mode": "zoom_in",
+      "fx": "normal",
+      "trans": "cut",
+      "speaker": "RIV",
+      "subtitle": "Scalpel ready!",
+      "mood": "mind_game"
+    },
+    {
+      "panel": "p3",
+      "mode": "pan_lr",
+      "fx": "normal",
+      "trans": "slash",
+      "speaker": "RIV",
+      "subtitle": "Flooded ER!",
+      "mood": "danger"
+    },
+    {
+      "panel": "p4",
+      "mode": "pan_rl",
+      "fx": "normal",
+      "trans": "cut",
+      "speaker": "LINA",
+      "subtitle": "Anomaly X‑7!",
+      "mood": "mind_game"
+    },
+    {
+      "panel": "p5",
+      "mode": "zoom_in",
+      "fx": "normal",
+      "trans": "cut",
+      "speaker": "LINA",
+      "subtitle": "Eye on tag!",
+      "mood": "emotional"
+    },
+    {
+      "panel": "p6",
+      "mode": "zoom_in",
+      "fx": "normal",
+      "trans": "cut",
+      "speaker": "RIV",
+      "subtitle": "Grip tight!",
+      "mood": "danger"
+    },
+    {
+      "panel": "p7",
+      "mode": "zoom_out",
+      "fx": "normal",
+      "trans": "impact",
+      "speaker": "RIV",
+      "subtitle": "Transfer now!",
+      "mood": "rage"
+    },
+    {
+      "panel": "p8",
+      "mode": "pan_lr",
+      "fx": "normal",
+      "trans": "cut",
+      "speaker": "LINA",
+      "subtitle": "Vision blur!",
+      "mood": "mind_game"
+    },
+    {
+      "panel": "p9",
+      "mode": "zoom_in",
+      "fx": "normal",
+      "trans": "cut",
+      "speaker": "LINA",
+      "subtitle": "Red tag!",
+      "mood": "danger"
+    },
+    {
+      "panel": "p10",
+      "mode": "zoom_out",
+      "fx": "normal",
+      "trans": "whip",
+      "speaker": "RIV",
+      "subtitle": "Gauge 68:00!",
+      "mood": "danger"
+    },
+    {
+      "panel": "p11",
+      "mode": "zoom_in",
+      "fx": "normal",
+      "trans": "cut",
+      "speaker": "RIV",
+      "subtitle": "Fatigue rising!",
+      "mood": "danger"
+    },
+    {
+      "panel": "p12",
+      "mode": "pan_rl",
+      "fx": "normal",
+      "trans": "cut",
+      "speaker": "RIV",
+      "subtitle": "Hold steady!",
+      "mood": "rage"
+    },
+    {
+      "panel": "p13",
+      "mode": "zoom_in",
+      "fx": "shake",
+      "trans": "impact",
+      "speaker": "LINA",
+      "subtitle": "Shadow appears!",
+      "mood": "danger"
+    },
+    {
+      "panel": "p14",
+      "mode": "zoom_in",
+      "fx": "twist_shock",
+      "trans": "impact",
+      "speaker": "LINA",
+      "subtitle": "TRUE FACE seen!",
+      "mood": "danger"
+    }
+  ],
+  "critic_score": 8.5,
+  "critic_rewrites": 0,
+  "season_id": "brand_2_whatif_s1_20261226_2329",
+  "season_title": "THE CHRONO PARASITE",
+  "category": "mind_game",
+  "char_a": {
+    "slot": "A",
+    "name": "RIV",
+    "role": "Protagonist",
+    "gender": "male",
+    "visual_dna": "Age 38; hair short cropped black with a silver undercut; eyes steel gray; jagged scar across left cheek; navy‑blue scrubs with blood‑red trim under a black leather medical coat; stainless steel scalpel engraved \"0:00\" as signature prop",
+    "speech_style": "Cold clipped Hinglish, e.g., \"Abhi time kam hai, bhai. Kaam karo, ya mar jao.\"",
+    "fatal_flaw": "Compulsive need to save every patient, causing him to overuse Chrono Transfer and risk overload",
+    "secret_motive": "He believes accumulating enough chrono will let him trade the excess time to resurrect his sister, whose death he blames on his own past failure",
+    "seed": 438050
+  },
+  "char_b": {
+    "slot": "B",
+    "name": "LINA",
+    "role": "Deuteragonist / Rival / Love Interest",
+    "gender": "female",
+    "visual_dna": "Age 34; hair long wavy dark teal; eyes amber; thin gold hoop earring on right ear and a small clock tattoo on left wrist; white surgical coat over charcoal‑gray jumpsuit with red stethoscope; handheld chrono scanner device as signature prop",
+    "speech_style": "Sarcastic Hinglish, e.g., \"Tumhara clock toh hamesha late hi rehta hai, doctor.\"",
+    "fatal_flaw": "Deep distrust of authority, leading her to act alone and ignore help",
+    "secret_motive": "She is an undercover operative for the Chrono Syndicate, tasked with capturing RIV's gauge, but secretly seeks to free herself from the syndicate's control by destroying the Chrono Transfer system",
+    "seed": 821686
+  },
+  "created_at": "2026-12-26T23:37:52.706100+00:00"
+}

@@ -8,6 +8,15 @@
       "world_rules": "The Time-Loop Consequence: Death triggers a hard rewind of exactly seven days to the exact second of awakening. Rule 1: The user keeps all memory of the previous timeline. Rule 2: The primary antagonist, who triggered the anomaly, also retains full memory of all erased timelines, turning every loop into an asymmetric psychological chess match. Rule 3: The physical cost is biological decay—each loop causes internal cellular damage, leading to massive organ failure if the loop count exceeds seven. There are no magical revivals beyond the seventh death; death number eight is permanent.",
       "reason": "Active season DNA",
       "recorded_at": "2026-12-26T14:32:40.855270+00:00"
+    },
+    {
+      "status": "active",
+      "season_id": "brand_2_whatif_s1_20261226_2329",
+      "title": "THE CHRONO PARASITE",
+      "category": "mind_game",
+      "world_rules": "Chrono Transfer activates only when a surgeon makes direct physical contact with a dying patient while performing a life‑saving procedure. The exact remaining lifespan of the patient at the moment of death is instantaneously added to the surgeon's personal chrono gauge, a digital clock embedded in the chest. The gauge counts down in real time and is visible to anyone. Limits: • Each transfer adds no more than 24 hours per patient; any excess is discarded. • The gauge can hold a maximum of 72 hours; exceeding this triggers a fatal overload that instantly ends the surgeon's life. • The gauge can be reset only by a forbidden \"Self‑Extraction\" ritual, which requires sacrificing another living being's entire lifespan and is illegal. • The effect works only within powered medical facilities; power loss disables transfer and the clock stops ticking but does not reverse accumulated time. • Transferring time from a patient with a pre‑existing chrono anomaly multiplies the added time by 1.5, but also adds a corruption penalty that reduces the surgeon's physical stamina by 10% per use. Costs: every minute added shortens the surgeon's own biological functions – slower reflexes, blurred vision, and eventual organ failure if the gauge is not managed. Stakes are real: once the clock hits zero, the surgeon dies regardless of medical intervention.",
+      "reason": "Active season DNA",
+      "recorded_at": "2026-12-26T23:36:09.949775+00:00"
     }
   ]
 }

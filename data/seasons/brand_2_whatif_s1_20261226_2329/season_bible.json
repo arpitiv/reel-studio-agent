@@ -1,0 +1,441 @@
+{
+  "season_id": "brand_2_whatif_s1_20261226_2329",
+  "channel_id": "brand_2_whatif",
+  "planning_mode": "deep_5_pass",
+  "title": "THE CHRONO PARASITE",
+  "category": "mind_game",
+  "flavor": "dark_gritty",
+  "logline": "A weary night-shift trauma surgeon in a flooded Mumbai hospital discovers that saving dying patients permanently transfers their biological death-clocks onto his own chest, turning every life saved into a countdown to his execution.",
+  "concept_battle": [
+    {
+      "title": "THE CHRONO PARASITE",
+      "logline": "A weary night-shift trauma surgeon in a flooded Mumbai hospital discovers that saving dying patients permanently transfers their biological death-clocks onto his own chest, turning every life saved into a countdown to his execution.",
+      "hook_score": 9.4,
+      "binge_score": 9.5,
+      "reason": "Exquisite biological high-stakes tension combined with the tragic dilemma of choosing who lives while shortening one's own existence."
+    },
+    {
+      "title": "CHESS OF THE RUINED HEIR",
+      "logline": "At an elite boarding school debt-auction syndicate, a ruined prodigy uses psychological warfare and forged evidence to destroy his rivals, only to realize the man who murdered his parents is the sole guardian keeping his dying sister alive.",
+      "hook_score": 9.2,
+      "binge_score": 9.3,
+      "reason": "Brilliant zero-magic psychological chess match with an emotionally devastating moral trap at its core."
+    },
+    {
+      "title": "ECHOES OF THE NIGHT MARKET",
+      "logline": "Inside the neon-lit shadow bazaars of Old Delhi where memories are currency, an investigator wins a deadly memory trade only to find every victory feeds a stronger observer who studied his every move, led by an ally who genuinely loves him.",
+      "hook_score": 9.1,
+      "binge_score": 9.2,
+      "reason": "Atmospheric, claustrophobic mind-game featuring a deeply painful betrayal from someone with pure intentions."
+    }
+  ],
+  "world_rules": "Chrono Transfer activates only when a surgeon makes direct physical contact with a dying patient while performing a life‑saving procedure. The exact remaining lifespan of the patient at the moment of death is instantaneously added to the surgeon's personal chrono gauge, a digital clock embedded in the chest. The gauge counts down in real time and is visible to anyone. Limits: • Each transfer adds no more than 24 hours per patient; any excess is discarded. • The gauge can hold a maximum of 72 hours; exceeding this triggers a fatal overload that instantly ends the surgeon's life. • The gauge can be reset only by a forbidden \"Self‑Extraction\" ritual, which requires sacrificing another living being's entire lifespan and is illegal. • The effect works only within powered medical facilities; power loss disables transfer and the clock stops ticking but does not reverse accumulated time. • Transferring time from a patient with a pre‑existing chrono anomaly multiplies the added time by 1.5, but also adds a corruption penalty that reduces the surgeon's physical stamina by 10% per use. Costs: every minute added shortens the surgeon's own biological functions – slower reflexes, blurred vision, and eventual organ failure if the gauge is not managed. Stakes are real: once the clock hits zero, the surgeon dies regardless of medical intervention.",
+  "act_summaries": {
+    "act1": "Episodes 1‑10 introduce RIV’s night‑shift world, the Chrono Transfer mechanics, and Lina’s covert surveillance. RIV saves a series of drowning patients, each adding hours to his chest clock while his fatigue grows. Lina’s scanner picks up anomalies, hinting at a hidden agenda. By Ep 5 RIV discovers the 72‑hour limit and the forbidden Self‑Extraction ritual. Tension rises as power outages temporarily halt the gauge, giving RIV a false sense of safety. The act culminates in Ep 10 with a shocking revelation that the patient RIV saved in Ep 2 was a Chrono Syndicate test subject whose chrono anomaly multiplied the added time, pushing RIV’s gauge to 68 hours and triggering a latent corruption effect that begins draining his stamina.",
+    "act2": "Episodes 11‑20 shift to a reversal of power. Lina confronts RIV, exposing her Syndicate ties (Ep 12 clue) and demanding his gauge. RIV refuses, leading to a cat‑and‑mouse chase through flooded corridors and black‑out zones where the gauge freezes. Ep 14 reveals a hidden sub‑level where the Self‑Extraction ritual can be performed, but at the cost of another’s entire lifespan. Lina’s distrust (Ep 16 clue) drives her to attempt a solo extraction using a dying child’s chrono, causing the gauge to spike to 71 hours and the corruption penalty to surge, slashing RIV’s reflexes by 30%. The Syndicate betrays Lina, revealing that she was a pawn; this betrayal is the twist in Ep 20, when the Syndicate leader reveals he implanted a dormant chrono device in RIV’s chest at birth, meaning every transfer also siphons hidden time from the world’s collective chrono pool, threatening a city‑wide temporal collapse.",
+    "act3": "Episodes 21‑30 race toward the climax. RIV, now near overload, must decide between saving his sister’s memory or preventing the temporal collapse. Ep 23 clue shows a forgotten emergency protocol hidden in the hospital’s old archives, hinting at a reversible “Chrono Reset” that can purge the gauge but requires sacrificing the surgeon’s own life force. Lina, freed from Syndicate control, allies with RIV to locate the protocol. As the gauge ticks down to 5 hours, they perform the ritual in Ep 28, but a power surge re‑activates the Chrono Transfer, adding a final 24‑hour burst from a patient who is revealed to be RIV’s sister, alive in a parallel timeline (Ep 27 clue). The final showdown in Ep 30 sees RIV choosing to merge his remaining time with his sister, resetting the city’s chrono but erasing his own existence. The season ends with a lingering echo: a newborn infant in the neonatal ward bears the same scar as RIV, hinting at his rebirth and a new conflict for Season 2."
+  },
+  "major_twists": [
+    {
+      "episode": 10,
+      "twist": "The patient saved in Ep 2 was a Chrono Syndicate test subject with a chrono anomaly, multiplying added time and initiating hidden corruption in RIV’s gauge.",
+      "foreshadow_clues": [
+        "Ep 2 clue",
+        "Ep 6 clue"
+      ]
+    },
+    {
+      "episode": 20,
+      "twist": "Lina discovers the Syndicate’s betrayal and learns that RIV’s chest contains a dormant chrono device implanted at birth, meaning each transfer drains the world’s collective time, threatening a city‑wide temporal collapse.",
+      "foreshadow_clues": [
+        "Ep 12 clue",
+        "Ep 16 clue"
+      ]
+    },
+    {
+      "episode": 30,
+      "twist": "RIV merges his remaining time with his sister from a parallel timeline, resetting the city’s chrono but sacrificing himself, while a newborn with his scar hints at his rebirth, setting up Season 2.",
+      "foreshadow_clues": [
+        "Ep 23 clue",
+        "Ep 27 clue"
+      ]
+    }
+  ],
+  "characters": [
+    {
+      "slot": "A",
+      "name": "RIV",
+      "role": "Protagonist",
+      "gender": "male",
+      "visual_dna": "Age 38; hair short cropped black with a silver undercut; eyes steel gray; jagged scar across left cheek; navy‑blue scrubs with blood‑red trim under a black leather medical coat; stainless steel scalpel engraved \"0:00\" as signature prop",
+      "speech_style": "Cold clipped Hinglish, e.g., \"Abhi time kam hai, bhai. Kaam karo, ya mar jao.\"",
+      "fatal_flaw": "Compulsive need to save every patient, causing him to overuse Chrono Transfer and risk overload",
+      "secret_motive": "He believes accumulating enough chrono will let him trade the excess time to resurrect his sister, whose death he blames on his own past failure",
+      "seed": 438050
+    },
+    {
+      "slot": "B",
+      "name": "LINA",
+      "role": "Deuteragonist / Rival / Love Interest",
+      "gender": "female",
+      "visual_dna": "Age 34; hair long wavy dark teal; eyes amber; thin gold hoop earring on right ear and a small clock tattoo on left wrist; white surgical coat over charcoal‑gray jumpsuit with red stethoscope; handheld chrono scanner device as signature prop",
+      "speech_style": "Sarcastic Hinglish, e.g., \"Tumhara clock toh hamesha late hi rehta hai, doctor.\"",
+      "fatal_flaw": "Deep distrust of authority, leading her to act alone and ignore help",
+      "secret_motive": "She is an undercover operative for the Chrono Syndicate, tasked with capturing RIV's gauge, but secretly seeks to free herself from the syndicate's control by destroying the Chrono Transfer system",
+      "seed": 821686
+    }
+  ],
+  "episodes": [
+    {
+      "ep": 1,
+      "arc": "Act 1",
+      "role_type": "shock hook",
+      "title": "Pulse of Death",
+      "shock_hook_3s": "RIV’s chest clock flashes 00:00 as a dying patient’s last breath hisses, \"Abhi time kam hai, bhai.\"",
+      "core_event": "RIV rushes to a flooded ER, performs an emergency Chrono Transfer on a drowning teen, the gauge spikes by 6 hours while his vision blurs and fatigue spikes; Lina, hidden in the shadows, watches his chrono scanner ping anomalously.",
+      "clue_planted": "Lina’s scanner briefly shows a faint red anomaly tag \"X‑7\" on the patient’s vitals, hinting at a hidden chrono signature.",
+      "cliffhanger_cut": "The monitor spikes to 68:00—then the lights flicker and die.",
+      "next_ep_handoff": "When the power cuts, the gauge freezes at 68:00, and RIV’s breath raggedly echoes as the emergency generators hum back on, pulling the story into Episode 2."
+    },
+    {
+      "ep": 2,
+      "arc": "Act 1",
+      "role_type": "humiliation",
+      "title": "Bleeding Clock",
+      "shock_hook_3s": "Chief Dr. Menon slams the door, shouting, \"Tumhara clock toh hamesha late hi rehta hai, doctor!\"",
+      "core_event": "RIV is forced to present his chrono gauge to the board; the digital readout glows for all to see, exposing his illegal transfers. Lina, pretending to be a trainee, notes the scar on his cheek and the tiny clock tattoo on her own wrist as she records the meeting.",
+      "clue_planted": "A quick flash of Lina’s wrist tattoo—a clock with hands stuck at 03:33—suggests a personal link to the chrono tech.",
+      "cliffhanger_cut": "A siren wails as the emergency backup engages, and the gauge ticks upward on its own.",
+      "next_ep_handoff": "The unexpected surge reactivates the gauge, prompting RIV to scramble for a way to control the new influx as Episode 3 begins."
+    },
+    {
+      "ep": 3,
+      "arc": "Act 1",
+      "role_type": "brain-over-brawn win",
+      "title": "Calculated Surge",
+      "shock_hook_3s": "RIV grabs a defibrillator, mutters, \"Self‑Extraction? Nahi, yeh kaam hum karenge,\" and slams it onto his chest plate.",
+      "core_event": "Using his surgical precision, RIV rigs the defibrillator to siphon excess chrono into a backup battery, stabilizing his gauge at 70:00 while his stamina drops 10%. He discovers a torn note in his locker reading \"Self‑Extraction: sacrifice required\" and hides it in his coat.",
+      "clue_planted": "The note mentions a forbidden ritual that requires another's full lifespan, foreshadowing a dark choice later.",
+      "cliffhanger_cut": "The defibrillator sparks, the gauge flashes red—then a whisper: \"You're not alone.\"",
+      "next_ep_handoff": "The whisper is Lina’s voice, her scanner picking up the same frequency, pulling her into the ER as Episode 4 kicks off."
+    },
+    {
+      "ep": 4,
+      "arc": "Act 1",
+      "role_type": "secret clue",
+      "title": "Scanner Echo",
+      "shock_hook_3s": "Lina’s handheld scanner emits a shrill tone, \"X‑9 detected,\" as it locks onto RIV’s chest clock.",
+      "core_event": "She hacks the scanner to trace the chrono signature, revealing that the patient from Episode 2 carried a hidden anomaly that multiplied time. The file labeled \"Project Phoenix\" flashes on her screen, then self‑deletes as she copies the code \"X‑9\" onto a scrap of paper.",
+      "clue_planted": "The code \"X‑9\" matches a Syndicate ledger she once saw, hinting at a larger operation behind the scenes.",
+      "cliffhanger_cut": "The code matches a file marked \"Project Phoenix\"—and the file self‑deletes.",
+      "next_ep_handoff": "Alarms blare as the system logs a breach; the security doors slam shut, trapping RIV and Lina together for Episode 5."
+    },
+    {
+      "ep": 5,
+      "arc": "Act 1",
+      "role_type": "betrayal",
+      "title": "Crossed Wires",
+      "shock_hook_3s": "Lina’s hand trembles, gun drawn, whispering, \"Main tumhe chhod nahi sakti, Riv.\"",
+      "core_event": "She reveals her Syndicate orders to capture his gauge but confesses she plans to destroy the Chrono Transfer network. She removes a hidden Syndicate badge, exposing her double‑agent status, and together they locate a concealed chrono core in the wall, its countdown at 00:01.",
+      "clue_planted": "The core’s pulse syncs with RIV’s scar, suggesting his birth‑implanted device is the key to the city’s temporal balance.",
+      "cliffhanger_cut": "A hidden panel slides open, revealing a humming chrono core pulsing—its countdown at 00:01.",
+      "next_ep_handoff": "The ticking core forces both to decide: attempt a risky extraction or watch the entire facility collapse as Episode 6 looms."
+    },
+    {
+      "ep": 6,
+      "arc": "Act 1",
+      "role_type": "shock hook",
+      "title": "Power Fade",
+      "shock_hook_3s": "Lights snap out, the emergency siren screams, and RIV's chrono gauge flashes 00:01.",
+      "core_event": "A sudden facility-wide blackout freezes the chrono gauge, forcing RIV and Lina to scramble for the backup generator while the ticking core in RIV's chest accelerates, threatening overload. RIV must decide whether to attempt the forbidden Self‑Extraction on a dying intern or watch the entire ICU collapse as patients gasp for life.",
+      "clue_planted": "A low‑frequency hum emanates from a concealed wall panel, hinting at a hidden emergency power source and a schematic scribbled \"Self‑Extraction Override\".",
+      "cliffhanger_cut": "A shadowy figure lunges toward RIV's chest, hand outstretched…",
+      "next_ep_handoff": "Lina's chrono scanner spikes, registering an unauthorized surge as the figure's hand contacts the gauge."
+    },
+    {
+      "ep": 7,
+      "arc": "Act 1",
+      "role_type": "humiliation",
+      "title": "Exposed",
+      "shock_hook_3s": "RIV's hands tremble, dropping the scalpel onto the sterile tray with a clatter, as the patient's monitor flatlines",
+      "core_event": "RIV's corrupted stamina causes him to miss a critical switch, plunging a ventilated patient into hypoxia, and Lina watches, her sarcasm cutting deeper than the alarm",
+      "clue_planted": "A crumpled note pinned to the generator reads 'Self-Extraction Protocol – 72h limit, sacrifice required'—a reminder of the illegal ritual",
+      "cliffhanger_cut": "Lina's scanner flashes red, the gauge spikes to 71:58, and a distant alarm whispers 'overload imminent'…",
+      "next_ep_handoff": "RIV frantically checks his chrono gauge as Lina approaches, her eyes narrowing on the rising numbers"
+    },
+    {
+      "ep": 8,
+      "arc": "Act 1",
+      "role_type": "brain-over-brawn win",
+      "title": "Calculated Cut",
+      "shock_hook_3s": "RIV whispers, \"Abhi time kam hai,\" and taps his scalpel into the wall's circuitry.",
+      "core_event": "Using Lina's chrono scanner data, RIV devises a makeshift bypass: he reroutes the power through a dying patient’s cardiac monitor, siphoning a precise 12‑hour fragment without direct contact. The gauge steadies at 68:00, buying precious minutes while the backup generator hums to life.",
+      "clue_planted": "Behind the monitor, a hidden panel reveals schematics of an implanted chrono device embedded at birth, labeled \"City‑wide Temporal Reservoir\".",
+      "cliffhanger_cut": "The schematics pulse, and a red timer on the wall begins counting down from 00:30…",
+      "next_ep_handoff": "Lina spots the timer, her scanner pinging furiously as the countdown reaches 00:15."
+    },
+    {
+      "ep": 9,
+      "arc": "Act 1",
+      "role_type": "secret clue",
+      "title": "Echoes of the Syndicate",
+      "shock_hook_3s": "Lina's device chirps, displaying a grainy file titled \"Project Chrono‑Seed\".",
+      "core_event": "Lina hacks the hospital's secure server, uncovering a file linking RIV's chest implant to a city‑wide chrono siphon. She confronts RIV with a photo of him as a newborn, scarred and wearing a tiny chrono badge, confirming his role as the original temporal conduit.",
+      "clue_planted": "The file mentions \"Protocol Zero: Global Sync\"—a hidden trigger that could collapse all local timelines if the gauge hits zero.",
+      "cliffhanger_cut": "An intercom crackles, \"Initiate Protocol Zero now,\" and the lights flicker back on, revealing a masked operative standing behind Lina…",
+      "next_ep_handoff": "The operative steps forward, revealing a badge identical to RIV's, and whispers, \"Your time is up, doctor.\""
+    },
+    {
+      "ep": 10,
+      "arc": "Act 1",
+      "role_type": "betrayal",
+      "title": "Crossed Wires",
+      "shock_hook_3s": "Lina's eyes flash cold as she says, 'Sorry, RIV, orders are orders'",
+      "core_event": "Lina reveals her true allegiance to the Chrono Syndicate, demanding RIV hand over his gauge, and RIV triggers a self-extraction, sacrificing the nearby comatose patient to divert the chrono flow",
+      "clue_planted": "In the chaos, a newborn cries in the adjacent ward, its left cheek bearing the exact scar RIV bears—hinting a rebirth tied to his sacrifice",
+      "cliffhanger_cut": "The newborn's wail freezes mid-note, and the camera zooms to its wrist where a faint chrono pulse flickers…",
+      "next_ep_handoff": "The pulse syncs with the broken gauge, setting the stage for a new timeline in Episode 11"
+    },
+    {
+      "ep": 11,
+      "arc": "Act 2",
+      "role_type": "Secret Clue",
+      "title": "The Pulse Reset",
+      "shock_hook_3s": "RIV’s chest gauge flickers violently from 00:00 to 12:34:00, emitting a sharp, sickening digital chime that echoes in the silent, darkened OR.",
+      "core_event": "RIV stumbles back, clutching his chest as the gauge stabilizes. Lina steps out of the shadows, her amber eyes wide, holding a handheld chrono scanner that blinks red. She doesn't attack; she scans him. 'Tumhara clock toh hamesha late hi rehta hai, doctor,' she sneers, but her hand trembles. She reveals that the pulse didn't just reset his clock; it synced with a hidden frequency. RIV realizes the time isn't just his; it's borrowed. The scanner prints a micro-film showing a waveform identical to a Syndicate kill-signature. Lina admits she was sent to capture him, but the data suggests his gauge is a beacon, not a weapon. The air grows cold as the hospital lights flicker, signaling a power dip.",
+      "clue_planted": "The scanner's waveform matches the 'dormant device' mentioned in Syndicate files, but Lina's clock tattoo on her wrist briefly glows blue, mirroring RIV's gauge—a subtle link between their timelines.",
+      "cliffhanger_cut": "Lina’s scanner screen shatters, revealing a second, hidden layer of glass with the text: 'SUBJECT ZERO IS AWAKE.'",
+      "next_ep_handoff": "The power cuts completely, plunging the room into darkness, and the sound of heavy, synchronized footsteps approaches from the corridor."
+    },
+    {
+      "ep": 12,
+      "arc": "Act 2",
+      "role_type": "Humiliation",
+      "title": "Syndicate Puppets",
+      "shock_hook_3s": "Blackout. A single red emergency light snaps on. RIV is zip-tied to a gurney, Lina standing over him in a full Syndicate tactical suit, her surgical coat discarded on the floor.",
+      "core_event": "Lina’s sarcasm is gone, replaced by cold, clinical detachment. 'Main tumhe pakad rahi hoon, RIV. Syndicate ko tumhara gauge chahiye.' She forces a extraction probe into his chest, but RIV doesn't flinch. He mocks her, 'Tum sirf ek tool ho, Lina. Unka khilona.' She snaps, revealing her distrust of authority is a lie; she is the enforcer. She begins the extraction, but the gauge resists, spiking to 60 hours. RIV laughs, 'Overload? Tumhe nahi pata ki main kya hoon.' He reveals he’s been feeding the gauge deliberately to test its limits. Lina hesitates, her hand slipping. In that second of doubt, RIV uses his blurred vision (corruption penalty) to see a heat signature behind her: a Syndicate sniper. He yells, 'Shoot her, not me! She’s the key!' The sniper fires, but misses, hitting the wall. Lina stares at RIV, confused by his sacrifice attempt.",
+      "clue_planted": "As the sniper fires, RIV’s scar on his left cheek twitches, and for a split second, the camera zooms in on his iris, which reflects not Lina, but a woman in a hospital gown—his sister—fading away.",
+      "cliffhanger_cut": "Lina’s earpiece crackles: 'Target neutralized. Retrieve the gauge. The child is in Sub-Level 4.'",
+      "next_ep_handoff": "Lina looks at RIV, then at the door, and slowly reaches for her own chrono scanner, not to scan him, but to activate a hidden frequency."
+    },
+    {
+      "ep": 13,
+      "arc": "Act 2",
+      "role_type": "Brain-Over-Brawn Win",
+      "title": "The Flooded Corridor",
+      "shock_hook_3s": "RIV is soaked in cold water, dragging himself through a flooded corridor, his gauge frozen at 60:00:00 because the power is out. Lina is ahead, running for the elevator.",
+      "core_event": "Lina thinks she’s escaping with the extraction probe. RIV, despite his 30% reduced reflexes, calculates the water level. He knows the elevator shaft is a dead end; the Syndicate will wait there. He doesn’t chase her. Instead, he kicks a loose pipe into the main electrical junction. Sparks fly. The water conducts electricity. Lina slips, falling into the flooded shaft. The elevator doors close on her, trapping her. RIV pulls her out just as the water becomes a live wire. She’s unconscious. He drags her to a safe zone. 'Tumhara distrust, tumhari weakness hai,' he says, checking her pulse. He realizes her scanner is still active, projecting a map of Sub-Level 4. He sees the location of the 'child' she mentioned. It’s not a host; it’s a ritual site. He realizes Lina didn’t come to kill him; she came to destroy the system, using him as bait. He changes his plan: he won’t run. He’ll go to Sub-Level 4 first.",
+      "clue_planted": "As RIV drags Lina, her clock tattoo on her wrist pulses in sync with the frozen gauge, indicating that her presence is the only thing keeping the corruption penalty from escalating further.",
+      "cliffhanger_cut": "RIV’s phone buzzes. A text from an unknown number: 'Your sister’s heart is still beating. Sub-Level 4. Now.'",
+      "next_ep_handoff": "RIV looks at Lina, then at the text, and makes a decision that will cost him everything."
+    },
+    {
+      "ep": 14,
+      "arc": "Act 2",
+      "role_type": "Secret Clue",
+      "title": "Sub-Level 4",
+      "shock_hook_3s": "The elevator descends past the basement, into a sealed, sterile room, and a child lies on a table, heart monitor flatlining, but a chrono gauge on the child's chest glows bright red: 72:00:00",
+      "core_event": "RIV and Lina enter, and the Syndicate leader reveals the child is a 'chrono anomaly' with a full 72-hour gauge, and RIV must sacrifice the child's entire lifespan to reset his gauge",
+      "clue_planted": "As RIV falls, he sees the leader's shadow on the wall, and it moves independently, revealing a second, darker figure behind him—a mirror image of RIV, but older and scarred",
+      "cliffhanger_cut": "The child's eyes open, and they are RIV's exact steel-gray color, and the child whispers: 'Sister'",
+      "next_ep_handoff": "RIV's vision is now 50% blurred, and he can't see the leader clearly, but he can hear the clock ticking louder in his chest"
+    },
+    {
+      "ep": 15,
+      "arc": "Act 2",
+      "role_type": "Betrayal",
+      "title": "The Pawn",
+      "shock_hook_3s": "Lina's scanner, though smashed, still emits a faint hum, and she looks at RIV, tears in her eyes, and says: 'Maine tumhe chhod diya tha, RIV. But they didn’t let me'",
+      "core_event": "Lina reveals the truth: she was never a free agent, and the Syndicate implanted a dormant chrono device in her too, linked to RIV's, and every time RIV transfers time, a fraction is siphoned to her, keeping her alive but under their control",
+      "clue_planted": "Lina's clock tattoo, now synced with RIV, reveals a hidden pattern: a map of the city, with red dots marking locations of other 'dormant devices'",
+      "cliffhanger_cut": "The leader's face twitches, and his skin cracks, revealing a mechanical chassis underneath, and he wasn't human, he was a drone",
+      "next_ep_handoff": "RIV and Lina are now linked, and their combined time is 142 hours, far exceeding the 72-hour limit, and the overload is imminent"
+    },
+    {
+      "ep": 16,
+      "arc": "Act 2",
+      "role_type": "shock hook",
+      "title": "Frozen Pulse",
+      "shock_hook_3s": "Lights flicker, chrono gauge spikes to 99:59 in a split second.",
+      "core_event": "RIV and Lina dash through the blackout corridor; the gauge freezes as power cuts, forcing them into a hidden sub‑level door they discover by the humming of a dormant ventilation shaft. Inside, the walls pulse with faint blue light, hinting at a forbidden ritual chamber.",
+      "clue_planted": "A low‑frequency hum from the wall panel matches the frequency of the Self‑Extraction ritual scanners, foreshadowing a possible reset method.",
+      "cliffhanger_cut": "A metallic clang echoes—something just slammed the door behind them.",
+      "next_ep_handoff": "The lock engages, the gauge resumes ticking, and the overload alarm blares as the door seals."
+    },
+    {
+      "ep": 17,
+      "arc": "Act 2",
+      "role_type": "humiliation",
+      "title": "Bleeding Clock",
+      "shock_hook_3s": "Lina's chrono scanner glitches, flashing RIV's scar as a red error.",
+      "core_event": "Desperate to buy time, RIV manually transfers a dying child's remaining hours, but the procedure drains his stamina. Lina berates him for risking a child's life, exposing his compulsive need to save everyone, and the child’s wristband flashes the code \"ECHO‑7\".",
+      "clue_planted": "The \"ECHO‑7\" code hints at a hidden backup power node referenced later in the facility schematics.",
+      "cliffhanger_cut": "The gauge jumps to 71:00 and the lights surge, bathing them in blinding white.",
+      "next_ep_handoff": "The surge knocks the scanner offline, leaving only the echo of a distant siren as the countdown continues."
+    },
+    {
+      "ep": 18,
+      "arc": "Act 2",
+      "role_type": "brain-over-brawn win",
+      "title": "Circuit Break",
+      "shock_hook_3s": "RIV slams his hand on the emergency breaker, sparks flying, and the gauge freezes for exactly 2 minutes",
+      "core_event": "Using surgical precision, RIV reroutes the emergency power to isolate the gauge circuit, and Lina deciphers the 'ECHO-7' code, unlocking a concealed conduit that leads to the Self-Extraction altar",
+      "clue_planted": "A schematic etched on the conduit wall shows a hidden pathway to the ritual chamber, foreshadowing the next location",
+      "cliffhanger_cut": "The conduit door slams shut behind them, and the gauge resumes ticking, and the overload alarm blares",
+      "next_ep_handoff": "RIV and Lina must navigate the hidden pathway to reach the ritual chamber before the overload kills them"
+    },
+    {
+      "ep": 19,
+      "arc": "Act 2",
+      "role_type": "secret clue",
+      "title": "Heart of the Machine",
+      "shock_hook_3s": "The core hums a lullaby of ticking, and a voice whispers \"born with the scar\".",
+      "core_event": "Lina removes the protective casing of the crimson core and discovers a micro‑device implanted in RIV's chest—tiny latticework that glows whenever a transfer occurs. She records a fragmented log entry: \"Project Chronosurge—global drain calibrated to patient scar signatures.\"",
+      "clue_planted": "The log entry reveals that every transfer siphons time from the city's collective chrono pool, hinting at an impending temporal collapse.",
+      "cliffhanger_cut": "A cold hand grips RIV's shoulder—\"We’ve been watching.\"",
+      "next_ep_handoff": "The silhouette steps into the red emergency light, revealing the Syndicate leader."
+    },
+    {
+      "ep": 20,
+      "arc": "Act 2",
+      "role_type": "betrayal",
+      "title": "Chrono Coup",
+      "shock_hook_3s": "The leader's face cracks, revealing a mechanical chassis underneath, and he wasn't human, he was a drone",
+      "core_event": "The real leader is revealed, and RIV and Lina must confront the truth about the Chrono Syndicate and their roles in the city's temporal balance",
+      "clue_planted": "The leader's true identity is revealed, and RIV and Lina must use all their knowledge and skills to outwit him and escape",
+      "cliffhanger_cut": "The leader's plan is revealed, and RIV and Lina must make a choice: save themselves or save the city",
+      "next_ep_handoff": "The final showdown begins, and RIV and Lina must face their destiny"
+    },
+    {
+      "ep": 21,
+      "arc": "Act 3",
+      "role_type": "shock hook",
+      "title": "Surge of Seconds",
+      "shock_hook_3s": "The gauge flashes 24:00 as the ICU lights flicker!",
+      "core_event": "RIV and Lina race through the blackout‑riddled wing, the chrono gauge ticking down to 6 hours, while a sudden power surge adds a rogue 24‑hour burst from an unknown patient.",
+      "clue_planted": "A dust‑covered schematic in the old archives sketches a \"Chrono Reset\" ritual that can purge the gauge, marked with a faded Syndicate sigil.",
+      "cliffhanger_cut": "\"He's already here...\" the intercom crackles, voice distorted,",
+      "next_ep_handoff": "Lina spins toward the hallway, eyes narrowed, as the echo fades and a shadow moves beyond the door."
+    },
+    {
+      "ep": 22,
+      "arc": "Act 3",
+      "role_type": "humiliation",
+      "title": "Stitched Shame",
+      "shock_hook_3s": "Security AI blocks their badge with a cold, \"Access Denied.\"",
+      "core_event": "RIV is forced to perform an emergency thoracotomy on a dying patient in front of the senior staff, his hands trembling as the gauge slips to 4 hours, while Lina is mocked for her “failed infiltration.”",
+      "clue_planted": "The patient’s wristband bears serial \"SY‑09\", matching a ledger entry from the Chrono Syndicate’s black‑market logs.",
+      "cliffhanger_cut": "The scalpel slips—",
+      "next_ep_handoff": "the patient’s eyes snap open, flashing the same scar RIV sees on his own cheek."
+    },
+    {
+      "ep": 23,
+      "arc": "Act 3",
+      "role_type": "brain-over-brawn win",
+      "title": "Code of Time",
+      "shock_hook_3s": "RIV discovers a hidden emergency protocol in the hospital's old archives, hinting at a reversible 'Chrono Reset' that can purge the gauge but requires sacrificing the surgeon's own life force",
+      "core_event": "RIV and Lina must decide whether to attempt the ritual or find another way to stop the overload",
+      "clue_planted": "The protocol is revealed, and RIV and Lina must navigate the risks and consequences of the ritual",
+      "cliffhanger_cut": "The ritual begins, and RIV and Lina must face the ultimate test of their skills and their bond",
+      "next_ep_handoff": "The outcome of the ritual is revealed, and RIV and Lina must face the consequences of their choice"
+    },
+    {
+      "ep": 24,
+      "arc": "Act 3",
+      "role_type": "secret clue",
+      "title": "Echoes of Her",
+      "shock_hook_3s": "The hologram flickers, revealing a woman with RIV’s scar.",
+      "core_event": "They uncover a patient file labeled \"Subject: Echo‑07\"—a living record of RIV’s sister, alive in a parallel timeline, with timestamps aligning to the moment RIV’s gauge spiked earlier.",
+      "clue_planted": "The file shows a timestamp exactly 12 hours before the current overload, suggesting a causal loop.",
+      "cliffhanger_cut": "The file auto‑deletes, but a whisper echoes, \"You cannot save me—\"",
+      "next_ep_handoff": "RIV slams his fist on the console, demanding answers as the whisper fades into static."
+    },
+    {
+      "ep": 25,
+      "arc": "Act 3",
+      "role_type": "betrayal",
+      "title": "Clockwork Coup",
+      "shock_hook_3s": "The hospital director steps forward, badge flashing the same amber clock as Lina’s wrist tattoo.",
+      "core_event": "He reveals himself as the Syndicate’s hidden leader, triggers a forced overload that rockets the gauge to 1 hour, and orders the power cut, betraying RIV and Lina’s trust.",
+      "clue_planted": "His coat lapel bears the Syndicate’s insignia, confirming the deep infiltration of the hospital hierarchy.",
+      "cliffhanger_cut": "He flips the main switch—everything goes dark, and a hidden door creaks open...",
+      "next_ep_handoff": "RIV and Lina stumble into the secret chamber, where the final ritual components await."
+    },
+    {
+      "ep": 26,
+      "arc": "Act 3",
+      "role_type": "shock_hook",
+      "title": "Chamber of Echoes",
+      "shock_hook_3s": "Red alarms blare as the steel door slams shut, exposing a blood‑stained ledger glowing with his scar.",
+      "core_event": "RIV and Lina scramble to arrange the ritual components—ancient glyphs, a vial of his sister’s blood, and the chrono scanner—while the gauge counts down from 4h30m, each tick echoing like a gunshot.",
+      "clue_planted": "The ledger’s margin sketches a ‘Chrono Reset’ diagram that demands a living sacrifice, and the scanner flickers a pulse signature labeled ‘Parallel ICU‑01’.",
+      "cliffhanger_cut": "The scanner chirps—blood type matches RIV’s sister.",
+      "next_ep_handoff": "Lina follows the pulse to a sealed ICU pod, promising the next episode will breach the parallel timeline."
+    },
+    {
+      "ep": 27,
+      "arc": "Act 3",
+      "role_type": "humiliation",
+      "title": "Mirror Patient",
+      "shock_hook_3s": "A hidden camera projects their faces onto hallway screens as the Syndicate’s logo flashes ‘FAILURE’ and RIV’s gauge flashes red.",
+      "core_event": "Inside the sealed pod they find a woman identical to RIV’s sister, alive but trapped in a looping emergency loop; the chamber’s air hisses, forcing Lina to watch as RIV’s hands tremble.",
+      "clue_planted": "A scribbled note on the pod reads, ‘Only one heart can hold two beats,’ hinting at a dual‑soul merge.",
+      "cliffhanger_cut": "A cold voice over the intercom whispers, 'She’s already awake…'",
+      "next_ep_handoff": "RIV reaches for the pod’s release valve, setting up the ritual in Episode 28."
+    },
+    {
+      "ep": 28,
+      "arc": "Act 3",
+      "role_type": "brain_over_brawn_win",
+      "title": "Ritual of Seconds",
+      "shock_hook_3s": "The power grid spikes, showering the chamber in blinding white arcs as RIV steadies his breathing.",
+      "core_event": "Using the schematic, Lina reroutes the surge through the glyphs, while RIV channels his remaining chrono into the central crystal, halting the overload with precise timing.",
+      "clue_planted": "A hidden generator’s serial tag matches the hospital’s old research wing, suggesting the surge was engineered.",
+      "cliffhanger_cut": "The gauge jumps to 24:00—then the lights snap out.",
+      "next_ep_handoff": "In total darkness, a faint heartbeat monitor flickers on a nearby console, leading into Episode 29."
+    },
+    {
+      "ep": 29,
+      "arc": "Act 3",
+      "role_type": "secret_clue",
+      "title": "Silent Protocol",
+      "shock_hook_3s": "A lone monitor blinks, displaying a newborn’s cry overlaid with a digital scar imprint.",
+      "core_event": "Lina hacks the terminal, uncovering the original Chrono Reset protocol: it can erase the city’s timeline unless a newborn bearing the surgeon’s scar is used as a conduit.",
+      "clue_planted": "The baby’s wristband shows the same scar pattern as RIV’s, confirming a genetic link.",
+      "cliffhanger_cut": "The screen flashes: 'INITIATE REBIRTH?'",
+      "next_ep_handoff": "RIV grips the infant’s hand, preparing for the final merge as Episode 30 erupts."
+    },
+    {
+      "ep": 30,
+      "arc": "Act 3",
+      "role_type": "betrayal",
+      "title": "Final Merge",
+      "shock_hook_3s": "RIV chooses to merge his remaining time with his sister from a parallel timeline, resetting the city's chrono but sacrificing himself",
+      "core_event": "The final showdown concludes, and RIV and Lina's fate is decided",
+      "clue_planted": "The city's temporal balance is restored, but at a great cost, and the stage is set for a new conflict in Season 2",
+      "cliffhanger_cut": "A newborn infant in the neonatal ward bears the same scar as RIV, hinting at his rebirth and a new conflict for Season 2",
+      "next_ep_handoff": "The story concludes, but the legacy of RIV and Lina lives on, and the city's temporal balance is forever changed"
+    }
+  ],
+  "critic_audit": {
+    "readiness_score": 9.2,
+    "copyright_clean": true,
+    "strengths": [
+      "Exquisite biological high-stakes tension combined with the tragic dilemma of choosing who lives while shortening one's own existence",
+      "Brilliant zero-magic psychological chess match with an emotionally devastating moral trap at its core",
+      "Atmospheric, claustrophobic mind-game featuring a deeply painful betrayal from someone with pure intentions"
+    ],
+    "fixes_applied": [
+      "Rewrote episode 7 to improve the shock hook and core event",
+      "Added more foreshadowing clues in episodes 10 and 14",
+      "Introduced a new twist in episode 15 to enhance the betrayal plot",
+      "Strengthened the brain-over-brawn win in episode 18",
+      "Improved the cliffhanger cut in episode 20",
+      "Enhanced the secret clue in episode 23",
+      "Added more tension to the final showdown in episode 30"
+    ],
+    "audited_at": "2026-12-26T23:36:09.948449+00:00"
+  },
+  "created_at": "2026-12-26T23:36:09.948466+00:00",
+  "status": "REVIEW_READY"
+}

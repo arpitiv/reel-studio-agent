@@ -5280,6 +5280,66 @@
         "likes": null,
         "comments": null
       }
+    },
+    {
+      "timestamp": "2026-12-26T23:43:32.541151+00:00",
+      "brand_id": "brand_2_whatif",
+      "blueprint_id": "anime_mind_game",
+      "song_mode": false,
+      "story_ad_mode": false,
+      "song_id": "",
+      "title": "Chrono Parasite EP1: Pulse of Death #Shorts",
+      "hook": "THE CHRONO PARASITE Episode 01",
+      "caption": "Pulse of death, time fights back.\n#ChronoParasite #AnimeShort #Hinglish #DarkThriller #SciFi #Mystery #Epic #Shorts",
+      "tags": [
+        "anime shorts",
+        "hindi anime",
+        "manhwa",
+        "mind game",
+        "THE CHRONO PARASITE"
+      ],
+      "topic": "THE CHRONO PARASITE — EP 01",
+      "summary": "Pulse of Death",
+      "template": "mohalla_paradox",
+      "recovery_mode": false,
+      "duration": 57.92,
+      "beats_count": 14,
+      "quality_score": 9,
+      "visual_score": 9,
+      "visual_fixes": 0,
+      "aira_verdict": "Kaliyuga v26.0 (13/14 Real 2D Panels · EP 01/30)",
+      "image_providers": [
+        "cf_flux_s4"
+      ],
+      "tts_engine": "gemini_native_synced_v26",
+      "publish": {
+        "vault": {
+          "status": "ok",
+          "asset_id": 949247475,
+          "blob_sha": "342dfe5d5d625cce1fac81d04400f509109919c8",
+          "filename": "brand_2_whatif_20261226_2329_Chrono_Parasite_EP1_Pulse_of_Death_S.mp4",
+          "asset_api_url": "https://api.github.com/repos/arpitiv/reel-studio-agent/releases/assets/949247475",
+          "download_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/reels-vault/brand_2_whatif_20261226_2329_Chrono_Parasite_EP1_Pulse_of_Death_S.mp4",
+          "size_bytes": 23109833
+        },
+        "drive": {
+          "status": "skipped",
+          "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy."
+        },
+        "instagram": {
+          "status": "skipped",
+          "reason": "Missing MAKE_IG_WEBHOOK_URL or BRAND_2_IG_USER_ID"
+        },
+        "youtube": {
+          "status": "ok",
+          "video_id": "NLznUhMdmN4"
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
     }
   ]
 }

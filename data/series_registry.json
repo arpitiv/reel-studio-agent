@@ -1,3 +1,13 @@
 {
-  "series": []
+  "series": [
+    {
+      "season_id": "brand_2_whatif_s1_20261226_2329",
+      "channel_id": "brand_2_whatif",
+      "title": "THE CHRONO PARASITE",
+      "category": "mind_game",
+      "flavor": "dark_gritty",
+      "world_hook": "A weary night-shift trauma surgeon in a flooded Mumbai hospital discovers that saving dying patients permanently transfers their biological death-clocks onto his own chest, turning every life saved into a countdown to his execution.",
+      "created_at": "2026-12-26T23:36:09.948466+00:00"
+    }
+  ]
 }
