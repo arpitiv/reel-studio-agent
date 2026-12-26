@@ -304,7 +304,7 @@ a { color: var(--accent); text-decoration: none; }
     </div>
     <div>
       <div class="brand-title" id="headerTitle">AIRA Studio</div>
-      <div class="brand-sub" id="headerSub">v25.2 · Final Manga Studio</div>
+      <div class="brand-sub" id="headerSub">v25.2.1 · Final Manga Studio</div>
     </div>
   </div>
   <div class="top-actions">
@@ -679,7 +679,11 @@ function getMergedBrands() {
   return DEFAULT_BRANDS.map((def) => {
     const b = cfgBrands.find((x) => x.id === def.id) || {};
     const ac = state.animeChannels.find((x) => x.id === def.id) || null;
-    const sid = ac?.active_season_id || '';
+    let sid = ac?.active_season_id || '';
+    if (!sid && state.catalog?.seasons) {
+      const matched = Object.values(state.catalog.seasons).filter((s) => s && s.channel_id === b.id);
+      if (matched.length) sid = matched[matched.length - 1].season_id || '';
+    }
     const eps = sid ? (state.catalog.seasons?.[sid]?.episodes || []) : [];
     const reels = (state.history.reels || []).filter((r) => r.brand_id === def.id);
     return {
@@ -968,9 +972,9 @@ function renderChannelEpisodes() {
   }
   if (ch.reels.length) {
     [...ch.reels].reverse().slice(0, 15).forEach((r) => {
-      const ytUrl = r.publish?.youtube?.url || '';
-      const ytId = r.publish?.youtube?.video_id || extractYtId(ytUrl);
-      const vUrl = r.publish?.vault?.url || '';
+      const ytId = r.publish?.youtube?.video_id || extractYtId(r.publish?.youtube?.url || '');
+      const ytUrl = r.publish?.youtube?.url || (ytId ? `https://youtube.com/shorts/${ytId}` : '');
+      const vUrl = r.publish?.vault?.download_url || r.publish?.vault?.url || '';
       const safeTitle = String(r.title || 'Reel').replace(/'/g, '');
       items.push(`
         <div class="list-item" style="flex-direction:column;align-items:stretch;gap:8px;">
