@@ -304,7 +304,7 @@ a { color: var(--accent); text-decoration: none; }
     </div>
     <div>
       <div class="brand-title" id="headerTitle">AIRA Studio</div>
-      <div class="brand-sub" id="headerSub">v25.0 · Full Vault Control</div>
+      <div class="brand-sub" id="headerSub">v25.0.1.1 · Full Vault Control</div>
     </div>
   </div>
   <div class="top-actions">
@@ -397,6 +397,12 @@ a { color: var(--accent); text-decoration: none; }
       <button class="btn btn-soft btn-sm" onclick="triggerSundayStory()">Sunday Butterfly Ad</button>
       <button class="btn btn-soft btn-sm" onclick="triggerWorkflow(getRepo(), 'watchdog.yml', {}, 'Crawl &amp; Health Check')">Crawl &amp; Health Check</button>
     </div>
+    <div id="studioDispatchMsg" class="hidden" style="margin-top:10px;padding:9px 11px;border-radius:10px;font-size:12px;font-weight:600;background:#eef2ff;color:#1e293b;border:1px solid #c7d2fe;"></div>
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-top:12px;margin-bottom:6px;">
+      <div style="font-size:12px;font-weight:700;color:var(--muted);">Reel Studio Recent Runs</div>
+      <a id="openMainActionsLink" class="btn btn-soft btn-sm" style="width:auto;padding:4px 9px;font-size:11px;" href="https://github.com/arpitiv/reel-studio-agent/actions" target="_blank">GitHub Actions ↗</a>
+    </div>
+    <div id="studioMainRuns"></div>
   </div>
 
   <div class="card">
@@ -483,6 +489,7 @@ let state = {
   catalog: { seasons: {} },
   history: { reels: [] },
   activeRun: null,
+  recentMainRuns: [],
   recentCinemaRuns: [],
   chatHistory: {},
   boardHistory: [],
@@ -619,6 +626,7 @@ async function pollActiveRuns() {
     const isReal = (r) => !(r.name || '').toLowerCase().includes('pages');
     const mainRuns = (rMain.workflow_runs || []).filter(isReal);
     const cinRuns = (rCin.workflow_runs || []).filter(isReal);
+    state.recentMainRuns = mainRuns.slice(0, 5);
     state.recentCinemaRuns = cinRuns.slice(0, 3);
 
     const active = [...mainRuns, ...cinRuns].find((r) => r.status === 'in_progress' || r.status === 'queued');
@@ -967,6 +975,31 @@ function renderChannelEpisodes() {
 
 /* ---------------- STUDIO RUNS (CLEAN LAST 3 ONLY) ---------------- */
 function renderStudioRuns() {
+  const mLink = $('openMainActionsLink');
+  if (mLink) mLink.href = `https://github.com/${getRepo()}/actions`;
+  const mel = $('studioMainRuns');
+  if (mel) {
+    if (!state.recentMainRuns.length) {
+      mel.innerHTML = '<div class="li-sub">No recent reel-studio-agent runs found (or Actions disabled / PAT lacks access). Tap GitHub Actions ↗ to check.</div>';
+    } else {
+      mel.innerHTML = state.recentMainRuns.map((r) => {
+        const st = r.status === 'completed' ? (r.conclusion || 'done') : r.status;
+        const pCls = st === 'success' ? 'pill-ok' : (st === 'in_progress' || st === 'queued' ? 'pill-run' : 'pill-err');
+        return `
+          <div class="list-item">
+            <div class="li-main">
+              <div class="li-title">${esc(r.name)}</div>
+              <div class="li-sub">${esc((r.created_at || '').replace('T', ' ').slice(0, 16))} UTC · ${esc(r.event || '')}</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:6px;">
+              <span class="${pCls}">${esc(st.toUpperCase())}</span>
+              <a class="btn btn-soft btn-sm" href="${esc(r.html_url)}" target="_blank">Logs</a>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+  }
   const el = $('studioRecentRuns');
   if (!el) return;
   if (!state.recentCinemaRuns.length) {
@@ -992,23 +1025,42 @@ function renderStudioRuns() {
 }
 
 /* ---------------- WORKFLOW DISPATCH ---------------- */
+function showDispatchStatus(msg, isErr = false) {
+  const box = $('studioDispatchMsg');
+  if (box) {
+    box.classList.remove('hidden');
+    box.style.background = isErr ? '#fef2f2' : '#ecfdf5';
+    box.style.color = isErr ? '#991b1b' : '#065f46';
+    box.style.borderColor = isErr ? '#fecaca' : '#a7f3d0';
+    box.textContent = msg;
+  }
+  toast(msg);
+}
+
 async function triggerWorkflow(repo, file, inputs, label = 'Workflow') {
   if (!getPat()) { openSheet('settings'); toast('Connect GitHub PAT first'); return; }
+  showDispatchStatus(`Dispatching ${label} (${file})...`, false);
   try {
+    const ref = (repo === getRepo()) ? (getBranch() || 'main') : 'main';
     const r = await fetch(`https://api.github.com/repos/${repo}/actions/workflows/${file}/dispatches`, {
       method: 'POST',
       headers: ghHeaders({ 'Content-Type': 'application/json' }),
-      body: JSON.stringify({ ref: 'main', inputs })
+      body: JSON.stringify({ ref, inputs })
     });
     if (r.status === 204 || r.ok) {
-      toast(`${label} started!`);
-      setTimeout(pollActiveRuns, 2500);
+      showDispatchStatus(`${label} dispatched ✓ — checking GitHub Actions...`, false);
+      setTimeout(pollActiveRuns, 1500);
+      setTimeout(pollActiveRuns, 4500);
+      setTimeout(pollActiveRuns, 9000);
     } else {
-      const txt = await r.text();
-      toast(`Error ${r.status}: ${txt.slice(0, 60)}`);
+      let detail = '';
+      try { const j = await r.json(); detail = j.message || ''; } catch (_) { detail = (await r.text()).slice(0, 100); }
+      const hint = r.status === 403 ? ' (Check GitHub PAT has repo + workflow permissions or Actions enabled)'
+        : (r.status === 404 ? ' (Workflow file not pushed to GitHub main branch yet, or wrong repo name)' : '');
+      showDispatchStatus(`Dispatch FAILED (${r.status}): ${detail}${hint}`, true);
     }
   } catch (e) {
-    toast('Network error dispatching workflow');
+    showDispatchStatus(`Network error dispatching ${label}: ${e?.message || 'offline'}`, true);
   }
 }
 
@@ -1042,7 +1094,7 @@ async function callAI(systemPrompt, userMsg) {
     return 'Add a Gemini or Groq API key in Settings (top-right gear) to chat live.';
   }
   const errs = [];
-  const gemModels = ['gemini-2.5-flash', 'gemini-2.5-flash-lite'];
+  const gemModels = ['gemini-4-hydrogen', 'gemini-3.8-flash', 'gemini-3.5-flash-lite', 'gemini-2.5-flash'];
   for (const model of gemModels) {
     for (const key of gemKeys) {
       try {
