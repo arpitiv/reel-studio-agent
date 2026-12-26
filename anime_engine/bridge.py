@@ -1,6 +1,8 @@
-"""Bridge between AIRA Studio OS v25.0 (agent1_creator.py) and the 20-Photo Serialized 30-Ep Anime Engine."""
+"""Bridge between AIRA Studio OS v26.0 (agent1_creator.py) and the Kaliyuga-Grade Serialized 30-Ep Anime Engine."""
 import os
+import math
 import json
+import time
 import shutil
 from pathlib import Path
 from datetime import datetime, timezone
@@ -8,7 +10,7 @@ from datetime import datetime, timezone
 from anime_engine.categories import CATEGORIES
 from anime_engine.showrunner import plan_deep_30_episode_season, write_episode_storyboard
 from anime_engine.art_engine import generate_square_panel
-from anime_engine.voice_engine import generate_act_audio
+from anime_engine.voice_engine import generate_act_audio, sanitize_dialogue_gender
 from anime_engine.compositor import render_episode_dual
 from anime_engine.releases_store import ensure_season_release, upload_release_asset, update_catalog
 
@@ -38,7 +40,7 @@ def _season_exists_in_registry(season_id: str) -> bool:
 def _ensure_channel_season(brand: dict, custom_topic: str = "") -> tuple[dict, str, int]:
     """Return (channel_entry, season_id, next_ep_num). Auto-plans a 30-Ep season if none is active."""
     ch_path = DATA_DIR / "channels.json"
-    ch_data = _load_json(ch_path, {"version": "24.0", "channels": []})
+    ch_data = _load_json(ch_path, {"version": "26.0", "channels": []})
     channels = ch_data.get("channels", [])
 
     ch = next((c for c in channels if c.get("id") == brand["id"]), None)
@@ -86,7 +88,7 @@ def _ensure_channel_season(brand: dict, custom_topic: str = "") -> tuple[dict, s
         premise = (custom_topic or ch.get("custom_brief") or "").strip()
         ts = datetime.now(timezone.utc).strftime("%Y%m%d_%H%M")
         new_sid = f"{brand['id']}_s{len(ch.get('archived_seasons', [])) + 1}_{ts}"
-        print(f"[ANIME BRIDGE v25.0] Auto-planning 30-Ep Season {new_sid} for {brand['id']} ({cat_key} · {flavor_key})...")
+        print(f"[ANIME BRIDGE v26.0] Auto-planning 30-Ep Season {new_sid} for {brand['id']} ({cat_key} · {flavor_key})...")
         season = plan_deep_30_episode_season(
             season_id=new_sid,
             category_key=cat_key,
@@ -105,22 +107,27 @@ def _ensure_channel_season(brand: dict, custom_topic: str = "") -> tuple[dict, s
 
 
 def produce_anime_episode_for_brand(brand: dict, work_dir: Path, out_mp4: Path, custom_topic: str = "") -> tuple[dict, dict]:
-    """Render a 20-photo 60s 9:16 Anime episode + 16:9 movie cut and return (plan, render_meta)."""
+    """Render a Kaliyuga-Grade 14-18 panel 60s 9:16 Anime Short + 16:9 Movie cut with hard quality gates."""
     ch, season_id, ep_num = _ensure_channel_season(brand, custom_topic=custom_topic)
-    print(f"[ANIME ENGINE v25.2] Rendering {brand['id']} -> {season_id} EP {ep_num:02d} (14-18 steady 2D manga panels)")
+    print(f"[ANIME ENGINE v26.0] Rendering {brand['id']} -> {season_id} EP {ep_num:02d} (Kaliyuga 2D Manhwa Master)")
 
     sb = write_episode_storyboard(season_id, ep_num, str(DATA_DIR))
     cat_key = sb.get("category") or ch.get("category") or "action_romance"
     cat_cfg = CATEGORIES.get(cat_key, CATEGORIES["action_romance"])
 
-    # 1. Generate 20 unique 1024x1024 panels (Cloudflare Multi-Account Pool primary)
+    # 1. Generate 14-18 unique 1024x1024 real 2D Manhwa panels (7-tier provider cascade, zero scanlines)
     char_a_seed = int(sb.get("char_a", {}).get("seed", 424242))
     char_b_seed = int(sb.get("char_b", {}).get("seed", 848484))
+    panels_list = (sb.get("panels") or [])[:18]
+    if not panels_list:
+        raise RuntimeError("Storyboard returned 0 panels — aborting render cleanly.")
+
     panel_paths = {}
     providers_used = set()
-    import time as _time
     real_panels = []
-    for idx, panel in enumerate(sb.get("panels", [])[:18], start=1):
+    missing_pids = []
+
+    for idx, panel in enumerate(panels_list, start=1):
         pid = panel.get("id") or f"p{idx}"
         focus = (panel.get("focus_char") or "A").upper()
         base_seed = char_b_seed if focus == "B" else char_a_seed
@@ -132,40 +139,52 @@ def produce_anime_episode_for_brand(brand: dict, work_dir: Path, out_mp4: Path, 
             accent_rgb=cat_cfg["accent_rgb"],
             return_provider=True,
         )
-        if res_path and os.path.exists(res_path):
+        if res_path and os.path.exists(res_path) and os.path.getsize(res_path) >= 18000:
             panel_paths[pid] = res_path
             real_panels.append(res_path)
             providers_used.add(str(prov))
-            print(f"[Art] Panel {pid} OK via {prov} ({len(real_panels)} real)")
-        elif real_panels:
-            # Never draw black scanlines — reuse a real anime panel with fresh camera crop/zoom!
-            reuse_src = real_panels[(idx - 1) % len(real_panels)]
-            shutil.copy2(reuse_src, p_out)
-            panel_paths[pid] = p_out
-            print(f"[Art] Panel {pid} reused real frame {os.path.basename(reuse_src)}")
-        _time.sleep(0.55)
+            print(f"[Art] Panel {pid} OK via {prov} ({len(real_panels)}/{len(panels_list)} real)")
+        else:
+            missing_pids.append((pid, p_out))
+            print(f"[Art] Panel {pid} FAILED all 7 real providers.")
+        time.sleep(0.45)
 
-    # STRICT QUALITY GATE: Abort loudly before uploading garbage if fewer than 6 real anime images generated!
-    if len(real_panels) < 6:
+    # HARD QUALITY GATE v26.0: Require >= 75% real panels (minimum 10, or all if storyboard < 10)
+    min_required = min(len(panels_list), max(10, int(math.ceil(len(panels_list) * 0.75))))
+    if len(real_panels) < min_required:
         raise RuntimeError(
-            f"Strict Anime Art Gate: Only {len(real_panels)} real panels generated (need >=6). "
-            f"Check CF_ACCOUNTS neurons/token or HF/Pollinations availability — zero garbage uploaded!"
+            f"HARD ART GATE BLOCKED UPLOAD: Only {len(real_panels)}/{len(panels_list)} real anime panels generated "
+            f"(need >= {min_required}). Check CF_ACCOUNTS / GEMINI_API_KEYS / HF_TOKEN — ZERO broken video uploaded!"
         )
 
-    # 2. Generate 2-Speaker Hinglish Anime Dub (Act 1 + Act 2)
+    # Only if >= 75% real panels succeeded, fill the rare 1-3 straggler beats with a real adjacent frame
+    for m_idx, (pid, p_out) in enumerate(missing_pids):
+        reuse_src = real_panels[(m_idx * 3) % len(real_panels)]
+        shutil.copy2(reuse_src, p_out)
+        panel_paths[pid] = p_out
+        print(f"[Art] Straggler {pid} filled with real frame {os.path.basename(reuse_src)}")
+
+    # 2. Sanitize Hindi Speaker Gender Grammar + Generate 2-Speaker Expressive Gemini TTS
     spk_a = sb.get("char_a", {}).get("name", "KAEL")
     spk_b = sb.get("char_b", {}).get("name", "AIRA")
+    sb["act1_dialogue"] = sanitize_dialogue_gender(
+        sb.get("act1_dialogue", []), spk_a, cat_cfg["voices"]["A"], spk_b, cat_cfg["voices"]["B"]
+    )
+    sb["act2_dialogue"] = sanitize_dialogue_gender(
+        sb.get("act2_dialogue", []), spk_a, cat_cfg["voices"]["A"], spk_b, cat_cfg["voices"]["B"]
+    )
+
     act1_wav = str(work_dir / "act1.wav")
     act2_wav = str(work_dir / "act2.wav")
     generate_act_audio(
-        sb.get("act1_dialogue", []),
+        sb["act1_dialogue"],
         spk_a, cat_cfg["voices"]["A"],
         spk_b, cat_cfg["voices"]["B"],
         cat_cfg["edge_voices"]["A"], cat_cfg["edge_voices"]["B"],
         act1_wav,
     )
     generate_act_audio(
-        sb.get("act2_dialogue", []),
+        sb["act2_dialogue"],
         spk_a, cat_cfg["voices"]["A"],
         spk_b, cat_cfg["voices"]["B"],
         cat_cfg["edge_voices"]["A"], cat_cfg["edge_voices"]["B"],
@@ -177,7 +196,6 @@ def produce_anime_episode_for_brand(brand: dict, work_dir: Path, out_mp4: Path, 
     out_16 = str(work_dir / f"{season_id}_ep{ep_num:02d}_16x9.mp4")
     clean_dur, short_dur = render_episode_dual(sb, panel_paths, act1_wav, act2_wav, out_9, out_16, str(work_dir))
 
-    # Copy 9:16 Short to out_mp4 for existing YouTube + Instagram + Drive + Vault publisher
     shutil.copy2(out_9, str(out_mp4))
 
     # 4. Upload to GitHub Releases & update data/catalog.json for in-app Episodes & Library view
@@ -202,6 +220,7 @@ def produce_anime_episode_for_brand(brand: dict, work_dir: Path, out_mp4: Path, 
         "short_duration_s": short_dur,
         "clean_duration_s": clean_dur,
         "panels_count": len(panel_paths),
+        "real_panels_count": len(real_panels),
         "rendered_at": datetime.now(timezone.utc).isoformat(),
     }
     update_catalog(str(DATA_DIR), season_id, sb.get("season_title", season_id), cat_key, ep_entry)
@@ -223,16 +242,17 @@ def produce_anime_episode_for_brand(brand: dict, work_dir: Path, out_mp4: Path, 
         "season_id": season_id,
         "episode_num": ep_num,
         "aira_audit": {"overall_score": 9},
-        "council": {"aira_verdict": f"25-30 Panel Serialized Anime EP {ep_num:02d}/30 ({cat_key})"},
+        "council": {"aira_verdict": f"Kaliyuga v26.0 ({len(real_panels)}/{len(panels_list)} Real 2D Panels · EP {ep_num:02d}/30)"},
         "beats": sb.get("panels", []),
     }
     render_meta = {
         "duration": short_dur,
         "beats_count": len(panel_paths),
+        "real_panels": len(real_panels),
         "visual_score": 9,
         "visual_fixes": 0,
         "providers": sorted(providers_used) or ["cloudflare"],
-        "tts_engine": "gemini_edge_anime_2spk",
+        "tts_engine": "gemini_native_synced_v26",
         "draft_only": False,
         "short_9x16_url": url_9,
         "movie_16x9_url": url_16,

@@ -1,13 +1,22 @@
-"""Option A Dual Smart-Pan Compositor: Renders BOTH 9:16 Short & 16:9 Full-Screen Movie Episode."""
+"""AIRA Studio OS v26.0 — Kaliyuga-Grade Dual Smart-Pan Compositor (9:16 Short + 16:9 Movie)."""
 import os
 import math
 import wave
 import subprocess
 import numpy as np
-from PIL import Image, ImageDraw, ImageFont, ImageEnhance
+from PIL import Image, ImageDraw, ImageFont, ImageEnhance, ImageOps
 from anime_engine.categories import CATEGORIES
+from anime_engine.voice_engine import align_dialogue_to_audio
 
 VIG_CACHE = {}
+
+POWER_WORDS = {
+    "MAUT", "KHATAM", "AAG", "SHAKTI", "DHOKHA", "RAHASYA", "KHOON", "ZINDA", "BADLA",
+    "AAKHIRI", "RAKSHAS", "TUFAAN", "NAHI", "KABHI", "SACH", "JHOOTH", "SHIKAR", "KHEL",
+    "BAADSHAH", "AGNI", "ASTRA", "VAAR", "CHHALAANG", "LAAL", "KAAMP", "SUBSCRIBE",
+    "EPISODE", "WAR", "KILL", "DEAD", "END", "SECRET", "TRUTH", "BLOOD", "FIRE", "POWER",
+    "BETRAYAL", "TRAP", "GAME", "OVER", "NOW", "NEVER", "LAST", "KING", "GOD", "DEVIL",
+}
 
 
 def load_font(size: int, bold: bool = True):
@@ -21,21 +30,28 @@ def load_font(size: int, bold: bool = True):
     return ImageFont.load_default()
 
 
-def load_mono_24k(path: str, tempo: float = 1.0) -> np.ndarray:
+def load_mono_24k(path: str, tempo: float = 1.0, trim_silence: bool = True) -> np.ndarray:
     cmd = ["ffmpeg", "-y", "-i", path]
+    af_parts = []
+    if trim_silence:
+        af_parts.append(
+            "silenceremove=start_periods=1:start_silence=0.05:start_threshold=-45dB,"
+            "areverse,silenceremove=start_periods=1:start_silence=0.12:start_threshold=-45dB,areverse"
+        )
     if abs(tempo - 1.0) > 0.01:
-        cmd += ["-filter:a", f"atempo={tempo:.3f}"]
+        af_parts.append(f"atempo={tempo:.3f}")
+    if af_parts:
+        cmd += ["-filter:a", ",".join(af_parts)]
     cmd += ["-ac", "1", "-ar", "24000", "-f", "f32le", "-"]
     raw = subprocess.check_output(cmd, stderr=subprocess.DEVNULL)
     return np.frombuffer(raw, dtype=np.float32)
 
 
 def cinema_grade(img: Image.Image) -> Image.Image:
-    img = ImageEnhance.Contrast(img).enhance(1.10)
-    img = ImageEnhance.Color(img).enhance(1.08)
-    img = ImageEnhance.Sharpness(img).enhance(1.14)
+    img = ImageEnhance.Contrast(img).enhance(1.12)
+    img = ImageEnhance.Color(img).enhance(1.10)
+    img = ImageEnhance.Sharpness(img).enhance(1.16)
     return img
-
 
 
 def cinema_grade_mood(img: Image.Image, mood: str = "normal") -> Image.Image:
@@ -63,8 +79,8 @@ def cinema_grade_mood(img: Image.Image, mood: str = "normal") -> Image.Image:
         arr[:, :, 1] = np.clip(gray * 0.50 + arr[:, :, 1] * 0.48 + 4, 0, 255)
         arr[:, :, 2] = np.clip(gray * 0.42 + arr[:, :, 2] * 0.38 - 8, 0, 255)
     elif m == "rage":
-        arr = np.clip((arr - 128.0) * 1.22 + 128.0, 0, 255)
-        arr[:, :, 0] = np.clip(arr[:, :, 0] * 1.12, 0, 255)
+        arr = np.clip((arr - 128.0) * 1.24 + 128.0, 0, 255)
+        arr[:, :, 0] = np.clip(arr[:, :, 0] * 1.14, 0, 255)
     elif m == "emotional":
         arr[:, :, 0] = np.clip(arr[:, :, 0] * 1.04, 0, 255)
         arr[:, :, 2] = np.clip(arr[:, :, 2] * 1.05, 0, 255)
@@ -73,45 +89,63 @@ def cinema_grade_mood(img: Image.Image, mood: str = "normal") -> Image.Image:
 
 def dual_crop_9x16(img: Image.Image, t_norm: float, mode: str = "zoom_in") -> Image.Image:
     W, H = img.size
-    scale = max(0.90, min(1.0, 1.0 - 0.055 * t_norm))
+    ease = 1.0 - (1.0 - max(0.0, min(1.0, t_norm))) ** 2.1
+    scale = max(0.86, min(1.0, 1.0 - 0.085 * ease))
     ch = int(H * scale)
     cw = int(ch * 9 / 16)
     max_x, max_y = W - cw, H - ch
     if mode == "pan_lr":
-        x0, y0 = int(max_x * (0.35 + 0.30 * t_norm)), int(max_y * 0.35)
+        x0, y0 = int(max_x * (0.30 + 0.40 * ease)), int(max_y * 0.34)
     elif mode == "pan_rl":
-        x0, y0 = int(max_x * (0.65 - 0.30 * t_norm)), int(max_y * 0.35)
+        x0, y0 = int(max_x * (0.70 - 0.40 * ease)), int(max_y * 0.34)
     elif mode == "zoom_out":
-        sc2 = 0.92 + 0.06 * t_norm
+        sc2 = 0.89 + 0.09 * ease
         ch = int(H * sc2)
         cw = int(ch * 9 / 16)
         x0, y0 = int((W - cw) * 0.50), int((H - ch) * 0.38)
     elif mode == "focus_left":
-        x0, y0 = int(max_x * 0.15), int(max_y * 0.32)
+        x0, y0 = int(max_x * 0.14), int(max_y * 0.32)
     elif mode == "focus_right":
-        x0, y0 = int(max_x * 0.85), int(max_y * 0.32)
+        x0, y0 = int(max_x * 0.86), int(max_y * 0.32)
     else:
-        x0, y0 = int(max_x * 0.50), int(max_y * (0.40 - 0.08 * t_norm))
+        x0, y0 = int(max_x * 0.50), int(max_y * (0.42 - 0.10 * ease))
     x0 = max(0, min(W - cw, x0))
     y0 = max(0, min(H - ch, y0))
-    return img.crop((x0, y0, x0 + cw, y0 + ch)).resize((1080, 1920), Image.Resampling.LANCZOS)
+    return img.crop((x0, y0, x0 + cw, y0 + ch)).resize((1080, 1920), Image.Resampling.BILINEAR)
 
 
 def dual_crop_16x9(img: Image.Image, t_norm: float, mode: str = "tilt_up") -> Image.Image:
     W, H = img.size
-    scale = max(0.84, min(1.0, 1.0 - 0.08 * t_norm))
+    ease = 1.0 - (1.0 - max(0.0, min(1.0, t_norm))) ** 2.1
+    scale = max(0.84, min(1.0, 1.0 - 0.09 * ease))
     cw = int(W * scale)
     ch = int(cw * 9 / 16)
     max_x, max_y = W - cw, H - ch
     if mode in ("pan_lr", "zoom_out"):
-        x0, y0 = int(max_x * 0.50), int(max_y * (0.60 - 0.34 * t_norm))
+        x0, y0 = int(max_x * 0.50), int(max_y * (0.60 - 0.34 * ease))
     elif mode == "pan_rl":
-        x0, y0 = int(max_x * 0.50), int(max_y * (0.22 + 0.34 * t_norm))
+        x0, y0 = int(max_x * 0.50), int(max_y * (0.22 + 0.34 * ease))
     else:
         x0, y0 = int(max_x * 0.50), int(max_y * 0.34)
     x0 = max(0, min(W - cw, x0))
     y0 = max(0, min(H - ch, y0))
-    return img.crop((x0, y0, x0 + cw, y0 + ch)).resize((1920, 1080), Image.Resampling.LANCZOS)
+    return img.crop((x0, y0, x0 + cw, y0 + ch)).resize((1920, 1080), Image.Resampling.BILINEAR)
+
+
+def apply_diagonal_slash_wipe(prev_frame: Image.Image, curr_frame: Image.Image, t: float, accent_rgb: list[int]) -> Image.Image:
+    """Kaliyuga razor-sharp diagonal anime blade slash wipe (t in 0..1)."""
+    W, H = curr_frame.size
+    mask = Image.new("L", (W, H), 0)
+    md = ImageDraw.Draw(mask)
+    offset = int(-H * 0.4 + t * (W + H * 1.4))
+    poly = [(0, 0), (offset, 0), (offset - int(H * 0.45), H), (0, H)]
+    md.polygon(poly, fill=255)
+    out = Image.composite(curr_frame, prev_frame, mask)
+    edge = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    ed = ImageDraw.Draw(edge)
+    ed.line([(offset, 0), (offset - int(H * 0.45), H)], fill=(255, 212, 76, 235), width=18)
+    ed.line([(offset, 0), (offset - int(H * 0.45), H)], fill=(255, 255, 255, 255), width=6)
+    return Image.alpha_composite(out.convert("RGBA"), edge).convert("RGB")
 
 
 def apply_split_screen(imgA, imgB, t_norm: float, accent_rgb: list[int], is_16x9: bool = False):
@@ -122,8 +156,8 @@ def apply_split_screen(imgA, imgB, t_norm: float, accent_rgb: list[int], is_16x9
         yy, xx = np.mgrid[0:H, 0:W]
         line_x = W * 0.54 - (W * 0.12) * (yy / float(H))
         out = np.where((xx > line_x)[:, :, None], b, a)
-        out[np.abs(xx - line_x) < 7] = accent_rgb
-        out[np.abs(xx - line_x) < 3] = [255, 250, 252]
+        out[np.abs(xx - line_x) < 11] = [0, 0, 0]
+        out[np.abs(xx - line_x) < 5] = [255, 198, 56]
         return Image.fromarray(out)
     a = np.array(dual_crop_9x16(imgA, t_norm, "zoom_in"), dtype=np.uint8)
     b = np.array(dual_crop_9x16(imgB, t_norm, "zoom_in"), dtype=np.uint8)
@@ -131,56 +165,69 @@ def apply_split_screen(imgA, imgB, t_norm: float, accent_rgb: list[int], is_16x9
     yy, xx = np.mgrid[0:H, 0:W]
     line_y = H * 0.56 - (H * 0.14) * (xx / float(W))
     out = np.where((yy > line_y)[:, :, None], b, a)
-    out[np.abs(yy - line_y) < 7] = accent_rgb
-    out[np.abs(yy - line_y) < 3] = [255, 250, 252]
+    out[np.abs(yy - line_y) < 12] = [0, 0, 0]
+    out[np.abs(yy - line_y) < 5] = [255, 198, 56]
     return Image.fromarray(out)
 
 
 def apply_eye_cutin(base_img, eye_img, t_norm: float, accent_rgb: list[int]):
-    arr = (np.array(base_img, dtype=np.float32) * 0.52).astype(np.uint8)
-    H, W = arr.shape[:2]
-    band_h = 340 if W == 1080 else 280
-    eye_strip = np.array(eye_img.crop((40, 290, 984, 650)).resize((W, band_h), Image.Resampling.LANCZOS), dtype=np.uint8)
-    slide = min(1.0, t_norm / 0.18)
-    x_off = int((1.0 - slide) * W)
-    y0 = int(H * 0.36)
-    if x_off < W:
-        vis = W - x_off
-        arr[y0:y0 + band_h, x_off:W] = eye_strip[:, :vis]
-        arr[y0 - 6:y0, x_off:W] = accent_rgb
-        arr[y0 + band_h:y0 + band_h + 6, x_off:W] = accent_rgb
-    return Image.fromarray(arr)
+    """Kaliyuga diagonal manga cut-in strip slamming across screen."""
+    W, H = base_img.size
+    slide = min(1.0, t_norm / 0.16)
+    ease = 1.0 - (1.0 - slide) ** 3
+    strip_h = 340 if W == 1080 else 280
+    y0 = int(H * 0.35)
+    cw, ch = eye_img.size
+    band = eye_img.crop((0, int(ch * 0.32), cw, int(ch * 0.62))).resize((W, strip_h), Image.Resampling.BILINEAR)
+    dx_off = int((1.0 - ease) * W)
+
+    mask = Image.new("L", (W, H), 0)
+    md = ImageDraw.Draw(mask)
+    poly = [(dx_off - 30, y0 + 42), (W + dx_off + 30, y0 - 42), (W + dx_off + 30, y0 + strip_h - 42), (dx_off - 30, y0 + strip_h + 42)]
+    md.polygon(poly, fill=255)
+
+    layer = Image.new("RGB", (W, H), (0, 0, 0))
+    layer.paste(band, (dx_off, y0 - 20))
+    bg = Image.eval(base_img, lambda v: int(v * 0.58))
+    out = Image.composite(layer, bg, mask)
+
+    ov = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    od = ImageDraw.Draw(ov)
+    od.line([poly[0], poly[1]], fill=(0, 0, 0, 255), width=16)
+    od.line([poly[0], poly[1]], fill=(255, 198, 56, 255), width=6)
+    od.line([poly[3], poly[2]], fill=(0, 0, 0, 255), width=16)
+    od.line([poly[3], poly[2]], fill=(255, 198, 56, 255), width=6)
+    return Image.alpha_composite(out.convert("RGBA"), ov).convert("RGB")
 
 
-def apply_fx(arr: np.ndarray, fi: int, fx_mode: str, accent_rgb: list[int], shake=(0, 0), chroma=False, bw_flash=False):
+def apply_fx(arr: np.ndarray, fi: int, fx_mode: str, accent_rgb: list[int], shake=(0, 0), chroma=0, bw_flash=False, speedlines_alpha: int = 0, flash_alpha: float = 0.0):
     h, w = arr.shape[:2]
     if bw_flash:
-        g = np.mean(arr, axis=2)
-        hi = np.where(g > 116, 255, 8).astype(np.uint8)
-        return np.stack([hi, hi, hi], axis=2)
+        im_bw = ImageOps.invert(ImageOps.grayscale(Image.fromarray(arr))).convert("RGB")
+        return np.array(im_bw, dtype=np.uint8)
     if shake != (0, 0):
         arr = np.roll(np.roll(arr, shake[1], axis=0), shake[0], axis=1)
-    if chroma:
-        r = np.roll(arr[:, :, 0], 5, axis=1)
-        b = np.roll(arr[:, :, 2], -5, axis=1)
+    if chroma > 0:
+        r = np.roll(arr[:, :, 0], chroma, axis=1)
+        b = np.roll(arr[:, :, 2], -chroma, axis=1)
         arr = np.stack([r, arr[:, :, 1], b], axis=2)
 
     if (w, h) not in VIG_CACHE:
         yy, xx = np.mgrid[0:h, 0:w]
         rad = np.sqrt(((xx - w / 2.0) / (w / 2.0)) ** 2 + ((yy - h / 2.0) / (h / 2.0)) ** 2)
-        VIG_CACHE[(w, h)] = np.clip(1.0 - 0.33 * (rad ** 2.2), 0.52, 1.0).astype(np.float32)[:, :, None]
+        VIG_CACHE[(w, h)] = np.clip(1.0 - 0.34 * (rad ** 2.2), 0.50, 1.0).astype(np.float32)[:, :, None]
     arr = (arr.astype(np.float32) * VIG_CACHE[(w, h)]).clip(0, 255).astype(np.uint8)
 
     if fx_mode == "rain_embers":
         rng = np.random.default_rng(1000 + fi)
-        n_drops = 32 if w == 1080 else 44
+        n_drops = 36 if w == 1080 else 48
         xs = rng.integers(0, w, size=n_drops)
         ys = rng.integers(0, h - 55, size=n_drops)
         for x, y in zip(xs, ys):
             for k in range(0, 38, 3):
                 px, py = x - k // 4, y + k
                 if 0 <= px < w and 0 <= py < h:
-                    arr[py, px] = np.minimum(arr[py, px].astype(np.int32) + 52, 255).astype(np.uint8)
+                    arr[py, px] = np.minimum(arr[py, px].astype(np.int32) + 56, 255).astype(np.uint8)
     elif fx_mode == "sakura_petals":
         for i in range(18):
             px = int((i * 127 + fi * (4 + i % 3) + int(20 * math.sin(fi * 0.08 + i))) % w)
@@ -188,88 +235,153 @@ def apply_fx(arr: np.ndarray, fi: int, fx_mode: str, accent_rgb: list[int], shak
             col = [255, 195, 215] if i % 3 else [255, 225, 145]
             arr[max(0, py - 3):min(h, py + 3), max(0, px - 5):min(w, px + 5)] = col
     elif fx_mode in ("gold_embers", "embers_blue", "dust_thriller"):
-        col = accent_rgb
-        for i in range(18):
-            ex = int((i * 101 + fi * (2 + i % 4)) % w)
+        col = [255, 192, 56] if fx_mode == "gold_embers" else accent_rgb
+        for i in range(24):
+            ex = int((i * 101 + fi * (2 + i % 4) + int(14 * math.sin(fi * 0.12 + i))) % w)
             ey = int((h - ((i * 139 + fi * (6 + i % 5)) % h)) % h)
-            sz = 3 if i % 3 == 0 else 2
+            sz = 4 if i % 3 == 0 else 2
             arr[max(0, ey - sz):min(h, ey + sz), max(0, ex - sz):min(w, ex + sz)] = col
+
+    if speedlines_alpha > 0 or flash_alpha > 0.01:
+        im_tmp = Image.fromarray(arr).convert("RGBA")
+        ov = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+        od = ImageDraw.Draw(ov)
+        if speedlines_alpha > 0:
+            for k in range(26):
+                ang = (k / 26.0) * 2 * math.pi + fi * 0.05
+                od.line([
+                    (w / 2 + math.cos(ang) * (w * 0.42), h / 2 + math.sin(ang) * (h * 0.34)),
+                    (w / 2 + math.cos(ang) * (w * 1.1), h / 2 + math.sin(ang) * (h * 0.80)),
+                ], fill=(255, 235, 175, speedlines_alpha), width=3)
+        if flash_alpha > 0.01:
+            od.rectangle([0, 0, w, h], fill=(255, 238, 195, int(255 * min(0.85, flash_alpha))))
+        arr = np.array(Image.alpha_composite(im_tmp, ov).convert("RGB"), dtype=np.uint8)
+
     return arr
 
 
+def _wrap_text_px(draw: ImageDraw.ImageDraw, text: str, font, max_w: int) -> list[str]:
+    words, lines, cur = text.split(), [], []
+    for w in words:
+        test = " ".join(cur + [w])
+        if draw.textbbox((0, 0), test, font=font)[2] <= max_w or not cur:
+            cur.append(w)
+        else:
+            lines.append(" ".join(cur))
+            cur = [w]
+    if cur:
+        lines.append(" ".join(cur))
+    return lines
+
+
+def _is_power_word(word: str) -> bool:
+    clean = word.strip(".,!—:;?\"'()-")
+    if len(clean) < 3:
+        return False
+    if clean.isupper():
+        return True
+    if clean.upper() in POWER_WORDS:
+        return True
+    return False
+
+
 def draw_overlay(img: Image.Image, sub: str, spk: str, ep_badge: str, accent_rgb: list[int], spk_colors: dict, speaker_a: str):
+    """Kaliyuga-Grade HUD: frosted top badge, cinema bars, dark frosted subtitle pill + golden power-word highlights."""
     draw = ImageDraw.Draw(img, "RGBA")
     W, H = img.size
-    f_b = load_font(25 if W == 1080 else 24, bold=True)
+
+    # Sleek cinema letterbox bars on 9:16
+    if W == 1080:
+        draw.rectangle([0, 0, W, 44], fill=(4, 4, 8, 235))
+        draw.rectangle([0, H - 44, W, H], fill=(4, 4, 8, 235))
+
+    # Top-left Kaliyuga badge
+    f_b = load_font(27 if W == 1080 else 24, bold=True)
     bb = draw.textbbox((0, 0), ep_badge, font=f_b)
     tw, th = bb[2] - bb[0], bb[3] - bb[1]
-    bx0, by0 = 44, 68 if W == 1080 else 36
+    bx0, by0 = 36, 70 if W == 1080 else 36
     draw.rounded_rectangle(
-        [bx0, by0, bx0 + tw + 44, by0 + th + 24],
-        radius=10,
-        fill=(10, 12, 18, 198),
-        outline=tuple(accent_rgb + [225]),
+        [bx0, by0, bx0 + tw + 42, by0 + th + 24],
+        radius=12,
+        fill=(12, 8, 12, 192),
+        outline=(255, 185, 52, 225),
         width=2,
     )
-    draw.text((bx0 + 22, by0 + 10), ep_badge, font=f_b, fill=(250, 250, 252, 255))
+    draw.text((bx0 + 21, by0 + 10), ep_badge, font=f_b, fill=(255, 236, 185, 255))
 
     if sub:
-        f_spk = load_font(27 if W == 1080 else 25, bold=True)
-        f_sub = load_font(42 if W == 1080 else 38, bold=True)
-        max_chars = 28 if W == 1080 else 48
-        words, lines, cur = sub.split(), [], ""
-        for wd in words:
-            if len(cur) + len(wd) + 1 <= max_chars:
-                cur = (cur + " " + wd).strip()
-            else:
-                lines.append(cur)
-                cur = wd
-        if cur:
-            lines.append(cur)
+        f_spk = load_font(26 if W == 1080 else 24, bold=True)
+        f_sub = load_font(48 if W == 1080 else 42, bold=True)
+        max_w = W - (110 if W == 1080 else 240)
+        lines = _wrap_text_px(draw, sub, f_sub, max_w)
+        line_h = 62 if W == 1080 else 54
+        total_h = len(lines) * line_h
+        y_start = int(H * (0.83 if W == 1080 else 0.85)) - total_h
 
-        base_y = int(H * (0.76 if W == 1080 else 0.78))
+        # Speaker tag pill directly above frosted subtitle box
         if spk and spk.strip().upper() not in ("NONE", "SFX", "BG", "SYSTEM", "NARRATOR", "ACTION"):
             col = tuple(spk_colors["A"] if spk.upper() == speaker_a.upper() else spk_colors["B"])
             sb = draw.textbbox((0, 0), spk.upper(), font=f_spk)
             sw = sb[2] - sb[0]
             sx = (W - sw) // 2
-            draw.rounded_rectangle([sx - 18, base_y - 48, sx + sw + 18, base_y - 10], radius=8, fill=(10, 12, 18, 208), outline=col, width=2)
-            draw.text((sx, base_y - 45), spk.upper(), font=f_spk, fill=col)
+            draw.rounded_rectangle(
+                [sx - 20, y_start - 64, sx + sw + 20, y_start - 26],
+                radius=9,
+                fill=(10, 8, 14, 215),
+                outline=col,
+                width=2,
+            )
+            draw.text((sx, y_start - 60), spk.upper(), font=f_spk, fill=col)
 
-        yc = base_y + 4
-        for ln in lines:
-            lb = draw.textbbox((0, 0), ln, font=f_sub)
-            lx = (W - (lb[2] - lb[0])) // 2
-            for ox, oy in [(-3, -3), (3, -3), (-3, 3), (3, 3), (0, 4)]:
-                draw.text((lx + ox, yc + oy), ln, font=f_sub, fill=(0, 0, 0, 238))
-            draw.text((lx, yc), ln, font=f_sub, fill=(255, 255, 255, 255))
-            yc += 52 if W == 1080 else 46
+        # Dark frosted rounded subtitle pill (Kaliyuga 2099 signature)
+        pad_x = 46 if W == 1080 else 100
+        draw.rounded_rectangle(
+            [pad_x, y_start - 20, W - pad_x, y_start + total_h + 14],
+            radius=18,
+            fill=(8, 6, 14, 178),
+        )
+
+        # Word-by-word golden-yellow power-word highlighting
+        for i, line in enumerate(lines):
+            y = y_start + i * line_h
+            full_w = draw.textbbox((0, 0), line, font=f_sub)[2]
+            x = (W - full_w) // 2
+            for w in line.split():
+                col = (255, 198, 56, 255) if _is_power_word(w) else (255, 255, 255, 255)
+                for dx in (-3, -2, 0, 2, 3):
+                    for dy in (-3, -2, 0, 2, 3):
+                        if dx or dy:
+                            draw.text((x + dx, y + dy), w, font=f_sub, fill=(0, 0, 0, 245))
+                draw.text((x, y), w, font=f_sub, fill=col)
+                x += draw.textbbox((0, 0), w + " ", font=f_sub)[2]
     return img
 
 
-def build_soundtrack(act1_wav: str, act2_wav: str, bgm_mode: str, out_wav: str):
+def build_soundtrack(act1_wav: str, act2_wav: str, bgm_mode: str, out_wav: str, cut_events: list[tuple[float, str]] | None = None):
+    """Builds Kaliyuga-grade soundtrack: trimmed VO + dark pulsing sub-bass + synced slash/boom SFX + sidechain ducking."""
     sr = 24000
-    raw1 = load_mono_24k(act1_wav, 1.0)
-    raw2 = load_mono_24k(act2_wav, 1.0)
-    raw_total = (len(raw1) + len(raw2)) / sr
-    # Auto-fit tempo so Shorts stay cleanly <= 59.5s!
+    raw1 = load_mono_24k(act1_wav, 1.0, trim_silence=True)
+    raw2 = load_mono_24k(act2_wav, 1.0, trim_silence=True)
+    raw_total = (len(raw1) + len(raw2)) / float(sr)
+
     tempo = 1.0
     if raw_total > 55.0:
-        tempo = min(1.25, raw_total / 54.5)
-        raw1 = load_mono_24k(act1_wav, tempo)
-        raw2 = load_mono_24k(act2_wav, tempo)
+        tempo = min(1.22, raw_total / 54.5)
+        raw1 = load_mono_24k(act1_wav, tempo, trim_silence=True)
+        raw2 = load_mono_24k(act2_wav, tempo, trim_silence=True)
 
-    p1 = int(0.25 * sr)
-    p2 = p1 + len(raw1) + int(0.35 * sr)
-    twist_t = (p2 + len(raw2)) / sr
-    total_dur = twist_t + 3.2
+    p1 = int(0.18 * sr)
+    p2 = p1 + len(raw1) + int(0.24 * sr)
+    twist_t = (p2 + len(raw2)) / float(sr)
+    total_dur = twist_t + 3.0
     n_tot = int(total_dur * sr)
 
     mix = np.zeros(n_tot, dtype=np.float32)
-    mix[p1:p1 + len(raw1)] += raw1 * 1.12
-    mix[p2:p2 + len(raw2)] += raw2 * 1.12
+    mix[p1:p1 + len(raw1)] += raw1 * 1.18
+    mix[p2:p2 + len(raw2)] += raw2 * 1.18
 
-    t = np.arange(n_tot, dtype=np.float32) / sr
+    t = np.arange(n_tot, dtype=np.float32) / float(sr)
+    rng = np.random.default_rng(2099)
     bgm = np.zeros(n_tot, dtype=np.float32)
 
     if bgm_mode == "piano_romance":
@@ -280,56 +392,94 @@ def build_soundtrack(act1_wav: str, act2_wav: str, bgm_mode: str, out_wav: str):
             ln = min(int(bar_s * sr), max(0, n_tot - st))
             if ln <= 0:
                 break
-            tt = np.arange(ln, dtype=np.float32) / sr
+            tt = np.arange(ln, dtype=np.float32) / float(sr)
             env = np.minimum(1.0, tt / 0.15) * np.exp(-tt * 0.65)
-            sig = sum(0.018 * np.sin(2 * np.pi * f * tt) for f in chords[b % len(chords)])
+            sig = sum(0.020 * np.sin(2 * np.pi * f * tt) for f in chords[b % len(chords)])
             bgm[st:st + ln] += sig * env
     else:
-        f0 = 65.41 if bgm_mode == "thriller_tick" else (82.41 if bgm_mode == "regression_brass" else 73.42)
-        bgm += (0.044 * np.sin(2 * np.pi * f0 * t) + 0.022 * np.sin(2 * np.pi * (f0 * 1.5) * t)) * (0.68 + 0.32 * np.sin(2 * np.pi * 0.2 * t))
-        if bgm_mode == "thriller_tick":
-            k = 0
-            while k * 0.5 < twist_t - 0.2:
-                ti = int(k * 0.5 * sr)
-                dur = int(0.03 * sr)
-                if ti + dur < n_tot:
-                    tt = np.arange(dur, dtype=np.float32) / sr
-                    bgm[ti:ti + dur] += 0.09 * np.sin(2 * np.pi * (2400 if k % 2 == 0 else 1950) * tt) * np.exp(-tt * 95)
-                k += 1
+        # Kaliyuga dark pulsing sub-bass bed (52Hz + 104Hz)
+        f0 = 52.0 if bgm_mode != "thriller_tick" else 58.0
+        pulse = 0.65 + 0.35 * np.sin(2 * np.pi * 1.35 * t)
+        bgm += (0.068 * np.sin(2 * np.pi * f0 * t) + 0.028 * np.sin(2 * np.pi * (f0 * 2.0) * t)) * pulse
+        noise = rng.standard_normal(n_tot).astype(np.float32)
+        atm = np.convolve(noise, np.ones(10, dtype=np.float32) / 10.0, mode="same") * 0.012
+        bgm += atm
 
-    # 0.35s Beat-Drop Silence right before twist + Sub-Bass Drop on HARD CUT!
-    pre_sil = max(0.0, twist_t - 4.0)
+    # Procedural Kaliyuga Slash + Impact Boom SFX synced to dramatic panel cuts!
+    sfx = np.zeros(n_tot, dtype=np.float32)
+
+    def _add_boom(s: float, dur=0.72, f_start=155.0, f_end=32.0, amp=0.38):
+        i0 = max(0, int(s * sr))
+        m = min(int(dur * sr), n_tot - i0)
+        if m <= 0:
+            return
+        lt = np.arange(m, dtype=np.float32) / float(sr)
+        freq = f_start * ((f_end / f_start) ** (lt / dur))
+        ph = 2 * np.pi * np.cumsum(freq) / float(sr)
+        env = np.exp(-lt * 4.8) * np.minimum(1.0, lt / 0.01)
+        sfx[i0:i0 + m] += amp * np.sin(ph) * env
+
+    def _add_slash(s: float, dur=0.28, amp=0.26):
+        i0 = max(0, int((s - 0.06) * sr))
+        m = min(int(dur * sr), n_tot - i0)
+        if m <= 0:
+            return
+        lt = np.arange(m, dtype=np.float32) / float(sr)
+        env = np.sin(np.pi * lt / dur) ** 1.5
+        wn = rng.standard_normal(m).astype(np.float32)
+        wn = np.convolve(wn, np.ones(5, dtype=np.float32) / 5.0, mode="same")
+        sweep = np.sin(2 * np.pi * np.cumsum(1400 * np.exp(-lt * 5.0)) / float(sr)) * 0.25
+        sfx[i0:i0 + m] += amp * (wn + sweep) * env
+
+    for st_frac, tr_type in (cut_events or []):
+        st_s = st_frac * twist_t
+        if tr_type == "slash":
+            _add_slash(st_s, 0.26, 0.22)
+            _add_boom(st_s, 0.50, 135.0, 38.0, 0.24)
+        elif tr_type == "impact":
+            _add_boom(st_s, 0.80, 170.0, 30.0, 0.36)
+        elif tr_type == "sakuga":
+            _add_slash(st_s, 0.32, 0.32)
+            _add_boom(st_s, 1.05, 200.0, 26.0, 0.46)
+        elif tr_type == "whip":
+            _add_slash(st_s, 0.20, 0.18)
+
+    # 0.32s Beat-Drop Silence right before twist + Sub-Bass Drop on HARD CUT!
+    pre_sil = max(0.0, twist_t - 3.6)
     env = np.ones(n_tot, dtype=np.float32)
-    env[int(pre_sil * sr):int((pre_sil + 0.35) * sr)] = 0.04
+    env[int(pre_sil * sr):int((pre_sil + 0.32) * sr)] = 0.04
     env[int(twist_t * sr):] = 0.0
     bgm *= env
+    _add_boom(twist_t, 2.2, 98.0, 30.0, 0.50)
 
-    bd = int(twist_t * sr)
-    bd_len = int(2.5 * sr)
-    if bd + bd_len < n_tot:
-        tt = np.arange(bd_len, dtype=np.float32) / sr
-        freq = 94.0 * np.exp(-tt * 1.35) + 31.0
-        phase = 2 * np.pi * np.cumsum(freq) / sr
-        bgm[bd:bd + bd_len] += 0.56 * np.sin(phase) * np.exp(-tt * 1.2)
-
-    # Smooth envelope-following sidechain ducking: dip BGM by ~65% when narrator speaks, swell on pauses
+    # Smooth envelope-following sidechain ducking on BGM (SFX stays punchy!)
     win = max(1, int(0.08 * sr))
     v_abs = np.abs(mix)
     kernel = np.ones(win, dtype=np.float32) / float(win)
     v_env = np.convolve(v_abs, kernel, mode="same")
-    duck = np.clip(1.0 - np.minimum(1.0, v_env / 0.06) * 0.65, 0.35, 1.0)
-    bgm = bgm * duck
-    out = np.clip(mix + bgm, -0.96, 0.96)
+    duck = np.clip(1.0 - np.minimum(1.0, v_env / 0.055) * 0.65, 0.35, 1.0)
+    out = np.tanh(mix + (bgm * duck) + sfx) * 0.94
+
     with wave.open(out_wav, "wb") as wf:
         wf.setnchannels(1)
         wf.setsampwidth(2)
         wf.setframerate(sr)
         wf.writeframes((out * 32767.0).astype(np.int16).tobytes())
-    return out_wav, twist_t, total_dur
+
+    meta = {
+        "sr": sr,
+        "raw1": raw1,
+        "raw2": raw2,
+        "p1_s": p1 / float(sr),
+        "p2_s": p2 / float(sr),
+        "twist_t": twist_t,
+        "total_dur": total_dur,
+    }
+    return out_wav, twist_t, total_dur, meta
 
 
 def render_episode_dual(storyboard: dict, panel_paths: dict, act1_wav: str, act2_wav: str, out_9x16: str, out_16x9: str, work_dir: str):
-    """Renders BOTH 9:16 Vertical Short AND 16:9 Full-Screen Clean Movie Episode from the same 1:1 masters."""
+    """Renders BOTH 9:16 Vertical Short AND 16:9 Full-Screen Clean Movie Episode in Kaliyuga 2099 quality."""
     cat = CATEGORIES.get(storyboard.get("category", "action_romance"), CATEGORIES["action_romance"])
     accent = cat["accent_rgb"]
     fx_mode = cat["fx_mode"]
@@ -346,43 +496,47 @@ def render_episode_dual(storyboard: dict, panel_paths: dict, act1_wav: str, act2
     for _p in storyboard.get("panels", []):
         if _p.get("id") and _p.get("mood") and _p["id"] not in mood_by_panel:
             mood_by_panel[_p["id"]] = _p["mood"]
+
     imgs = {k: cinema_grade_mood(Image.open(p).convert("RGB"), mood_by_panel.get(k, "normal")) for k, p in panel_paths.items()}
     first_key = next(iter(imgs.keys()))
     cuts = storyboard.get("cuts", [])
     if not cuts:
-        cuts = [{"panel": k, "mode": "zoom_in", "fx": "normal", "speaker": speaker_a, "subtitle": ""} for k in imgs.keys()]
+        cuts = [{"panel": k, "mode": "zoom_in", "fx": "normal", "trans": "slash" if i % 3 == 1 else "cut", "speaker": speaker_a, "subtitle": ""} for i, k in enumerate(imgs.keys())]
+
+    # Assign Kaliyuga transitions cleanly across cuts if not already populated
+    cut_events = []
+    for idx_c, c in enumerate(cuts):
+        tr = str(c.get("trans") or "").lower().strip()
+        fx_c = str(c.get("fx") or "normal").lower().strip()
+        if not tr:
+            if fx_c == "twist_shock" or idx_c == len(cuts) - 1:
+                tr = "sakuga"
+            elif "shake" in fx_c or "chroma" in fx_c:
+                tr = "impact"
+            elif idx_c > 0 and idx_c % 3 == 0:
+                tr = "slash"
+            else:
+                tr = "cut"
+            c["trans"] = tr
+        if idx_c > 0 and tr != "cut":
+            cut_events.append((idx_c / float(len(cuts)), tr))
 
     mix_wav = os.path.join(work_dir, f"ep_{ep_num:02d}_mix.wav")
-    mix_wav, twist_t, total_dur = build_soundtrack(act1_wav, act2_wav, cat["bgm_mode"], mix_wav)
+    mix_wav, twist_t, total_dur, audio_meta = build_soundtrack(act1_wav, act2_wav, cat["bgm_mode"], mix_wav, cut_events=cut_events)
 
     fps = 30
     n_vo = int(twist_t * fps)
-    n_end = int(3.2 * fps)
+    n_end = int(3.0 * fps)
     fpc = n_vo / float(len(cuts))
 
-    # Build spoken-dialogue subtitle schedule synced to ACTUAL voiceover lines (zero SFX/NONE garbage!)
-    all_dlg = []
-    for _d in (storyboard.get("act1_dialogue") or []) + (storyboard.get("act2_dialogue") or []):
-        _ln = str(_d.get("line", "")).strip()
-        _sp = str(_d.get("speaker", "")).strip()
-        if _ln and _sp.upper() not in ("NONE", "SFX", "BG", "SYSTEM", "ACTION"):
-            # Split long lines into crisp 6-word chunks so subtitles read like real anime!
-            _words = _ln.split()
-            for _j in range(0, len(_words), 6):
-                _chunk = " ".join(_words[_j:_j+6])
-                if _chunk:
-                    all_dlg.append((_sp, _chunk, max(3, len(_chunk))))
-    _total_chars = sum(x[2] for x in all_dlg) or 1
-    _dlg_windows = []
-    _cur_f = 0.0
-    for _sp, _ch, _w in all_dlg:
-        _span = (n_vo * _w) / float(_total_chars)
-        _dlg_windows.append((_cur_f, _cur_f + _span, _sp, _ch))
-        _cur_f += _span
+    # Build EXACT vocal-onset aligned subtitle windows from the actual Act 1 & Act 2 waveforms!
+    w1 = align_dialogue_to_audio(audio_meta["raw1"], audio_meta["sr"], storyboard.get("act1_dialogue") or [], offset_s=audio_meta["p1_s"])
+    w2 = align_dialogue_to_audio(audio_meta["raw2"], audio_meta["sr"], storyboard.get("act2_dialogue") or [], offset_s=audio_meta["p2_s"])
+    _dlg_windows = [(s0 * fps, s1 * fps, sp, ch) for (s0, s1, sp, ch) in (w1 + w2)]
 
     for is_16x9, out_mp4 in [(False, out_9x16), (True, out_16x9)]:
         W, H = (1920, 1080) if is_16x9 else (1080, 1920)
-        n_tot = n_vo if is_16x9 else (n_vo + n_end)  # Clean cut for 16:9 Movie, Cliffhanger card for 9:16 Short!
+        n_tot = n_vo if is_16x9 else (n_vo + n_end)
         badge = f"{season_title}  ·  EP {ep_num:02d}"
         cmd = [
             "ffmpeg", "-y",
@@ -390,10 +544,12 @@ def render_episode_dual(storyboard: dict, panel_paths: dict, act1_wav: str, act2
             "-s", f"{W}x{H}", "-r", str(fps), "-i", "-",
             "-i", mix_wav,
             "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-pix_fmt", "yuv420p",
-            "-af", "highpass=f=32,equalizer=f=55:t=q:w=1.4:g=3.2,equalizer=f=220:t=q:w=1.2:g=1.4,acompressor=threshold=-18dB:ratio=2.8:attack=12:release=140,loudnorm=I=-14:TP=-1.5:LRA=9",
-            "-c:a", "aac", "-b:a", "192k", "-shortest", out_mp4,
+            "-af", "highpass=f=32,equalizer=f=55:t=q:w=1.4:g=3.0,equalizer=f=220:t=q:w=1.2:g=1.2,acompressor=threshold=-18dB:ratio=2.8:attack=12:release=140,loudnorm=I=-14:TP=-1.5:LRA=9",
+            "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", out_mp4,
         ]
         proc = subprocess.Popen(cmd, stdin=subprocess.PIPE, stderr=subprocess.DEVNULL)
+        prev_clean_frame = None
+        last_ci = -1
 
         for fi in range(n_tot):
             if fi < n_vo:
@@ -406,14 +562,15 @@ def render_episode_dual(storyboard: dict, panel_paths: dict, act1_wav: str, act2
                     pk = first_key
                 mode = c.get("mode", "zoom_in")
                 fx = c.get("fx", "normal")
+                tr = c.get("trans", "cut")
+
+                # Exact vocal-onset aligned subtitle lookup (shows clean blank during silent gaps > 0.3s)
                 spk, sub = "", ""
                 if _dlg_windows:
                     for _f0, _f1, _dsp, _dch in _dlg_windows:
-                        if _f0 <= fi < _f1:
+                        if _f0 - 2 <= fi <= _f1 + 3:
                             spk, sub = _dsp, _dch
                             break
-                    if not sub:
-                        spk, sub = _dlg_windows[-1][2], _dlg_windows[-1][3]
                 else:
                     _raw_sp = str(c.get("speaker", "")).strip()
                     spk = "" if _raw_sp.upper() in ("NONE", "SFX", "BG", "SYSTEM", "ACTION") else _raw_sp
@@ -429,15 +586,34 @@ def render_episode_dual(storyboard: dict, panel_paths: dict, act1_wav: str, act2
                 else:
                     im = dual_crop_16x9(imgs[pk], tn, mode) if is_16x9 else dual_crop_9x16(imgs[pk], tn, mode)
 
+                # Kaliyuga Diagonal Blade Slash Wipe on first 6 frames of slash transitions!
+                if prev_clean_frame is not None and tr == "slash" and lf < 6:
+                    im = apply_diagonal_slash_wipe(prev_clean_frame, im, (lf + 1) / 6.0, accent)
+
                 arr = np.array(im, dtype=np.uint8)
-                chroma = "chroma" in fx or (fx == "twist_shock" and lf < 10)
-                bw = fx == "twist_shock" and lf in (1, 2)
+                bw = (tr == "sakuga" or fx == "twist_shock") and lf in (0, 1)
+                chroma_px = 0
+                flash_a = 0.0
+                speed_a = 0
+                if tr in ("impact", "sakuga") and lf < 6:
+                    flash_a = (1.0 - lf / 6.0) * (0.75 if tr == "sakuga" else 0.45)
+                    chroma_px = int((1.0 - lf / 6.0) * 12)
+                elif "chroma" in fx and lf < 8:
+                    chroma_px = 7
+                if ("shake" in fx or tr in ("impact", "sakuga")) and lf < 14:
+                    speed_a = int(110 * (1.0 - lf / 14.0))
+
                 shake = (0, 0)
-                if "shake" in fx or fx == "twist_shock":
-                    amp = 7 if (fx == "twist_shock" and lf < 8) else 0
-                    shake = (int(math.sin(fi * 3.0) * amp), int(math.cos(fi * 2.8) * amp))
-                arr = apply_fx(arr, fi, fx_mode, accent, shake=shake, chroma=chroma, bw_flash=bw)
-                im = draw_overlay(Image.fromarray(arr), sub, spk, badge, accent, spk_colors, speaker_a)
+                if ("shake" in fx or fx == "twist_shock" or tr in ("impact", "sakuga")) and lf < 14:
+                    mag = ((1.0 - lf / 14.0) ** 1.4) * (20 if tr == "sakuga" else 12)
+                    shake = (int(math.sin(lf * 4.3) * mag), int(math.cos(lf * 5.1) * mag))
+
+                arr = apply_fx(arr, fi, fx_mode, accent, shake=shake, chroma=chroma_px, bw_flash=bw, speedlines_alpha=speed_a, flash_alpha=flash_a)
+                clean_im = Image.fromarray(arr)
+                if int((fi + 1) / fpc) != ci:
+                    prev_clean_frame = clean_im.copy()
+                im = draw_overlay(clean_im, sub, spk, badge, accent, spk_colors, speaker_a)
+                last_ci = ci
             else:
                 ef = fi - n_vo
                 im = Image.new("RGB", (W, H), (7, 7, 11))
@@ -446,16 +622,18 @@ def render_episode_dual(storyboard: dict, panel_paths: dict, act1_wav: str, act2
                     a = min(255, int((ef - 4) * 30))
                     for txt, fnt, y, col in [
                         (season_title, load_font(66, True), 790, (255, 255, 255, a)),
-                        (f"EPISODE {ep_num + 1:02d}  ·  TOMORROW", load_font(38, True), 905, tuple(accent + [a])),
+                        (f"EPISODE {ep_num + 1:02d}  ·  TOMORROW", load_font(38, True), 905, (255, 198, 56, a)),
                         (cta, load_font(30, False), 1005, (200, 205, 220, a)),
                     ]:
                         bb = draw.textbbox((0, 0), txt, font=fnt)
                         draw.text(((W - (bb[2] - bb[0])) // 2, y), txt, font=fnt, fill=col)
-                    draw.rectangle([340, 882, 740, 887], fill=tuple(accent + [a]))
+                    draw.rectangle([340, 882, 740, 887], fill=(255, 198, 56, a))
             proc.stdin.write(im.tobytes())
 
         proc.stdin.close()
-        proc.wait()
-        print(f"[Compositor] Rendered {'16:9' if is_16x9 else '9:16'} -> {out_mp4}")
+        ret = proc.wait()
+        if ret != 0:
+            raise RuntimeError(f"FFmpeg encode failed ({ret}) for {out_mp4}")
+        print(f"[Compositor v26.0] Rendered {'16:9' if is_16x9 else '9:16'} -> {out_mp4}")
 
     return round(twist_t, 2), round(total_dur, 2)

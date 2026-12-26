@@ -656,8 +656,10 @@ def write_episode_storyboard(season_id: str, ep_num: int, data_dir: str) -> dict
     user_prompt = f"""
 Season: {bible.get('title')} | Episode {ep_num} of 30
 Category Style: {cat['art_style']}
-Speaker A: {char_a['name']} — Visual DNA: {char_a['visual_dna']}
-Speaker B: {char_b['name']} — Visual DNA: {char_b['visual_dna']}
+Speaker A: {char_a['name']} (Voice: {cat['voices']['A']}) — Visual DNA: {char_a['visual_dna']}
+Speaker B: {char_b['name']} (Voice: {cat['voices']['B']}) — Visual DNA: {char_b['visual_dna']}
+STRICT HINDI GRAMMAR LOCK: Match Hindi 1st-person verb gender to the speaker's actual voice/character gender (female uses -gi / -rahi hoon / -thi; male uses -ga / -raha hoon / -tha). NEVER give a female speaker 'maarunga' or 'karunga'!
+POWER-WORD HIGHLIGHT LOCK: In every dialogue line, CAPITALIZE 1-2 high-impact dramatic words (e.g., "par RUDRA ek kadam bhi peeche NAHI HATA!", "DO TUKDON MEIN KHATAM!") so our compositor highlights them in glowing gold!
 Previous Episode Exact Last Line: {prev_ending}
 Current Episode Locked Beat: {json.dumps(cur_beat, ensure_ascii=False)}
 Next Episode Setup: {json.dumps(next_beat, ensure_ascii=False)}
@@ -690,7 +692,8 @@ Return strict JSON:
     {{
       "panel": "p1",
       "mode": "zoom_in / zoom_out / pan_lr / pan_rl",
-      "fx": "normal / shake / chroma / twist_shock",
+      "fx": "normal / shake / chroma / split / twist_shock",
+      "trans": "cut / slash / impact / whip / sakuga",
       "speaker": "{char_a['name']}",
       "subtitle": "Short punchy Hinglish subtitle line (3-8 words)"
     }}
@@ -701,7 +704,7 @@ IMPORTANT (10/10 CINEMA + 90% COLD-VIEWER MAGNET RULES):
 - 3-8s INVISIBLE CONTEXT WEAVE: Slip the emotional stakes into 1 sharp dialogue line so a cold viewer immediately understands the tension AND gets curious to binge Ep 1!
 - DOUBLE OPEN LOOP ENDING: Final 4s must deliver a forward cliffhanger (subscribe for next ep) + subtle hint of an earlier secret (binge past episodes).
 - PRO CAMERA ANGLES (never repeat same angle twice in a row): add "angle" on each panel ("ecu_eyes", "dutch_tilt", "low_angle_looming", "ots_tension", "wide_silhouette") and "mood" on each panel & cut ("danger", "mind_game", "flashback", "rage", "emotional", "normal").
-- "panels" MUST contain 14 to 18 distinct, non-repeating high-drama visual panels (p1 through p25..p30 — use 25-27 for suspense/mind-game tension, and 28-30 for intense fight/action/chase bursts) so a brand-new crisp anime frame appears every ~1.9-2.2 seconds!
+- "panels" MUST contain 14 to 18 distinct, non-repeating high-action 2D Dark Manhwa/Anime visual panels (p1 through p14..p18) so a brand-new crisp anime frame appears every ~3.0 seconds! STRICTLY NO boring office/corporate/talking-head portraits — use dynamic action poses, glowing eyes, kinetic camera angles, rain/fire atmosphere, and dramatic silhouettes!
 - "cuts" MUST match the EXACT number of panels (14 to 18 cuts, one per panel p1..pN in order), with the final cut using fx="twist_shock" and mood="danger" or "rage".
 """
     sb = None
@@ -727,7 +730,7 @@ IMPORTANT (10/10 CINEMA + 90% COLD-VIEWER MAGNET RULES):
         if score > best_score:
             best_score, best_sb = score, cand
         print(f"[Storyboard Critic] EP {ep_num:02d} Attempt {attempt}: score={score:.1f}/10 {issues[:80]}")
-        if score >= 8.0 and len(cand.get("panels", [])) >= 25:
+        if score >= 8.0 and len(cand.get("panels", [])) >= 14:
             sb = cand
             break
         critique_note = issues or "Sharpen 3s cold-viewer hook, remove any recap/cliche, and ensure 14-18 distinct high-drama panels."

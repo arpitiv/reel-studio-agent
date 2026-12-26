@@ -1,12 +1,13 @@
-"""Option A Square Master (1024x1024) Image Engine — Zero Scanline Garbage, Multi-Account CF FLUX + HF + Pollinations."""
+"""AIRA Studio OS v26.0 — Kaliyuga-Grade 2D Dark Manhwa Image Engine (Zero Scanline, Zero 3D Portrait)."""
 import os
 import io
 import time
 import base64
 import urllib.parse
 import requests
-from PIL import Image, ImageDraw
-from anime_engine.key_pool import HF_POOL, PAID_IMG_POOL
+import numpy as np
+from PIL import Image
+from anime_engine.key_pool import HF_POOL, PAID_IMG_POOL, _parse_pool
 
 
 def _load_cf_accounts() -> list[tuple[str, str]]:
@@ -32,15 +33,20 @@ _CF_IDX = 0
 
 
 MANGA_2D_LOCK = (
-    "2D dark Japanese manga and Korean manhwa panel illustration, crisp black ink lineart, "
-    "sharp flat cel-shading, bold graphic contrast, dramatic rim light, "
-    "STRICTLY 2D hand-drawn anime art — NO 3D render, NO photorealistic skin, NO CGI, "
-    "NO semi-realistic portrait, zero text, zero speech bubbles, zero watermark. "
+    "2D dark Japanese shonen anime and Korean manhwa panel illustration, crisp black ink lineart, "
+    "sharp dramatic cel-shading, glowing rim lighting, cinematic dynamic camera angle, high-contrast "
+    "action atmosphere, STRICTLY 2D hand-drawn anime art — NO 3D render, NO photorealistic skin, "
+    "NO CGI, NO semi-realistic portrait, NO corporate office headshot, zero text, zero speech bubbles, "
+    "zero watermark. "
 )
 
 
-def _enforce_2d_manga_prompt(prompt: str) -> str:
+def _enforce_2d_manga_prompt(prompt: str, simplified: bool = False) -> str:
     p = (prompt or "").strip()
+    if simplified:
+        # Clean, shorter prompt for retry pass if a provider choked on length or strict keywords
+        short = p.replace("blood", "crimson energy").replace("kill", "clash").replace("dead", "fallen")
+        return ("2D dark anime manhwa panel, crisp black ink lineart, dramatic lighting, no 3D, no text. " + short)[:480]
     if "NO 3D render" not in p:
         p = MANGA_2D_LOCK + p
     return p[:950]
@@ -62,8 +68,42 @@ def _try_paid_gemini_image(prompt: str) -> bytes | None:
     return None
 
 
-def _try_cloudflare_flux(prompt: str, seed: int, steps: int = 4) -> bytes | None:
-    """Primary ₹0 Engine: Multi-account Cloudflare FLUX.1-schnell (steps=4 saves 2x neurons -> fits 25-30 panels/ep cleanly!)."""
+def _try_gemini_native_image(prompt: str) -> bytes | None:
+    """Free-tier friendly Gemini native image generation fallback using rotated GEMINI_API_KEYS."""
+    keys = list(_parse_pool("GEMINI_API_KEYS", "GEMINI_API_KEY"))
+    for _extra in ("GEMINI_API_KEY_2", "GEMINI_API_KEY_3", "GEMINI_API_KEY_4", "GEMINI_API_KEY_5"):
+        _v = os.environ.get(_extra, "").strip()
+        if _v and _v not in keys:
+            keys.append(_v)
+    if not keys:
+        return None
+    models = ["gemini-2.5-flash-image", "gemini-2.0-flash-exp-image-generation"]
+    payload = {
+        "contents": [{"parts": [{"text": f"Generate a 1:1 square image: {prompt}"}]}],
+        "generationConfig": {"responseModalities": ["IMAGE"]},
+    }
+    for model in models:
+        for key in keys[:4]:
+            url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={key}"
+            try:
+                r = requests.post(url, json=payload, timeout=65)
+                if r.status_code == 200:
+                    cands = r.json().get("candidates") or []
+                    for c in cands:
+                        for part in (c.get("content") or {}).get("parts") or []:
+                            inline = part.get("inlineData") or {}
+                            b64 = inline.get("data")
+                            if b64:
+                                return base64.b64decode(b64)
+                elif r.status_code in (400, 404):
+                    break
+            except Exception as exc:
+                print(f"[Art/GeminiImg/{model}] err: {exc}")
+    return None
+
+
+def _try_cloudflare_flux(prompt: str, seed: int, steps: int = 4, model_path: str = "@cf/black-forest-labs/flux-1-schnell") -> bytes | None:
+    """Primary ₹0 Engine: Multi-account Cloudflare FLUX.1-schnell (or SDXL-Lightning backup)."""
     global _CF_IDX
     if not _CF_ACCOUNTS:
         return None
@@ -71,16 +111,16 @@ def _try_cloudflare_flux(prompt: str, seed: int, steps: int = 4) -> bytes | None
     for attempt in range(n):
         pos = (_CF_IDX + attempt) % n
         acc, tok = _CF_ACCOUNTS[pos]
-        url = f"https://api.cloudflare.com/client/v4/accounts/{acc}/ai/run/@cf/black-forest-labs/flux-1-schnell"
+        url = f"https://api.cloudflare.com/client/v4/accounts/{acc}/ai/run/{model_path}"
         headers = {"Authorization": f"Bearer {tok}", "Content-Type": "application/json"}
+        body = {"prompt": prompt, "steps": steps, "seed": seed} if "flux" in model_path else {"prompt": prompt}
         try:
-            r = requests.post(
-                url,
-                headers=headers,
-                json={"prompt": prompt, "steps": steps, "seed": seed},
-                timeout=65,
-            )
+            r = requests.post(url, headers=headers, json=body, timeout=65)
             if r.status_code == 200:
+                ctype = r.headers.get("content-type", "")
+                if ctype.startswith("image"):
+                    _CF_IDX = (pos + 1) % n
+                    return r.content
                 data = r.json()
                 b64 = (data.get("result") or {}).get("image")
                 if b64:
@@ -89,7 +129,7 @@ def _try_cloudflare_flux(prompt: str, seed: int, steps: int = 4) -> bytes | None
             print(f"[Art/CF[{pos}]] HTTP {r.status_code}: {r.text[:120]}")
             if r.status_code in (402, 403, 429, 503):
                 _CF_IDX = (pos + 1) % n
-                time.sleep(1.2)
+                time.sleep(1.0)
         except Exception as exc:
             print(f"[Art/CF[{pos}]] err: {exc}")
             time.sleep(0.8)
@@ -123,7 +163,7 @@ def _try_pollinations_flux(prompt: str, seed: int, model: str = "flux") -> bytes
     url = f"https://image.pollinations.ai/prompt/{encoded}?width=1024&height=1024&model={model}&seed={seed}&nologo=true"
     try:
         r = requests.get(url, timeout=75, headers={"User-Agent": "Mozilla/5.0"})
-        if r.status_code == 200 and len(r.content) > 15000 and r.headers.get("content-type", "").startswith("image"):
+        if r.status_code == 200 and len(r.content) > 18000 and r.headers.get("content-type", "").startswith("image"):
             return r.content
         print(f"[Art/Poll/{model}] HTTP {r.status_code} len={len(r.content)}")
     except Exception as exc:
@@ -132,18 +172,25 @@ def _try_pollinations_flux(prompt: str, seed: int, model: str = "flux") -> bytes
 
 
 def _decode_and_validate(raw_bytes: bytes | None):
-    if not raw_bytes:
+    """Rejects blank, solid, corrupt, low-contrast, or horizontal-scanline placeholder images."""
+    if not raw_bytes or len(raw_bytes) < 18000:
         return None
     try:
         im = Image.open(io.BytesIO(raw_bytes)).convert("RGB")
+        if im.width < 256 or im.height < 256:
+            return None
         gray = im.convert("L")
         extrema = gray.getextrema()
-        if extrema and (extrema[1] - extrema[0]) < 18:
+        if extrema and (extrema[1] - extrema[0]) < 24:
             return None
-        hist = gray.histogram()
-        total_px = sum(hist) or 1
-        mean_luma = sum(i * c for i, c in enumerate(hist)) / total_px
-        if mean_luma < 10.0 or mean_luma > 248.0:
+        arr = np.array(gray, dtype=np.float32)
+        mean_luma = float(np.mean(arr))
+        std_luma = float(np.std(arr))
+        if mean_luma < 10.0 or mean_luma > 246.0 or std_luma < 14.0:
+            return None
+        # Reject pure horizontal scanlines (low horizontal gradient vs vertical gradient)
+        gx = float(np.mean(np.abs(np.diff(arr, axis=1))))
+        if gx < 1.8:
             return None
         if im.size != (1024, 1024):
             im = im.resize((1024, 1024), Image.Resampling.LANCZOS)
@@ -153,25 +200,28 @@ def _decode_and_validate(raw_bytes: bytes | None):
 
 
 def generate_square_panel(prompt: str, out_path: str, seed: int = 424242, accent_rgb: list[int] | None = None, return_provider: bool = False):
-    """Generates a real 1024x1024 anime panel with zero silent scanline fallback."""
-    os.makedirs(os.path.dirname(out_path), exist_ok=True)
-    prompt = _enforce_2d_manga_prompt(prompt)
-    providers = [
-        ("paid_imagen", lambda s: _try_paid_gemini_image(prompt)),
-        ("cf_flux_s4", lambda s: _try_cloudflare_flux(prompt, s, steps=4)),
-        ("hf_flux", lambda s: _try_hf_flux(prompt, s)),
-        ("pollinations_flux", lambda s: _try_pollinations_flux(prompt, s, model="flux")),
-        ("pollinations_turbo", lambda s: _try_pollinations_flux(prompt, s, model="turbo")),
-    ]
+    """Generates a verified real 1024x1024 2D anime panel with zero silent scanline fallback."""
+    os.makedirs(os.path.dirname(out_path) or ".", exist_ok=True)
     for retry_idx in range(2):
         cur_seed = seed + (retry_idx * 97)
+        cur_prompt = _enforce_2d_manga_prompt(prompt, simplified=(retry_idx == 1))
+        providers = [
+            ("paid_imagen", lambda s, p=cur_prompt: _try_paid_gemini_image(p)),
+            ("cf_flux_s4", lambda s, p=cur_prompt: _try_cloudflare_flux(p, s, steps=4, model_path="@cf/black-forest-labs/flux-1-schnell")),
+            ("gemini_img", lambda s, p=cur_prompt: _try_gemini_native_image(p)),
+            ("hf_flux", lambda s, p=cur_prompt: _try_hf_flux(p, s)),
+            ("cf_sdxl_lt", lambda s, p=cur_prompt: _try_cloudflare_flux(p, s, steps=4, model_path="@cf/bytedance/stable-diffusion-xl-lightning")),
+            ("pollinations_flux", lambda s, p=cur_prompt: _try_pollinations_flux(p, s, model="flux")),
+            ("pollinations_turbo", lambda s, p=cur_prompt: _try_pollinations_flux(p, s, model="turbo")),
+        ]
         for pname, fn in providers:
             raw = fn(cur_seed)
             img = _decode_and_validate(raw)
             if img is not None:
                 img.save(out_path, format="PNG")
-                return (out_path, pname) if return_provider else out_path
+                if os.path.getsize(out_path) >= 18000:
+                    return (out_path, pname) if return_provider else out_path
         time.sleep(1.5)
 
-    print(f"[Art] FAILED all real providers for {os.path.basename(out_path)} — NO scanline placeholder written!")
+    print(f"[Art] FAILED all 7 real providers for {os.path.basename(out_path)} — NO scanline placeholder written!")
     return (None, "failed") if return_provider else ""

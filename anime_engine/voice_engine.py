@@ -1,13 +1,90 @@
-"""Anime Cinema Voice Engine v2.7 — Strict Gemini Native Multi-Speaker Expressive TTS."""
+"""AIRA Studio OS v26.0 — Kaliyuga-Grade Gemini Native Voice Engine + Exact Speech Alignment + Hindi Gender Guard."""
 import os
+import re
 import wave
 import base64
 import requests
+import numpy as np
 from anime_engine.key_pool import _parse_pool
 
 
 class VoiceQuotaPauseError(RuntimeError):
     """Raised when all Gemini TTS keys hit quota/429 — pauses cleanly instead of robotic Edge-TTS."""
+
+
+FEMALE_GEMINI_VOICES = {
+    "aoede", "kore", "leda", "zephyr", "autonoe", "callirrhoe",
+    "despina", "erinome", "laomedeia", "pulcherrima", "sulafat", "vindemiatrix",
+}
+
+
+def is_female_voice(voice_name: str) -> bool:
+    return (voice_name or "").strip().lower() in FEMALE_GEMINI_VOICES
+
+
+def fix_hindi_gender_grammar(line: str, female: bool) -> str:
+    """Prevents female anime characters from accidentally speaking masculine 1st-person Hindi verbs."""
+    if not female or not line:
+        return line
+    # Only fix clear 1st-person masculine endings when speaker is female
+    replacements = [
+        (r"\bmaarunga\b", "maarungi"),
+        (r"\bkarunga\b", "karungi"),
+        (r"\bdunga\b", "dungi"),
+        (r"\blunga\b", "lungi"),
+        (r"\bjaunga\b", "jaungi"),
+        (r"\baaunga\b", "aaungi"),
+        (r"\bbolunga\b", "bolungi"),
+        (r"\bbataunga\b", "bataungi"),
+        (r"\bchhodunga\b", "chhodungi"),
+        (r"\brokunga\b", "rokungi"),
+        (r"\bdekunga\b", "dekhungi"),
+        (r"\bdekhunga\b", "dekhungi"),
+        (r"\bsamjhunga\b", "samjhungi"),
+        (r"\brahunga\b", "rahungi"),
+        (r"\bbanunga\b", "banungi"),
+        (r"\bmain\s+([^.,!?]{0,28}?)\s+raha\s+hoon\b", r"main \1 rahi hoon"),
+        (r"\bmain\s+([^.,!?]{0,28}?)\s+raha\s+hu\b", r"main \1 rahi hu"),
+        (r"\bmain\s+([^.,!?]{0,28}?)\s+raha\s+tha\b", r"main \1 rahi thi"),
+        (r"\bmain\s+([^.,!?]{0,28}?)\s+gaya\s+tha\b", r"main \1 gayi thi"),
+        (r"\bmain\s+([^.,!?]{0,28}?)\s+chuka\s+hoon\b", r"main \1 chuki hoon"),
+        (r"\bmain\s+([^.,!?]{0,28}?)\s+sakta\s+hoon\b", r"main \1 sakti hoon"),
+        (r"\bmain\s+([^.,!?]{0,28}?)\s+kar\s+sakta\b", r"main \1 kar sakti"),
+    ]
+    out = line
+    for pat, rep in replacements:
+        def _match_case(m, _rep=rep):
+            res = m.expand(_rep)
+            if m.group(0).isupper():
+                return res.upper()
+            if m.group(0)[0].isupper():
+                return res[0].upper() + res[1:]
+            return res
+        out = re.sub(pat, _match_case, out, flags=re.IGNORECASE)
+    return out
+
+
+def sanitize_dialogue_gender(
+    dialogue_lines: list[dict],
+    speaker_a: str,
+    voice_a: str,
+    speaker_b: str,
+    voice_b: str,
+) -> list[dict]:
+    """Returns a cleaned copy of dialogue_lines with gender-matched Hindi verbs and zero NONE/SFX tags."""
+    fem_a = is_female_voice(voice_a)
+    fem_b = is_female_voice(voice_b)
+    cleaned = []
+    for item in dialogue_lines or []:
+        spk = str(item.get("speaker") or speaker_a).strip()
+        txt = str(item.get("line") or "").strip()
+        if not txt or spk.upper() in ("NONE", "SFX", "BG", "SYSTEM", "ACTION"):
+            continue
+        is_a = spk.upper() == speaker_a.upper()
+        spk_norm = speaker_a if is_a else speaker_b
+        txt_fixed = fix_hindi_gender_grammar(txt, fem_a if is_a else fem_b)
+        cleaned.append({"speaker": spk_norm, "line": txt_fixed})
+    return cleaned
 
 
 def _write_pcm_to_wav(pcm_bytes: bytes, out_path: str, sr: int = 24000):
@@ -17,6 +94,87 @@ def _write_pcm_to_wav(pcm_bytes: bytes, out_path: str, sr: int = 24000):
         wf.setsampwidth(2)
         wf.setframerate(sr)
         wf.writeframes(pcm_bytes)
+
+
+def align_dialogue_to_audio(samples: np.ndarray, sr: int, dialogue_lines: list[dict], offset_s: float = 0.0) -> list[tuple[float, float, str, str]]:
+    """
+    Aligns spoken dialogue chunks to actual vocal energy bursts inside the act audio
+    so subtitles track real speech onset/offset with near-0.0s drift!
+    Returns list of (start_s, end_s, speaker, subtitle_chunk).
+    """
+    if len(samples) == 0 or not dialogue_lines:
+        return []
+    dur_s = len(samples) / float(sr)
+
+    # Expand dialogue lines into crisp 6-word subtitle chunks
+    chunks = []
+    for item in dialogue_lines:
+        spk = str(item.get("speaker") or "").strip()
+        txt = str(item.get("line") or "").strip()
+        if not txt or spk.upper() in ("NONE", "SFX", "BG", "SYSTEM", "ACTION"):
+            continue
+        words = txt.split()
+        for j in range(0, len(words), 6):
+            ch = " ".join(words[j:j + 6]).strip()
+            if ch:
+                chunks.append((spk, ch, max(3, len(ch))))
+    if not chunks:
+        return []
+
+    # Compute 20ms RMS envelope to locate true vocal start/end and internal pauses
+    hop = max(1, int(0.02 * sr))
+    n_frames = len(samples) // hop
+    if n_frames < 5:
+        total_w = sum(c[2] for c in chunks) or 1
+        cur = offset_s
+        out = []
+        for spk, ch, w in chunks:
+            span = dur_s * (w / float(total_w))
+            out.append((cur, cur + span, spk, ch))
+            cur += span
+        return out
+
+    framed = samples[:n_frames * hop].reshape(n_frames, hop)
+    rms = np.sqrt(np.mean(framed ** 2, axis=1) + 1e-12)
+    peak = float(np.percentile(rms, 95)) or 1e-6
+    thresh = max(0.008, peak * 0.12)
+    active = rms > thresh
+
+    # Find true speech start & end (ignoring leading/trailing silence)
+    idx_active = np.where(active)[0]
+    if len(idx_active) < 3:
+        start_f, end_f = 0, n_frames - 1
+    else:
+        start_f, end_f = int(idx_active[0]), int(idx_active[-1])
+
+    # Build cumulative speech-activity weight curve so pauses don't advance subtitles prematurely!
+    speech_weight = np.where(active, 1.0, 0.08).astype(np.float32)
+    speech_weight[:start_f] = 0.0
+    speech_weight[end_f + 1:] = 0.0
+    cum_w = np.cumsum(speech_weight)
+    total_speech_w = float(cum_w[-1])
+    if total_speech_w <= 0.1:
+        total_speech_w = float(n_frames)
+        cum_w = np.arange(1, n_frames + 1, dtype=np.float32)
+
+    total_chars = sum(c[2] for c in chunks) or 1
+    windows = []
+    acc_chars = 0.0
+    for idx_c, (spk, ch, w) in enumerate(chunks):
+        t0_target = (acc_chars / float(total_chars)) * total_speech_w
+        acc_chars += w
+        t1_target = (acc_chars / float(total_chars)) * total_speech_w
+
+        f0 = int(np.searchsorted(cum_w, t0_target))
+        f1 = int(np.searchsorted(cum_w, t1_target))
+        f0 = max(start_f, min(end_f, f0))
+        f1 = max(f0 + 1, min(n_frames, f1))
+        s0 = offset_s + (f0 * hop) / float(sr)
+        s1 = offset_s + (f1 * hop) / float(sr)
+        if idx_c == len(chunks) - 1:
+            s1 = max(s1, offset_s + ((end_f + 1) * hop) / float(sr))
+        windows.append((s0, s1, spk, ch))
+    return windows
 
 
 def _try_gemini_two_speaker_tts(
@@ -45,21 +203,15 @@ def _try_gemini_two_speaker_tts(
                     tts_models.append(nm)
     except Exception:
         pass
-    script_lines = []
-    for item in dialogue_lines:
-        spk = (item.get("speaker") or speaker_a).strip()
-        txt = (item.get("line") or "").strip()
-        if not txt:
-            continue
-        spk_norm = speaker_a if spk.upper() == speaker_a.upper() else speaker_b
-        script_lines.append(f"{spk_norm}: {txt}")
 
+    cleaned = sanitize_dialogue_gender(dialogue_lines, speaker_a, voice_a, speaker_b, voice_b)
+    script_lines = [f"{item['speaker']}: {item['line']}" for item in cleaned]
     if not script_lines:
         return False
 
     prompt = (
         "Perform this intense Hindi-English (Hinglish) anime drama scene with raw, human-like emotional acting. "
-        "Vary pitch, whisper on secrets, crack with betrayal, raise intensity on shocks, and add natural micro-pauses. "
+        "Vary pitch, whisper on secrets, crack with betrayal, raise intensity on shocks, and keep crisp anime pacing. "
         "Zero robotic monotone. Speak ONLY the dialogue lines cleanly:\n\n"
         + "\n".join(script_lines)
     )
