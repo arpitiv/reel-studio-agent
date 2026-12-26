@@ -1,28 +1,28 @@
 {
-  "last_daily_pulse": "2026-12-25T21:22:36.069425+00:00",
+  "last_daily_pulse": "2026-12-26T21:18:51.848314+00:00",
   "last_weekly_analysis": "2026-12-20T05:03:49.371312+00:00",
   "trending_seeds": [
     {
       "source": "GoogleNews-IN",
-      "title": "Sheikh Hasina to return to Bangladesh on December 28: Awami League - The Hindu"
+      "title": "Ousted PM Sheikh Hasina vows to return to Bangladesh amid deadly protests - Al Jazeera"
     },
     {
       "source": "GoogleNews-IN",
-      "title": "5 workers from Assam killed in explosion at illegal Meghalaya coal mine, several feared trapped - Deccan Herald"
+      "title": "Eight killed in avalanches, rockfall in Kashmir, Ladakh - The Hindu"
     },
     {
       "source": "GoogleNews-IN",
-      "title": "Russia launches blitz on Ukraine before ceasefire, insists it is winning - Al Jazeera"
+      "title": "Planning New Year in Maldives? Island nation takes U-turn on Christmas, NY celebrations - all you need to - The Times of India"
     },
     {
       "source": "GoogleNews-IN",
-      "title": "It’s official, Bharat Forge-led consortium confirms it has won Rs 15k cr AMCA project, will form new comp - The Times of India"
+      "title": "Cops search Coimbatore lake for techie’s severed head as boyfriend held in Goa. TVK govt faces heat - ThePrint"
     }
   ],
   "brand_insights": {
     "brand_1_suspense": {
       "recovery_mode": false,
-      "reels_count": 18,
+      "reels_count": 19,
       "total_views": 0,
       "ig_views": 0,
       "fb_views": 0,
@@ -59,7 +59,7 @@
     },
     "brand_2_whatif": {
       "recovery_mode": false,
-      "reels_count": 16,
+      "reels_count": 17,
       "total_views": 0,
       "ig_views": 0,
       "fb_views": 0,
@@ -244,7 +244,7 @@
     }
   },
   "network_summary": {
-    "total_reels_rendered": 87,
+    "total_reels_rendered": 89,
     "total_views": 0,
     "total_likes": 0,
     "total_comments": 0,
