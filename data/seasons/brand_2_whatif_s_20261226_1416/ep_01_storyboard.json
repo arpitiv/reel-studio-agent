@@ -1,0 +1,450 @@
+{
+  "ep": 1,
+  "episode_title": "Bullet to the Past",
+  "youtube_title": "He woke up after his own murder! #Shorts",
+  "caption_hashtags": "Died in the boardroom, woke up a week earlier. Every decision resets at midnight.\n#AnimeShorts #HinglishAnime #DarkThriller #MindGames #TimeLoop #OriginalAnime #Suspense #PsychologicalThriller",
+  "comment_cta": "Who pulled the trigger first?",
+  "closing_line": "Seven days to live... aur is baar main haar nahi manunga.",
+  "act1_dialogue": [
+    {
+      "speaker": "KABIR",
+      "line": "Ye khoon... mera hi hai. Main toh mar chuka tha!"
+    },
+    {
+      "speaker": "MEHRA",
+      "line": "Aapka wqt khatam ho chuka hai, Kabir. Boardroom ab mera hai."
+    }
+  ],
+  "act2_dialogue": [
+    {
+      "speaker": "KABIR",
+      "line": "Midnight reset. Mere paas sirf saat din hain is game ko badalne ke liye."
+    },
+    {
+      "speaker": "MEHRA",
+      "line": "Aap chahe jitna bhag lo Kabir, bullet wahi lagegi jaha maine sochi thi."
+    }
+  ],
+  "panels": [
+    {
+      "id": "p1",
+      "shot_type": "ecu_eyes",
+      "focus_char": "A",
+      "prompt": "Hand-drawn cel-shaded dark psychological thriller anime key visual, eerie emerald-cyan spotlight and deep obsidian shadows, Dutch angles, razor-sharp ink linework, intense eye reflections, centered composition, zero text, zero watermark. Kabir: Age 28, messy jet-black hair parted in the middle, piercing slate-gray eyes, a thin jagged scar cutting vertically across his left eyebrow, fitted charcoal-gray wool trench coat over a high-neck black turtleneck, carries a battered leather-bound memorandum ledger with bloodstained edges. Extreme close-up of pierced slate-gray eyes snapping open in terror."
+    },
+    {
+      "id": "p2",
+      "shot_type": "macro_insert",
+      "focus_char": "A",
+      "prompt": "Hand-drawn cel-shaded dark psychological thriller anime key visual, eerie emerald-cyan spotlight and deep obsidian shadows, Dutch angles, razor-sharp ink linework, intense eye reflections, centered composition, zero text, zero watermark. Kabir's battered leather-bound memorandum ledger with bloodstained edges lying on a wooden floor."
+    },
+    {
+      "id": "p3",
+      "shot_type": "low_angle_looming",
+      "focus_char": "A",
+      "prompt": "Hand-drawn cel-shaded dark psychological thriller anime key visual, eerie emerald-cyan spotlight and deep obsidian shadows, Dutch angles, razor-sharp ink linework, intense eye reflections, centered composition, zero text, zero watermark. Kabir: Age 28, messy jet-black hair parted in the middle, piercing slate-gray eyes, a thin jagged scar cutting vertically across his left eyebrow, fitted charcoal-gray wool trench coat over a high-neck black turtleneck, gasping for air on the apartment floor."
+    },
+    {
+      "id": "p4",
+      "shot_type": "ots_tension",
+      "focus_char": "A",
+      "prompt": "Hand-drawn cel-shaded dark psychological thriller anime key visual, eerie emerald-cyan spotlight and deep obsidian shadows, Dutch angles, razor-sharp ink linework, intense eye reflections, centered composition, zero text, zero watermark. Kabir staring at his hands, trembling, wearing fitted charcoal-gray wool trench coat over a high-neck black turtleneck."
+    },
+    {
+      "id": "p5",
+      "shot_type": "wide_silhouette",
+      "focus_char": "A",
+      "prompt": "Hand-drawn cel-shaded dark psychological thriller anime key visual, eerie emerald-cyan spotlight and deep obsidian shadows, Dutch angles, razor-sharp ink linework, intense eye reflections, centered composition, zero text, zero watermark. Kabir sprinting down a dim hallway, messy jet-black hair flying, wearing fitted charcoal-gray wool trench coat."
+    },
+    {
+      "id": "p6",
+      "shot_type": "dutch_tilt",
+      "focus_char": "A",
+      "prompt": "Hand-drawn cel-shaded dark psychological thriller anime key visual, eerie emerald-cyan spotlight and deep obsidian shadows, Dutch angles, razor-sharp ink linework, intense eye reflections, centered composition, zero text, zero watermark. Kabir gripping his battered leather-bound memorandum ledger with bloodstained edges under his arm."
+    },
+    {
+      "id": "p7",
+      "shot_type": "ecu_eyes",
+      "focus_char": "B",
+      "prompt": "Hand-drawn cel-shaded dark psychological thriller anime key visual, eerie emerald-cyan spotlight and deep obsidian shadows, Dutch angles, razor-sharp ink linework, intense eye reflections, centered composition, zero text, zero watermark. Mehra: Age 26, razor-sharp silver-white asymmetric bob cut, striking amber-gold eyes, a delicate gold dermal anchor piercing just below her right collarbone, tailored midnight-blue pinstripe executive suit with crimson silk lining. Striking amber-gold eyes staring coldly."
+    },
+    {
+      "id": "p8",
+      "shot_type": "macro_insert",
+      "focus_char": "B",
+      "prompt": "Hand-drawn cel-shaded dark psychological thriller anime key visual, eerie emerald-cyan spotlight and deep obsidian shadows, Dutch angles, razor-sharp ink linework, intense eye reflections, centered composition, zero text, zero watermark. Custom titanium fountain pen filled with black permanent ink gliding across expensive paper."
+    },
+    {
+      "id": "p9",
+      "shot_type": "ots_tension",
+      "focus_char": "B",
+      "prompt": "Hand-drawn cel-shaded dark psychological thriller anime key visual, eerie emerald-cyan spotlight and deep obsidian shadows, Dutch angles, razor-sharp ink linework, intense eye reflections, centered composition, zero text, zero watermark. Mehra in tailored midnight-blue pinstripe executive suit with crimson silk lining, holding her custom titanium fountain pen."
+    },
+    {
+      "id": "p10",
+      "shot_type": "low_angle_looming",
+      "focus_char": "B",
+      "prompt": "Hand-drawn cel-shaded dark psychological thriller anime key visual, eerie emerald-cyan spotlight and deep obsidian shadows, Dutch angles, razor-sharp ink linework, intense eye reflections, centered composition, zero text, zero watermark. Mehra standing tall, delicate gold dermal anchor piercing catching the emerald-cyan light below her right collarbone."
+    },
+    {
+      "id": "p11",
+      "shot_type": "dutch_tilt",
+      "focus_char": "A",
+      "prompt": "Hand-drawn cel-shaded dark psychological thriller anime key visual, eerie emerald-cyan spotlight and deep obsidian shadows, Dutch angles, razor-sharp ink linework, intense eye reflections, centered composition, zero text, zero watermark. Kabir rushing through glass doors, thin jagged scar cutting vertically across his left eyebrow visible."
+    },
+    {
+      "id": "p12",
+      "shot_type": "close_up",
+      "focus_char": "A",
+      "prompt": "Hand-drawn cel-shaded dark psychological thriller anime key visual, eerie emerald-cyan spotlight and deep obsidian shadows, Dutch angles, razor-sharp ink linework, intense eye reflections, centered composition, zero text, zero watermark. Kabir breathing heavily, sweat dripping past his piercing slate-gray eyes."
+    },
+    {
+      "id": "p13",
+      "shot_type": "macro_insert",
+      "focus_char": "A",
+      "prompt": "Hand-drawn cel-shaded dark psychological thriller anime key visual, eerie emerald-cyan spotlight and deep obsidian shadows, Dutch angles, razor-sharp ink linework, intense eye reflections, centered composition, zero text, zero watermark. Close-up of the ledger's bloodstained edges being slammed onto a glass desk."
+    },
+    {
+      "id": "p14",
+      "shot_type": "ots_tension",
+      "focus_char": "BOTH",
+      "prompt": "Hand-drawn cel-shaded dark psychological thriller anime key visual, eerie emerald-cyan spotlight and deep obsidian shadows, Dutch angles, razor-sharp ink linework, intense eye reflections, centered composition, zero text, zero watermark. Kabir confronting Mehra across a polished corporate desk, both locked in a tense stare."
+    },
+    {
+      "id": "p15",
+      "shot_type": "ecu_eyes",
+      "focus_char": "A",
+      "prompt": "Hand-drawn cel-shaded dark psychological thriller anime key visual, eerie emerald-cyan spotlight and deep obsidian shadows, Dutch angles, razor-sharp ink linework, intense eye reflections, centered composition, zero text, zero watermark. Kabir's slate-gray eyes narrowing in suspicion at Mehra's expression."
+    },
+    {
+      "id": "p16",
+      "shot_type": "wide_silhouette",
+      "focus_char": "B",
+      "prompt": "Hand-drawn cel-shaded dark psychological thriller anime key visual, eerie emerald-cyan spotlight and deep obsidian shadows, Dutch angles, razor-sharp ink linework, intense eye reflections, centered composition, zero text, zero watermark. Mehra's sharp silhouette standing under the boardroom's emerald-cyan spotlight."
+    },
+    {
+      "id": "p17",
+      "shot_type": "dutch_tilt",
+      "focus_char": "A",
+      "prompt": "Hand-drawn cel-shaded dark psychological thriller anime key visual, eerie emerald-cyan spotlight and deep obsidian shadows, Dutch angles, razor-sharp ink linework, intense eye reflections, centered composition, zero text, zero watermark. Kabir flipping pages of his battered leather-bound memorandum ledger with bloodstained edges."
+    },
+    {
+      "id": "p18",
+      "shot_type": "close_up",
+      "focus_char": "B",
+      "prompt": "Hand-drawn cel-shaded dark psychological thriller anime key visual, eerie emerald-cyan spotlight and deep obsidian shadows, Dutch angles, razor-sharp ink linework, intense eye reflections, centered composition, zero text, zero watermark. Mehra offering a calculated, smug smile, silver-white asymmetric bob framing her face."
+    },
+    {
+      "id": "p19",
+      "shot_type": "macro_insert",
+      "focus_char": "B",
+      "prompt": "Hand-drawn cel-shaded dark psychological thriller anime key visual, eerie emerald-cyan spotlight and deep obsidian shadows, Dutch angles, razor-sharp ink linework, intense eye reflections, centered composition, zero text, zero watermark. Gold dermal anchor piercing shining brightly against Mehra's collarbone."
+    },
+    {
+      "id": "p20",
+      "shot_type": "ots_tension",
+      "focus_char": "A",
+      "prompt": "Hand-drawn cel-shaded dark psychological thriller anime key visual, eerie emerald-cyan spotlight and deep obsidian shadows, Dutch angles, razor-sharp ink linework, intense eye reflections, centered composition, zero text, zero watermark. Kabir clenching his fist over the ledger, anger flashing in his eyes."
+    },
+    {
+      "id": "p21",
+      "shot_type": "low_angle_looming",
+      "focus_char": "B",
+      "prompt": "Hand-drawn cel-shaded dark psychological thriller anime key visual, eerie emerald-cyan spotlight and deep obsidian shadows, Dutch angles, razor-sharp ink linework, intense eye reflections, centered composition, zero text, zero watermark. Mehra looking down at Kabir with an unreadable, dominant expression."
+    },
+    {
+      "id": "p22",
+      "shot_type": "dutch_tilt",
+      "focus_char": "A",
+      "prompt": "Hand-drawn cel-shaded dark psychological thriller anime key visual, eerie emerald-cyan spotlight and deep obsidian shadows, Dutch angles, razor-sharp ink linework, intense eye reflections, centered composition, zero text, zero watermark. Kabir glancing rapidly at the ticking digital wall clock."
+    },
+    {
+      "id": "p23",
+      "shot_type": "macro_insert",
+      "focus_char": "A",
+      "prompt": "Hand-drawn cel-shaded dark psychological thriller anime key visual, eerie emerald-cyan spotlight and deep obsidian shadows, Dutch angles, razor-sharp ink linework, intense eye reflections, centered composition, zero text, zero watermark. Wall clock numbers spinning rapidly backward in reverse."
+    },
+    {
+      "id": "p24",
+      "shot_type": "wide_silhouette",
+      "focus_char": "BOTH",
+      "prompt": "Hand-drawn cel-shaded dark psychological thriller anime key visual, eerie emerald-cyan spotlight and deep obsidian shadows, Dutch angles, razor-sharp ink linework, intense eye reflections, centered composition, zero text, zero watermark. Both figures framed against towering skyscraper windows as night falls instantly."
+    },
+    {
+      "id": "p25",
+      "shot_type": "ecu_eyes",
+      "focus_char": "A",
+      "prompt": "Hand-drawn cel-shaded dark psychological thriller anime key visual, eerie emerald-cyan spotlight and deep obsidian shadows, Dutch angles, razor-sharp ink linework, intense eye reflections, centered composition, zero text, zero watermark. Kabir's eyes widening in pure shock as time rewinds around him."
+    },
+    {
+      "id": "p26",
+      "shot_type": "dutch_tilt",
+      "focus_char": "B",
+      "prompt": "Hand-drawn cel-shaded dark psychological thriller anime key visual, eerie emerald-cyan spotlight and deep obsidian shadows, Dutch angles, razor-sharp ink linework, intense eye reflections, centered composition, zero text, zero watermark. Mehra turning away with a chilling grin into the shadows."
+    },
+    {
+      "id": "p27",
+      "shot_type": "close_up",
+      "focus_char": "A",
+      "prompt": "Hand-drawn cel-shaded dark psychological thriller anime key visual, eerie emerald-cyan spotlight and deep obsidian shadows, Dutch angles, razor-sharp ink linework, intense eye reflections, centered composition, zero text, zero watermark. Kabir gripping his head as memories of his own murder flood back."
+    },
+    {
+      "id": "p28",
+      "shot_type": "wide_action",
+      "focus_char": "A",
+      "prompt": "Hand-drawn cel-shaded dark psychological thriller anime key visual, eerie emerald-cyan spotlight and deep obsidian shadows, Dutch angles, razor-sharp ink linework, intense eye reflections, centered composition, zero text, zero watermark. Kabir lunging forward toward the elevator doors before they close."
+    },
+    {
+      "id": "p29",
+      "shot_type": "ots_tension",
+      "focus_char": "BOTH",
+      "prompt": "Hand-drawn cel-shaded dark psychological thriller anime key visual, eerie emerald-cyan spotlight and deep obsidian shadows, Dutch angles, razor-sharp ink linework, intense eye reflections, centered composition, zero text, zero watermark. Kabir reaching out as Mehra's smug face disappears behind closing elevator doors."
+    },
+    {
+      "id": "p30",
+      "shot_type": "ecu_eyes",
+      "focus_char": "A",
+      "prompt": "Hand-drawn cel-shaded dark psychological thriller anime key visual, eerie emerald-cyan spotlight and deep obsidian shadows, Dutch angles, razor-sharp ink linework, intense eye reflections, centered composition, zero text, zero watermark. Final extreme close-up of Kabir's fierce slate-gray eyes reflecting the countdown timer."
+    }
+  ],
+  "cuts": [
+    {
+      "panel": "p1",
+      "mode": "zoom_in",
+      "fx": "twist_shock",
+      "speaker": "KABIR",
+      "subtitle": "Ye khoon... mera hi hai!"
+    },
+    {
+      "panel": "p2",
+      "mode": "zoom_out",
+      "fx": "normal",
+      "speaker": "KABIR",
+      "subtitle": "Main toh mar chuka tha..."
+    },
+    {
+      "panel": "p3",
+      "mode": "pan_lr",
+      "fx": "shake",
+      "speaker": "KABIR",
+      "subtitle": "Yeh kaunsi subah hai?"
+    },
+    {
+      "panel": "p4",
+      "mode": "zoom_in",
+      "fx": "normal",
+      "speaker": "KABIR",
+      "subtitle": "Wahi ledger... wahi daag."
+    },
+    {
+      "panel": "p5",
+      "mode": "pan_rl",
+      "fx": "normal",
+      "speaker": "KABIR",
+      "subtitle": "Mujhe office pohochna hoga."
+    },
+    {
+      "panel": "p6",
+      "mode": "zoom_in",
+      "fx": "chroma",
+      "speaker": "KABIR",
+      "subtitle": "Waqt khatam ho raha hai."
+    },
+    {
+      "panel": "p7",
+      "mode": "zoom_in",
+      "fx": "normal",
+      "speaker": "MEHRA",
+      "subtitle": "Tum late ho, Kabir."
+    },
+    {
+      "panel": "p8",
+      "mode": "pan_lr",
+      "fx": "normal",
+      "speaker": "MEHRA",
+      "subtitle": "Sign karo aur khatam karo."
+    },
+    {
+      "panel": "p9",
+      "mode": "zoom_out",
+      "fx": "normal",
+      "speaker": "MEHRA",
+      "subtitle": "Game pehle hi jeet chuki hoon."
+    },
+    {
+      "panel": "p10",
+      "mode": "zoom_in",
+      "fx": "normal",
+      "speaker": "MEHRA",
+      "subtitle": "Boardroom ab mera hai."
+    },
+    {
+      "panel": "p11",
+      "mode": "shake",
+      "fx": "twist_shock",
+      "speaker": "KABIR",
+      "subtitle": "Tumne mujhe maara tha!"
+    },
+    {
+      "panel": "p12",
+      "mode": "zoom_in",
+      "fx": "normal",
+      "speaker": "KABIR",
+      "subtitle": "Main sab jaanta hoon."
+    },
+    {
+      "panel": "p13",
+      "mode": "pan_lr",
+      "fx": "normal",
+      "speaker": "KABIR",
+      "subtitle": "Ye raaz koi nahi jaanta."
+    },
+    {
+      "panel": "p14",
+      "mode": "zoom_out",
+      "fx": "normal",
+      "speaker": "MEHRA",
+      "subtitle": "Such me? Prove karo."
+    },
+    {
+      "panel": "p15",
+      "mode": "ecu_eyes",
+      "fx": "shake",
+      "speaker": "KABIR",
+      "subtitle": "Tumhare gale ka nishan..."
+    },
+    {
+      "panel": "p16",
+      "mode": "pan_rl",
+      "fx": "normal",
+      "speaker": "MEHRA",
+      "subtitle": "Aage dekho, Kabir."
+    },
+    {
+      "panel": "p17",
+      "mode": "zoom_in",
+      "fx": "normal",
+      "speaker": "KABIR",
+      "subtitle": "Midnight reset..."
+    },
+    {
+      "panel": "p18",
+      "mode": "zoom_in",
+      "fx": "normal",
+      "speaker": "MEHRA",
+      "subtitle": "Tum kuch nahi badal sakte."
+    },
+    {
+      "panel": "p19",
+      "mode": "pan_lr",
+      "fx": "normal",
+      "speaker": "MEHRA",
+      "subtitle": "Ye kismat ka khel hai."
+    },
+    {
+      "panel": "p20",
+      "mode": "shake",
+      "fx": "rage",
+      "speaker": "KABIR",
+      "subtitle": "Main kismat tod dunga."
+    },
+    {
+      "panel": "p21",
+      "mode": "zoom_out",
+      "fx": "normal",
+      "speaker": "MEHRA",
+      "subtitle": "Koshish karke dekh lo."
+    },
+    {
+      "panel": "p22",
+      "mode": "pan_rl",
+      "fx": "normal",
+      "speaker": "KABIR",
+      "subtitle": "Waqt ulta chal raha hai!"
+    },
+    {
+      "panel": "p23",
+      "mode": "zoom_in",
+      "fx": "chroma",
+      "speaker": "KABIR",
+      "subtitle": "Saat din baaki hain."
+    },
+    {
+      "panel": "p24",
+      "mode": "zoom_out",
+      "fx": "normal",
+      "speaker": "MEHRA",
+      "subtitle": "Aur countdown shuru..."
+    },
+    {
+      "panel": "p25",
+      "mode": "zoom_in",
+      "fx": "twist_shock",
+      "speaker": "KABIR",
+      "subtitle": "Yeh loop khatam hoga!"
+    },
+    {
+      "panel": "p26",
+      "mode": "pan_lr",
+      "fx": "normal",
+      "speaker": "MEHRA",
+      "subtitle": "Kal milte hain, Kabir."
+    },
+    {
+      "panel": "p27",
+      "mode": "zoom_in",
+      "fx": "shake",
+      "speaker": "KABIR",
+      "subtitle": "Nahi... ruk jao!"
+    },
+    {
+      "panel": "p28",
+      "mode": "pan_rl",
+      "fx": "normal",
+      "speaker": "KABIR",
+      "subtitle": "Elevator door band mat karo."
+    },
+    {
+      "panel": "p29",
+      "mode": "zoom_out",
+      "fx": "chroma",
+      "speaker": "MEHRA",
+      "subtitle": "Bye bye, Mr. Dead Man."
+    },
+    {
+      "panel": "p30",
+      "mode": "zoom_in",
+      "fx": "twist_shock",
+      "speaker": "KABIR",
+      "subtitle": "Seven days to live... aur is baar main haar nahi manunga."
+    }
+  ],
+  "critic_score": 7.5,
+  "critic_rewrites": 0,
+  "season_id": "brand_2_whatif_s_20261226_1416",
+  "season_title": "SEVEN DAYS TO BLEED",
+  "category": "mind_game",
+  "char_a": {
+    "slot": "A",
+    "name": "KABIR",
+    "role": "Protagonist",
+    "gender": "male",
+    "visual_dna": "Age 28, messy jet-black hair parted in the middle, piercing slate-gray eyes, a thin jagged scar cutting vertically across his left eyebrow, fitted charcoal-gray wool trench coat over a high-neck black turtleneck, carries a battered leather-bound memorandum ledger with bloodstained edges.",
+    "speech_style": "Cold clipped sentences mixed with cynical Hinglish, zero emotional filler.",
+    "fatal_flaw": "Pathological need for absolute control, making him blind to cooperative alliances.",
+    "secret_motive": "To uncover if his younger sister's mysterious suicide seven years ago was the first ever experimental time-loop.",
+    "seed": 671042
+  },
+  "char_b": {
+    "slot": "B",
+    "name": "MEHRA",
+    "role": "Deuteragonist / Rival",
+    "gender": "female",
+    "visual_dna": "Age 26, razor-sharp silver-white asymmetric bob cut, striking amber-gold eyes, a delicate gold dermal anchor piercing just below her right collarbone, tailored midnight-blue pinstripe executive suit with crimson silk lining, holds a custom titanium fountain pen filled with black permanent ink.",
+    "speech_style": "Calculated, mocking Hinglish phrasing with a dangerously calm cadence.",
+    "fatal_flaw": "An arrogant god-complex that assumes she can orchestrate human free will like code.",
+    "secret_motive": "She deliberately engineered the time-loop anomaly not for corporate power, but to find a partner capable of executing her own premeditated murder.",
+    "seed": 447520
+  },
+  "created_at": "2026-12-26T14:55:56.672016+00:00"
+}

@@ -5129,6 +5129,95 @@
         "likes": null,
         "comments": null
       }
+    },
+    {
+      "timestamp": "2026-12-26T14:57:57.162167+00:00",
+      "brand_id": "brand_2_whatif",
+      "blueprint_id": "anime_mind_game",
+      "song_mode": false,
+      "story_ad_mode": false,
+      "song_id": "",
+      "title": "He woke up after his own murder! #Shorts",
+      "hook": "SEVEN DAYS TO BLEED Episode 01",
+      "caption": "Died in the boardroom, woke up a week earlier. Every decision resets at midnight.\n#AnimeShorts #HinglishAnime #DarkThriller #MindGames #TimeLoop #OriginalAnime #Suspense #PsychologicalThriller",
+      "tags": [
+        "anime shorts",
+        "hindi anime",
+        "manhwa",
+        "mind game",
+        "SEVEN DAYS TO BLEED"
+      ],
+      "topic": "SEVEN DAYS TO BLEED — EP 01",
+      "summary": "Bullet to the Past",
+      "template": "mohalla_paradox",
+      "recovery_mode": false,
+      "duration": 22.3,
+      "beats_count": 30,
+      "quality_score": 9,
+      "visual_score": 9,
+      "visual_fixes": 0,
+      "aira_verdict": "25-30 Panel Serialized Anime EP 01/30 (mind_game)",
+      "image_providers": [
+        "/tmp/tmpwtminydf/p1.png",
+        "/tmp/tmpwtminydf/p10.png",
+        "/tmp/tmpwtminydf/p11.png",
+        "/tmp/tmpwtminydf/p12.png",
+        "/tmp/tmpwtminydf/p13.png",
+        "/tmp/tmpwtminydf/p14.png",
+        "/tmp/tmpwtminydf/p15.png",
+        "/tmp/tmpwtminydf/p16.png",
+        "/tmp/tmpwtminydf/p17.png",
+        "/tmp/tmpwtminydf/p18.png",
+        "/tmp/tmpwtminydf/p19.png",
+        "/tmp/tmpwtminydf/p2.png",
+        "/tmp/tmpwtminydf/p20.png",
+        "/tmp/tmpwtminydf/p21.png",
+        "/tmp/tmpwtminydf/p22.png",
+        "/tmp/tmpwtminydf/p23.png",
+        "/tmp/tmpwtminydf/p24.png",
+        "/tmp/tmpwtminydf/p25.png",
+        "/tmp/tmpwtminydf/p26.png",
+        "/tmp/tmpwtminydf/p27.png",
+        "/tmp/tmpwtminydf/p28.png",
+        "/tmp/tmpwtminydf/p29.png",
+        "/tmp/tmpwtminydf/p3.png",
+        "/tmp/tmpwtminydf/p30.png",
+        "/tmp/tmpwtminydf/p4.png",
+        "/tmp/tmpwtminydf/p5.png",
+        "/tmp/tmpwtminydf/p6.png",
+        "/tmp/tmpwtminydf/p7.png",
+        "/tmp/tmpwtminydf/p8.png",
+        "/tmp/tmpwtminydf/p9.png"
+      ],
+      "tts_engine": "gemini_edge_anime_2spk",
+      "publish": {
+        "vault": {
+          "status": "ok",
+          "asset_id": 947017131,
+          "blob_sha": "aed6a76d69613f3a2fd25f4276f48c8a061c0d2c",
+          "filename": "brand_2_whatif_20261226_1451_He_woke_up_after_his_own_murder_Shor.mp4",
+          "asset_api_url": "https://api.github.com/repos/arpitiv/reel-studio-agent/releases/assets/947017131",
+          "download_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/reels-vault/brand_2_whatif_20261226_1451_He_woke_up_after_his_own_murder_Shor.mp4",
+          "size_bytes": 6952838
+        },
+        "drive": {
+          "status": "skipped",
+          "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy."
+        },
+        "instagram": {
+          "status": "skipped",
+          "reason": "Missing MAKE_IG_WEBHOOK_URL or BRAND_2_IG_USER_ID"
+        },
+        "youtube": {
+          "status": "ok",
+          "video_id": "LbqjwdrSw6c"
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
     }
   ]
 }
