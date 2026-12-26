@@ -107,7 +107,7 @@ def _ensure_channel_season(brand: dict, custom_topic: str = "") -> tuple[dict, s
 def produce_anime_episode_for_brand(brand: dict, work_dir: Path, out_mp4: Path, custom_topic: str = "") -> tuple[dict, dict]:
     """Render a 20-photo 60s 9:16 Anime episode + 16:9 movie cut and return (plan, render_meta)."""
     ch, season_id, ep_num = _ensure_channel_season(brand, custom_topic=custom_topic)
-    print(f"[ANIME ENGINE v25.0] Rendering {brand['id']} -> {season_id} EP {ep_num:02d} (25-30 unique cinema panels)")
+    print(f"[ANIME ENGINE v25.2] Rendering {brand['id']} -> {season_id} EP {ep_num:02d} (14-18 steady 2D manga panels)")
 
     sb = write_episode_storyboard(season_id, ep_num, str(DATA_DIR))
     cat_key = sb.get("category") or ch.get("category") or "action_romance"
@@ -118,20 +118,39 @@ def produce_anime_episode_for_brand(brand: dict, work_dir: Path, out_mp4: Path, 
     char_b_seed = int(sb.get("char_b", {}).get("seed", 848484))
     panel_paths = {}
     providers_used = set()
-    for idx, panel in enumerate(sb.get("panels", [])[:30], start=1):
+    import time as _time
+    real_panels = []
+    for idx, panel in enumerate(sb.get("panels", [])[:18], start=1):
         pid = panel.get("id") or f"p{idx}"
         focus = (panel.get("focus_char") or "A").upper()
         base_seed = char_b_seed if focus == "B" else char_a_seed
         p_out = str(work_dir / f"{pid}.png")
-        prov = generate_square_panel(
+        res_path, prov = generate_square_panel(
             prompt=panel.get("prompt", cat_cfg["art_style"]),
             out_path=p_out,
             seed=base_seed + idx,
             accent_rgb=cat_cfg["accent_rgb"],
+            return_provider=True,
         )
-        panel_paths[pid] = p_out
-        if prov:
+        if res_path and os.path.exists(res_path):
+            panel_paths[pid] = res_path
+            real_panels.append(res_path)
             providers_used.add(str(prov))
+            print(f"[Art] Panel {pid} OK via {prov} ({len(real_panels)} real)")
+        elif real_panels:
+            # Never draw black scanlines — reuse a real anime panel with fresh camera crop/zoom!
+            reuse_src = real_panels[(idx - 1) % len(real_panels)]
+            shutil.copy2(reuse_src, p_out)
+            panel_paths[pid] = p_out
+            print(f"[Art] Panel {pid} reused real frame {os.path.basename(reuse_src)}")
+        _time.sleep(0.55)
+
+    # STRICT QUALITY GATE: Abort loudly before uploading garbage if fewer than 6 real anime images generated!
+    if len(real_panels) < 6:
+        raise RuntimeError(
+            f"Strict Anime Art Gate: Only {len(real_panels)} real panels generated (need >=6). "
+            f"Check CF_ACCOUNTS neurons/token or HF/Pollinations availability — zero garbage uploaded!"
+        )
 
     # 2. Generate 2-Speaker Hinglish Anime Dub (Act 1 + Act 2)
     spk_a = sb.get("char_a", {}).get("name", "KAEL")

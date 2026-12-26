@@ -10,12 +10,9 @@
       "daily_time_ist": "04:30",
       "autopilot_enabled": true,
       "status": "active",
-      "active_season_id": "brand_2_whatif_s_20261226_1416",
+      "active_season_id": "",
       "archived_seasons": [],
-      "custom_brief": "",
-      "active_series_id": "brand_2_whatif_s_20261226_1416",
-      "active_series_title": "SEVEN DAYS TO BLEED",
-      "bible_approved": true
+      "custom_brief": ""
     },
     {
       "id": "brand_3_thriller",

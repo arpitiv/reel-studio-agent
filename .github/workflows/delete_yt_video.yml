@@ -1,0 +1,41 @@
+name: Delete YouTube Video
+
+on:
+  workflow_dispatch:
+    inputs:
+      brand_id:
+        description: "Brand ID (e.g. brand_2_whatif)"
+        required: true
+        type: string
+      video_id:
+        description: "YouTube Video ID or Shorts URL"
+        required: true
+        type: string
+
+jobs:
+  delete-yt:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -q requests
+      - name: Delete Video via YouTube Data API v3
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          BRAND_1_YT_REFRESH_TOKEN: ${{ secrets.BRAND_1_YT_REFRESH_TOKEN }}
+          BRAND_2_YT_REFRESH_TOKEN: ${{ secrets.BRAND_2_YT_REFRESH_TOKEN }}
+          BRAND_3_YT_REFRESH_TOKEN: ${{ secrets.BRAND_3_YT_REFRESH_TOKEN }}
+          BRAND_4_YT_REFRESH_TOKEN: ${{ secrets.BRAND_4_YT_REFRESH_TOKEN }}
+          BRAND_5_YT_REFRESH_TOKEN: ${{ secrets.BRAND_5_YT_REFRESH_TOKEN }}
+          BRAND_6_YT_REFRESH_TOKEN: ${{ secrets.BRAND_6_YT_REFRESH_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          python3 -u scripts/delete_yt_video.py \
+            --brand-id "${{ github.event.inputs.brand_id }}" \
+            --video-id "${{ github.event.inputs.video_id }}"

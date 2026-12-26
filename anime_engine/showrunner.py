@@ -645,7 +645,7 @@ def write_episode_storyboard(season_id: str, ep_num: int, data_dir: str) -> dict
 
     sys_prompt = (
         "You are an award-winning Hinglish Anime Screenwriter & Storyboard Director. "
-        "Write an electrifying 60-second 2-speaker Hinglish episode (Act 1 ~28s, Act 2 ~28s) that hits like "
+        "Write an electrifying 50-60 second 2-speaker Hinglish episode with 10-14 FULL spoken dialogue lines (5-7 lines in act1_dialogue, 5-7 lines in act2_dialogue — NEVER only 4 short lines!). ZERO stage directions, ZERO SFX text, and NEVER use speaker=NONE. Hits like "
         "a real vertical anime drama. Use crisp, natural spoken Hindi-English (Roman script, ZERO Devanagari). "
         "Every single panel prompt MUST copy the character's frozen visual_dna verbatim for face/outfit consistency. "
         "Mix shot types: extreme eye close-ups, macro object inserts, over-the-shoulder tension, wide cinematic shots, "
@@ -701,8 +701,8 @@ IMPORTANT (10/10 CINEMA + 90% COLD-VIEWER MAGNET RULES):
 - 3-8s INVISIBLE CONTEXT WEAVE: Slip the emotional stakes into 1 sharp dialogue line so a cold viewer immediately understands the tension AND gets curious to binge Ep 1!
 - DOUBLE OPEN LOOP ENDING: Final 4s must deliver a forward cliffhanger (subscribe for next ep) + subtle hint of an earlier secret (binge past episodes).
 - PRO CAMERA ANGLES (never repeat same angle twice in a row): add "angle" on each panel ("ecu_eyes", "dutch_tilt", "low_angle_looming", "ots_tension", "wide_silhouette") and "mood" on each panel & cut ("danger", "mind_game", "flashback", "rage", "emotional", "normal").
-- "panels" MUST contain 25 to 30 distinct, non-repeating high-drama visual panels (p1 through p25..p30 — use 25-27 for suspense/mind-game tension, and 28-30 for intense fight/action/chase bursts) so a brand-new crisp anime frame appears every ~1.9-2.2 seconds!
-- "cuts" MUST match the EXACT number of panels (25 to 30 cuts, one per panel p1..pN in order), with the final cut using fx="twist_shock" and mood="danger" or "rage".
+- "panels" MUST contain 14 to 18 distinct, non-repeating high-drama visual panels (p1 through p25..p30 — use 25-27 for suspense/mind-game tension, and 28-30 for intense fight/action/chase bursts) so a brand-new crisp anime frame appears every ~1.9-2.2 seconds!
+- "cuts" MUST match the EXACT number of panels (14 to 18 cuts, one per panel p1..pN in order), with the final cut using fx="twist_shock" and mood="danger" or "rage".
 """
     sb = None
     best_sb = None
@@ -730,7 +730,7 @@ IMPORTANT (10/10 CINEMA + 90% COLD-VIEWER MAGNET RULES):
         if score >= 8.0 and len(cand.get("panels", [])) >= 25:
             sb = cand
             break
-        critique_note = issues or "Sharpen 3s cold-viewer hook, remove any recap/cliche, and ensure 25-30 distinct high-drama panels."
+        critique_note = issues or "Sharpen 3s cold-viewer hook, remove any recap/cliche, and ensure 14-18 distinct high-drama panels."
         time.sleep(2)
     sb = sb or best_sb
     sb["season_id"] = season_id

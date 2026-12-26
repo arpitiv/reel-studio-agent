@@ -73,16 +73,16 @@ def cinema_grade_mood(img: Image.Image, mood: str = "normal") -> Image.Image:
 
 def dual_crop_9x16(img: Image.Image, t_norm: float, mode: str = "zoom_in") -> Image.Image:
     W, H = img.size
-    scale = max(0.64, min(1.0, 1.0 - 0.10 * t_norm))
+    scale = max(0.90, min(1.0, 1.0 - 0.055 * t_norm))
     ch = int(H * scale)
     cw = int(ch * 9 / 16)
     max_x, max_y = W - cw, H - ch
     if mode == "pan_lr":
-        x0, y0 = int(max_x * (0.20 + 0.60 * t_norm)), int(max_y * 0.35)
+        x0, y0 = int(max_x * (0.35 + 0.30 * t_norm)), int(max_y * 0.35)
     elif mode == "pan_rl":
-        x0, y0 = int(max_x * (0.80 - 0.60 * t_norm)), int(max_y * 0.35)
+        x0, y0 = int(max_x * (0.65 - 0.30 * t_norm)), int(max_y * 0.35)
     elif mode == "zoom_out":
-        sc2 = 0.80 + 0.18 * t_norm
+        sc2 = 0.92 + 0.06 * t_norm
         ch = int(H * sc2)
         cw = int(ch * 9 / 16)
         x0, y0 = int((W - cw) * 0.50), int((H - ch) * 0.38)
@@ -228,7 +228,7 @@ def draw_overlay(img: Image.Image, sub: str, spk: str, ep_badge: str, accent_rgb
             lines.append(cur)
 
         base_y = int(H * (0.76 if W == 1080 else 0.78))
-        if spk:
+        if spk and spk.strip().upper() not in ("NONE", "SFX", "BG", "SYSTEM", "NARRATOR", "ACTION"):
             col = tuple(spk_colors["A"] if spk.upper() == speaker_a.upper() else spk_colors["B"])
             sb = draw.textbbox((0, 0), spk.upper(), font=f_spk)
             sw = sb[2] - sb[0]
@@ -360,6 +360,26 @@ def render_episode_dual(storyboard: dict, panel_paths: dict, act1_wav: str, act2
     n_end = int(3.2 * fps)
     fpc = n_vo / float(len(cuts))
 
+    # Build spoken-dialogue subtitle schedule synced to ACTUAL voiceover lines (zero SFX/NONE garbage!)
+    all_dlg = []
+    for _d in (storyboard.get("act1_dialogue") or []) + (storyboard.get("act2_dialogue") or []):
+        _ln = str(_d.get("line", "")).strip()
+        _sp = str(_d.get("speaker", "")).strip()
+        if _ln and _sp.upper() not in ("NONE", "SFX", "BG", "SYSTEM", "ACTION"):
+            # Split long lines into crisp 6-word chunks so subtitles read like real anime!
+            _words = _ln.split()
+            for _j in range(0, len(_words), 6):
+                _chunk = " ".join(_words[_j:_j+6])
+                if _chunk:
+                    all_dlg.append((_sp, _chunk, max(3, len(_chunk))))
+    _total_chars = sum(x[2] for x in all_dlg) or 1
+    _dlg_windows = []
+    _cur_f = 0.0
+    for _sp, _ch, _w in all_dlg:
+        _span = (n_vo * _w) / float(_total_chars)
+        _dlg_windows.append((_cur_f, _cur_f + _span, _sp, _ch))
+        _cur_f += _span
+
     for is_16x9, out_mp4 in [(False, out_9x16), (True, out_16x9)]:
         W, H = (1920, 1080) if is_16x9 else (1080, 1920)
         n_tot = n_vo if is_16x9 else (n_vo + n_end)  # Clean cut for 16:9 Movie, Cliffhanger card for 9:16 Short!
@@ -386,8 +406,18 @@ def render_episode_dual(storyboard: dict, panel_paths: dict, act1_wav: str, act2
                     pk = first_key
                 mode = c.get("mode", "zoom_in")
                 fx = c.get("fx", "normal")
-                spk = c.get("speaker", "")
-                sub = c.get("subtitle", "")
+                spk, sub = "", ""
+                if _dlg_windows:
+                    for _f0, _f1, _dsp, _dch in _dlg_windows:
+                        if _f0 <= fi < _f1:
+                            spk, sub = _dsp, _dch
+                            break
+                    if not sub:
+                        spk, sub = _dlg_windows[-1][2], _dlg_windows[-1][3]
+                else:
+                    _raw_sp = str(c.get("speaker", "")).strip()
+                    spk = "" if _raw_sp.upper() in ("NONE", "SFX", "BG", "SYSTEM", "ACTION") else _raw_sp
+                    sub = str(c.get("subtitle", "")).strip()
 
                 if fx == "split" and ":" in mode:
                     _, oth = mode.split(":", 1)
@@ -404,7 +434,7 @@ def render_episode_dual(storyboard: dict, panel_paths: dict, act1_wav: str, act2
                 bw = fx == "twist_shock" and lf in (1, 2)
                 shake = (0, 0)
                 if "shake" in fx or fx == "twist_shock":
-                    amp = 12 if lf < 10 else 4
+                    amp = 7 if (fx == "twist_shock" and lf < 8) else 0
                     shake = (int(math.sin(fi * 3.0) * amp), int(math.cos(fi * 2.8) * amp))
                 arr = apply_fx(arr, fi, fx_mode, accent, shake=shake, chroma=chroma, bw_flash=bw)
                 im = draw_overlay(Image.fromarray(arr), sub, spk, badge, accent, spk_colors, speaker_a)

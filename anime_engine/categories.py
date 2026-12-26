@@ -6,7 +6,7 @@ CATEGORIES = {
         "emoji": "⚡",
         "tagline": "Weak-to-God Leveling · Brutal Comeback",
         "art_style": (
-            "Hand-drawn cel-shaded dark manhwa anime key visual, sharp ink linework, "
+            "2D ink-lined flat cel-shaded dark manhwa anime key visual, sharp ink linework, "
             "electric cobalt-blue and obsidian shadows, dramatic rim lighting, high-contrast glow, "
             "centered composition, zero text, zero watermark"
         ),
@@ -26,7 +26,7 @@ CATEGORIES = {
         "emoji": "❤️‍🔥",
         "tagline": "Dark Protector · Rain & Loyalty",
         "art_style": (
-            "Hand-drawn cel-shaded dark anime key visual, rain-drenched gothic neon city at midnight, "
+            "2D ink-lined flat cel-shaded dark anime key visual, rain-drenched gothic neon city at midnight, "
             "dramatic chiaroscuro crimson and cold teal rim lighting, sharp ink linework, "
             "centered composition, zero text, zero watermark"
         ),
@@ -46,7 +46,7 @@ CATEGORIES = {
         "emoji": "⏳",
         "tagline": "10-Year Time Rewind · Savage Payback",
         "art_style": (
-            "Hand-drawn cel-shaded manhwa anime key visual, molten gold and midnight indigo lighting, "
+            "2D ink-lined flat cel-shaded manhwa anime key visual, molten gold and midnight indigo lighting, "
             "fractured golden hourglass motifs, sharp ink linework, cinematic chiaroscuro, "
             "centered composition, zero text, zero watermark"
         ),
@@ -66,7 +66,7 @@ CATEGORIES = {
         "emoji": "🧠",
         "tagline": "Deadly Rules · High-IQ Checkmate",
         "art_style": (
-            "Hand-drawn cel-shaded dark psychological thriller anime key visual, eerie emerald-cyan spotlight "
+            "2D ink-lined flat cel-shaded dark psychological thriller anime key visual, eerie emerald-cyan spotlight "
             "and deep obsidian shadows, Dutch angles, razor-sharp ink linework, intense eye reflections, "
             "centered composition, zero text, zero watermark"
         ),
@@ -86,7 +86,7 @@ CATEGORIES = {
         "emoji": "🔥",
         "tagline": "Ancient Astras × Neon Future",
         "art_style": (
-            "Hand-drawn cel-shaded cyberpunk mythology anime key visual, rain-slicked futuristic Indian megacity, "
+            "2D ink-lined flat cel-shaded cyberpunk mythology anime key visual, rain-slicked futuristic Indian megacity, "
             "blazing saffron-gold sacred energy against neon violet and obsidian skyscrapers, sharp ink linework, "
             "centered composition, zero text, zero watermark"
         ),
@@ -106,7 +106,7 @@ CATEGORIES = {
         "emoji": "💔",
         "tagline": "Bittersweet Love · Heart-Melting Twists",
         "art_style": (
-            "Painterly twilight cel-shaded anime key visual, glowing golden station lanterns, "
+            "2D hand-drawn ink-lined anime manhwa key visual, flat twilight cel-shading, glowing golden station lanterns, "
             "sunset rose-gold and starry lavender sky, drifting sakura petals, luminous emotional eyes, "
             "crisp anime linework, centered composition, zero text, zero watermark"
         ),

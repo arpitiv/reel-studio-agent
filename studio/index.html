@@ -304,7 +304,7 @@ a { color: var(--accent); text-decoration: none; }
     </div>
     <div>
       <div class="brand-title" id="headerTitle">AIRA Studio</div>
-      <div class="brand-sub" id="headerSub">v25.0.3 · Full Vault Control</div>
+      <div class="brand-sub" id="headerSub">v25.2 · Final Manga Studio</div>
     </div>
   </div>
   <div class="top-actions">
@@ -707,7 +707,7 @@ function renderChannels() {
     const isBfDeep = ch.engine === 'butterfly_deepdives';
     const isPaused = ch.anime?.status === 'paused';
     let badgeCls = isPaused ? 'badge-paused' : (isAnime ? 'badge-anime' : 'badge-normal');
-    let badgeTxt = isPaused ? 'Paused' : (isAnime ? 'Anime 25-30 Pic' : 'Normal');
+    let badgeTxt = isPaused ? 'Paused' : (isAnime ? '2D Manga 14-18' : 'Normal');
     let progCls = isAnime ? '' : 'norm';
     let pct = isAnime ? Math.min(100, Math.round((ch.epCount / 30) * 100)) : 100;
     let footL = isAnime ? `${ch.epCount}/30 eps` : `${ch.reels.length} reels`;
@@ -884,7 +884,7 @@ function renderChannelDetail() {
   $('cdTitle').textContent = ch.name;
   $('cdSub').textContent = `CH-0${ch.slot} · ${ch.legacy} · ${ch.platforms.join(' + ')}`;
   $('cdBadge').className = 'badge ' + (isAnime ? 'badge-anime' : 'badge-normal');
-  $('cdBadge').textContent = isAnime ? 'Anime 25-30 Pic' : 'Normal';
+  $('cdBadge').textContent = isAnime ? '2D Manga 14-18' : 'Normal';
 
   setChannelSubTab(state.channelSubTab);
 
@@ -898,7 +898,7 @@ function renderChannelDetail() {
           <span class="sec-meta">${esc(ch.slot_ist)}</span>
         </div>
         <div class="card-h">${esc(ch.seasonTitle || ch.name)}</div>
-        <div class="card-p">${ch.seasonId ? `Serialized 25-30 Panel Anime Engine · ${ch.epCount} of 30 episodes rendered.` : 'No season planned yet — daily autopilot will auto-plan Season 1 on first run, or start Deep 5-Pass Analysis now.'}</div>
+        <div class="card-p">${ch.seasonId ? `Steady 2D Manga/Manhwa Engine (14-18 panels) · ${ch.epCount} of 30 episodes rendered.` : 'No season planned yet — daily autopilot will auto-plan Season 1 on first run, or start Deep 5-Pass Analysis now.'}</div>
         <div class="prog" style="margin-bottom:10px;"><i style="width:${pct}%"></i></div>
         <button class="btn btn-primary" onclick="triggerDailyBrand('${ch.id}')">Generate & Publish Next Episode Now</button>
         ${ch.seasonId ? `<button class="btn btn-soft btn-sm" style="width:100%;margin-top:8px;" onclick="openSheet('viewBible', '${ch.id}')">View 30-Ep Season Bible</button>` : ''}
@@ -932,22 +932,35 @@ function renderChannelDetail() {
   }
 }
 
+function extractYtId(u) {
+  const m = String(u || '').match(/(?:shorts\/|youtu\.be\/|v=)([A-Za-z0-9_-]{11})/);
+  return m ? m[1] : '';
+}
+
 function renderChannelEpisodes() {
   const ch = getMergedBrands().find((x) => x.id === state.activeChannelId);
   if (!ch) return;
   const box = $('cdEpisodesList');
   const items = [];
+  items.push(`
+    <div style="display:flex;justify-content:flex-end;margin-bottom:8px;">
+      <button class="btn btn-danger btn-sm" onclick="openSheet('deleteYt', '${ch.id}|')">🗑 Delete Any YT Video</button>
+    </div>
+  `);
   if (ch.episodes.length) {
     [...ch.episodes].reverse().forEach((ep) => {
+      const mp4 = ep.short_9x16_url || '';
+      const safeTitle = String(ep.title || ep.youtube_title || ('Episode ' + ep.ep)).replace(/'/g, '');
       items.push(`
-        <div class="list-item">
+        <div class="list-item" style="flex-direction:column;align-items:stretch;gap:8px;">
           <div class="li-main">
             <div class="li-title">EP ${String(ep.ep).padStart(2, '0')} · ${esc(ep.title || ep.youtube_title || 'Episode')}</div>
-            <div class="li-sub">${ep.short_duration_s || 60}s · ${ep.panels_count || 20} photos</div>
+            <div class="li-sub">${ep.short_duration_s || 55}s · ${ep.panels_count || 16} manga panels</div>
           </div>
-          <div style="display:flex;gap:6px;">
-            ${ep.short_9x16_url ? `<a class="btn btn-soft btn-sm" href="${esc(ep.short_9x16_url)}" target="_blank">9:16</a>` : ''}
-            ${ch.seasonId ? `<button class="btn btn-soft btn-sm" onclick="openSheet('recheckEp', '${ch.seasonId}|${ep.ep}')">Fix</button>` : ''}
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            ${mp4 ? `<button class="btn btn-primary btn-sm" onclick="openVideoModal('${esc(mp4)}', 'EP ${String(ep.ep).padStart(2, '0')} · ${esc(safeTitle)}')">▶ Watch</button>` : ''}
+            ${mp4 ? `<a class="btn btn-soft btn-sm" href="${esc(mp4)}" download target="_blank">⬇ Download</a>` : ''}
+            ${ch.seasonId ? `<button class="btn btn-soft btn-sm" onclick="openSheet('recheckEp', '${ch.seasonId}|${ep.ep}')">↻ Re-render</button>` : ''}
           </div>
         </div>
       `);
@@ -956,22 +969,30 @@ function renderChannelEpisodes() {
   if (ch.reels.length) {
     [...ch.reels].reverse().slice(0, 15).forEach((r) => {
       const ytUrl = r.publish?.youtube?.url || '';
+      const ytId = r.publish?.youtube?.video_id || extractYtId(ytUrl);
       const vUrl = r.publish?.vault?.url || '';
+      const safeTitle = String(r.title || 'Reel').replace(/'/g, '');
       items.push(`
-        <div class="list-item">
+        <div class="list-item" style="flex-direction:column;align-items:stretch;gap:8px;">
           <div class="li-main">
             <div class="li-title">${esc(r.title || 'Untitled Reel')}</div>
             <div class="li-sub">${esc((r.timestamp || '').slice(0, 10))} · ${r.duration || 50}s · ${r.beats_count || 0} cuts</div>
           </div>
-          <div style="display:flex;gap:6px;">
-            ${ytUrl ? `<a class="btn btn-green btn-sm" href="${esc(ytUrl)}" target="_blank">YT</a>` : ''}
-            ${vUrl ? `<a class="btn btn-soft btn-sm" href="${esc(vUrl)}" target="_blank">MP4</a>` : ''}
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            ${vUrl ? `<button class="btn btn-primary btn-sm" onclick="openVideoModal('${esc(vUrl)}', '${esc(safeTitle)}')">▶ Watch</button>` : ''}
+            ${vUrl ? `<a class="btn btn-soft btn-sm" href="${esc(vUrl)}" download target="_blank">⬇ Download</a>` : ''}
+            ${ytUrl ? `<a class="btn btn-green btn-sm" href="${esc(ytUrl)}" target="_blank">YT ↗</a>` : ''}
+            ${ytId ? `<button class="btn btn-danger btn-sm" onclick="openSheet('deleteYt', '${ch.id}|${esc(ytId)}')">🗑 Del YT</button>` : ''}
           </div>
         </div>
       `);
     });
   }
-  box.innerHTML = items.length ? items.join('') : `<div class="card"><div class="card-p" style="margin:0;">No episodes or reels recorded yet for ${esc(ch.name)}. Tap "Generate & Publish Now" in Overview to start.</div></div>`;
+  box.innerHTML = (items.length > 1) ? items.join('') : items[0] + `<div class="card"><div class="card-p" style="margin:0;">No episodes or reels recorded yet for ${esc(ch.name)}. Tap "Generate & Publish Now" in Overview to start.</div></div>`;
+}
+
+function openVideoModal(url, title) {
+  openSheet('watchVideo', url + '|||' + title);
 }
 
 /* ---------------- STUDIO RUNS (CLEAN LAST 3 ONLY) ---------------- */
@@ -1063,6 +1084,13 @@ async function triggerWorkflow(repo, file, inputs, label = 'Workflow') {
   } catch (e) {
     showDispatchStatus(`Network error dispatching ${label}: ${e?.message || 'offline'}`, true);
   }
+}
+
+function confirmDeleteYt(brandId) {
+  const vid = ($('delYtInput')?.value || '').trim();
+  if (!vid) return toast('Enter YouTube URL or Video ID');
+  closeSheet();
+  triggerWorkflow(getRepo(), 'delete_yt_video.yml', { brand_id: brandId, video_id: vid }, 'Delete YT Video');
 }
 
 function triggerDailyBrand(brandId, customTopic = '') {
@@ -1392,6 +1420,26 @@ function openSheet(kind, param = '') {
         <div style="max-height:46vh;overflow-y:auto;padding-right:2px;">${epsHtml || '<div class="card-p">No episode outlines found.</div>'}</div>
       `;
     })();
+  } else if (kind === 'watchVideo') {
+    const [vUrl, vTitle] = String(param || '').split('|||');
+    body.innerHTML = `
+      <div class="sheet-handle"></div>
+      <div class="sheet-head"><div class="sheet-title">${esc(vTitle || 'Episode Preview')}</div><button class="btn btn-soft btn-sm" onclick="closeSheet()">Close</button></div>
+      <div style="background:#000;border-radius:14px;overflow:hidden;margin-bottom:10px;">
+        <video src="${esc(vUrl)}" controls playsinline autoplay style="width:100%;max-height:62vh;display:block;background:#000;"></video>
+      </div>
+      <a class="btn btn-primary" style="width:100%;text-align:center;display:block;text-decoration:none;" href="${esc(vUrl)}" download target="_blank">⬇ Download MP4</a>
+    `;
+  } else if (kind === 'deleteYt') {
+    const [bId, preVid] = String(param || '').split('|');
+    const ch = getMergedBrands().find((x) => x.id === bId);
+    body.innerHTML = `
+      <div class="sheet-handle"></div>
+      <div class="sheet-head"><div class="sheet-title">🗑 Delete YouTube Video · ${esc(ch?.name || bId)}</div><button class="btn btn-soft btn-sm" onclick="closeSheet()">Close</button></div>
+      <div class="card-p" style="margin-bottom:10px;">Permanent YouTube delete via API (Instagram reels Meta API allow nahi karta, unhe IG app se delete karna hoga).</div>
+      <div class="field"><label>YouTube Video ID or Shorts URL</label><input id="delYtInput" value="${esc(preVid || '')}" placeholder="https://youtube.com/shorts/... or 11-char ID" /></div>
+      <button class="btn btn-danger" style="width:100%;" onclick="confirmDeleteYt('${esc(bId)}')">Confirm Permanent YT Delete</button>
+    `;
   } else if (kind === 'planSeason') {
     const ch = getMergedBrands().find((x) => x.id === param);
     body.innerHTML = `
