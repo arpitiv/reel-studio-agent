@@ -135,7 +135,7 @@ def _try_cloudflare_flux(prompt: str, seed: int, steps: int = 4, model_path: str
         acc, tok = _CF_ACCOUNTS[pos]
         url = f"https://api.cloudflare.com/client/v4/accounts/{acc}/ai/run/{model_path}"
         headers = {"Authorization": f"Bearer {tok}", "Content-Type": "application/json"}
-        body = {"prompt": prompt, "steps": steps, "seed": seed} if "flux" in model_path else {"prompt": prompt}
+        body = {"prompt": prompt, "steps": max(1, min(8, int(steps)))} if "flux" in model_path else {"prompt": prompt}
         try:
             r = requests.post(url, headers=headers, json=body, timeout=65)
             if r.status_code == 200:
@@ -232,7 +232,7 @@ def generate_square_panel(prompt: str, out_path: str, seed: int = 424242, accent
             ("cf_flux_s4", lambda s, p=cur_prompt: _try_cloudflare_flux(p, s, steps=4, model_path="@cf/black-forest-labs/flux-1-schnell")),
             ("gemini_img", lambda s, p=cur_prompt: _try_gemini_native_image(p)),
             ("hf_flux", lambda s, p=cur_prompt: _try_hf_flux(p, s)),
-            ("cf_sdxl_lt", lambda s, p=cur_prompt: _try_cloudflare_flux(p, s, steps=4, model_path="@cf/bytedance/stable-diffusion-xl-lightning")),
+            ("cf_sdxl_lt", lambda s, p=cur_prompt: _try_cloudflare_flux(p, s, steps=4, model_path="@cf/stabilityai/stable-diffusion-xl-base-1.0")),
             ("pollinations_flux", lambda s, p=cur_prompt: _try_pollinations_flux(p, s, model="flux")),
             ("pollinations_turbo", lambda s, p=cur_prompt: _try_pollinations_flux(p, s, model="turbo")),
         ]
