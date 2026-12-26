@@ -10,21 +10,43 @@ from PIL import Image
 from anime_engine.key_pool import HF_POOL, PAID_IMG_POOL, _parse_pool
 
 
+def _extract_cf_hex_id(s: str) -> str:
+    import re
+    m = re.search(r"\b([0-9a-fA-F]{32})\b", (s or "").strip())
+    return m.group(1).lower() if m else ""
+
+
 def _load_cf_accounts() -> list[tuple[str, str]]:
     pairs: list[tuple[str, str]] = []
+    def _add(a: str, t: str):
+        a = a.strip().strip('"').strip("'")
+        t = t.strip().strip('"').strip("'")
+        if not a or not t:
+            return
+        ha, ht = _extract_cf_hex_id(a), _extract_cf_hex_id(t)
+        # Auto-heal if user accidentally put token:account_id or pasted a dashboard URL!
+        if ha:
+            a = ha
+        elif ht:
+            a, t = ht, a
+        if (a, t) not in pairs:
+            pairs.append((a, t))
+
     raw_pool = os.environ.get("CF_ACCOUNTS", "").strip()
     if raw_pool:
         for line in raw_pool.replace(",", "\n").splitlines():
             line = line.strip()
             if ":" in line:
-                acc, tok = line.split(":", 1)
-                acc, tok = acc.strip(), tok.strip()
-                if acc and tok:
-                    pairs.append((acc, tok))
+                # Handle optional https://... before splitting if needed
+                parts = line.split(":")
+                if len(parts) == 2:
+                    _add(parts[0], parts[1])
+                elif len(parts) > 2:
+                    _add(":".join(parts[:-1]), parts[-1])
     single_acc = os.environ.get("CF_ACCOUNT_ID", "").strip()
     single_tok = os.environ.get("CF_API_TOKEN", "").strip()
-    if single_acc and single_tok and (single_acc, single_tok) not in pairs:
-        pairs.append((single_acc, single_tok))
+    if single_acc and single_tok:
+        _add(single_acc, single_tok)
     return pairs
 
 
@@ -83,7 +105,7 @@ def _try_gemini_native_image(prompt: str) -> bytes | None:
         "generationConfig": {"responseModalities": ["IMAGE"]},
     }
     for model in models:
-        for key in keys[:4]:
+        for key in keys:
             url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={key}"
             try:
                 r = requests.post(url, json=payload, timeout=65)
@@ -139,7 +161,7 @@ def _try_cloudflare_flux(prompt: str, seed: int, steps: int = 4, model_path: str
 def _try_hf_flux(prompt: str, seed: int) -> bytes | None:
     models = [
         "https://router.huggingface.co/hf-inference/models/black-forest-labs/FLUX.1-schnell",
-        "https://api-inference.huggingface.co/models/black-forest-labs/FLUX.1-schnell",
+        "https://router.huggingface.co/hf-inference/models/stabilityai/stable-diffusion-xl-base-1.0",
     ]
     for pos, token in HF_POOL.iter_keys():
         headers = {"Authorization": f"Bearer {token}", "Content-Type": "application/json"}
