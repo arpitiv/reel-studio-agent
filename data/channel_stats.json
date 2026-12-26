@@ -1,23 +1,23 @@
 {
-  "updated_at": "2026-12-25T16:42:21.674060+05:30",
-  "total_views": 4781,
+  "updated_at": "2026-12-26T22:32:58.974029+05:30",
+  "total_views": 3445,
   "total_subscribers": 12,
-  "total_videos": 30,
+  "total_videos": 19,
   "channels_synced": 2,
   "brands": {
     "brand_1_suspense": {
       "channel_id": "UCeTJ3BmJCYZZ346ENOsgIhQ",
       "channel_title": "Kahaani & Books",
-      "views": 3429,
+      "views": 3445,
       "subscribers": 7,
-      "video_count": 18
+      "video_count": 19
     },
     "brand_2_whatif": {
       "channel_id": "UC_Nw4fFe9BrVMzlU4adhMpA",
-      "channel_title": "Kya Hota Agar",
-      "views": 1352,
+      "channel_title": "Kuro Chaal",
+      "views": 0,
       "subscribers": 5,
-      "video_count": 12
+      "video_count": 0
     }
   }
 }
