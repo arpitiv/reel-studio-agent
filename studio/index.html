@@ -304,7 +304,7 @@ a { color: var(--accent); text-decoration: none; }
     </div>
     <div>
       <div class="brand-title" id="headerTitle">AIRA Studio</div>
-      <div class="brand-sub" id="headerSub">v25.0.2.1 · Full Vault Control</div>
+      <div class="brand-sub" id="headerSub">v25.0.3 · Full Vault Control</div>
     </div>
   </div>
   <div class="top-actions">
@@ -898,9 +898,10 @@ function renderChannelDetail() {
           <span class="sec-meta">${esc(ch.slot_ist)}</span>
         </div>
         <div class="card-h">${esc(ch.seasonTitle || ch.name)}</div>
-        <div class="card-p">${ch.seasonId ? `Serialized 20-Photo Anime Engine · ${ch.epCount} of 30 episodes rendered.` : 'No season planned yet — daily autopilot will auto-plan Season 1 on first run, or start Deep 5-Pass Analysis now.'}</div>
+        <div class="card-p">${ch.seasonId ? `Serialized 25-30 Panel Anime Engine · ${ch.epCount} of 30 episodes rendered.` : 'No season planned yet — daily autopilot will auto-plan Season 1 on first run, or start Deep 5-Pass Analysis now.'}</div>
         <div class="prog" style="margin-bottom:10px;"><i style="width:${pct}%"></i></div>
         <button class="btn btn-primary" onclick="triggerDailyBrand('${ch.id}')">Generate & Publish Next Episode Now</button>
+        ${ch.seasonId ? `<button class="btn btn-soft btn-sm" style="width:100%;margin-top:8px;" onclick="openSheet('viewBible', '${ch.id}')">View 30-Ep Season Bible</button>` : ''}
         <div class="btn-row">
           <button class="btn btn-soft btn-sm" onclick="openSheet('planSeason', '${ch.id}')">Plan 30-Ep Season</button>
           <button class="btn btn-soft btn-sm" onclick="setChannelSubTab('chat')">Open AI Chat</button>
@@ -1322,6 +1323,75 @@ function openSheet(kind, param = '') {
       </div>
       <button class="btn btn-primary" onclick="launchCinemaRender()">Launch 30fps Render</button>
     `;
+  } else if (kind === 'viewBible') {
+    const ch = getMergedBrands().find((x) => x.id === param);
+    const sid = ch?.seasonId || '';
+    const ghUrl = `https://github.com/${getRepo()}/blob/${getBranch()}/data/seasons/${encodeURIComponent(sid)}/season_bible.json`;
+    body.innerHTML = `
+      <div class="sheet-handle"></div>
+      <div class="sheet-head"><div class="sheet-title">30-Ep Season Bible · ${esc(ch?.name || '')}</div><button class="btn btn-soft btn-sm" onclick="closeSheet()">Close</button></div>
+      <div id="vbContent" style="padding:10px 2px;font-size:13px;color:var(--muted);">Loading season bible from GitHub…</div>
+    `;
+    (async () => {
+      const box = $('vbContent');
+      if (!box) return;
+      if (!sid) {
+        box.innerHTML = '<div class="card-p">No active season planned yet.</div>';
+        return;
+      }
+      const b = await ghReadJson(`data/seasons/${sid}/season_bible.json`, null);
+      if (!b) {
+        box.innerHTML = `<div class="card-p">Bible JSON could not be loaded right now. <a href="${ghUrl}" target="_blank" rel="noopener" style="color:var(--acc);font-weight:600;">Open on GitHub ↗</a></div>`;
+        return;
+      }
+      const score = b.critic_audit?.readiness_score ?? b.critic_score ?? '';
+      const chars = Array.isArray(b.characters) ? b.characters : [];
+      const eps = Array.isArray(b.episodes) ? b.episodes : [];
+      const charsHtml = chars.length ? `
+        <div style="margin:12px 0 6px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);">Characters (${chars.length})</div>
+        <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:12px;">
+          ${chars.map((c) => `
+            <div style="padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg2);">
+              <div style="font-weight:700;font-size:13px;color:var(--ink);">${esc(c.name || c.id || 'Character')} ${c.role ? `<span style="font-weight:500;font-size:11px;color:var(--muted);">· ${esc(c.role)}</span>` : ''}</div>
+              <div style="font-size:12px;color:var(--muted);margin-top:3px;line-height:1.4;">${esc(c.visual_dna || c.description || c.arc || c.trait || '')}</div>
+            </div>
+          `).join('')}
+        </div>
+      ` : '';
+      const epsHtml = eps.map((e, i) => {
+        const num = e.ep ?? e.episode ?? (i + 1);
+        const title = e.title || `Episode ${num}`;
+        const bodyTxt = e.summary || e.plot || e.beat || e.hook || e.synopsis || '';
+        const cliff = e.cliffhanger || e.ending_twist || e.twist || '';
+        return `
+          <div style="padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg2);margin-bottom:8px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+              <div style="font-weight:700;font-size:13px;color:var(--ink);">EP ${String(num).padStart(2,'0')} · ${esc(title)}</div>
+              ${e.score ? `<span class="badge badge-anime" style="font-size:10px;">${esc(e.score)}/10</span>` : ''}
+            </div>
+            ${bodyTxt ? `<div style="font-size:12px;color:var(--muted);margin-top:4px;line-height:1.45;">${esc(bodyTxt)}</div>` : ''}
+            ${cliff ? `<div style="font-size:11.5px;color:var(--acc);margin-top:5px;line-height:1.4;"><b>Twist / Cliffhanger:</b> ${esc(cliff)}</div>` : ''}
+          </div>
+        `;
+      }).join('');
+      box.innerHTML = `
+        <div style="padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--bg2);margin-bottom:10px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px;">
+            <div style="font-weight:800;font-size:15px;color:var(--ink);">${esc(b.title || sid)}</div>
+            ${score ? `<span class="badge badge-anime">${esc(score)}/10</span>` : ''}
+          </div>
+          ${b.logline ? `<div style="font-size:12.5px;color:var(--ink);line-height:1.45;margin-top:4px;">${esc(b.logline)}</div>` : ''}
+          <div style="margin-top:8px;display:flex;align-items:center;justify-content:space-between;font-size:11px;color:var(--muted);">
+            <span>ID: ${esc(sid)} · ${eps.length} eps</span>
+            <a href="${ghUrl}" target="_blank" rel="noopener" style="color:var(--acc);font-weight:600;text-decoration:none;">Raw JSON ↗</a>
+          </div>
+        </div>
+        ${b.world_rules ? `<div style="padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg2);margin-bottom:10px;font-size:12px;color:var(--muted);line-height:1.45;"><b style="color:var(--ink);">World Rules:</b> ${esc(typeof b.world_rules === 'string' ? b.world_rules : JSON.stringify(b.world_rules))}</div>` : ''}
+        ${charsHtml}
+        <div style="margin:12px 0 6px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);">Episodes (${eps.length})</div>
+        <div style="max-height:46vh;overflow-y:auto;padding-right:2px;">${epsHtml || '<div class="card-p">No episode outlines found.</div>'}</div>
+      `;
+    })();
   } else if (kind === 'planSeason') {
     const ch = getMergedBrands().find((x) => x.id === param);
     body.innerHTML = `
