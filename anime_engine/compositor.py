@@ -1,5 +1,6 @@
 """AIRA Studio OS v27.0 — World-Class Manga Master Dual Compositor (9:16 Short + 16:9 Movie)."""
 import os
+import re
 import json
 import math
 import wave
@@ -290,22 +291,21 @@ def draw_manga_ink_frame(img: Image.Image, accent_rgb: list[int], intense: bool 
 
 
 def draw_manga_sfx(img: Image.Image, sfx_word: str, lf: int, accent_rgb: list[int]) -> Image.Image:
-    """Bold tilted comic SFX callout (BOOM!, SLASH!, CRACK!) with pop-bounce animation on impact beats."""
-    if not sfx_word or lf < 0 or lf > 12:
+    """Bold tilted comic SFX callout anchored in top-right manga safe-zone (NEVER covers character faces/eyes!)."""
+    if not sfx_word or lf < 0 or lf > 14:
         return img
     W, H = img.size
-    # Pop-bounce scale over first 4 frames, fade out frames 9-12
-    scale = 1.0 + 0.35 * max(0.0, 1.0 - lf / 4.0)
-    alpha = 255 if lf <= 8 else int(255 * max(0.0, (12 - lf) / 4.0))
-    font_sz = int((96 if W == 1080 else 86) * scale)
+    scale = 1.0 + 0.28 * max(0.0, 1.0 - lf / 4.0)
+    alpha = 255 if lf <= 10 else int(255 * max(0.0, (14 - lf) / 4.0))
+    font_sz = int((72 if W == 1080 else 68) * scale)
     fnt = load_font(font_sz, bold=True)
 
     txt_layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     td = ImageDraw.Draw(txt_layer)
     bb = td.textbbox((0, 0), sfx_word, font=fnt)
     tw, th = bb[2] - bb[0], bb[3] - bb[1]
-    tx = int(W * 0.52 - tw * 0.5)
-    ty = int(H * (0.20 if W == 1080 else 0.16))
+    tx = max(48, W - tw - (56 if W == 1080 else 72))
+    ty = int(H * (0.095 if W == 1080 else 0.085))
 
     # Thick manga ink shadow + outline
     for dx in (-6, -4, 0, 4, 6):
@@ -508,26 +508,55 @@ def build_soundtrack(act1_wav: str, act2_wav: str, bgm_mode: str, out_wav: str, 
     rng = np.random.default_rng(2099)
     bgm = np.zeros(n_tot, dtype=np.float32)
 
-    if bgm_mode == "piano_romance":
-        chords = [[220.0, 261.63, 329.63], [174.61, 220.0, 261.63], [130.81, 196.0, 261.63], [196.0, 246.94, 293.66]]
-        bar_s = 3.5
-        for b in range(int(twist_t / bar_s) + 1):
-            st = int(b * bar_s * sr)
-            ln = min(int(bar_s * sr), max(0, n_tot - st))
-            if ln <= 0:
-                break
-            tt = np.arange(ln, dtype=np.float32) / float(sr)
-            env = np.minimum(1.0, tt / 0.15) * np.exp(-tt * 0.65)
-            sig = sum(0.020 * np.sin(2 * np.pi * f * tt) for f in chords[b % len(chords)])
-            bgm[st:st + ln] += sig * env
-    else:
-        # Kaliyuga dark pulsing sub-bass bed (52Hz + 104Hz)
-        f0 = 52.0 if bgm_mode != "thriller_tick" else 58.0
-        pulse = 0.65 + 0.35 * np.sin(2 * np.pi * 1.35 * t)
-        bgm += (0.068 * np.sin(2 * np.pi * f0 * t) + 0.028 * np.sin(2 * np.pi * (f0 * 2.0) * t)) * pulse
-        noise = rng.standard_normal(n_tot).astype(np.float32)
-        atm = np.convolve(noise, np.ones(10, dtype=np.float32) / 10.0, mode="same") * 0.012
-        bgm += atm
+    # v27.3 REAL STUDIO MP3 BGM + REAL WAV SFX ENGINE (replaces silent 52Hz sine wave!)
+    repo_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    bgm_map = {
+        "action_drone": ["assets/bgm/bgm_brand_3_thriller.mp3", "resources/bgm/bgm_tech_drive.mp3", "assets/bgm/bgm_brand_1_suspense.mp3"],
+        "regression_brass": ["assets/bgm/bgm_brand_3_thriller.mp3", "resources/bgm/bgm_finance_tension.mp3", "assets/bgm/bgm_brand_1_suspense.mp3"],
+        "thriller_tick": ["assets/bgm/bgm_brand_1_suspense.mp3", "resources/bgm/bgm_suspense.mp3", "assets/bgm/bgm_brand_3_thriller.mp3"],
+        "romance_action": ["assets/bgm/bgm_brand_5_cinedecode.mp3", "assets/bgm/bgm_brand_1_suspense.mp3", "resources/bgm/bgm_suspense.mp3"],
+        "piano_romance": ["resources/bgm/bgm_campus_lofi.mp3", "assets/bgm/bgm_brand_5_cinedecode.mp3"],
+    }
+    bgm_loaded = False
+    for rel_p in bgm_map.get(bgm_mode, bgm_map["action_drone"]):
+        full_p = os.path.join(repo_root, rel_p)
+        if os.path.exists(full_p):
+            try:
+                track = load_mono_24k(full_p, 1.0, trim_silence=False)
+                if len(track) > sr:
+                    reps = int(math.ceil(n_tot / float(len(track))))
+                    looped = np.tile(track, reps)[:n_tot]
+                    b_rms = float(np.sqrt(np.mean(looped ** 2) + 1e-10))
+                    if b_rms > 1e-4:
+                        # Rich audible anime trailer BGM bed (0.145 RMS before ducking -> ducks smoothly to ~0.06 under voice)
+                        bgm += looped * (0.145 / b_rms)
+                        bgm_loaded = True
+                        print(f"[Audio v27.3] Loaded real studio BGM: {rel_p}")
+                        break
+            except Exception as _be:
+                print(f"[Audio v27.3] BGM load warn ({rel_p}): {_be}")
+    if not bgm_loaded:
+        f0 = 72.0 if bgm_mode != "thriller_tick" else 82.0
+        pulse = 0.65 + 0.35 * np.sin(2 * np.pi * 1.45 * t)
+        bgm += (0.095 * np.sin(2 * np.pi * f0 * t) + 0.048 * np.sin(2 * np.pi * (f0 * 2.0) * t)) * pulse
+
+    def _overlay_real_sfx(rel_candidates: list[str], at_s: float, target_peak: float = 0.42):
+        for rp in rel_candidates:
+            fp = os.path.join(repo_root, rp)
+            if os.path.exists(fp):
+                try:
+                    clip = load_mono_24k(fp, 1.0, trim_silence=False)
+                    if len(clip) > 100:
+                        pk = float(np.max(np.abs(clip))) or 1.0
+                        clip = (clip / pk) * target_peak
+                        i0 = max(0, int(at_s * sr))
+                        m = min(len(clip), n_tot - i0)
+                        if m > 0:
+                            sfx[i0:i0 + m] += clip[:m]
+                            return True
+                except Exception:
+                    pass
+        return False
 
     # Procedural Kaliyuga Slash + Impact Boom SFX synced to dramatic panel cuts!
     sfx = np.zeros(n_tot, dtype=np.float32)
@@ -555,26 +584,36 @@ def build_soundtrack(act1_wav: str, act2_wav: str, bgm_mode: str, out_wav: str, 
         sweep = np.sin(2 * np.pi * np.cumsum(1400 * np.exp(-lt * 5.0)) / float(sr)) * 0.25
         sfx[i0:i0 + m] += amp * (wn + sweep) * env
 
+    # Opening cinema hook boom at 0.05s so viewer locks in instantly!
+    if not _overlay_real_sfx(["assets/sfx/boom.wav", "resources/sfx/boom.wav"], 0.04, 0.36):
+        _add_boom(0.04, 0.65, 160.0, 36.0, 0.32)
+
     for st_frac, tr_type in (cut_events or []):
         st_s = st_frac * twist_t
         if tr_type == "slash":
-            _add_slash(st_s, 0.26, 0.22)
-            _add_boom(st_s, 0.50, 135.0, 38.0, 0.24)
+            if not _overlay_real_sfx(["assets/sfx/whoosh.wav", "resources/sfx/whoosh.wav"], max(0.0, st_s - 0.08), 0.34):
+                _add_slash(st_s, 0.26, 0.24)
+            _add_boom(st_s, 0.45, 135.0, 40.0, 0.20)
         elif tr_type == "impact":
-            _add_boom(st_s, 0.80, 170.0, 30.0, 0.36)
+            if not _overlay_real_sfx(["assets/sfx/boom.wav", "resources/sfx/boom.wav"], st_s, 0.44):
+                _add_boom(st_s, 0.80, 170.0, 32.0, 0.38)
         elif tr_type == "sakuga":
-            _add_slash(st_s, 0.32, 0.32)
-            _add_boom(st_s, 1.05, 200.0, 26.0, 0.46)
+            _overlay_real_sfx(["resources/sfx/glitch.wav", "assets/sfx/whoosh.wav"], max(0.0, st_s - 0.06), 0.36)
+            if not _overlay_real_sfx(["assets/sfx/boom.wav", "resources/sfx/boom.wav"], st_s, 0.52):
+                _add_boom(st_s, 1.05, 200.0, 28.0, 0.46)
         elif tr_type == "whip":
-            _add_slash(st_s, 0.20, 0.18)
+            if not _overlay_real_sfx(["assets/sfx/whoosh.wav", "resources/sfx/whoosh.wav"], max(0.0, st_s - 0.05), 0.28):
+                _add_slash(st_s, 0.20, 0.18)
 
-    # 0.32s Beat-Drop Silence right before twist + Sub-Bass Drop on HARD CUT!
+    # Cinema riser into cliffhanger + 0.28s beat-drop + massive boom on end card!
+    _overlay_real_sfx(["assets/sfx/riser.wav", "resources/sfx/riser.wav"], max(0.0, twist_t - 2.4), 0.30)
     pre_sil = max(0.0, twist_t - 3.6)
     env = np.ones(n_tot, dtype=np.float32)
-    env[int(pre_sil * sr):int((pre_sil + 0.32) * sr)] = 0.04
-    env[int(twist_t * sr):] = 0.0
+    env[int(pre_sil * sr):int((pre_sil + 0.28) * sr)] = 0.08
+    env[int(twist_t * sr):] = 0.12
     bgm *= env
-    _add_boom(twist_t, 2.2, 98.0, 30.0, 0.50)
+    if not _overlay_real_sfx(["assets/sfx/boom.wav", "resources/sfx/boom.wav"], twist_t, 0.56):
+        _add_boom(twist_t, 2.2, 98.0, 30.0, 0.50)
 
     # Smooth envelope-following sidechain ducking on BGM (SFX stays punchy!)
     win = max(1, int(0.08 * sr))
@@ -817,9 +856,11 @@ def render_episode_dual(storyboard: dict, panel_paths: dict, act1_wav: str, act2
                 intense_cut = (tr in ("impact", "sakuga", "slash") or fx == "twist_shock")
                 clean_im = draw_manga_ink_frame(clean_im, accent, intense=intense_cut)
                 sfx_w = str(c.get("sfx_word") or "").strip().upper()
-                if not sfx_w and tr in MANGA_SFX_WORDS and lf <= 16:
+                if tr not in ("slash", "impact", "sakuga") and fx != "twist_shock":
+                    sfx_w = ""
+                if not sfx_w and tr in MANGA_SFX_WORDS and lf <= 14:
                     sfx_w = MANGA_SFX_WORDS[tr][ci % len(MANGA_SFX_WORDS[tr])]
-                if sfx_w and lf <= 16:
+                if sfx_w and lf <= 14:
                     clean_im = draw_manga_sfx(clean_im, sfx_w, lf, accent)
                 im = draw_overlay(clean_im, sub, spk, badge, accent, spk_colors, speaker_a)
                 last_ci = ci
@@ -852,6 +893,6 @@ def render_episode_dual(storyboard: dict, panel_paths: dict, act1_wav: str, act2
         ret = proc.wait()
         if ret != 0:
             raise RuntimeError(f"FFmpeg encode failed ({ret}) for {out_mp4}")
-        print(f"[Compositor v27.2 Cinema Lock] Rendered {'16:9' if is_16x9 else '9:16'} -> {out_mp4}")
+        print(f"[Compositor v27.3 World-Best Cinema] Rendered {'16:9' if is_16x9 else '9:16'} -> {out_mp4}")
 
     return round(twist_t, 2), round(total_dur, 2)

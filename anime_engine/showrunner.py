@@ -647,12 +647,21 @@ def write_episode_storyboard(season_id: str, ep_num: int, data_dir: str) -> dict
     char_b = chars[1] if len(chars) > 1 else {"name": "AIRA", "visual_dna": "silver-haired anime rival in white cloak", "seed": 654321}
 
     sys_prompt = (
-        "You are an award-winning Hinglish Anime Screenwriter & Storyboard Director. "
-        "Write an electrifying 55-60 second Kaliyuga-2099-grade Manga Episode with 10-14 CRISP spoken lines (5-7 lines in act1_dialogue, 5-7 lines in act2_dialogue) following the 6-Beat Viral Manga Arc: Beat 1 (0-3s): Immediate World/Threat Cold Hook; Beat 2 (3-12s): Underdog Hero + Hidden Power; Beat 3 (12-28s): Villain Attack & Stakes; Beat 4 (28-42s): Awakening / Power-Up; Beat 5 (42-52s): Explosive Climax Strike; Beat 6 (52-60s): Bigger Boss Cliffhanger. STRICT LANGUAGE RULE: Use crystal-clear, everyday spoken Hinglish (max 8-12 words per line). STRICTLY FORBIDDEN: Never invent fake/archaic/broken Hindi words (NEVER use words like hunarvi, nirdaar, chhoonch, dhook, sifarish). Every line must make instant 1-second sense to a teenager or adult. For visual cuts, use mode in [zoom_in, zoom_out, crash_zoom, pan_lr, pan_rl, pan_ud], fx in [normal, shake, chroma, twist_shock, multipanel, split], and optional sfx_word (BOOM!, SLASH!, CRACK!, WHOOSH!) on action hits. ZERO stage directions in dialogue, NEVER use speaker=NONE. Hits like "
-        "a real vertical anime drama. Use crisp, natural spoken Hindi-English (Roman script, ZERO Devanagari). "
-        "Every single panel prompt MUST copy the character's frozen visual_dna verbatim for face/outfit consistency. "
-        "Mix shot types: extreme eye close-ups, macro object inserts, over-the-shoulder tension, wide cinematic shots, "
-        "NEVER boring 'two people standing and talking' shots. "
+        "You are an award-winning Hinglish Anime Showrunner & Storyboard Director (Kaliyuga 2099 / Solo Leveling / Death Note Hindi Dub tier). "
+        "Write a gripping 48-55 second 3-VOICE Manga Episode using NARRATOR + Character A + Character B with 12-14 FULL STORY LINES "
+        "(6-7 lines in act1_dialogue, 6-7 lines in act2_dialogue; each line 10-16 words so total runtime is 48-55s — NEVER a short 25s quote montage!). "
+        "MANDATORY 6-BEAT STORY STRUCTURE (so a brand-new stranger understands the ENTIRE plot in 3 seconds): "
+        "Beat 1 (0-8s, NARRATOR): Crystal-clear World + Stakes Hook naming the setting, deadly rule, and hero; "
+        "Beat 2 (8-18s, CHAR A + NARRATOR): Hero's exact danger/mission; "
+        "Beat 3 (18-30s, CHAR B + CHAR A): Sharp face-off revealing the rival/villain's trap (ZERO vague cryptic one-liners!); "
+        "Beat 4 (30-40s, NARRATOR + CHAR A): Shocking counter-move or awakening; "
+        "Beat 5 (40-48s, CHAR B + CHAR A): Explosive climax clash; "
+        "Beat 6 (48-55s, NARRATOR): Jaw-dropping cliffhanger hook ('Par [Hero] ko nahi pata tha...'). "
+        "STRICT LANGUAGE RULE: Natural everyday spoken Hindi-English (Roman script, ZERO Devanagari, ZERO ** asterisks). "
+        "NEVER write cryptic meaningless quotes without story context. Every line must advance the concrete plot! "
+        "For visual cuts: mode in [zoom_in, zoom_out, crash_zoom, pan_lr, pan_rl], fx in [normal, shake, chroma, twist_shock, multipanel, split], "
+        "trans in [cut, slash, impact, whip, sakuga], and sfx_word (BOOM!, SLASH!, CRACK!) ONLY on actual action/impact cuts. "
+        "Every single panel prompt MUST copy the character's frozen visual_dna verbatim so face, hair color, eye color, scar, and coat NEVER change! "
         f"{COPYRIGHT_GUARD_RULE}"
     )
 
@@ -680,12 +689,20 @@ Return strict JSON:
   "comment_cta": "1 short cliffhanger question for the end card (under 55 chars)",
   "closing_line": "Exact last spoken twist line",
   "act1_dialogue": [
-    {{"speaker": "{char_a['name']}", "line": "Short punchy Hinglish line (max 18 words)"}},
-    {{"speaker": "{char_b['name']}", "line": "..."}}
+    {{"speaker": "NARRATOR", "line": "World + stakes cold hook naming the deadly rule & hero (12-16 words)"}},
+    {{"speaker": "NARRATOR", "line": "Immediate concrete threat happening right now (10-15 words)"}},
+    {{"speaker": "{char_a['name']}", "line": "Sharp natural Hinglish hero line (10-15 words)"}},
+    {{"speaker": "{char_b['name']}", "line": "Sharp rival/villain challenge revealing the trap (10-15 words)"}},
+    {{"speaker": "{char_a['name']}", "line": "Defiant counter-line (10-14 words)"}},
+    {{"speaker": "NARRATOR", "line": "Mid-episode twist escalation (10-14 words)"}}
   ],
   "act2_dialogue": [
-    {{"speaker": "{char_a['name']}", "line": "..."}},
-    {{"speaker": "{char_b['name']}", "line": "Chilling cliffhanger twist line!"}}
+    {{"speaker": "{char_b['name']}", "line": "Ruthless reveal or attack line (10-15 words)"}},
+    {{"speaker": "{char_a['name']}", "line": "Hero's sudden realization or power-up (10-15 words)"}},
+    {{"speaker": "NARRATOR", "line": "Explosive climax action beat (10-15 words)"}},
+    {{"speaker": "{char_a['name']}", "line": "Climactic strike dialogue (8-14 words)"}},
+    {{"speaker": "{char_b['name']}", "line": "Shocking counter-twist reveal (10-15 words)"}},
+    {{"speaker": "NARRATOR", "line": "Chilling Episode cliffhanger hook leaving viewer desperate for next ep (12-16 words)"}}
   ],
   "panels": [
     {{
@@ -750,10 +767,11 @@ IMPORTANT (10/10 CINEMA + 90% COLD-VIEWER MAGNET RULES):
             "You are India's #1 Hindi Anime Dub Dialogue Director (Solo Leveling / Death Note Hindi Dub level). "
             "Rewrite these Hinglish anime dialogue lines so EVERY SINGLE LINE sounds 100% natural, razor-sharp, "
             "grammatically perfect spoken Hindi-English (Roman script, ZERO Devanagari, ZERO ** markdown stars). "
-            "STRICT RULES: (1) Keep exact same speaker names and exact same number of lines in act1_dialogue and act2_dialogue. "
+            "STRICT RULES: (1) Preserve NARRATOR, char_a, and char_b speaker names and keep ALL 12-14 lines (NEVER shorten the episode below 12 lines!). "
             "(2) Fix ALL awkward English-Hindi hybrids (like 'chaos baj raha', 'memories corrupt karti', 'move aati', 'pain kill karega'). "
-            "(3) Strictly match Hindi verb gender to each character's gender. "
-            "(4) Max 12 words per line. CAPITALIZE 1-2 dramatic words per line (plain CAPS, no asterisks). "
+            "(3) Keep clear, concrete storytelling so a new viewer understands WHO, WHERE, and WHAT is happening — no vague cryptic gibberish. "
+            "(4) Strictly match Hindi verb gender to each character's gender (NARRATOR uses neutral/masculine epic narrator tone). "
+            "(5) 10-16 words per line so the episode runs a full 48-55 seconds. CAPITALIZE 1-2 dramatic words per line (plain CAPS, no asterisks). "
             "Return strict JSON: {\"act1_dialogue\": [...], \"act2_dialogue\": [...], \"closing_line\": \"...\"}."
         )
         polish_in = {

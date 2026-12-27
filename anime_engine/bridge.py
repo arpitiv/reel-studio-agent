@@ -10,13 +10,39 @@ from datetime import datetime, timezone
 from anime_engine.categories import CATEGORIES
 from anime_engine.showrunner import plan_deep_30_episode_season, write_episode_storyboard, recheck_single_episode
 from anime_engine.art_engine import generate_square_panel
-from anime_engine.voice_engine import generate_act_audio, sanitize_dialogue_gender
+from anime_engine.voice_engine import generate_act_audio, sanitize_dialogue_gender, resolve_character_voice, pick_narrator_voice
 from anime_engine.compositor import render_episode_dual
 from anime_engine.releases_store import ensure_season_release, upload_release_asset, update_catalog
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "data"
 
+
+
+def _lock_panel_character_dna(panel: dict, sb: dict, art_style: str) -> str:
+    """Hard-injects the frozen visual_dna from season_bible into every panel prompt so character faces never drift."""
+    raw = str(panel.get("prompt") or art_style).strip()
+    focus = str(panel.get("focus_char") or "A").strip().upper()
+    ca = sb.get("char_a") or {}
+    cb = sb.get("char_b") or {}
+    dna_a = str(ca.get("visual_dna") or "").strip()
+    dna_b = str(cb.get("visual_dna") or "").strip()
+    name_a = str(ca.get("name") or "Hero").strip()
+    name_b = str(cb.get("name") or "Rival").strip()
+
+    prefix_parts = []
+    if focus in ("A", name_a.upper()) and dna_a and dna_a[:28].lower() not in raw.lower():
+        prefix_parts.append(f"EXACT CHARACTER ({name_a}): {dna_a}.")
+    elif focus in ("B", name_b.upper()) and dna_b and dna_b[:28].lower() not in raw.lower():
+        prefix_parts.append(f"EXACT CHARACTER ({name_b}): {dna_b}.")
+    elif focus == "BOTH":
+        if dna_a and dna_a[:24].lower() not in raw.lower():
+            prefix_parts.append(f"{name_a} ({dna_a}).")
+        if dna_b and dna_b[:24].lower() not in raw.lower():
+            prefix_parts.append(f"{name_b} ({dna_b}).")
+    if prefix_parts:
+        return " ".join(prefix_parts) + " SCENE: " + raw
+    return raw
 
 def _load_json(path: Path, default):
     if path.exists():
@@ -135,9 +161,9 @@ def produce_anime_episode_for_brand(brand: dict, work_dir: Path, out_mp4: Path, 
         base_seed = char_b_seed if focus == "B" else char_a_seed
         p_out = str(work_dir / f"{pid}.png")
         res_path, prov = generate_square_panel(
-            prompt=panel.get("prompt", cat_cfg["art_style"]),
+            prompt=_lock_panel_character_dna(panel, sb, cat_cfg["art_style"]),
             out_path=p_out,
-            seed=base_seed + idx,
+            seed=base_seed + (idx % 3),
             accent_rgb=cat_cfg["accent_rgb"],
             return_provider=True,
         )
@@ -169,28 +195,31 @@ def produce_anime_episode_for_brand(brand: dict, work_dir: Path, out_mp4: Path, 
     # 2. Sanitize Hindi Speaker Gender Grammar + Generate 2-Speaker Expressive Gemini TTS
     spk_a = sb.get("char_a", {}).get("name", "KAEL")
     spk_b = sb.get("char_b", {}).get("name", "AIRA")
-    sb["act1_dialogue"] = sanitize_dialogue_gender(
-        sb.get("act1_dialogue", []), spk_a, cat_cfg["voices"]["A"], spk_b, cat_cfg["voices"]["B"]
-    )
-    sb["act2_dialogue"] = sanitize_dialogue_gender(
-        sb.get("act2_dialogue", []), spk_a, cat_cfg["voices"]["A"], spk_b, cat_cfg["voices"]["B"]
-    )
+    voice_a = resolve_character_voice(sb.get("char_a"), cat_cfg["voices"]["A"])
+    voice_b = resolve_character_voice(sb.get("char_b"), cat_cfg["voices"]["B"], taken_voices={voice_a})
+    nav_voice = pick_narrator_voice(voice_a, voice_b)
+    print(f"[Voice Lock v27.3] {spk_a}={voice_a} | {spk_b}={voice_b} | NARRATOR={nav_voice}")
+
+    sb["act1_dialogue"] = sanitize_dialogue_gender(sb.get("act1_dialogue", []), spk_a, voice_a, spk_b, voice_b)
+    sb["act2_dialogue"] = sanitize_dialogue_gender(sb.get("act2_dialogue", []), spk_a, voice_a, spk_b, voice_b)
 
     act1_wav = str(work_dir / "act1.wav")
     act2_wav = str(work_dir / "act2.wav")
     generate_act_audio(
         sb["act1_dialogue"],
-        spk_a, cat_cfg["voices"]["A"],
-        spk_b, cat_cfg["voices"]["B"],
+        spk_a, voice_a,
+        spk_b, voice_b,
         cat_cfg["edge_voices"]["A"], cat_cfg["edge_voices"]["B"],
         act1_wav,
+        narrator_voice=nav_voice,
     )
     generate_act_audio(
         sb["act2_dialogue"],
-        spk_a, cat_cfg["voices"]["A"],
-        spk_b, cat_cfg["voices"]["B"],
+        spk_a, voice_a,
+        spk_b, voice_b,
         cat_cfg["edge_voices"]["A"], cat_cfg["edge_voices"]["B"],
         act2_wav,
+        narrator_voice=nav_voice,
     )
 
     # 3. Render BOTH 9:16 Vertical Short AND 16:9 Full-Screen Clean Movie Episode
@@ -307,9 +336,9 @@ def rerender_specific_episode(season_id: str, ep_num: int, feedback: str = "") -
             base_seed = char_b_seed if focus == "B" else char_a_seed
             p_out = str(work_dir / f"{pid}.png")
             res_path, prov = generate_square_panel(
-                prompt=panel.get("prompt", cat_cfg["art_style"]),
+                prompt=_lock_panel_character_dna(panel, sb, cat_cfg["art_style"]),
                 out_path=p_out,
-                seed=base_seed + idx,
+                seed=base_seed + (idx % 3),
                 accent_rgb=cat_cfg["accent_rgb"],
                 return_provider=True,
             )
@@ -337,28 +366,31 @@ def rerender_specific_episode(season_id: str, ep_num: int, feedback: str = "") -
 
         spk_a = sb.get("char_a", {}).get("name", "KAEL")
         spk_b = sb.get("char_b", {}).get("name", "AIRA")
-        sb["act1_dialogue"] = sanitize_dialogue_gender(
-            sb.get("act1_dialogue", []), spk_a, cat_cfg["voices"]["A"], spk_b, cat_cfg["voices"]["B"]
-        )
-        sb["act2_dialogue"] = sanitize_dialogue_gender(
-            sb.get("act2_dialogue", []), spk_a, cat_cfg["voices"]["A"], spk_b, cat_cfg["voices"]["B"]
-        )
+        voice_a = resolve_character_voice(sb.get("char_a"), cat_cfg["voices"]["A"])
+        voice_b = resolve_character_voice(sb.get("char_b"), cat_cfg["voices"]["B"], taken_voices={voice_a})
+        nav_voice = pick_narrator_voice(voice_a, voice_b)
+        print(f"[Re-render Voice Lock v27.3] {spk_a}={voice_a} | {spk_b}={voice_b} | NARRATOR={nav_voice}")
+
+        sb["act1_dialogue"] = sanitize_dialogue_gender(sb.get("act1_dialogue", []), spk_a, voice_a, spk_b, voice_b)
+        sb["act2_dialogue"] = sanitize_dialogue_gender(sb.get("act2_dialogue", []), spk_a, voice_a, spk_b, voice_b)
 
         act1_wav = str(work_dir / "act1.wav")
         act2_wav = str(work_dir / "act2.wav")
         generate_act_audio(
             sb["act1_dialogue"],
-            spk_a, cat_cfg["voices"]["A"],
-            spk_b, cat_cfg["voices"]["B"],
+            spk_a, voice_a,
+            spk_b, voice_b,
             cat_cfg["edge_voices"]["A"], cat_cfg["edge_voices"]["B"],
             act1_wav,
+            narrator_voice=nav_voice,
         )
         generate_act_audio(
             sb["act2_dialogue"],
-            spk_a, cat_cfg["voices"]["A"],
-            spk_b, cat_cfg["voices"]["B"],
+            spk_a, voice_a,
+            spk_b, voice_b,
             cat_cfg["edge_voices"]["A"], cat_cfg["edge_voices"]["B"],
             act2_wav,
+            narrator_voice=nav_voice,
         )
 
         out_9 = str(work_dir / f"{season_id}_ep{ep_num:02d}_9x16.mp4")
