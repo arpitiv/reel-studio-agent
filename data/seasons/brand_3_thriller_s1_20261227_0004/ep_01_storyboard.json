@@ -1,0 +1,322 @@
+{
+  "ep": 1,
+  "episode_title": "Blade of Blank",
+  "youtube_title": "Neon Shadow Usury Ep1: Riv vs Lyra #Shorts",
+  "caption_hashtags": "Riv aur Lyra ki pehli takraar! ⚔️💥\n#NeonShadowUsury #AnimeShorts #HinglishDrama #DarkAnime #RainCity #MemoryWar #EpicDuel #ViralAnime",
+  "comment_cta": "Kya Riv ki yaad usko bachayegi?",
+  "closing_line": "You think you own that memory?",
+  "act1_dialogue": [
+    {
+      "speaker": "RIV",
+      "line": "Mere Echo Blades ki RAAKH, ab TERE dil ko SIFARISH karte hain!"
+    },
+    {
+      "speaker": "LYRA",
+      "line": "Main sirf ek MEMORY HUNARVI, par TERE jaisa NIRDAAR nahi hoon!"
+    },
+    {
+      "speaker": "RIV",
+      "line": "Meri behen ki HANSI ko JALA ke, main TERE ko peechhe chhod dunga!"
+    },
+    {
+      "speaker": "LYRA",
+      "line": "Yeh crystal ka GLAZE mere MIRAGE LENS se DEKH sakta hai, lekin TERE jhoot ka koi SAAYA nahi!"
+    },
+    {
+      "speaker": "RIV",
+      "line": "Scar ke saath yeh glyph MERE past ko CHHOONCH raha hai, ab TERE liye koi CHHOONCH nahi!"
+    }
+  ],
+  "act2_dialogue": [
+    {
+      "speaker": "RIV",
+      "line": "Maa ka naam... YEH SUTRA mere khoon mein GUNJUTI hai, par TERE liye sirf DHOOK hai!"
+    },
+    {
+      "speaker": "LYRA",
+      "line": "Teri yaad ka JADU mere MIRAGE LENS ko BHAAR deta hai, par main ab bhi DARRI nahi hoon!"
+    },
+    {
+      "speaker": "RIV",
+      "line": "Main is DHOOK ko apni SHAKTI se BANAUNGA, lekin har JADU ka ek BAHANA hota hai!"
+    },
+    {
+      "speaker": "LYRA",
+      "line": "Tere JADU ke peeche ka SACHCHA KHOON ka raaz, ab mere haath mein hai, aur TERE liye ab KHOON!"
+    },
+    {
+      "speaker": "LYRA",
+      "line": "You think you own that memory?"
+    }
+  ],
+  "panels": [
+    {
+      "id": "p1",
+      "shot_type": "eye_closeup",
+      "focus_char": "RIV",
+      "angle": "ecu_eyes",
+      "mood": "danger",
+      "prompt": "RIV, age 28, short spiky black hair with silver streak, amber eyes, vertical scar, charcoal trench coat teal lining, twin daggers Echo Blades glowing, rain-soaked neon gothic city, ink-lined dark anime style, centered, no text"
+    },
+    {
+      "id": "p2",
+      "shot_type": "macro_insert",
+      "focus_char": "BOTH",
+      "angle": "low_angle_looming",
+      "mood": "mind_game",
+      "prompt": "Close macro of Echo Crystal emitting pulse, Lyra's silver ear cuff catching neon glint, Mirage Lens projecting hologram, dark teal and crimson lighting, ink-lined flat cel shading"
+    },
+    {
+      "id": "p3",
+      "shot_type": "over_the_shoulder",
+      "focus_char": "RIV",
+      "angle": "dutch_tilt",
+      "mood": "rage",
+      "prompt": "RIV from behind, daggers raised, neon teal lining bright, rain streaks, city market stalls blurred, ink linework"
+    },
+    {
+      "id": "p4",
+      "shot_type": "wide_action",
+      "focus_char": "BOTH",
+      "angle": "wide_silhouette",
+      "mood": "danger",
+      "prompt": "Crowded Memory Market, neon signs, RIV and LYRA facing each other, lightning flash, ink-lined dark anime, centered composition"
+    },
+    {
+      "id": "p5",
+      "shot_type": "eye_closeup",
+      "focus_char": "LYRA",
+      "angle": "ots_tension",
+      "mood": "mind_game",
+      "prompt": "LYRA, long violet braid, jade eyes, silver ear cuff, crimson kimono gold circuitry, Mirage Lens glowing, rain droplets on lens"
+    },
+    {
+      "id": "p6",
+      "shot_type": "macro_insert",
+      "focus_char": "RIV",
+      "angle": "ecu_eyes",
+      "mood": "flashback",
+      "prompt": "RIV's memory of sister's laugh visualized as faint amber aura swirling around his scar, ink style"
+    },
+    {
+      "id": "p7",
+      "shot_type": "over_the_shoulder",
+      "focus_char": "LYRA",
+      "angle": "low_angle_looming",
+      "mood": "danger",
+      "prompt": "Lyra aiming Mirage Lens at crystal, neon teal beams intersecting with Echo Blades, rain-slick streets"
+    },
+    {
+      "id": "p8",
+      "shot_type": "wide_action",
+      "focus_char": "BOTH",
+      "angle": "dutch_tilt",
+      "mood": "rage",
+      "prompt": "Daggers clash, crystal cracks, memory pulse erupts, shards scatter, neon crimson and teal splatter, ink-lined dynamic motion"
+    },
+    {
+      "id": "p9",
+      "shot_type": "eye_closeup",
+      "focus_char": "RIV",
+      "angle": "ots_tension",
+      "mood": "emotional",
+      "prompt": "RIV's amber eyes widen as his mother's whispered name flickers, scar glows faintly, rain background"
+    },
+    {
+      "id": "p10",
+      "shot_type": "macro_insert",
+      "focus_char": "BOTH",
+      "angle": "ecu_eyes",
+      "mood": "mind_game",
+      "prompt": "Close-up of glyph on crystal matching scar, neon teal outline, ink shading"
+    },
+    {
+      "id": "p11",
+      "shot_type": "over_the_shoulder",
+      "focus_char": "LYRA",
+      "angle": "wide_silhouette",
+      "mood": "danger",
+      "prompt": "Lyra lunges forward, Mirage Lens projecting a jagged memory blade, neon crimson aura, rain streaks"
+    },
+    {
+      "id": "p12",
+      "shot_type": "wide_action",
+      "focus_char": "BOTH",
+      "angle": "dutch_tilt",
+      "mood": "rage",
+      "prompt": "Both characters in mid-air, daggers and memory blade crossing, city skyline ablaze with teal and crimson, ink style"
+    },
+    {
+      "id": "p13",
+      "shot_type": "eye_closeup",
+      "focus_char": "LYRA",
+      "angle": "ots_tension",
+      "mood": "danger",
+      "prompt": "Lyra's jade eyes flash, silver ear cuff catching a hidden glint, determination, rain droplets on face"
+    },
+    {
+      "id": "p14",
+      "shot_type": "wide_action",
+      "focus_char": "BOTH",
+      "angle": "low_angle_looming",
+      "mood": "danger",
+      "prompt": "Final frame: crystal shattered, memory wave surging, Riv and Lyra poised for clash, neon rain, ink-lined dark anime"
+    }
+  ],
+  "cuts": [
+    {
+      "panel": "p1",
+      "mode": "zoom_in",
+      "fx": "normal",
+      "trans": "cut",
+      "speaker": "RIV",
+      "subtitle": "Echo Blades ka josh!",
+      "mood": "danger"
+    },
+    {
+      "panel": "p2",
+      "mode": "zoom_out",
+      "fx": "normal",
+      "trans": "slash",
+      "speaker": "LYRA",
+      "subtitle": "Crystal ki roshni!",
+      "mood": "mind_game"
+    },
+    {
+      "panel": "p3",
+      "mode": "pan_lr",
+      "fx": "normal",
+      "trans": "cut",
+      "speaker": "RIV",
+      "subtitle": "Tere liye koi raah nahi!",
+      "mood": "rage"
+    },
+    {
+      "panel": "p4",
+      "mode": "pan_rl",
+      "fx": "normal",
+      "trans": "impact",
+      "speaker": "LYRA",
+      "subtitle": "Yeh bazaar mera kshetra!",
+      "mood": "danger"
+    },
+    {
+      "panel": "p5",
+      "mode": "zoom_in",
+      "fx": "normal",
+      "trans": "cut",
+      "speaker": "LYRA",
+      "subtitle": "Mere lens se dekh!",
+      "mood": "mind_game"
+    },
+    {
+      "panel": "p6",
+      "mode": "zoom_out",
+      "fx": "normal",
+      "trans": "cut",
+      "speaker": "RIV",
+      "subtitle": "Behna ki hansi jala!",
+      "mood": "flashback"
+    },
+    {
+      "panel": "p7",
+      "mode": "pan_lr",
+      "fx": "normal",
+      "trans": "slash",
+      "speaker": "LYRA",
+      "subtitle": "Tere daggers ko rok!",
+      "mood": "danger"
+    },
+    {
+      "panel": "p8",
+      "mode": "zoom_in",
+      "fx": "shake",
+      "trans": "impact",
+      "speaker": "RIV",
+      "subtitle": "Crystal phat gaya!",
+      "mood": "rage"
+    },
+    {
+      "panel": "p9",
+      "mode": "zoom_in",
+      "fx": "normal",
+      "trans": "cut",
+      "speaker": "RIV",
+      "subtitle": "Maa ka naam suna!",
+      "mood": "emotional"
+    },
+    {
+      "panel": "p10",
+      "mode": "zoom_out",
+      "fx": "normal",
+      "trans": "cut",
+      "speaker": "LYRA",
+      "subtitle": "Glyph mere liye!",
+      "mood": "mind_game"
+    },
+    {
+      "panel": "p11",
+      "mode": "pan_rl",
+      "fx": "normal",
+      "trans": "slash",
+      "speaker": "LYRA",
+      "subtitle": "Ab main aage!",
+      "mood": "danger"
+    },
+    {
+      "panel": "p12",
+      "mode": "zoom_in",
+      "fx": "shake",
+      "trans": "impact",
+      "speaker": "RIV",
+      "subtitle": "Dono talwar milti!",
+      "mood": "rage"
+    },
+    {
+      "panel": "p13",
+      "mode": "zoom_in",
+      "fx": "normal",
+      "trans": "cut",
+      "speaker": "LYRA",
+      "subtitle": "Cuff ka raaz!",
+      "mood": "danger"
+    },
+    {
+      "panel": "p14",
+      "mode": "zoom_out",
+      "fx": "twist_shock",
+      "trans": "whip",
+      "speaker": "LYRA",
+      "subtitle": "You think you own that memory?",
+      "mood": "danger"
+    }
+  ],
+  "critic_score": 6.5,
+  "critic_rewrites": 0,
+  "season_id": "brand_3_thriller_s1_20261227_0004",
+  "season_title": "THE NEON SHADOW USURY",
+  "category": "action_romance",
+  "char_a": {
+    "slot": "A",
+    "name": "RIV",
+    "role": "Protagonist",
+    "gender": "male",
+    "visual_dna": "Age 28; hair short, spiky black with a single silver streak on the right; eyes amber; vertical scar across left cheek; outfit charcoal trench coat with neon‑teal lining, black combat boots; prop twin daggers named Echo Blades",
+    "speech_style": "Hinglish with cold clipped sentences and dry sarcasm, e.g. \"Yeh kaam tumhara nahi, mera hai. Samjhe?\"",
+    "fatal_flaw": "Inability to trust others, leading him to burn his own memories for short‑term gains",
+    "secret_motive": "Seeks the hidden memory of his mother that proves his family’s innocence and could topple the Shadowsilk hierarchy",
+    "seed": 793147
+  },
+  "char_b": {
+    "slot": "B",
+    "name": "LYRA",
+    "role": "Deuteragonist / Rival / Love Interest",
+    "gender": "female",
+    "visual_dna": "Age 26; hair long, waist‑length violet braid; eyes jade green; single silver ear cuff on left; outfit crimson silk kimono threaded with gold circuitry patterns, black leather gloves; prop compact memory projector called Mirage Lens",
+    "speech_style": "Hinglish with lyrical sarcasm and idiomatic flair, e.g. \"Dil ki baat samajh nahi aati, toh yaad ka projector chalate hain.\"",
+    "fatal_flaw": "Blind ambition to rise within Shadowsilk, causing her to hide crucial truths",
+    "secret_motive": "She is the biological mother of RIV's paralyzed sibling, secretly funding the life‑support to atone for past sins",
+    "seed": 563481
+  },
+  "created_at": "2026-12-27T00:07:55.671569+00:00"
+}

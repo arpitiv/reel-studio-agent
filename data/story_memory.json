@@ -17,6 +17,15 @@
       "world_rules": "Chrono Transfer activates only when a surgeon makes direct physical contact with a dying patient while performing a life‑saving procedure. The exact remaining lifespan of the patient at the moment of death is instantaneously added to the surgeon's personal chrono gauge, a digital clock embedded in the chest. The gauge counts down in real time and is visible to anyone. Limits: • Each transfer adds no more than 24 hours per patient; any excess is discarded. • The gauge can hold a maximum of 72 hours; exceeding this triggers a fatal overload that instantly ends the surgeon's life. • The gauge can be reset only by a forbidden \"Self‑Extraction\" ritual, which requires sacrificing another living being's entire lifespan and is illegal. • The effect works only within powered medical facilities; power loss disables transfer and the clock stops ticking but does not reverse accumulated time. • Transferring time from a patient with a pre‑existing chrono anomaly multiplies the added time by 1.5, but also adds a corruption penalty that reduces the surgeon's physical stamina by 10% per use. Costs: every minute added shortens the surgeon's own biological functions – slower reflexes, blurred vision, and eventual organ failure if the gauge is not managed. Stakes are real: once the clock hits zero, the surgeon dies regardless of medical intervention.",
       "reason": "Active season DNA",
       "recorded_at": "2026-12-26T23:36:09.949775+00:00"
+    },
+    {
+      "status": "active",
+      "season_id": "brand_3_thriller_s1_20261227_0004",
+      "title": "THE NEON SHADOW USURY",
+      "category": "action_romance",
+      "world_rules": "In the neon‑lit alleys of Old Delhi’s Memory Market, all power stems from Echo Crystals—raw memory fragments that can be forged into weapons, tech, or life‑support. Any user can perform Memory Weaving, extracting a specific memory from a donor and imprinting it onto a crystal. Costs: the donor loses the exact memory extracted; if the memory is emotionally vital, the donor suffers a permanent personality shift. Over‑weaving (more than three extractions per day) causes irreversible neural decay, leading to loss of speech or motor function. The Vital Loom, the city’s life‑support grid, runs on harvested memories; each hour of operation drains an equal amount of memories from the donor’s mind, shortening their remaining lifespan proportionally. No crystal can hold more than 12 hours of memory without destabilising, and any attempt to amplify a crystal beyond its limit creates a Memory Rift that burns both user and surrounding area. All syndicates, including the dominant Shadowsilk, must obey the Memory Accord: no memory may be taken from a non‑consenting adult without a sanctioned contract, else the offender is marked for exile.",
+      "reason": "Active season DNA",
+      "recorded_at": "2026-12-27T00:07:25.155815+00:00"
     }
   ]
 }

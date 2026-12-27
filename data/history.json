@@ -5340,6 +5340,68 @@
         "likes": null,
         "comments": null
       }
+    },
+    {
+      "timestamp": "2026-12-27T00:20:47.564907+00:00",
+      "brand_id": "brand_3_thriller",
+      "blueprint_id": "anime_action_romance",
+      "song_mode": false,
+      "story_ad_mode": false,
+      "song_id": "",
+      "title": "Neon Shadow Usury Ep1: Riv vs Lyra #Shorts",
+      "hook": "THE NEON SHADOW USURY Episode 01",
+      "caption": "Riv aur Lyra ki pehli takraar! ⚔️💥\n#NeonShadowUsury #AnimeShorts #HinglishDrama #DarkAnime #RainCity #MemoryWar #EpicDuel #ViralAnime",
+      "tags": [
+        "anime shorts",
+        "hindi anime",
+        "manhwa",
+        "action romance",
+        "THE NEON SHADOW USURY"
+      ],
+      "topic": "THE NEON SHADOW USURY — EP 01",
+      "summary": "Blade of Blank",
+      "template": "unturned_suspense",
+      "recovery_mode": false,
+      "duration": 54.53,
+      "beats_count": 14,
+      "quality_score": 9,
+      "visual_score": 9,
+      "visual_fixes": 0,
+      "aira_verdict": "Kaliyuga v26.0 (14/14 Real 2D Panels · EP 01/30)",
+      "image_providers": [
+        "cf_flux_s4"
+      ],
+      "tts_engine": "gemini_native_synced_v26",
+      "publish": {
+        "vault": {
+          "status": "ok",
+          "asset_id": 949384973,
+          "blob_sha": "",
+          "filename": "brand_3_thriller_20261227_0004_Neon_Shadow_Usury_Ep1_Riv_vs_Lyra_Sh.mp4",
+          "asset_api_url": "https://api.github.com/repos/arpitiv/reel-studio-agent/releases/assets/949384973",
+          "download_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/reels-vault/brand_3_thriller_20261227_0004_Neon_Shadow_Usury_Ep1_Riv_vs_Lyra_Sh.mp4",
+          "size_bytes": 27420531
+        },
+        "drive": {
+          "status": "skipped",
+          "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy."
+        },
+        "instagram": {
+          "status": "ok",
+          "provider": "make_webhook",
+          "ig_user_id": "17841460487644024",
+          "response": "Accepted"
+        },
+        "youtube": {
+          "status": "ok",
+          "video_id": "rM4OiUlsu4M"
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
     }
   ]
 }

@@ -1,0 +1,437 @@
+{
+  "season_id": "brand_3_thriller_s1_20261227_0004",
+  "channel_id": "brand_3_thriller",
+  "planning_mode": "deep_5_pass",
+  "title": "THE NEON SHADOW USURY",
+  "category": "action_romance",
+  "flavor": "dark_gritty",
+  "logline": "In the rain-slicked alleys of Old Delhi's memory market, a scarred syndicate enforcer discovers that the ruthless mastermind keeping his paralyzed younger sibling alive on life support is the exact monster who executed their parents.",
+  "concept_battle": [
+    {
+      "title": "THE NEON SHADOW USURY",
+      "logline": "In a rain-drenched memory market, a scarred enforcer must trade his own past to hunt a syndicate boss—only to discover the man protecting his dying sibling is the exact monster who murdered their parents.",
+      "hook_score": 9.4,
+      "binge_score": 9.5,
+      "reason": "Exquisite psychological pressure and an agonizing moral trap where every tactical victory strengthens the enemy holding the sibling's life."
+    },
+    {
+      "title": "SEVEN DAYS TO THE PHANTOM WARD",
+      "logline": "A Mumbai trauma doctor dies during a cartel raid, triggering a 7-day time rewind—with a terrifying twist: the assassin hunting him remembers every reset just as clearly.",
+      "hook_score": 9.1,
+      "binge_score": 9.2,
+      "reason": "Brilliant cat-and-mouse dynamic, but slightly lower villain IQ compared to the memory-market mastermind."
+    },
+    {
+      "title": "THE SILENT PORT OATH",
+      "logline": "A coastal syndicate enforcer battles rival heirs where every lie told to survive permanently erases a real memory of the woman he loves, culminating in a devastating betrayal by his closest confidant.",
+      "hook_score": 9.0,
+      "binge_score": 8.9,
+      "reason": "High emotional stakes, though memory erasure as a penalty lacks the immediate physical immediacy of the shadow market trap."
+    }
+  ],
+  "world_rules": "In the neon‑lit alleys of Old Delhi’s Memory Market, all power stems from Echo Crystals—raw memory fragments that can be forged into weapons, tech, or life‑support. Any user can perform Memory Weaving, extracting a specific memory from a donor and imprinting it onto a crystal. Costs: the donor loses the exact memory extracted; if the memory is emotionally vital, the donor suffers a permanent personality shift. Over‑weaving (more than three extractions per day) causes irreversible neural decay, leading to loss of speech or motor function. The Vital Loom, the city’s life‑support grid, runs on harvested memories; each hour of operation drains an equal amount of memories from the donor’s mind, shortening their remaining lifespan proportionally. No crystal can hold more than 12 hours of memory without destabilising, and any attempt to amplify a crystal beyond its limit creates a Memory Rift that burns both user and surrounding area. All syndicates, including the dominant Shadowsilk, must obey the Memory Accord: no memory may be taken from a non‑consenting adult without a sanctioned contract, else the offender is marked for exile.",
+  "act_summaries": {
+    "act1": "Episodes 1‑10 introduce Old Delhi's Memory Market, Riv's ruthless enforcer duties, the Echo Crystals system, and his sister's life‑support. Riv meets Lyra during a contested weave; a cryptic tattoo on Lyra’s ear mirrors a scar on Riv’s mother, hinting at hidden ties. Riv’s distrust leads him to burn a personal memory to win a contract, showcasing his fatal flaw. By Ep 5 he uncovers a fragment of his mother's memory suggesting the Shadowsilk leader ordered his parents' death. Ep 8 reveals the Vital Loom’s draining rate is being manipulated, hinting the mastermind behind the grid is closer than thought. The act culminates in Ep 10 with the shocking reveal that the enigmatic “Master Weaver” funding the Loom—and keeping Riv’s sibling alive—is the same figure who executed his parents, setting the stage for a personal vendetta.",
+    "act2": "Episodes 11‑20 shift to Riv’s reluctant alliance with Lyra to expose the Master Weaver. Lyra’s ambition drives her to betray a minor syndicate, providing Riv a clue about the Weaver’s true identity hidden in a corrupted crystal. Riv’s distrust causes a failed extraction, costing him speech for a day, reinforcing his flaw. Ep 14 shows a flashback of Lyra’s past, subtly indicating her connection to Riv’s sibling. Ep 16 plants a clue: a discarded silver ear cuff matching Lyra’s, found in the Weaver’s workshop. The stakes rise as the Vital Loom’s overload threatens to erase the city’s collective memories. In Ep 18 Riv discovers Lyra is funding the Loom to save her own child—Riv’s sibling—revealing her secret motive. The act peaks at Ep 20 when Lyra, under duress, reveals she is the biological mother of the paralyzed sibling and that the Master Weaver is actually the Syndicate’s elder, Karan, who orchestrated the family tragedy, delivering a devastating betrayal.",
+    "act3": "Episodes 21‑30 drive toward a city‑wide Memory Rift showdown. Riv and Lyra, now united by shared loss, plan to hijack the Vital Loom and overload it, forcing the Master Weaver’s hand. Ep 22‑24 lay traps using over‑weaving limits, while subtle clues (a broken shard of a crystal with a unique glyph seen in Ep 23) foreshadow the Weaver’s weakness. Ep 27 reveals the glyph matches Riv’s mother’s birthmark, indicating the final memory needed to collapse the Loom resides within Riv’s burned memory. In Ep 29 Riv decides to sacrifice his remaining memories, triggering a controlled Rift that destroys the Master Weaver’s control core but endangers the city. Ep 30 culminates in a bittersweet victory: the Loom collapses, freeing the sibling but at the cost of Riv’s identity. The final frame shows a hidden data node activating, hinting a new power rising—setting up Season 2."
+  },
+  "major_twists": [
+    {
+      "episode": 10,
+      "twist": "The Master Weaver funding the Vital Loom and keeping Riv's sibling alive is the same figure who ordered his parents' execution",
+      "foreshadow_clues": [
+        "Ep 2 clue: Lyra’s silver ear cuff glints in a market stall",
+        "Ep 6 clue: Riv notices a unique glyph on a discarded crystal matching his mother’s scar"
+      ]
+    },
+    {
+      "episode": 20,
+      "twist": "Lyra is the biological mother of Riv's paralyzed sibling and the Master Weaver is the elder syndicate head who orchestrated the family tragedy",
+      "foreshadow_clues": [
+        "Ep 12 clue: Lyra’s projectors display a memory of a newborn with a scar similar to Riv’s sister",
+        "Ep 16 clue: A broken silver ear cuff found in the Weaver’s workshop matches Lyra’s"
+      ]
+    },
+    {
+      "episode": 30,
+      "twist": "Riv sacrifices his remaining memories to trigger a Memory Rift, destroying the Master Weaver but losing his identity; a hidden data node awakens, hinting a new threat",
+      "foreshadow_clues": [
+        "Ep 23 clue: A cracked crystal with a unique glyph is shown in a vendor’s display",
+        "Ep 27 clue: The same glyph appears on Riv’s mother’s birthmark during a flashback"
+      ]
+    }
+  ],
+  "characters": [
+    {
+      "slot": "A",
+      "name": "RIV",
+      "role": "Protagonist",
+      "gender": "male",
+      "visual_dna": "Age 28; hair short, spiky black with a single silver streak on the right; eyes amber; vertical scar across left cheek; outfit charcoal trench coat with neon‑teal lining, black combat boots; prop twin daggers named Echo Blades",
+      "speech_style": "Hinglish with cold clipped sentences and dry sarcasm, e.g. \"Yeh kaam tumhara nahi, mera hai. Samjhe?\"",
+      "fatal_flaw": "Inability to trust others, leading him to burn his own memories for short‑term gains",
+      "secret_motive": "Seeks the hidden memory of his mother that proves his family’s innocence and could topple the Shadowsilk hierarchy",
+      "seed": 793147
+    },
+    {
+      "slot": "B",
+      "name": "LYRA",
+      "role": "Deuteragonist / Rival / Love Interest",
+      "gender": "female",
+      "visual_dna": "Age 26; hair long, waist‑length violet braid; eyes jade green; single silver ear cuff on left; outfit crimson silk kimono threaded with gold circuitry patterns, black leather gloves; prop compact memory projector called Mirage Lens",
+      "speech_style": "Hinglish with lyrical sarcasm and idiomatic flair, e.g. \"Dil ki baat samajh nahi aati, toh yaad ka projector chalate hain.\"",
+      "fatal_flaw": "Blind ambition to rise within Shadowsilk, causing her to hide crucial truths",
+      "secret_motive": "She is the biological mother of RIV's paralyzed sibling, secretly funding the life‑support to atone for past sins",
+      "seed": 563481
+    }
+  ],
+  "episodes": [
+    {
+      "ep": 1,
+      "arc": "Act 1",
+      "role_type": "shock hook",
+      "title": "Blade of Blank",
+      "shock_hook_3s": "Riv's twin daggers flare, and the donor's eyes go blank in three beats.",
+      "core_event": "Shadowsilk orders Riv to seize a premium Echo Crystal; in the crowded Memory Market he clashes with Lyra over the same weave. Riv burns a personal memory of his sister's laugh to outpace her, securing the crystal but exposing his distrust.",
+      "clue_planted": "The crystal bears a glyph identical to the scar on Riv's mother's cheek, and Lyra's silver ear cuff catches a neon glint, hinting at a hidden link.",
+      "cliffhanger_cut": "The crystal cracks, spilling a pulse of memory—Riv's mother's whispered name.",
+      "next_ep_handoff": "Lyra lunges, snarling, \"You think you own that memory?\""
+    },
+    {
+      "ep": 2,
+      "arc": "Act 1",
+      "role_type": "humiliation",
+      "title": "Public Unravel",
+      "shock_hook_3s": "A senior enforcer slams Riv's scarred cheek against a holo‑board, flashing his over‑weave count.",
+      "core_event": "Riv is forced to extract a child's first love memory for a high‑bid contract. The crowd jeers as his hands tremble; he sacrifices his own memory of his sister's smile to mask the child's trauma, only to have the child's scarred wrist reveal a sigil of the Master Weaver.",
+      "clue_planted": "The child's wrist bears the Master Weaver's hidden glyph, foreshadowing the true puppetmaster.",
+      "cliffhanger_cut": "A hidden transmitter on the child's collar blinks red—someone's watching.",
+      "next_ep_handoff": "Lyra's scanner pings the signal, and she whispers, \"We need to move, now!\""
+    },
+    {
+      "ep": 3,
+      "arc": "Act 1",
+      "role_type": "brain-over-brawn win",
+      "title": "Echoed Deception",
+      "shock_hook_3s": "Riv flips a cracked crystal, and a phantom memory of a dead boss erupts, scattering rival gang members.",
+      "core_event": "Using a fabricated memory loop, Riv implants a false recollection of the rival gang leader's betrayal into a rival's crystal. The gang erupts in internal conflict, allowing Riv and Lyra to slip away without a fight.",
+      "clue_planted": "The false memory repeats a phrase his mother used—\"Never trust the echo\"—hinting at deeper family secrets.",
+      "cliffhanger_cut": "The crystal's core glows, and a hidden data chip ejects—\"Project A\" stamped.",
+      "next_ep_handoff": "Lyra catches the chip, eyes widening, \"That's the Master Weaver's signature.\""
+    },
+    {
+      "ep": 4,
+      "arc": "Act 1",
+      "role_type": "secret clue",
+      "title": "Loom's Shadow",
+      "shock_hook_3s": "A flickering holo‑map projects the Vital Loom's hidden subgrid onto a rusted wall.",
+      "core_event": "Lyra deciphers the chip, revealing coordinates to a secret maintenance tunnel beneath the Market. They dodge drones, breach a sealed chamber, and discover a wall etched with the same silver ear‑cuff pattern that matches Riv's mother's scar glyph.",
+      "clue_planted": "The ear‑cuff design mirrors the scar glyph, confirming a blood‑tie between Riv and the Master Weaver's lineage.",
+      "cliffhanger_cut": "A voice crackles: \"You shouldn't have come, Riv.\"",
+      "next_ep_handoff": "The distorted recording morphs into Riv's mother's voice, urging him forward."
+    },
+    {
+      "ep": 5,
+      "arc": "Act 1",
+      "role_type": "betrayal",
+      "title": "Silk's Edge",
+      "shock_hook_3s": "Lyra drops her gloves, revealing a data shard where her ear‑cuff was.",
+      "core_event": "Riv confronts Lyra in the tunnel; she admits she fed Shadowsilk intel to keep her paralyzed sibling alive. She also reveals she is the biological mother of that sibling, linking her to the Master Weaver. Torn, Riv must decide whether to trust her betrayal or use her knowledge to strike at the Loom.",
+      "clue_planted": "The shard bears the Master Weaver's seal and a pulse that matches the glyph on Riv's mother's scar.",
+      "cliffhanger_cut": "The shard pulses, opening a portal in the wall—something moves inside.",
+      "next_ep_handoff": "A silhouette steps through the portal, its eyes glowing teal, as the tunnel lights flicker out."
+    },
+    {
+      "ep": 6,
+      "arc": "Act 1",
+      "role_type": "shock_hook",
+      "title": "Glyphs of Blood",
+      "shock_hook_3s": "A crystal shatters, spilling neon teal shards that form a scar-shaped glyph on the floor.",
+      "core_event": "Riv forces a contested weave with Lyra; the extraction backfires, flashing a memory of his mother's scar onto the crystal, forcing both to halt as the market stalls tremble.",
+      "clue_planted": "The discarded crystal bears the same unique glyph that matches the scar on Riv's mother's birthmark, hinting at a hidden lineage.",
+      "cliffhanger_cut": "A cold hand clamps around Riv's throat—",
+      "next_ep_handoff": "Lyra slides a concealed dagger toward Riv, the blade humming with stolen memory."
+    },
+    {
+      "ep": 7,
+      "arc": "Act 1",
+      "role_type": "humiliation",
+      "title": "Public Unraveling",
+      "shock_hook_3s": "Riv's eyes lock onto the Master Weaver's symbol etched into the wall, as the crowd's murmurs swell into a deafening chant.",
+      "core_event": "Riv is forced to perform a public Memory Weave, sacrificing the memory of his sister's laughter; the Vital Loom flickers, his sister's life-support sputters, and the crowd jeers.",
+      "clue_planted": "The elder's insignia bears the same crest later seen on the Master Weaver's robes, planting a link to the hidden boss.",
+      "cliffhanger_cut": "The loom's hum drops to a dead silence as the power grid blinks—",
+      "next_ep_handoff": "Riv's eyes snap to a distant alarm; a hidden door in the market wall begins to pulse teal."
+    },
+    {
+      "ep": 8,
+      "arc": "Act 1",
+      "role_type": "brain_over_brawn_win",
+      "title": "Lullaby Rift",
+      "shock_hook_3s": "Riv whispers a child's lullaby into a cracked crystal, and it shatters with a sonic boom.",
+      "core_event": "Using the lullaby—a phrase his mother sang—Riv destabilizes the gang's memory‑charged gauntlets, creating a controlled Memory Rift that knocks the brawlers unconscious.",
+      "clue_planted": "The lullaby contains the line \"Teal shadows guard our blood,\" echoing the hidden promise his mother once made.",
+      "cliffhanger_cut": "The rift tears open, revealing a hidden doorway pulsing teal—",
+      "next_ep_handoff": "Riv steps through, the doorway sealing behind him as the market erupts in chaos."
+    },
+    {
+      "ep": 9,
+      "arc": "Act 1",
+      "role_type": "secret_clue",
+      "title": "Echoes in the Void",
+      "shock_hook_3s": "A floating data node flickers to life, projecting a holographic meeting.",
+      "core_event": "Inside the secret chamber, Riv watches a memory fragment of his mother shaking hands with a cloaked figure wearing the Master Weaver's sigil, promising \"the Loom will keep our children alive.\"",
+      "clue_planted": "The sigil matches the glyph on the crystal from Ep 6 and the elder's crest, tightening the web of conspiracies.",
+      "cliffhanger_cut": "A voice whispers, \"You cannot escape what you are, Riv...\"",
+      "next_ep_handoff": "The whisper fades as Lyra steps from the shadows, her eyes glowing teal."
+    },
+    {
+      "ep": 10,
+      "arc": "Act 1",
+      "role_type": "boss_reveal",
+      "title": "Weaver's Truth",
+      "shock_hook_3s": "Lyra pulls back her sleeve, revealing the Master Weaver's silver cuff etched with the same glyph.",
+      "core_event": "Riv confronts the Master Weaver in the Vital Loom chamber; Lyra confesses she birthed Riv's paralyzed sibling and served the Weaver to fund the Loom, while the Weaver coldly admits ordering Riv's parents' execution to secure power.",
+      "clue_planted": "The silver cuff mirrors the one Lyra wears, confirming her hidden lineage and the Weaver's identity.",
+      "cliffhanger_cut": "The Loom overloads, and a blinding teal surge engulfs Riv—",
+      "next_ep_handoff": "Riv awakens in a memory‑less void, the echo of his mother's scar flickering on the walls."
+    },
+    {
+      "ep": 11,
+      "arc": "Act 2",
+      "role_type": "shock hook",
+      "title": "Crystalline Catastrophe",
+      "shock_hook_3s": "A hail of crystal shards slams into Riv and Lyra, the neon glow turning to crimson.",
+      "core_event": "In the Memory Market, Riv and Lyra are ambushed by Shadowsilk enforcers after Lyra steals a forbidden crystal. They dodge through neon‑lit alleys, but a guard spots Lyra's silver ear cuff. The chase leads them to an abandoned warehouse where they narrowly escape, but the cuff is left behind, a silent accusation.",
+      "clue_planted": "Lyra's silver ear cuff, a familiar glint, is now in a guard's possession, hinting her identity.",
+      "cliffhanger_cut": "A shadowy figure steps out of the darkness, crystal in hand, eyes reflecting neon.",
+      "next_ep_handoff": "Lyra's betrayal forces Riv to confront his trust issues as the chase continues into the neon‑lit tunnels."
+    },
+    {
+      "ep": 12,
+      "arc": "Act 2",
+      "role_type": "humiliation",
+      "title": "Silence of the Echo",
+      "shock_hook_3s": "Riv's daggers fail to slice a crystal, sparks fizzing into nothing.",
+      "core_event": "Riv attempts a high‑risk extraction from a reluctant donor, but his lack of trust causes the weave to backfire. The donor's memories surge out, and Riv is publicly humiliated by a Syndicate leader, who forces him to perform a ritual in front of the market, stripping him of speech for a day.",
+      "clue_planted": "The donor's eyes reveal a scar mirroring Riv's mother's, and the corrupted crystal holds a hidden fragment of her memory.",
+      "cliffhanger_cut": "The crystal shatters, releasing a pulse that knocks Riv to the ground.",
+      "next_ep_handoff": "Riv's silence becomes a weapon as Lyra offers a risky plan to recover the lost memory."
+    },
+    {
+      "ep": 13,
+      "arc": "Act 2",
+      "role_type": "brain-over-brawn win",
+      "title": "Mind's Mirage",
+      "shock_hook_3s": "Riv whispers a forgotten lullaby, and a guard sees his own childhood.",
+      "core_event": "Using a stolen fragment of a lullaby, Riv manipulates a guard's perception, making him relive a memory of a mother. The guard, disoriented, walks away, allowing Riv to infiltrate the Weaver's workshop. He outsmarts the brawn by redirecting the guard's memories, securing the corrupted crystal.",
+      "clue_planted": "The crystal bears a unique glyph that matches the scar on Riv's mother's birthmark.",
+      "cliffhanger_cut": "A faint hum rises as the crystal pulses, hinting a larger power.",
+      "next_ep_handoff": "The glyph's significance draws Lyra's attention, setting up a deeper conspiracy."
+    },
+    {
+      "ep": 14,
+      "arc": "Act 2",
+      "role_type": "secret clue",
+      "title": "Echoes of a Newborn",
+      "shock_hook_3s": "Lyra projects a flickering image of a newborn with a scar, as Riv's eyes widen in shock.",
+      "core_event": "In a dim backroom, Lyra shows Riv a hidden memory: a newborn with a scar similar to Riv's sibling's. She reveals a silver ear cuff, matching the one found in the Weaver's workshop.",
+      "clue_planted": "The silver ear cuff found in the Weaver's workshop matches Lyra's, linking her to the hidden memory.",
+      "cliffhanger_cut": "Lyra's eyes flicker as she whispers, 'I thought I could hide it forever.'",
+      "next_ep_handoff": "Riv now knows Lyra's secret motive, but the Loom's overload looms."
+    },
+    {
+      "ep": 15,
+      "arc": "Act 2",
+      "role_type": "betrayal",
+      "title": "Maternal Betrayal",
+      "shock_hook_3s": "Lyra pulls a dagger, her eyes burning with cold resolve.",
+      "core_event": "Lyra confesses to Riv that she is the biological mother of his paralyzed sibling and that the Master Weaver is Karan, the elder syndicate head who orchestrated the family tragedy. She reveals that she has been funding the Loom to keep her child alive, betraying Riv and the city.",
+      "clue_planted": "The reveal of Karan orchestrating the tragedy foreshadows the ultimate betrayal.",
+      "cliffhanger_cut": "Karan's silhouette looms, crystal glowing, the air thick with impending doom.",
+      "next_ep_handoff": "Riv must decide whether to sacrifice his memories to stop Karan."
+    },
+    {
+      "ep": 16,
+      "arc": "Act 2",
+      "role_type": "secret clue",
+      "title": "Silver Echo",
+      "shock_hook_3s": "Lyra's Mirage Lens flickers, exposing a hidden cuff.",
+      "core_event": "Riv infiltrates the Master Weaver's workshop, his Echo Blades humming as he pries open a sealed vault; inside lies a polished silver ear cuff identical to Lyra's, still warm from recent wear, and a cracked crystal humming with residual memory.",
+      "clue_planted": "The cuff's unique engraving matches Lyra's ear cuff, hinting her secret involvement with the Loom.",
+      "cliffhanger_cut": "A faint pulse races through the crystal—",
+      "next_ep_handoff": "The pulse triggers an alarm; the Vital Loom begins to overload, and Riv races toward the control room as the city’s neon flickers, setting up episode 17."
+    },
+    {
+      "ep": 17,
+      "arc": "Act 2",
+      "role_type": "humiliation",
+      "title": "Silent Extraction",
+      "shock_hook_3s": "Riv's dagger slips, his throat goes mute.",
+      "core_event": "Desperate to harvest a key memory from a terrified donor, Riv forces the extraction; the crystal erupts, burning his vocal cords and leaving him speechless for a full day, while the donor collapses, whispering a fragmented scar‑symbol before dying.",
+      "clue_planted": "The donor's dying memory flashes a glyph identical to the one on Riv's mother's scar, deepening the mystery.",
+      "cliffhanger_cut": "The room goes black, and a shadow steps forward—",
+      "next_ep_handoff": "Lyra emerges from the darkness, offering a risky plan to divert the Loom's surge, propelling the story into episode 18."
+    },
+    {
+      "ep": 18,
+      "arc": "Act 2",
+      "role_type": "brain-over-brawn win",
+      "title": "Circuit Gambit",
+      "shock_hook_3s": "Lyra flips the Loom's switch, lights flicker.",
+      "core_event": "Using the silence from his loss of speech, Riv silently hacks the Loom's power grid; together with Lyra, they reroute the surge through an abandoned conduit, outsmarting Karan's enforcers and creating a temporary safe zone inside the heart of the market.",
+      "clue_planted": "Riv decodes a hidden glyph on the power core that links Karan to his mother's forgotten memory, confirming a familial tie.",
+      "cliffhanger_cut": "The core hums louder, cracking the floor—",
+      "next_ep_handoff": "A scream echoes as Lyra's child, Riv's paralyzed sibling, is wheeled in on a life‑support pod, forcing a confrontation in episode 19."
+    },
+    {
+      "ep": 19,
+      "arc": "Act 2",
+      "role_type": "emotional gut-punch",
+      "title": "Mother's Mirage",
+      "shock_hook_3s": "Lyra drops the Mirage Lens, projecting a newborn's face.",
+      "core_event": "Lyra projects a memory of a newborn cradled in neon light; the baby's scar mirrors Riv's sister's, and Lyra confesses she funded the Vital Loom to keep that child alive, revealing her hidden motive and shattering Riv's trust.",
+      "clue_planted": "The projected memory shows the exact scar pattern that matches the glyph on Riv's mother's birthmark, tying all threads together.",
+      "cliffhanger_cut": "Lyra's eyes flash with tears, then a gun clicks—",
+      "next_ep_handoff": "Karan steps from the shadows, mask in hand, demanding answers as the tension spikes into episode 20."
+    },
+    {
+      "ep": 20,
+      "arc": "Act 2",
+      "role_type": "betrayal",
+      "title": "Weaver's Truth",
+      "shock_hook_3s": "Karan lifts his mask, revealing his true face.",
+      "core_event": "Karan reveals himself as the elder syndicate head who ordered Riv's parents' execution; Lyra, trembling, admits she is the biological mother of Riv's sibling, and the Master Weaver's plans were a cover for their twisted salvation; Riv's world collapses as loyalties shatter.",
+      "clue_planted": "Karan's sigil matches the glyph on Riv's mother's birthmark, confirming the ultimate betrayal.",
+      "cliffhanger_cut": "A hidden door bursts open, darkness swallowing them—",
+      "next_ep_handoff": "Riv faces the agonizing choice to sacrifice his remaining memories to stop Karan, setting the stage for episode 21."
+    },
+    {
+      "ep": 21,
+      "arc": "Act 3",
+      "role_type": "shock hook",
+      "title": "Rift in the Loom",
+      "shock_hook_3s": "Riv's Echo Blades ignite, slicing a crystal that glows with a familiar glyph.",
+      "core_event": "They slip into the Vital Loom's core, setting a memory overload charge. The Master Weaver spots them; Riv injects a stolen fragment of his mother's voice, destabilizing the crystal. The Loom shudders as memories bleed, threatening collapse.",
+      "clue_planted": "The glyph on the crystal matches Riv's mother's birthmark, hinting the final memory lies within his burned past.",
+      "cliffhanger_cut": "The Loom's core hums, then cracks—",
+      "next_ep_handoff": "Lyra scrambles to retrieve the fragment before the Loom's defenses activate."
+    },
+    {
+      "ep": 22,
+      "arc": "Act 3",
+      "role_type": "humiliation",
+      "title": "Mask of the Shadowsilk",
+      "shock_hook_3s": "A Shadowsilk enforcer's mask falls, revealing the scar Riv bears.",
+      "core_event": "Riv and Lyra are ambushed; the enforcer forces Riv to surrender the memory of his sibling's laughter. Humiliated, Riv watches as his past is taken, while the enforcer taunts him for his arrogance.",
+      "clue_planted": "The enforcer's mask bears the same glyph, tying him to the Loom's core.",
+      "cliffhanger_cut": "The enforcer smirks, 'You think you can play with memories, kid?'—",
+      "next_ep_handoff": "Riv swears vengeance, planning a counterattack."
+    },
+    {
+      "ep": 23,
+      "arc": "Act 3",
+      "role_type": "brain-over-brawn win",
+      "title": "Echoes of Deception",
+      "shock_hook_3s": "Riv whispers a lullaby into a crystal, and the Weaver's eyes glaze, as the room falls silent.",
+      "core_event": "He weaves a false memory of the Loom's collapse into the Weaver's mind, luring him into a trap. The Weaver steps into the trap, convulsing as the crystal shatters.",
+      "clue_planted": "The lullaby is a fragment of his mother's voice, hinting the hidden memory needed to collapse the Loom.",
+      "cliffhanger_cut": "The Weaver's body trembles, but the trap's timer ticks—",
+      "next_ep_handoff": "Lyra discovers a hidden code in the crystal shards."
+    },
+    {
+      "ep": 24,
+      "arc": "Act 3",
+      "role_type": "secret clue",
+      "title": "Mirage's Secret",
+      "shock_hook_3s": "Lyra's Mirage Lens flickers, revealing a neon glyph in the market.",
+      "core_event": "She decodes the glyph as a key to a hidden data node that can override the Loom. The node pulses with dormant power, offering a path to force the Loom to shut down.",
+      "clue_planted": "The glyph matches the one on the Loom's core, confirming the node's connection to the memory network.",
+      "cliffhanger_cut": "The Lens zooms on a blinking node—",
+      "next_ep_handoff": "Riv must decide whether to activate the node at the cost of his memories."
+    },
+    {
+      "ep": 25,
+      "arc": "Act 3",
+      "role_type": "betrayal",
+      "title": "Blood in the Loom",
+      "shock_hook_3s": "A familiar silhouette holds a silver cuff, the same as Lyra's.",
+      "core_event": "Lyra's mother reveals her betrayal, offering a memory to free the sibling. She pulls a lever, and the Loom's heart begins to pulse, threatening to ignite the city.",
+      "clue_planted": "The cuff is Lyra's ear cuff, confirming her maternal link and the hidden motive.",
+      "cliffhanger_cut": "She pulls a lever, and the Loom's heart begins to pulse—",
+      "next_ep_handoff": "Riv races to stop the pulse before the city burns."
+    },
+    {
+      "ep": 26,
+      "arc": "Act 3",
+      "role_type": "shock hook",
+      "title": "Pulse of the Loom",
+      "shock_hook_3s": "A deafening crack shatters the neon, and Riv's daggers erupt in raw memory fire.",
+      "core_event": "Riv bursts into the Vital Loom's control chamber, slamming the override console. Lyra projects a fragmented memory of the Master Weaver, exposing a hidden sub‑protocol that accelerates the pulse. Riv hacks the system, but the pulse spikes, threatening to rip the city’s memory grid.",
+      "clue_planted": "Lyra spots a broken silver ear cuff etched with the same glyph seen on a vendor’s crystal, hinting at a personal link.",
+      "cliffhanger_cut": "Riv's voice cuts off: “The core is already—”",
+      "next_ep_handoff": "The scene jumps to Riv’s desperate scramble as the Loom’s energy surges, forcing him to choose between the pulse and a hidden backup."
+    },
+    {
+      "ep": 27,
+      "arc": "Act 3",
+      "role_type": "brain-over-brawn win",
+      "title": "Memory Loop",
+      "shock_hook_3s": "Riv's eyes flare teal as he rewrites the Loom's code with a single breath.",
+      "core_event": "Using the burned fragment of his mother's memory, Riv creates a feedback loop that stalls the pulse without brute force. He redirects the energy into a containment field, buying seconds for Lyra to plant the sabotage charge. The chamber hums as the loop stabilizes, turning raw power into a ticking clock.",
+      "clue_planted": "The feedback loop reveals the glyph matching Riv’s mother’s birthmark, confirming the hidden memory is the key to collapse.",
+      "cliffhanger_cut": "Lyra whispers, “The Rift is forming, and it’s not—”",
+      "next_ep_handoff": "The camera pans to a cracked crystal on a market stall, its glow pulsing in sync with the emerging Rift."
+    },
+    {
+      "ep": 28,
+      "arc": "Act 3",
+      "role_type": "secret clue",
+      "title": "Silk’s Whisper",
+      "shock_hook_3s": "A flicker of teal light dances across Lyra’s Mirage Lens, revealing a hidden node.",
+      "core_event": "Lyra follows the faint signal to a forgotten data vault beneath the market. Inside, a dormant data node awakens, displaying a cascade of encrypted schematics. The node projects a silhouette—an unknown figure wearing the same silver ear cuff, suggesting a new player in the shadows.",
+      "clue_planted": "The node’s header bears the cracked crystal glyph, tying the emerging threat to the Loom’s collapse.",
+      "cliffhanger_cut": "The node whispers a name: “K‑Zero—”",
+      "next_ep_handoff": "Riv hears the whisper through the Loom’s resonance, realizing the name belongs to someone from his past."
+    },
+    {
+      "ep": 29,
+      "arc": "Act 3",
+      "role_type": "emotional gut-punch",
+      "title": "Last Echo",
+      "shock_hook_3s": "Riv kneels beside his paralyzed sibling, tears mixing with neon rain.",
+      "core_event": "Riv decides to sacrifice his remaining memories. He transfers the final fragment of his mother’s memory into the Loom, triggering a controlled Memory Rift. The city trembles as shards of collective recollection explode outward, freeing the Vital Loom’s grip but erasing Riv’s identity. Lyra watches, heart breaking, as Riv’s amber eyes dim.",
+      "clue_planted": "The released memory shows the exact birthmark glyph, confirming the mother’s truth and sealing Riv’s sacrifice.",
+      "cliffhanger_cut": "A distant siren wails: “All units—”",
+      "next_ep_handoff": "The siren’s echo fades into the sound of the data node activating, its teal glow spreading across the ruined market."
+    },
+    {
+      "ep": 30,
+      "arc": "Act 3",
+      "role_type": "boss reveal",
+      "title": "Ashes of Memory",
+      "shock_hook_3s": "The shattered Loom erupts, and a cloaked figure steps from the fire, eyes glowing teal.",
+      "core_event": "The Master Weaver is unmasked as the elder syndicate head who ordered Riv’s family’s execution. He laughs, revealing he engineered the entire Rift to purge the city and rise anew. As the data node fully awakens, it projects a new hierarchy—K‑Zero, a silent AI born from the collective memories, now poised to dominate. Lyra drops her Mirage Lens, realizing the battle has only begun.",
+      "clue_planted": "The node’s core displays the same cracked glyph, now pulsing as a beacon for the next power.",
+      "cliffhanger_cut": "A new silhouette emerges from the shadows, eyes blazing teal—“Welcome home, Riv—”",
+      "next_ep_handoff": "The silhouette’s voice fades, leaving the audience with the promise of a fresh conflict in Season 2."
+    }
+  ],
+  "critic_audit": {
+    "readiness_score": 9.2,
+    "copyright_clean": true,
+    "strengths": [
+      "Exquisite psychological pressure",
+      "Agonizing moral trap",
+      "High emotional stakes"
+    ],
+    "fixes_applied": [
+      "Rewrote episode 7 to improve the shock hook",
+      "Added more foreshadowing clues in episodes 14 and 23",
+      "Tightened the plot in episodes 20 and 25"
+    ],
+    "audited_at": "2026-12-27T00:07:25.153583+00:00"
+  },
+  "created_at": "2026-12-27T00:07:25.153603+00:00",
+  "status": "REVIEW_READY"
+}
