@@ -5785,6 +5785,68 @@
         "likes": null,
         "comments": null
       }
+    },
+    {
+      "timestamp": "2026-12-27T14:34:18.513979+00:00",
+      "brand_id": "brand_5_cinedecode",
+      "blueprint_id": "original",
+      "song_mode": false,
+      "story_ad_mode": true,
+      "song_id": "",
+      "title": "Hostel Ke 3 Dost Aur 27 Rupaye",
+      "hook": "College hostel ke kamre me raat ke barah baje teeno dost baithe the.",
+      "caption": "College hostel ke 3 dosto ki sachhi kahani jo poori soch badal degi! #StudentMindset #HostelLife #SelfGrowth #KageRise",
+      "tags": [
+        "student mindset",
+        "hostel life",
+        "dopamine trap",
+        "self growth",
+        "indian youth"
+      ],
+      "topic": "How two hostel friends blew their allowance while the third built long-term value through discipline.",
+      "summary": "A deep dive into three college friends who took completely different paths with their pocket money during hostel life.",
+      "template": "zack_rapid",
+      "recovery_mode": false,
+      "duration": 42.13,
+      "beats_count": 9,
+      "quality_score": 3,
+      "visual_score": 9.9,
+      "visual_fixes": 0,
+      "aira_verdict": "Solid 13-beat narrative flow with strong emotional contrast and clear actionable takeaway.",
+      "image_providers": [
+        "panchatantra_stock_v22"
+      ],
+      "tts_engine": "gemini_1call",
+      "publish": {
+        "vault": {
+          "status": "ok",
+          "asset_id": 952705362,
+          "blob_sha": "c683e80f92ec19726ba3d64d4ded7a915402f7ba",
+          "filename": "brand_5_cinedecode_20261227_1432_Hostel_Ke_3_Dost_Aur_27_Rupaye.mp4",
+          "asset_api_url": "https://api.github.com/repos/arpitiv/reel-studio-agent/releases/assets/952705362",
+          "download_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/reels-vault/brand_5_cinedecode_20261227_1432_Hostel_Ke_3_Dost_Aur_27_Rupaye.mp4",
+          "size_bytes": 11215083
+        },
+        "drive": {
+          "status": "skipped",
+          "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy."
+        },
+        "instagram": {
+          "status": "ok",
+          "provider": "make_webhook",
+          "ig_user_id": "17841475136584035",
+          "response": "Accepted"
+        },
+        "youtube": {
+          "status": "ok",
+          "video_id": "_DYQa2ma44c"
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
     }
   ]
 }
