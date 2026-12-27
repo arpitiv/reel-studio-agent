@@ -1,6 +1,8 @@
-"""AIRA Studio OS v27.1 — Kaliyuga-Grade Gemini Native Voice Engine + Exact Speech Alignment + Hindi Gender Guard."""
+"""AIRA Studio OS v27.2 — Kaliyuga-Grade Gemini Native Voice Engine + Exact Speech Alignment + Hindi Gender Guard."""
 import os
 import re
+import json
+import time
 import wave
 import base64
 import requests
@@ -77,7 +79,7 @@ def sanitize_dialogue_gender(
     cleaned = []
     for item in dialogue_lines or []:
         spk = str(item.get("speaker") or speaker_a).strip()
-        txt = str(item.get("line") or "").strip()
+        txt = re.sub(r"\*{1,2}", "", str(item.get("line") or "")).strip()
         if not txt or spk.upper() in ("NONE", "SFX", "BG", "SYSTEM", "ACTION"):
             continue
         is_a = spk.upper() == speaker_a.upper()
@@ -110,7 +112,7 @@ def align_dialogue_to_audio(samples: np.ndarray, sr: int, dialogue_lines: list[d
     chunks = []
     for item in dialogue_lines:
         spk = str(item.get("speaker") or "").strip()
-        txt = str(item.get("line") or "").strip()
+        txt = re.sub(r"\*{1,2}", "", str(item.get("line") or "")).strip()
         if not txt or spk.upper() in ("NONE", "SFX", "BG", "SYSTEM", "ACTION"):
             continue
         words = txt.split()
@@ -177,6 +179,74 @@ def align_dialogue_to_audio(samples: np.ndarray, sr: int, dialogue_lines: list[d
     return windows
 
 
+def _trim_pcm16_silence(pcm_bytes: bytes, sr: int = 24000, thresh: float = 0.012, pad_s: float = 0.04) -> np.ndarray:
+    """Trims dead leading/trailing silence from 24kHz PCM16 turn audio so turn transitions stay snappy."""
+    if not pcm_bytes:
+        return np.zeros(0, dtype=np.float32)
+    arr = np.frombuffer(pcm_bytes, dtype=np.int16).astype(np.float32) / 32768.0
+    if len(arr) == 0:
+        return arr
+    active = np.where(np.abs(arr) > thresh)[0]
+    if len(active) == 0:
+        return arr
+    pad = int(pad_s * sr)
+    s0 = max(0, int(active[0]) - pad)
+    s1 = min(len(arr), int(active[-1]) + pad)
+    return arr[s0:s1]
+
+
+def _synthesize_single_speaker_pcm(
+    text_lines: list[str],
+    speaker_name: str,
+    voice_name: str,
+    keys: list[str],
+    tts_models: list[str],
+    key_offset: int = 0,
+) -> bytes | None:
+    """Synthesizes one speaker turn using strict single-speaker voiceConfig (0% voice-swap risk)."""
+    gender = "FEMALE" if is_female_voice(voice_name) else "MALE"
+    clean_script = "\n".join(re.sub(r"\*{1,2}", "", ln).strip() for ln in text_lines if ln.strip())
+    if not clean_script:
+        return None
+    prompt = (
+        f"Perform these intense Hindi-English (Hinglish) anime drama lines as {speaker_name} ({gender} voice) "
+        "with raw, human-like emotional acting, crisp anime dub pacing, whisper on secrets, and explosive intensity on shocks. "
+        "Zero robotic monotone. Speak ONLY the dialogue text cleanly without reading any labels:\n\n"
+        + clean_script
+    )
+    payload = {
+        "contents": [{"parts": [{"text": prompt}]}],
+        "generationConfig": {
+            "responseModalities": ["AUDIO"],
+            "speechConfig": {
+                "voiceConfig": {
+                    "prebuiltVoiceConfig": {"voiceName": voice_name}
+                }
+            },
+        },
+    }
+    n_keys = len(keys)
+    for model in tts_models:
+        for step in range(n_keys):
+            key = keys[(key_offset + step) % n_keys]
+            url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={key}"
+            try:
+                r = requests.post(url, json=payload, timeout=75)
+                if r.status_code == 200:
+                    parts = r.json()["candidates"][0]["content"]["parts"]
+                    for part in parts:
+                        b64 = (part.get("inlineData") or {}).get("data")
+                        if b64:
+                            return base64.b64decode(b64)
+                elif r.status_code in (400, 404):
+                    break
+                elif r.status_code == 429:
+                    time.sleep(0.4)
+            except Exception as e:
+                print(f"[Voice/Turn] err ({model}): {e}")
+    return None
+
+
 def _try_gemini_two_speaker_tts(
     dialogue_lines: list[dict],
     speaker_a: str,
@@ -208,75 +278,109 @@ def _try_gemini_two_speaker_tts(
     if not cleaned:
         return False
 
-    # v27.1 VOICE SWAP GUARD:
-    # If only 1 unique speaker speaks in this act (common in Act 1 hooks!), use single-speaker voiceConfig
-    # so Gemini multi-speaker TTS NEVER accidentally defaults to speaker_a's (male) voice for a female line!
-    unique_speakers = list(dict.fromkeys(item["speaker"] for item in cleaned))
-    if len(unique_speakers) == 1:
-        solo_spk = unique_speakers[0]
-        solo_voice = voice_a if solo_spk.upper() == speaker_a.upper() else voice_b
-        solo_gender = "FEMALE" if is_female_voice(solo_voice) else "MALE"
-        solo_script = "\n".join(item["line"] for item in cleaned)
-        prompt = (
-            f"Perform these intense Hindi-English (Hinglish) anime drama lines as {solo_spk} ({solo_gender} voice) "
-            "with raw, human-like emotional acting, crisp pacing, whisper on secrets, and explosive intensity on shocks. "
-            "Zero robotic monotone. Speak ONLY the lines cleanly:\n\n"
-            + solo_script
-        )
-        speech_cfg = {
-            "voiceConfig": {
-                "prebuiltVoiceConfig": {"voiceName": solo_voice}
-            }
-        }
-        mode_tag = f"Single-Speaker Lock ({solo_spk}->{solo_voice})"
-    else:
-        fem_a = "FEMALE" if is_female_voice(voice_a) else "MALE"
-        fem_b = "FEMALE" if is_female_voice(voice_b) else "MALE"
-        script_lines = [f"{item['speaker']}: {item['line']}" for item in cleaned]
-        prompt = (
-            "Perform this intense Hindi-English (Hinglish) anime drama scene with raw, human-like emotional acting. "
-            f"STRICT VOICE LOCK: {speaker_a} MUST ALWAYS use {fem_a} voice ({voice_a}), and {speaker_b} MUST ALWAYS use {fem_b} voice ({voice_b}). "
-            "NEVER swap speaker voices or genders on any line. Crisp anime trailer pacing, whisper on secrets, explosive intensity on shocks. "
-            "Zero robotic monotone. Speak ONLY the dialogue lines cleanly:\n\n"
-            + "\n".join(script_lines)
-        )
-        speech_cfg = {
-            "multiSpeakerVoiceConfig": {
-                "speakerVoiceConfigs": [
-                    {"speaker": speaker_a, "voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice_a}}},
-                    {"speaker": speaker_b, "voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice_b}}},
-                ]
-            }
-        }
-        mode_tag = f"Multi-Speaker Lock ({speaker_a}->{voice_a}, {speaker_b}->{voice_b})"
+    # v27.2 PER-TURN SINGLE-SPEAKER VOICE LOCK (100% eliminates female-gets-male-voice drift!)
+    # Group consecutive lines by speaker, synthesize each turn with strict single-speaker voiceConfig,
+    # stitch with crisp 0.14s dramatic beat pauses, and save exact millisecond timings JSON!
+    turns: list[dict] = []
+    for item in cleaned:
+        if turns and turns[-1]["speaker"] == item["speaker"]:
+            turns[-1]["lines"].append(item["line"])
+        else:
+            turns.append({"speaker": item["speaker"], "lines": [item["line"]]})
 
+    sr = 24000
+    gap_samples = np.zeros(int(0.14 * sr), dtype=np.float32)
+    chunks: list[np.ndarray] = []
+    timings: list[dict] = []
+    cursor_s = 0.0
+    per_turn_ok = True
+
+    for t_idx, turn in enumerate(turns):
+        spk = turn["speaker"]
+        vname = voice_a if spk.upper() == speaker_a.upper() else voice_b
+        pcm = _synthesize_single_speaker_pcm(turn["lines"], spk, vname, keys, tts_models, key_offset=t_idx)
+        if not pcm:
+            per_turn_ok = False
+            break
+        arr = _trim_pcm16_silence(pcm, sr=sr)
+        if len(arr) < int(0.15 * sr):
+            per_turn_ok = False
+            break
+        dur_s = len(arr) / float(sr)
+        # Split turn duration proportionally by char weight if multiple lines in same turn
+        weights = [max(4, len(ln)) for ln in turn["lines"]]
+        tot_w = float(sum(weights))
+        sub_cursor = cursor_s
+        for ln, w in zip(turn["lines"], weights):
+            ln_dur = dur_s * (w / tot_w)
+            timings.append({
+                "start_s": round(sub_cursor, 4),
+                "end_s": round(sub_cursor + ln_dur, 4),
+                "speaker": spk,
+                "line": ln,
+            })
+            sub_cursor += ln_dur
+        chunks.append(arr)
+        cursor_s += dur_s
+        if t_idx < len(turns) - 1:
+            chunks.append(gap_samples)
+            cursor_s += len(gap_samples) / float(sr)
+        time.sleep(0.25)
+
+    if per_turn_ok and chunks:
+        full_arr = np.clip(np.concatenate(chunks), -0.99, 0.99)
+        pcm_out = (full_arr * 32767.0).astype(np.int16).tobytes()
+        _write_pcm_to_wav(pcm_out, out_wav, sr=sr)
+        try:
+            with open(out_wav + ".timings.json", "w", encoding="utf-8") as tf:
+                json.dump({"sr": sr, "duration_s": round(cursor_s, 4), "lines": timings}, tf, ensure_ascii=False, indent=2)
+        except Exception:
+            pass
+        print(f"[Voice v27.2] Per-Turn Single-Speaker Lock OK ({len(turns)} turns, {cursor_s:.2f}s, 0% voice-swap)")
+        return True
+
+    # Fallback: Gemini multi-speaker single call (only if per-turn exhausted quota)
+    fem_a = "FEMALE" if is_female_voice(voice_a) else "MALE"
+    fem_b = "FEMALE" if is_female_voice(voice_b) else "MALE"
+    script_lines = [f"{item['speaker']}: {item['line']}" for item in cleaned]
+    prompt = (
+        "Perform this intense Hindi-English (Hinglish) anime drama scene with raw, human-like emotional acting. "
+        f"STRICT VOICE LOCK: {speaker_a} MUST ALWAYS use {fem_a} voice ({voice_a}), and {speaker_b} MUST ALWAYS use {fem_b} voice ({voice_b}). "
+        "NEVER swap speaker voices or genders on any line. Crisp anime trailer pacing, whisper on secrets, explosive intensity on shocks. "
+        "Zero robotic monotone. Speak ONLY the dialogue lines cleanly:\n\n"
+        + "\n".join(script_lines)
+    )
     payload = {
         "contents": [{"parts": [{"text": prompt}]}],
         "generationConfig": {
             "responseModalities": ["AUDIO"],
-            "speechConfig": speech_cfg,
+            "speechConfig": {
+                "multiSpeakerVoiceConfig": {
+                    "speakerVoiceConfigs": [
+                        {"speaker": speaker_a, "voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice_a}}},
+                        {"speaker": speaker_b, "voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice_b}}},
+                    ]
+                }
+            },
         },
     }
-
     for model in tts_models:
         for key in keys:
             url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={key}"
             try:
                 r = requests.post(url, json=payload, timeout=90)
                 if r.status_code == 200:
-                    data = r.json()
-                    parts = data["candidates"][0]["content"]["parts"]
+                    parts = r.json()["candidates"][0]["content"]["parts"]
                     for part in parts:
-                        inline = part.get("inlineData") or {}
-                        b64 = inline.get("data")
+                        b64 = (part.get("inlineData") or {}).get("data")
                         if b64:
                             _write_pcm_to_wav(base64.b64decode(b64), out_wav, sr=24000)
-                            print(f"[Voice] Gemini Native TTS OK ({model} · {mode_tag})")
+                            print(f"[Voice v27.2] Multi-Speaker Fallback OK ({model})")
                             return True
                 elif r.status_code in (400, 404):
                     break
             except Exception as e:
-                print(f"[Voice] Gemini TTS attempt error ({model}): {e}")
+                print(f"[Voice] Gemini TTS fallback error ({model}): {e}")
     return False
 
 

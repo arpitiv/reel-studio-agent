@@ -1,4 +1,4 @@
-"""AIRA Studio OS v26.0 — Kaliyuga-Grade 2D Dark Manhwa Image Engine (Zero Scanline, Zero 3D Portrait)."""
+"""AIRA Studio OS v27.2 — Kaliyuga-Grade 2D Dark Manhwa Image Engine (Zero Scanline, Zero 3D Portrait)."""
 import os
 import io
 import time
@@ -55,9 +55,13 @@ _CF_IDX = 0
 
 
 MANGA_2D_LOCK = (
-    "Masterpiece 2D Japanese manga & Korean manhwa webtoon panel, razor-sharp black ink lineart, "
-    "dramatic cel-shading, cinematic rim lighting, consistent character face hair and outfit, "
-    "NO 3D render, NO photorealism, NO text, NO speech bubbles, NO watermarks, NO logos. "
+    "Flat 2D Japanese anime & Korean manhwa webtoon keyframe, bold black ink outlines, crisp hard-edge cel-shading, "
+    "Solo Leveling and Jujutsu Kaisen 2D animation art style, dramatic rim lighting, consistent character face hair and outfit, "
+    "STRICTLY NO 3D render, NO CGI, NO semi-realistic airbrush painting, NO smooth 3D skin, NO photorealism, NO text, NO speech bubbles, NO watermarks. "
+)
+NEGATIVE_2D_MANGA = (
+    "3d render, cgi, blender, unreal engine, photorealistic, realistic, semi-realistic painting, "
+    "airbrushed, oil painting, smooth 3d skin, doll face, blurry, watermark, text, speech bubble, logo"
 )
 
 
@@ -133,7 +137,7 @@ def _try_cloudflare_flux(prompt: str, seed: int, steps: int = 4, model_path: str
         acc, tok = _CF_ACCOUNTS[pos]
         url = f"https://api.cloudflare.com/client/v4/accounts/{acc}/ai/run/{model_path}"
         headers = {"Authorization": f"Bearer {tok}", "Content-Type": "application/json"}
-        body = {"prompt": prompt, "steps": max(1, min(8, int(steps)))} if "flux" in model_path else {"prompt": prompt}
+        body = {"prompt": prompt, "steps": max(1, min(8, int(steps)))} if "flux" in model_path else {"prompt": prompt, "negative_prompt": NEGATIVE_2D_MANGA}
         try:
             r = requests.post(url, headers=headers, json=body, timeout=65)
             if r.status_code == 200:
@@ -228,11 +232,11 @@ def generate_square_panel(prompt: str, out_path: str, seed: int = 424242, accent
         providers = [
             ("paid_imagen", lambda s, p=cur_prompt: _try_paid_gemini_image(p)),
             ("cf_flux_s4", lambda s, p=cur_prompt: _try_cloudflare_flux(p, s, steps=4, model_path="@cf/black-forest-labs/flux-1-schnell")),
+            ("cf_flux_s6", lambda s, p=cur_prompt: _try_cloudflare_flux(p, s + 13, steps=6, model_path="@cf/black-forest-labs/flux-1-schnell")),
             ("gemini_img", lambda s, p=cur_prompt: _try_gemini_native_image(p)),
             ("hf_flux", lambda s, p=cur_prompt: _try_hf_flux(p, s)),
             ("cf_sdxl_lt", lambda s, p=cur_prompt: _try_cloudflare_flux(p, s, steps=4, model_path="@cf/stabilityai/stable-diffusion-xl-base-1.0")),
             ("pollinations_flux", lambda s, p=cur_prompt: _try_pollinations_flux(p, s, model="flux")),
-            ("pollinations_turbo", lambda s, p=cur_prompt: _try_pollinations_flux(p, s, model="turbo")),
         ]
         for pname, fn in providers:
             raw = fn(cur_seed)

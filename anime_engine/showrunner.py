@@ -1,5 +1,6 @@
 """5-Pass Deep Writers' Room, Mid-Season Pivot, AI Critic Audit, Episode Recheck & Scriptwriter."""
 import os
+import re
 import json
 import time
 import random
@@ -661,7 +662,11 @@ Category Style: {cat['art_style']}
 Speaker A: {char_a['name']} (Voice: {cat['voices']['A']}) — Visual DNA: {char_a['visual_dna']}
 Speaker B: {char_b['name']} (Voice: {cat['voices']['B']}) — Visual DNA: {char_b['visual_dna']}
 STRICT HINDI GRAMMAR LOCK: Match Hindi 1st-person verb gender to the speaker's actual voice/character gender (female uses -gi / -rahi hoon / -thi; male uses -ga / -raha hoon / -tha). NEVER give a female speaker 'maarunga' or 'karunga'!
-POWER-WORD HIGHLIGHT LOCK: In every dialogue line, CAPITALIZE 1-2 high-impact dramatic words (e.g., "par RUDRA ek kadam bhi peeche NAHI HATA!", "DO TUKDON MEIN KHATAM!") so our compositor highlights them in glowing gold!
+NATURAL BOLLYWOOD/ANIME-DUB HINGLISH LOCK (CRITICAL — READ EXAMPLES):
+- Write crisp, natural spoken Hindi-English like Solo Leveling / Death Note Hindi Dub or Mirzapur — NEVER awkward literal English translations!
+- BAD (NEVER WRITE): "Mere seene se LAL khoon nikal raha, dimaag mein CHAOS baj raha!" / "Mera PAWN block tumhare MEMORIES ko CORRUPT karti!" / "Ab FINAL move aati!" / "PAIN mujhe kill karega!"
+- GOOD (WRITE LIKE THIS): "Seene se KHOON beh raha hai, par abhi khel KHATAM nahi hua!" / "Meri ek CHAAL teri saari yaadein MITA degi!" / "Ab aakhri CHAAL meri hai... baazi abhi ZINDA hai!" / "Yeh dard mujhe TOD nahi sakta!"
+- ZERO markdown stars (**word**) inside dialogue! Instead, simply CAPITALIZE 1-2 natural punch words (e.g., "KHOON", "KHATAM", "CHECKMATE") so our compositor highlights them in glowing gold!
 Previous Episode Exact Last Line: {prev_ending}
 Current Episode Locked Beat: {json.dumps(cur_beat, ensure_ascii=False)}
 Next Episode Setup: {json.dumps(next_beat, ensure_ascii=False)}
@@ -693,9 +698,10 @@ Return strict JSON:
   "cuts": [
     {{
       "panel": "p1",
-      "mode": "zoom_in / zoom_out / pan_lr / pan_rl",
-      "fx": "normal / shake / chroma / split / twist_shock",
+      "mode": "zoom_in / zoom_out / crash_zoom / pan_lr / pan_rl",
+      "fx": "normal / shake / chroma / multipanel / split / twist_shock",
       "trans": "cut / slash / impact / whip / sakuga",
+      "sfx_word": "optional BOOM! / SLASH! / CRACK! on action hits else empty",
       "speaker": "{char_a['name']}",
       "subtitle": "Short punchy Hinglish subtitle line (3-8 words)"
     }}
@@ -738,6 +744,38 @@ IMPORTANT (10/10 CINEMA + 90% COLD-VIEWER MAGNET RULES):
         critique_note = issues or "Sharpen 3s cold-viewer hook, remove any recap/cliche, and ensure 14-18 distinct high-drama panels."
         time.sleep(2)
     sb = sb or best_sb
+    # v27.2 DEDICATED HINGLISH DIALOGUE POLISH PASS (eliminates broken AI grammar & English-slop!)
+    try:
+        polish_sys = (
+            "You are India's #1 Hindi Anime Dub Dialogue Director (Solo Leveling / Death Note Hindi Dub level). "
+            "Rewrite these Hinglish anime dialogue lines so EVERY SINGLE LINE sounds 100% natural, razor-sharp, "
+            "grammatically perfect spoken Hindi-English (Roman script, ZERO Devanagari, ZERO ** markdown stars). "
+            "STRICT RULES: (1) Keep exact same speaker names and exact same number of lines in act1_dialogue and act2_dialogue. "
+            "(2) Fix ALL awkward English-Hindi hybrids (like 'chaos baj raha', 'memories corrupt karti', 'move aati', 'pain kill karega'). "
+            "(3) Strictly match Hindi verb gender to each character's gender. "
+            "(4) Max 12 words per line. CAPITALIZE 1-2 dramatic words per line (plain CAPS, no asterisks). "
+            "Return strict JSON: {\"act1_dialogue\": [...], \"act2_dialogue\": [...], \"closing_line\": \"...\"}."
+        )
+        polish_in = {
+            "char_a": {"name": char_a.get("name"), "gender": char_a.get("gender", "male")},
+            "char_b": {"name": char_b.get("name"), "gender": char_b.get("gender", "female")},
+            "act1_dialogue": sb.get("act1_dialogue", []),
+            "act2_dialogue": sb.get("act2_dialogue", []),
+            "closing_line": sb.get("closing_line", ""),
+        }
+        polished = call_llm_json(polish_sys, json.dumps(polish_in, ensure_ascii=False), temperature=0.35, max_tokens=2048)
+        if isinstance(polished, dict):
+            p1 = polished.get("act1_dialogue") or []
+            p2 = polished.get("act2_dialogue") or []
+            if len(p1) >= 3 and len(p2) >= 3:
+                sb["act1_dialogue"] = [{"speaker": x.get("speaker", char_a["name"]), "line": re.sub(r"\*{1,2}", "", str(x.get("line", ""))).strip()} for x in p1]
+                sb["act2_dialogue"] = [{"speaker": x.get("speaker", char_b["name"]), "line": re.sub(r"\*{1,2}", "", str(x.get("line", ""))).strip()} for x in p2]
+                if polished.get("closing_line"):
+                    sb["closing_line"] = re.sub(r"\*{1,2}", "", str(polished["closing_line"])).strip()
+                print(f"[Showrunner v27.2] Hinglish Dialogue Polish Pass OK ({len(p1)}+{len(p2)} lines)")
+    except Exception as _pe:
+        print(f"[Showrunner v27.2] Dialogue polish skipped cleanly: {_pe}")
+
     sb["season_id"] = season_id
     sb["season_title"] = bible.get("title", season_id)
     sb["category"] = bible.get("category", "action_romance")

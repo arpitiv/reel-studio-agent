@@ -1,5 +1,6 @@
 """AIRA Studio OS v27.0 — World-Class Manga Master Dual Compositor (9:16 Short + 16:9 Movie)."""
 import os
+import json
 import math
 import wave
 import subprocess
@@ -652,10 +653,85 @@ def render_episode_dual(storyboard: dict, panel_paths: dict, act1_wav: str, act2
     n_end = int(3.0 * fps)
     fpc = n_vo / float(len(cuts))
 
-    # Build EXACT vocal-onset aligned subtitle windows from the actual Act 1 & Act 2 waveforms!
-    w1 = align_dialogue_to_audio(audio_meta["raw1"], audio_meta["sr"], storyboard.get("act1_dialogue") or [], offset_s=audio_meta["p1_s"])
-    w2 = align_dialogue_to_audio(audio_meta["raw2"], audio_meta["sr"], storyboard.get("act2_dialogue") or [], offset_s=audio_meta["p2_s"])
+    # v27.2 EXACT PER-TURN MILLISECOND TIMINGS (from voice_engine.py .timings.json) with waveform fallback!
+    def _load_exact_timings(wav_path: str, raw_arr: np.ndarray, dlg: list[dict], offset_s: float):
+        tpath = wav_path + ".timings.json"
+        if os.path.exists(tpath):
+            try:
+                tdata = json.loads(open(tpath, "r", encoding="utf-8").read())
+                tlines = tdata.get("lines") or []
+                orig_dur = float(tdata.get("duration_s") or 0.0)
+                actual_dur = len(raw_arr) / float(audio_meta["sr"]) if len(raw_arr) else orig_dur
+                scale = (actual_dur / orig_dur) if (orig_dur > 0.2 and actual_dur > 0.2) else 1.0
+                out_w = []
+                for item in tlines:
+                    s0 = offset_s + float(item["start_s"]) * scale
+                    s1 = offset_s + float(item["end_s"]) * scale
+                    spk_i = str(item.get("speaker") or "").strip()
+                    txt_i = re.sub(r"\*{1,2}", "", str(item.get("line") or "")).strip()
+                    if not txt_i:
+                        continue
+                    # Split long lines into crisp 2-part subtitle chunks if > 52 chars
+                    words = txt_i.split()
+                    if len(txt_i) > 52 and len(words) >= 6:
+                        mid = len(words) // 2
+                        p_a, p_b = " ".join(words[:mid]), " ".join(words[mid:])
+                        tm = s0 + (s1 - s0) * (len(p_a) / float(max(1, len(p_a) + len(p_b))))
+                        out_w.append((s0, tm, spk_i, p_a))
+                        out_w.append((tm, s1, spk_i, p_b))
+                    else:
+                        out_w.append((s0, s1, spk_i, txt_i))
+                if out_w:
+                    return out_w
+            except Exception:
+                pass
+        return align_dialogue_to_audio(raw_arr, audio_meta["sr"], dlg, offset_s=offset_s)
+
+    w1 = _load_exact_timings(act1_wav, audio_meta["raw1"], storyboard.get("act1_dialogue") or [], offset_s=audio_meta["p1_s"])
+    w2 = _load_exact_timings(act2_wav, audio_meta["raw2"], storyboard.get("act2_dialogue") or [], offset_s=audio_meta["p2_s"])
     _dlg_windows = [(s0 * fps, s1 * fps, sp, ch) for (s0, s1, sp, ch) in (w1 + w2)]
+
+    # v27.2 SPEAKER-TO-PANEL VISUAL LOCK + AUTO MANGA ENERGY
+    # Prevents showing Kaven's solo close-up while Zuri is speaking (or vice-versa)!
+    speaker_b = storyboard.get("char_b", {}).get("name", "AIRA")
+    panel_focus = {}
+    for _p in storyboard.get("panels", []):
+        pid = _p.get("id")
+        fc = str(_p.get("focus_char") or "BOTH").strip().upper()
+        if pid in imgs:
+            if fc in ("A", speaker_a.upper()):
+                panel_focus[pid] = "A"
+            elif fc in ("B", speaker_b.upper()):
+                panel_focus[pid] = "B"
+            else:
+                panel_focus[pid] = "BOTH"
+
+    panels_a = [k for k, v in panel_focus.items() if v in ("A", "BOTH")] or list(imgs.keys())
+    panels_b = [k for k, v in panel_focus.items() if v in ("B", "BOTH")] or list(imgs.keys())
+    a_ptr, b_ptr = 0, 0
+    for idx_c, c in enumerate(cuts):
+        mid_f = (idx_c + 0.5) * fpc
+        active_spk = ""
+        for _f0, _f1, _dsp, _ in _dlg_windows:
+            if _f0 - 4 <= mid_f <= _f1 + 4:
+                active_spk = _dsp.upper()
+                break
+        pk = c.get("panel", first_key)
+        if pk not in imgs:
+            pk = panels_b[b_ptr % len(panels_b)] if active_spk == speaker_b.upper() else panels_a[a_ptr % len(panels_a)]
+            c["panel"] = pk
+        pf = panel_focus.get(pk, "BOTH")
+        if active_spk == speaker_b.upper() and pf == "A":
+            c["panel"] = panels_b[b_ptr % len(panels_b)]
+            b_ptr += 1
+        elif active_spk == speaker_a.upper() and pf == "B":
+            c["panel"] = panels_a[a_ptr % len(panels_a)]
+            a_ptr += 1
+        # Auto-inject crisp Manga energy: 2x 2-panel split gutters + crash_zoom on impact beats
+        if idx_c in (3, 9) and idx_c + 1 < len(cuts) and c.get("fx") not in ("split", "twist_shock"):
+            c["fx"] = "multipanel"
+        if c.get("trans") in ("impact", "sakuga") and c.get("mode") in ("zoom_in", "pan_lr", "pan_rl"):
+            c["mode"] = "crash_zoom"
 
     for is_16x9, out_mp4 in [(False, out_9x16), (True, out_16x9)]:
         W, H = (1920, 1080) if is_16x9 else (1080, 1920)
@@ -741,9 +817,9 @@ def render_episode_dual(storyboard: dict, panel_paths: dict, act1_wav: str, act2
                 intense_cut = (tr in ("impact", "sakuga", "slash") or fx == "twist_shock")
                 clean_im = draw_manga_ink_frame(clean_im, accent, intense=intense_cut)
                 sfx_w = str(c.get("sfx_word") or "").strip().upper()
-                if not sfx_w and tr in MANGA_SFX_WORDS and lf <= 12:
+                if not sfx_w and tr in MANGA_SFX_WORDS and lf <= 16:
                     sfx_w = MANGA_SFX_WORDS[tr][ci % len(MANGA_SFX_WORDS[tr])]
-                if sfx_w and lf <= 12:
+                if sfx_w and lf <= 16:
                     clean_im = draw_manga_sfx(clean_im, sfx_w, lf, accent)
                 im = draw_overlay(clean_im, sub, spk, badge, accent, spk_colors, speaker_a)
                 last_ci = ci
@@ -776,6 +852,6 @@ def render_episode_dual(storyboard: dict, panel_paths: dict, act1_wav: str, act2
         ret = proc.wait()
         if ret != 0:
             raise RuntimeError(f"FFmpeg encode failed ({ret}) for {out_mp4}")
-        print(f"[Compositor v27.0 Manga Master] Rendered {'16:9' if is_16x9 else '9:16'} -> {out_mp4}")
+        print(f"[Compositor v27.2 Cinema Lock] Rendered {'16:9' if is_16x9 else '9:16'} -> {out_mp4}")
 
     return round(twist_t, 2), round(total_dur, 2)

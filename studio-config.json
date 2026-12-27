@@ -122,8 +122,7 @@
       "target_duration_sec": "55-75",
       "visual_engine": "storybook_v18",
       "content_engine": "normal",
-      "legacy_name": "Kahaani & Books IN",
-      "_synced_theme_sig": "||Hard Life Truths, Ego, Karma & Real Human Relationships told in crisp 1:1 Indian storybook style (@sochozaratv & @thoughtsover.life vibe)."
+      "legacy_name": "Kahaani & Books IN"
     },
     {
       "id": "brand_2_whatif",
@@ -191,8 +190,7 @@
       "content_engine": "anime_series",
       "anime_category": "mind_game",
       "anime_flavor": "dark_gritty",
-      "legacy_name": "Kya Hota Agar IN",
-      "_synced_theme_sig": "||Real-Life Human Psychology, Fake Friends Detection, Manipulation Defense & Sharp Social Intelligence in everyday conversational Hinglish."
+      "legacy_name": "Kya Hota Agar IN"
     },
     {
       "id": "brand_3_thriller",
@@ -329,8 +327,7 @@
       "content_engine": "anime_series",
       "anime_category": "revenge_regression",
       "anime_flavor": "savage_fast",
-      "legacy_name": "Paisa & Dimag IN",
-      "_synced_theme_sig": "||Indian Middle-Class Money Psychology, EMI & Show-Off Traps, Salary Reality & Smart Financial Mindset in raw relatable Hinglish."
+      "legacy_name": "Paisa & Dimag IN"
     },
     {
       "id": "brand_5_cinedecode",
@@ -397,8 +394,7 @@
       "content_engine": "anime_series",
       "anime_category": "underdog_action",
       "anime_flavor": "savage_fast",
-      "legacy_name": "CineDecode 2D",
-      "_synced_theme_sig": "||Student Mindset, Comfort Zone, Phone/Dopamine Trap, Hostel Life, Nazar Psychology & Real Self-Growth for Indian youth."
+      "legacy_name": "CineDecode 2D"
     },
     {
       "id": "brand_6_world_en",
@@ -463,8 +459,7 @@
       "visual_engine": "storybook_v18",
       "character_bible": "Calm, observant modern person in minimalist dark coat or sweater in quiet urban rain, library, or evening cafe scenes, soulful 2D ink-and-wash storybook art",
       "content_engine": "normal",
-      "legacy_name": "How The World Works EN",
-      "_synced_theme_sig": "||Global Human Psychology, Stoic Wisdom, Quiet Confidence, Overthinking & Social Intelligence in crisp, calm, high-retention English."
+      "legacy_name": "How The World Works EN"
     }
   ]
 }
