@@ -101,19 +101,23 @@
           "ep": 1,
           "brand_id": "brand_5_cinedecode",
           "title": "Blood on the Dock",
-          "youtube_title": "Blood on the Dock: Kaven vs Syndicate Thugs #Shorts",
-          "caption_hashtags": "Neon docks, crimson blood, chess moves. Who will win?\n#Kaven #Zuri #DarkManhwa #AnimeShort #ChessBattle #KaliYuga2099 #ViralManga #Shorts",
+          "youtube_title": "Kaven ka BLOODY Dock Shock! #Shorts",
+          "caption_hashtags": "Kaven ki khoon se bhari dock fight, Zuri ka rahasya!\n#Manga #Anime #Hinglish #Shorts #Kaven #Zuri #DarkFantasy #EpicBattle",
           "short_9x16_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/season-brand_5_cinedecode_s1_20261227_0204/brand_5_cinedecode_s1_20261227_0204_ep01_9x16.mp4",
           "movie_16x9_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/season-brand_5_cinedecode_s1_20261227_0204/brand_5_cinedecode_s1_20261227_0204_ep01_16x9.mp4",
-          "short_duration_s": 47.35,
-          "clean_duration_s": 44.35,
+          "short_duration_s": 44.8,
+          "clean_duration_s": 41.8,
           "panels_count": 14,
-          "real_panels_count": 11,
-          "rendered_at": "2026-12-27T09:41:33.358644+00:00"
+          "real_panels_count": 13,
+          "providers": [
+            "cf_flux_s4",
+            "pollinations_flux"
+          ],
+          "rendered_at": "2026-12-27T16:53:46.954481+00:00"
         }
       ],
       "full_movie": null
     }
   },
-  "updated_at": "2026-12-27T09:41:33.358842+00:00"
+  "updated_at": "2026-12-27T16:53:46.954834+00:00"
 }

@@ -1,174 +1,178 @@
 {
   "ep": 1,
   "episode_title": "Blood on the Dock",
-  "youtube_title": "Blood on the Dock: Kaven vs Syndicate Thugs #Shorts",
-  "caption_hashtags": "Neon docks, crimson blood, chess moves. Who will win?\n#Kaven #Zuri #DarkManhwa #AnimeShort #ChessBattle #KaliYuga2099 #ViralManga #Shorts",
-  "comment_cta": "Kaven ki next move kya hoga? 🤔",
-  "closing_line": "Tum galat board pe BLOOD kar rahe ho, KAVEN.",
+  "youtube_title": "Kaven ka BLOODY Dock Shock! #Shorts",
+  "caption_hashtags": "Kaven ki khoon se bhari dock fight, Zuri ka rahasya!\n#Manga #Anime #Hinglish #Shorts #Kaven #Zuri #DarkFantasy #EpicBattle",
+  "comment_cta": "Kya Zuri ka secret Kaven ko hila dega?",
+  "closing_line": "Zuri steps into the light, staring down at the fallen thugs and locking her vivid amber eyes onto Kaven's bleeding face.",
   "act1_dialogue": [
     {
       "speaker": "KAVEN",
-      "line": "Yeh khoon... meri aankhon se nikal raha hai, par main rukne waala NAHI!"
-    },
-    {
-      "speaker": "ZURI",
-      "line": "Kaven, tumhara dard sirf ek CHESS MOVE hai."
+      "line": "Mere seene se LAL khoon nikal raha, dimaag mein CHAOS baj raha!"
     },
     {
       "speaker": "KAVEN",
-      "line": "In Syndicate thugs ki soch mere andar se GUNJ RAHI hai, main unke knife ko hi DEKH LUNGA!"
-    },
-    {
-      "speaker": "ZURI",
-      "line": "Echo Frequency tumhare liye ek DANGEROUS game hai, samjha?"
+      "line": "Echo Frequency se unke THOUGHTS padh raha, unke KNIFE ka andaza lagaya!"
     },
     {
       "speaker": "KAVEN",
-      "line": "Mere jacket ki oil ki khushboo se unka blood thanda ho jayega, MAIN unhe ZAMEEN PE GHUT DUNGA!"
+      "line": "Teen thugs, tumhara PLAN ab FAIL ho gaya!"
+    },
+    {
+      "speaker": "ZURI",
+      "line": "Kaven, tumhara BLEEDING board galat hai, yeh GAME main hi chalati hoon!"
+    },
+    {
+      "speaker": "KAVEN",
+      "line": "Zuri, teri SMILE mere HEART ko FREEZE kar rahi hai!"
     }
   ],
   "act2_dialogue": [
     {
       "speaker": "KAVEN",
-      "line": "Ab meri RAGE se unki haddi toot jayegi, UNHEE RAKHE GA!"
+      "line": "Main RESIST karne ki koshish kar raha, lekin tera TIME mere blood ko jamata!"
     },
     {
       "speaker": "ZURI",
-      "line": "Kaven, tumhara HEART abhi bhi mere PAWN ke jaise khelta hai."
+      "line": "Mera PAWN block tumhare MEMORIES ko CORRUPT karti!"
     },
     {
       "speaker": "KAVEN",
-      "line": "Mere andar ki SHAKTI jag rahi hai, main tumhe ek BLADE se kaat dunga!"
+      "line": "Meri CHILDHOOD ki yaad aayi, dock ka ACCIDENT phir se dikh raha!"
     },
     {
       "speaker": "ZURI",
-      "line": "Tumhara power aaj ke liye sirf ek KHOONI CHESS PIECE hai, aur main usse REWRITE karungi!"
+      "line": "Teri SECRET sirf mere WATCH ki tick se hi khul sakti, samjha?"
+    },
+    {
+      "speaker": "KAVEN",
+      "line": "Main BREAK karunga is CHAIN ko, PAIN mujhe kill karega!"
     },
     {
       "speaker": "ZURI",
-      "line": "Tum galat board pe BLOOD kar rahe ho, KAVEN."
+      "line": "Ab FINAL move aati, Kaven... CHESS ka king abhi dead nahi hua!"
     }
   ],
   "panels": [
     {
       "id": "p1",
-      "shot_type": "close_up",
+      "shot_type": "eye_closeup",
       "focus_char": "KAVEN",
+      "prompt": "KAVEN: ash-grey messy undercut, metallic silver eyes with dilated pupils, scar across left eyebrow, oil-stained canvas work jacket, chipped ivory chess rook keychain vibrating, dark neon-lit cargo dock, rain, electric cobalt-blue shadows, dramatic rim lighting, centered composition, 2D ink-lined flat cel-shaded dark manhwa style, zero text, zero watermark",
       "angle": "ecu_eyes",
-      "mood": "danger",
-      "prompt": "KAVEN: 21-year-old male, messy ash-grey undercut, metallic silver eyes, scar across left eyebrow, oversized oil-stained canvas work jacket, black ribbed turtleneck, steel-toe boots, ivory chess rook keychain dangling. Dark manhwa style, electric cobalt-blue and obsidian shadows, dramatic rim lighting, high-contrast glow, centered composition, zero text, zero watermark."
+      "mood": "danger"
     },
     {
       "id": "p2",
       "shot_type": "wide_action",
       "focus_char": "BOTH",
-      "angle": "low_angle_looming",
-      "mood": "danger",
-      "prompt": "Neon-lit damp cargo dock, three Syndicate thugs emerging from shadows, rain slick surfaces, KAVEN in center, oil jacket glistening. Dark manhwa style, electric cobalt-blue and obsidian shadows, dramatic rim lighting, high-contrast glow, centered composition, zero text, zero watermark."
+      "prompt": "Neon-lit cargo dock at night, wet metal crates, three Syndicate thugs in black tactical gear approaching KAVEN, rain splashes, cobalt-blue and obsidian shadows, high-contrast glow, centered composition, 2D ink-lined flat cel-shaded dark manhwa style, zero text, zero watermark",
+      "angle": "wide_silhouette",
+      "mood": "mind_game"
     },
     {
       "id": "p3",
       "shot_type": "macro_insert",
       "focus_char": "KAVEN",
-      "angle": "dutch_tilt",
-      "mood": "mind_game",
-      "prompt": "Close macro of ivory chess rook keychain vibrating violently, tiny cracks glowing. KAVEN's hand visible, oil-stained jacket. Dark manhwa style, electric cobalt-blue and obsidian shadows, dramatic rim lighting, high-contrast glow, centered composition, zero text, zero watermark."
+      "prompt": "Close macro of KAVEN's chipped ivory chess rook keychain vibrating violently, oil stains glint, cobalt-blue backlight, detailed ink linework, centered composition, 2D ink-lined flat cel-shaded dark manhwa style, zero text, zero watermark",
+      "angle": "ots_tension",
+      "mood": "danger"
     },
     {
       "id": "p4",
       "shot_type": "over_shoulder",
       "focus_char": "KAVEN",
-      "angle": "ots_tension",
-      "mood": "mind_game",
-      "prompt": "Over-the-shoulder view of KAVEN reading surface thoughts, silver eyes flickering with echo frequency waves. Dark manhwa style, electric cobalt-blue and obsidian shadows, dramatic rim lighting, high-contrast glow, centered composition, zero text, zero watermark."
+      "prompt": "Over-the-shoulder view of KAVEN reading thugs' thoughts, echo frequency waves visualized as neon lines, his metallic silver eyes glowing, rain streaks, dark shadows, 2D ink-lined flat cel-shaded dark manhwa style, zero text, zero watermark",
+      "angle": "low_angle_looming",
+      "mood": "mind_game"
     },
     {
       "id": "p5",
-      "shot_type": "eye_closeup",
+      "shot_type": "close_up",
       "focus_char": "BOTH",
+      "prompt": "Knife blade glinting inches from KAVEN's cheek, steel-toe boot poised, blood droplets suspended, cobalt-blue lighting, dramatic rim, 2D ink-lined flat cel-shaded dark manhwa style, zero text, zero watermark",
       "angle": "dutch_tilt",
-      "mood": "rage",
-      "prompt": "Extreme eye close-up of KAVEN's metallic silver pupils locking onto a thug's knife mid-air, blade shimmering. Dark manhwa style, electric cobalt-blue and obsidian shadows, dramatic rim lighting, high-contrast glow, centered composition, zero text, zero watermark."
+      "mood": "rage"
     },
     {
       "id": "p6",
       "shot_type": "wide_action",
-      "focus_char": "BOTH",
-      "angle": "low_angle_looming",
-      "mood": "rage",
-      "prompt": "KAVEN drops a thug with brutal efficiency, body slamming onto wet dock floor, blood splatter. Dark manhwa style, electric cobalt-blue and obsidian shadows, dramatic rim lighting, high-contrast glow, centered composition, zero text, zero watermark."
+      "focus_char": "KAVEN",
+      "prompt": "KAVEN drops first thug; body hits wet deck with splash, oil jacket flaring, neon reflections, 2D ink-lined flat cel-shaded dark manhwa style, zero text, zero watermark",
+      "angle": "pan_lr",
+      "mood": "danger"
     },
     {
       "id": "p7",
-      "shot_type": "close_up",
-      "focus_char": "KAVEN",
-      "angle": "ecu_eyes",
-      "mood": "normal",
-      "prompt": "KAVEN adjusting his oil-stained jacket, crimson blood dripping from his chin, scar visible. Dark manhwa style, electric cobalt-blue and obsidian shadows, dramatic rim lighting, high-contrast glow, centered composition, zero text, zero watermark."
+      "shot_type": "split",
+      "focus_char": "BOTH",
+      "prompt": "Second thug lunges, KAVEN counters; split panel shows both combatants in dynamic pose, rain, electric shadows, 2D ink-lined flat cel-shaded dark manhwa style, zero text, zero watermark",
+      "angle": "ots_tension",
+      "mood": "rage"
     },
     {
       "id": "p8",
-      "shot_type": "wide_silhouette",
-      "focus_char": "ZURI",
+      "shot_type": "close_up",
+      "focus_char": "KAVEN",
+      "prompt": "KAVEN's hand grabs the thugs' Echo Frequency device, metal gears grinding, oil splatter, cobalt glow, 2D ink-lined flat cel-shaded dark manhwa style, zero text, zero watermark",
       "angle": "dutch_tilt",
-      "mood": "danger",
-      "prompt": "ZURI steps out of shadows in a crimson trench coat, neon-teal streak on bob, amber eyes glowing. Dark manhwa style, electric cobalt-blue and obsidian shadows, dramatic rim lighting, high-contrast glow, centered composition, zero text, zero watermark."
+      "mood": "danger"
     },
     {
       "id": "p9",
-      "shot_type": "eye_closeup",
-      "focus_char": "ZURI",
+      "shot_type": "emotional",
+      "focus_char": "KAVEN",
+      "prompt": "KAVEN's metallic silver eyes blaze, oil-stained jacket rippling, blood dripping, neon backdrop, dramatic rim lighting, 2D ink-lined flat cel-shaded dark manhwa style, zero text, zero watermark",
       "angle": "ecu_eyes",
-      "mood": "danger",
-      "prompt": "Close-up of ZURI's vivid amber eyes, a sly smile forming, brass pocket watch glinting. Dark manhwa style, electric cobalt-blue and obsidian shadows, dramatic rim lighting, high-contrast glow, centered composition, zero text, zero watermark."
+      "mood": "rage"
     },
     {
       "id": "p10",
-      "shot_type": "over_shoulder",
+      "shot_type": "wide_silhouette",
       "focus_char": "ZURI",
-      "angle": "ots_tension",
-      "mood": "danger",
-      "prompt": "ZURI whispers menacingly, \"You're bleeding on the wrong board, Kaven,\" neon reflections on wet metal. Dark manhwa style, electric cobalt-blue and obsidian shadows, dramatic rim lighting, high-contrast glow, centered composition, zero text, zero watermark."
+      "prompt": "ZURI steps from shadows, crimson trench coat flowing, neon-teal streak on bob, amber eyes gleaming, rain-soaked dock, cobalt-blue and obsidian contrast, 2D ink-lined flat cel-shaded dark manhwa style, zero text, zero watermark",
+      "angle": "low_angle_looming",
+      "mood": "danger"
     },
     {
       "id": "p11",
-      "shot_type": "macro_insert",
-      "focus_char": "KAVEN",
-      "angle": "dutch_tilt",
-      "mood": "danger",
-      "prompt": "Macro of KAVEN's blood-soaked hand gripping his jacket, ivory rook keychain trembling. Dark manhwa style, electric cobalt-blue and obsidian shadows, dramatic rim lighting, high-contrast glow, centered composition, zero text, zero watermark."
+      "shot_type": "eye_closeup",
+      "focus_char": "ZURI",
+      "prompt": "Close-up of ZURI's vivid amber eyes, neon-teal hair streak catching light, scar-free, intense stare, dark background, 2D ink-lined flat cel-shaded dark manhwa style, zero text, zero watermark",
+      "angle": "ecu_eyes",
+      "mood": "emotional"
     },
     {
       "id": "p12",
       "shot_type": "macro_insert",
       "focus_char": "ZURI",
-      "angle": "ecu_eyes",
-      "mood": "mind_game",
-      "prompt": "Close-up of ZURI's heavy brass pocket watch, its hands frozen, faint glow syncing with KAVEN's heartbeat. Dark manhwa style, electric cobalt-blue and obsidian shadows, dramatic rim lighting, high-contrast glow, centered composition, zero text, zero watermark."
+      "prompt": "Macro of ZURI's heavy brass pocket watch, gears ticking irregularly, surface engraved with faint chess motif, neon teal reflection, 2D ink-lined flat cel-shaded dark manhwa style, zero text, zero watermark",
+      "angle": "ots_tension",
+      "mood": "mind_game"
     },
     {
       "id": "p13",
-      "shot_type": "wide_action",
+      "shot_type": "over_shoulder",
       "focus_char": "BOTH",
-      "angle": "low_angle_looming",
-      "mood": "danger",
-      "prompt": "Both characters face each other on the dock, tension thick, neon rain falling, shadows stretching. Dark manhwa style, electric cobalt-blue and obsidian shadows, dramatic rim lighting, high-contrast glow, centered composition, zero text, zero watermark."
+      "prompt": "ZURI whispers to KAVEN, his blood still dripping, over-the-shoulder view, rain, neon glow, tension, 2D ink-lined flat cel-shaded dark manhwa style, zero text, zero watermark",
+      "angle": "dutch_tilt",
+      "mood": "danger"
     },
     {
       "id": "p14",
-      "shot_type": "wide_silhouette",
+      "shot_type": "wide_action",
       "focus_char": "BOTH",
-      "angle": "dutch_tilt",
-      "mood": "danger",
-      "prompt": "Silhouette of ZURI with glowing amber eyes, KAVEN's bloodied face behind her, dock lights flickering, cliffhanger darkness. Dark manhwa style, electric cobalt-blue and obsidian shadows, dramatic rim lighting, high-contrast glow, centered composition, zero text, zero watermark."
+      "prompt": "Silhouette of a massive looming figure behind ZURI and KAVEN, watch chiming, heartbeat spikes visualized as red pulse, dock darkness, cobalt-blue lightning, 2D ink-lined flat cel-shaded dark manhwa style, zero text, zero watermark",
+      "angle": "wide_silhouette",
+      "mood": "danger"
     }
   ],
   "cuts": [
     {
       "panel": "p1",
       "mode": "zoom_in",
-      "fx": "shake",
-      "trans": "impact",
+      "fx": "normal",
+      "trans": "cut",
       "speaker": "KAVEN",
       "subtitle": "Khoon se bhara saans!",
       "mood": "danger"
@@ -176,11 +180,11 @@
     {
       "panel": "p2",
       "mode": "pan_lr",
-      "fx": "normal",
-      "trans": "cut",
+      "fx": "shake",
+      "trans": "slash",
       "speaker": "KAVEN",
       "subtitle": "Thugs dock pe aagaye!",
-      "mood": "danger"
+      "mood": "mind_game"
     },
     {
       "panel": "p3",
@@ -188,16 +192,16 @@
       "fx": "normal",
       "trans": "cut",
       "speaker": "KAVEN",
-      "subtitle": "Rook keychain vibrate!",
-      "mood": "mind_game"
+      "subtitle": "Rook vibrate kar raha!",
+      "mood": "danger"
     },
     {
       "panel": "p4",
-      "mode": "pan_rl",
-      "fx": "normal",
-      "trans": "cut",
+      "mode": "pan_ud",
+      "fx": "chroma",
+      "trans": "impact",
       "speaker": "KAVEN",
-      "subtitle": "Unke thoughts sun raha hoon!",
+      "subtitle": "Unke thoughts read karta!",
       "mood": "mind_game"
     },
     {
@@ -206,52 +210,52 @@
       "fx": "shake",
       "trans": "slash",
       "speaker": "KAVEN",
-      "subtitle": "Knife ko DEKH LUNGA!",
+      "subtitle": "Knife miss, main dodge!",
       "mood": "rage"
     },
     {
       "panel": "p6",
       "mode": "zoom_out",
       "fx": "normal",
-      "trans": "impact",
+      "trans": "cut",
       "speaker": "KAVEN",
-      "subtitle": "Thug zameen pe gir gaya!",
-      "mood": "rage"
+      "subtitle": "Thug gir gaya!",
+      "mood": "danger"
     },
     {
       "panel": "p7",
-      "mode": "pan_ud",
-      "fx": "normal",
-      "trans": "cut",
+      "mode": "pan_rl",
+      "fx": "split",
+      "trans": "impact",
       "speaker": "KAVEN",
-      "subtitle": "Jacket adjust, khoon tapak!",
-      "mood": "normal"
+      "subtitle": "Doosra bhi gir gaya!",
+      "mood": "rage"
     },
     {
       "panel": "p8",
       "mode": "zoom_in",
       "fx": "normal",
       "trans": "cut",
-      "speaker": "ZURI",
-      "subtitle": "Main aayi, crimson coat!",
+      "speaker": "KAVEN",
+      "subtitle": "Device haath mein!",
       "mood": "danger"
     },
     {
       "panel": "p9",
       "mode": "zoom_in",
-      "fx": "normal",
-      "trans": "cut",
-      "speaker": "ZURI",
-      "subtitle": "Amber eyes, deadly smile!",
-      "mood": "danger"
+      "fx": "chroma",
+      "trans": "whip",
+      "speaker": "KAVEN",
+      "subtitle": "Aankhen silver glow!",
+      "mood": "rage"
     },
     {
       "panel": "p10",
-      "mode": "crash_zoom",
+      "mode": "pan_lr",
       "fx": "shake",
-      "trans": "impact",
+      "trans": "slash",
       "speaker": "ZURI",
-      "subtitle": "Wrong board, Kaven!",
+      "subtitle": "Main aayi, Kaven!",
       "mood": "danger"
     },
     {
@@ -259,9 +263,9 @@
       "mode": "zoom_in",
       "fx": "normal",
       "trans": "cut",
-      "speaker": "KAVEN",
-      "subtitle": "Khoon se haath chipka!",
-      "mood": "danger"
+      "speaker": "ZURI",
+      "subtitle": "Amber eyes se dekho!",
+      "mood": "emotional"
     },
     {
       "panel": "p12",
@@ -269,29 +273,29 @@
       "fx": "normal",
       "trans": "cut",
       "speaker": "ZURI",
-      "subtitle": "Watch ki dhadkan tez!",
+      "subtitle": "Watch ki tick galat!",
       "mood": "mind_game"
     },
     {
       "panel": "p13",
-      "mode": "pan_lr",
-      "fx": "normal",
-      "trans": "cut",
-      "speaker": "BOTH",
-      "subtitle": "Tension ka mahaul!",
+      "mode": "pan_ud",
+      "fx": "shake",
+      "trans": "impact",
+      "speaker": "ZURI",
+      "subtitle": "You're bleeding on wrong board!",
       "mood": "danger"
     },
     {
       "panel": "p14",
-      "mode": "zoom_out",
+      "mode": "crash_zoom",
       "fx": "twist_shock",
-      "trans": "whip",
+      "trans": "sakuga",
       "speaker": "ZURI",
-      "subtitle": "Galat board pe BLOOD!",
+      "subtitle": "Bade boss ka aagman!",
       "mood": "danger"
     }
   ],
-  "critic_score": 5.5,
+  "critic_score": 7.5,
   "critic_rewrites": 1,
   "season_id": "brand_5_cinedecode_s1_20261227_0204",
   "season_title": "SILENT CHESS HEIRS",
@@ -318,5 +322,5 @@
     "secret_motive": "She is the biological sister of the main Syndicate boss and plans to usurp the board by sacrificing Kaven as bait.",
     "seed": 922769
   },
-  "created_at": "2026-12-27T09:35:08.841379+00:00"
+  "created_at": "2026-12-27T16:48:22.198703+00:00"
 }
