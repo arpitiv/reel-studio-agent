@@ -5723,6 +5723,68 @@
         "likes": null,
         "comments": null
       }
+    },
+    {
+      "timestamp": "2026-12-27T14:17:41.181762+00:00",
+      "brand_id": "brand_4_paisa",
+      "blueprint_id": "original",
+      "song_mode": false,
+      "story_ad_mode": true,
+      "song_id": "",
+      "title": "Pehli Salary 7 Din Mein Gayab",
+      "hook": "Pehli salary 35,000 thi, par 7ve din khate mein sirf 50 rupaye bache!",
+      "caption": "Pehli salary ₹35,000 ek hafte mein kaise zero hui? Tip aur silent kharchon ka asli sach dekho! #MiddleClassMoney #SalaryReality #MoneyMistakes #FinancialDiscipline",
+      "tags": [
+        "middle class money mistakes",
+        "first salary story",
+        "financial mistakes",
+        "upi spending trap",
+        "trading tip loss"
+      ],
+      "topic": "How a first ₹35,000 salary vanished in 7 days through a ₹20,000 friend tip and ₹15,000 silent UPI spends.",
+      "summary": "First-time earner Aarav loses his ₹35,000 salary in one week by risking ₹20,000 on a friend's hot tip and blowing the remaining ₹15,000 on silent impulse spends. He learns to avoid blind tips and practice market chart logic safely first.",
+      "template": "mohalla_paradox",
+      "recovery_mode": false,
+      "duration": 68.13,
+      "beats_count": 13,
+      "quality_score": 8,
+      "visual_score": 9.9,
+      "visual_fixes": 0,
+      "aira_verdict": "Urgent 0-2s ₹50 balance crisis hook combined with exact ₹35,000 domino math and an emotional story-to-practice pivot locks retention.",
+      "image_providers": [
+        "panchatantra_stock_v22"
+      ],
+      "tts_engine": "gemini_1call",
+      "publish": {
+        "vault": {
+          "status": "ok",
+          "asset_id": 952626942,
+          "blob_sha": "a62dbbabf0461404c3c6dc792f822bf8898fddbe",
+          "filename": "brand_4_paisa_20261227_1414_Pehli_Salary_7_Din_Mein_Gayab.mp4",
+          "asset_api_url": "https://api.github.com/repos/arpitiv/reel-studio-agent/releases/assets/952626942",
+          "download_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/reels-vault/brand_4_paisa_20261227_1414_Pehli_Salary_7_Din_Mein_Gayab.mp4",
+          "size_bytes": 17971987
+        },
+        "drive": {
+          "status": "skipped",
+          "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy."
+        },
+        "instagram": {
+          "status": "ok",
+          "provider": "make_webhook",
+          "ig_user_id": "17841427547834387",
+          "response": "Accepted"
+        },
+        "youtube": {
+          "status": "ok",
+          "video_id": "Q4NMMm5cjYY"
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
     }
   ]
 }
