@@ -1,4 +1,4 @@
-"""AIRA Studio OS v26.0 — Kaliyuga-Grade Gemini Native Voice Engine + Exact Speech Alignment + Hindi Gender Guard."""
+"""AIRA Studio OS v27.1 — Kaliyuga-Grade Gemini Native Voice Engine + Exact Speech Alignment + Hindi Gender Guard."""
 import os
 import re
 import wave
@@ -205,29 +205,56 @@ def _try_gemini_two_speaker_tts(
         pass
 
     cleaned = sanitize_dialogue_gender(dialogue_lines, speaker_a, voice_a, speaker_b, voice_b)
-    script_lines = [f"{item['speaker']}: {item['line']}" for item in cleaned]
-    if not script_lines:
+    if not cleaned:
         return False
 
-    prompt = (
-        "Perform this intense Hindi-English (Hinglish) anime drama scene with raw, human-like emotional acting. "
-        "Vary pitch, whisper on secrets, crack with betrayal, raise intensity on shocks, and keep crisp anime pacing. "
-        "Zero robotic monotone. Speak ONLY the dialogue lines cleanly:\n\n"
-        + "\n".join(script_lines)
-    )
+    # v27.1 VOICE SWAP GUARD:
+    # If only 1 unique speaker speaks in this act (common in Act 1 hooks!), use single-speaker voiceConfig
+    # so Gemini multi-speaker TTS NEVER accidentally defaults to speaker_a's (male) voice for a female line!
+    unique_speakers = list(dict.fromkeys(item["speaker"] for item in cleaned))
+    if len(unique_speakers) == 1:
+        solo_spk = unique_speakers[0]
+        solo_voice = voice_a if solo_spk.upper() == speaker_a.upper() else voice_b
+        solo_gender = "FEMALE" if is_female_voice(solo_voice) else "MALE"
+        solo_script = "\n".join(item["line"] for item in cleaned)
+        prompt = (
+            f"Perform these intense Hindi-English (Hinglish) anime drama lines as {solo_spk} ({solo_gender} voice) "
+            "with raw, human-like emotional acting, crisp pacing, whisper on secrets, and explosive intensity on shocks. "
+            "Zero robotic monotone. Speak ONLY the lines cleanly:\n\n"
+            + solo_script
+        )
+        speech_cfg = {
+            "voiceConfig": {
+                "prebuiltVoiceConfig": {"voiceName": solo_voice}
+            }
+        }
+        mode_tag = f"Single-Speaker Lock ({solo_spk}->{solo_voice})"
+    else:
+        fem_a = "FEMALE" if is_female_voice(voice_a) else "MALE"
+        fem_b = "FEMALE" if is_female_voice(voice_b) else "MALE"
+        script_lines = [f"{item['speaker']}: {item['line']}" for item in cleaned]
+        prompt = (
+            "Perform this intense Hindi-English (Hinglish) anime drama scene with raw, human-like emotional acting. "
+            f"STRICT VOICE LOCK: {speaker_a} MUST ALWAYS use {fem_a} voice ({voice_a}), and {speaker_b} MUST ALWAYS use {fem_b} voice ({voice_b}). "
+            "NEVER swap speaker voices or genders on any line. Crisp anime trailer pacing, whisper on secrets, explosive intensity on shocks. "
+            "Zero robotic monotone. Speak ONLY the dialogue lines cleanly:\n\n"
+            + "\n".join(script_lines)
+        )
+        speech_cfg = {
+            "multiSpeakerVoiceConfig": {
+                "speakerVoiceConfigs": [
+                    {"speaker": speaker_a, "voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice_a}}},
+                    {"speaker": speaker_b, "voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice_b}}},
+                ]
+            }
+        }
+        mode_tag = f"Multi-Speaker Lock ({speaker_a}->{voice_a}, {speaker_b}->{voice_b})"
 
     payload = {
         "contents": [{"parts": [{"text": prompt}]}],
         "generationConfig": {
             "responseModalities": ["AUDIO"],
-            "speechConfig": {
-                "multiSpeakerVoiceConfig": {
-                    "speakerVoiceConfigs": [
-                        {"speaker": speaker_a, "voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice_a}}},
-                        {"speaker": speaker_b, "voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice_b}}},
-                    ]
-                }
-            },
+            "speechConfig": speech_cfg,
         },
     }
 
@@ -244,7 +271,7 @@ def _try_gemini_two_speaker_tts(
                         b64 = inline.get("data")
                         if b64:
                             _write_pcm_to_wav(base64.b64decode(b64), out_wav, sr=24000)
-                            print(f"[Voice] Gemini Native Multi-Speaker TTS OK ({model})")
+                            print(f"[Voice] Gemini Native TTS OK ({model} · {mode_tag})")
                             return True
                 elif r.status_code in (400, 404):
                     break

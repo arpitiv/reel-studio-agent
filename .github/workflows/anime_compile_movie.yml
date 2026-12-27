@@ -1,0 +1,31 @@
+name: Anime One-Tap 16x9 Season Movie Compiler
+
+on:
+  workflow_dispatch:
+    inputs:
+      season_id:
+        description: "Season ID to compile into 16:9 YouTube Movie (e.g. ch1_s20261227_1200)"
+        required: true
+        type: string
+
+jobs:
+  compile_movie:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install FFmpeg & Python deps
+        run: |
+          sudo apt-get update -y && sudo apt-get install -y ffmpeg fonts-dejavu-core
+          pip install pillow numpy
+      - name: Compile 16:9 Full Season Movie
+        run: |
+          python scripts/compile_season_movie.py --season-id "${{ github.event.inputs.season_id }}"
+      - name: Upload 16:9 Movie Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: movie-${{ github.event.inputs.season_id }}
+          path: data/seasons/${{ github.event.inputs.season_id }}/*_FULL_MOVIE_16x9.mp4
+          retention-days: 14

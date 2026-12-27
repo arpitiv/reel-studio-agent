@@ -1,4 +1,4 @@
-"""AIRA Studio OS v26.0 — Kaliyuga-Grade Dual Smart-Pan Compositor (9:16 Short + 16:9 Movie)."""
+"""AIRA Studio OS v27.0 — World-Class Manga Master Dual Compositor (9:16 Short + 16:9 Movie)."""
 import os
 import math
 import wave
@@ -98,6 +98,14 @@ def dual_crop_9x16(img: Image.Image, t_norm: float, mode: str = "zoom_in") -> Im
         x0, y0 = int(max_x * (0.30 + 0.40 * ease)), int(max_y * 0.34)
     elif mode == "pan_rl":
         x0, y0 = int(max_x * (0.70 - 0.40 * ease)), int(max_y * 0.34)
+    elif mode == "crash_zoom":
+        # Fast cubic ease-out crash zoom (1.0 -> 1.24x in first 22% of cut, then subtle creep)
+        ez = 1.0 - (1.0 - min(1.0, max(0.0, t_norm) / 0.22)) ** 3
+        zoom = 1.0 + 0.20 * ez + 0.04 * max(0.0, min(1.0, t_norm))
+        ch = int(H / zoom)
+        cw = int(ch * 9 / 16)
+        x0 = max(0, min(W - cw, int((W - cw) * 0.50)))
+        y0 = max(0, min(H - ch, int((H - ch) * 0.26)))
     elif mode == "zoom_out":
         sc2 = 0.89 + 0.09 * ease
         ch = int(H * sc2)
@@ -123,6 +131,13 @@ def dual_crop_16x9(img: Image.Image, t_norm: float, mode: str = "tilt_up") -> Im
     max_x, max_y = W - cw, H - ch
     if mode in ("pan_lr", "zoom_out"):
         x0, y0 = int(max_x * 0.50), int(max_y * (0.60 - 0.34 * ease))
+    elif mode == "crash_zoom":
+        ez = 1.0 - (1.0 - min(1.0, max(0.0, t_norm) / 0.22)) ** 3
+        zoom = 1.0 + 0.20 * ez + 0.04 * max(0.0, min(1.0, t_norm))
+        cw = int(W / zoom)
+        ch = int(cw * 9 / 16)
+        x0 = max(0, min(W - cw, int((W - cw) * 0.50)))
+        y0 = max(0, min(H - ch, int((H - ch) * 0.32)))
     elif mode == "pan_rl":
         x0, y0 = int(max_x * 0.50), int(max_y * (0.22 + 0.34 * ease))
     else:
@@ -200,11 +215,119 @@ def apply_eye_cutin(base_img, eye_img, t_norm: float, accent_rgb: list[int]):
     return Image.alpha_composite(out.convert("RGBA"), ov).convert("RGB")
 
 
+
+
+MANGA_SFX_WORDS = {
+    "impact": ["BOOM!", "CRACK!", "THOOM!"],
+    "sakuga": ["SLASH!", "KRA-KOOM!", "SHATTER!"],
+    "slash": ["SLASH!", "SHING!", "WHOOSH!"],
+    "twist_shock": ["WHAT?!", "GASP!", "SNAP!"],
+}
+
+
+def apply_manga_multipanel(im_a: Image.Image, im_b: Image.Image, tn: float, accent_rgb: list[int], is_16x9: bool = False) -> Image.Image:
+    """True 2-Panel Manga Page Layout with crisp black/white ink gutters + Panel 2 beat slam-in."""
+    W, H = (1920, 1080) if is_16x9 else (1080, 1920)
+    canvas = Image.new("RGB", (W, H), (10, 10, 14))
+    gutter = 18 if not is_16x9 else 16
+    # Slam-in progress for Panel 2 (fast ease-out over first 18% of cut)
+    slam = 1.0 - (1.0 - min(1.0, tn / 0.18)) ** 3
+
+    if not is_16x9:
+        # Top panel (52% height) + Bottom panel (48% height) with white/black manga gutters
+        h1 = int(H * 0.50) - gutter // 2
+        h2 = H - h1 - gutter
+        p1 = dual_crop_9x16(im_a, tn * 0.6, "zoom_in").crop((0, int(H * 0.14), W, int(H * 0.14) + h1))
+        p2 = dual_crop_9x16(im_b, tn, "crash_zoom").crop((0, int(H * 0.18), W, int(H * 0.18) + h2))
+        canvas.paste(p1, (0, 0))
+        slide_x = int((1.0 - slam) * W * 0.45)
+        canvas.paste(p2, (slide_x, h1 + gutter))
+        draw = ImageDraw.Draw(canvas)
+        # Crisp white manga gutter + black ink border + golden accent flash on slam
+        draw.rectangle([0, h1, W, h1 + gutter], fill=(245, 245, 248))
+        draw.line([(0, h1), (W, h1)], fill=(0, 0, 0), width=4)
+        draw.line([(0, h1 + gutter), (W, h1 + gutter)], fill=(0, 0, 0), width=4)
+        if tn < 0.25:
+            draw.line([(0, h1 + gutter // 2), (W, h1 + gutter // 2)], fill=tuple(accent_rgb), width=5)
+    else:
+        # Left panel (50% width) + Right panel (50% width) for 16:9 YouTube Manga Movie
+        w1 = W // 2 - gutter // 2
+        w2 = W - w1 - gutter
+        p1 = dual_crop_16x9(im_a, tn * 0.6, "zoom_in").crop((int(W * 0.15), 0, int(W * 0.15) + w1, H))
+        p2 = dual_crop_16x9(im_b, tn, "crash_zoom").crop((int(W * 0.15), 0, int(W * 0.15) + w2, H))
+        canvas.paste(p1, (0, 0))
+        slide_y = int((1.0 - slam) * H * 0.42)
+        canvas.paste(p2, (w1 + gutter, slide_y))
+        draw = ImageDraw.Draw(canvas)
+        draw.rectangle([w1, 0, w1 + gutter, H], fill=(245, 245, 248))
+        draw.line([(w1, 0), (w1, H)], fill=(0, 0, 0), width=4)
+        draw.line([(w1 + gutter, 0), (w1 + gutter, H)], fill=(0, 0, 0), width=4)
+        if tn < 0.25:
+            draw.line([(w1 + gutter // 2, 0), (w1 + gutter // 2, H)], fill=tuple(accent_rgb), width=5)
+    return canvas
+
+
+def draw_manga_ink_frame(img: Image.Image, accent_rgb: list[int], intense: bool = False) -> Image.Image:
+    """Crisp manga panel ink border + subtle corner Ben-Day halftone dots on intense cuts."""
+    draw = ImageDraw.Draw(img, "RGBA")
+    W, H = img.size
+    m = 18 if W == 1080 else 22
+    top_m = 52 if W == 1080 else 22
+    bot_m = 52 if W == 1080 else 22
+    draw.rectangle([m, top_m, W - m, H - bot_m], outline=(248, 248, 252, 165), width=4)
+    draw.rectangle([m + 4, top_m + 4, W - m - 4, H - bot_m - 4], outline=(0, 0, 0, 220), width=3)
+    if intense:
+        # Subtle Ben-Day halftone dot cluster in top-right corner
+        step = 18
+        for r in range(6):
+            for c in range(6 - r):
+                cx = W - m - 26 - c * step
+                cy = top_m + 26 + r * step
+                rad = max(2, 5 - (r + c) // 2)
+                draw.ellipse([cx - rad, cy - rad, cx + rad, cy + rad], fill=(*accent_rgb, 115))
+    return img
+
+
+def draw_manga_sfx(img: Image.Image, sfx_word: str, lf: int, accent_rgb: list[int]) -> Image.Image:
+    """Bold tilted comic SFX callout (BOOM!, SLASH!, CRACK!) with pop-bounce animation on impact beats."""
+    if not sfx_word or lf < 0 or lf > 12:
+        return img
+    W, H = img.size
+    # Pop-bounce scale over first 4 frames, fade out frames 9-12
+    scale = 1.0 + 0.35 * max(0.0, 1.0 - lf / 4.0)
+    alpha = 255 if lf <= 8 else int(255 * max(0.0, (12 - lf) / 4.0))
+    font_sz = int((96 if W == 1080 else 86) * scale)
+    fnt = load_font(font_sz, bold=True)
+
+    txt_layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    td = ImageDraw.Draw(txt_layer)
+    bb = td.textbbox((0, 0), sfx_word, font=fnt)
+    tw, th = bb[2] - bb[0], bb[3] - bb[1]
+    tx = int(W * 0.52 - tw * 0.5)
+    ty = int(H * (0.20 if W == 1080 else 0.16))
+
+    # Thick manga ink shadow + outline
+    for dx in (-6, -4, 0, 4, 6):
+        for dy in (-6, -4, 0, 4, 6):
+            if dx or dy:
+                td.text((tx + dx, ty + dy), sfx_word, font=fnt, fill=(0, 0, 0, alpha))
+    td.text((tx + 8, ty + 8), sfx_word, font=fnt, fill=(*accent_rgb, int(alpha * 0.85)))
+    td.text((tx, ty), sfx_word, font=fnt, fill=(255, 240, 120, alpha))
+
+    rotated = txt_layer.rotate(-11, resample=Image.Resampling.BILINEAR, center=(tx + tw // 2, ty + th // 2))
+    out = Image.alpha_composite(img.convert("RGBA"), rotated).convert("RGB")
+    return out
+
 def apply_fx(arr: np.ndarray, fi: int, fx_mode: str, accent_rgb: list[int], shake=(0, 0), chroma=0, bw_flash=False, speedlines_alpha: int = 0, flash_alpha: float = 0.0):
     h, w = arr.shape[:2]
     if bw_flash:
-        im_bw = ImageOps.invert(ImageOps.grayscale(Image.fromarray(arr))).convert("RGB")
-        return np.array(im_bw, dtype=np.uint8)
+        gray = ImageOps.grayscale(Image.fromarray(arr))
+        # True 2-frame JJK/Solo Leveling Sakuga Impact Frame: frame 0 pure B&W ink threshold, frame 1 inverted flash
+        g_arr = np.array(gray, dtype=np.uint8)
+        bw_arr = np.where(g_arr > 118, 255, 0).astype(np.uint8)
+        if fi % 2 == 1:
+            bw_arr = 255 - bw_arr
+        return np.stack([bw_arr, bw_arr, bw_arr], axis=2)
     if shake != (0, 0):
         arr = np.roll(np.roll(arr, shake[1], axis=0), shake[0], axis=1)
     if chroma > 0:
@@ -579,6 +702,9 @@ def render_episode_dual(storyboard: dict, panel_paths: dict, act1_wav: str, act2
                 if fx == "split" and ":" in mode:
                     _, oth = mode.split(":", 1)
                     im = apply_split_screen(imgs[pk], imgs.get(oth, imgs[first_key]), tn, accent, is_16x9=is_16x9)
+                elif (fx == "multipanel" or c.get("layout") == "multipanel") and ci + 1 < len(cuts):
+                    next_pk = cuts[ci + 1].get("panel", first_key)
+                    im = apply_manga_multipanel(imgs[pk], imgs.get(next_pk, imgs[first_key]), tn, accent, is_16x9=is_16x9)
                 elif fx.startswith("eye_cutin:") and ":" in fx:
                     _, bgk = fx.split(":", 1)
                     bg_im = dual_crop_16x9(imgs.get(bgk, imgs[first_key]), tn, "zoom_in") if is_16x9 else dual_crop_9x16(imgs.get(bgk, imgs[first_key]), tn, "zoom_in")
@@ -612,28 +738,44 @@ def render_episode_dual(storyboard: dict, panel_paths: dict, act1_wav: str, act2
                 clean_im = Image.fromarray(arr)
                 if int((fi + 1) / fpc) != ci:
                     prev_clean_frame = clean_im.copy()
+                intense_cut = (tr in ("impact", "sakuga", "slash") or fx == "twist_shock")
+                clean_im = draw_manga_ink_frame(clean_im, accent, intense=intense_cut)
+                sfx_w = str(c.get("sfx_word") or "").strip().upper()
+                if not sfx_w and tr in MANGA_SFX_WORDS and lf <= 12:
+                    sfx_w = MANGA_SFX_WORDS[tr][ci % len(MANGA_SFX_WORDS[tr])]
+                if sfx_w and lf <= 12:
+                    clean_im = draw_manga_sfx(clean_im, sfx_w, lf, accent)
                 im = draw_overlay(clean_im, sub, spk, badge, accent, spk_colors, speaker_a)
                 last_ci = ci
             else:
                 ef = fi - n_vo
-                im = Image.new("RGB", (W, H), (7, 7, 11))
+                # Cliffhanger Manga Freeze-Frame End Card (never a dead black screen!)
+                if prev_clean_frame is not None:
+                    bg_end = ImageEnhance.Brightness(ImageEnhance.Contrast(prev_clean_frame).enhance(1.25)).enhance(0.32)
+                    im = bg_end.copy()
+                else:
+                    im = Image.new("RGB", (W, H), (7, 7, 11))
                 draw = ImageDraw.Draw(im, "RGBA")
-                if ef >= 4:
-                    a = min(255, int((ef - 4) * 30))
+                total_eps = int(storyboard.get("total_episodes", 10))
+                next_line = "FULL 10-MIN 16:9 MOVIE · WATCH NOW!" if ep_num >= total_eps else f"EPISODE {ep_num + 1:02d}  ·  TOMORROW"
+                if ef >= 3:
+                    a = min(255, int((ef - 3) * 32))
+                    draw.rounded_rectangle([90, 720, W - 90, 1140], radius=24, fill=(8, 8, 14, int(a * 0.85)), outline=(255, 198, 56, a), width=4)
                     for txt, fnt, y, col in [
-                        (season_title, load_font(66, True), 790, (255, 255, 255, a)),
-                        (f"EPISODE {ep_num + 1:02d}  ·  TOMORROW", load_font(38, True), 905, (255, 198, 56, a)),
-                        (cta, load_font(30, False), 1005, (200, 205, 220, a)),
+                        (season_title[:28], load_font(58, True), 775, (255, 255, 255, a)),
+                        (next_line, load_font(38, True), 895, (255, 198, 56, a)),
+                        (cta[:52], load_font(30, False), 990, (220, 225, 238, a)),
+                        ("SUBSCRIBE FOR NEXT EPISODE ▶", load_font(28, True), 1065, (255, 92, 92, a)),
                     ]:
                         bb = draw.textbbox((0, 0), txt, font=fnt)
                         draw.text(((W - (bb[2] - bb[0])) // 2, y), txt, font=fnt, fill=col)
-                    draw.rectangle([340, 882, 740, 887], fill=(255, 198, 56, a))
+                    draw.rectangle([280, 868, W - 280, 874], fill=(255, 198, 56, a))
             proc.stdin.write(im.tobytes())
 
         proc.stdin.close()
         ret = proc.wait()
         if ret != 0:
             raise RuntimeError(f"FFmpeg encode failed ({ret}) for {out_mp4}")
-        print(f"[Compositor v26.0] Rendered {'16:9' if is_16x9 else '9:16'} -> {out_mp4}")
+        print(f"[Compositor v27.0 Manga Master] Rendered {'16:9' if is_16x9 else '9:16'} -> {out_mp4}")
 
     return round(twist_t, 2), round(total_dur, 2)

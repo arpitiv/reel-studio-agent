@@ -55,11 +55,9 @@ _CF_IDX = 0
 
 
 MANGA_2D_LOCK = (
-    "2D dark Japanese shonen anime and Korean manhwa panel illustration, crisp black ink lineart, "
-    "sharp dramatic cel-shading, glowing rim lighting, cinematic dynamic camera angle, high-contrast "
-    "action atmosphere, STRICTLY 2D hand-drawn anime art — NO 3D render, NO photorealistic skin, "
-    "NO CGI, NO semi-realistic portrait, NO corporate office headshot, zero text, zero speech bubbles, "
-    "zero watermark. "
+    "Masterpiece 2D Japanese manga & Korean manhwa webtoon panel, razor-sharp black ink lineart, "
+    "dramatic cel-shading, cinematic rim lighting, consistent character face hair and outfit, "
+    "NO 3D render, NO photorealism, NO text, NO speech bubbles, NO watermarks, NO logos. "
 )
 
 

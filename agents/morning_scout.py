@@ -503,7 +503,35 @@ def main():
         "<i>Soren scanned YouTube Outliers + YT SEO Keywords + Reddit + Google Trends/News. Auto-pilot picks #1 at 6:00 PM IST!</i>\n",
     ]
 
+    anime_channels = load_json(ROOT / "data/channels.json", {"channels": []}).get("channels", [])
+    anime_catalog = load_json(ROOT / "data/catalog.json", {"seasons": {}}).get("seasons", {})
+
     for b in brands:
+        if b.get("engine") == "anime_series":
+            ch_info = next((c for c in anime_channels if c.get("id") == b["id"]), {})
+            sid = (ch_info.get("active_season_id") or "").strip()
+            total_eps = int(ch_info.get("total_episodes") or 10)
+            s_cat = anime_catalog.get(sid, {}) if sid else {}
+            ep_done = len(s_cat.get("episodes", []))
+            s_title = s_cat.get("title") or sid or "Auto-Plan 10-Ep Manga Season"
+            brief["brands"][b["id"]] = {
+                "brand_id": b["id"],
+                "brand_name": b["name"],
+                "mode": "anime_series",
+                "season_id": sid,
+                "season_title": s_title,
+                "episodes_rendered": ep_done,
+                "total_episodes": total_eps,
+                "leads_scanned": 0,
+                "seo_keywords": [],
+                "top3": [{"topic": f"Anime Season Mode: {s_title} (EP {ep_done:02d}/{total_eps})"}],
+            }
+            lines.append(
+                f"• <b>{html.escape(b['name'])}</b> (Anime Season Mode · EP {ep_done:02d}/{total_eps})\n"
+                f"  Active Arc: {html.escape(str(s_title)[:70])}"
+            )
+            continue
+
         recent = [r.get("title", "") for r in history.get("reels", []) if r.get("brand_id") == b["id"]]
         sb = scout_brand(b, config, recent)
         brief["brands"][b["id"]] = sb

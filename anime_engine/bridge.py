@@ -1,4 +1,4 @@
-"""Bridge between AIRA Studio OS v26.0 (agent1_creator.py) and the Kaliyuga-Grade Serialized 30-Ep Anime Engine."""
+"""Bridge between AIRA Studio OS v26.0 (agent1_creator.py) and the Kaliyuga-Grade Serialized 10-Ep Manga Anime Engine (v27.1)."""
 import os
 import math
 import json
@@ -38,7 +38,7 @@ def _season_exists_in_registry(season_id: str) -> bool:
 
 
 def _ensure_channel_season(brand: dict, custom_topic: str = "") -> tuple[dict, str, int]:
-    """Return (channel_entry, season_id, next_ep_num). Auto-plans a 30-Ep season if none is active."""
+    """Return (channel_entry, season_id, next_ep_num). Auto-plans a 10-Ep season if none is active."""
     ch_path = DATA_DIR / "channels.json"
     ch_data = _load_json(ch_path, {"version": "26.0", "channels": []})
     channels = ch_data.get("channels", [])
@@ -75,9 +75,10 @@ def _ensure_channel_season(brand: dict, custom_topic: str = "") -> tuple[dict, s
             need_new_season = True
         else:
             rendered = {int(e["ep"]) for e in catalog.get("seasons", {}).get(season_id, {}).get("episodes", [])}
-            while next_ep in rendered and next_ep <= 30:
+            total_eps = int(ch.get('total_episodes') or 10)
+            while next_ep in rendered and next_ep <= total_eps:
                 next_ep += 1
-            if next_ep > 30:
+            if next_ep > total_eps:
                 ch.setdefault("archived_seasons", []).append(season_id)
                 need_new_season = True
                 next_ep = 1
@@ -88,7 +89,7 @@ def _ensure_channel_season(brand: dict, custom_topic: str = "") -> tuple[dict, s
         premise = (custom_topic or ch.get("custom_brief") or "").strip()
         ts = datetime.now(timezone.utc).strftime("%Y%m%d_%H%M")
         new_sid = f"{brand['id']}_s{len(ch.get('archived_seasons', [])) + 1}_{ts}"
-        print(f"[ANIME BRIDGE v26.0] Auto-planning 30-Ep Season {new_sid} for {brand['id']} ({cat_key} · {flavor_key})...")
+        print(f"[ANIME BRIDGE v27.1] Auto-planning 10-Ep Manga Season {new_sid} for {brand['id']} ({cat_key} · {flavor_key})...")
         season = plan_deep_30_episode_season(
             season_id=new_sid,
             category_key=cat_key,
@@ -99,6 +100,7 @@ def _ensure_channel_season(brand: dict, custom_topic: str = "") -> tuple[dict, s
         )
         season_id = season.get("season_id") or new_sid
         ch["active_season_id"] = season_id
+        ch["total_episodes"] = 10
         ch["status"] = "active"
         _save_json(ch_path, ch_data)
         next_ep = 1
@@ -109,7 +111,7 @@ def _ensure_channel_season(brand: dict, custom_topic: str = "") -> tuple[dict, s
 def produce_anime_episode_for_brand(brand: dict, work_dir: Path, out_mp4: Path, custom_topic: str = "") -> tuple[dict, dict]:
     """Render a Kaliyuga-Grade 14-18 panel 60s 9:16 Anime Short + 16:9 Movie cut with hard quality gates."""
     ch, season_id, ep_num = _ensure_channel_season(brand, custom_topic=custom_topic)
-    print(f"[ANIME ENGINE v26.0] Rendering {brand['id']} -> {season_id} EP {ep_num:02d} (Kaliyuga 2D Manhwa Master)")
+    print(f"[ANIME ENGINE v27.1] Rendering {brand['id']} -> {season_id} EP {ep_num:02d} (Kaliyuga 2D Manhwa Master)")
 
     sb = write_episode_storyboard(season_id, ep_num, str(DATA_DIR))
     cat_key = sb.get("category") or ch.get("category") or "action_romance"
@@ -242,7 +244,7 @@ def produce_anime_episode_for_brand(brand: dict, work_dir: Path, out_mp4: Path, 
         "season_id": season_id,
         "episode_num": ep_num,
         "aira_audit": {"overall_score": 9},
-        "council": {"aira_verdict": f"Kaliyuga v26.0 ({len(real_panels)}/{len(panels_list)} Real 2D Panels · EP {ep_num:02d}/30)"},
+        "council": {"aira_verdict": f"Manga Master v27.1 ({len(real_panels)}/{len(panels_list)} Real 2D Panels · EP {ep_num:02d}/{int(ch.get('total_episodes') or 10)})"},
         "beats": sb.get("panels", []),
     }
     render_meta = {

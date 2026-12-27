@@ -5,6 +5,8 @@ import time
 import random
 from datetime import datetime, timezone
 from anime_engine.categories import CATEGORIES, FLAVORS, COPYRIGHT_GUARD_RULE
+
+DEFAULT_SEASON_EPISODES = 10
 from anime_engine.key_pool import call_llm_json
 
 
@@ -106,7 +108,7 @@ def plan_deep_30_episode_season(
     data_dir: str,
     channel_id: str = "",
 ) -> dict:
-    """5-Pass Deep Writers' Room (8-15 min on Actions): High-retention, plot-hole-free 30-Ep Season Bible."""
+    """5-Pass Deep Writers' Room (8-15 min on Actions): High-retention, plot-hole-free 10-Ep Manga Season Bible."""
     cat = CATEGORIES.get(category_key, CATEGORIES["action_romance"])
     flavor = FLAVORS.get(flavor_key, FLAVORS["savage_fast"])
     avoid_block = _gather_avoid_context(data_dir, channel_id)
@@ -118,7 +120,7 @@ def plan_deep_30_episode_season(
     p1_sys = (
         "You are an elite Vertical Anime Showrunner (Story TV / Pocket FM / Solo Leveling tier). "
         f"{COPYRIGHT_GUARD_RULE} "
-        "Pitch 3 radically distinct original 30-episode anime concepts (if the user gave a rough idea, AMPLIFY it into 3 elevated dark-cost, genius-villain twists — NEVER write a basic predictable version), score each ruthlessly out of 10 "
+        "Pitch 3 radically distinct original 10-episode tight manga-anime concepts (if the user gave a rough idea, AMPLIFY it into 3 elevated dark-cost, genius-villain twists — NEVER write a basic predictable version), score each ruthlessly out of 10 "
         "on (3-second scroll-stopper hook, anti-cliche originality, villain IQ, binge pull), and select the #1 winner. "
         f"{CLICHE_BLACKLIST} {HUMAN_PSYCHOLOGY_CRAFT}"
     )
@@ -202,9 +204,9 @@ Return strict JSON:
     # ================= PASS 3: 3-ACT MACRO ARC & TWIST ENGINEERING =================
     print("[PASS 3/5] 3-Act Macro Arc, 3 Major Twists & Foreshadowing Map...")
     p3_sys = (
-        "You are a Master Anime Plot Architect. Design a zero-filler 3-Act structure across 30 one-minute "
-        "episodes (which also seamlessly edit into a 30-minute Full Movie). Plant subtle clues early and "
-        "pay them off with jaw-dropping twists at Ep 10, Ep 20, and Ep 30."
+        "You are a Master Anime Plot Architect. Design a zero-filler 3-Act structure across 10 one-minute "
+        "episodes (which also seamlessly edit into a 10-minute Full YouTube Movie). Plant subtle clues early and "
+        "pay them off with jaw-dropping twists at Ep 3, Ep 7, and Ep 10."
     )
     p3_user = f"""
 Title: {title}
@@ -216,11 +218,11 @@ Return strict JSON:
 {{
   "act1_summary": "Episodes 1-10 macro escalation",
   "act2_summary": "Episodes 11-20 reversal, betrayal, and stakes escalation",
-  "act3_summary": "Episodes 21-30 climax, sacrifice, and Season 2 hook",
+  "act3_summary": "Episodes 8-10 climax, sacrifice, and Season 2 hook",
   "major_twists": [
     {{"episode": 10, "twist": "Arc 1 game-changing twist", "foreshadow_clues": ["Ep 2 clue", "Ep 6 clue"]}},
     {{"episode": 20, "twist": "Arc 2 devastating betrayal/reveal", "foreshadow_clues": ["Ep 12 clue", "Ep 16 clue"]}},
-    {{"episode": 30, "twist": "Season finale climax & Season 2 hook", "foreshadow_clues": ["Ep 23 clue", "Ep 27 clue"]}}
+    {{"episode": 10, "twist": "Season finale climax & Season 2 hook", "foreshadow_clues": ["Ep 8 clue", "Ep 9 clue"]}}
   ]
 }}
 """
@@ -230,7 +232,7 @@ Return strict JSON:
 
     # ================= PASS 4: 6 BATCHES x 5 EPISODES EXPANSION =================
     all_episodes = []
-    batch_ranges = [(1, 5, "Act 1"), (6, 10, "Act 1"), (11, 15, "Act 2"), (16, 20, "Act 2"), (21, 25, "Act 3"), (26, 30, "Act 3")]
+    batch_ranges = [(1, 5, "Act 1-2"), (6, 10, "Act 2-3")]
     prev_handoff = "Start of Season 1 — instant cold-open shock in the first 3 seconds."
 
     for b_idx, (start_ep, end_ep, act_label) in enumerate(batch_ranges, start=1):
@@ -302,13 +304,13 @@ CRITICAL: Return ALL 5 episodes ({start_ep} to {end_ep}) in exact order.
     # ================= PASS 5: RUTHLESS CONTINUITY CRITIC & AUTO-REWRITE =================
     print("[PASS 5/5] Ruthless Continuity Critic Audit & Weak-Episode Auto-Rewrite...")
     critic_sys = (
-        "You are a Ruthless Anime Showrunner Critic. Audit all 30 episodes for: "
+        "You are a Ruthless Anime Showrunner Critic. Audit all 10 episodes for: "
         "(1) weak 3-second hooks, (2) repetitive beats, (3) broken N-1 -> N continuity, "
         "(4) un-foreshadowed twists, and (5) any copyrighted names. "
         "Sharpen and rewrite up to 8 weakest episodes so EVERY episode scores 8.5+/10."
     )
     critic_user = (
-        "Audit this 30-Episode Season Bible and return strict JSON: "
+        "Audit this 10-Episode Season Bible and return strict JSON: "
         '{"readiness_score": 9.2, "copyright_clean": true, "strengths": ["..."], "fixes_applied": ["..."], '
         '"patched_episodes": [{"ep": 7, "shock_hook_3s": "...", "core_event": "...", "clue_planted": "...", "cliffhanger_cut": "...", "next_ep_handoff": "..."}]}\n\n'
         + json.dumps(bible, ensure_ascii=False)[:28000]
@@ -371,12 +373,12 @@ def plan_30_episode_season(
     sys_prompt = (
         "You are a world-class Anime Showrunner & Vertical Micro-Drama Director (Pocket FM / Manhwa style). "
         f"{COPYRIGHT_GUARD_RULE} "
-        "Design a tightly connected 30-episode Season 1 (which compiles into a 30-minute Full Movie). "
+        "Design a tightly connected 10-episode Season 1 (which compiles into a 10-minute Full YouTube Movie). "
         "Every single episode MUST end on a Zeigarnik cliffhanger twist cut!"
     )
 
     user_prompt = f"""
-Create a complete 30-Episode Master Season Bible in JSON:
+Create a complete 10-Episode Master Season Bible in JSON:
 - Category: {cat['label']} ({cat['tagline']})
 - Core Tropes: {cat['tropes']}
 - Flavor: {flavor}
@@ -395,7 +397,7 @@ Return strict JSON with this exact schema:
   "major_twists": [
     {{"episode": 10, "twist": "Arc 1 twist", "foreshadow_clues": ["Ep 2 clue", "Ep 6 clue"]}},
     {{"episode": 20, "twist": "Arc 2 betrayal/reveal", "foreshadow_clues": ["Ep 12 clue", "Ep 16 clue"]}},
-    {{"episode": 30, "twist": "Season finale climax & Season 2 hook", "foreshadow_clues": ["Ep 22 clue", "Ep 27 clue"]}}
+    {{"episode": 10, "twist": "Season finale climax & Season 2 hook", "foreshadow_clues": ["Ep 8 clue", "Ep 9 clue"]}}
   ],
   "characters": [
     {{
@@ -429,7 +431,7 @@ Return strict JSON with this exact schema:
     }}
   ]
 }}
-IMPORTANT: "episodes" MUST contain ALL 30 episodes (ep 1 through ep 30).
+IMPORTANT: "episodes" MUST contain ALL 10 episodes (ep 1 through ep 10).
 """
     bible = call_llm_json(sys_prompt, user_prompt, temperature=0.6, max_tokens=8192)
     bible["channel_id"] = channel_id
@@ -460,13 +462,13 @@ IMPORTANT: "episodes" MUST contain ALL 30 episodes (ep 1 through ep 30).
 
 
 def pivot_remaining_episodes(season_id: str, from_ep: int, feedback: str, data_dir: str) -> dict:
-    """Mid-Season Pivot: Locks Ep 1..(from_ep-1) and rewrites from_ep..30 in batches of 5."""
+    """Mid-Season Pivot: Locks Ep 1..(from_ep-1) and rewrites from_ep..10 in batches of 5."""
     bible_path = os.path.join(data_dir, "seasons", season_id, "season_bible.json")
     bible = _load_json(bible_path, None)
     if not bible:
         raise FileNotFoundError(f"Season bible not found: {bible_path}")
 
-    from_ep = max(1, min(30, int(from_ep)))
+    from_ep = max(1, min(DEFAULT_SEASON_EPISODES, int(from_ep)))
     locked_eps = [e for e in bible.get("episodes", []) if int(e["ep"]) < from_ep]
     locked_eps.sort(key=lambda x: int(x["ep"]))
     prev_handoff = (
@@ -476,8 +478,8 @@ def pivot_remaining_episodes(season_id: str, from_ep: int, feedback: str, data_d
 
     new_eps = []
     cur = from_ep
-    while cur <= 30:
-        end = min(30, cur + 4)
+    while cur <= DEFAULT_SEASON_EPISODES:
+        end = min(DEFAULT_SEASON_EPISODES, cur + 4)
         print(f"[Pivot] Rewriting Episodes {cur:02d}-{end:02d}...")
         sys_prompt = (
             "You are an Anime Showrunner executing a high-retention Mid-Season Pivot. "
@@ -519,7 +521,7 @@ Write upgraded Episodes {cur} through {end} in strict JSON:
         if chunk:
             prev_handoff = chunk[-1].get("next_ep_handoff") or chunk[-1].get("cliffhanger_cut", "")
         cur = end + 1
-        if cur <= 30:
+        if cur <= DEFAULT_SEASON_EPISODES:
             time.sleep(3)
 
     bible["episodes"] = locked_eps + new_eps
@@ -645,7 +647,7 @@ def write_episode_storyboard(season_id: str, ep_num: int, data_dir: str) -> dict
 
     sys_prompt = (
         "You are an award-winning Hinglish Anime Screenwriter & Storyboard Director. "
-        "Write an electrifying 50-60 second 2-speaker Hinglish episode with 10-14 FULL spoken dialogue lines (5-7 lines in act1_dialogue, 5-7 lines in act2_dialogue — NEVER only 4 short lines!). ZERO stage directions, ZERO SFX text, and NEVER use speaker=NONE. Hits like "
+        "Write an electrifying 55-60 second Kaliyuga-2099-grade Manga Episode with 10-14 CRISP spoken lines (5-7 lines in act1_dialogue, 5-7 lines in act2_dialogue) following the 6-Beat Viral Manga Arc: Beat 1 (0-3s): Immediate World/Threat Cold Hook; Beat 2 (3-12s): Underdog Hero + Hidden Power; Beat 3 (12-28s): Villain Attack & Stakes; Beat 4 (28-42s): Awakening / Power-Up; Beat 5 (42-52s): Explosive Climax Strike; Beat 6 (52-60s): Bigger Boss Cliffhanger. STRICT LANGUAGE RULE: Use crystal-clear, everyday spoken Hinglish (max 8-12 words per line). STRICTLY FORBIDDEN: Never invent fake/archaic/broken Hindi words (NEVER use words like hunarvi, nirdaar, chhoonch, dhook, sifarish). Every line must make instant 1-second sense to a teenager or adult. For visual cuts, use mode in [zoom_in, zoom_out, crash_zoom, pan_lr, pan_rl, pan_ud], fx in [normal, shake, chroma, twist_shock, multipanel, split], and optional sfx_word (BOOM!, SLASH!, CRACK!, WHOOSH!) on action hits. ZERO stage directions in dialogue, NEVER use speaker=NONE. Hits like "
         "a real vertical anime drama. Use crisp, natural spoken Hindi-English (Roman script, ZERO Devanagari). "
         "Every single panel prompt MUST copy the character's frozen visual_dna verbatim for face/outfit consistency. "
         "Mix shot types: extreme eye close-ups, macro object inserts, over-the-shoulder tension, wide cinematic shots, "
@@ -654,7 +656,7 @@ def write_episode_storyboard(season_id: str, ep_num: int, data_dir: str) -> dict
     )
 
     user_prompt = f"""
-Season: {bible.get('title')} | Episode {ep_num} of 30
+Season: {bible.get('title')} | Episode {ep_num} of {len(bible.get('episodes') or []) or DEFAULT_SEASON_EPISODES}
 Category Style: {cat['art_style']}
 Speaker A: {char_a['name']} (Voice: {cat['voices']['A']}) — Visual DNA: {char_a['visual_dna']}
 Speaker B: {char_b['name']} (Voice: {cat['voices']['B']}) — Visual DNA: {char_b['visual_dna']}
@@ -744,3 +746,7 @@ IMPORTANT (10/10 CINEMA + 90% COLD-VIEWER MAGNET RULES):
     sb["created_at"] = datetime.now(timezone.utc).isoformat()
     _save_json(os.path.join(season_dir, f"ep_{int(ep_num):02d}_storyboard.json"), sb)
     return sb
+
+
+plan_deep_10_episode_season = plan_deep_30_episode_season
+plan_10_episode_season = plan_30_episode_season
