@@ -1,52 +1,52 @@
 {
-  "updated_at": "2026-12-20T05:02",
+  "updated_at": "2026-12-27T05:13",
   "story_rules": [
-    "Start each reel with a 0‑2s visual hook that poses a concrete personal loss (e.g., “Your bank balance vanished in 3 seconds”) to trigger immediate curiosity",
-    "Introduce a tangible physical clue (a notification badge, a blinking router LED) within the first 8 seconds that viewers can spot and later reference",
-    "Build tension through a three‑beat escalation: problem reveal → hidden mechanism hint → logical twist that flips the premise",
-    "Insert a single, open‑ended comment prompt at the narrative midpoint that directly ties to the twist (“What would you do if your data was sold?”)",
-    "Conclude with a concise, actionable takeaway that reinforces the core lesson and encourages share‑ability"
+    "Begin with a 0‑2s visual hook that shows a personal loss tied to data/finance (e.g., “Your crypto wallet emptied in 3 seconds”).",
+    "Within the first 8 seconds embed a tangible clue (notification badge, blinking LED) that becomes the key to the twist.",
+    "Follow a three‑beat escalation: problem reveal → hidden mechanism hint → logical twist that flips the premise.",
+    "At the narrative midpoint pose an open‑ended comment prompt that references the twist (“What would you do if your data was sold?”).",
+    "End with a 2‑second actionable takeaway that encourages sharing and a clear CTA."
   ],
   "visual_rules": [
-    "Lock the entire reel to one cohesive art style (e.g., flat‑vector with neon accents) and enforce it across all frames to avoid visual drift",
-    "Apply a shot‑variety cadence of wide‑establishing → object‑focus → POV → reaction, repeating every 4‑5 cuts to sustain visual interest",
-    "Standardize lighting to a three‑point key‑fill‑rim template with a cool‑blue temperature for tech scenes and warm‑orange for emotional beats",
-    "Mandate that any on‑screen text uses the same kinetic‑type animation preset and color palette for brand consistency",
-    "Prohibit any unauthorized accessories (glasses, hats) unless explicitly listed in the character bible for that reel"
+    "Lock the reel to a single art style (flat‑vector neon‑accent) and enforce it across all frames.",
+    "Apply shot‑variety cadence: wide establishing → object focus → POV → reaction, repeat every 4‑5 cuts.",
+    "Use three‑point lighting with cool‑blue for tech beats and warm‑orange for emotional beats.",
+    "All on‑screen kinetic‑type text must use the same preset, color palette, and animation timing.",
+    "Prohibit any unsanctioned accessories; only items listed in the character bible may appear."
   ],
   "pacing_rules": [
-    "Maintain an average cut interval of 1.9‑2.2 seconds; no individual cut may exceed 2.5 seconds",
-    "Synchronize each cut to a distinct audio beat or vocal inflection, creating a tight visual‑audio rhythm",
-    "Eliminate all cross‑dissolves; transitions must be hard‑cuts or instant snap‑zooms to avoid ghosting",
-    "Insert a micro‑beat pause (0.2‑0.3 s) before the final twist to heighten anticipation without breaking overall speed"
+    "Average cut interval 1.9‑2.2 s; no cut longer than 2.5 s.",
+    "Sync each cut to a distinct audio beat or vocal inflection for tight rhythm.",
+    "Insert a 0.25 s micro‑pause before the final twist to heighten anticipation.",
+    "Maintain overall reel length under 60 s while preserving the 1.8‑2.3 s per‑cut window."
   ],
   "audio_rules": [
-    "Use a single‑gender voice‑over (male or female) throughout the reel; the chosen timbre must remain constant from start to finish",
-    "Voice delivery should follow a three‑level intensity curve: calm intro, rising urgency, decisive climax, matching the script’s tension arc",
-    "Layer subtle SFX (notification dings, keyboard clicks) that align with visual cuts, and keep background music at a steady 120‑BPM tempo"
+    "Use a single‑gender voice locked per series; tone must stay consistent (confident‑curious).",
+    "Voice pacing matches cut rhythm with ~0.5 s pause between sentences, aligned to visual beats.",
+    "Layer SFX that accentuate cuts (whoosh, click) and mute background music during spoken lines for clarity."
   ],
   "aira_chief_rubric": [
-    "Pass/Fail: No visual drift or unauthorized character accessories appear in any frame",
-    "Pass/Fail: The opening 0‑2 s hook establishes a high‑stakes scenario that stops scrolling",
-    "Pass/Fail: All cuts fall within the 1.8‑2.3 s window with no cross‑dissolve ghosting",
-    "Pass/Fail: Audio uses a locked single‑gender voice with consistent tonal emotion and synchronized SFX"
+    "No visual drift or unauthorized accessories appear in any frame.",
+    "Opening 0‑2 s hook establishes a high‑stakes scenario that stops scrolling.",
+    "All cuts fall within the 1.8‑2.3 s window; no cross‑dissolve ghosting is present.",
+    "Audio uses the locked single‑gender voice, consistent tone, and synchronized SFX."
   ],
   "cross_team_notes": [
     {
       "agent": "Kael",
-      "observation": "Lyra’s shot‑variety rhythm can be timed to my narrative beats to amplify the twist impact"
+      "observation": "Lyra’s shot‑variety cadence amplifies my hook’s impact, so I’ll place the physical clue right before the POV cut for maximum surprise."
     },
     {
       "agent": "Lyra",
-      "observation": "Kael’s mid‑script comment prompts give Orion clear anchor points for voice‑lock timing"
+      "observation": "Kael’s early twist timing aligns with my micro‑pause, letting the visual beat land cleanly before the reveal."
     },
     {
       "agent": "Soren",
-      "observation": "Embedding a physical clue early boosts retention metrics, so Kael should script it as a visual cue"
+      "observation": "Embedding the trending tag in the opening visual clue boosts algorithmic hook strength and retention."
     },
     {
       "agent": "Orion",
-      "observation": "Enforcing the single‑voice lock will prevent the occasional gender‑swap glitch we saw in the last reel"
+      "observation": "Ensuring the single‑gender voice lock prevents audio‑branding conflicts across platforms."
     }
   ],
   "study_sessions": [
@@ -59,6 +59,11 @@
       "timestamp": "2026-12-20T05:02",
       "source": "Auto Roundtable (0 benchmark + YT/Reddit)",
       "aira_debrief": "The team refined the playbook with tighter hook structures, stricter visual‑style enforcement, and precise audio pacing, all backed by cross‑department insights. We now have a unified rubric that guarantees consistency, engagement, and technical reliability fo"
+    },
+    {
+      "timestamp": "2026-12-27T05:13",
+      "source": "Auto Roundtable (0 benchmark + YT/Reddit)",
+      "aira_debrief": "Today the team refined the playbook with tighter hook‑to‑clue timing, a unified neon‑vector aesthetic, and strict audio‑voice locking, which together raise scroll‑stop rates and platform compliance. Implement these upgraded rules immediately to boost our next "
     }
   ]
 }
