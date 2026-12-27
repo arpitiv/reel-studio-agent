@@ -8,11 +8,14 @@
       "category": "mind_game",
       "flavor": "dark_gritty",
       "daily_time_ist": "04:30",
-      "autopilot_enabled": true,
-      "status": "active",
+      "autopilot_enabled": false,
+      "status": "idle",
       "active_season_id": "brand_2_whatif_s1_20261226_2329",
       "archived_seasons": [],
-      "custom_brief": ""
+      "custom_brief": "",
+      "active_series_id": "",
+      "active_series_title": "",
+      "bible_approved": false
     },
     {
       "id": "brand_3_thriller",
