@@ -1,21 +1,6 @@
 {
   "scripts": [
     {
-      "timestamp": "2026-12-13T11:08",
-      "brand_id": "brand_1_suspense",
-      "title": "Campus Ka Jhootha Rishta: Ep 1 - Ek Aisa Agreement",
-      "beats_count": 14,
-      "overall_score": 9,
-      "scores": {
-        "hook": 9,
-        "logic": 9,
-        "pacing_visual": 9,
-        "interaction": 9,
-        "rewatch": 9
-      },
-      "aira_verdict": "P1 perfectly channels the aspirational collegiate emotional tension of modern Indian youth drama with an airtight fake-relationship contract dilemma that guarantees explosive moral debate and rewatch retention."
-    },
-    {
       "timestamp": "2026-12-13T11:44",
       "brand_id": "brand_1_suspense",
       "title": "Campus Ka Jhootha Rishta: Ep 2 - Fake Ring Ka Faisla",
@@ -1229,6 +1214,15 @@
       "beats_count": 8,
       "overall_score": 4,
       "aira_verdict": "Deep emotional resonance paired with clean psychological storytelling guarantees massive retention."
+    },
+    {
+      "timestamp": "2026-12-27T22:47",
+      "brand_id": "brand_1_suspense",
+      "format_id": "two_side_debate",
+      "title": "Waqt Badalte Hi Apne Badalte Hain",
+      "beats_count": 6,
+      "overall_score": 4,
+      "aira_verdict": "High emotional resonance with slow philosophical pacing drives high engagement."
     }
   ]
 }

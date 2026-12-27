@@ -5909,6 +5909,68 @@
         "likes": null,
         "comments": null
       }
+    },
+    {
+      "timestamp": "2026-12-27T22:49:11.576623+00:00",
+      "brand_id": "brand_1_suspense",
+      "blueprint_id": "original",
+      "song_mode": false,
+      "story_ad_mode": false,
+      "song_id": "",
+      "title": "Waqt Badalte Hi Apne Badalte Hain",
+      "hook": "Jo aaj aapki kamyabi par tali baja rahe hain, kal wahi sawal uthayenge!",
+      "caption": "Zindagi ka sabse bada sach yahi hai ki waqt aane par sabhi apne rang dikha dete hain. #LifeTruths #Karma #Waqt #RealLife",
+      "tags": [
+        "zindagi ka kadwa sach",
+        "karma",
+        "life lessons",
+        "deep thoughts",
+        "emotional story"
+      ],
+      "topic": "Hard life truth about how people change when times get tough.",
+      "summary": "A deep reflection on human relationships, ego, and how time tests everyone.",
+      "template": "psychology_mental_model",
+      "recovery_mode": false,
+      "duration": 29.14,
+      "beats_count": 6,
+      "quality_score": 4,
+      "visual_score": 9.9,
+      "visual_fixes": 0,
+      "aira_verdict": "High emotional resonance with slow philosophical pacing drives high engagement.",
+      "image_providers": [
+        "panchatantra_stock_v22"
+      ],
+      "tts_engine": "gemini_1call",
+      "publish": {
+        "vault": {
+          "status": "ok",
+          "asset_id": 954866540,
+          "blob_sha": "8432ce87aa327af816c9a8862804ade73d15c533",
+          "filename": "brand_1_suspense_20261227_2247_Waqt_Badalte_Hi_Apne_Badalte_Hain.mp4",
+          "asset_api_url": "https://api.github.com/repos/arpitiv/reel-studio-agent/releases/assets/954866540",
+          "download_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/reels-vault/brand_1_suspense_20261227_2247_Waqt_Badalte_Hi_Apne_Badalte_Hain.mp4",
+          "size_bytes": 7736145
+        },
+        "drive": {
+          "status": "skipped",
+          "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy."
+        },
+        "instagram": {
+          "status": "ok",
+          "provider": "make_webhook",
+          "ig_user_id": "17841435994968607",
+          "response": "Accepted"
+        },
+        "youtube": {
+          "status": "ok",
+          "video_id": "_zXriGmxo48"
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
     }
   ]
 }
