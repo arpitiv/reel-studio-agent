@@ -5663,6 +5663,66 @@
         "likes": null,
         "comments": null
       }
+    },
+    {
+      "timestamp": "2026-12-27T13:36:20.772993+00:00",
+      "brand_id": "brand_2_whatif",
+      "blueprint_id": "original",
+      "song_mode": false,
+      "story_ad_mode": true,
+      "song_id": "",
+      "title": "Dark Psychology: FOMO Ka Jaal",
+      "hook": "Ruko yaar, jab har dost bole ye share double hoga, tab dimaag kyun sunn padta ha",
+      "caption": "Jab har dost bole 'aaj double hoga', toh dimaag logic kyun band kar deta hai? Ye dark psychology secret har kisi ko pata hona chahiye! #darkpsychology #fomo #hindi #psychologyfacts",
+      "tags": [
+        "dark psychology hindi",
+        "dark psychology hindi video",
+        "dark psychology hindi me",
+        "fomo psychology",
+        "kuro chaal"
+      ],
+      "topic": "Why FOMO hijacks logical thinking when friends hype a stock tip and how herd validation works.",
+      "summary": "A sharp breakdown of how FOMO and peer pressure shut down human logic when friends hype easy money. Spot the herd trap early and practice real chart logic before risking a rupee.",
+      "template": "mohalla_paradox",
+      "recovery_mode": false,
+      "duration": 61.57,
+      "beats_count": 13,
+      "quality_score": 6,
+      "visual_score": 9.9,
+      "visual_fixes": 0,
+      "aira_verdict": "Sharp chai-tapri dialogue clash hooks viewers immediately before delivering a memorable neuroscience twist on herd validation.",
+      "image_providers": [
+        "panchatantra_stock_v22"
+      ],
+      "tts_engine": "gemini_1call",
+      "publish": {
+        "vault": {
+          "status": "ok",
+          "asset_id": 952431593,
+          "blob_sha": "121017fa2f4bc4d9d3e362c42889c091becce296",
+          "filename": "brand_2_whatif_20261227_1334_Dark_Psychology_FOMO_Ka_Jaal.mp4",
+          "asset_api_url": "https://api.github.com/repos/arpitiv/reel-studio-agent/releases/assets/952431593",
+          "download_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/reels-vault/brand_2_whatif_20261227_1334_Dark_Psychology_FOMO_Ka_Jaal.mp4",
+          "size_bytes": 16287943
+        },
+        "drive": {
+          "status": "skipped",
+          "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy."
+        },
+        "instagram": {
+          "status": "skipped",
+          "reason": "Missing MAKE_IG_WEBHOOK_URL or BRAND_2_IG_USER_ID"
+        },
+        "youtube": {
+          "status": "ok",
+          "video_id": "X_KVLPmsM34"
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
     }
   ]
 }
