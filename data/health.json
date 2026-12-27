@@ -1,34 +1,33 @@
 {
-  "last_check": "2026-12-27T04:16:24.440741+00:00",
+  "last_check": "2026-12-27T09:25:52.391065+00:00",
   "overall_status": "ALERT",
-  "auto_retried_date": "2026-12-26",
-  "crawl_attempts_today": {},
-  "auto_retried_brands": [],
+  "auto_retried_date": "2026-12-27",
+  "crawl_attempts_today": {
+    "brand_5_cinedecode": 1
+  },
+  "auto_retried_brands": [
+    "brand_5_cinedecode"
+  ],
   "alerts": [
-    "[Kage Rise] Render failed: All LLM keys failed: Gemini[2]/gemini-4-hydrogen 429 | Gemini[0]/gemini-4-hydrogen 401: {\n  \"error\": {\n    \"code\": 401,\n    \"message\": \"The bound service account is deleted or disabled. The service account bo | Gemini[1]/gemini-4-hydrogen 429 | Gemini/gemini-4-argon 404 | Gemini[2]/gemini-4-carbon 4",
-    "[ORION CRAWL] Kage Rise needs fresh platform OAuth token (auto-catch-up skipped)."
+    "[Kage Rise] Render failed: HARD ART GATE BLOCKED UPLOAD: Only 1/14 real anime panels generated (need >= 11). Check CF_ACCOUNTS / GEMINI_API_KEYS / HF_TOKEN — ZERO broken video uploaded!",
+    "[ORION CRAWL CATCH-UP #1] Auto-dispatched daily_creator.yml for Kage Rise (brand_5_cinedecode)."
   ],
   "brand_status": {
     "brand_1_suspense": {
       "status": "HEALTHY",
       "succeeded_today_ist": true,
-      "last_run_hours_ago": 5.4,
+      "last_run_hours_ago": 10.6,
       "last_title": "Ghamand Aur Self Respect Ka Sach",
       "recovery_mode": false,
       "publish_errors": []
     },
     "brand_2_whatif": {
-      "status": "HEALTHY",
-      "succeeded_today_ist": true,
-      "last_run_hours_ago": 4.5,
-      "last_title": "Chrono Parasite EP1: Pulse of Death #Shorts",
-      "recovery_mode": false,
-      "publish_errors": []
+      "status": "PAUSED"
     },
     "brand_3_thriller": {
       "status": "HEALTHY",
       "succeeded_today_ist": true,
-      "last_run_hours_ago": 3.9,
+      "last_run_hours_ago": 9.1,
       "last_title": "Neon Shadow Usury Ep1: Riv vs Lyra #Shorts",
       "recovery_mode": false,
       "publish_errors": []
@@ -36,7 +35,7 @@
     "brand_4_paisa": {
       "status": "HEALTHY",
       "succeeded_today_ist": true,
-      "last_run_hours_ago": 2.7,
+      "last_run_hours_ago": 7.8,
       "last_title": "Kairo's Execution Flash! #Shorts",
       "recovery_mode": false,
       "publish_errors": []
@@ -44,7 +43,7 @@
     "brand_5_cinedecode": {
       "status": "ERROR",
       "succeeded_today_ist": false,
-      "last_run_hours_ago": 2.1,
+      "last_run_hours_ago": 1.6,
       "last_title": "FAILED_RUN",
       "recovery_mode": false,
       "publish_errors": []
@@ -52,7 +51,7 @@
     "brand_6_world_en": {
       "status": "HEALTHY",
       "succeeded_today_ist": true,
-      "last_run_hours_ago": 1.4,
+      "last_run_hours_ago": 6.6,
       "last_title": "3 Micro-Expressions That Instantly Expose a Liar",
       "recovery_mode": false,
       "publish_errors": []
