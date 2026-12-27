@@ -1,0 +1,322 @@
+{
+  "ep": 1,
+  "episode_title": "Execution Flash",
+  "youtube_title": "Kairo's Execution Flash! #Shorts",
+  "caption_hashtags": "A violet blade, a neon sigil, a debt that never dies.\n#Kairo #Nyra #AnimeShorts #Viral #Drama #Mystery #Hinglish #Shorts",
+  "comment_cta": "Will Nyra betray Kairo?",
+  "closing_line": "Mujhe tumse ek SHADOW ka promise chahiye, Kairo!",
+  "act1_dialogue": [
+    {
+      "speaker": "KAIRO",
+      "line": "Violet blade ki RUDRAT, aur main bhi JAGRAH HOON!"
+    },
+    {
+      "speaker": "KAIRO",
+      "line": "Sigil ki RADIANCE ne mera dimaag phat diya, ab time ka KARAAN!"
+    },
+    {
+      "speaker": "KAIRO",
+      "line": "Ek ghadi, aur main phir se AURORA me jaaunga!"
+    },
+    {
+      "speaker": "KAIRO",
+      "line": "Ten years ka RITUAL, aur main aaj bhi YAHAN hoon!"
+    },
+    {
+      "speaker": "NYRA",
+      "line": "Tumhe lagta hai tum khud ko JITTE ho?"
+    }
+  ],
+  "act2_dialogue": [
+    {
+      "speaker": "KAIRO",
+      "line": "Yeh sigil mere liye SHADOW ka SHIELD hai!"
+    },
+    {
+      "speaker": "KAIRO",
+      "line": "Mera TIME ka GADGET ab khatam, par main CHILL rahunga!"
+    },
+    {
+      "speaker": "KAIRO",
+      "line": "Koi bhi RAVEN, tumhara GUN mere liye KILLER hai!"
+    },
+    {
+      "speaker": "KAIRO",
+      "line": "Kahaani abhi shuru hui, aur tumhara KHAZAN abhi bhi hidden hai!"
+    },
+    {
+      "speaker": "NYRA",
+      "line": "Mujhe tumse ek SHADOW ka promise chahiye, Kairo!"
+    }
+  ],
+  "panels": [
+    {
+      "id": "p1",
+      "shot_type": "eye_closeup",
+      "focus_char": "A",
+      "prompt": "Violet blade slices Kairo's throat, his shaved head with silver streak and thin scar, ice‑blue eyes flash, neon sigil ignites above skull, Null Edge staff hums violet, molten gold and midnight indigo lighting, fractured golden hourglass motifs, sharp ink linework, cinematic chiaroscuro, centered composition, zero text, zero watermark",
+      "angle": "ecu_eyes",
+      "mood": "danger"
+    },
+    {
+      "id": "p2",
+      "shot_type": "macro_insert",
+      "focus_char": "A",
+      "prompt": "Null Edge staff, twin‑blade humming violet, its violet light reflecting on Kairo's scar, black tactical coat, molten gold and midnight indigo lighting, fractured golden hourglass motifs, sharp ink linework, cinematic chiaroscuro, centered composition, zero text, zero watermark",
+      "angle": "dutch_tilt",
+      "mood": "danger"
+    },
+    {
+      "id": "p3",
+      "shot_type": "wide_action",
+      "focus_char": "BOTH",
+      "prompt": "Kairo and Nyra clash in the central arena, neon sigil pulsing, Nyra's Pulse Fang humming, both in combat gear, molten gold and midnight indigo lighting, fractured golden hourglass motifs, sharp ink linework, cinematic chiaroscuro, centered composition, zero text, zero watermark",
+      "angle": "low_angle_looming",
+      "mood": "danger"
+    },
+    {
+      "id": "p4",
+      "shot_type": "emotional",
+      "focus_char": "A",
+      "prompt": "Kairo's eyes snap open, neon sigil above skull, his face a mix of pain and resolve, ice‑blue eyes, scar, black tactical coat, molten gold and midnight indigo lighting, fractured golden hourglass motifs, sharp ink linework, cinematic chiaroscuro, centered composition, zero text, zero watermark",
+      "angle": "ots_tension",
+      "mood": "flashback"
+    },
+    {
+      "id": "p5",
+      "shot_type": "close_up",
+      "focus_char": "B",
+      "prompt": "Nyra emerging from shadows, crimson combat dress, black leather accents, neon teal streaks in ponytail, silver hoop earring, broken chain tattoo, Pulse Fang humming, molten gold and midnight indigo lighting, fractured golden hourglass motifs, sharp ink linework, cinematic chiaroscuro, centered composition, zero text, zero watermark",
+      "angle": "wide_silhouette",
+      "mood": "mind_game"
+    },
+    {
+      "id": "p6",
+      "shot_type": "eye_closeup",
+      "focus_char": "B",
+      "prompt": "Nyra's amber eyes glow, neon teal streaks reflecting, her gaze sharp, Pulse Fang ready, molten gold and midnight indigo lighting, fractured golden hourglass motifs, sharp ink linework, cinematic chiaroscuro, centered composition, zero text, zero watermark",
+      "angle": "ecu_eyes",
+      "mood": "mind_game"
+    },
+    {
+      "id": "p7",
+      "shot_type": "macro_insert",
+      "focus_char": "B",
+      "prompt": "Pulse Fang gauntlet gun, compact, concussive sound waves, neon teal glow, Nyra's forearm tattoo visible, molten gold and midnight indigo lighting, fractured golden hourglass motifs, sharp ink linework, cinematic chiaroscuro, centered composition, zero text, zero watermark",
+      "angle": "dutch_tilt",
+      "mood": "mind_game"
+    },
+    {
+      "id": "p8",
+      "shot_type": "wide_action",
+      "focus_char": "A",
+      "prompt": "Kairo sparring with Raven, his sigil flickers, Null Edge clatters, crowd jeers, molten gold and midnight indigo lighting, fractured golden hourglass motifs, sharp ink linework, cinematic chiaroscuro, centered composition, zero text, zero watermark",
+      "angle": "low_angle_looming",
+      "mood": "rage"
+    },
+    {
+      "id": "p9",
+      "shot_type": "emotional",
+      "focus_char": "A",
+      "prompt": "Kairo's face bruised, neon sigil flickering, his resolve hardening, black tactical coat, molten gold and midnight indigo lighting, fractured golden hourglass motifs, sharp ink linework, cinematic chiaroscuro, centered composition, zero text, zero watermark",
+      "angle": "ots_tension",
+      "mood": "rage"
+    },
+    {
+      "id": "p10",
+      "shot_type": "close_up",
+      "focus_char": "B",
+      "prompt": "Nyra watching from balcony, Pulse Fang humming, her eyes narrowed, broken chain tattoo visible, molten gold and midnight indigo lighting, fractured golden hourglass motifs, sharp ink linework, cinematic chiaroscuro, centered composition, zero text, zero watermark",
+      "angle": "wide_silhouette",
+      "mood": "rage"
+    },
+    {
+      "id": "p11",
+      "shot_type": "eye_closeup",
+      "focus_char": "A",
+      "prompt": "Kairo's eyes stare ahead, neon sigil pulsing, his scar visible, black tactical coat, molten gold and midnight indigo lighting, fractured golden hourglass motifs, sharp ink linework, cinematic chiaroscuro, centered composition, zero text, zero watermark",
+      "angle": "ecu_eyes",
+      "mood": "danger"
+    },
+    {
+      "id": "p12",
+      "shot_type": "macro_insert",
+      "focus_char": "A",
+      "prompt": "Null Edge staff, violet hum intensifies, Kairo's hand gripping, scar visible, molten gold and midnight indigo lighting, fractured golden hourglass motifs, sharp ink linework, cinematic chiaroscuro, centered composition, zero text, zero watermark",
+      "angle": "dutch_tilt",
+      "mood": "danger"
+    },
+    {
+      "id": "p13",
+      "shot_type": "wide_action",
+      "focus_char": "BOTH",
+      "prompt": "Kairo and Nyra face off, sigils blazing, Pulse Fang firing, Null Edge clashing, molten gold and midnight indigo lighting, fractured golden hourglass motifs, sharp ink linework, cinematic chiaroscuro, centered composition, zero text, zero watermark",
+      "angle": "low_angle_looming",
+      "mood": "danger"
+    },
+    {
+      "id": "p14",
+      "shot_type": "emotional",
+      "focus_char": "B",
+      "prompt": "Nyra's face hardened, neon teal streaks glow, Pulse Fang ready, broken chain tattoo visible, molten gold and midnight indigo lighting, fractured golden hourglass motifs, sharp ink linework, cinematic chiaroscuro, centered composition, zero text, zero watermark",
+      "angle": "ots_tension",
+      "mood": "danger"
+    }
+  ],
+  "cuts": [
+    {
+      "panel": "p1",
+      "mode": "zoom_in",
+      "fx": "normal",
+      "trans": "cut",
+      "speaker": "KAIRO",
+      "subtitle": "Violet blade slices me!",
+      "mood": "danger"
+    },
+    {
+      "panel": "p2",
+      "mode": "pan_lr",
+      "fx": "shake",
+      "trans": "slash",
+      "speaker": "KAIRO",
+      "subtitle": "Null Edge hums violet!",
+      "mood": "danger"
+    },
+    {
+      "panel": "p3",
+      "mode": "zoom_out",
+      "fx": "chroma",
+      "trans": "impact",
+      "speaker": "KAIRO",
+      "subtitle": "Sigil ignites, time stutters!",
+      "mood": "danger"
+    },
+    {
+      "panel": "p4",
+      "mode": "pan_rl",
+      "fx": "split",
+      "trans": "whip",
+      "speaker": "KAIRO",
+      "subtitle": "Neon sigil pulses, I hear voice!",
+      "mood": "flashback"
+    },
+    {
+      "panel": "p5",
+      "mode": "zoom_in",
+      "fx": "normal",
+      "trans": "cut",
+      "speaker": "NYRA",
+      "subtitle": "Kairo, you think you can cheat?",
+      "mood": "mind_game"
+    },
+    {
+      "panel": "p6",
+      "mode": "pan_lr",
+      "fx": "shake",
+      "trans": "slash",
+      "speaker": "NYRA",
+      "subtitle": "You are just a pawn!",
+      "mood": "mind_game"
+    },
+    {
+      "panel": "p7",
+      "mode": "zoom_out",
+      "fx": "chroma",
+      "trans": "impact",
+      "speaker": "NYRA",
+      "subtitle": "The debt is mine!",
+      "mood": "mind_game"
+    },
+    {
+      "panel": "p8",
+      "mode": "pan_rl",
+      "fx": "split",
+      "trans": "whip",
+      "speaker": "KAIRO",
+      "subtitle": "I will return in ten!",
+      "mood": "rage"
+    },
+    {
+      "panel": "p9",
+      "mode": "zoom_in",
+      "fx": "normal",
+      "trans": "cut",
+      "speaker": "KAIRO",
+      "subtitle": "Time will not save me!",
+      "mood": "rage"
+    },
+    {
+      "panel": "p10",
+      "mode": "pan_lr",
+      "fx": "shake",
+      "trans": "slash",
+      "speaker": "NYRA",
+      "subtitle": "Your promise is the key!",
+      "mood": "rage"
+    },
+    {
+      "panel": "p11",
+      "mode": "zoom_out",
+      "fx": "chroma",
+      "trans": "impact",
+      "speaker": "KAIRO",
+      "subtitle": "I will not be silent!",
+      "mood": "danger"
+    },
+    {
+      "panel": "p12",
+      "mode": "pan_rl",
+      "fx": "split",
+      "trans": "whip",
+      "speaker": "KAIRO",
+      "subtitle": "The sigil is my curse!",
+      "mood": "danger"
+    },
+    {
+      "panel": "p13",
+      "mode": "zoom_in",
+      "fx": "normal",
+      "trans": "cut",
+      "speaker": "NYRA",
+      "subtitle": "We are bound by debt!",
+      "mood": "danger"
+    },
+    {
+      "panel": "p14",
+      "mode": "pan_lr",
+      "fx": "twist_shock",
+      "trans": "sakuga",
+      "speaker": "NYRA",
+      "subtitle": "Mujhe tumse ek SHADOW ka promise chahiye!",
+      "mood": "danger"
+    }
+  ],
+  "critic_score": 5.0,
+  "critic_rewrites": 1,
+  "season_id": "brand_4_paisa_s1_20261227_0131",
+  "season_title": "THE ZERO-SUM DEBT",
+  "category": "revenge_regression",
+  "char_a": {
+    "slot": "A",
+    "name": "KAIRO",
+    "role": "Protagonist",
+    "gender": "male",
+    "visual_dna": "Age 27; shaved head with a single long silver streak on the right side; ice‑blue eyes; thin vertical scar across left eyebrow; black tactical coat with crimson piping, fitted dark trousers, combat boots; carries a twin‑blade staff named \"Null Edge\" that hums with faint violet light",
+    "speech_style": "Cold clipped sentences mixed with dry sarcasm, occasional Hinglish interjections like \"Abey, samajh nahi aata?\"",
+    "fatal_flaw": "Obsessive need to control every outcome, leading him to micromanage allies and ignore his own limits",
+    "secret_motive": "He secretly seeks to free his younger sister, who was also bound to the Debt‑Thread and hidden deep within the Academy’s forbidden archives",
+    "seed": 177848
+  },
+  "char_b": {
+    "slot": "B",
+    "name": "NYRA",
+    "role": "Deuteragonist / Rival / Love Interest",
+    "gender": "female",
+    "visual_dna": "Age 25; waist‑length midnight black hair styled in a high ponytail with neon teal streaks; amber eyes with a faint glow; a silver hoop earring on the right ear and a tattoo of a broken chain on her left forearm; crimson combat dress with black leather accents, thigh‑high boots; wields a compact gauntlet gun called \"Pulse Fang\" that fires concussive sound waves",
+    "speech_style": "Sharp, rapid Hinglish with witty retorts, often saying \"Kya baat hai, boss!\" before delivering a jab",
+    "fatal_flaw": "She trusts her own intuition over hard data, causing reckless gambles",
+    "secret_motive": "She is the hidden heir of the Academy’s founder and aims to resurrect the original debt‑ledger to rewrite history, unaware that doing so would erase KAIRO’s sister’s existence",
+    "seed": 934687
+  },
+  "created_at": "2026-12-27T01:34:32.865286+00:00"
+}

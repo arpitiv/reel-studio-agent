@@ -5402,6 +5402,68 @@
         "likes": null,
         "comments": null
       }
+    },
+    {
+      "timestamp": "2026-12-27T01:37:15.400271+00:00",
+      "brand_id": "brand_4_paisa",
+      "blueprint_id": "anime_revenge_regression",
+      "song_mode": false,
+      "story_ad_mode": false,
+      "song_id": "",
+      "title": "Kairo's Execution Flash! #Shorts",
+      "hook": "THE ZERO-SUM DEBT Episode 01",
+      "caption": "A violet blade, a neon sigil, a debt that never dies.\n#Kairo #Nyra #AnimeShorts #Viral #Drama #Mystery #Hinglish #Shorts",
+      "tags": [
+        "anime shorts",
+        "hindi anime",
+        "manhwa",
+        "revenge regression",
+        "THE ZERO-SUM DEBT"
+      ],
+      "topic": "THE ZERO-SUM DEBT — EP 01",
+      "summary": "Execution Flash",
+      "template": "mohalla_paradox",
+      "recovery_mode": false,
+      "duration": 36.23,
+      "beats_count": 14,
+      "quality_score": 9,
+      "visual_score": 9,
+      "visual_fixes": 0,
+      "aira_verdict": "Kaliyuga v26.0 (14/14 Real 2D Panels · EP 01/30)",
+      "image_providers": [
+        "cf_flux_s4"
+      ],
+      "tts_engine": "gemini_native_synced_v26",
+      "publish": {
+        "vault": {
+          "status": "ok",
+          "asset_id": 949677324,
+          "blob_sha": "e5c24489d31274c891d91a567898acf7f091cbdd",
+          "filename": "brand_4_paisa_20261227_0131_Kairo_s_Execution_Flash_Shorts.mp4",
+          "asset_api_url": "https://api.github.com/repos/arpitiv/reel-studio-agent/releases/assets/949677324",
+          "download_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/reels-vault/brand_4_paisa_20261227_0131_Kairo_s_Execution_Flash_Shorts.mp4",
+          "size_bytes": 20720858
+        },
+        "drive": {
+          "status": "skipped",
+          "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy."
+        },
+        "instagram": {
+          "status": "ok",
+          "provider": "make_webhook",
+          "ig_user_id": "17841427547834387",
+          "response": "Accepted"
+        },
+        "youtube": {
+          "status": "ok",
+          "video_id": "W6OXxbjypaE"
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
     }
   ]
 }

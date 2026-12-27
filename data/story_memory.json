@@ -26,6 +26,15 @@
       "world_rules": "In the neon‑lit alleys of Old Delhi’s Memory Market, all power stems from Echo Crystals—raw memory fragments that can be forged into weapons, tech, or life‑support. Any user can perform Memory Weaving, extracting a specific memory from a donor and imprinting it onto a crystal. Costs: the donor loses the exact memory extracted; if the memory is emotionally vital, the donor suffers a permanent personality shift. Over‑weaving (more than three extractions per day) causes irreversible neural decay, leading to loss of speech or motor function. The Vital Loom, the city’s life‑support grid, runs on harvested memories; each hour of operation drains an equal amount of memories from the donor’s mind, shortening their remaining lifespan proportionally. No crystal can hold more than 12 hours of memory without destabilising, and any attempt to amplify a crystal beyond its limit creates a Memory Rift that burns both user and surrounding area. All syndicates, including the dominant Shadowsilk, must obey the Memory Accord: no memory may be taken from a non‑consenting adult without a sanctioned contract, else the offender is marked for exile.",
       "reason": "Active season DNA",
       "recorded_at": "2026-12-27T00:07:25.155815+00:00"
+    },
+    {
+      "status": "active",
+      "season_id": "brand_4_paisa_s1_20261227_0131",
+      "title": "THE ZERO-SUM DEBT",
+      "category": "revenge_regression",
+      "world_rules": "In the world of Arkanis, the Academy of Veiled Contracts binds every student to the Debt-Thread Curse. When a member is killed, an invisible ledger transfers the victim’s unfulfilled “life‑debt” to a single survivor chosen by the curse. The survivor instantly inherits the victim’s remaining lifespan as a countdown timer that ticks down to death, visible only as a neon sigil above their head. The timer can be delayed only by performing a “Redemption Act”: saving a life worth at least half the remaining debt, which transfers that portion of the timer to the saved individual. The curse cannot be removed, shared, or nullified by magic; only the act of saving rewrites the ledger. The curse also records the exact moment of death, allowing a rare phenomenon called “Chrono Regression”—a one‑time ability triggered when the timer reaches zero. The dying soul can pull their consciousness back exactly ten years, retaining all memories but re‑entering their younger body. The regression costs the soul its future: each saved life shortens the original death moment by one year, and any attempt to cheat the timer accelerates the countdown by double the saved amount. The Academy’s hidden vault houses “Echo Crystals” that can temporarily mask the neon sigil, but each use burns 5% of the user’s remaining lifespan permanently.",
+      "reason": "Active season DNA",
+      "recorded_at": "2026-12-27T01:33:57.200790+00:00"
     }
   ]
 }
