@@ -1,23 +1,18 @@
 {
-  "last_check": "2026-12-27T09:25:52.391065+00:00",
-  "overall_status": "ALERT",
+  "last_check": "2026-12-27T14:57:17.896215+00:00",
+  "overall_status": "HEALTHY",
   "auto_retried_date": "2026-12-27",
   "crawl_attempts_today": {
     "brand_5_cinedecode": 1
   },
-  "auto_retried_brands": [
-    "brand_5_cinedecode"
-  ],
-  "alerts": [
-    "[Kage Rise] Render failed: HARD ART GATE BLOCKED UPLOAD: Only 1/14 real anime panels generated (need >= 11). Check CF_ACCOUNTS / GEMINI_API_KEYS / HF_TOKEN — ZERO broken video uploaded!",
-    "[ORION CRAWL CATCH-UP #1] Auto-dispatched daily_creator.yml for Kage Rise (brand_5_cinedecode)."
-  ],
+  "auto_retried_brands": [],
+  "alerts": [],
   "brand_status": {
     "brand_1_suspense": {
       "status": "HEALTHY",
       "succeeded_today_ist": true,
-      "last_run_hours_ago": 10.6,
-      "last_title": "Ghamand Aur Self Respect Ka Sach",
+      "last_run_hours_ago": 1.9,
+      "last_title": "Do Beej: 7 Din Ka Kadwa Sach",
       "recovery_mode": false,
       "publish_errors": []
     },
@@ -27,7 +22,7 @@
     "brand_3_thriller": {
       "status": "HEALTHY",
       "succeeded_today_ist": true,
-      "last_run_hours_ago": 9.1,
+      "last_run_hours_ago": 14.6,
       "last_title": "Neon Shadow Usury Ep1: Riv vs Lyra #Shorts",
       "recovery_mode": false,
       "publish_errors": []
@@ -35,23 +30,23 @@
     "brand_4_paisa": {
       "status": "HEALTHY",
       "succeeded_today_ist": true,
-      "last_run_hours_ago": 7.8,
-      "last_title": "Kairo's Execution Flash! #Shorts",
+      "last_run_hours_ago": 0.7,
+      "last_title": "Pehli Salary 7 Din Mein Gayab",
       "recovery_mode": false,
       "publish_errors": []
     },
     "brand_5_cinedecode": {
-      "status": "ERROR",
-      "succeeded_today_ist": false,
-      "last_run_hours_ago": 1.6,
-      "last_title": "FAILED_RUN",
+      "status": "HEALTHY",
+      "succeeded_today_ist": true,
+      "last_run_hours_ago": 0.4,
+      "last_title": "Hostel Ke 3 Dost Aur 27 Rupaye",
       "recovery_mode": false,
       "publish_errors": []
     },
     "brand_6_world_en": {
       "status": "HEALTHY",
       "succeeded_today_ist": true,
-      "last_run_hours_ago": 6.6,
+      "last_run_hours_ago": 12.1,
       "last_title": "3 Micro-Expressions That Instantly Expose a Liar",
       "recovery_mode": false,
       "publish_errors": []
