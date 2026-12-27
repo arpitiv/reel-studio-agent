@@ -5601,6 +5601,68 @@
         "likes": null,
         "comments": null
       }
+    },
+    {
+      "timestamp": "2026-12-27T13:03:52.858011+00:00",
+      "brand_id": "brand_1_suspense",
+      "blueprint_id": "original",
+      "song_mode": false,
+      "story_ad_mode": true,
+      "song_id": "",
+      "title": "Do Beej: 7 Din Ka Kadwa Sach",
+      "hook": "Budhe kisan ne do beton ko do beej diye, par ek zidd ne poori zameen ujaad di!",
+      "caption": "Raaton-raat aage badhne ki zidd aksar jadon ko hi khokhla kar deti hai. Sabr aur mehnat ka asli farq is kahani mein dekho. #ZindagiKaKadwaSach #AsliSachStories #HindiStory #LifeLessons",
+      "tags": [
+        "zindagi ka kadwa sach",
+        "hindi moral story",
+        "patience vs greed",
+        "asli sach stories",
+        "life lessons hindi"
+      ],
+      "topic": "Chasing overnight results destroys your foundation, shown through an old farmer's seven-day seed test between patience and greed.",
+      "summary": "An old farmer gives his two sons different seeds, and the younger son picks an overnight chemical shortcut that poisons his soil within seven days. Meanwhile, the elder son's patient natural farming grows deep roots that sustain the whole family for years.",
+      "template": "psychology_mental_model",
+      "recovery_mode": false,
+      "duration": 64.76,
+      "beats_count": 12,
+      "quality_score": 5,
+      "visual_score": 9.9,
+      "visual_fixes": 0,
+      "aira_verdict": "Escalating day-by-day domino stakes with a sharp Day 7 underground root twist maximizes retention before a natural educational Butterfly bridge.",
+      "image_providers": [
+        "panchatantra_stock_v22"
+      ],
+      "tts_engine": "gemini_1call",
+      "publish": {
+        "vault": {
+          "status": "ok",
+          "asset_id": 952290402,
+          "blob_sha": "0993c9ccf5057ae374a4a78758dd077e2863e91a",
+          "filename": "brand_1_suspense_20261227_1300_Do_Beej_7_Din_Ka_Kadwa_Sach.mp4",
+          "asset_api_url": "https://api.github.com/repos/arpitiv/reel-studio-agent/releases/assets/952290402",
+          "download_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/reels-vault/brand_1_suspense_20261227_1300_Do_Beej_7_Din_Ka_Kadwa_Sach.mp4",
+          "size_bytes": 16872440
+        },
+        "drive": {
+          "status": "skipped",
+          "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy."
+        },
+        "instagram": {
+          "status": "ok",
+          "provider": "make_webhook",
+          "ig_user_id": "17841435994968607",
+          "response": "Accepted"
+        },
+        "youtube": {
+          "status": "ok",
+          "video_id": "1KCHCIHhPrs"
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
     }
   ]
 }
