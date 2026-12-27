@@ -5464,6 +5464,12 @@
         "likes": null,
         "comments": null
       }
+    },
+    {
+      "timestamp": "2026-12-27T02:09:22.860978+00:00",
+      "brand_id": "brand_5_cinedecode",
+      "title": "FAILED_RUN",
+      "error": "All LLM keys failed: Gemini[2]/gemini-4-hydrogen 429 | Gemini[0]/gemini-4-hydrogen 401: {\n  \"error\": {\n    \"code\": 401,\n    \"message\": \"The bound service account is deleted or disabled. The service account bo | Gemini[1]/gemini-4-hydrogen 429 | Gemini/gemini-4-argon 404 | Gemini[2]/gemini-4-carbon 4"
     }
   ]
 }

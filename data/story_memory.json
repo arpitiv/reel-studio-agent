@@ -35,6 +35,15 @@
       "world_rules": "In the world of Arkanis, the Academy of Veiled Contracts binds every student to the Debt-Thread Curse. When a member is killed, an invisible ledger transfers the victim’s unfulfilled “life‑debt” to a single survivor chosen by the curse. The survivor instantly inherits the victim’s remaining lifespan as a countdown timer that ticks down to death, visible only as a neon sigil above their head. The timer can be delayed only by performing a “Redemption Act”: saving a life worth at least half the remaining debt, which transfers that portion of the timer to the saved individual. The curse cannot be removed, shared, or nullified by magic; only the act of saving rewrites the ledger. The curse also records the exact moment of death, allowing a rare phenomenon called “Chrono Regression”—a one‑time ability triggered when the timer reaches zero. The dying soul can pull their consciousness back exactly ten years, retaining all memories but re‑entering their younger body. The regression costs the soul its future: each saved life shortens the original death moment by one year, and any attempt to cheat the timer accelerates the countdown by double the saved amount. The Academy’s hidden vault houses “Echo Crystals” that can temporarily mask the neon sigil, but each use burns 5% of the user’s remaining lifespan permanently.",
       "reason": "Active season DNA",
       "recorded_at": "2026-12-27T01:33:57.200790+00:00"
+    },
+    {
+      "status": "active",
+      "season_id": "brand_5_cinedecode_s1_20261227_0204",
+      "title": "SILENT CHESS HEIRS",
+      "category": "underdog_action",
+      "world_rules": "The universe runs on the Silent Syndicate Law: battles are fought using the 'Echo Frequency'—a mental psychic wave that lets individuals read surface thoughts. Hard Limit: Using the frequency for more than 60 seconds continuously causes permanent brain hemorrhage and literal blood-crying. Furthermore, the Syndicate's elite possess 'Pawn Blocks,' mental shields that actively feed false memories back into a telepath's brain, making mind-reading a lethal gamble where a single hallucinated thought can paralyze the user.",
+      "reason": "Active season DNA",
+      "recorded_at": "2026-12-27T02:09:17.555981+00:00"
     }
   ]
 }
