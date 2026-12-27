@@ -1,19 +1,6 @@
 {
   "scripts": [
     {
-      "timestamp": "2026-12-12T18:34",
-      "brand_id": "brand_1_suspense",
-      "title": "Locked Phone Se 85 Hazaar Chori Ho Gaye!",
-      "overall_score": 8,
-      "scores": {
-        "hook": 9,
-        "logic": 8,
-        "interaction": 9,
-        "rewatch": 8
-      },
-      "aira_verdict": "Pitch 1 wins unanimously because everyday UPI fraud combined with hostel roommate betrayal creates maximum visceral dread, clean physical evidence (SMS trash + reflection clue), and an irresistible 50/50 moral debate in the comments."
-    },
-    {
       "timestamp": "2026-12-13T11:08",
       "brand_id": "brand_1_suspense",
       "title": "Campus Ka Jhootha Rishta: Ep 1 - Ek Aisa Agreement",
@@ -1233,6 +1220,15 @@
       "beats_count": 9,
       "overall_score": 3,
       "aira_verdict": "Solid 13-beat narrative flow with strong emotional contrast and clear actionable takeaway."
+    },
+    {
+      "timestamp": "2026-12-27T15:11",
+      "brand_id": "brand_6_world_en",
+      "format_id": "two_side_debate",
+      "title": "Why Beginners Panic-Sell At The Bottom",
+      "beats_count": 8,
+      "overall_score": 4,
+      "aira_verdict": "Deep emotional resonance paired with clean psychological storytelling guarantees massive retention."
     }
   ]
 }

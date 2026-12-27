@@ -5847,6 +5847,68 @@
         "likes": null,
         "comments": null
       }
+    },
+    {
+      "timestamp": "2026-12-27T15:14:11.691301+00:00",
+      "brand_id": "brand_6_world_en",
+      "blueprint_id": "original",
+      "song_mode": false,
+      "story_ad_mode": true,
+      "song_id": "",
+      "title": "Why Beginners Panic-Sell At The Bottom",
+      "hook": "Why do ninety percent of beginners panic sell at the absolute bottom of the mark",
+      "caption": "Why do most beginners sell everything right at the market bottom? It's not bad luck—it's pure psychological survival instinct taking over your brain. \n\nstoic mindset, dark psychology defense, stoic mindset motivation, stoic mindset quotes",
+      "tags": [
+        "stoic mindset shorts",
+        "stoic mindset",
+        "stoic mindset motivation",
+        "stoic mindset quotes",
+        "dark psychology defense"
+      ],
+      "topic": "The quiet psychological trap of market fear and panic selling at the exact bottom",
+      "summary": "Exploring why 90% of beginners panic sell at the absolute bottom and how stoic patience protects capital.",
+      "template": "zack_rapid",
+      "recovery_mode": false,
+      "duration": 49.15,
+      "beats_count": 8,
+      "quality_score": 4,
+      "visual_score": 9.9,
+      "visual_fixes": 0,
+      "aira_verdict": "Deep emotional resonance paired with clean psychological storytelling guarantees massive retention.",
+      "image_providers": [
+        "panchatantra_stock_v22"
+      ],
+      "tts_engine": "gemini_1call",
+      "publish": {
+        "vault": {
+          "status": "ok",
+          "asset_id": 952887263,
+          "blob_sha": "c007bb54707e2920005af51c43659f3d05263dcd",
+          "filename": "brand_6_world_en_20261227_1511_Why_Beginners_Panic-Sell_At_The_Bott.mp4",
+          "asset_api_url": "https://api.github.com/repos/arpitiv/reel-studio-agent/releases/assets/952887263",
+          "download_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/reels-vault/brand_6_world_en_20261227_1511_Why_Beginners_Panic-Sell_At_The_Bott.mp4",
+          "size_bytes": 12320558
+        },
+        "drive": {
+          "status": "skipped",
+          "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy."
+        },
+        "instagram": {
+          "status": "ok",
+          "provider": "make_webhook",
+          "ig_user_id": "17841438646086027",
+          "response": "Accepted"
+        },
+        "youtube": {
+          "status": "ok",
+          "video_id": "crzlUYXZTng"
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
     }
   ]
 }
