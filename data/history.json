@@ -5538,6 +5538,69 @@
       "brand_id": "brand_5_cinedecode",
       "title": "FAILED_RUN",
       "error": "HARD ART GATE BLOCKED UPLOAD: Only 1/14 real anime panels generated (need >= 11). Check CF_ACCOUNTS / GEMINI_API_KEYS / HF_TOKEN — ZERO broken video uploaded!"
+    },
+    {
+      "timestamp": "2026-12-27T09:41:48.441752+00:00",
+      "brand_id": "brand_5_cinedecode",
+      "blueprint_id": "anime_underdog_action",
+      "song_mode": false,
+      "story_ad_mode": false,
+      "song_id": "",
+      "title": "Blood on the Dock: Kaven vs Syndicate Thugs #Shorts",
+      "hook": "SILENT CHESS HEIRS Episode 01",
+      "caption": "Neon docks, crimson blood, chess moves. Who will win?\n#Kaven #Zuri #DarkManhwa #AnimeShort #ChessBattle #KaliYuga2099 #ViralManga #Shorts",
+      "tags": [
+        "anime shorts",
+        "hindi anime",
+        "manhwa",
+        "underdog action",
+        "SILENT CHESS HEIRS"
+      ],
+      "topic": "SILENT CHESS HEIRS — EP 01",
+      "summary": "Blood on the Dock",
+      "template": "zack_rapid",
+      "recovery_mode": false,
+      "duration": 47.35,
+      "beats_count": 14,
+      "quality_score": 9,
+      "visual_score": 9,
+      "visual_fixes": 0,
+      "aira_verdict": "Manga Master v27.1 (11/14 Real 2D Panels · EP 01/10)",
+      "image_providers": [
+        "cf_flux_s4",
+        "pollinations_flux"
+      ],
+      "tts_engine": "gemini_native_synced_v26",
+      "publish": {
+        "vault": {
+          "status": "ok",
+          "asset_id": 951440970,
+          "blob_sha": "cf044d5f85933604278b356b8e2f11bec085352f",
+          "filename": "brand_5_cinedecode_20261227_0926_Blood_on_the_Dock_Kaven_vs_Syndicate.mp4",
+          "asset_api_url": "https://api.github.com/repos/arpitiv/reel-studio-agent/releases/assets/951440970",
+          "download_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/reels-vault/brand_5_cinedecode_20261227_0926_Blood_on_the_Dock_Kaven_vs_Syndicate.mp4",
+          "size_bytes": 19781309
+        },
+        "drive": {
+          "status": "skipped",
+          "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy."
+        },
+        "instagram": {
+          "status": "ok",
+          "provider": "make_webhook",
+          "ig_user_id": "17841475136584035",
+          "response": "Accepted"
+        },
+        "youtube": {
+          "status": "ok",
+          "video_id": "2u8Xs7AeidE"
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
     }
   ]
 }
