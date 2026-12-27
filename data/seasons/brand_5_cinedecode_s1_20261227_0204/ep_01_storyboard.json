@@ -1,0 +1,322 @@
+{
+  "ep": 1,
+  "episode_title": "Blood on the Dock",
+  "youtube_title": "Kaven's Crimson Blood on Neon Dock! #Shorts",
+  "caption_hashtags": "Kaven fights Syndicate thugs with mind‑reading Echo Frequency. Blood, betrayal, and a mysterious chess queen appear!\n#Kaven #Zuri #DarkManga #NeonDock #ChessWar #Shorts #Anime #Viral",
+  "comment_cta": "Who will win the deadly game?",
+  "closing_line": "You're bleeding on the wrong board, Kaven.",
+  "act1_dialogue": [
+    {
+      "speaker": "KAVEN",
+      "line": "Mere khoon ki lahar **CRIMSON** hai, sun le!"
+    },
+    {
+      "speaker": "ZURI",
+      "line": "Kaven, teri **ECHO** frequency ab **DEAD** ho gayi."
+    },
+    {
+      "speaker": "KAVEN",
+      "line": "Main **PREDICT** kar raha hoon, tumhare har chaku ki line."
+    },
+    {
+      "speaker": "ZURI",
+      "line": "Tere **JIGSAW** ka tukda, ab mere haath mein."
+    },
+    {
+      "speaker": "KAVEN",
+      "line": "Yeh **ROOK** keychain, meri **SIGNAL** ko jaga raha hai."
+    }
+  ],
+  "act2_dialogue": [
+    {
+      "speaker": "ZURI",
+      "line": "Tere **BLEEDING** chehre pe **CRIMSON** trench ka rang, kitna **NARAZ**."
+    },
+    {
+      "speaker": "KAVEN",
+      "line": "Tu kaun hai? Mere **MIND** ko kaise **HAK** kar rahi hai?"
+    },
+    {
+      "speaker": "ZURI",
+      "line": "Main **ZURI**, teri **PAST** ki **SHADOW** hoon."
+    },
+    {
+      "speaker": "KAVEN",
+      "line": "Mere **JUNGLE** mein **FIRE** mat laga, warna **DEAD** ho jayega."
+    },
+    {
+      "speaker": "ZURI",
+      "line": "Ab **GAME** shuru, Kaven... **YOU'RE** on **CHECKMATE**!"
+    }
+  ],
+  "panels": [
+    {
+      "id": "p1",
+      "shot_type": "close_up",
+      "focus_char": "KAVEN",
+      "angle": "low_angle_looming",
+      "mood": "danger",
+      "prompt": "KAVEN, 21, messy ash-grey undercut, metallic silver eyes, scar over left eyebrow, oil‑stained canvas work jacket, black ribbed turtleneck, steel‑toe boots, coughing bright crimson blood, eyes bleeding tears, neon‑lit cargo dock background, electric cobalt‑blue and obsidian shadows, dramatic rim lighting, ink‑lined flat cel‑shaded dark manhwa style, centered composition, no text, no watermark"
+    },
+    {
+      "id": "p2",
+      "shot_type": "macro_insert",
+      "focus_char": "KAVEN",
+      "angle": "ecu_eyes",
+      "mood": "mind_game",
+      "prompt": "Close macro of KAVEN's left eye, metallic silver pupil dilated, faint echo wave patterns visible, ivory chess rook keychain vibrating on belt, ink‑lined dark manhwa, cobalt‑blue highlights, obsidian shadows, high contrast glow"
+    },
+    {
+      "id": "p3",
+      "shot_type": "wide_action",
+      "focus_char": "BOTH",
+      "angle": "wide_silhouette",
+      "mood": "danger",
+      "prompt": "Three Syndicate thugs with neon‑glow helmets approaching KAVEN on damp dock, rain splashing, electric cobalt‑blue streetlights, obsidian shadows, KAVEN in center, dynamic pose, ink‑lined flat cel‑shaded style"
+    },
+    {
+      "id": "p4",
+      "shot_type": "close_up",
+      "focus_char": "KAVEN",
+      "angle": "dutch_tilt",
+      "mood": "alert",
+      "prompt": "KAVEN adjusting oil‑stained jacket, chipped ivory chess rook keychain swinging, faint vibration aura, metallic silver eyes narrowed, ink‑lined dark manhwa, cobalt‑blue glints"
+    },
+    {
+      "id": "p5",
+      "shot_type": "over_shoulder",
+      "focus_char": "KAVEN",
+      "angle": "ots_tension",
+      "mood": "rage",
+      "prompt": "KAVEN's right hand outstretched, predicting knife trajectory, knives frozen mid‑air, rain droplets, cobalt‑blue highlights, obsidian shadows, detailed jacket folds"
+    },
+    {
+      "id": "p6",
+      "shot_type": "macro_insert",
+      "focus_char": "BOTH",
+      "angle": "eye_closeup",
+      "mood": "shock",
+      "prompt": "Close view of knives shattering into ice shards, metallic silver eyes reflecting frozen blades, keychain pulse, ink‑lined style"
+    },
+    {
+      "id": "p7",
+      "shot_type": "wide_action",
+      "focus_char": "BOTH",
+      "angle": "low_angle_looming",
+      "mood": "victory",
+      "prompt": "Thugs collapsing onto wet concrete, blood mixing with neon puddles, KAVEN standing tall, crimson blood still dripping, dark manhwa aesthetic"
+    },
+    {
+      "id": "p8",
+      "shot_type": "emotional",
+      "focus_char": "KAVEN",
+      "angle": "dutch_tilt",
+      "mood": "pain",
+      "prompt": "KAVEN breathing hard, chest heaving, blood streaks across his face, eyes burning, rain falling, ink‑lined shadows"
+    },
+    {
+      "id": "p9",
+      "shot_type": "macro_insert",
+      "focus_char": "KAVEN",
+      "angle": "ecu_eyes",
+      "mood": "mystery",
+      "prompt": "Ivory chess rook keychain glowing bright cobalt‑blue, vibration lines radiating, KAVEN's hand clutching it, dark background"
+    },
+    {
+      "id": "p10",
+      "shot_type": "wide_silhouette",
+      "focus_char": "ZURI",
+      "angle": "low_angle_looming",
+      "mood": "danger",
+      "prompt": "ZURI emerging from shadows, crimson trench coat flowing, neon‑teal streak visible, amber eyes glowing, rain‑slick dock, ink‑lined dark manhwa style"
+    },
+    {
+      "id": "p11",
+      "shot_type": "eye_closeup",
+      "focus_char": "ZURI",
+      "angle": "dutch_tilt",
+      "mood": "cold",
+      "prompt": "ZURI's face, amber gold eyes, slight smirk, geometric tattoo on neck visible, cobalt‑blue rim lighting"
+    },
+    {
+      "id": "p12",
+      "shot_type": "close_up",
+      "focus_char": "ZURI",
+      "angle": "ots_tension",
+      "mood": "danger",
+      "prompt": "ZURI whispering, lips close, blood‑red words echo, KAVEN's bleeding face reflected in her eyes, ink‑lined style"
+    },
+    {
+      "id": "p13",
+      "shot_type": "emotional",
+      "focus_char": "KAVEN",
+      "angle": "wide_silhouette",
+      "mood": "shock",
+      "prompt": "KAVEN's face half covered in rain, crimson blood mixing, eyes wide, neon reflections, dark manhwa aesthetic"
+    },
+    {
+      "id": "p14",
+      "shot_type": "wide_action",
+      "focus_char": "ZURI",
+      "angle": "low_angle_looming",
+      "mood": "danger",
+      "prompt": "ZURI stepping fully into light, trench coat fluttering, amber eyes locked on KAVEN, background city skyline, ink‑lined dark manhwa, electric cobalt‑blue glow"
+    }
+  ],
+  "cuts": [
+    {
+      "panel": "p1",
+      "mode": "zoom_in",
+      "fx": "shake",
+      "trans": "impact",
+      "speaker": "KAVEN",
+      "subtitle": "Khoon ki lahar **CRIMSON**!",
+      "mood": "danger"
+    },
+    {
+      "panel": "p2",
+      "mode": "pan_lr",
+      "fx": "normal",
+      "trans": "cut",
+      "speaker": "KAVEN",
+      "subtitle": "Main **THOUGHTS** padh raha hoon.",
+      "mood": "mind_game"
+    },
+    {
+      "panel": "p3",
+      "mode": "zoom_out",
+      "fx": "normal",
+      "trans": "cut",
+      "speaker": "KAVEN",
+      "subtitle": "Teen thugs, **ECHO** frequency!",
+      "mood": "danger"
+    },
+    {
+      "panel": "p4",
+      "mode": "crash_zoom",
+      "fx": "normal",
+      "trans": "slash",
+      "speaker": "KAVEN",
+      "subtitle": "Rook keychain **VIBRATES**!",
+      "mood": "alert"
+    },
+    {
+      "panel": "p5",
+      "mode": "pan_rl",
+      "fx": "normal",
+      "trans": "cut",
+      "speaker": "KAVEN",
+      "subtitle": "Knife strike **PREDICTED**!",
+      "mood": "rage"
+    },
+    {
+      "panel": "p6",
+      "mode": "zoom_in",
+      "fx": "shake",
+      "trans": "impact",
+      "speaker": "ZURI",
+      "subtitle": "Blades **FREEZE** mid‑air!",
+      "mood": "shock"
+    },
+    {
+      "panel": "p7",
+      "mode": "zoom_out",
+      "fx": "normal",
+      "trans": "cut",
+      "speaker": "ZURI",
+      "subtitle": "Thugs **DOWN**!",
+      "mood": "victory"
+    },
+    {
+      "panel": "p8",
+      "mode": "pan_ud",
+      "fx": "normal",
+      "trans": "cut",
+      "speaker": "KAVEN",
+      "subtitle": "Saans **HEAVY**, blood **DRIPS**.",
+      "mood": "pain"
+    },
+    {
+      "panel": "p9",
+      "mode": "zoom_in",
+      "fx": "chroma",
+      "trans": "cut",
+      "speaker": "KAVEN",
+      "subtitle": "Rook **GLOWS**!",
+      "mood": "mystery"
+    },
+    {
+      "panel": "p10",
+      "mode": "zoom_out",
+      "fx": "normal",
+      "trans": "cut",
+      "speaker": "ZURI",
+      "subtitle": "Crimson coat **EMERGES**!",
+      "mood": "danger"
+    },
+    {
+      "panel": "p11",
+      "mode": "zoom_in",
+      "fx": "shake",
+      "trans": "impact",
+      "speaker": "ZURI",
+      "subtitle": "Amber eyes **GLINT**!",
+      "mood": "cold"
+    },
+    {
+      "panel": "p12",
+      "mode": "crash_zoom",
+      "fx": "normal",
+      "trans": "slash",
+      "speaker": "ZURI",
+      "subtitle": "You're bleeding on the **WRONG BOARD**!",
+      "mood": "danger"
+    },
+    {
+      "panel": "p13",
+      "mode": "pan_lr",
+      "fx": "normal",
+      "trans": "cut",
+      "speaker": "KAVEN",
+      "subtitle": "Rain **MIXES** with blood!",
+      "mood": "shock"
+    },
+    {
+      "panel": "p14",
+      "mode": "zoom_out",
+      "fx": "twist_shock",
+      "trans": "whip",
+      "speaker": "ZURI",
+      "subtitle": "Next move? **WATCH**!",
+      "mood": "danger"
+    }
+  ],
+  "critic_score": 6.5,
+  "critic_rewrites": 1,
+  "season_id": "brand_5_cinedecode_s1_20261227_0204",
+  "season_title": "SILENT CHESS HEIRS",
+  "category": "underdog_action",
+  "char_a": {
+    "slot": "A",
+    "name": "KAVEN",
+    "role": "Protagonist",
+    "gender": "male",
+    "visual_dna": "1. Age: 21. 2. Hair: Messy, ash-grey undercut with stray strands falling over the brow. 3. Eyes: Piercing metallic silver with dilated pupils. 4. Face Marker: A faint jagged scar cutting through his left eyebrow. 5. Outfit: Oversized oil-stained canvas work jacket over a black ribbed turtleneck, paired with heavy steel-toe boots. 6. Prop: A chipped ivory chess rook keychain dangling from his belt loop.",
+    "speech_style": "Cold clipped sentences, zero filler, drops deadpan Hinglish mic-drop sarcasm right before throwing a punch.",
+    "fatal_flaw": "Pathological inability to trust anyone, pushing away potential allies right when he needs them most.",
+    "secret_motive": "To find the rogue Syndicate member who injected him with the cursed Echo Frequency during a childhood dock accident.",
+    "seed": 677518
+  },
+  "char_b": {
+    "slot": "B",
+    "name": "ZURI",
+    "role": "Deuteragonist",
+    "gender": "female",
+    "visual_dna": "1. Age: 22. 2. Hair: Sleek raven-black bob cut sharply at jaw level with a neon-teal streak on the left side. 3. Eyes: Vivid amber gold. 4. Face Marker: A minimalist geometric tattoo of a chessboard grid running down the right side of her neck. 5. Outfit: Tailored crimson trench coat over a high-collared white silk blouse and slim black trousers. 6. Prop: A heavy, solid-brass pocket watch that never tells the correct time.",
+    "speech_style": "Fast-paced, hyper-logical Hinglish with sharp verbal jabs and mocking rhetorical questions.",
+    "fatal_flaw": "Arrogant belief that she can outsmart the Syndicate board alone without paying the human cost.",
+    "secret_motive": "She is the biological sister of the main Syndicate boss and plans to usurp the board by sacrificing Kaven as bait.",
+    "seed": 922769
+  },
+  "created_at": "2026-12-27T07:47:41.741681+00:00"
+}

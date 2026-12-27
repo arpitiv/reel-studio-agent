@@ -5532,6 +5532,12 @@
         "likes": null,
         "comments": null
       }
+    },
+    {
+      "timestamp": "2026-12-27T07:49:39.283614+00:00",
+      "brand_id": "brand_5_cinedecode",
+      "title": "FAILED_RUN",
+      "error": "HARD ART GATE BLOCKED UPLOAD: Only 1/14 real anime panels generated (need >= 11). Check CF_ACCOUNTS / GEMINI_API_KEYS / HF_TOKEN — ZERO broken video uploaded!"
     }
   ]
 }
