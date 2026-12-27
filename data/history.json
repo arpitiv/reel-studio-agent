@@ -5470,6 +5470,68 @@
       "brand_id": "brand_5_cinedecode",
       "title": "FAILED_RUN",
       "error": "All LLM keys failed: Gemini[2]/gemini-4-hydrogen 429 | Gemini[0]/gemini-4-hydrogen 401: {\n  \"error\": {\n    \"code\": 401,\n    \"message\": \"The bound service account is deleted or disabled. The service account bo | Gemini[1]/gemini-4-hydrogen 429 | Gemini/gemini-4-argon 404 | Gemini[2]/gemini-4-carbon 4"
+    },
+    {
+      "timestamp": "2026-12-27T02:50:36.760451+00:00",
+      "brand_id": "brand_6_world_en",
+      "blueprint_id": "original",
+      "song_mode": false,
+      "story_ad_mode": false,
+      "song_id": "",
+      "title": "3 Micro-Expressions That Instantly Expose a Liar",
+      "hook": "When someone is lying to your face, their body gives away the truth in seconds.",
+      "caption": "Master the art of reading people and protect your peace instantly. #darkpsychology #stoicmindset #bodylanguage #mindset",
+      "tags": [
+        "stoic mindset shorts",
+        "stoic mindset",
+        "stoic mindset motivation",
+        "dark psychology defense",
+        "dark psychology summary"
+      ],
+      "topic": "Micro-expressions that reveal deception during conversation",
+      "summary": "Discover three subtle physical cues that instantly give away a liar before they finish speaking.",
+      "template": "zack_rapid",
+      "recovery_mode": false,
+      "duration": 39.92,
+      "beats_count": 6,
+      "quality_score": 4,
+      "visual_score": 9.9,
+      "visual_fixes": 0,
+      "aira_verdict": "Clear, psychologically sound beats with intense hook energy and high shareability.",
+      "image_providers": [
+        "panchatantra_stock_v22"
+      ],
+      "tts_engine": "gemini_1call",
+      "publish": {
+        "vault": {
+          "status": "ok",
+          "asset_id": 949942467,
+          "blob_sha": "3581b49242a3ece873100e2807db32ff8f8e6e1d",
+          "filename": "brand_6_world_en_20261227_0248_3_Micro-Expressions_That_Instantly_E.mp4",
+          "asset_api_url": "https://api.github.com/repos/arpitiv/reel-studio-agent/releases/assets/949942467",
+          "download_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/reels-vault/brand_6_world_en_20261227_0248_3_Micro-Expressions_That_Instantly_E.mp4",
+          "size_bytes": 9526745
+        },
+        "drive": {
+          "status": "skipped",
+          "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy."
+        },
+        "instagram": {
+          "status": "ok",
+          "provider": "make_webhook",
+          "ig_user_id": "17841438646086027",
+          "response": "Accepted"
+        },
+        "youtube": {
+          "status": "ok",
+          "video_id": "Kaxykz_zC6A"
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
     }
   ]
 }
