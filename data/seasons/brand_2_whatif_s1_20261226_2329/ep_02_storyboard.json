@@ -1,0 +1,302 @@
+{
+  "ep": 2,
+  "episode_title": "Bleeding Clock",
+  "youtube_title": "The Boardroom Trap! #Shorts",
+  "caption_hashtags": "Riv faces the ultimate board interrogation as Lina springs her chrono trap.\n#ChronoParasite #AnimeEdits #HinglishAnime #DarkThriller #MangaArt #Shorts #AnimeReels #PlotTwist",
+  "comment_cta": "Kya Riv is trap se bach payega?",
+  "closing_line": "Par RIV ko nahi pata tha ki yeh toh bas ek SHURUAT thi!",
+  "act1_dialogue": [
+    {
+      "speaker": "NARRATOR",
+      "line": "Yahan har SECOND ki keemat KHOON se chukani padti hai, aur RIV ki saansin abhi bhi GINE-CHUNE waqt par chal rahi hain!"
+    },
+    {
+      "speaker": "NARRATOR",
+      "line": "Boardroom ke darwaze khulte hi kanooni SHIKANJA kasne laga hai, aur har nigaah uske GUAUSE par tiki hai!"
+    },
+    {
+      "speaker": "RIV",
+      "line": "Yeh ilzam BEBUNYAD hain, mera chrono-gause sirf meri KHUD ki ZINDAGI ke liye dhadak raha hai!"
+    },
+    {
+      "speaker": "LINA",
+      "line": "Jhoot mat bolo Doctor! Tumhare illegal TRANSFERS ka saara DATA mere hath aa chuka hai!"
+    },
+    {
+      "speaker": "RIV",
+      "line": "Apni hadd mein raho Lina, yeh KHILAFWARZI tumhe bohot mehngi pad sakti hai!"
+    },
+    {
+      "speaker": "NARRATOR",
+      "line": "Tabhi achanak emergency ALARM baj utha aur poora system KHATRE ki ghanti bajane laga!"
+    }
+  ],
+  "act2_dialogue": [
+    {
+      "speaker": "LINA",
+      "line": "Suna tumne? Yeh SIREN nahi, tumhare aakhri WAKT ka COUNTDOWN shuru ho chuka hai!"
+    },
+    {
+      "speaker": "RIV",
+      "line": "Agar yeh KHILAFAT hai, toh main is system ko KHATAM karke hi dam loonga!"
+    },
+    {
+      "speaker": "NARRATOR",
+      "line": "Emergency backup generator activate hote hi meter ki SUYI tezi se upar bhaagne lagi!"
+    },
+    {
+      "speaker": "RIV",
+      "line": "Yeh SURGE achanak kaise badh gaya? Koi toh isko ANDAR se CONTROLL kar raha hai!"
+    },
+    {
+      "speaker": "LINA",
+      "line": "Tumhara waqt KHATAM ho gaya Riv, ab yeh GAUGE kabhi zero par nahi rukega!"
+    },
+    {
+      "speaker": "NARRATOR",
+      "line": "Par RIV ko nahi pata tha ki yeh achanak surge uske sabse bade RAJ ko kholne wala hai!"
+    }
+  ],
+  "panels": [
+    {
+      "id": "p1",
+      "shot_type": "close_up",
+      "focus_char": "A",
+      "prompt": "Age 38, short cropped black hair with silver undercut, steel gray eyes, jagged scar on left cheek, navy-blue scrubs with blood-red trim under black leather medical coat, stainless steel scalpel engraved 0:00, eerie emerald-cyan spotlight, dark psychological thriller anime style, centered composition, zero text, zero watermark, ecu_eyes, danger mood"
+    },
+    {
+      "id": "p2",
+      "shot_type": "wide_action",
+      "focus_char": "BOTH",
+      "prompt": "Age 34 woman, long wavy dark teal hair, amber eyes, thin gold hoop earring, small clock tattoo on wrist, white surgical coat over charcoal-gray jumpsuit, red stethoscope, handheld chrono scanner device, standing in dark boardroom, eerie emerald-cyan spotlight, razor-sharp ink linework, dutch_tilt, mind_game mood"
+    },
+    {
+      "id": "p3",
+      "shot_type": "macro_insert",
+      "focus_char": "B",
+      "prompt": "Close up of a digital chrono gauge glowing in the dark, frantic numbers ticking upwards, deep obsidian shadows, razor-sharp ink linework, low_angle_looming, danger mood, zero text, zero watermark"
+    },
+    {
+      "id": "p4",
+      "shot_type": "emotional",
+      "focus_char": "A",
+      "prompt": "Age 38 man, short cropped black hair with silver undercut, steel gray eyes, jagged scar across left cheek, navy-blue scrubs with blood-red trim, intense eye reflections, ots_tension, rage mood, eerie emerald-cyan spotlight"
+    },
+    {
+      "id": "p5",
+      "shot_type": "close_up",
+      "focus_char": "B",
+      "prompt": "Age 34 woman, long wavy dark teal hair, amber eyes, holding handheld chrono scanner device, white surgical coat, sharp menacing smile, wide_silhouette, mind_game mood, dark psychological thriller style"
+    },
+    {
+      "id": "p6",
+      "shot_type": "wide_action",
+      "focus_char": "A",
+      "prompt": "Age 38 man gripping stainless steel scalpel engraved 0:00, dark obsidian shadows, navy-blue scrubs under black leather medical coat, dynamic action pose, dutch_tilt, rage mood, razor-sharp ink linework"
+    },
+    {
+      "id": "p7",
+      "shot_type": "macro_insert",
+      "focus_char": "BOTH",
+      "prompt": "Close up of left wrist with tiny clock tattoo and a glowing emerald scanner device flashing red lights, low_angle_looming, danger mood, zero text, zero watermark"
+    },
+    {
+      "id": "p8",
+      "shot_type": "emotional",
+      "focus_char": "A",
+      "prompt": "Age 38 man with jagged scar on left cheek, sweat dripping, steel gray eyes wide in shock, deep obsidian shadows, ots_tension, emotional mood, dark psychological thriller anime style"
+    },
+    {
+      "id": "p9",
+      "shot_type": "close_up",
+      "focus_char": "B",
+      "prompt": "Age 34 woman, long wavy dark teal hair framing amber eyes, gold hoop earring reflecting cyan light, wide_silhouette, danger mood, zero text, zero watermark"
+    },
+    {
+      "id": "p10",
+      "shot_type": "wide_action",
+      "focus_char": "A",
+      "prompt": "Age 38 man rushing forward, black leather medical coat billowing in dark corridor, steel gray eyes locked forward, dutch_tilt, rage mood, razor-sharp ink linework"
+    },
+    {
+      "id": "p11",
+      "shot_type": "macro_insert",
+      "focus_char": "BOTH",
+      "prompt": "Emergency backup control panel sparking with emerald-cyan electricity, deep obsidian shadows, low_angle_looming, danger mood, zero text, zero watermark"
+    },
+    {
+      "id": "p12",
+      "shot_type": "close_up",
+      "focus_char": "A",
+      "prompt": "Age 38 man with steel gray eyes and jagged scar, holding engraved scalpel 0:00 near chest, ots_tension, mind_game mood, intense eye reflections"
+    },
+    {
+      "id": "p13",
+      "shot_type": "emotional",
+      "focus_char": "B",
+      "prompt": "Age 34 woman looking down with amber eyes, small clock tattoo visible on left wrist, white surgical coat, wide_silhouette, emotional mood, eerie emerald-cyan spotlight"
+    },
+    {
+      "id": "p14",
+      "shot_type": "wide_action",
+      "focus_char": "BOTH",
+      "prompt": "Riv and Lina standing under flashing emergency lights in a dark futuristic medical hall, deep obsidian shadows, razor-sharp ink linework, dutch_tilt, twist_shock mood, zero text, zero watermark"
+    }
+  ],
+  "cuts": [
+    {
+      "panel": "p1",
+      "mode": "zoom_in",
+      "fx": "normal",
+      "trans": "cut",
+      "sfx_word": "",
+      "speaker": "NARRATOR",
+      "subtitle": "KHOON se chukani padti hai!"
+    },
+    {
+      "panel": "p2",
+      "mode": "pan_lr",
+      "fx": "shake",
+      "trans": "impact",
+      "sfx_word": "BOOM!",
+      "speaker": "NARRATOR",
+      "subtitle": "Shikanja kasne laga hai!"
+    },
+    {
+      "panel": "p3",
+      "mode": "crash_zoom",
+      "fx": "chroma",
+      "trans": "slash",
+      "sfx_word": "CRACK!",
+      "speaker": "RIV",
+      "subtitle": "Yeh ilzam BEBUNYAD hain!"
+    },
+    {
+      "panel": "p4",
+      "mode": "zoom_out",
+      "fx": "normal",
+      "trans": "cut",
+      "sfx_word": "",
+      "speaker": "LINA",
+      "subtitle": "Saara DATA mere hath hai!"
+    },
+    {
+      "panel": "p5",
+      "mode": "pan_rl",
+      "fx": "multipanel",
+      "trans": "impact",
+      "sfx_word": "SLASH!",
+      "speaker": "RIV",
+      "subtitle": "Yeh KHILAFWARZI mehngi padegi!"
+    },
+    {
+      "panel": "p6",
+      "mode": "zoom_in",
+      "fx": "shake",
+      "trans": "whip",
+      "sfx_word": "BOOM!",
+      "speaker": "NARRATOR",
+      "subtitle": "Emergency ALARM baj utha!"
+    },
+    {
+      "panel": "p7",
+      "mode": "crash_zoom",
+      "fx": "chroma",
+      "trans": "sakuga",
+      "sfx_word": "CRACK!",
+      "speaker": "LINA",
+      "subtitle": "Tumhara COUNTDOWN shuru hai!"
+    },
+    {
+      "panel": "p8",
+      "mode": "zoom_out",
+      "fx": "normal",
+      "trans": "cut",
+      "sfx_word": "",
+      "speaker": "RIV",
+      "subtitle": "System ko KHATAM karunga!"
+    },
+    {
+      "panel": "p9",
+      "mode": "pan_lr",
+      "fx": "shake",
+      "trans": "impact",
+      "sfx_word": "BOOM!",
+      "speaker": "NARRATOR",
+      "subtitle": "Meter ki suyi bhaagane lagi!"
+    },
+    {
+      "panel": "p10",
+      "mode": "crash_zoom",
+      "fx": "twist_shock",
+      "trans": "slash",
+      "sfx_word": "SLASH!",
+      "speaker": "RIV",
+      "subtitle": "Kaun CONTROLL kar raha hai!"
+    },
+    {
+      "panel": "p11",
+      "mode": "zoom_in",
+      "fx": "chroma",
+      "trans": "whip",
+      "sfx_word": "CRACK!",
+      "speaker": "LINA",
+      "subtitle": "Gauge kabhi zero nahi hoga!"
+    },
+    {
+      "panel": "p12",
+      "mode": "pan_rl",
+      "fx": "normal",
+      "trans": "cut",
+      "sfx_word": "",
+      "speaker": "NARRATOR",
+      "subtitle": "Sabse bada RAJ kholne wala hai!"
+    },
+    {
+      "panel": "p13",
+      "mode": "zoom_out",
+      "fx": "shake",
+      "trans": "impact",
+      "sfx_word": "BOOM!",
+      "speaker": "LINA",
+      "subtitle": "Waqt ab khatam hone laga!"
+    },
+    {
+      "panel": "p14",
+      "mode": "crash_zoom",
+      "fx": "twist_shock",
+      "trans": "sakuga",
+      "sfx_word": "CRACK!",
+      "speaker": "NARRATOR",
+      "subtitle": "Yeh toh bas ek SHURUAT thi!"
+    }
+  ],
+  "critic_score": 8.5,
+  "critic_rewrites": 0,
+  "season_id": "brand_2_whatif_s1_20261226_2329",
+  "season_title": "THE CHRONO PARASITE",
+  "category": "mind_game",
+  "char_a": {
+    "slot": "A",
+    "name": "RIV",
+    "role": "Protagonist",
+    "gender": "male",
+    "visual_dna": "Age 38; hair short cropped black with a silver undercut; eyes steel gray; jagged scar across left cheek; navy‑blue scrubs with blood‑red trim under a black leather medical coat; stainless steel scalpel engraved \"0:00\" as signature prop",
+    "speech_style": "Cold clipped Hinglish, e.g., \"Abhi time kam hai, bhai. Kaam karo, ya mar jao.\"",
+    "fatal_flaw": "Compulsive need to save every patient, causing him to overuse Chrono Transfer and risk overload",
+    "secret_motive": "He believes accumulating enough chrono will let him trade the excess time to resurrect his sister, whose death he blames on his own past failure",
+    "seed": 438050
+  },
+  "char_b": {
+    "slot": "B",
+    "name": "LINA",
+    "role": "Deuteragonist / Rival / Love Interest",
+    "gender": "female",
+    "visual_dna": "Age 34; hair long wavy dark teal; eyes amber; thin gold hoop earring on right ear and a small clock tattoo on left wrist; white surgical coat over charcoal‑gray jumpsuit with red stethoscope; handheld chrono scanner device as signature prop",
+    "speech_style": "Sarcastic Hinglish, e.g., \"Tumhara clock toh hamesha late hi rehta hai, doctor.\"",
+    "fatal_flaw": "Deep distrust of authority, leading her to act alone and ignore help",
+    "secret_motive": "She is an undercover operative for the Chrono Syndicate, tasked with capturing RIV's gauge, but secretly seeks to free herself from the syndicate's control by destroying the Chrono Transfer system",
+    "seed": 821686
+  },
+  "created_at": "2026-12-27T23:34:02.855968+00:00"
+}
