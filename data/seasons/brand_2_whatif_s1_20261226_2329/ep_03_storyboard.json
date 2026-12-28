@@ -1,0 +1,344 @@
+{
+  "ep": 3,
+  "episode_title": "Calculated Surge",
+  "youtube_title": "Calculated Surge: RIV vs Lina – Time Battle! #Shorts",
+  "caption_hashtags": "RIV ne defibrillator se chrono ko control kiya, Lina ne anti‑chrono core chhupa rakha!\n#ChronoParasite #AnimeShorts #HinglishDub #DarkThriller #TimeBattle #Manga #EpicClash #StayTuned",
+  "comment_cta": "Kya RIV Lina ki आवाज़ को रोक paayega?",
+  "closing_line": "Par RIV ko nahi pata tha, Lina की आवाज़ उसकी रीढ़ में गूँज रही थी.",
+  "act1_dialogue": [
+    {
+      "speaker": "NARRATOR",
+      "line": "Chrono Hospital ke underground ward mein, time‑gauge 00:00 buzzer, death rule active."
+    },
+    {
+      "speaker": "NARRATOR",
+      "line": "RIV ki chest plate spark kar rahi, gauge 85:00 se overload hone ko hai."
+    },
+    {
+      "speaker": "RIV",
+      "line": "Mujhe defibrillator chahiye, warna poora ward ek instant blackhole ban jayega."
+    },
+    {
+      "speaker": "LINA",
+      "line": "RIV, tumhara chrono trap already set hai, main usko amplify kar dungi."
+    },
+    {
+      "speaker": "RIV",
+      "line": "Main us defibrillator ko siphon karunga, tumhari frequency ko neutralize karunga."
+    },
+    {
+      "speaker": "NARRATOR",
+      "line": "Siphon se gauge 70:00 tak girta, lekin stamina 10% घटती है."
+    }
+  ],
+  "act2_dialogue": [
+    {
+      "speaker": "LINA",
+      "line": "Yeh note bata raha hai, sacrifice ke bina self‑extraction impossible, main tumhe test karungi."
+    },
+    {
+      "speaker": "RIV",
+      "line": "Toh main apni jaan nahi, balki Lina ki life se power le sakta hoon."
+    },
+    {
+      "speaker": "NARRATOR",
+      "line": "RIV defibrillator ko chest par thokta, electric surge se chrono field explode hota."
+    },
+    {
+      "speaker": "RIV",
+      "line": "Ab tera waqt khatam, Lina—mein hi control karta hoon!"
+    },
+    {
+      "speaker": "LINA",
+      "line": "Meri घड़ी में anti‑chrono core है, tumhara surge ab mere andar उल्टा जाता."
+    },
+    {
+      "speaker": "NARRATOR",
+      "line": "Par RIV ko nahi pata tha, Lina की आवाज़ उसकी रीढ़ में गूँज रही थी."
+    }
+  ],
+  "panels": [
+    {
+      "id": "p1",
+      "shot_type": "close_up",
+      "focus_char": "A",
+      "angle": "dutch_tilt",
+      "mood": "danger",
+      "prompt": "RIV, age 38, short cropped black hair with silver undercut, steel gray eyes, jagged scar left cheek, navy‑blue scrubs with blood‑red trim under black leather medical coat, holding stainless steel defibrillator, chest plate sparking, ink‑lined dark thriller style, emerald‑cyan spotlight, obsidian shadows, centered composition, zero text, zero watermark"
+    },
+    {
+      "id": "p2",
+      "shot_type": "macro_insert",
+      "focus_char": "A",
+      "angle": "low_angle_looming",
+      "mood": "danger",
+      "prompt": "Close macro of RIV's chrono gauge flashing 85:00, red warning light, steel gray eyes reflected, ink‑lined style, deep shadows, centered"
+    },
+    {
+      "id": "p3",
+      "shot_type": "wide_action",
+      "focus_char": "A",
+      "angle": "low_angle_looming",
+      "mood": "danger",
+      "prompt": "RIV lunges across a cluttered ER floor to snatch defibrillator from metal tray, blood‑red trim coat flaring, Dutch angle, emerald‑cyan spot on his hand"
+    },
+    {
+      "id": "p4",
+      "shot_type": "eye_closeup",
+      "focus_char": "B",
+      "angle": "ots_tension",
+      "mood": "mind_game",
+      "prompt": "LINA, age 34, long wavy dark teal hair, amber eyes, gold hoop earring, white surgical coat over charcoal‑gray jumpsuit, holding chrono scanner, eyes narrowed, ink‑lined, intense eye reflection"
+    },
+    {
+      "id": "p5",
+      "shot_type": "close_up",
+      "focus_char": "B",
+      "angle": "pan_lr",
+      "mood": "mind_game",
+      "prompt": "LINA activates handheld chrono scanner, red beam shoots toward RIV, scanner glowing, background shadows, ink‑lined"
+    },
+    {
+      "id": "p6",
+      "shot_type": "emotional",
+      "focus_char": "A",
+      "angle": "dutch_tilt",
+      "mood": "rage",
+      "prompt": "RIV connects defibrillator to chest plate, wires sparking, scar visible, coat flaring, ink‑lined dark atmosphere"
+    },
+    {
+      "id": "p7",
+      "shot_type": "macro_insert",
+      "focus_char": "A",
+      "angle": "zoom_in",
+      "mood": "flashback",
+      "prompt": "Torn note in RIV's locker, text \"Self‑Extraction: sacrifice required\", blood‑red trim visible, ink‑lined"
+    },
+    {
+      "id": "p8",
+      "shot_type": "wide_action",
+      "focus_char": "A",
+      "angle": "pan_rl",
+      "mood": "danger",
+      "prompt": "RIV rigs defibrillator to backup battery, sparks fly, gauge drops to 70:00, dark shadows, emerald‑cyan highlight"
+    },
+    {
+      "id": "p9",
+      "shot_type": "eye_closeup",
+      "focus_char": "B",
+      "angle": "ecu_eyes",
+      "mood": "emotional",
+      "prompt": "LINA's amber eyes reflecting electric surge, gold hoop glint, ink‑lined style"
+    },
+    {
+      "id": "p10",
+      "shot_type": "wide_action",
+      "focus_char": "BOTH",
+      "angle": "low_angle_looming",
+      "mood": "rage",
+      "prompt": "Electric surge erupts, chrono field wave ripples, both characters silhouetted against obsidian background"
+    },
+    {
+      "id": "p11",
+      "shot_type": "eye_closeup",
+      "focus_char": "A",
+      "angle": "ots_tension",
+      "mood": "emotional",
+      "prompt": "RIV shouting, sweat on steel gray forehead, scar glistening, ink‑lined"
+    },
+    {
+      "id": "p12",
+      "shot_type": "close_up",
+      "focus_char": "B",
+      "angle": "dutch_tilt",
+      "mood": "mind_game",
+      "prompt": "LINA's left wrist clock tattoo glowing, anti‑chrono core pulsing, amber eyes, ink‑lined"
+    },
+    {
+      "id": "p13",
+      "shot_type": "wide_silhouette",
+      "focus_char": "BOTH",
+      "angle": "wide_silhouette",
+      "mood": "danger",
+      "prompt": "Silhouetted RIV and LINA amidst sparks, defibrillator crackling, dark shadows, emerald‑cyan rim light"
+    },
+    {
+      "id": "p14",
+      "shot_type": "emotional",
+      "focus_char": "A",
+      "angle": "ecu_eyes",
+      "mood": "danger",
+      "prompt": "RIV's face frozen in shock as a whisper echoes, eyes wide, scar highlighted, ink‑lined"
+    }
+  ],
+  "cuts": [
+    {
+      "panel": "p1",
+      "mode": "crash_zoom",
+      "fx": "shake",
+      "trans": "impact",
+      "sfx_word": "CRACK!",
+      "speaker": "RIV",
+      "subtitle": "Defibrillator ready!",
+      "mood": "danger"
+    },
+    {
+      "panel": "p2",
+      "mode": "zoom_in",
+      "fx": "normal",
+      "trans": "cut",
+      "sfx_word": "",
+      "speaker": "NARRATOR",
+      "subtitle": "Gauge 85:00!",
+      "mood": "danger"
+    },
+    {
+      "panel": "p3",
+      "mode": "pan_rl",
+      "fx": "normal",
+      "trans": "slash",
+      "sfx_word": "SLASH!",
+      "speaker": "RIV",
+      "subtitle": "Grab kar raha hoon!",
+      "mood": "danger"
+    },
+    {
+      "panel": "p4",
+      "mode": "zoom_in",
+      "fx": "normal",
+      "trans": "cut",
+      "sfx_word": "",
+      "speaker": "LINA",
+      "subtitle": "Trap set ho gaya!",
+      "mood": "mind_game"
+    },
+    {
+      "panel": "p5",
+      "mode": "crash_zoom",
+      "fx": "shake",
+      "trans": "impact",
+      "sfx_word": "BOOM!",
+      "speaker": "LINA",
+      "subtitle": "Frequency lock!",
+      "mood": "mind_game"
+    },
+    {
+      "panel": "p6",
+      "mode": "pan_lr",
+      "fx": "normal",
+      "trans": "cut",
+      "sfx_word": "",
+      "speaker": "RIV",
+      "subtitle": "Siphon start!",
+      "mood": "rage"
+    },
+    {
+      "panel": "p7",
+      "mode": "zoom_in",
+      "fx": "normal",
+      "trans": "cut",
+      "sfx_word": "",
+      "speaker": "NARRATOR",
+      "subtitle": "Note reveals sacrifice",
+      "mood": "flashback"
+    },
+    {
+      "panel": "p8",
+      "mode": "crash_zoom",
+      "fx": "shake",
+      "trans": "impact",
+      "sfx_word": "CRACK!",
+      "speaker": "RIV",
+      "subtitle": "Battery connected!",
+      "mood": "danger"
+    },
+    {
+      "panel": "p9",
+      "mode": "zoom_in",
+      "fx": "normal",
+      "trans": "cut",
+      "sfx_word": "",
+      "speaker": "LINA",
+      "subtitle": "Eyes see surge",
+      "mood": "emotional"
+    },
+    {
+      "panel": "p10",
+      "mode": "pan_rl",
+      "fx": "normal",
+      "trans": "slash",
+      "sfx_word": "BOOM!",
+      "speaker": "NARRATOR",
+      "subtitle": "Chrono field explodes",
+      "mood": "rage"
+    },
+    {
+      "panel": "p11",
+      "mode": "zoom_in",
+      "fx": "normal",
+      "trans": "cut",
+      "sfx_word": "",
+      "speaker": "RIV",
+      "subtitle": "Ab tera waqt!",
+      "mood": "emotional"
+    },
+    {
+      "panel": "p12",
+      "mode": "zoom_in",
+      "fx": "normal",
+      "trans": "cut",
+      "sfx_word": "",
+      "speaker": "LINA",
+      "subtitle": "Anti‑chrono core active",
+      "mood": "mind_game"
+    },
+    {
+      "panel": "p13",
+      "mode": "crash_zoom",
+      "fx": "twist_shock",
+      "trans": "impact",
+      "sfx_word": "SLASH!",
+      "speaker": "LINA",
+      "subtitle": "Power backfire!",
+      "mood": "danger"
+    },
+    {
+      "panel": "p14",
+      "mode": "zoom_out",
+      "fx": "twist_shock",
+      "trans": "whip",
+      "sfx_word": "",
+      "speaker": "NARRATOR",
+      "subtitle": "Whisper echoing",
+      "mood": "danger"
+    }
+  ],
+  "critic_score": 6.5,
+  "critic_rewrites": 1,
+  "season_id": "brand_2_whatif_s1_20261226_2329",
+  "season_title": "THE CHRONO PARASITE",
+  "category": "mind_game",
+  "char_a": {
+    "slot": "A",
+    "name": "RIV",
+    "role": "Protagonist",
+    "gender": "male",
+    "visual_dna": "Age 38; hair short cropped black with a silver undercut; eyes steel gray; jagged scar across left cheek; navy‑blue scrubs with blood‑red trim under a black leather medical coat; stainless steel scalpel engraved \"0:00\" as signature prop",
+    "speech_style": "Cold clipped Hinglish, e.g., \"Abhi time kam hai, bhai. Kaam karo, ya mar jao.\"",
+    "fatal_flaw": "Compulsive need to save every patient, causing him to overuse Chrono Transfer and risk overload",
+    "secret_motive": "He believes accumulating enough chrono will let him trade the excess time to resurrect his sister, whose death he blames on his own past failure",
+    "seed": 438050
+  },
+  "char_b": {
+    "slot": "B",
+    "name": "LINA",
+    "role": "Deuteragonist / Rival / Love Interest",
+    "gender": "female",
+    "visual_dna": "Age 34; hair long wavy dark teal; eyes amber; thin gold hoop earring on right ear and a small clock tattoo on left wrist; white surgical coat over charcoal‑gray jumpsuit with red stethoscope; handheld chrono scanner device as signature prop",
+    "speech_style": "Sarcastic Hinglish, e.g., \"Tumhara clock toh hamesha late hi rehta hai, doctor.\"",
+    "fatal_flaw": "Deep distrust of authority, leading her to act alone and ignore help",
+    "secret_motive": "She is an undercover operative for the Chrono Syndicate, tasked with capturing RIV's gauge, but secretly seeks to free herself from the syndicate's control by destroying the Chrono Transfer system",
+    "seed": 821686
+  },
+  "created_at": "2026-12-28T23:44:31.209439+00:00"
+}

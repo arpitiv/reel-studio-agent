@@ -6420,6 +6420,67 @@
         "likes": null,
         "comments": null
       }
+    },
+    {
+      "timestamp": "2026-12-28T23:55:13.094466+00:00",
+      "brand_id": "brand_2_whatif",
+      "blueprint_id": "anime_mind_game",
+      "song_mode": false,
+      "story_ad_mode": false,
+      "song_id": "",
+      "title": "Calculated Surge: RIV vs Lina – Time Battle! #Shorts",
+      "hook": "THE CHRONO PARASITE Episode 03",
+      "caption": "RIV ne defibrillator se chrono ko control kiya, Lina ne anti‑chrono core chhupa rakha!\n#ChronoParasite #AnimeShorts #HinglishDub #DarkThriller #TimeBattle #Manga #EpicClash #StayTuned",
+      "tags": [
+        "anime shorts",
+        "hindi anime",
+        "manhwa",
+        "mind game",
+        "THE CHRONO PARASITE"
+      ],
+      "topic": "THE CHRONO PARASITE — EP 03",
+      "summary": "Calculated Surge",
+      "template": "mohalla_paradox",
+      "recovery_mode": false,
+      "duration": 57.93,
+      "beats_count": 14,
+      "quality_score": 9,
+      "visual_score": 9,
+      "visual_fixes": 0,
+      "aira_verdict": "Manga Master v27.1 (14/14 Real 2D Panels · EP 03/10)",
+      "image_providers": [
+        "cf_flux_s4",
+        "cf_flux_s6"
+      ],
+      "tts_engine": "gemini_native_synced_v26",
+      "publish": {
+        "vault": {
+          "status": "ok",
+          "asset_id": 961615699,
+          "blob_sha": "e46b61eae43bd2d9e5829b1d5f3cc874fb0b29ac",
+          "filename": "brand_2_whatif_20261228_2338_Calculated_Surge_RIV_vs_Lina_Time_Ba.mp4",
+          "asset_api_url": "https://api.github.com/repos/arpitiv/reel-studio-agent/releases/assets/961615699",
+          "download_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/reels-vault/brand_2_whatif_20261228_2338_Calculated_Surge_RIV_vs_Lina_Time_Ba.mp4",
+          "size_bytes": 22100931
+        },
+        "drive": {
+          "status": "skipped",
+          "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy."
+        },
+        "instagram": {
+          "status": "skipped",
+          "reason": "Missing MAKE_IG_WEBHOOK_URL or BRAND_2_IG_USER_ID"
+        },
+        "youtube": {
+          "status": "ok",
+          "video_id": "kgc8DtZYL6A"
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
     }
   ]
 }
