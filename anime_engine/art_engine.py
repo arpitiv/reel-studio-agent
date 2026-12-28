@@ -52,6 +52,8 @@ def _load_cf_accounts() -> list[tuple[str, str]]:
 
 _CF_ACCOUNTS = _load_cf_accounts()
 _CF_IDX = 0
+_CF_EXHAUSTED: set[int] = set()
+_CF_DEPRECATED_MODELS: set[str] = set()
 
 
 MANGA_2D_LOCK = (
@@ -127,13 +129,17 @@ def _try_gemini_native_image(prompt: str) -> bytes | None:
 
 
 def _try_cloudflare_flux(prompt: str, seed: int, steps: int = 4, model_path: str = "@cf/black-forest-labs/flux-1-schnell") -> bytes | None:
-    """Primary ₹0 Engine: Multi-account Cloudflare FLUX.1-schnell (or SDXL-Lightning backup)."""
+    """Primary ₹0 Engine: Multi-account Cloudflare FLUX.1-schnell (auto-skips 429 exhausted accounts & 410 deprecated models)."""
     global _CF_IDX
-    if not _CF_ACCOUNTS:
+    if not _CF_ACCOUNTS or model_path in _CF_DEPRECATED_MODELS:
         return None
     n = len(_CF_ACCOUNTS)
+    if len(_CF_EXHAUSTED) >= n:
+        return None
     for attempt in range(n):
         pos = (_CF_IDX + attempt) % n
+        if pos in _CF_EXHAUSTED:
+            continue
         acc, tok = _CF_ACCOUNTS[pos]
         url = f"https://api.cloudflare.com/client/v4/accounts/{acc}/ai/run/{model_path}"
         headers = {"Authorization": f"Bearer {tok}", "Content-Type": "application/json"}
@@ -150,8 +156,16 @@ def _try_cloudflare_flux(prompt: str, seed: int, steps: int = 4, model_path: str
                 if b64:
                     _CF_IDX = (pos + 1) % n
                     return base64.b64decode(b64)
-            print(f"[Art/CF[{pos}]] HTTP {r.status_code}: {r.text[:120]}")
-            if r.status_code in (402, 403, 429, 503):
+            txt = r.text[:140]
+            print(f"[Art/CF[{pos}]] HTTP {r.status_code}: {txt}")
+            if r.status_code == 410 or "deprecated" in txt.lower():
+                _CF_DEPRECATED_MODELS.add(model_path)
+                return None
+            if r.status_code in (402, 429) and ("neuron" in txt.lower() or "daily" in txt.lower() or "allocation" in txt.lower() or r.status_code == 402):
+                _CF_EXHAUSTED.add(pos)
+                _CF_IDX = (pos + 1) % n
+                continue
+            if r.status_code in (403, 429, 503):
                 _CF_IDX = (pos + 1) % n
                 time.sleep(1.0)
         except Exception as exc:
@@ -183,15 +197,24 @@ def _try_hf_flux(prompt: str, seed: int) -> bytes | None:
 
 
 def _try_pollinations_flux(prompt: str, seed: int, model: str = "flux") -> bytes | None:
-    encoded = urllib.parse.quote(prompt[:850], safe="")
-    url = f"https://image.pollinations.ai/prompt/{encoded}?width=1024&height=1024&model={model}&seed={seed}&nologo=true"
-    try:
-        r = requests.get(url, timeout=75, headers={"User-Agent": "Mozilla/5.0"})
-        if r.status_code == 200 and len(r.content) > 18000 and r.headers.get("content-type", "").startswith("image"):
-            return r.content
-        print(f"[Art/Poll/{model}] HTTP {r.status_code} len={len(r.content)}")
-    except Exception as exc:
-        print(f"[Art/Poll/{model}] err: {exc}")
+    """Zero-cost Pollinations failover with polite backoff so 14/14 panels succeed even when CF neurons hit 0."""
+    encoded = urllib.parse.quote(prompt[:700], safe="")
+    for attempt in range(3):
+        s_try = seed + attempt * 17
+        url = f"https://image.pollinations.ai/prompt/{encoded}?width=1024&height=1024&model={model}&seed={s_try}&nologo=true"
+        try:
+            r = requests.get(url, timeout=80, headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"})
+            if r.status_code == 200 and len(r.content) > 18000 and r.headers.get("content-type", "").startswith("image"):
+                time.sleep(1.2)
+                return r.content
+            print(f"[Art/Poll/{model}] try {attempt+1} HTTP {r.status_code} len={len(r.content)}")
+            if r.status_code in (429, 500, 502, 503, 504):
+                time.sleep(3.0 + attempt * 3.5)
+            else:
+                break
+        except Exception as exc:
+            print(f"[Art/Poll/{model}] try {attempt+1} err: {exc}")
+            time.sleep(2.5 + attempt * 2.5)
     return None
 
 
@@ -235,8 +258,9 @@ def generate_square_panel(prompt: str, out_path: str, seed: int = 424242, accent
             ("cf_flux_s6", lambda s, p=cur_prompt: _try_cloudflare_flux(p, s + 13, steps=6, model_path="@cf/black-forest-labs/flux-1-schnell")),
             ("gemini_img", lambda s, p=cur_prompt: _try_gemini_native_image(p)),
             ("hf_flux", lambda s, p=cur_prompt: _try_hf_flux(p, s)),
-            ("cf_sdxl_lt", lambda s, p=cur_prompt: _try_cloudflare_flux(p, s, steps=4, model_path="@cf/stabilityai/stable-diffusion-xl-base-1.0")),
+            ("cf_sdxl_lt", lambda s, p=cur_prompt: _try_cloudflare_flux(p, s, steps=4, model_path="@cf/bytedance/stable-diffusion-xl-lightning")),
             ("pollinations_flux", lambda s, p=cur_prompt: _try_pollinations_flux(p, s, model="flux")),
+            ("pollinations_turbo", lambda s, p=cur_prompt: _try_pollinations_flux(p, s + 31, model="turbo")),
         ]
         for pname, fn in providers:
             raw = fn(cur_seed)
