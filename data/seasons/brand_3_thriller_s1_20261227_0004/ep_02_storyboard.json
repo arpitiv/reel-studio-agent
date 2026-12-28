@@ -1,0 +1,318 @@
+{
+  "ep": 2,
+  "episode_title": "Public Unravel",
+  "youtube_title": "Memory Enforcer's Dark Secret Exposed! #Shorts",
+  "caption_hashtags": "Public humiliation is just the beginning of a deadly trap. #Anime #HinglishAnime #Kaliyuga #DarkAnime #Shorts #Animation #Action #Webtoon",
+  "comment_cta": "Who is the Master Weaver watching them?",
+  "closing_line": "Par Riv ko nahi pata tha ki yeh anjaam nahi, balki ek NEW shuruwat thi...",
+  "act1_dialogue": [
+    {
+      "speaker": "NARRATOR",
+      "line": "Is NEON nagar mein, yaad bechna hi sabse bada CRIME hai aur sabse bada GAME!"
+    },
+    {
+      "speaker": "NARRATOR",
+      "line": "Bheed ke samne ek masoom bache ki yaadein chheen ne ka PRESSURE badhta ja raha hai."
+    },
+    {
+      "speaker": "RIV",
+      "line": "Meri yeh hathheli KAMP rahi hai, par yeh PENALTY mujhe hi bharni hogi!"
+    },
+    {
+      "speaker": "LYRA",
+      "line": "Tumhari kamzori aaj sabke saamne EXPOSE ho jayegi, enforcer SAHAB!"
+    },
+    {
+      "speaker": "RIV",
+      "line": "Apni behan ki yaad MITA raha hoon taaki is bache ki rooh bach sake!"
+    },
+    {
+      "speaker": "NARRATOR",
+      "line": "Tabhi bache ki kalar par ek HIDDEN transmitter achanak laal roshni mein chamak utha."
+    },
+    {
+      "speaker": "RIV",
+      "line": "Yeh kya ho raha hai, kuch samajh nahi aa raha!"
+    },
+    {
+      "speaker": "LYRA",
+      "line": "Riv, humein yahan se nikalna hoga, yeh bahut HIgh RISK hai!"
+    }
+  ],
+  "act2_dialogue": [
+    {
+      "speaker": "LYRA",
+      "line": "Khel OVER ho chuka hai, kyunki koi tumhe pehle se hi TRACK kar raha hai!"
+    },
+    {
+      "speaker": "RIV",
+      "line": "Yeh nishaan... Master Weaver ka PLAN yahi se shuru hota hai!"
+    },
+    {
+      "speaker": "NARRATOR",
+      "line": "Andheri galiyon ke us paar se ek DANGEROUS shatir nazar unhe gher leti hai."
+    },
+    {
+      "speaker": "RIV",
+      "line": "Humare peeche abhi ek bada HUNTER pad chuka hai!"
+    },
+    {
+      "speaker": "LYRA",
+      "line": "Signal seedhe mainframe se juda hai, humein turant YAHAN se bhagna hoga!"
+    },
+    {
+      "speaker": "NARRATOR",
+      "line": "Par Riv ko nahi pata tha ki yeh signal seedha uske apne PAST se juda tha."
+    },
+    {
+      "speaker": "RIV",
+      "line": "Yeh kya ho raha hai, hum kaise yahan se niklenge?"
+    },
+    {
+      "speaker": "LYRA",
+      "line": "Riv, humein apni LIFE bachani hogi, chalo yahan se!"
+    }
+  ],
+  "panels": [
+    {
+      "id": "p1",
+      "shot_type": "close_up",
+      "focus_char": "RIV",
+      "prompt": "Age 28, short spiky black hair with a single silver streak on the right, amber eyes, vertical scar across left cheek, wearing a charcoal trench coat with neon-teal lining, 2D ink-lined flat cel-shaded dark anime key visual, rain-drenched gothic neon city at midnight, dramatic chiaroscuro crimson and cold teal rim lighting, sharp ink linework, centered composition, zero text, zero watermark, ecu_eyes, danger"
+    },
+    {
+      "id": "p2",
+      "shot_type": "wide_action",
+      "focus_char": "BOTH",
+      "prompt": "Age 28 Riv and Age 26 Lyra with long waist-length violet braid, jade green eyes, single silver ear cuff on left, crimson silk kimono threaded with gold circuitry, 2D ink-lined flat cel-shaded dark anime key visual, rainy neon street crowd, sharp ink linework, centered composition, zero text, zero watermark, dutch_tilt, mind_game"
+    },
+    {
+      "id": "p3",
+      "shot_type": "macro_insert",
+      "focus_char": "A",
+      "prompt": "Age 28 Riv scarred cheek pressed against a glowing holographic board displaying memory over-weave counts, 2D ink-lined flat cel-shaded dark anime key visual, neon-lit alley at midnight, dramatic crimson lighting, sharp ink linework, centered composition, zero text, zero watermark, ots_tension, rage"
+    },
+    {
+      "id": "p4",
+      "shot_type": "emotional",
+      "focus_char": "RIV",
+      "prompt": "Age 28 Riv with trembling hands holding twin Echo Blades, amber eyes reflecting neon lights, vertical scar on left cheek, charcoal trench coat, 2D ink-lined flat cel-shaded dark anime key visual, gothic city rain, sharp ink linework, centered composition, zero text, zero watermark, low_angle_looming, emotional"
+    },
+    {
+      "id": "p5",
+      "shot_type": "close_up",
+      "focus_char": "LYRA",
+      "prompt": "Age 26 Lyra holding compact memory projector Mirage Lens, long waist-length violet braid, jade green eyes, single silver ear cuff, crimson silk kimono with gold circuitry, 2D ink-lined flat cel-shaded dark anime key visual, dark neon alley, sharp ink linework, centered composition, zero text, zero watermark, wide_silhouette, normal"
+    },
+    {
+      "id": "p6",
+      "shot_type": "macro_insert",
+      "focus_char": "BOTH",
+      "prompt": "Age 28 Riv sacrificing his own memory crystal, glowing blue fragments shattering in his palm, 2D ink-lined flat cel-shaded dark anime key visual, rainy night, sharp ink linework, centered composition, zero text, zero watermark, ecu_eyes, danger"
+    },
+    {
+      "id": "p7",
+      "shot_type": "wide_action",
+      "focus_char": "BOTH",
+      "prompt": "A young child's scarred wrist revealing a glowing hidden sigil of the Master Weaver under neon light, 2D ink-lined flat cel-shaded dark anime key visual, sharp ink linework, centered composition, zero text, zero watermark, dutch_tilt, mind_game"
+    },
+    {
+      "id": "p8",
+      "shot_type": "close_up",
+      "focus_char": "RIV",
+      "prompt": "Age 28 Riv looking down with shock, amber eyes wide, scar visible on left cheek, charcoal trench coat, 2D ink-lined flat cel-shaded dark anime key visual, dark gothic city rain, sharp ink linework, centered composition, zero text, zero watermark, ots_tension, rage"
+    },
+    {
+      "id": "p9",
+      "shot_type": "macro_insert",
+      "focus_char": "BOTH",
+      "prompt": "A hidden transmitter on the child's collar blinking a sharp red light in the rain, 2D ink-lined flat cel-shaded dark anime key visual, sharp ink linework, centered composition, zero text, zero watermark, low_angle_looming, danger"
+    },
+    {
+      "id": "p10",
+      "shot_type": "close_up",
+      "focus_char": "LYRA",
+      "prompt": "Age 26 Lyra scanning data on Mirage Lens, jade green eyes focused, violet braid, crimson silk kimono, 2D ink-lined flat cel-shaded dark anime key visual, dark neon alley, sharp ink linework, centered composition, zero text, zero watermark, wide_silhouette, mind_game"
+    },
+    {
+      "id": "p11",
+      "shot_type": "wide_action",
+      "focus_char": "BOTH",
+      "prompt": "Age 28 Riv drawing Echo Blades and Age 26 Lyra activating Mirage Lens in unison, 2D ink-lined flat cel-shaded dark anime key visual, rain-drenched gothic alley, sharp ink linework, centered composition, zero text, zero watermark, dutch_tilt, emotional"
+    },
+    {
+      "id": "p12",
+      "shot_type": "close_up",
+      "focus_char": "RIV",
+      "prompt": "Age 28 Riv with determined gaze, single silver streak in black hair, amber eyes burning with resolve, charcoal trench coat, 2D ink-lined flat cel-shaded dark anime key visual, sharp ink linework, centered composition, zero text, zero watermark, ots_tension, rage"
+    },
+    {
+      "id": "p13",
+      "shot_type": "macro_insert",
+      "focus_char": "BOTH",
+      "prompt": "A data signal pinging red across multiple holographic screens in a dark room, 2D ink-lined flat cel-shaded dark anime key visual, sharp ink linework, centered composition, zero text, zero watermark, ecu_eyes, danger"
+    },
+    {
+      "id": "p14",
+      "shot_type": "close_up",
+      "focus_char": "BOTH",
+      "prompt": "Age 26 Lyra turning back with widened jade green eyes, silver ear cuff gleaming under crimson neon, 2D ink-lined flat cel-shaded dark anime key visual, sharp ink linework, centered composition, zero text, zero watermark, low_angle_looming, danger"
+    }
+  ],
+  "cuts": [
+    {
+      "panel": "p1",
+      "mode": "zoom_in",
+      "fx": "normal",
+      "trans": "cut",
+      "sfx_word": "",
+      "speaker": "NARRATOR",
+      "subtitle": "Yaad bechna hi sabse bada GUNAH hai!"
+    },
+    {
+      "panel": "p2",
+      "mode": "pan_lr",
+      "fx": "shake",
+      "trans": "impact",
+      "sfx_word": "BOOM!",
+      "speaker": "NARRATOR",
+      "subtitle": "Bheed ke samne chalta hai deadly KHEL."
+    },
+    {
+      "panel": "p3",
+      "mode": "crash_zoom",
+      "fx": "chroma",
+      "trans": "slash",
+      "sfx_word": "SLASH!",
+      "speaker": "RIV",
+      "subtitle": "Hathheli kamp rahi hai par KIMAT chukani hogi!"
+    },
+    {
+      "panel": "p4",
+      "mode": "zoom_out",
+      "fx": "normal",
+      "trans": "cut",
+      "sfx_word": "",
+      "speaker": "LYRA",
+      "subtitle": "Tumhari kamzori aaj sabke saamne AAGAR hai!"
+    },
+    {
+      "panel": "p5",
+      "mode": "pan_rl",
+      "fx": "normal",
+      "trans": "whip",
+      "sfx_word": "",
+      "speaker": "RIV",
+      "subtitle": "Behan ki yaad MITA raha hoon!"
+    },
+    {
+      "panel": "p6",
+      "mode": "zoom_in",
+      "fx": "twist_shock",
+      "trans": "sakuga",
+      "sfx_word": "CRACK!",
+      "speaker": "NARRATOR",
+      "subtitle": "Tabhi transmitter laal roshni mein chamka."
+    },
+    {
+      "panel": "p7",
+      "mode": "crash_zoom",
+      "fx": "chroma",
+      "trans": "impact",
+      "sfx_word": "BOOM!",
+      "speaker": "LYRA",
+      "subtitle": "Khel KHATAM ho chuka hai, koi track kar raha hai!"
+    },
+    {
+      "panel": "p8",
+      "mode": "zoom_out",
+      "fx": "normal",
+      "trans": "cut",
+      "sfx_word": "",
+      "speaker": "RIV",
+      "subtitle": "Yeh nishaan... Master Weaver ka JAAL!"
+    },
+    {
+      "panel": "p9",
+      "mode": "pan_lr",
+      "fx": "shake",
+      "trans": "slash",
+      "sfx_word": "SLASH!",
+      "speaker": "NARRATOR",
+      "subtitle": "Andheri galiyon se shatir nazar gher leti hai."
+    },
+    {
+      "panel": "p10",
+      "mode": "zoom_in",
+      "fx": "normal",
+      "trans": "whip",
+      "sfx_word": "",
+      "speaker": "RIV",
+      "subtitle": "Peeche ek bada SHIKAARI pad chuka hai!"
+    },
+    {
+      "panel": "p11",
+      "mode": "pan_rl",
+      "fx": "chroma",
+      "trans": "impact",
+      "sfx_word": "CRACK!",
+      "speaker": "LYRA",
+      "subtitle": "Signal mainframe se juda hai, bhagna hoga!"
+    },
+    {
+      "panel": "p12",
+      "mode": "zoom_in",
+      "fx": "normal",
+      "trans": "cut",
+      "sfx_word": "",
+      "speaker": "RIV",
+      "subtitle": "Baazi abhi ZINDA hai!"
+    },
+    {
+      "panel": "p13",
+      "mode": "crash_zoom",
+      "fx": "shake",
+      "trans": "sakuga",
+      "sfx_word": "BOOM!",
+      "speaker": "LYRA",
+      "subtitle": "Weaver ka signal aa raha hai!"
+    },
+    {
+      "panel": "p14",
+      "mode": "zoom_in",
+      "fx": "twist_shock",
+      "trans": "impact",
+      "sfx_word": "CRACK!",
+      "speaker": "NARRATOR",
+      "subtitle": "Par Riv ko nahi pata tha yeh aateet tha..."
+    }
+  ],
+  "critic_score": 7.6,
+  "critic_rewrites": 0,
+  "season_id": "brand_3_thriller_s1_20261227_0004",
+  "season_title": "THE NEON SHADOW USURY",
+  "category": "action_romance",
+  "char_a": {
+    "slot": "A",
+    "name": "RIV",
+    "role": "Protagonist",
+    "gender": "male",
+    "visual_dna": "Age 28; hair short, spiky black with a single silver streak on the right; eyes amber; vertical scar across left cheek; outfit charcoal trench coat with neon‑teal lining, black combat boots; prop twin daggers named Echo Blades",
+    "speech_style": "Hinglish with cold clipped sentences and dry sarcasm, e.g. \"Yeh kaam tumhara nahi, mera hai. Samjhe?\"",
+    "fatal_flaw": "Inability to trust others, leading him to burn his own memories for short‑term gains",
+    "secret_motive": "Seeks the hidden memory of his mother that proves his family’s innocence and could topple the Shadowsilk hierarchy",
+    "seed": 793147
+  },
+  "char_b": {
+    "slot": "B",
+    "name": "LYRA",
+    "role": "Deuteragonist / Rival / Love Interest",
+    "gender": "female",
+    "visual_dna": "Age 26; hair long, waist‑length violet braid; eyes jade green; single silver ear cuff on left; outfit crimson silk kimono threaded with gold circuitry patterns, black leather gloves; prop compact memory projector called Mirage Lens",
+    "speech_style": "Hinglish with lyrical sarcasm and idiomatic flair, e.g. \"Dil ki baat samajh nahi aati, toh yaad ka projector chalate hain.\"",
+    "fatal_flaw": "Blind ambition to rise within Shadowsilk, causing her to hide crucial truths",
+    "secret_motive": "She is the biological mother of RIV's paralyzed sibling, secretly funding the life‑support to atone for past sins",
+    "seed": 563481
+  },
+  "created_at": "2026-12-28T00:12:04.477201+00:00"
+}

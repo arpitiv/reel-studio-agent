@@ -6031,6 +6031,68 @@
         "likes": null,
         "comments": null
       }
+    },
+    {
+      "timestamp": "2026-12-28T00:40:07.680489+00:00",
+      "brand_id": "brand_3_thriller",
+      "blueprint_id": "anime_action_romance",
+      "song_mode": false,
+      "story_ad_mode": false,
+      "song_id": "",
+      "title": "Memory Enforcer's Dark Secret Exposed! #Shorts",
+      "hook": "THE NEON SHADOW USURY Episode 02",
+      "caption": "Public humiliation is just the beginning of a deadly trap. #Anime #HinglishAnime #Kaliyuga #DarkAnime #Shorts #Animation #Action #Webtoon",
+      "tags": [
+        "anime shorts",
+        "hindi anime",
+        "manhwa",
+        "action romance",
+        "THE NEON SHADOW USURY"
+      ],
+      "topic": "THE NEON SHADOW USURY — EP 02",
+      "summary": "Public Unravel",
+      "template": "unturned_suspense",
+      "recovery_mode": false,
+      "duration": 275.74,
+      "beats_count": 14,
+      "quality_score": 9,
+      "visual_score": 9,
+      "visual_fixes": 0,
+      "aira_verdict": "Manga Master v27.1 (14/14 Real 2D Panels · EP 02/10)",
+      "image_providers": [
+        "cf_flux_s6"
+      ],
+      "tts_engine": "gemini_native_synced_v26",
+      "publish": {
+        "vault": {
+          "status": "ok",
+          "asset_id": 955290112,
+          "blob_sha": "",
+          "filename": "brand_3_thriller_20261228_0010_Memory_Enforcer_s_Dark_Secret_Expose.mp4",
+          "asset_api_url": "https://api.github.com/repos/arpitiv/reel-studio-agent/releases/assets/955290112",
+          "download_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/reels-vault/brand_3_thriller_20261228_0010_Memory_Enforcer_s_Dark_Secret_Expose.mp4",
+          "size_bytes": 74697620
+        },
+        "drive": {
+          "status": "skipped",
+          "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy."
+        },
+        "instagram": {
+          "status": "ok",
+          "provider": "make_webhook",
+          "ig_user_id": "17841460487644024",
+          "response": "Accepted"
+        },
+        "youtube": {
+          "status": "ok",
+          "video_id": "09qeoUOgPR0"
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
     }
   ]
 }
