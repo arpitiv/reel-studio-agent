@@ -6294,6 +6294,70 @@
       "brand_id": "brand_5_cinedecode",
       "title": "FAILED_RUN",
       "error": "HARD ART GATE BLOCKED UPLOAD: Only 8/14 real anime panels generated (need >= 11). Check CF_ACCOUNTS / GEMINI_API_KEYS / HF_TOKEN — ZERO broken video uploaded!"
+    },
+    {
+      "timestamp": "2026-12-28T08:48:02.330073+00:00",
+      "brand_id": "brand_5_cinedecode",
+      "blueprint_id": "anime_underdog_action",
+      "song_mode": false,
+      "story_ad_mode": false,
+      "song_id": "",
+      "title": "Sniper Laser on Forehead! Silent Chess Heirs Ep 3 #Shorts",
+      "hook": "SILENT CHESS HEIRS Episode 03",
+      "caption": "Kaven fights the Syndicate cleanup agents in a deadly container alley! #SilentChessHeirs #AnimeShorts #HinglishDub #ManhwaStyle #ActionAnime #Webtoon #AnimeEdits #DarkManhwa",
+      "tags": [
+        "anime shorts",
+        "hindi anime",
+        "manhwa",
+        "underdog action",
+        "SILENT CHESS HEIRS"
+      ],
+      "topic": "SILENT CHESS HEIRS — EP 03",
+      "summary": "Frequency Trap",
+      "template": "zack_rapid",
+      "recovery_mode": false,
+      "duration": 57.93,
+      "beats_count": 14,
+      "quality_score": 9,
+      "visual_score": 9,
+      "visual_fixes": 0,
+      "aira_verdict": "Manga Master v27.1 (14/14 Real 2D Panels · EP 03/10)",
+      "image_providers": [
+        "cf_flux_s4",
+        "cf_flux_s6",
+        "pollinations_flux"
+      ],
+      "tts_engine": "gemini_native_synced_v26",
+      "publish": {
+        "vault": {
+          "status": "ok",
+          "asset_id": 957281412,
+          "blob_sha": "e554a04b879575396f82b677395c1e1d1c19ce9a",
+          "filename": "brand_5_cinedecode_20261228_0825_Sniper_Laser_on_Forehead_Silent_Ches.mp4",
+          "asset_api_url": "https://api.github.com/repos/arpitiv/reel-studio-agent/releases/assets/957281412",
+          "download_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/reels-vault/brand_5_cinedecode_20261228_0825_Sniper_Laser_on_Forehead_Silent_Ches.mp4",
+          "size_bytes": 21064595
+        },
+        "drive": {
+          "status": "skipped",
+          "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy."
+        },
+        "instagram": {
+          "status": "ok",
+          "provider": "make_webhook",
+          "ig_user_id": "17841475136584035",
+          "response": "Accepted"
+        },
+        "youtube": {
+          "status": "ok",
+          "video_id": "175UecjX6z8"
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
     }
   ]
 }
