@@ -1,21 +1,6 @@
 {
   "scripts": [
     {
-      "timestamp": "2026-12-13T11:44",
-      "brand_id": "brand_1_suspense",
-      "title": "Campus Ka Jhootha Rishta: Ep 2 - Fake Ring Ka Faisla",
-      "beats_count": 14,
-      "overall_score": 9,
-      "scores": {
-        "hook": 9,
-        "logic": 9,
-        "pacing_visual": 9,
-        "interaction": 9,
-        "rewatch": 8
-      },
-      "aira_verdict": "Pitch 2 immediately converts the episode 1 signature cliffhanger into instant high-voltage campus drama, planting a tangible physical ring clue that drives massive curiosity and rewatch comments."
-    },
-    {
       "timestamp": "2026-12-13T12:30",
       "brand_id": "brand_1_suspense",
       "title": "Library Table War: Stolen Highlighter Ka Raaz",
@@ -1223,6 +1208,15 @@
       "beats_count": 6,
       "overall_score": 4,
       "aira_verdict": "High emotional resonance with slow philosophical pacing drives high engagement."
+    },
+    {
+      "timestamp": "2026-12-28T02:50",
+      "brand_id": "brand_6_world_en",
+      "format_id": "forensic_clue",
+      "title": "Why Telling Goals Fails",
+      "beats_count": 6,
+      "overall_score": 4,
+      "aira_verdict": "Combines deep psychological insight with a crisp, calm narrative pace that maximizes watch time."
     }
   ]
 }
