@@ -6288,6 +6288,12 @@
       "brand_id": "brand_3_thriller",
       "title": "FAILED_RUN",
       "error": "HARD ART GATE BLOCKED UPLOAD: Only 2/14 real anime panels generated (need >= 11). Check CF_ACCOUNTS / GEMINI_API_KEYS / HF_TOKEN — ZERO broken video uploaded!"
+    },
+    {
+      "timestamp": "2026-12-28T08:22:27.988447+00:00",
+      "brand_id": "brand_5_cinedecode",
+      "title": "FAILED_RUN",
+      "error": "HARD ART GATE BLOCKED UPLOAD: Only 8/14 real anime panels generated (need >= 11). Check CF_ACCOUNTS / GEMINI_API_KEYS / HF_TOKEN — ZERO broken video uploaded!"
     }
   ]
 }

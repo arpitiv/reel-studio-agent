@@ -1,0 +1,302 @@
+{
+  "ep": 3,
+  "episode_title": "Frequency Trap",
+  "youtube_title": "Kaven Takes Down The Syndicate Clean-Up Crew! #Shorts",
+  "caption_hashtags": "Ek sniper laser aur deadly frequency trap! Kya Kaven bacha payega apni jaan? #AnimeHindi #Kaliyuga2099 #ManhwaDub #AnimeEdits #SilentChessHeirs #HindiDub #ActionAnime #Shorts",
+  "comment_cta": "Kiska secret message tha woh? Comment me batao!",
+  "closing_line": "Par Zuri ko nahi pata tha ki yeh trap khud uske liye bichaya gaya tha.",
+  "act1_dialogue": [
+    {
+      "speaker": "NARRATOR",
+      "line": "Andheri shipping container alley mein ek red laser dot Kaven ke माथे par tik gaya hai."
+    },
+    {
+      "speaker": "NARRATOR",
+      "line": "Agar Kaven ne ek bhi galat kadam uthaya, toh uska dimaag instantly BLAST ho jayega."
+    },
+    {
+      "speaker": "KAVEN",
+      "line": "Bhaagne ka koi fayda nahi hai, kyunki yeh log seedha mere NEURAL net par attack kar rahe hain."
+    },
+    {
+      "speaker": "ZURI",
+      "line": "Tumhara yeh smart-ass attitude hi tumhari sabse badi WEAKNESS hai, Kaven."
+    },
+    {
+      "speaker": "KAVEN",
+      "line": "Weakness? Main is trap ko hi tumhare khilaf WEAPON bana dunga!"
+    },
+    {
+      "speaker": "NARRATOR",
+      "line": "Kaven apni aakhein band karke ek high-frequency false thought seedha psychic network par broadcast karta hai."
+    }
+  ],
+  "act2_dialogue": [
+    {
+      "speaker": "ZURI",
+      "line": "Yeh tumne kya kiya? Saare Syndicate snipers ke PAWN blocks ek saath SHORT-CIRCUIT ho gaye!"
+    },
+    {
+      "speaker": "KAVEN",
+      "line": "Apne hi system ki frequency ko overloads par daalna mera PURANA khel hai."
+    },
+    {
+      "speaker": "NARRATOR",
+      "line": "Zamin par gira hua sniper aakhri saans lete hi ek chhipa hua WARNING chhod deta hai."
+    },
+    {
+      "speaker": "KAVEN",
+      "line": "Player One... yeh naam mujhe kahan se sunai de raha hai?"
+    },
+    {
+      "speaker": "ZURI",
+      "line": "Achanak Zuri ki gardan par bana geometric tattoo neon-teal roshni mein CHAMAK uthta hai."
+    },
+    {
+      "speaker": "NARRATOR",
+      "line": "Par Zuri ko nahi pata tha ki yeh trap khud uske liye bichaya gaya tha."
+    }
+  ],
+  "panels": [
+    {
+      "id": "p1",
+      "shot_type": "ecu_eyes",
+      "focus_char": "KAVEN",
+      "prompt": "2D ink-lined flat cel-shaded dark manhwa anime key visual, messy ash-grey undercut hair, piercing metallic silver eyes with dilated pupils, faint jagged scar across left eyebrow, red sniper laser dot on forehead, electric cobalt-blue and obsidian shadows, dramatic rim lighting, zero text, zero watermark"
+    },
+    {
+      "id": "p2",
+      "shot_type": "wide_action",
+      "focus_char": "BOTH",
+      "prompt": "2D ink-lined flat cel-shaded dark manhwa anime key visual, narrow shipping container alley at night, Kaven in oversized oil-stained canvas work jacket, Zuri standing nearby in tailored crimson trench coat with raven-black bob and neon-teal streak, electric cobalt-blue and obsidian shadows, zero text, zero watermark"
+    },
+    {
+      "id": "p3",
+      "shot_type": "close_up",
+      "focus_char": "KAVEN",
+      "prompt": "2D ink-lined flat cel-shaded dark manhwa anime key visual, Kaven wearing black ribbed turtleneck, touching his chipped ivory chess rook keychain on belt loop, sharp ink linework, electric cobalt-blue and obsidian shadows, zero text, zero watermark"
+    },
+    {
+      "id": "p4",
+      "shot_type": "dutch_tilt",
+      "focus_char": "ZURI",
+      "prompt": "2D ink-lined flat cel-shaded dark manhwa anime key visual, Zuri with vivid amber gold eyes, sleek raven-black bob cut sharply at jaw level, minimalist geometric tattoo of chessboard grid running down right side of neck, zero text, zero watermark"
+    },
+    {
+      "id": "p5",
+      "shot_type": "low_angle_looming",
+      "focus_char": "KAVEN",
+      "prompt": "2D ink-lined flat cel-shaded dark manhwa anime key visual, Kaven clenching heavy steel-toe boots against wet asphalt, intense expression, electric cobalt-blue and obsidian shadows, high-contrast glow, zero text, zero watermark"
+    },
+    {
+      "id": "p6",
+      "shot_type": "macro_insert",
+      "focus_char": "BOTH",
+      "prompt": "2D ink-lined flat cel-shaded dark manhwa anime key visual, neural net interface sparks glitching in mid-air between Kaven and Zuri, electric cobalt-blue and obsidian shadows, sharp ink linework, zero text, zero watermark"
+    },
+    {
+      "id": "p7",
+      "shot_type": "crash_zoom",
+      "focus_char": "BOTH",
+      "prompt": "2D ink-lined flat cel-shaded dark manhwa anime key visual, high-frequency shockwave rippling through alley containers, electric cobalt-blue rim lighting, sharp ink linework, zero text, zero watermark"
+    },
+    {
+      "id": "p8",
+      "shot_type": "emotional",
+      "focus_char": "KAVEN",
+      "prompt": "2D ink-lined flat cel-shaded dark manhwa anime key visual, Kaven closing his eyes in intense concentration, ash-grey stray strands over brow, faint jagged scar, electric cobalt-blue shadows, zero text, zero watermark"
+    },
+    {
+      "id": "p9",
+      "shot_type": "wide_silhouette",
+      "focus_char": "BOTH",
+      "prompt": "2D ink-lined flat cel-shaded dark manhwa anime key visual, Syndicate clean-up agents collapsing simultaneously as their Pawn blocks short-circuit, electric cobalt-blue and obsidian shadows, zero text, zero watermark"
+    },
+    {
+      "id": "p10",
+      "shot_type": "close_up",
+      "focus_char": "KAVEN",
+      "prompt": "2D ink-lined flat cel-shaded dark manhwa anime key visual, Kaven kneeling beside a fallen operative, metallic silver eyes glowing with focus, zero text, zero watermark"
+    },
+    {
+      "id": "p11",
+      "shot_type": "ots_tension",
+      "focus_char": "ZURI",
+      "prompt": "2D ink-lined flat cel-shaded dark manhwa anime key visual, Zuri looking down with a sharp expression, amber gold eyes reflecting screen light, solid-brass pocket watch in hand, zero text, zero watermark"
+    },
+    {
+      "id": "p12",
+      "shot_type": "close_up",
+      "focus_char": "ZURI",
+      "prompt": "2D ink-lined flat cel-shaded dark manhwa anime key visual, Zuri's neck tattoo glowing with a vibrant neon-teal pulse, sharp ink linework, electric cobalt-blue shadows, zero text, zero watermark"
+    },
+    {
+      "id": "p13",
+      "shot_type": "dutch_tilt",
+      "focus_char": "BOTH",
+      "prompt": "2D ink-lined flat cel-shaded dark manhwa anime key visual, encrypted holographic message floating in front of Zuri, intense dramatic rim lighting, zero text, zero watermark"
+    },
+    {
+      "id": "p14",
+      "shot_type": "ecu_eyes",
+      "focus_char": "KAVEN",
+      "prompt": "2D ink-lined flat cel-shaded dark manhwa anime key visual, Kaven's metallic silver eyes widening in sudden realization, sharp ink linework, electric cobalt-blue and obsidian shadows, zero text, zero watermark"
+    }
+  ],
+  "cuts": [
+    {
+      "panel": "p1",
+      "mode": "zoom_in",
+      "fx": "normal",
+      "trans": "cut",
+      "sfx_word": "",
+      "speaker": "NARRATOR",
+      "subtitle": "Laser dot on Kaven's forehead"
+    },
+    {
+      "panel": "p2",
+      "mode": "pan_lr",
+      "fx": "shake",
+      "trans": "impact",
+      "sfx_word": "CRACK!",
+      "speaker": "NARRATOR",
+      "subtitle": "Deadly trap closing in fast"
+    },
+    {
+      "panel": "p3",
+      "mode": "crash_zoom",
+      "fx": "normal",
+      "trans": "slash",
+      "sfx_word": "",
+      "speaker": "KAVEN",
+      "subtitle": "Neural net attack incoming"
+    },
+    {
+      "panel": "p4",
+      "mode": "zoom_out",
+      "fx": "normal",
+      "trans": "cut",
+      "sfx_word": "",
+      "speaker": "ZURI",
+      "subtitle": "Your attitude is weakness"
+    },
+    {
+      "panel": "p5",
+      "mode": "pan_rl",
+      "fx": "chroma",
+      "trans": "impact",
+      "sfx_word": "BOOM!",
+      "speaker": "KAVEN",
+      "subtitle": "I will turn this trap"
+    },
+    {
+      "panel": "p6",
+      "mode": "zoom_in",
+      "fx": "twist_shock",
+      "trans": "whip",
+      "sfx_word": "",
+      "speaker": "NARRATOR",
+      "subtitle": "Broadcasting false thoughts"
+    },
+    {
+      "panel": "p7",
+      "mode": "crash_zoom",
+      "fx": "shake",
+      "trans": "sakuga",
+      "sfx_word": "ZAP!",
+      "speaker": "ZURI",
+      "subtitle": "Pawn blocks short-circuiting"
+    },
+    {
+      "panel": "p8",
+      "mode": "zoom_out",
+      "fx": "normal",
+      "trans": "cut",
+      "sfx_word": "",
+      "speaker": "KAVEN",
+      "subtitle": "Overloading system frequency"
+    },
+    {
+      "panel": "p9",
+      "mode": "pan_lr",
+      "fx": "chroma",
+      "trans": "impact",
+      "sfx_word": "CRASH!",
+      "speaker": "NARRATOR",
+      "subtitle": "Operatives dropping down"
+    },
+    {
+      "panel": "p10",
+      "mode": "zoom_in",
+      "fx": "normal",
+      "trans": "cut",
+      "sfx_word": "",
+      "speaker": "KAVEN",
+      "subtitle": "Player One warning heard"
+    },
+    {
+      "panel": "p11",
+      "mode": "pan_rl",
+      "fx": "normal",
+      "trans": "slash",
+      "sfx_word": "",
+      "speaker": "ZURI",
+      "subtitle": "Neck tattoo starts glowing"
+    },
+    {
+      "panel": "p12",
+      "mode": "crash_zoom",
+      "fx": "multipanel",
+      "trans": "impact",
+      "sfx_word": "GLOW!",
+      "speaker": "NARRATOR",
+      "subtitle": "Neon-teal light pulse"
+    },
+    {
+      "panel": "p13",
+      "mode": "zoom_in",
+      "fx": "chroma",
+      "trans": "whip",
+      "sfx_word": "",
+      "speaker": "NARRATOR",
+      "subtitle": "Encrypted message received"
+    },
+    {
+      "panel": "p14",
+      "mode": "crash_zoom",
+      "fx": "twist_shock",
+      "trans": "sakuga",
+      "sfx_word": "SHOCK!",
+      "speaker": "NARRATOR",
+      "subtitle": "Trap meant for Zuri"
+    }
+  ],
+  "critic_score": 5.5,
+  "critic_rewrites": 1,
+  "season_id": "brand_5_cinedecode_s1_20261227_0204",
+  "season_title": "SILENT CHESS HEIRS",
+  "category": "underdog_action",
+  "char_a": {
+    "slot": "A",
+    "name": "KAVEN",
+    "role": "Protagonist",
+    "gender": "male",
+    "visual_dna": "1. Age: 21. 2. Hair: Messy, ash-grey undercut with stray strands falling over the brow. 3. Eyes: Piercing metallic silver with dilated pupils. 4. Face Marker: A faint jagged scar cutting through his left eyebrow. 5. Outfit: Oversized oil-stained canvas work jacket over a black ribbed turtleneck, paired with heavy steel-toe boots. 6. Prop: A chipped ivory chess rook keychain dangling from his belt loop.",
+    "speech_style": "Cold clipped sentences, zero filler, drops deadpan Hinglish mic-drop sarcasm right before throwing a punch.",
+    "fatal_flaw": "Pathological inability to trust anyone, pushing away potential allies right when he needs them most.",
+    "secret_motive": "To find the rogue Syndicate member who injected him with the cursed Echo Frequency during a childhood dock accident.",
+    "seed": 677518
+  },
+  "char_b": {
+    "slot": "B",
+    "name": "ZURI",
+    "role": "Deuteragonist",
+    "gender": "female",
+    "visual_dna": "1. Age: 22. 2. Hair: Sleek raven-black bob cut sharply at jaw level with a neon-teal streak on the left side. 3. Eyes: Vivid amber gold. 4. Face Marker: A minimalist geometric tattoo of a chessboard grid running down the right side of her neck. 5. Outfit: Tailored crimson trench coat over a high-collared white silk blouse and slim black trousers. 6. Prop: A heavy, solid-brass pocket watch that never tells the correct time.",
+    "speech_style": "Fast-paced, hyper-logical Hinglish with sharp verbal jabs and mocking rhetorical questions.",
+    "fatal_flaw": "Arrogant belief that she can outsmart the Syndicate board alone without paying the human cost.",
+    "secret_motive": "She is the biological sister of the main Syndicate boss and plans to usurp the board by sacrificing Kaven as bait.",
+    "seed": 922769
+  },
+  "created_at": "2026-12-28T08:21:21.104136+00:00"
+}
