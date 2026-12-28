@@ -86,10 +86,18 @@ def cinema_grade_mood(img: Image.Image, mood: str = "normal") -> Image.Image:
     elif m == "emotional":
         arr[:, :, 0] = np.clip(arr[:, :, 0] * 1.04, 0, 255)
         arr[:, :, 2] = np.clip(arr[:, :, 2] * 1.05, 0, 255)
-    return Image.fromarray(arr.astype(np.uint8), mode="RGB")
+    _im_g = Image.fromarray(arr.astype(np.uint8), mode="RGB")
+    _arr_b = np.array(_im_g, dtype=np.float32)
+    _luma = 0.299 * _arr_b[:, :, 0] + 0.587 * _arr_b[:, :, 1] + 0.114 * _arr_b[:, :, 2]
+    _mhi = np.clip((_luma - 196.0) / 59.0, 0.0, 1.0)[:, :, None]
+    _gsrc = Image.fromarray((_arr_b * _mhi).clip(0, 255).astype(np.uint8))
+    _gblur = np.array(_gsrc.filter(ImageFilter.GaussianBlur(radius=16)), dtype=np.float32)
+    _scr = 255.0 - ((255.0 - _arr_b) * (255.0 - _gblur * 0.34)) / 255.0
+    return Image.fromarray(_scr.clip(0, 255).astype(np.uint8))
 
 
 def dual_crop_9x16(img: Image.Image, t_norm: float, mode: str = "zoom_in") -> Image.Image:
+    t_norm = 1.0 - ((1.0 - max(0.0, min(1.0, float(t_norm)))) ** 2.4)
     W, H = img.size
     ease = 1.0 - (1.0 - max(0.0, min(1.0, t_norm))) ** 2.1
     scale = max(0.86, min(1.0, 1.0 - 0.085 * ease))
@@ -341,6 +349,16 @@ def apply_fx(arr: np.ndarray, fi: int, fx_mode: str, accent_rgb: list[int], shak
         rad = np.sqrt(((xx - w / 2.0) / (w / 2.0)) ** 2 + ((yy - h / 2.0) / (h / 2.0)) ** 2)
         VIG_CACHE[(w, h)] = np.clip(1.0 - 0.34 * (rad ** 2.2), 0.50, 1.0).astype(np.float32)[:, :, None]
     arr = (arr.astype(np.float32) * VIG_CACHE[(w, h)]).clip(0, 255).astype(np.uint8)
+    # v28.0 ATMOSPHERIC DRIFTING MIST (subtle lower-frame cinema fog moving organically)
+    mist_h = h // 4
+    mist_y0 = h - mist_h
+    yy_m = np.linspace(0.0, 1.0, mist_h, dtype=np.float32)[:, None]
+    xx_m = np.linspace(0.0, 6.283, w, dtype=np.float32)[None, :]
+    wave = 0.55 + 0.45 * np.sin(xx_m * 1.6 + fi * 0.045) * np.cos(xx_m * 0.7 - fi * 0.028)
+    mist_a = (yy_m ** 1.7) * wave * 0.16
+    mist_col = np.array([min(255, accent_rgb[0] + 55), min(255, accent_rgb[1] + 55), min(255, accent_rgb[2] + 70)], dtype=np.float32)
+    band = arr[mist_y0:, :, :].astype(np.float32)
+    arr[mist_y0:, :, :] = (band * (1.0 - mist_a[:, :, None]) + mist_col[None, None, :] * mist_a[:, :, None]).clip(0, 255).astype(np.uint8)
 
     if fx_mode == "rain_embers":
         rng = np.random.default_rng(1000 + fi)
@@ -457,13 +475,17 @@ def draw_overlay(img: Image.Image, sub: str, spk: str, ep_badge: str, accent_rgb
             )
             draw.text((sx, y_start - 60), spk.upper(), font=f_spk, fill=col)
 
-        # Dark frosted rounded subtitle pill (Kaliyuga 2099 signature)
-        pad_x = 46 if W == 1080 else 100
-        draw.rounded_rectangle(
-            [pad_x, y_start - 20, W - pad_x, y_start + total_h + 14],
-            radius=18,
-            fill=(8, 6, 14, 178),
-        )
+        # v28.0 CLEAN BOXLESS CINEMA SUBTITLES: soft feathered bottom scrim (artwork breathes unobstructed!)
+        scrim_top = max(0, y_start - 72)
+        scrim_bot = min(H - 44 if W == 1080 else H, y_start + total_h + 44)
+        scrim_steps = 12
+        step_h = max(1, (scrim_bot - scrim_top) // scrim_steps)
+        for si in range(scrim_steps):
+            frac = (si + 1) / float(scrim_steps)
+            a_s = int(145 * (frac ** 1.35))
+            sy0 = scrim_top + si * step_h
+            sy1 = scrim_bot if si == scrim_steps - 1 else sy0 + step_h
+            draw.rectangle([0, sy0, W, sy1], fill=(5, 6, 12, a_s))
 
         # Word-by-word golden-yellow power-word highlighting
         for i, line in enumerate(lines):
@@ -561,6 +583,22 @@ def build_soundtrack(act1_wav: str, act2_wav: str, bgm_mode: str, out_wav: str, 
     # Procedural Kaliyuga Slash + Impact Boom SFX synced to dramatic panel cuts!
     sfx = np.zeros(n_tot, dtype=np.float32)
 
+    def _add_riser(end_s: float, dur: float = 1.25, amp: float = 0.22):
+        """1.25s cinematic tension riser swelling right into twists & cliffhangers."""
+        s0 = max(0, int((end_s - dur) * sr))
+        s1 = min(n_tot, int(end_s * sr))
+        ln = s1 - s0
+        if ln <= 100:
+            return
+        tt = np.arange(ln, dtype=np.float32) / float(sr)
+        prog = tt / float(dur)
+        freq = 65.0 + 340.0 * (prog ** 2.2)
+        phase = 2.0 * np.pi * np.cumsum(freq) / float(sr)
+        nz = rng.standard_normal(ln).astype(np.float32)
+        nz_sm = np.convolve(nz, np.ones(12, dtype=np.float32) / 12.0, mode="same")
+        env = (prog ** 2.4) * np.minimum(1.0, (dur - tt) / 0.04)
+        sfx[s0:s1] += (0.55 * np.sin(phase) + 0.45 * nz_sm) * env * amp
+
     def _add_boom(s: float, dur=0.72, f_start=155.0, f_end=32.0, amp=0.38):
         i0 = max(0, int(s * sr))
         m = min(int(dur * sr), n_tot - i0)
@@ -612,6 +650,7 @@ def build_soundtrack(act1_wav: str, act2_wav: str, bgm_mode: str, out_wav: str, 
     env[int(pre_sil * sr):int((pre_sil + 0.28) * sr)] = 0.08
     env[int(twist_t * sr):] = 0.12
     bgm *= env
+    _add_riser(twist_t, dur=1.25, amp=0.22)
     if not _overlay_real_sfx(["assets/sfx/boom.wav", "resources/sfx/boom.wav"], twist_t, 0.56):
         _add_boom(twist_t, 2.2, 98.0, 30.0, 0.50)
 

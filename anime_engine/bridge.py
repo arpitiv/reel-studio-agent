@@ -163,7 +163,7 @@ def produce_anime_episode_for_brand(brand: dict, work_dir: Path, out_mp4: Path, 
         res_path, prov = generate_square_panel(
             prompt=_lock_panel_character_dna(panel, sb, cat_cfg["art_style"]),
             out_path=p_out,
-            seed=base_seed + (idx % 3),
+            seed=(int((sb.get("char_b") or {}).get("seed") or base_seed) if str(panel.get("focus_char") or "A").strip().upper() in ("B", str((sb.get("char_b") or {}).get("name", "")).upper()) else int((sb.get("char_a") or {}).get("seed") or base_seed)),
             accent_rgb=cat_cfg["accent_rgb"],
             return_provider=True,
         )
@@ -338,7 +338,7 @@ def rerender_specific_episode(season_id: str, ep_num: int, feedback: str = "") -
             res_path, prov = generate_square_panel(
                 prompt=_lock_panel_character_dna(panel, sb, cat_cfg["art_style"]),
                 out_path=p_out,
-                seed=base_seed + (idx % 3),
+                seed=(int((sb.get("char_b") or {}).get("seed") or base_seed) if str(panel.get("focus_char") or "A").strip().upper() in ("B", str((sb.get("char_b") or {}).get("name", "")).upper()) else int((sb.get("char_a") or {}).get("seed") or base_seed)),
                 accent_rgb=cat_cfg["accent_rgb"],
                 return_provider=True,
             )

@@ -1,4 +1,4 @@
-"""AIRA Studio OS v27.3 — Kaliyuga 3-Voice Cinema Engine (Zero Whisper, 100% Gender-Locked, Exact Timings)."""
+"""AIRA Studio OS v28.0 — Kaliyuga 3-Voice Cinema Engine (Zero Whisper, 100% Gender-Locked, Exact Timings)."""
 import os
 import re
 import json
@@ -230,6 +230,17 @@ def _trim_pcm16_silence(pcm_bytes: bytes, sr: int = 24000, thresh: float = 0.014
     return arr[s0:s1]
 
 
+def _humanize_caps_for_tts(text: str) -> str:
+    """Prevents Gemini TTS from spelling ALL-CAPS words like 'RIV' as 'R-I-V' while preserving normal speech."""
+    def _fix_word(m):
+        w = m.group(0)
+        # Keep genuine 2-letter acronyms only if in whitelist; convert everything else to Title/lower
+        if w in ("AI", "TV", "ID", "VIP", "DNA", "CEO"):
+            return w
+        return w.capitalize() if len(w) <= 5 else w.lower()
+    return re.sub(r"\b[A-Z]{2,}\b", _fix_word, text)
+
+
 def _synthesize_single_speaker_pcm(
     text_lines: list[str],
     speaker_name: str,
@@ -239,58 +250,76 @@ def _synthesize_single_speaker_pcm(
     key_offset: int = 0,
     is_narrator: bool = False,
 ) -> bytes | None:
-    """Synthesizes one speaker turn with bold, clear cinema delivery (ZERO whisper/ASMR, 0% voice-swap)."""
-    gender = "FEMALE" if is_female_voice(voice_name) else "MALE"
-    clean_script = "\n".join(re.sub(r"\*{1,2}", "", ln).strip() for ln in text_lines if ln.strip())
-    if not clean_script:
+    """
+    v28.0 ZERO-LEAK CINEMA TTS:
+    - Never embeds long English instructions inside contents[] (which caused Gemini TTS to read prompts aloud!).
+    - Sends clean, Title-cased dialogue text only (with concise style via short prefix or raw text retry).
+    - Enforces a Duration-Bloat Sanity Guard: if audio exceeds expected spoken length, retries with raw text ONLY.
+    """
+    raw_clean = "\n".join(re.sub(r"\*{1,2}", "", ln).strip() for ln in text_lines if ln.strip())
+    if not raw_clean:
         return None
-    if is_narrator:
-        role_dir = (
-            "Perform this Hindi-English (Hinglish) anime trailer narration as a DEEP, COMMANDING, CONFIDENT CINEMA NARRATOR "
-            "(blockbuster movie trailer / Kaliyuga epic narrator style). "
-            "Use a clear, resonant, full chest voice with crisp Hindi pronunciation and thrilling momentum. "
-            "STRICTLY NO whispering, NO breathy ASMR, NO sighs, NO spooky murmurs. "
-            "Speak ONLY the exact lines cleanly without reading any labels:\n\n"
-        )
-    else:
-        role_dir = (
-            f"Perform these Hindi-English (Hinglish) anime dub dialogue lines as {speaker_name} ({gender} voice) "
-            "in a BOLD, CLEAR, FULL STUDIO DUB VOICE (like a theatrical Hindi anime dub). "
-            "High emotional clarity, strong vocal projection, crisp natural Hindi pronunciation. "
-            "STRICTLY NO whispering, NO breathy ASMR, NO heavy breathing gasps, NO robotic monotone. "
-            "Speak ONLY the exact dialogue lines cleanly without reading any labels:\n\n"
-        )
-    payload = {
-        "contents": [{"parts": [{"text": role_dir + clean_script}]}],
-        "generationConfig": {
-            "responseModalities": ["AUDIO"],
-            "speechConfig": {
-                "voiceConfig": {
-                    "prebuiltVoiceConfig": {"voiceName": voice_name}
-                }
+    spoken_text = _humanize_caps_for_tts(raw_clean)
+    word_count = max(1, len(spoken_text.split()))
+    # Normal Hinglish speech is ~2.3-3.2 words/sec; cap generous upper bound so prompt-leaks are instantly caught
+    max_ok_bytes = int(max(9.0, word_count * 0.78 + 2.8) * 24000 * 2)
+
+    # Try 1: Short style instruction in systemInstruction + PURE dialogue in contents
+    # Try 2 (if bloated or rejected): PURE raw dialogue text ONLY, zero instruction!
+    style_hint = (
+        "Deep commanding Hindi-English cinema trailer narrator. Clear, bold, zero whispering."
+        if is_narrator
+        else f"Bold clear theatrical Hindi-English anime dub voice for {speaker_name}. Zero whispering."
+    )
+    attempts = [
+        {
+            "systemInstruction": {"parts": [{"text": style_hint}]},
+            "contents": [{"parts": [{"text": spoken_text}]}],
+            "generationConfig": {
+                "responseModalities": ["AUDIO"],
+                "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice_name}}},
             },
         },
-    }
+        {
+            "contents": [{"parts": [{"text": spoken_text}]}],
+            "generationConfig": {
+                "responseModalities": ["AUDIO"],
+                "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice_name}}},
+            },
+        },
+    ]
+
     n_keys = len(keys)
-    for model in tts_models:
-        for step in range(n_keys):
-            key = keys[(key_offset + step) % n_keys]
-            url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={key}"
-            try:
-                r = requests.post(url, json=payload, timeout=75)
-                if r.status_code == 200:
-                    parts = r.json()["candidates"][0]["content"]["parts"]
-                    for part in parts:
-                        b64 = (part.get("inlineData") or {}).get("data")
-                        if b64:
-                            return base64.b64decode(b64)
-                elif r.status_code in (400, 404):
-                    break
-                elif r.status_code == 429:
-                    time.sleep(0.4)
-            except Exception as e:
-                print(f"[Voice/Turn] err ({model}): {e}")
-    return None
+    best_pcm = None
+    for payload_idx, payload in enumerate(attempts):
+        for model in tts_models:
+            for step in range(n_keys):
+                key = keys[(key_offset + step) % n_keys]
+                url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={key}"
+                try:
+                    r = requests.post(url, json=payload, timeout=75)
+                    if r.status_code == 200:
+                        parts = r.json()["candidates"][0]["content"]["parts"]
+                        for part in parts:
+                            b64 = (part.get("inlineData") or {}).get("data")
+                            if b64:
+                                pcm = base64.b64decode(b64)
+                                if len(pcm) <= max_ok_bytes:
+                                    return pcm
+                                print(f"[Voice v28.0] Duration guard triggered ({len(pcm)//48000:.1f}s for {word_count} words) — retrying raw text!")
+                                best_pcm = pcm
+                                break
+                        if best_pcm and payload_idx == 0:
+                            break
+                    elif r.status_code in (400, 404):
+                        break
+                    elif r.status_code == 429:
+                        time.sleep(0.4)
+                except Exception as e:
+                    print(f"[Voice/Turn] err ({model}): {e}")
+            if best_pcm and payload_idx == 0:
+                break
+    return best_pcm
 
 
 def _try_gemini_two_speaker_tts(
