@@ -1,5 +1,5 @@
 {
-  "last_check": "2026-12-28T04:30:31.161825+00:00",
+  "last_check": "2026-12-28T09:46:06.861467+00:00",
   "overall_status": "HEALTHY",
   "auto_retried_date": "2026-12-27",
   "crawl_attempts_today": {},
@@ -9,7 +9,7 @@
     "brand_1_suspense": {
       "status": "HEALTHY",
       "succeeded_today_ist": true,
-      "last_run_hours_ago": 5.7,
+      "last_run_hours_ago": 10.9,
       "last_title": "Waqt Badalte Hi Apne Badalte Hain",
       "recovery_mode": false,
       "publish_errors": []
@@ -20,15 +20,15 @@
     "brand_3_thriller": {
       "status": "HEALTHY",
       "succeeded_today_ist": true,
-      "last_run_hours_ago": 3.8,
-      "last_title": "Memory Enforcer's Dark Secret Exposed! #Shorts",
+      "last_run_hours_ago": 2.0,
+      "last_title": "FAILED_RUN",
       "recovery_mode": false,
       "publish_errors": []
     },
     "brand_4_paisa": {
       "status": "HEALTHY",
       "succeeded_today_ist": true,
-      "last_run_hours_ago": 2.3,
+      "last_run_hours_ago": 7.6,
       "last_title": "Kairo vs Raven: Mocking Drill Shocks Academy #Shorts",
       "recovery_mode": false,
       "publish_errors": []
@@ -36,15 +36,15 @@
     "brand_5_cinedecode": {
       "status": "HEALTHY",
       "succeeded_today_ist": true,
-      "last_run_hours_ago": 1.9,
-      "last_title": "When Mind Hack Turns Deadly! #Shorts",
+      "last_run_hours_ago": 1.0,
+      "last_title": "Sniper Laser on Forehead! Silent Chess Heirs Ep 3 #Shorts",
       "recovery_mode": false,
       "publish_errors": []
     },
     "brand_6_world_en": {
       "status": "HEALTHY",
       "succeeded_today_ist": true,
-      "last_run_hours_ago": 1.6,
+      "last_run_hours_ago": 6.9,
       "last_title": "Why Telling Goals Fails",
       "recovery_mode": false,
       "publish_errors": []
