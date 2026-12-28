@@ -57,9 +57,9 @@ _CF_DEPRECATED_MODELS: set[str] = set()
 
 
 MANGA_2D_LOCK = (
-    "Flat 2D Japanese anime & Korean manhwa webtoon keyframe, bold black ink outlines, crisp hard-edge cel-shading, "
-    "Solo Leveling and Jujutsu Kaisen 2D animation art style, dramatic rim lighting, consistent character face hair and outfit, "
-    "STRICTLY NO 3D render, NO CGI, NO semi-realistic airbrush painting, NO smooth 3D skin, NO photorealism, NO text, NO speech bubbles, NO watermarks. "
+    "Flat 2D Japanese anime & Korean manhwa webtoon action keyframe, bold black ink outlines, crisp hard-edge cel-shading, "
+    "Solo Leveling and Jujutsu Kaisen dark atmospheric animation style, dramatic neon/moonlit rim lighting, rich dark cinematic background environment, "
+    "STRICTLY NO plain white background, NO blank studio headshot, NO 3D render, NO CGI, NO semi-realistic airbrush portrait, NO smooth 3D skin, NO photorealism, NO text, NO speech bubbles, NO watermarks. "
 )
 NEGATIVE_2D_MANGA = (
     "3d render, cgi, blender, unreal engine, photorealistic, realistic, semi-realistic painting, "
@@ -208,7 +208,7 @@ def _try_pollinations_flux(prompt: str, seed: int, model: str = "flux") -> bytes
                 time.sleep(1.2)
                 return r.content
             print(f"[Art/Poll/{model}] try {attempt+1} HTTP {r.status_code} len={len(r.content)}")
-            if r.status_code in (429, 500, 502, 503, 504):
+            if r.status_code in (402, 429, 500, 502, 503, 504):
                 time.sleep(3.0 + attempt * 3.5)
             else:
                 break
@@ -260,7 +260,6 @@ def generate_square_panel(prompt: str, out_path: str, seed: int = 424242, accent
             ("hf_flux", lambda s, p=cur_prompt: _try_hf_flux(p, s)),
             ("cf_sdxl_lt", lambda s, p=cur_prompt: _try_cloudflare_flux(p, s, steps=4, model_path="@cf/bytedance/stable-diffusion-xl-lightning")),
             ("pollinations_flux", lambda s, p=cur_prompt: _try_pollinations_flux(p, s, model="flux")),
-            ("pollinations_turbo", lambda s, p=cur_prompt: _try_pollinations_flux(p, s + 31, model="turbo")),
         ]
         for pname, fn in providers:
             raw = fn(cur_seed)

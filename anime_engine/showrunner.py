@@ -768,7 +768,7 @@ IMPORTANT (10/10 CINEMA + 90% COLD-VIEWER MAGNET RULES):
             "Rewrite these Hinglish anime dialogue lines so EVERY SINGLE LINE sounds 100% natural, razor-sharp, "
             "grammatically perfect spoken Hindi-English (Roman script, ZERO Devanagari, ZERO ** markdown stars). "
             "STRICT RULES: (1) Preserve NARRATOR, char_a, and char_b speaker names and keep ALL 12-14 lines (NEVER shorten the episode below 12 lines!). "
-            "(2) Fix ALL awkward English-Hindi hybrids AND ALL spelling typos (e.g. GUAUSE->GAUGE, CONTROLL->CONTROL, KHILAFWARZI->KHILAFWAZI). Zero misspelled English or Hinglish words! "
+            "(2) Fix ALL awkward English-Hindi hybrids AND ALL spelling typos (e.g. GUAUSE->GAUGE, RISSK->RISK, CONTROLL->CONTROL, KHILAFWARZI->KHILAFWAZI). Zero misspelled English or Hinglish words! "
             "(3) Keep clear, concrete storytelling so a new viewer understands WHO, WHERE, and WHAT is happening — no vague cryptic gibberish. "
             "(4) Strictly match Hindi verb gender to each character's gender (NARRATOR uses neutral/masculine epic narrator tone). "
             "(5) 10-16 words per line so the episode runs a full 48-55 seconds. CAPITALIZE 1-2 dramatic words per line (plain CAPS, no asterisks). "

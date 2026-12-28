@@ -564,7 +564,7 @@ def build_soundtrack(act1_wav: str, act2_wav: str, bgm_mode: str, out_wav: str, 
     bgm_map = {
         "action_drone": ["assets/bgm/bgm_brand_3_thriller.mp3", "resources/bgm/bgm_tech_drive.mp3", "assets/bgm/bgm_brand_1_suspense.mp3"],
         "regression_brass": ["assets/bgm/bgm_brand_3_thriller.mp3", "resources/bgm/bgm_finance_tension.mp3", "assets/bgm/bgm_brand_1_suspense.mp3"],
-        "thriller_tick": ["assets/bgm/bgm_brand_1_suspense.mp3", "resources/bgm/bgm_suspense.mp3", "assets/bgm/bgm_brand_3_thriller.mp3"],
+        "thriller_tick": ["assets/bgm/bgm_brand_3_thriller.mp3", "resources/bgm/bgm_suspense.mp3", "assets/bgm/bgm_brand_1_suspense.mp3"],
         "romance_action": ["assets/bgm/bgm_brand_5_cinedecode.mp3", "assets/bgm/bgm_brand_1_suspense.mp3", "resources/bgm/bgm_suspense.mp3"],
         "piano_romance": ["resources/bgm/bgm_campus_lofi.mp3", "assets/bgm/bgm_brand_5_cinedecode.mp3"],
     }
@@ -874,6 +874,11 @@ def render_episode_dual(storyboard: dict, panel_paths: dict, act1_wav: str, act2
             c["fx"] = "multipanel"
         if c.get("trans") in ("impact", "sakuga") and c.get("mode") in ("zoom_in", "pan_lr", "pan_rl"):
             c["mode"] = "crash_zoom"
+        # v28.3 ZERO CONSECUTIVE SAME-PANEL GUARD (never freeze on 1 panel for 11 seconds!)
+        if idx_c > 0 and len(imgs) > 1 and c.get("panel") == cuts[idx_c - 1].get("panel"):
+            all_keys = list(imgs.keys())
+            cur_i = all_keys.index(c["panel"]) if c["panel"] in all_keys else 0
+            c["panel"] = all_keys[(cur_i + 1) % len(all_keys)]
 
     for is_16x9, out_mp4 in [(False, out_9x16), (True, out_16x9)]:
         W, H = (1920, 1080) if is_16x9 else (1080, 1920)
@@ -1003,6 +1008,6 @@ def render_episode_dual(storyboard: dict, panel_paths: dict, act1_wav: str, act2
         ret = proc.wait()
         if ret != 0:
             raise RuntimeError(f"FFmpeg encode failed ({ret}) for {out_mp4}")
-        print(f"[Compositor v28.1 Cinema God-Mode] Rendered {'16:9' if is_16x9 else '9:16'} -> {out_mp4}")
+        print(f"[Compositor v28.3 Final Lock] Rendered {'16:9' if is_16x9 else '9:16'} -> {out_mp4}")
 
     return round(twist_t, 2), round(total_dur, 2)

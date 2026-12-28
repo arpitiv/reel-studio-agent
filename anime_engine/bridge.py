@@ -30,20 +30,20 @@ def _lock_panel_character_dna(panel: dict, sb: dict, art_style: str) -> str:
     name_a = str(ca.get("name") or "Hero").strip()
     name_b = str(cb.get("name") or "Rival").strip()
 
-    # v28.1 3-ANCHOR FRONT-LOADED IDENTITY LOCK (always places hair/eyes/outfit at token 0 so FLUX never drifts!)
-    prefix_parts = []
+    # v28.3 CINEMATIC ACTION + 3-ANCHOR IDENTITY LOCK (rich dark scene FIRST + locked character DNA so zero blank white portraits!)
+    dna_parts = []
     if focus in ("A", name_a.upper()) and dna_a:
-        prefix_parts.append(f"SINGLE CONSISTENT ANIME CHARACTER ({name_a}): {dna_a}. Keep EXACT same hair color, eye color, face, and signature coat.")
+        dna_parts.append(f"CHARACTER ({name_a}): {dna_a} (exact same hair, eyes, coat)")
     elif focus in ("B", name_b.upper()) and dna_b:
-        prefix_parts.append(f"SINGLE CONSISTENT ANIME CHARACTER ({name_b}): {dna_b}. Keep EXACT same hair color, eye color, face, and signature coat.")
+        dna_parts.append(f"CHARACTER ({name_b}): {dna_b} (exact same hair, eyes, coat)")
     elif focus == "BOTH":
         if dna_a:
-            prefix_parts.append(f"CHARACTER 1 ({name_a}): {dna_a}.")
+            dna_parts.append(f"CHAR 1 ({name_a}): {dna_a}")
         if dna_b:
-            prefix_parts.append(f"CHARACTER 2 ({name_b}): {dna_b}.")
-    if prefix_parts:
-        return " ".join(prefix_parts) + " SCENE ACTION: " + raw
-    return raw
+            dna_parts.append(f"CHAR 2 ({name_b}): {dna_b}")
+    if dna_parts:
+        return f"DARK CINEMATIC 2D ANIME ACTION SCENE (deep moody shadows, NO plain white background): {raw} | LOCKED IDENTITY: " + "; ".join(dna_parts)
+    return f"DARK CINEMATIC 2D ANIME ACTION SCENE (deep moody shadows, NO plain white background): {raw}"
 
 def _load_json(path: Path, default):
     if path.exists():
