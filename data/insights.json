@@ -1,28 +1,28 @@
 {
-  "last_daily_pulse": "2026-12-27T21:19:20.832752+00:00",
+  "last_daily_pulse": "2026-12-28T21:26:17.322385+00:00",
   "last_weekly_analysis": "2026-12-27T05:15:39.570866+00:00",
   "trending_seeds": [
     {
       "source": "GoogleNews-IN",
-      "title": "Why Sheikh Hasina wants to return to Bangladesh despite a death sentence - Al Jazeera"
+      "title": "U.S. strikes Cuba LIVE updates: Trump warns Cuba of ‘crippling, devastating’ attack if it retaliates - The Hindu"
     },
     {
       "source": "GoogleNews-IN",
-      "title": "Lok Sabha to take up tribal rights debate on December 28; BJP issues three-line whip - The Hindu"
+      "title": "Sheikh ⁠Hasina arrives at India border as ousted ex-PM vows to return to Bangladesh - The Guardian"
     },
     {
       "source": "GoogleNews-IN",
-      "title": "Indian farmers, artisans to gain wider access to global markets through recent trade pacts: PM on Mann Ki Baat - News On AIR"
+      "title": "Extreme snowfall kills at least nine in Kashmir region - The Guardian"
     },
     {
       "source": "GoogleNews-IN",
-      "title": "Attacks, Arson, Blockades: Violence In Bangladesh Ahead Of Sheikh Hasina's Homecoming - NDTV"
+      "title": "500 GB of child abuse material: US couple’s second cache uncovered - The Indian Express"
     }
   ],
   "brand_insights": {
     "brand_1_suspense": {
       "recovery_mode": false,
-      "reels_count": 21,
+      "reels_count": 22,
       "total_views": 0,
       "ig_views": 0,
       "fb_views": 0,
@@ -59,7 +59,7 @@
     },
     "brand_2_whatif": {
       "recovery_mode": false,
-      "reels_count": 19,
+      "reels_count": 20,
       "total_views": 0,
       "ig_views": 0,
       "fb_views": 0,
@@ -94,7 +94,7 @@
     },
     "brand_3_thriller": {
       "recovery_mode": false,
-      "reels_count": 15,
+      "reels_count": 16,
       "total_views": 0,
       "ig_views": 0,
       "fb_views": 0,
@@ -131,7 +131,7 @@
     },
     "brand_4_paisa": {
       "recovery_mode": false,
-      "reels_count": 16,
+      "reels_count": 17,
       "total_views": 0,
       "ig_views": 0,
       "fb_views": 0,
@@ -168,7 +168,7 @@
     },
     "brand_5_cinedecode": {
       "recovery_mode": false,
-      "reels_count": 14,
+      "reels_count": 16,
       "total_views": 0,
       "ig_views": 0,
       "fb_views": 0,
@@ -205,7 +205,7 @@
     },
     "brand_6_world_en": {
       "recovery_mode": false,
-      "reels_count": 15,
+      "reels_count": 16,
       "total_views": 0,
       "ig_views": 0,
       "fb_views": 0,
@@ -242,7 +242,7 @@
     }
   },
   "network_summary": {
-    "total_reels_rendered": 100,
+    "total_reels_rendered": 107,
     "total_views": 0,
     "total_likes": 0,
     "total_comments": 0,
