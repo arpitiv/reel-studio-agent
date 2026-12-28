@@ -1,0 +1,364 @@
+{
+  "ep": 2,
+  "episode_title": "The Mocking Drill",
+  "youtube_title": "Kairo vs Raven: Mocking Drill Shocks Academy #Shorts",
+  "caption_hashtags": "Kairo's trial turns deadly!|Nyra watches from shadows|#AnimeDub #Hinglish #Manga #Action #EpicFight #AkashAcademy #ZeroSumDebt #Shorts",
+  "comment_cta": "Kya Kairo ka secret power usko bacha payega?",
+  "closing_line": "Raven pulls a blood‑stained key from his coat and whispers, \"This opens more than doors, kid.\"",
+  "act1_dialogue": [
+    {
+      "speaker": "NARRATOR",
+      "line": "Akash Academy, where every cadet's heartbeat counts, and a single missed pulse means death."
+    },
+    {
+      "speaker": "NARRATOR",
+      "line": "Senior Cadet Raven ignites arena lights, forcing Kairo’s Echo Crystal to flare dangerously."
+    },
+    {
+      "speaker": "KAIRO",
+      "line": "Mujhe is drill se survive karna hai, warna timer mera sirf saathi banega."
+    },
+    {
+      "speaker": "NYRA",
+      "line": "Kairo, tumhara sigil sab dekh raha hai; ab tumhara waqt sirf mockery hai."
+    },
+    {
+      "speaker": "KAIRO",
+      "line": "Main is mockery ko tod ke, apni dhun mein aage badhunga."
+    },
+    {
+      "speaker": "NARRATOR",
+      "line": "Kairo ka Null Edge vibra karta, Echo Crystal ki roshni usse supercharge karti."
+    }
+  ],
+  "act2_dialogue": [
+    {
+      "speaker": "NYRA",
+      "line": "Tumhara crystal sirf power nahi, yeh mere brother ki maut ka saboot hai!"
+    },
+    {
+      "speaker": "KAIRO",
+      "line": "Tabhi meri scar se aati hui energy, crystal ko time loop mein band karti."
+    },
+    {
+      "speaker": "NARRATOR",
+      "line": "Kairo ki frequency blast, Raven ke belt se ledger page ko hawa mein uda deti."
+    },
+    {
+      "speaker": "KAIRO",
+      "line": "Ab tumhara key sirf dhokha hi dega, main usse tod dunga!"
+    },
+    {
+      "speaker": "NYRA",
+      "line": "Key ke andar chhupa hai, ek aur टाइमलाइन जो tumhe khatam karegi!"
+    },
+    {
+      "speaker": "NARRATOR",
+      "line": "Aur jab Nyra uss टाइमलाइन को खोलti, Kairo ki dhadkanें तेज़ हो जातीं."
+    }
+  ],
+  "panels": [
+    {
+      "id": "p1",
+      "shot_type": "wide_action",
+      "focus_char": "A",
+      "prompt": "Akash Academy training hall, molten gold and midnight indigo lighting, fractured golden hourglass motifs, ink‑lined flat cel‑shaded style, centered composition, KAIRO entering, shaved head with silver streak, ice‑blue eyes, scar across left eyebrow, black tactical coat with crimson piping, twin‑blade staff Null Edge humming violet, crowd of cadets, no text, no watermark",
+      "angle": "low_angle_looming",
+      "mood": "danger"
+    },
+    {
+      "id": "p2",
+      "shot_type": "close_up",
+      "focus_char": "A",
+      "prompt": "Senior Cadet Raven smirking, holding half‑torn ledger page, crimson piping coat, arena lights blazing, ink‑lined style, centered, no text",
+      "angle": "dutch_tilt",
+      "mood": "mind_game"
+    },
+    {
+      "id": "p3",
+      "shot_type": "eye_closeup",
+      "focus_char": "A",
+      "prompt": "KAIRO's ice‑blue eyes, scar glinting, Echo Crystal crackling violet, ink‑lined chiaroscuro, centered",
+      "angle": "ecu_eyes",
+      "mood": "danger"
+    },
+    {
+      "id": "p4",
+      "shot_type": "wide_action",
+      "focus_char": "B",
+      "prompt": "NYRA on balcony, midnight black ponytail with neon teal streak, amber glowing eyes, silver hoop earring, crimson combat dress, gauntlet gun Pulse Fang ready, molten gold lighting, ink‑lined style, centered",
+      "angle": "high_angle_overhead",
+      "mood": "rage"
+    },
+    {
+      "id": "p5",
+      "shot_type": "macro_insert",
+      "focus_char": "BOTH",
+      "prompt": "Blood‑stained key glinting in Raven's hand, crimson accents, fractured hourglass motif background, ink‑lined flat style",
+      "angle": "side_profile",
+      "mood": "danger"
+    },
+    {
+      "id": "p6",
+      "shot_type": "close_up",
+      "focus_char": "A",
+      "prompt": "Null Edge twin‑blade staff humming, violet light pulsing, KAIRO's hand gripping, ink‑lined chiaroscuro",
+      "angle": "close_up",
+      "mood": "flashback"
+    },
+    {
+      "id": "p7",
+      "shot_type": "dynamic_zoom",
+      "focus_char": "B",
+      "prompt": "NYRA leaping down, Pulse Fang gauntlet firing concussive sound wave, neon teal streaks, ink‑lined action",
+      "angle": "ots_tension",
+      "mood": "rage"
+    },
+    {
+      "id": "p8",
+      "shot_type": "multipanel",
+      "focus_char": "BOTH",
+      "prompt": "Clash of Null Edge blade and sound wave, sparks, golden hourglass shards, ink‑lined style",
+      "angle": "wide_silhouette",
+      "mood": "danger"
+    },
+    {
+      "id": "p9",
+      "shot_type": "emotional",
+      "focus_char": "BOTH",
+      "prompt": "Echo Crystal supercharging, golden light fracturing hourglass motif, KAIRO and NYRA silhouettes, ink‑lined",
+      "angle": "bird_view",
+      "mood": "emotional"
+    },
+    {
+      "id": "p10",
+      "shot_type": "macro_insert",
+      "focus_char": "A",
+      "prompt": "Ledger page fluttering, red ink ten‑year timestamp visible, ink‑lined detail",
+      "angle": "tilt_shift",
+      "mood": "mind_game"
+    },
+    {
+      "id": "p11",
+      "shot_type": "close_up",
+      "focus_char": "A",
+      "prompt": "KAIRO's scar emitting blue energy, aura surrounding Null Edge, ink‑lined",
+      "angle": "reverse_angle",
+      "mood": "flashback"
+    },
+    {
+      "id": "p12",
+      "shot_type": "close_up",
+      "focus_char": "B",
+      "prompt": "NYRA's gauntlet gun glowing, blood‑stained key in other hand, neon teal eyes, ink‑lined",
+      "angle": "over_the_shoulder",
+      "mood": "danger"
+    },
+    {
+      "id": "p13",
+      "shot_type": "impact",
+      "focus_char": "BOTH",
+      "prompt": "Explosion of light as KAIRO's blade slices the key, golden shards, ink‑lined",
+      "angle": "dynamic_zoom",
+      "mood": "rage"
+    },
+    {
+      "id": "p14",
+      "shot_type": "wide_action",
+      "focus_char": "B",
+      "prompt": "NYRA's amber eyes glowing teal, holographic timeline appearing behind her, molten gold backdrop, ink‑lined",
+      "angle": "low_angle_looming",
+      "mood": "danger"
+    },
+    {
+      "id": "p15",
+      "shot_type": "close_up",
+      "focus_char": "B",
+      "prompt": "Nyra holding the glowing timeline, hand trembling, ink‑lined chiaroscuro",
+      "angle": "dutch_tilt",
+      "mood": "mind_game"
+    },
+    {
+      "id": "p16",
+      "shot_type": "sakura",
+      "focus_char": "A",
+      "prompt": "Kairo's heartbeat visualized as rapid neon pulses, timeline expanding, ink‑lined style",
+      "angle": "high_angle_overhead",
+      "mood": "danger"
+    }
+  ],
+  "cuts": [
+    {
+      "panel": "p1",
+      "mode": "zoom_in",
+      "fx": "normal",
+      "trans": "cut",
+      "sfx_word": "",
+      "speaker": "NARRATOR",
+      "subtitle": "Akash Academy, deadly pulse rule!"
+    },
+    {
+      "panel": "p2",
+      "mode": "zoom_out",
+      "fx": "normal",
+      "trans": "cut",
+      "sfx_word": "",
+      "speaker": "NARRATOR",
+      "subtitle": "Raven lights arena!"
+    },
+    {
+      "panel": "p3",
+      "mode": "crash_zoom",
+      "fx": "shake",
+      "trans": "impact",
+      "sfx_word": "CRACK!",
+      "speaker": "KAIRO",
+      "subtitle": "Mujhe survive karna hai!"
+    },
+    {
+      "panel": "p4",
+      "mode": "pan_lr",
+      "fx": "normal",
+      "trans": "slash",
+      "sfx_word": "",
+      "speaker": "NYRA",
+      "subtitle": "Tumhara sigil sab dekh raha!"
+    },
+    {
+      "panel": "p5",
+      "mode": "pan_rl",
+      "fx": "normal",
+      "trans": "cut",
+      "sfx_word": "",
+      "speaker": "KAIRO",
+      "subtitle": "Main tod ke aage badhunga!"
+    },
+    {
+      "panel": "p6",
+      "mode": "zoom_in",
+      "fx": "normal",
+      "trans": "whip",
+      "sfx_word": "",
+      "speaker": "NARRATOR",
+      "subtitle": "Null Edge vibra karta!"
+    },
+    {
+      "panel": "p7",
+      "mode": "crash_zoom",
+      "fx": "shake",
+      "trans": "impact",
+      "sfx_word": "BOOM!",
+      "speaker": "KAIRO",
+      "subtitle": "Ab tumhari dhakka reverse!"
+    },
+    {
+      "panel": "p8",
+      "mode": "zoom_out",
+      "fx": "normal",
+      "trans": "slash",
+      "sfx_word": "SLASH!",
+      "speaker": "NYRA",
+      "subtitle": "Pulse Fang se aag!"
+    },
+    {
+      "panel": "p9",
+      "mode": "zoom_in",
+      "fx": "normal",
+      "trans": "impact",
+      "sfx_word": "BOOM!",
+      "speaker": "KAIRO",
+      "subtitle": "Meri roshni blind karegi!"
+    },
+    {
+      "panel": "p10",
+      "mode": "pan_lr",
+      "fx": "normal",
+      "trans": "cut",
+      "sfx_word": "",
+      "speaker": "NARRATOR",
+      "subtitle": "Par Kairo ko nahi pata..."
+    },
+    {
+      "panel": "p11",
+      "mode": "zoom_out",
+      "fx": "normal",
+      "trans": "cut",
+      "sfx_word": "",
+      "speaker": "NYRA",
+      "subtitle": "Crystal meri brother ki maut!"
+    },
+    {
+      "panel": "p12",
+      "mode": "crash_zoom",
+      "fx": "shake",
+      "trans": "impact",
+      "sfx_word": "CRACK!",
+      "speaker": "KAIRO",
+      "subtitle": "Scar ki energy loop band!"
+    },
+    {
+      "panel": "p13",
+      "mode": "pan_rl",
+      "fx": "normal",
+      "trans": "whip",
+      "sfx_word": "",
+      "speaker": "NARRATOR",
+      "subtitle": "Ledger page hawa mein!"
+    },
+    {
+      "panel": "p14",
+      "mode": "zoom_in",
+      "fx": "normal",
+      "trans": "impact",
+      "sfx_word": "SLASH!",
+      "speaker": "KAIRO",
+      "subtitle": "Key tod dunga!"
+    },
+    {
+      "panel": "p15",
+      "mode": "zoom_out",
+      "fx": "normal",
+      "trans": "cut",
+      "sfx_word": "",
+      "speaker": "NYRA",
+      "subtitle": "Timeline tumhe khatam!"
+    },
+    {
+      "panel": "p16",
+      "mode": "crash_zoom",
+      "fx": "twist_shock",
+      "trans": "sakuga",
+      "sfx_word": "BOOM!",
+      "speaker": "NARRATOR",
+      "subtitle": "Timeline khulti!"
+    }
+  ],
+  "critic_score": 7.5,
+  "critic_rewrites": 1,
+  "season_id": "brand_4_paisa_s1_20261227_0131",
+  "season_title": "THE ZERO-SUM DEBT",
+  "category": "revenge_regression",
+  "char_a": {
+    "slot": "A",
+    "name": "KAIRO",
+    "role": "Protagonist",
+    "gender": "male",
+    "visual_dna": "Age 27; shaved head with a single long silver streak on the right side; ice‑blue eyes; thin vertical scar across left eyebrow; black tactical coat with crimson piping, fitted dark trousers, combat boots; carries a twin‑blade staff named \"Null Edge\" that hums with faint violet light",
+    "speech_style": "Cold clipped sentences mixed with dry sarcasm, occasional Hinglish interjections like \"Abey, samajh nahi aata?\"",
+    "fatal_flaw": "Obsessive need to control every outcome, leading him to micromanage allies and ignore his own limits",
+    "secret_motive": "He secretly seeks to free his younger sister, who was also bound to the Debt‑Thread and hidden deep within the Academy’s forbidden archives",
+    "seed": 177848
+  },
+  "char_b": {
+    "slot": "B",
+    "name": "NYRA",
+    "role": "Deuteragonist / Rival / Love Interest",
+    "gender": "female",
+    "visual_dna": "Age 25; waist‑length midnight black hair styled in a high ponytail with neon teal streaks; amber eyes with a faint glow; a silver hoop earring on the right ear and a tattoo of a broken chain on her left forearm; crimson combat dress with black leather accents, thigh‑high boots; wields a compact gauntlet gun called \"Pulse Fang\" that fires concussive sound waves",
+    "speech_style": "Sharp, rapid Hinglish with witty retorts, often saying \"Kya baat hai, boss!\" before delivering a jab",
+    "fatal_flaw": "She trusts her own intuition over hard data, causing reckless gambles",
+    "secret_motive": "She is the hidden heir of the Academy’s founder and aims to resurrect the original debt‑ledger to rewrite history, unaware that doing so would erase KAIRO’s sister’s existence",
+    "seed": 934687
+  },
+  "created_at": "2026-12-28T01:45:03.097292+00:00"
+}
