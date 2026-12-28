@@ -658,7 +658,7 @@ def write_episode_storyboard(season_id: str, ep_num: int, data_dir: str) -> dict
         "Beat 5 (40-48s, CHAR B + CHAR A): Explosive climax clash; "
         "Beat 6 (48-55s, NARRATOR): Jaw-dropping cliffhanger hook ('Par [Hero] ko nahi pata tha...'). "
         "STRICT LANGUAGE RULE: Natural everyday spoken Hindi-English (Roman script, ZERO Devanagari, ZERO ** asterisks). "
-        "NEVER write cryptic meaningless quotes without story context. Every line must advance the concrete plot! "
+        "KISHOTENKETSU + SHOW-DONT-TELL LOCK (v28.1): Beat 1 (0-3s) MUST show a CONCRETE physical danger/action (who, what object/weapon/rule, what happens if they fail) — STRICTLY BAN vague abstract edgelord poetry without plot context! Every line must advance the concrete story, and use (V.O.) ONLY for razor-sharp inner thoughts. "
         "For visual cuts: mode in [zoom_in, zoom_out, crash_zoom, pan_lr, pan_rl], fx in [normal, shake, chroma, twist_shock, multipanel, split], "
         "trans in [cut, slash, impact, whip, sakuga], and sfx_word (BOOM!, SLASH!, CRACK!) ONLY on actual action/impact cuts. "
         "Every single panel prompt MUST copy the character's frozen visual_dna verbatim so face, hair color, eye color, scar, and coat NEVER change! "

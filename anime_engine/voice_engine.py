@@ -238,7 +238,28 @@ def _humanize_caps_for_tts(text: str) -> str:
         if w in ("AI", "TV", "ID", "VIP", "DNA", "CEO"):
             return w
         return w.capitalize() if len(w) <= 5 else w.lower()
+    text = re.sub(r"\((?:V\.O\.|O\.S\.|VO|OS|thought|whisper|shout)\)", "", text, flags=re.I)
+    text = re.sub(r"\s{2,}", " ", text).strip()
     return re.sub(r"\b[A-Z]{2,}\b", _fix_word, text)
+
+
+def _apply_inner_monologue_reverb(arr: np.ndarray, sr: int = 24000, wet: float = 0.24) -> np.ndarray:
+    """v28.1 Cinema God-Mode: Spacious dark-hall reverb for NARRATOR / (V.O.) inner monologue turns."""
+    if arr is None or len(arr) < int(0.12 * sr):
+        return arr
+    x = arr.astype(np.float32)
+    out = x.copy()
+    # 4 prime-spaced early/mid cinema reflections (38ms, 71ms, 113ms, 167ms)
+    for delay_ms, gain in ((38, 0.28), (71, 0.20), (113, 0.14), (167, 0.08)):
+        d = int(sr * delay_ms / 1000.0)
+        if 0 < d < len(x):
+            out[d:] += x[:-d] * (gain * wet * 2.2)
+    # Subtle soft-knee normalization so volume stays identical to dry dialogue
+    peak = float(np.max(np.abs(out)) + 1e-6)
+    orig_peak = float(np.max(np.abs(x)) + 1e-6)
+    if peak > orig_peak * 1.05:
+        out = out * (orig_peak / peak)
+    return np.clip(out, -0.96, 0.96).astype(np.float32)
 
 
 def _synthesize_single_speaker_pcm(
@@ -394,6 +415,10 @@ def _try_gemini_two_speaker_tts(
         rms = float(np.sqrt(np.mean(arr ** 2) + 1e-10))
         if rms > 1e-4:
             arr = np.clip(arr * (0.20 / rms), -0.95, 0.95)
+        # v28.1 Cinema Inner-Monologue Reverb for NARRATOR / (V.O.) lines (character dialogue stays razor-dry)
+        _has_vo = any(tag in ln.upper() for ln in turn["lines"] for tag in ("(V.O.)", "(THOUGHT)", "(VO)"))
+        if is_nav or _has_vo:
+            arr = _apply_inner_monologue_reverb(arr, sr=sr, wet=0.22 if is_nav else 0.30)
         dur_s = len(arr) / float(sr)
         weights = [max(4, len(ln)) for ln in turn["lines"]]
         tot_w = float(sum(weights))
@@ -423,7 +448,7 @@ def _try_gemini_two_speaker_tts(
                 json.dump({"sr": sr, "duration_s": round(cursor_s, 4), "lines": timings}, tf, ensure_ascii=False, indent=2)
         except Exception:
             pass
-        print(f"[Voice v27.3] 3-Voice Cinema Lock OK ({len(turns)} turns, {cursor_s:.2f}s, A={voice_a}, B={voice_b}, NAV={nav_voice})")
+        print(f"[Voice v28.1] 3-Voice Cinema Lock OK ({len(turns)} turns, {cursor_s:.2f}s, A={voice_a}, B={voice_b}, NAV={nav_voice})")
         return True
 
     # Fallback: single-call multi-speaker (maps NARRATOR -> speaker_a if quota tight)
@@ -464,7 +489,7 @@ def _try_gemini_two_speaker_tts(
                         b64 = (part.get("inlineData") or {}).get("data")
                         if b64:
                             _write_pcm_to_wav(base64.b64decode(b64), out_wav, sr=24000)
-                            print(f"[Voice v27.3] Multi-Speaker Fallback OK ({model})")
+                            print(f"[Voice v28.1] Multi-Speaker Fallback OK ({model})")
                             return True
                 elif r.status_code in (400, 404):
                     break

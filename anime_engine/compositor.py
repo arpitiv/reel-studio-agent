@@ -6,7 +6,7 @@ import math
 import wave
 import subprocess
 import numpy as np
-from PIL import Image, ImageDraw, ImageFont, ImageEnhance, ImageOps
+from PIL import Image, ImageDraw, ImageFont, ImageEnhance, ImageOps, ImageFilter
 from anime_engine.categories import CATEGORIES
 from anime_engine.voice_engine import align_dialogue_to_audio
 
@@ -155,6 +155,17 @@ def dual_crop_16x9(img: Image.Image, t_norm: float, mode: str = "tilt_up") -> Im
     x0 = max(0, min(W - cw, x0))
     y0 = max(0, min(H - ch, y0))
     return img.crop((x0, y0, x0 + cw, y0 + ch)).resize((1920, 1080), Image.Resampling.BILINEAR)
+
+
+def _apply_dutch_tilt(img: Image.Image, deg: float = 2.6) -> Image.Image:
+    """v28.1 Psychological Dutch Angle tilt with 1.08x center crop (zero black corners)."""
+    if abs(deg) < 0.1:
+        return img
+    w, h = img.size
+    rot = img.rotate(deg, resample=Image.BICUBIC, expand=False)
+    cw, ch = int(w / 1.085), int(h / 1.085)
+    x0, y0 = (w - cw) // 2, (h - ch) // 2
+    return rot.crop((x0, y0, x0 + cw, y0 + ch)).resize((w, h), Image.LANCZOS)
 
 
 def apply_diagonal_slash_wipe(prev_frame: Image.Image, curr_frame: Image.Image, t: float, accent_rgb: list[int]) -> Image.Image:
@@ -327,7 +338,7 @@ def draw_manga_sfx(img: Image.Image, sfx_word: str, lf: int, accent_rgb: list[in
     out = Image.alpha_composite(img.convert("RGBA"), rotated).convert("RGB")
     return out
 
-def apply_fx(arr: np.ndarray, fi: int, fx_mode: str, accent_rgb: list[int], shake=(0, 0), chroma=0, bw_flash=False, speedlines_alpha: int = 0, flash_alpha: float = 0.0):
+def apply_fx(arr: np.ndarray, fi: int, fx_mode: str, accent_rgb: list[int], shake=(0, 0), chroma=0, bw_flash=False, speedlines_alpha: int = 0, flash_alpha: float = 0.0, flare_alpha: float = 0.0):
     h, w = arr.shape[:2]
     if bw_flash:
         gray = ImageOps.grayscale(Image.fromarray(arr))
@@ -384,7 +395,19 @@ def apply_fx(arr: np.ndarray, fi: int, fx_mode: str, accent_rgb: list[int], shak
             sz = 4 if i % 3 == 0 else 2
             arr[max(0, ey - sz):min(h, ey + sz), max(0, ex - sz):min(w, ex + sz)] = col
 
-    if speedlines_alpha > 0 or flash_alpha > 0.01:
+    # v28.1 2.5D MULTIPLANE FOREGROUND PARALLAX (fast out-of-focus foreground depth motes at 2.6x speed)
+    fg_col = np.array([min(255, accent_rgb[0] + 75), min(255, accent_rgb[1] + 75), min(255, accent_rgb[2] + 85)], dtype=np.float32)
+    for pi in range(9):
+        fx_x = int((pi * 197 + fi * (11 + (pi % 4) * 3)) % w)
+        fx_y = int((h - ((pi * 241 + fi * (14 + (pi % 3) * 4)) % h)) % h)
+        r_fg = 5 if pi % 2 == 0 else 3
+        y0_f, y1_f = max(0, fx_y - r_fg), min(h, fx_y + r_fg)
+        x0_f, x1_f = max(0, fx_x - r_fg * 2), min(w, fx_x + r_fg * 2)
+        if y1_f > y0_f and x1_f > x0_f:
+            patch = arr[y0_f:y1_f, x0_f:x1_f].astype(np.float32)
+            arr[y0_f:y1_f, x0_f:x1_f] = (patch * 0.68 + fg_col * 0.32).clip(0, 255).astype(np.uint8)
+
+    if speedlines_alpha > 0 or flash_alpha > 0.01 or flare_alpha > 0.01:
         im_tmp = Image.fromarray(arr).convert("RGBA")
         ov = Image.new("RGBA", (w, h), (0, 0, 0, 0))
         od = ImageDraw.Draw(ov)
@@ -397,6 +420,12 @@ def apply_fx(arr: np.ndarray, fi: int, fx_mode: str, accent_rgb: list[int], shak
                 ], fill=(255, 235, 175, speedlines_alpha), width=3)
         if flash_alpha > 0.01:
             od.rectangle([0, 0, w, h], fill=(255, 238, 195, int(255 * min(0.85, flash_alpha))))
+        if flare_alpha > 0.01:
+            # v28.1 Anamorphic Horizontal Anime Lens Flare streak on impact/slash frames
+            fy_c = int(h * 0.38)
+            fa = int(210 * min(1.0, flare_alpha))
+            od.rectangle([0, fy_c - 6, w, fy_c + 6], fill=(accent_rgb[0], accent_rgb[1], accent_rgb[2], fa // 2))
+            od.rectangle([0, fy_c - 2, w, fy_c + 2], fill=(255, 252, 240, fa))
         arr = np.array(Image.alpha_composite(im_tmp, ov).convert("RGB"), dtype=np.uint8)
 
     return arr
@@ -599,6 +628,30 @@ def build_soundtrack(act1_wav: str, act2_wav: str, bgm_mode: str, out_wav: str, 
         env = (prog ** 2.4) * np.minimum(1.0, (dur - tt) / 0.04)
         sfx[s0:s1] += (0.55 * np.sin(phase) + 0.45 * nz_sm) * env * amp
 
+    def _add_heartbeat(start_s: float, end_s: float, bpm: float = 92.0, amp: float = 0.24):
+        """v28.1 Tension lub-dub heartbeat pulsing before major twists."""
+        step = 60.0 / max(40.0, bpm)
+        t_cur = max(0.0, start_s)
+        while t_cur < end_s - 0.25:
+            for off, f0, f1, a_m in ((0.0, 68.0, 38.0, amp), (0.16, 56.0, 32.0, amp * 0.68)):
+                i0 = max(0, int((t_cur + off) * sr))
+                m = min(int(0.14 * sr), n_tot - i0)
+                if m > 40:
+                    lt = np.arange(m, dtype=np.float32) / float(sr)
+                    ph = 2.0 * np.pi * np.cumsum(f0 * ((f1 / f0) ** (lt / 0.14))) / float(sr)
+                    sfx[i0:i0 + m] += a_m * np.sin(ph) * np.exp(-lt * 22.0)
+            t_cur += step
+
+    def _add_tinnitus(start_s: float, dur: float = 0.42, amp: float = 0.055):
+        """v28.1 Anime psychological shock ringing (3.8kHz subtle sheen during Strategic Silence)."""
+        i0 = max(0, int(start_s * sr))
+        m = min(int(dur * sr), n_tot - i0)
+        if m <= 100:
+            return
+        lt = np.arange(m, dtype=np.float32) / float(sr)
+        env = np.minimum(1.0, lt / 0.04) * np.exp(-lt * 4.5)
+        sfx[i0:i0 + m] += amp * np.sin(2.0 * np.pi * 3850.0 * lt) * env
+
     def _add_boom(s: float, dur=0.72, f_start=155.0, f_end=32.0, amp=0.38):
         i0 = max(0, int(s * sr))
         m = min(int(dur * sr), n_tot - i0)
@@ -627,7 +680,7 @@ def build_soundtrack(act1_wav: str, act2_wav: str, bgm_mode: str, out_wav: str, 
         _add_boom(0.04, 0.65, 160.0, 36.0, 0.32)
 
     for st_frac, tr_type in (cut_events or []):
-        st_s = st_frac * twist_t
+        st_s = max(0.05, st_frac * twist_t - 0.16)  # v28.1 J-Cut audio bridge
         if tr_type == "slash":
             if not _overlay_real_sfx(["assets/sfx/whoosh.wav", "resources/sfx/whoosh.wav"], max(0.0, st_s - 0.08), 0.34):
                 _add_slash(st_s, 0.26, 0.24)
@@ -646,11 +699,22 @@ def build_soundtrack(act1_wav: str, act2_wav: str, bgm_mode: str, out_wav: str, 
     # Cinema riser into cliffhanger + 0.28s beat-drop + massive boom on end card!
     _overlay_real_sfx(["assets/sfx/riser.wav", "resources/sfx/riser.wav"], max(0.0, twist_t - 2.4), 0.30)
     pre_sil = max(0.0, twist_t - 3.6)
+    # v28.1 5th Audio Layer: Subtle "Kankyo On" Ambient Atmosphere Bed (filtered rain/night air at -24dB)
+    amb_nz = rng.standard_normal(n_tot).astype(np.float32)
+    amb_k = np.ones(18, dtype=np.float32) / 18.0
+    amb_bed = np.convolve(amb_nz, amb_k, mode="same") * 0.032
+
     env = np.ones(n_tot, dtype=np.float32)
     env[int(pre_sil * sr):int((pre_sil + 0.28) * sr)] = 0.08
+    # v28.1 Strategic Silence ("Ma"): 0.35s dead-drop right before climax twist_t + shock tinnitus
+    ma_s0 = max(0, int((twist_t - 0.35) * sr))
+    ma_s1 = min(n_tot, int(twist_t * sr))
+    env[ma_s0:ma_s1] = 0.04
     env[int(twist_t * sr):] = 0.12
-    bgm *= env
-    _add_riser(twist_t, dur=1.25, amp=0.22)
+    bgm = (bgm + amb_bed) * env
+    _add_heartbeat(max(0.4, twist_t - 3.4), max(0.5, twist_t - 0.45), bpm=96.0, amp=0.22)
+    _add_riser(max(0.4, twist_t - 0.35), dur=1.20, amp=0.20)
+    _add_tinnitus(max(0.0, twist_t - 0.35), dur=0.40, amp=0.05)
     if not _overlay_real_sfx(["assets/sfx/boom.wav", "resources/sfx/boom.wav"], twist_t, 0.56):
         _add_boom(twist_t, 2.2, 98.0, 30.0, 0.50)
 
@@ -728,7 +792,7 @@ def render_episode_dual(storyboard: dict, panel_paths: dict, act1_wav: str, act2
 
     fps = 30
     n_vo = int(twist_t * fps)
-    n_end = int(3.0 * fps)
+    n_end = int(1.6 * fps)
     fpc = n_vo / float(len(cuts))
 
     # v27.2 EXACT PER-TURN MILLISECOND TIMINGS (from voice_engine.py .timings.json) with waveform fallback!
@@ -871,7 +935,14 @@ def render_episode_dual(storyboard: dict, panel_paths: dict, act1_wav: str, act2
                     im = apply_diagonal_slash_wipe(prev_clean_frame, im, (lf + 1) / 6.0, accent)
 
                 arr = np.array(im, dtype=np.uint8)
-                bw = (tr == "sakuga" or fx == "twist_shock") and lf in (0, 1)
+                # v28.1 Psychological Dutch Angle tilt on tension / mind_game / dutch_tilt beats
+                _ang = str(c.get("angle") or "").lower()
+                _mood_c = str(c.get("mood") or "").lower()
+                if fx == "twist_shock" or _ang == "dutch_tilt" or (_mood_c in ("mind_game", "danger") and ci % 3 == 1):
+                    im = _apply_dutch_tilt(im, deg=2.6 if (ci % 2 == 0) else -2.6)
+                    arr = np.array(im, dtype=np.uint8)
+                bw = (tr in ("impact", "sakuga") or fx == "twist_shock") and lf in (0, 1)
+                flare_a = (1.0 - lf / 6.0) * 0.78 if (tr in ("slash", "impact", "sakuga") and lf < 6) else 0.0
                 chroma_px = 0
                 flash_a = 0.0
                 speed_a = 0
@@ -888,7 +959,7 @@ def render_episode_dual(storyboard: dict, panel_paths: dict, act1_wav: str, act2
                     mag = ((1.0 - lf / 14.0) ** 1.4) * (20 if tr == "sakuga" else 12)
                     shake = (int(math.sin(lf * 4.3) * mag), int(math.cos(lf * 5.1) * mag))
 
-                arr = apply_fx(arr, fi, fx_mode, accent, shake=shake, chroma=chroma_px, bw_flash=bw, speedlines_alpha=speed_a, flash_alpha=flash_a)
+                arr = apply_fx(arr, fi, fx_mode, accent, shake=shake, chroma=chroma_px, bw_flash=bw, speedlines_alpha=speed_a, flash_alpha=flash_a, flare_alpha=flare_a)
                 clean_im = Image.fromarray(arr)
                 if int((fi + 1) / fpc) != ci:
                     prev_clean_frame = clean_im.copy()
@@ -932,6 +1003,6 @@ def render_episode_dual(storyboard: dict, panel_paths: dict, act1_wav: str, act2
         ret = proc.wait()
         if ret != 0:
             raise RuntimeError(f"FFmpeg encode failed ({ret}) for {out_mp4}")
-        print(f"[Compositor v27.3 World-Best Cinema] Rendered {'16:9' if is_16x9 else '9:16'} -> {out_mp4}")
+        print(f"[Compositor v28.1 Cinema God-Mode] Rendered {'16:9' if is_16x9 else '9:16'} -> {out_mp4}")
 
     return round(twist_t, 2), round(total_dur, 2)
