@@ -1,0 +1,302 @@
+{
+  "ep": 2,
+  "episode_title": "Pawn Block Pride",
+  "youtube_title": "When Mind Hack Turns Deadly! #Shorts",
+  "caption_hashtags": "Zuri uses her high-tier Pawn Block to hack Kaven's memories and freeze him in his tracks! \n\n#SilentChess #AnimeEdits #HinglishAnime #DarkManhwa #AnimeShorts #MangaDub #ActionAnime #Webtoon",
+  "comment_cta": "Kya Kaven apni purani yaado se bahar aa paega?",
+  "closing_line": "Par Kaven ko nahi pata tha ki yeh bas ek shuruaat thi.",
+  "act1_dialogue": [
+    {
+      "speaker": "NARRATOR",
+      "line": "Neon city ki is kaali duniya mein har ek CHAAL ki keemat seedhe jaan hoti hai."
+    },
+    {
+      "speaker": "NARRATOR",
+      "line": "Zuri ka heavy brass pocket watch tezi se Kaven ke chehre par padta hai."
+    },
+    {
+      "speaker": "KAVEN",
+      "line": "Apni is sasti CHAAL se mujhe rokne ki galatfahami mat paalo Zuri."
+    },
+    {
+      "speaker": "ZURI",
+      "line": "Tumhara yeh ECHO frequency dimaag ko andar se poori tarah TOD raha hai."
+    },
+    {
+      "speaker": "KAVEN",
+      "line": "Seene se KHOON beh raha hai, par yeh KHEL abhi KHATAM nahi hua."
+    },
+    {
+      "speaker": "NARRATOR",
+      "line": "Zuri ki digital Pawn Block seedhe Kaven ke purane zakhmo par HAMLA karti hai."
+    }
+  ],
+  "act2_dialogue": [
+    {
+      "speaker": "ZURI",
+      "line": "Apne bachpan ke us darr se LADNA chhor do, kyonki tum haar chuke ho."
+    },
+    {
+      "speaker": "KAVEN",
+      "line": "Yeh jhoothi yaadein mujhe rok nahi sakti, mera dimaag ABHI bhi zinda hai!"
+    },
+    {
+      "speaker": "NARRATOR",
+      "line": "Achanak Kaven ki metallic silver aankhon mein ek ajeeb sa KRAMP jag uthta hai."
+    },
+    {
+      "speaker": "KAVEN",
+      "line": "Main janta hoon us din kya hua tha... tumhara sach BAHAR aayega!"
+    },
+    {
+      "speaker": "ZURI",
+      "line": "Us din ki taarekh tumhe kaise yaad hai? Tumhara dimaag HACK ho raha hai."
+    },
+    {
+      "speaker": "NARRATOR",
+      "line": "Par Kaven ko nahi pata tha ki Zuri ka har ek KADAM ek gehri SAAJISH hai."
+    }
+  ],
+  "panels": [
+    {
+      "id": "p1",
+      "shot_type": "ecu_eyes",
+      "focus_char": "A",
+      "prompt": "2D ink-lined flat cel-shaded dark manhwa anime key visual, messy ash-grey undercut hair, piercing metallic silver eyes with dilated pupils, faint jagged scar cutting through left eyebrow, sharp ink linework, electric cobalt-blue and obsidian shadows, dramatic rim lighting, high-contrast glow, centered composition, zero text, zero watermark, angle ecu_eyes, mood danger"
+    },
+    {
+      "id": "p2",
+      "shot_type": "wide_action",
+      "focus_char": "B",
+      "prompt": "2D ink-lined flat cel-shaded dark manhwa anime key visual, sleek raven-black bob cut sharply at jaw level with a neon-teal streak on the left side, vivid amber gold eyes, minimalist geometric tattoo of a chessboard grid running down the right side of her neck, tailored crimson trench coat over a high-collared white silk blouse, sharp ink linework, electric cobalt-blue and obsidian shadows, centered composition, zero text, zero watermark, angle low_angle_looming, mood danger"
+    },
+    {
+      "id": "p3",
+      "shot_type": "macro_insert",
+      "focus_char": "BOTH",
+      "prompt": "2D ink-lined flat cel-shaded dark manhwa anime key visual, heavy solid-brass pocket watch swinging violently, sharp ink linework, electric cobalt-blue and obsidian shadows, dramatic rim lighting, high-contrast glow, centered composition, zero text, zero watermark, angle dutch_tilt, mood mind_game"
+    },
+    {
+      "id": "p4",
+      "shot_type": "close_up",
+      "focus_char": "A",
+      "prompt": "2D ink-lined flat cel-shaded dark manhwa anime key visual, oversized oil-stained canvas work jacket over a black ribbed turtleneck, heavy steel-toe boots, chipped ivory chess rook keychain dangling from belt loop, sharp ink linework, electric cobalt-blue and obsidian shadows, centered composition, zero text, zero watermark, angle ots_tension, mood rage"
+    },
+    {
+      "id": "p5",
+      "shot_type": "emotional",
+      "focus_char": "A",
+      "prompt": "2D ink-lined flat cel-shaded dark manhwa anime key visual, ash-grey messy hair, metallic silver eyes wide in sudden panic, jagged scar on left eyebrow under harsh neon rim light, sharp ink linework, electric cobalt-blue and obsidian shadows, centered composition, zero text, zero watermark, angle close_up, mood flashback"
+    },
+    {
+      "id": "p6",
+      "shot_type": "wide_action",
+      "focus_char": "B",
+      "prompt": "2D ink-lined flat cel-shaded dark manhwa anime key visual, Zuri smirking with vivid amber gold eyes, crimson trench coat fluttering in digital static wind, geometric neck tattoo glowing faint neon teal, sharp ink linework, electric cobalt-blue and obsidian shadows, centered composition, zero text, zero watermark, angle wide_silhouette, mood danger"
+    },
+    {
+      "id": "p7",
+      "shot_type": "close_up",
+      "focus_char": "A",
+      "prompt": "2D ink-lined flat cel-shaded dark manhwa anime key visual, Kaven gripping his head in intense agony, blood trickling from temple, sharp ink linework, electric cobalt-blue and obsidian shadows, dramatic rim lighting, high-contrast glow, centered composition, zero text, zero watermark, angle ecu_eyes, mood rage"
+    },
+    {
+      "id": "p8",
+      "shot_type": "macro_insert",
+      "focus_char": "BOTH",
+      "prompt": "2D ink-lined flat cel-shaded dark manhwa anime key visual, digital chess grid shattering into glowing neon shards, sharp ink linework, electric cobalt-blue and obsidian shadows, dramatic rim lighting, high-contrast glow, centered composition, zero text, zero watermark, angle dutch_tilt, mood mind_game"
+    },
+    {
+      "id": "p9",
+      "shot_type": "close_up",
+      "focus_char": "A",
+      "prompt": "2D ink-lined flat cel-shaded dark manhwa anime key visual, Kaven's metallic silver eyes narrowing with sudden fierce defiance, ash-grey hair blowing over brow, sharp ink linework, electric cobalt-blue and obsidian shadows, centered composition, zero text, zero watermark, angle ots_tension, mood rage"
+    },
+    {
+      "id": "p10",
+      "shot_type": "wide_action",
+      "focus_char": "B",
+      "prompt": "2D ink-lined flat cel-shaded dark manhwa anime key visual, Zuri's expression tightening in sudden visible shock, raven-black bob shifting as she pulls back her gaze, sharp ink linework, electric cobalt-blue and obsidian shadows, centered composition, zero text, zero watermark, angle low_angle_looming, mood emotional"
+    },
+    {
+      "id": "p11",
+      "shot_type": "close_up",
+      "focus_char": "A",
+      "prompt": "2D ink-lined flat cel-shaded dark manhwa anime key visual, Kaven whispering a precise date with cracked lips, jagged scar gleaming under electric blue light, sharp ink linework, electric cobalt-blue and obsidian shadows, centered composition, zero text, zero watermark, angle close_up, mood danger"
+    },
+    {
+      "id": "p12",
+      "shot_type": "macro_insert",
+      "focus_char": "BOTH",
+      "prompt": "2D ink-lined flat cel-shaded dark manhwa anime key visual, heavy brass pocket watch hands ticking wildly out of sync, sharp ink linework, electric cobalt-blue and obsidian shadows, dramatic rim lighting, high-contrast glow, centered composition, zero text, zero watermark, angle dutch_tilt, mood mind_game"
+    },
+    {
+      "id": "p13",
+      "shot_type": "wide_action",
+      "focus_char": "BOTH",
+      "prompt": "2D ink-lined flat cel-shaded dark manhwa anime key visual, Kaven lunging forward to grab Zuri by the crimson trench coat collar, sharp ink linework, electric cobalt-blue and obsidian shadows, dramatic rim lighting, high-contrast glow, centered composition, zero text, zero watermark, angle wide_silhouette, mood rage"
+    },
+    {
+      "id": "p14",
+      "shot_type": "close_up",
+      "focus_char": "B",
+      "prompt": "2D ink-lined flat cel-shaded dark manhwa anime key visual, Zuri staring coldly with vivid amber gold eyes as her pocket watch chimes, sharp ink linework, electric cobalt-blue and obsidian shadows, dramatic rim lighting, high-contrast glow, centered composition, zero text, zero watermark, angle ecu_eyes, mood danger"
+    }
+  ],
+  "cuts": [
+    {
+      "panel": "p1",
+      "mode": "zoom_in",
+      "fx": "normal",
+      "trans": "cut",
+      "sfx_word": "",
+      "speaker": "NARRATOR",
+      "subtitle": "Khel ki har chaal jaan leti hai."
+    },
+    {
+      "panel": "p2",
+      "mode": "crash_zoom",
+      "fx": "impact",
+      "trans": "slash",
+      "sfx_word": "CLANG!",
+      "speaker": "NARRATOR",
+      "subtitle": "Zuri ka vaar seedha pada."
+    },
+    {
+      "panel": "p3",
+      "mode": "pan_lr",
+      "fx": "shake",
+      "trans": "whip",
+      "sfx_word": "TICK!",
+      "speaker": "KAVEN",
+      "subtitle": "Mujhe rook nahi paogi."
+    },
+    {
+      "panel": "p4",
+      "mode": "zoom_out",
+      "fx": "chroma",
+      "trans": "impact",
+      "sfx_word": "",
+      "speaker": "ZURI",
+      "subtitle": "Tumhara dimaag tod dungi."
+    },
+    {
+      "panel": "p5",
+      "mode": "crash_zoom",
+      "fx": "twist_shock",
+      "trans": "sakuga",
+      "sfx_word": "CRACK!",
+      "speaker": "KAVEN",
+      "subtitle": "Khel abhi khatam nahi hua."
+    },
+    {
+      "panel": "p6",
+      "mode": "pan_rl",
+      "fx": "normal",
+      "trans": "cut",
+      "sfx_word": "",
+      "speaker": "NARRATOR",
+      "subtitle": "Digital pawn block active."
+    },
+    {
+      "panel": "p7",
+      "mode": "zoom_in",
+      "fx": "shake",
+      "trans": "impact",
+      "sfx_word": "BOOM!",
+      "speaker": "ZURI",
+      "subtitle": "Apne darr ka samna karo."
+    },
+    {
+      "panel": "p8",
+      "mode": "crash_zoom",
+      "fx": "multipanel",
+      "trans": "slash",
+      "sfx_word": "",
+      "speaker": "KAVEN",
+      "subtitle": "Yeh yaadein jhoothi hain!"
+    },
+    {
+      "panel": "p9",
+      "mode": "pan_lr",
+      "fx": "normal",
+      "trans": "whip",
+      "sfx_word": "",
+      "speaker": "NARRATOR",
+      "subtitle": "Aankhon mein kramp utha."
+    },
+    {
+      "panel": "p10",
+      "mode": "zoom_out",
+      "fx": "chroma",
+      "trans": "cut",
+      "sfx_word": "",
+      "speaker": "KAVEN",
+      "subtitle": "Sach bahar aakar rahega."
+    },
+    {
+      "panel": "p11",
+      "mode": "crash_zoom",
+      "fx": "shake",
+      "trans": "impact",
+      "sfx_word": "SNAP!",
+      "speaker": "ZURI",
+      "subtitle": "Tumhe yeh taarekh kaise yaad?"
+    },
+    {
+      "panel": "p12",
+      "mode": "pan_rl",
+      "fx": "normal",
+      "trans": "whip",
+      "sfx_word": "CHIME!",
+      "speaker": "NARRATOR",
+      "subtitle": "Dil ki dhadkan tez hui."
+    },
+    {
+      "panel": "p13",
+      "mode": "zoom_in",
+      "fx": "impact",
+      "trans": "slash",
+      "sfx_word": "GRAB!",
+      "speaker": "KAVEN",
+      "subtitle": "Batao yeh sach kya hai!"
+    },
+    {
+      "panel": "p14",
+      "mode": "crash_zoom",
+      "fx": "twist_shock",
+      "trans": "sakuga",
+      "sfx_word": "STRIKE!",
+      "speaker": "NARRATOR",
+      "subtitle": "Par kaven ko sach nahi pata tha."
+    }
+  ],
+  "critic_score": 6.9,
+  "critic_rewrites": 0,
+  "season_id": "brand_5_cinedecode_s1_20261227_0204",
+  "season_title": "SILENT CHESS HEIRS",
+  "category": "underdog_action",
+  "char_a": {
+    "slot": "A",
+    "name": "KAVEN",
+    "role": "Protagonist",
+    "gender": "male",
+    "visual_dna": "1. Age: 21. 2. Hair: Messy, ash-grey undercut with stray strands falling over the brow. 3. Eyes: Piercing metallic silver with dilated pupils. 4. Face Marker: A faint jagged scar cutting through his left eyebrow. 5. Outfit: Oversized oil-stained canvas work jacket over a black ribbed turtleneck, paired with heavy steel-toe boots. 6. Prop: A chipped ivory chess rook keychain dangling from his belt loop.",
+    "speech_style": "Cold clipped sentences, zero filler, drops deadpan Hinglish mic-drop sarcasm right before throwing a punch.",
+    "fatal_flaw": "Pathological inability to trust anyone, pushing away potential allies right when he needs them most.",
+    "secret_motive": "To find the rogue Syndicate member who injected him with the cursed Echo Frequency during a childhood dock accident.",
+    "seed": 677518
+  },
+  "char_b": {
+    "slot": "B",
+    "name": "ZURI",
+    "role": "Deuteragonist",
+    "gender": "female",
+    "visual_dna": "1. Age: 22. 2. Hair: Sleek raven-black bob cut sharply at jaw level with a neon-teal streak on the left side. 3. Eyes: Vivid amber gold. 4. Face Marker: A minimalist geometric tattoo of a chessboard grid running down the right side of her neck. 5. Outfit: Tailored crimson trench coat over a high-collared white silk blouse and slim black trousers. 6. Prop: A heavy, solid-brass pocket watch that never tells the correct time.",
+    "speech_style": "Fast-paced, hyper-logical Hinglish with sharp verbal jabs and mocking rhetorical questions.",
+    "fatal_flaw": "Arrogant belief that she can outsmart the Syndicate board alone without paying the human cost.",
+    "secret_motive": "She is the biological sister of the main Syndicate boss and plans to usurp the board by sacrificing Kaven as bait.",
+    "seed": 922769
+  },
+  "created_at": "2026-12-28T02:14:33.382617+00:00"
+}

@@ -6156,6 +6156,70 @@
         "likes": null,
         "comments": null
       }
+    },
+    {
+      "timestamp": "2026-12-28T02:36:14.858493+00:00",
+      "brand_id": "brand_5_cinedecode",
+      "blueprint_id": "anime_underdog_action",
+      "song_mode": false,
+      "story_ad_mode": false,
+      "song_id": "",
+      "title": "When Mind Hack Turns Deadly! #Shorts",
+      "hook": "SILENT CHESS HEIRS Episode 02",
+      "caption": "Zuri uses her high-tier Pawn Block to hack Kaven's memories and freeze him in his tracks! \n\n#SilentChess #AnimeEdits #HinglishAnime #DarkManhwa #AnimeShorts #MangaDub #ActionAnime #Webtoon",
+      "tags": [
+        "anime shorts",
+        "hindi anime",
+        "manhwa",
+        "underdog action",
+        "SILENT CHESS HEIRS"
+      ],
+      "topic": "SILENT CHESS HEIRS — EP 02",
+      "summary": "Pawn Block Pride",
+      "template": "zack_rapid",
+      "recovery_mode": false,
+      "duration": 303.65,
+      "beats_count": 14,
+      "quality_score": 9,
+      "visual_score": 9,
+      "visual_fixes": 0,
+      "aira_verdict": "Manga Master v27.1 (12/14 Real 2D Panels · EP 02/10)",
+      "image_providers": [
+        "cf_flux_s4",
+        "cf_flux_s6",
+        "pollinations_flux"
+      ],
+      "tts_engine": "gemini_native_synced_v26",
+      "publish": {
+        "vault": {
+          "status": "ok",
+          "asset_id": 955756164,
+          "blob_sha": "",
+          "filename": "brand_5_cinedecode_20261228_0213_When_Mind_Hack_Turns_Deadly_Shorts.mp4",
+          "asset_api_url": "https://api.github.com/repos/arpitiv/reel-studio-agent/releases/assets/955756164",
+          "download_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/reels-vault/brand_5_cinedecode_20261228_0213_When_Mind_Hack_Turns_Deadly_Shorts.mp4",
+          "size_bytes": 64944489
+        },
+        "drive": {
+          "status": "skipped",
+          "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy."
+        },
+        "instagram": {
+          "status": "ok",
+          "provider": "make_webhook",
+          "ig_user_id": "17841475136584035",
+          "response": "Accepted"
+        },
+        "youtube": {
+          "status": "ok",
+          "video_id": "zKHPnNxp8J8"
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
     }
   ]
 }
