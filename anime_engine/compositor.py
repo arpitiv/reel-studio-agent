@@ -755,11 +755,13 @@ def render_episode_dual(storyboard: dict, panel_paths: dict, act1_wav: str, act2
     ep_num = int(storyboard.get("ep", 1))
     cta = storyboard.get("comment_cta", f"Comment 'EP {ep_num+1}' for the next twist!")
 
+    storyboard["cuts"] = [c for c in (storyboard.get("cuts") or []) if isinstance(c, dict)]
+    storyboard["panels"] = [p for p in (storyboard.get("panels") or []) if isinstance(p, dict)]
     mood_by_panel = {}
-    for _c in storyboard.get("cuts", []):
+    for _c in storyboard["cuts"]:
         if _c.get("panel") and _c.get("mood"):
             mood_by_panel[_c["panel"]] = _c["mood"]
-    for _p in storyboard.get("panels", []):
+    for _p in storyboard["panels"]:
         if _p.get("id") and _p.get("mood") and _p["id"] not in mood_by_panel:
             mood_by_panel[_p["id"]] = _p["mood"]
 
