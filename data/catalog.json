@@ -189,22 +189,22 @@
           "ep": 3,
           "brand_id": "brand_5_cinedecode",
           "title": "Frequency Trap",
-          "youtube_title": "Sniper laser on his forehead... par Kaven nahi hila! #Kaliyuga2099 #Shorts",
-          "caption_hashtags": "Maut saamne khadi thi, par Kaven ne dimaag ka rukh hi badal diya.\n#AnimeHindi #DarkManhwa #Kaliyuga2099 #AnimeDub #HindiAnime #SoloLevelingStyle #EpicClash #AnimeReels",
+          "youtube_title": "Frequency Trap: KAVEN vs ZURI in Neon AAKHIRI SHEHAR #Shorts",
+          "caption_hashtags": "KAVEN ka mind‑wave blast se titan girta! 🔥\n#Anime #Hinglish #KaliYuga #FrequencyTrap #EpicBattle #Shorts #Viral #AnimeShorts",
           "short_9x16_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/season-brand_5_cinedecode_s1_20261227_0204/brand_5_cinedecode_s1_20261227_0204_ep03_9x16.mp4",
           "movie_16x9_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/season-brand_5_cinedecode_s1_20261227_0204/brand_5_cinedecode_s1_20261227_0204_ep03_16x9.mp4",
-          "short_duration_s": 70.76,
-          "clean_duration_s": 67.96,
+          "short_duration_s": 49.71,
+          "clean_duration_s": 47.51,
           "panels_count": 14,
           "real_panels_count": 14,
           "providers": [
-            "cf_flux_s8"
+            "reused_clean_frames"
           ],
-          "rendered_at": "2026-12-29T03:33:46.213648+00:00"
+          "rendered_at": "2026-12-29T06:32:38.917753+00:00"
         }
       ],
       "full_movie": null
     }
   },
-  "updated_at": "2026-12-29T03:33:46.214019+00:00"
+  "updated_at": "2026-12-29T06:32:38.918188+00:00"
 }
