@@ -6685,6 +6685,12 @@
         "likes": null,
         "comments": null
       }
+    },
+    {
+      "timestamp": "2026-12-29T23:41:30.009319+00:00",
+      "brand_id": "brand_2_whatif",
+      "title": "FAILED_RUN",
+      "error": "HARD ART GATE BLOCKED UPLOAD: Only 0/14 real anime panels generated (need >= 11). Check CF_ACCOUNTS / GEMINI_API_KEYS / HF_TOKEN — ZERO broken video uploaded!"
     }
   ]
 }
