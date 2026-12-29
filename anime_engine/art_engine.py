@@ -55,14 +55,14 @@ _CF_DEPRECATED_MODELS: set[str] = set()
 
 
 KALIYUGA_CINEMA_LOCK = (
-    "Full-bleed 9:16 vertical Japanese dark action anime movie keyframe, Solo Leveling and Jujutsu Kaisen cinema animation quality, "
-    "bold crisp black ink outlines, rich dark atmospheric background environment with dramatic rain, neon reflections, glowing fire or lightning rim lighting, "
-    "dynamic wide or medium action camera composition showing full scene and motion, "
-    "STRICTLY NO plain white or grey studio background, NO static close-up passport headshot staring at camera, "
-    "NO 3D render, NO CGI, NO semi-realistic airbrushed doll face, NO photorealism, NO text, NO speech bubbles, NO borders, NO watermarks. "
+    "MAPPA / Ufotable dark cel-shaded anime key-art, razor-sharp black ink lineart, dramatic cyan/amber volumetric rim lighting, "
+    "cinematic 9:16 vertical framing, rich dark atmospheric environment with dynamic rain or energy sparks, "
+    "STRICTLY NO random bald men, NO unlisted characters, NO baked-in text, NO letters, NO signage, NO pocket watches, NO logos, "
+    "NO plain white studio background, NO 3D render, NO CGI, NO photorealism, NO speech bubbles, NO borders, NO watermarks. "
 )
 MANGA_2D_LOCK = KALIYUGA_CINEMA_LOCK
 NEGATIVE_2D_MANGA = (
+    "bald man, unlisted random character, shipping container text, pocket watch, signage, letters, numbers, "
     "plain white background, grey background, studio portrait, headshot staring at camera, "
     "3d render, cgi, blender, unreal engine, photorealistic, realistic, semi-realistic painting, "
     "airbrushed, oil painting, smooth 3d skin, doll face, blurry, watermark, text, speech bubble, logo, white border, split panel"

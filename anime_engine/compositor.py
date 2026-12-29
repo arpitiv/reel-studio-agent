@@ -1,4 +1,4 @@
-"""AIRA Studio OS v27.0 — World-Class Manga Master Dual Compositor (9:16 Short + 16:9 Movie)."""
+"""AIRA Studio OS v31.0 — Ultra-Max 10/10 Anime Cinema Dual Compositor (9:16 Short + 16:9 Movie)."""
 import os
 import re
 import json
@@ -108,6 +108,15 @@ def dual_crop_9x16(img: Image.Image, t_norm: float, mode: str = "zoom_in") -> Im
         x0, y0 = int(max_x * (0.30 + 0.40 * ease)), int(max_y * 0.34)
     elif mode == "pan_rl":
         x0, y0 = int(max_x * (0.70 - 0.40 * ease)), int(max_y * 0.34)
+    elif mode == "whip_pan":
+        # Fast cubic whip-pan slam across frame in first 22% of cut, then subtle drift
+        wp = 1.0 - (1.0 - min(1.0, max(0.0, t_norm) / 0.22)) ** 3
+        scale_wp = 0.88
+        ch = int(H * scale_wp)
+        cw = int(ch * 9 / 16)
+        max_x, max_y = max(0, W - cw), max(0, H - ch)
+        x0 = int(max_x * (0.10 + 0.78 * wp + 0.06 * t_norm))
+        y0 = int(max_y * 0.30)
     elif mode == "crash_zoom":
         # Fast cubic ease-out crash zoom (1.0 -> 1.24x in first 22% of cut, then subtle creep)
         ez = 1.0 - (1.0 - min(1.0, max(0.0, t_norm) / 0.22)) ** 3
@@ -156,6 +165,13 @@ def dual_crop_16x9(img: Image.Image, t_norm: float, mode: str = "tilt_up") -> Im
         y0 = max(0, min(H - ch, int((H - ch) * 0.32)))
     elif mode == "pan_rl":
         x0, y0 = int(max_x * 0.50), int(max_y * (0.22 + 0.34 * ease))
+    elif mode == "whip_pan":
+        wp = 1.0 - (1.0 - min(1.0, max(0.0, t_norm) / 0.22)) ** 3
+        cw = int(W * 0.86)
+        ch = int(cw * 9 / 16)
+        max_x, max_y = max(0, W - cw), max(0, H - ch)
+        x0 = int(max_x * (0.12 + 0.76 * wp))
+        y0 = int(max_y * 0.34)
     else:
         x0, y0 = int(max_x * 0.50), int(max_y * 0.34)
     x0 = max(0, min(W - cw, x0))
@@ -344,96 +360,120 @@ def draw_manga_sfx(img: Image.Image, sfx_word: str, lf: int, accent_rgb: list[in
     out = Image.alpha_composite(img.convert("RGBA"), rotated).convert("RGB")
     return out
 
-def apply_fx(arr: np.ndarray, fi: int, fx_mode: str, accent_rgb: list[int], shake=(0, 0), chroma=0, bw_flash=False, speedlines_alpha: int = 0, flash_alpha: float = 0.0, flare_alpha: float = 0.0):
+def _apply_crop_shake(arr: np.ndarray, dx: int, dy: int) -> np.ndarray:
+    """v31.0 Edge-safe micro camera shake via clamped crop jitter (zero wrap-around edges!)."""
+    if dx == 0 and dy == 0:
+        return arr
     h, w = arr.shape[:2]
-    if bw_flash:
-        gray = ImageOps.grayscale(Image.fromarray(arr))
-        # True 2-frame JJK/Solo Leveling Sakuga Impact Frame: frame 0 pure B&W ink threshold, frame 1 inverted flash
-        g_arr = np.array(gray, dtype=np.uint8)
-        bw_arr = np.where(g_arr > 118, 255, 0).astype(np.uint8)
-        if fi % 2 == 1:
-            bw_arr = 255 - bw_arr
-        return np.stack([bw_arr, bw_arr, bw_arr], axis=2)
+    pad_x = abs(dx)
+    pad_y = abs(dy)
+    padded = np.pad(arr, ((pad_y, pad_y), (pad_x, pad_x), (0, 0)), mode="edge")
+    y0 = pad_y + dy
+    x0 = pad_x + dx
+    return padded[y0:y0 + h, x0:x0 + w].copy()
+
+
+def apply_fx(
+    arr: np.ndarray,
+    fi: int,
+    fx_mode: str,
+    accent_rgb: list[int],
+    shake=(0, 0),
+    chroma=0,
+    bw_flash=False,
+    speedlines_alpha: int = 0,
+    flash_alpha: float = 0.0,
+    flare_alpha: float = 0.0,
+    impact_flash_frame: int = 0,
+):
+    """v31.0 Ultra-Max Sakuga FX: zero blocky squares — diagonal anime rain, fine glowing embers,
+    edge-safe micro camera shake, 2-frame white/cyan impact flash, radial speed-lines, subtle vignette."""
+    h, w = arr.shape[:2]
+
+    # 1. Edge-safe micro camera shake (±14px decaying smoothly)
     if shake != (0, 0):
-        arr = np.roll(np.roll(arr, shake[1], axis=0), shake[0], axis=1)
+        arr = _apply_crop_shake(arr, int(shake[0]), int(shake[1]))
+
+    # 2. Chromatic aberration on high-impact frames
     if chroma > 0:
         r = np.roll(arr[:, :, 0], chroma, axis=1)
         b = np.roll(arr[:, :, 2], -chroma, axis=1)
         arr = np.stack([r, arr[:, :, 1], b], axis=2)
 
+    # 3. Subtle dark cinematic vignette
     if (w, h) not in VIG_CACHE:
         yy, xx = np.mgrid[0:h, 0:w]
         rad = np.sqrt(((xx - w / 2.0) / (w / 2.0)) ** 2 + ((yy - h / 2.0) / (h / 2.0)) ** 2)
-        VIG_CACHE[(w, h)] = np.clip(1.0 - 0.34 * (rad ** 2.2), 0.50, 1.0).astype(np.float32)[:, :, None]
+        VIG_CACHE[(w, h)] = np.clip(1.0 - 0.36 * (rad ** 2.2), 0.48, 1.0).astype(np.float32)[:, :, None]
     arr = (arr.astype(np.float32) * VIG_CACHE[(w, h)]).clip(0, 255).astype(np.uint8)
-    # v28.0 ATMOSPHERIC DRIFTING MIST (subtle lower-frame cinema fog moving organically)
-    mist_h = h // 4
+
+    # 4. Subtle drifting atmospheric mist at bottom 22%
+    mist_h = h // 5
     mist_y0 = h - mist_h
     yy_m = np.linspace(0.0, 1.0, mist_h, dtype=np.float32)[:, None]
     xx_m = np.linspace(0.0, 6.283, w, dtype=np.float32)[None, :]
     wave = 0.55 + 0.45 * np.sin(xx_m * 1.6 + fi * 0.045) * np.cos(xx_m * 0.7 - fi * 0.028)
-    mist_a = (yy_m ** 1.7) * wave * 0.16
-    mist_col = np.array([min(255, accent_rgb[0] + 55), min(255, accent_rgb[1] + 55), min(255, accent_rgb[2] + 70)], dtype=np.float32)
+    mist_a = (yy_m ** 1.8) * wave * 0.13
+    mist_col = np.array([min(255, accent_rgb[0] + 35), min(255, accent_rgb[1] + 45), min(255, accent_rgb[2] + 65)], dtype=np.float32)
     band = arr[mist_y0:, :, :].astype(np.float32)
     arr[mist_y0:, :, :] = (band * (1.0 - mist_a[:, :, None]) + mist_col[None, None, :] * mist_a[:, :, None]).clip(0, 255).astype(np.uint8)
 
-    if fx_mode == "rain_embers":
-        rng = np.random.default_rng(1000 + fi)
-        n_drops = 36 if w == 1080 else 48
-        xs = rng.integers(0, w, size=n_drops)
-        ys = rng.integers(0, h - 55, size=n_drops)
-        for x, y in zip(xs, ys):
-            for k in range(0, 38, 3):
-                px, py = x - k // 4, y + k
-                if 0 <= px < w and 0 <= py < h:
-                    arr[py, px] = np.minimum(arr[py, px].astype(np.int32) + 56, 255).astype(np.uint8)
-    elif fx_mode == "sakura_petals":
-        for i in range(18):
-            px = int((i * 127 + fi * (4 + i % 3) + int(20 * math.sin(fi * 0.08 + i))) % w)
-            py = int((i * 163 + fi * (5 + i % 4)) % h)
-            col = [255, 195, 215] if i % 3 else [255, 225, 145]
-            arr[max(0, py - 3):min(h, py + 3), max(0, px - 5):min(w, px + 5)] = col
-    elif fx_mode in ("gold_embers", "embers_blue", "dust_thriller"):
-        col = [255, 192, 56] if fx_mode == "gold_embers" else accent_rgb
-        for i in range(24):
-            ex = int((i * 101 + fi * (2 + i % 4) + int(14 * math.sin(fi * 0.12 + i))) % w)
-            ey = int((h - ((i * 139 + fi * (6 + i % 5)) % h)) % h)
-            sz = 4 if i % 3 == 0 else 2
-            arr[max(0, ey - sz):min(h, ey + sz), max(0, ex - sz):min(w, ex + sz)] = col
+    # 5. Clean diagonal anime rain streaks + fine 1-2px glowing ember sparks (ZERO blocky squares!)
+    im_tmp = Image.fromarray(arr).convert("RGBA")
+    ov = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    od = ImageDraw.Draw(ov)
 
-    # v28.1 2.5D MULTIPLANE FOREGROUND PARALLAX (fast out-of-focus foreground depth motes at 2.6x speed)
-    fg_col = np.array([min(255, accent_rgb[0] + 75), min(255, accent_rgb[1] + 75), min(255, accent_rgb[2] + 85)], dtype=np.float32)
-    for pi in range(9):
-        fx_x = int((pi * 197 + fi * (11 + (pi % 4) * 3)) % w)
-        fx_y = int((h - ((pi * 241 + fi * (14 + (pi % 3) * 4)) % h)) % h)
-        r_fg = 5 if pi % 2 == 0 else 3
-        y0_f, y1_f = max(0, fx_y - r_fg), min(h, fx_y + r_fg)
-        x0_f, x1_f = max(0, fx_x - r_fg * 2), min(w, fx_x + r_fg * 2)
-        if y1_f > y0_f and x1_f > x0_f:
-            patch = arr[y0_f:y1_f, x0_f:x1_f].astype(np.float32)
-            arr[y0_f:y1_f, x0_f:x1_f] = (patch * 0.68 + fg_col * 0.32).clip(0, 255).astype(np.uint8)
+    # Diagonal anime rain streaks (crisp 1px slanted streaks)
+    rng_rain = np.random.default_rng(3100 + fi)
+    n_rain = 32 if w == 1080 else 44
+    rxs = rng_rain.integers(0, w, size=n_rain)
+    rys = rng_rain.integers(0, h, size=n_rain)
+    rlens = rng_rain.integers(26, 58, size=n_rain)
+    for rx, ry, rlen in zip(rxs, rys, rlens):
+        x0, y0 = int(rx), int(ry)
+        x1, y1 = int(rx - rlen * 0.24), int(ry + rlen)
+        od.line([(x0, y0), (x1, y1)], fill=(195, 228, 255, 62), width=1)
 
-    if speedlines_alpha > 0 or flash_alpha > 0.01 or flare_alpha > 0.01:
-        im_tmp = Image.fromarray(arr).convert("RGBA")
-        ov = Image.new("RGBA", (w, h), (0, 0, 0, 0))
-        od = ImageDraw.Draw(ov)
-        if speedlines_alpha > 0:
-            for k in range(26):
-                ang = (k / 26.0) * 2 * math.pi + fi * 0.05
-                od.line([
-                    (w / 2 + math.cos(ang) * (w * 0.42), h / 2 + math.sin(ang) * (h * 0.34)),
-                    (w / 2 + math.cos(ang) * (w * 1.1), h / 2 + math.sin(ang) * (h * 0.80)),
-                ], fill=(255, 235, 175, speedlines_alpha), width=3)
-        if flash_alpha > 0.01:
-            od.rectangle([0, 0, w, h], fill=(255, 238, 195, int(255 * min(0.85, flash_alpha))))
-        if flare_alpha > 0.01:
-            # v28.1 Anamorphic Horizontal Anime Lens Flare streak on impact/slash frames
-            fy_c = int(h * 0.38)
-            fa = int(210 * min(1.0, flare_alpha))
-            od.rectangle([0, fy_c - 6, w, fy_c + 6], fill=(accent_rgb[0], accent_rgb[1], accent_rgb[2], fa // 2))
-            od.rectangle([0, fy_c - 2, w, fy_c + 2], fill=(255, 252, 240, fa))
-        arr = np.array(Image.alpha_composite(im_tmp, ov).convert("RGB"), dtype=np.uint8)
+    # Fine glowing ember sparks (tiny 1-2px luminous cores with soft halo, NEVER blocky squares)
+    use_gold = fx_mode in ("gold_embers", "sakura_petals")
+    ember_core = (255, 232, 160, 200) if use_gold else (155, 240, 255, 190)
+    ember_halo = (255, 168, 48, 70) if use_gold else (64, 196, 255, 65)
+    for i in range(18):
+        ex = int((i * 107 + fi * (3 + i % 3) + int(16 * math.sin(fi * 0.09 + i))) % w)
+        ey = int((h - ((i * 149 + fi * (5 + i % 4)) % h)) % h)
+        r_core = 1 if (i % 3 != 0) else 2
+        od.ellipse([ex - r_core - 2, ey - r_core - 2, ex + r_core + 2, ey + r_core + 2], fill=ember_halo)
+        od.ellipse([ex - r_core, ey - r_core, ex + r_core, ey + r_core], fill=ember_core)
 
+    # 6. Radial anime speed-lines overlay on impact/climax/dash frames
+    if speedlines_alpha > 0:
+        n_rays = 36
+        for k in range(n_rays):
+            ang = (k / float(n_rays)) * 2.0 * math.pi + (fi * 0.07)
+            r_in = 0.36 + (k % 3) * 0.04
+            x_in = w / 2.0 + math.cos(ang) * (w * r_in)
+            y_in = h / 2.0 + math.sin(ang) * (h * (r_in * 0.86))
+            x_out = w / 2.0 + math.cos(ang) * (w * 1.12)
+            y_out = h / 2.0 + math.sin(ang) * (h * 0.86)
+            ray_col = (210, 248, 255, speedlines_alpha) if (k % 2 == 0) else (255, 244, 210, speedlines_alpha)
+            od.line([(x_in, y_in), (x_out, y_out)], fill=ray_col, width=2 if (k % 3) else 4)
+
+    # 7. 2-frame white/cyan Sakuga impact flash right on the cut
+    if impact_flash_frame == 1 or bw_flash:
+        od.rectangle([0, 0, w, h], fill=(235, 252, 255, 165))
+    elif impact_flash_frame == 2:
+        od.rectangle([0, 0, w, h], fill=(120, 232, 255, 95))
+    elif flash_alpha > 0.01:
+        od.rectangle([0, 0, w, h], fill=(225, 246, 255, int(255 * min(0.65, flash_alpha))))
+
+    # 8. Anamorphic horizontal anime lens flare streak on impact/slash
+    if flare_alpha > 0.01:
+        fy_c = int(h * 0.38)
+        fa = int(205 * min(1.0, flare_alpha))
+        od.rectangle([0, fy_c - 5, w, fy_c + 5], fill=(80, 224, 255, fa // 2))
+        od.rectangle([0, fy_c - 2, w, fy_c + 2], fill=(255, 255, 255, fa))
+
+    arr = np.array(Image.alpha_composite(im_tmp, ov).convert("RGB"), dtype=np.uint8)
     return arr
 
 
@@ -494,7 +534,8 @@ def draw_overlay(img: Image.Image, sub: str, spk: str, ep_badge: str, accent_rgb
         lines = _wrap_text_px(draw, sub, f_sub, max_w)
         line_h = 62 if W == 1080 else 54
         total_h = len(lines) * line_h
-        y_start = int(H * (0.835 if W == 1080 else 0.855)) - total_h
+        # v31.0 Safe above YT Shorts / IG Reels bottom UI zone (y = 0.74H on 9:16)
+        y_start = int(H * (0.74 if W == 1080 else 0.84)) - total_h // 2
 
         # Speaker tag pill directly above frosted subtitle box (only for non-narrator dialogue)
         if spk and spk.strip().upper() not in ("NONE", "SFX", "BG", "SYSTEM", "NARRATOR", "ACTION"):
@@ -533,7 +574,13 @@ def draw_overlay(img: Image.Image, sub: str, spk: str, ep_badge: str, accent_rgb
             full_w = draw.textbbox((0, 0), line, font=f_sub)[2]
             x = (W - full_w) // 2
             for w in line.split():
-                col = (255, 198, 56, 255) if _is_power_word(w) else (255, 255, 255, 255)
+                _wclean = w.strip(".,!—:;?\"'()-")
+                if _wclean.upper() in POWER_WORDS:
+                    col = (255, 204, 58, 255)
+                elif len(_wclean) >= 3 and _wclean.isupper():
+                    col = (88, 234, 255, 255)
+                else:
+                    col = (255, 255, 255, 255)
                 for dx in (-2, 0, 2):
                     for dy in (-2, 0, 2):
                         if dx or dy:
@@ -544,35 +591,53 @@ def draw_overlay(img: Image.Image, sub: str, spk: str, ep_badge: str, accent_rgb
 
 
 def build_soundtrack(act1_wav: str, act2_wav: str, bgm_mode: str, out_wav: str, cut_events: list[tuple[float, str]] | None = None):
-    """Builds Kaliyuga-grade soundtrack: trimmed VO + dark pulsing sub-bass + synced slash/boom SFX + sidechain ducking."""
+    """v31.0 Precision Cinema Mastering: natural 1.00x pace, 0.32s dramatic Act1->Act2 breath pause,
+    0.55s full BGM-drop silence beat before final cliffhanger, dark sub-bass riser into climax,
+    exact-timestamp slash/boom SFX, and -14dB sidechain BGM ducking with 0.4s impact swells."""
     sr = 24000
     raw1 = load_mono_24k(act1_wav, 1.0, trim_silence=True)
     raw2 = load_mono_24k(act2_wav, 1.0, trim_silence=True)
     raw_total = (len(raw1) + len(raw2)) / float(sr)
 
-    # v30.1 YT/IG SHORTS VIRAL PACING LOCK: crisp 1.05x baseline energy, max 1.15x if >56s (NEVER slow 69s!)
-    tempo = 1.05
-    if raw_total / tempo > 56.0:
-        tempo = min(1.16, raw_total / 54.5)
-    raw1 = load_mono_24k(act1_wav, tempo, trim_silence=True)
-    raw2 = load_mono_24k(act2_wav, tempo, trim_silence=True)
+    # v31.0 NATURAL ANIME-DUB PACE: 1.00x baseline (0.98x-1.02x), never rushed 1.05x newsreader!
+    tempo = 1.00
+    if raw_total > 58.0:
+        tempo = min(1.08, raw_total / 56.5)
+    if abs(tempo - 1.0) > 0.01:
+        raw1 = load_mono_24k(act1_wav, tempo, trim_silence=True)
+        raw2 = load_mono_24k(act2_wav, tempo, trim_silence=True)
 
-    # Zero dead-air YT/IG hook: instant 0.12s opening boom + tight 0.18s Act1->Act2 punch!
+    # Instant 0.12s opening hit + intentional 0.32s dramatic breath pause before Power Awakening / Act 2!
     p1 = int(0.12 * sr)
-    p2 = p1 + len(raw1) + int(0.18 * sr)
+    p2 = p1 + len(raw1) + int(0.32 * sr)
     twist_t = (p2 + len(raw2)) / float(sr)
     total_dur = twist_t + 2.2
     n_tot = int(total_dur * sr)
 
     mix = np.zeros(n_tot, dtype=np.float32)
-    mix[p1:p1 + len(raw1)] += raw1 * 1.12
-    mix[p2:p2 + len(raw2)] += raw2 * 1.12
+    mix[p1:p1 + len(raw1)] += raw1 * 1.14
+    mix[p2:p2 + len(raw2)] += raw2 * 1.14
+
+    # Detect exact final cliffhanger line start time from act2_wav.timings.json for the 0.55s BGM-drop silence beat
+    cliff_line_s = max(0.8, twist_t - 3.2)
+    tpath2 = act2_wav + ".timings.json"
+    if os.path.exists(tpath2):
+        try:
+            td2 = json.loads(open(tpath2, "r", encoding="utf-8").read())
+            tl2 = td2.get("lines") or []
+            od2 = float(td2.get("duration_s") or 0.0)
+            ad2 = len(raw2) / float(sr)
+            sc2 = (ad2 / od2) if (od2 > 0.2 and ad2 > 0.2) else 1.0
+            if tl2:
+                cliff_line_s = (p2 / float(sr)) + float(tl2[-1]["start_s"]) * sc2
+        except Exception:
+            pass
 
     t = np.arange(n_tot, dtype=np.float32) / float(sr)
-    rng = np.random.default_rng(2099)
+    rng = np.random.default_rng(3100)
     bgm = np.zeros(n_tot, dtype=np.float32)
 
-    # v30.0 KALIYUGA 2099 PURE DARK SUB-DRONE CINEMA LOCK (100% bans cheesy guitar/pop bgm_brand_*.mp3!)
+    # Pure Dark Sub-Bass Cinema Bed (zero pop/guitar)
     repo_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     dark_candidates = [
         "assets/bgm/bgm_kaliyuga_dark_cinema.mp3",
@@ -590,19 +655,20 @@ def build_soundtrack(act1_wav: str, act2_wav: str, bgm_mode: str, out_wav: str, 
                     looped = np.tile(track, reps)[:n_tot]
                     b_rms = float(np.sqrt(np.mean(looped ** 2) + 1e-10))
                     if b_rms > 1e-4:
-                        # Kaliyuga-calibrated dark sub-bass atmosphere (0.044 RMS bed -> ducks cleanly to ~0.014 under voice!)
-                        bgm += looped * (0.044 / b_rms)
+                        bgm += looped * (0.048 / b_rms)
                         bgm_loaded = True
-                        print(f"[Audio v30.0] Loaded Kaliyuga Dark Cinema Bed: {rel_p}")
+                        print(f"[Audio v31.0] Loaded Dark Cinema Bed: {rel_p}")
                         break
             except Exception as _be:
-                print(f"[Audio v30.0] BGM load warn ({rel_p}): {_be}")
+                print(f"[Audio v31.0] BGM load warn ({rel_p}): {_be}")
     if not bgm_loaded:
-        f0 = 72.0 if bgm_mode != "thriller_tick" else 82.0
+        f0 = 68.0 if bgm_mode != "thriller_tick" else 76.0
         pulse = 0.65 + 0.35 * np.sin(2 * np.pi * 1.45 * t)
         bgm += (0.095 * np.sin(2 * np.pi * f0 * t) + 0.048 * np.sin(2 * np.pi * (f0 * 2.0) * t)) * pulse
 
-    def _overlay_real_sfx(rel_candidates: list[str], at_s: float, target_peak: float = 0.42):
+    sfx = np.zeros(n_tot, dtype=np.float32)
+
+    def _overlay_real_sfx(rel_candidates: list[str], at_s: float, target_peak: float = 0.44):
         for rp in rel_candidates:
             fp = os.path.join(repo_root, rp)
             if os.path.exists(fp):
@@ -620,11 +686,8 @@ def build_soundtrack(act1_wav: str, act2_wav: str, bgm_mode: str, out_wav: str, 
                     pass
         return False
 
-    # Procedural Kaliyuga Slash + Impact Boom SFX synced to dramatic panel cuts!
-    sfx = np.zeros(n_tot, dtype=np.float32)
-
-    def _add_riser(end_s: float, dur: float = 1.25, amp: float = 0.22):
-        """1.25s cinematic tension riser swelling right into twists & cliffhangers."""
+    def _add_sub_riser(end_s: float, dur: float = 1.45, amp: float = 0.26):
+        """Dark sub-bass riser swelling cleanly into the climax cut."""
         s0 = max(0, int((end_s - dur) * sr))
         s1 = min(n_tot, int(end_s * sr))
         ln = s1 - s0
@@ -632,38 +695,14 @@ def build_soundtrack(act1_wav: str, act2_wav: str, bgm_mode: str, out_wav: str, 
             return
         tt = np.arange(ln, dtype=np.float32) / float(sr)
         prog = tt / float(dur)
-        freq = 65.0 + 340.0 * (prog ** 2.2)
+        freq = 42.0 + 185.0 * (prog ** 2.3)
         phase = 2.0 * np.pi * np.cumsum(freq) / float(sr)
         nz = rng.standard_normal(ln).astype(np.float32)
-        nz_sm = np.convolve(nz, np.ones(12, dtype=np.float32) / 12.0, mode="same")
-        env = (prog ** 2.4) * np.minimum(1.0, (dur - tt) / 0.04)
-        sfx[s0:s1] += (0.55 * np.sin(phase) + 0.45 * nz_sm) * env * amp
+        nz_sm = np.convolve(nz, np.ones(16, dtype=np.float32) / 16.0, mode="same")
+        env_r = (prog ** 2.2) * np.minimum(1.0, (dur - tt) / 0.04)
+        sfx[s0:s1] += (0.68 * np.sin(phase) + 0.32 * nz_sm) * env_r * amp
 
-    def _add_heartbeat(start_s: float, end_s: float, bpm: float = 92.0, amp: float = 0.24):
-        """v28.1 Tension lub-dub heartbeat pulsing before major twists."""
-        step = 60.0 / max(40.0, bpm)
-        t_cur = max(0.0, start_s)
-        while t_cur < end_s - 0.25:
-            for off, f0, f1, a_m in ((0.0, 68.0, 38.0, amp), (0.16, 56.0, 32.0, amp * 0.68)):
-                i0 = max(0, int((t_cur + off) * sr))
-                m = min(int(0.14 * sr), n_tot - i0)
-                if m > 40:
-                    lt = np.arange(m, dtype=np.float32) / float(sr)
-                    ph = 2.0 * np.pi * np.cumsum(f0 * ((f1 / f0) ** (lt / 0.14))) / float(sr)
-                    sfx[i0:i0 + m] += a_m * np.sin(ph) * np.exp(-lt * 22.0)
-            t_cur += step
-
-    def _add_tinnitus(start_s: float, dur: float = 0.42, amp: float = 0.055):
-        """v28.1 Anime psychological shock ringing (3.8kHz subtle sheen during Strategic Silence)."""
-        i0 = max(0, int(start_s * sr))
-        m = min(int(dur * sr), n_tot - i0)
-        if m <= 100:
-            return
-        lt = np.arange(m, dtype=np.float32) / float(sr)
-        env = np.minimum(1.0, lt / 0.04) * np.exp(-lt * 4.5)
-        sfx[i0:i0 + m] += amp * np.sin(2.0 * np.pi * 3850.0 * lt) * env
-
-    def _add_boom(s: float, dur=0.72, f_start=155.0, f_end=32.0, amp=0.38):
+    def _add_boom(s: float, dur=0.78, f_start=155.0, f_end=30.0, amp=0.44):
         i0 = max(0, int(s * sr))
         m = min(int(dur * sr), n_tot - i0)
         if m <= 0:
@@ -671,73 +710,90 @@ def build_soundtrack(act1_wav: str, act2_wav: str, bgm_mode: str, out_wav: str, 
         lt = np.arange(m, dtype=np.float32) / float(sr)
         freq = f_start * ((f_end / f_start) ** (lt / dur))
         ph = 2 * np.pi * np.cumsum(freq) / float(sr)
-        env = np.exp(-lt * 4.8) * np.minimum(1.0, lt / 0.01)
-        sfx[i0:i0 + m] += amp * np.sin(ph) * env
+        env_b = np.exp(-lt * 4.6) * np.minimum(1.0, lt / 0.01)
+        sfx[i0:i0 + m] += amp * np.sin(ph) * env_b
 
-    def _add_slash(s: float, dur=0.28, amp=0.26):
-        i0 = max(0, int((s - 0.06) * sr))
+    def _add_slash(s: float, dur=0.28, amp=0.30):
+        i0 = max(0, int((s - 0.05) * sr))
         m = min(int(dur * sr), n_tot - i0)
         if m <= 0:
             return
         lt = np.arange(m, dtype=np.float32) / float(sr)
-        env = np.sin(np.pi * lt / dur) ** 1.5
+        env_s = np.sin(np.pi * lt / dur) ** 1.5
         wn = rng.standard_normal(m).astype(np.float32)
         wn = np.convolve(wn, np.ones(5, dtype=np.float32) / 5.0, mode="same")
-        sweep = np.sin(2 * np.pi * np.cumsum(1400 * np.exp(-lt * 5.0)) / float(sr)) * 0.25
-        sfx[i0:i0 + m] += amp * (wn + sweep) * env
+        sweep = np.sin(2 * np.pi * np.cumsum(1450 * np.exp(-lt * 5.0)) / float(sr)) * 0.28
+        sfx[i0:i0 + m] += amp * (wn + sweep) * env_s
 
-    # v30.0 KALIYUGA PUNCHY CINEMA SFX: deep opening boom + crisp whoosh/slash/impact on every dramatic cut!
+    # Opening impact hit
     if not _overlay_real_sfx(["assets/sfx/kaliyuga_boom.wav", "assets/sfx/boom.wav", "resources/sfx/boom.wav"], 0.04, 0.46):
-        _add_boom(0.04, 0.75, 155.0, 34.0, 0.42)
+        _add_boom(0.04, 0.75, 155.0, 32.0, 0.44)
 
+    # Exact-timestamp slash/boom SFX + 0.4s BGM swell envelope on impact/climax cuts
+    swell_env = np.ones(n_tot, dtype=np.float32)
+    climax_times = []
     for st_frac, tr_type in (cut_events or []):
-        st_s = max(0.05, st_frac * twist_t - 0.10)
+        st_s = max(0.05, st_frac * twist_t)
+        if tr_type in ("impact", "sakuga", "climax"):
+            # Brief 0.40s BGM swell on impact beat
+            sw0 = max(0, int(st_s * sr))
+            sw1 = min(n_tot, int((st_s + 0.40) * sr))
+            if sw1 > sw0:
+                swell_env[sw0:sw1] = np.maximum(swell_env[sw0:sw1], 1.35)
+        if tr_type == "climax":
+            climax_times.append(st_s)
         if tr_type == "slash":
-            if not _overlay_real_sfx(["assets/sfx/kaliyuga_slash.wav", "assets/sfx/kaliyuga_whoosh.wav", "assets/sfx/whoosh.wav"], max(0.0, st_s - 0.08), 0.44):
+            if not _overlay_real_sfx(["assets/sfx/kaliyuga_slash.wav", "assets/sfx/kaliyuga_whoosh.wav"], max(0.0, st_s - 0.06), 0.46):
                 _add_slash(st_s, 0.28, 0.34)
         elif tr_type == "impact":
-            if not _overlay_real_sfx(["assets/sfx/kaliyuga_boom.wav", "assets/sfx/boom.wav"], st_s, 0.52):
-                _add_boom(st_s, 0.85, 165.0, 32.0, 0.44)
-        elif tr_type == "sakuga":
-            _overlay_real_sfx(["assets/sfx/kaliyuga_slash.wav", "resources/sfx/glitch.wav"], max(0.0, st_s - 0.06), 0.42)
-            if not _overlay_real_sfx(["assets/sfx/kaliyuga_boom.wav", "assets/sfx/boom.wav"], st_s, 0.58):
-                _add_boom(st_s, 1.05, 190.0, 28.0, 0.50)
+            _overlay_real_sfx(["assets/sfx/kaliyuga_slash.wav"], max(0.0, st_s - 0.04), 0.36)
+            if not _overlay_real_sfx(["assets/sfx/kaliyuga_boom.wav", "assets/sfx/boom.wav"], st_s, 0.54):
+                _add_boom(st_s, 0.82, 165.0, 30.0, 0.46)
+        elif tr_type in ("sakuga", "climax"):
+            _overlay_real_sfx(["assets/sfx/kaliyuga_slash.wav"], max(0.0, st_s - 0.05), 0.44)
+            if not _overlay_real_sfx(["assets/sfx/kaliyuga_boom.wav", "assets/sfx/boom.wav"], st_s, 0.60):
+                _add_boom(st_s, 1.00, 185.0, 28.0, 0.52)
         elif tr_type == "whip":
-            if not _overlay_real_sfx(["assets/sfx/kaliyuga_whoosh.wav", "assets/sfx/whoosh.wav"], max(0.0, st_s - 0.06), 0.38):
+            if not _overlay_real_sfx(["assets/sfx/kaliyuga_whoosh.wav", "assets/sfx/whoosh.wav"], max(0.0, st_s - 0.05), 0.38):
                 _add_slash(st_s, 0.22, 0.26)
         else:
-            # Subtle crisp cinematic whoosh on regular scene cuts (Kaliyuga 2099 signature feel!)
-            _overlay_real_sfx(["assets/sfx/kaliyuga_whoosh.wav", "assets/sfx/whoosh.wav"], max(0.0, st_s - 0.06), 0.24)
+            _overlay_real_sfx(["assets/sfx/kaliyuga_whoosh.wav", "assets/sfx/whoosh.wav"], max(0.0, st_s - 0.05), 0.22)
 
-    # Cinema riser into cliffhanger + 0.28s beat-drop + massive boom on end card!
-    _overlay_real_sfx(["assets/sfx/riser.wav", "resources/sfx/riser.wav"], max(0.0, twist_t - 2.4), 0.30)
-    pre_sil = max(0.0, twist_t - 3.6)
-    # v28.1 5th Audio Layer: Subtle "Kankyo On" Ambient Atmosphere Bed (filtered rain/night air at -24dB)
+    # Dark sub-bass riser leading cleanly into the first climax cut (or pre-cliffhanger)
+    riser_target_s = climax_times[0] if climax_times else max(1.6, cliff_line_s - 0.60)
+    _add_sub_riser(riser_target_s, dur=1.45, amp=0.26)
+    _overlay_real_sfx(["assets/sfx/riser.wav", "resources/sfx/riser.wav"], max(0.0, riser_target_s - 1.5), 0.28)
+
+    # Subtle ambient atmosphere bed (-26dB)
     amb_nz = rng.standard_normal(n_tot).astype(np.float32)
     amb_k = np.ones(18, dtype=np.float32) / 18.0
-    amb_bed = np.convolve(amb_nz, amb_k, mode="same") * 0.016
+    amb_bed = np.convolve(amb_nz, amb_k, mode="same") * 0.012
 
-    env = np.ones(n_tot, dtype=np.float32)
-    env[int(pre_sil * sr):int((pre_sil + 0.28) * sr)] = 0.08
-    # v28.1 Strategic Silence ("Ma"): 0.35s dead-drop right before climax twist_t + shock tinnitus
-    ma_s0 = max(0, int((twist_t - 0.35) * sr))
-    ma_s1 = min(n_tot, int(twist_t * sr))
-    env[ma_s0:ma_s1] = 0.04
-    env[int(twist_t * sr):] = 0.12
+    # v31.0 FULL 0.55s BGM-DROP SILENCE BEAT right before final cliffhanger line for maximum goosebumps!
+    env = swell_env.copy()
+    drop_end = max(0.60, min(twist_t - 0.2, cliff_line_s))
+    drop_start = max(0.0, drop_end - 0.55)
+    d0 = int(drop_start * sr)
+    d1 = int(drop_end * sr)
+    env[d0:d1] = 0.0
+    # Smooth 20ms fade-out into silence drop & 25ms recovery after cliffhanger hits
+    fade_n = min(int(0.02 * sr), d0)
+    if fade_n > 1:
+        env[d0 - fade_n:d0] *= np.linspace(1.0, 0.0, fade_n, dtype=np.float32)
+    # Keep end card clean & atmospheric
+    env[int(twist_t * sr):] = 0.14
     bgm = (bgm + amb_bed) * env
-    _add_heartbeat(max(0.4, twist_t - 3.4), max(0.5, twist_t - 0.45), bpm=96.0, amp=0.22)
-    _add_riser(max(0.4, twist_t - 0.35), dur=1.20, amp=0.20)
-    _add_tinnitus(max(0.0, twist_t - 0.35), dur=0.40, amp=0.05)
-    if not _overlay_real_sfx(["assets/sfx/boom.wav", "resources/sfx/boom.wav"], twist_t, 0.56):
-        _add_boom(twist_t, 2.2, 98.0, 30.0, 0.50)
 
-    # Smooth envelope-following sidechain ducking on BGM (SFX stays punchy!)
-    win = max(1, int(0.08 * sr))
+    # Massive end-card cliffhanger boom
+    if not _overlay_real_sfx(["assets/sfx/kaliyuga_boom.wav", "assets/sfx/boom.wav"], twist_t, 0.56):
+        _add_boom(twist_t, 2.0, 98.0, 28.0, 0.50)
+
+    # Precision Sidechain BGM Ducking: -14dB (0.20x) under voice so narration owns 100% clarity!
+    win = max(1, int(0.07 * sr))
     v_abs = np.abs(mix)
     kernel = np.ones(win, dtype=np.float32) / float(win)
     v_env = np.convolve(v_abs, kernel, mode="same")
-    # v30.0 Deep Cinema Sidechain: ducks BGM cleanly to 0.28x while narrator speaks so voice owns 100% clarity
-    duck = np.clip(1.0 - np.minimum(1.0, v_env / 0.045) * 0.72, 0.28, 1.0)
+    duck = np.clip(1.0 - np.minimum(1.0, v_env / 0.042) * 0.80, 0.20, 1.0)
     out = np.tanh((mix + (bgm * duck) + sfx) * 0.92) * 0.95
 
     with wave.open(out_wav, "wb") as wf:
@@ -754,6 +810,8 @@ def build_soundtrack(act1_wav: str, act2_wav: str, bgm_mode: str, out_wav: str, 
         "p2_s": p2 / float(sr),
         "twist_t": twist_t,
         "total_dur": total_dur,
+        "bgm_drop_window": (round(drop_start, 3), round(drop_end, 3)),
+        "tempo": round(tempo, 3),
     }
     return out_wav, twist_t, total_dur, meta
 
@@ -810,9 +868,18 @@ def render_episode_dual(storyboard: dict, panel_paths: dict, act1_wav: str, act2
             else:
                 tr = "cut"
             c["trans"] = tr
+        al = str(c.get("action_level") or "normal").lower().strip()
+        if al == "climax" and tr not in ("sakuga", "impact"):
+            tr = "sakuga"
+            c["trans"] = tr
+        elif al == "impact" and tr == "cut":
+            tr = "impact"
+            c["trans"] = tr
         if idx_c > 0:
-            if tr != "cut":
-                cut_events.append((idx_c / float(len(cuts)), tr))
+            if al == "climax":
+                cut_events.append((idx_c / float(len(cuts)), "climax"))
+            elif al == "impact" or tr != "cut":
+                cut_events.append((idx_c / float(len(cuts)), tr if tr != "cut" else "impact"))
             elif idx_c % 2 == 1:
                 cut_events.append((idx_c / float(len(cuts)), "cut"))
 
@@ -824,7 +891,31 @@ def render_episode_dual(storyboard: dict, panel_paths: dict, act1_wav: str, act2
     n_end = int(1.6 * fps)
     fpc = n_vo / float(len(cuts))
 
-    # v27.2 EXACT PER-TURN MILLISECOND TIMINGS (from voice_engine.py .timings.json) with waveform fallback!
+    # v31.0 KINETIC 4-6 WORD SUBTITLES (100% exact word-for-word match with cleaned audio timings!)
+    def _chunk_kinetic_4_6(s0: float, s1: float, spk_i: str, txt_i: str) -> list[tuple[float, float, str, str]]:
+        words = txt_i.split()
+        if len(words) <= 6:
+            return [(s0, s1, spk_i, txt_i)]
+        # Split into balanced 4-6 word beats
+        n_chunks = max(2, int(math.ceil(len(words) / 5.0)))
+        chunks = []
+        base_sz = len(words) // n_chunks
+        rem = len(words) % n_chunks
+        idx = 0
+        for ci_w in range(n_chunks):
+            sz = base_sz + (1 if ci_w < rem else 0)
+            chunks.append(" ".join(words[idx:idx + sz]))
+            idx += sz
+        tot_chars = max(1, sum(len(ch) for ch in chunks))
+        dur_span = max(0.1, s1 - s0)
+        cur_t = s0
+        out_c = []
+        for ch in chunks:
+            dt = dur_span * (len(ch) / float(tot_chars))
+            out_c.append((cur_t, cur_t + dt, spk_i, ch))
+            cur_t += dt
+        return out_c
+
     def _load_exact_timings(wav_path: str, raw_arr: np.ndarray, dlg: list[dict], offset_s: float):
         tpath = wav_path + ".timings.json"
         if os.path.exists(tpath):
@@ -842,21 +933,16 @@ def render_episode_dual(storyboard: dict, panel_paths: dict, act1_wav: str, act2
                     txt_i = re.sub(r"\*{1,2}", "", str(item.get("line") or "")).strip()
                     if not txt_i:
                         continue
-                    # Split long lines into crisp 2-part subtitle chunks if > 52 chars
-                    words = txt_i.split()
-                    if len(txt_i) > 52 and len(words) >= 6:
-                        mid = len(words) // 2
-                        p_a, p_b = " ".join(words[:mid]), " ".join(words[mid:])
-                        tm = s0 + (s1 - s0) * (len(p_a) / float(max(1, len(p_a) + len(p_b))))
-                        out_w.append((s0, tm, spk_i, p_a))
-                        out_w.append((tm, s1, spk_i, p_b))
-                    else:
-                        out_w.append((s0, s1, spk_i, txt_i))
+                    out_w.extend(_chunk_kinetic_4_6(s0, s1, spk_i, txt_i))
                 if out_w:
                     return out_w
             except Exception:
                 pass
-        return align_dialogue_to_audio(raw_arr, audio_meta["sr"], dlg, offset_s=offset_s)
+        raw_fb = align_dialogue_to_audio(raw_arr, audio_meta["sr"], dlg, offset_s=offset_s)
+        out_fb = []
+        for (s0, s1, spk_i, txt_i) in raw_fb:
+            out_fb.extend(_chunk_kinetic_4_6(s0, s1, spk_i, txt_i))
+        return out_fb
 
     w1 = _load_exact_timings(act1_wav, audio_meta["raw1"], storyboard.get("act1_dialogue") or [], offset_s=audio_meta["p1_s"])
     w2 = _load_exact_timings(act2_wav, audio_meta["raw2"], storyboard.get("act2_dialogue") or [], offset_s=audio_meta["p2_s"])
@@ -902,8 +988,9 @@ def render_episode_dual(storyboard: dict, panel_paths: dict, act1_wav: str, act2
         if c.get("fx") in ("multipanel", "split") or c.get("layout") == "multipanel":
             c["fx"] = "normal"
             c["layout"] = "fullscreen"
-        if c.get("trans") in ("impact", "sakuga") and c.get("mode") in ("zoom_in", "pan_lr", "pan_rl"):
-            c["mode"] = "crash_zoom"
+        _al_c = str(c.get("action_level") or "normal").lower().strip()
+        if (_al_c in ("impact", "climax") or c.get("trans") in ("impact", "sakuga")) and c.get("mode") in ("zoom_in", "pan_lr", "pan_rl"):
+            c["mode"] = "crash_zoom" if (idx_c % 2 == 0) else "whip_pan"
         # v28.3 ZERO CONSECUTIVE SAME-PANEL GUARD (never freeze on 1 panel for 11 seconds!)
         if idx_c > 0 and len(imgs) > 1 and c.get("panel") == cuts[idx_c - 1].get("panel"):
             all_keys = list(imgs.keys())
@@ -976,25 +1063,34 @@ def render_episode_dual(storyboard: dict, panel_paths: dict, act1_wav: str, act2
                 if fx == "twist_shock" or _ang == "dutch_tilt" or (_mood_c in ("mind_game", "danger") and ci % 3 == 1):
                     im = _apply_dutch_tilt(im, deg=2.6 if (ci % 2 == 0) else -2.6)
                     arr = np.array(im, dtype=np.uint8)
-                bw = (tr in ("impact", "sakuga") or fx == "twist_shock") and lf in (0, 1)
-                flare_a = (1.0 - lf / 6.0) * 0.78 if (tr in ("slash", "impact", "sakuga") and lf < 6) else 0.0
+                al_f = str(c.get("action_level") or "normal").lower().strip()
+                is_high_action = (al_f in ("impact", "climax") or tr in ("impact", "sakuga") or fx == "twist_shock")
+                # 2-frame white/cyan impact flash right on the cut
+                imp_flash = (lf + 1) if (is_high_action and lf in (0, 1)) else 0
+                flare_a = (1.0 - lf / 6.0) * 0.78 if ((is_high_action or tr == "slash") and lf < 6) else 0.0
                 chroma_px = 0
                 flash_a = 0.0
                 speed_a = 0
-                if tr in ("impact", "sakuga") and lf < 6:
-                    flash_a = (1.0 - lf / 6.0) * (0.75 if tr == "sakuga" else 0.45)
-                    chroma_px = int((1.0 - lf / 6.0) * 12)
+                if is_high_action and lf < 6:
+                    flash_a = (1.0 - lf / 6.0) * (0.55 if al_f == "climax" or tr == "sakuga" else 0.35)
+                    chroma_px = int((1.0 - lf / 6.0) * 10)
                 elif "chroma" in fx and lf < 8:
-                    chroma_px = 7
-                if ("shake" in fx or tr in ("impact", "sakuga")) and lf < 14:
-                    speed_a = int(110 * (1.0 - lf / 14.0))
+                    chroma_px = 6
+                if (is_high_action or "shake" in fx or mode == "whip_pan") and lf < 12:
+                    speed_a = int(130 * (1.0 - lf / 12.0))
 
+                # 5-frame micro camera shake (±14px decaying smoothly)
                 shake = (0, 0)
-                if ("shake" in fx or fx == "twist_shock" or tr in ("impact", "sakuga")) and lf < 14:
-                    mag = ((1.0 - lf / 14.0) ** 1.4) * (20 if tr == "sakuga" else 12)
-                    shake = (int(math.sin(lf * 4.3) * mag), int(math.cos(lf * 5.1) * mag))
+                if (is_high_action or "shake" in fx) and lf < 6:
+                    mag = ((1.0 - lf / 6.0) ** 1.2) * 14.0
+                    shake = (int(round(math.sin(lf * 2.7 + 0.6) * mag)), int(round(math.cos(lf * 3.4) * mag)))
 
-                arr = apply_fx(arr, fi, fx_mode, accent, shake=shake, chroma=chroma_px, bw_flash=bw, speedlines_alpha=speed_a, flash_alpha=flash_a, flare_alpha=flare_a)
+                arr = apply_fx(
+                    arr, fi, fx_mode, accent,
+                    shake=shake, chroma=chroma_px, bw_flash=False,
+                    speedlines_alpha=speed_a, flash_alpha=flash_a, flare_alpha=flare_a,
+                    impact_flash_frame=imp_flash,
+                )
                 clean_im = Image.fromarray(arr)
                 if int((fi + 1) / fpc) != ci:
                     prev_clean_frame = clean_im.copy()
@@ -1030,6 +1126,6 @@ def render_episode_dual(storyboard: dict, panel_paths: dict, act1_wav: str, act2
         ret = proc.wait()
         if ret != 0:
             raise RuntimeError(f"FFmpeg encode failed ({ret}) for {out_mp4}")
-        print(f"[Compositor v29.0 Kaliyuga Cinema Master] Rendered {'16:9' if is_16x9 else '9:16'} -> {out_mp4}")
+        print(f"[Compositor v31.0 Ultra-Max Anime Cinema] Rendered {'16:9' if is_16x9 else '9:16'} -> {out_mp4}")
 
     return round(twist_t, 2), round(total_dur, 2)

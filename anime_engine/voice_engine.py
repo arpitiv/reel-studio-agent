@@ -333,6 +333,50 @@ def _fix_narrator_male_grammar(line: str) -> str:
     return out
 
 
+def sanitize_hinglish_dub_line(line: str) -> str:
+    """
+    v31.0 HARD HINGLISH DUB SANITIZER (100% shared by Script, TTS, and Subtitles):
+    - Bans stiff Sanskrit words (dhwansh, vibhram, pratishodh, sanhari)
+    - Fixes broken English-verb Hinglish (ignites hoti hai, attack aati hai, kaamp utha attack)
+    - Enforces Roman-only ASCII + male narrator grammar + typo scrubbing
+    """
+    if not line:
+        return ""
+    s = _sanitize_roman_hinglish(_scrub_common_typos(re.sub(r"\*{1,2}", "", str(line)).strip()))
+    # 1. Ban stiff Sanskrit / unnatural words -> punchy anime-dub Hindi
+    replacements = [
+        (r"\bdhwansh\b", "tabahi"),
+        (r"\bvibhram\b", "dhokha"),
+        (r"\bpratishodh\b", "badla"),
+        (r"\bsanhari\b", "khatarnaak"),
+        (r"\bghanere\b", "ghane"),
+        (r"\bbadal\s+dita\b", "badal deta hai"),
+        # 2. Fix broken English-verb Hinglish hybrids
+        (r"\bignites\s+hoti\s+hai\b", "jaag uthti hai"),
+        (r"\bignites\s+hota\s+hai\b", "jaag uthta hai"),
+        (r"\bignite\s+hoti\s+hai\b", "jaag uthti hai"),
+        (r"\bkaamp\s+utha\s+attack\s+aati\s+hai\b", "khatarnaak hamla hota hai"),
+        (r"\bkaamp\s+utha\s+attack\b", "khatarnaak hamla"),
+        (r"\battack\s+aati\s+hai\b", "hamla hota hai"),
+        (r"\battack\s+aata\s+hai\b", "hamla hota hai"),
+        (r"\bset\s+karti\s+hai\b", "bichhati hai"),
+        (r"\bshatter\s+hoti\s+hai\b", "toot jati hai"),
+        (r"\bshatter\s+hote\s+hain\b", "toot jate hain"),
+        (r"\bexplode\s+hota\s+hai\b", "phat padta hai"),
+    ]
+    for pat, rep in replacements:
+        def _keep_case(m, _r=rep):
+            if m.group(0).isupper():
+                return _r.upper()
+            if m.group(0)[0].isupper():
+                return _r[0].upper() + _r[1:]
+            return _r
+        s = re.sub(pat, _keep_case, s, flags=re.IGNORECASE)
+    s = _fix_narrator_male_grammar(s)
+    s = re.sub(r"\s{2,}", " ", s).strip()
+    return s
+
+
 def _dedupe_narrator_lines(lines: list[dict]) -> list[dict]:
     """v30.0 Dedupe Guard: removes accidental duplicate or near-duplicate consecutive lines (e.g. repeated cliffhanger)."""
     out = []
@@ -356,7 +400,7 @@ def _master_cinema_voice(wav_in: str, wav_out: str, sr: int = 24000):
     import subprocess
     af = (
         "highpass=f=85,"
-        "silenceremove=start_periods=1:start_silence=0.04:start_threshold=-36dB:stop_periods=-1:stop_duration=0.26:stop_threshold=-34dB,"
+        "silenceremove=start_periods=1:start_silence=0.04:start_threshold=-36dB:stop_periods=-1:stop_duration=0.42:stop_threshold=-36dB,"
         "equalizer=f=140:t=q:w=1.2:g=2.2,"
         "equalizer=f=360:t=q:w=1.0:g=-2.2,"
         "equalizer=f=3200:t=q:w=1.1:g=3.8,"
@@ -386,12 +430,10 @@ def _synthesize_single_speaker_pcm(
     """
     clean_list = []
     for ln in text_lines:
-        s = _sanitize_roman_hinglish(_scrub_common_typos(re.sub(r"\*{1,2}", "", ln).strip()))
-        # Strip excessive ellipses that trigger slow sleepy whispering in Gemini TTS
-        s = re.sub(r"\.{3,}", ",", s).strip()
+        s = sanitize_hinglish_dub_line(ln)
         if s:
             if not s.endswith((".", "!", "?")):
-                s += "!"
+                s += "."
             clean_list.append(s)
     raw_clean = "\n".join(clean_list)
     if not raw_clean:
@@ -400,12 +442,12 @@ def _synthesize_single_speaker_pcm(
     word_count = max(1, len(spoken_text.split()))
     max_ok_bytes = int(max(18.0, word_count * 0.72 + 5.0) * 24000 * 2)
 
-    # v30.1 HIGH-ENERGY ACTION ANIME DUB PROMPT (ZERO slow whisper, ZERO heavy breathing, instant 0-3s YT/IG hook!)
+    # v31.0 ULTRA-MAX ANIME DUB PACING: crisp JJK / Solo Leveling Hindi-dub intensity, natural 1.0x cadence with intentional dramatic breaths!
     directed_prompt = (
-        "Speak as an intense, high-energy, fast-paced Hindi action-anime trailer narrator (Solo Leveling / Kaliyuga 2099 Hindi Dub style). "
-        "Deliver every line with crisp, bold, urgent energy, sharp vocal punch, and rising hype toward the climax. "
-        "Keep the pace tight and gripping for YouTube Shorts — STRICTLY NO slow whispering, NO heavy breathing/gasping, NO sleepy pauses. "
-        "Read ONLY the lines below:\n"
+        "Perform this Hindi-English action anime narration like a top Jujutsu Kaisen / Solo Leveling Hindi Dub trailer narrator. "
+        "Speak with commanding, sharp, emotionally charged studio clarity at a natural cinematic pace (NEVER rush like a newsreader, NEVER whisper or gasp). "
+        "Give a brief 0.3s dramatic breath before the power-awakening and climax beats, and deliver the final cliffhanger with chilling authority. "
+        "Read EVERY word verbatim — do NOT swap or alter any word:\n"
         + spoken_text
     )
     attempts = [
@@ -509,7 +551,7 @@ def _try_gemini_two_speaker_tts(
     # v30.0 Scrub typos, strip non-Latin □□□□ glyphs, fix male narrator grammar, and dedupe repeated lines
     narrator_lines: list[dict] = []
     for item in cleaned:
-        txt = _fix_narrator_male_grammar(_sanitize_roman_hinglish(_scrub_common_typos(str(item.get("line") or "").strip())))
+        txt = sanitize_hinglish_dub_line(str(item.get("line") or ""))
         if txt:
             narrator_lines.append({"speaker": "NARRATOR", "line": txt})
     narrator_lines = _dedupe_narrator_lines(narrator_lines)
@@ -614,11 +656,11 @@ def generate_full_episode_audio(
     c1 = sanitize_dialogue_gender(act1_dialogue, speaker_a, voice_a, speaker_b, voice_b)
     c2 = sanitize_dialogue_gender(act2_dialogue, speaker_a, voice_a, speaker_b, voice_b)
     n1 = _dedupe_narrator_lines([
-        {"speaker": "NARRATOR", "line": _fix_narrator_male_grammar(_sanitize_roman_hinglish(_scrub_common_typos(str(x.get("line") or "").strip())))}
+        {"speaker": "NARRATOR", "line": sanitize_hinglish_dub_line(str(x.get("line") or ""))}
         for x in c1 if str(x.get("line") or "").strip()
     ])
     n2 = _dedupe_narrator_lines([
-        {"speaker": "NARRATOR", "line": _fix_narrator_male_grammar(_sanitize_roman_hinglish(_scrub_common_typos(str(x.get("line") or "").strip())))}
+        {"speaker": "NARRATOR", "line": sanitize_hinglish_dub_line(str(x.get("line") or ""))}
         for x in c2 if str(x.get("line") or "").strip()
     ])
     all_lines = n1 + n2

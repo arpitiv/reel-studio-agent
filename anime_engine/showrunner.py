@@ -9,6 +9,7 @@ from anime_engine.categories import CATEGORIES, FLAVORS, COPYRIGHT_GUARD_RULE
 
 DEFAULT_SEASON_EPISODES = 10
 from anime_engine.key_pool import call_llm_json
+from anime_engine.voice_engine import sanitize_hinglish_dub_line
 
 
 def _load_json(path: str, default):
@@ -647,24 +648,27 @@ def write_episode_storyboard(season_id: str, ep_num: int, data_dir: str) -> dict
     char_b = chars[1] if len(chars) > 1 else {"name": "AIRA", "visual_dna": "silver-haired anime rival in white cloak", "seed": 654321}
 
     sys_prompt = (
-        "You are India's #1 Hinglish Anime Showrunner & Storyboard Director (KALIYUGA 2099 1:04 benchmark tier). "
-        "Write a goosebumps 58-63 second KALIYUGA 2099 3RD-PERSON SOLO CINEMA NARRATOR Anime Episode where EVERY SINGLE LINE uses speaker=\"NARRATOR\" "
+        "You are India's #1 Hinglish Anime Showrunner & Storyboard Director (v31.0 ULTRA-MAX 10/10 ANIME CINEMA — Jujutsu Kaisen / Solo Leveling Hindi-Dub tier). "
+        "Write a goosebumps 52-58 second 3RD-PERSON SOLO CINEMA NARRATOR Anime Episode where EVERY SINGLE LINE uses speaker=\"NARRATOR\" "
         "and is written in 100% 3RD-PERSON EPIC STORYTELLING (NEVER 1st-person 'Main... karungi/karunga' — zero speaker confusion!). "
-        "Write 7 lines in act1_dialogue and 7 lines in act2_dialogue = 14 EPIC NARRATION LINES (each line 9-14 words, using '...' or '—' for dramatic cinema pauses, with 1-3 ALL-CAPS power words like 'AAKHIRI SHEHAR', 'KAAMP UTHA', 'KHATAM' so they glow gold in subtitles!). "
-        "MANDATORY 6-BEAT KALIYUGA STRUCTURE: "
-        "Beat 1 (Lines 1-2): World + concrete deadly threat hook (establishing cityscape + looming menace); "
-        "Beat 2 (Lines 3-5): Hero introduced in danger + hidden power/weapon tease; "
-        "Beat 3 (Lines 6-8): Giant confrontation / rival trap where everyone else flees, par Hero ek kadam bhi peeche nahi hata!; "
-        "Beat 4 (Lines 9-11): Explosive awakening & signature power clash (visceral visual action, ZERO confusing tech jargon like 'neural core' or 'pawn blocks'!); "
-        "Beat 5 (Lines 12-13): Devastating strike & enemy brought to its knees; "
-        "Beat 6 (Line 14): Chilling cliffhanger reveal ('Par khel abhi KHATAM nahi hua tha... upar aasmaan mein unka ASLI BAADSHAH jaag chuka tha!'). "
-        "STRICT LANGUAGE RULE: 100% Roman-script Hinglish ONLY (ZERO Devanagari characters, ZERO ** asterisks, ZERO duplicate lines!). "
-        "MANDATORY KALIYUGA SHOT-TYPE VARIETY (STRICTLY MAX 25% CLOSE-UPS — NEVER 14 HEADSHOTS!): "
-        "Rotate shot_type across panels p1..p14: p1=wide_establishing (city/world), p2=full_body_threat (giant enemy/villain), p3=crowd_chaos or wide_action, "
-        "p4=scale_backview (small hero from behind facing towering threat), p5=macro_prop_insert (glowing fist/weapon/artifact), p6=dramatic_closeup, "
-        "p7=wide_clash, p8=full_body_action (awakening aura), p9=wide_action, p10=macro_prop_insert, p11=full_body_action (mid-air leap/strike), "
-        "p12=wide_clash (massive explosion/slash), p13=boss_reveal (shadowy mastermind on high throne/rooftop), p14=dramatic_closeup (cliffhanger smirk/eyes). "
-        "For visual cuts: mode in [zoom_in, zoom_out, crash_zoom, pan_lr, pan_rl], fx in [normal, shake, chroma, twist_shock] (NEVER multipanel or split), "
+        "LINE 1 (0:00-0:03) BRUTAL MID-ACTION SCROLL-STOPPER HOOK: STRICTLY BAN boring scenery openers like 'Neon se jagmagata skyline...' or 'Raat ka andhera tha...'. "
+        "Line 1 MUST drop the viewer mid-explosion/mid-threat (e.g., 'Teen second baad poora shehar rakh hone wala tha — aur Kaven muskuraya!'). "
+        "Write 7 lines in act1_dialogue and 7 lines in act2_dialogue = 14 PUNCHY JJK/SOLO-LEVELING HINDI-DUB LINES (STRICTLY 6-10 words per line, using '...' or '—' for dramatic breath pauses, with 1-2 ALL-CAPS power words like 'RAKH', 'KAAMP', 'KHATAM', 'CHIR' so they glow gold/cyan in subtitles!). "
+        "HARD GRAMMAR & STYLE BAN: STRICTLY FORBID stiff Sanskrit words (dhwansh, vibhram, pratishodh, sanhari, ghanere) and broken English-verb Hinglish (ignites hoti hai, attack aati hai, kaamp utha attack, badal dita). Enforce 100% natural spoken Hindi-dub grammar & strict Hindi gender agreement! "
+        "MANDATORY 6-BEAT ANIME CINEMA STRUCTURE: "
+        "Beat 1 (Lines 1-2): Brutal mid-action 0-3s hook + immediate lethal threat; "
+        "Beat 2 (Lines 3-5): Hero in mortal danger + hidden power/weapon tease; "
+        "Beat 3 (Lines 6-8): Rival trap springs — par Hero ek kadam peeche NAHI hata!; "
+        "Beat 4 (Lines 9-11): Explosive power awakening & signature clash (visceral visual action, ZERO tech jargon); "
+        "Beat 5 (Lines 12-13): Devastating impact strike — enemy shattered; "
+        "Beat 6 (Line 14): Chilling episode-specific cliffhanger twist! "
+        "STRICT 1-TO-1 VISUAL-SCRIPT BINDING: Every panel p1..p14 MUST literally depict the EXACT subject and action of its corresponding narration line "
+        "(if Line 6 says 'silver aankhen', panel p6 MUST be an extreme close-up of glowing silver eyes; if Line 9 says 'toofan ki ore daudta', panel p9 MUST be a wide low-angle dynamic sprint into lightning — NEVER random shipping containers, pocket watches, or unrelated props!). "
+        "STRICT CHARACTER DNA LOCK: Use ONLY the named characters (and shadows/silhouettes for faceless foes). NEVER invent random bald men or unlisted faces, and NEVER put text, signage, watches, or logos in prompts. "
+        "UNIFIED STUDIO LOOK: MAPPA / Ufotable dark cel-shaded anime key-art, razor-sharp black ink lineart, dramatic cyan/amber volumetric rim lighting, cinematic 9:16 vertical framing. "
+        "STRICT LANGUAGE RULE: 100% Roman-script Hinglish ONLY (ZERO Devanagari, ZERO ** asterisks, ZERO duplicate lines!). "
+        "For visual cuts: include action_level in [normal, impact, climax] (mark Lines 6, 9, 10, 11, 12, 14 as impact/climax!), "
+        "mode in [zoom_in, zoom_out, crash_zoom, pan_lr, pan_rl, whip_pan], fx in [normal, shake, chroma, twist_shock], "
         "trans in [cut, slash, impact, whip, sakuga], sfx_word ALWAYS empty string \"\". "
         f"{COPYRIGHT_GUARD_RULE}"
     )
@@ -672,14 +676,16 @@ def write_episode_storyboard(season_id: str, ep_num: int, data_dir: str) -> dict
     user_prompt = f"""
 Season: {bible.get('title')} | Episode {ep_num} of {len(bible.get('episodes') or []) or DEFAULT_SEASON_EPISODES}
 Category Style: {cat['art_style']}
-Speaker A: {char_a['name']} (Voice: {cat['voices']['A']}) — Visual DNA: {char_a['visual_dna']}
-Speaker B: {char_b['name']} (Voice: {cat['voices']['B']}) — Visual DNA: {char_b['visual_dna']}
-STRICT HINDI GRAMMAR LOCK: Match Hindi 1st-person verb gender to the speaker's actual voice/character gender (female uses -gi / -rahi hoon / -thi; male uses -ga / -raha hoon / -tha). NEVER give a female speaker 'maarunga' or 'karunga'!
-NATURAL BOLLYWOOD/ANIME-DUB HINGLISH LOCK (CRITICAL — READ EXAMPLES):
-- Write crisp, natural spoken Hindi-English like Solo Leveling / Death Note Hindi Dub or Mirzapur — NEVER awkward literal English translations!
-- BAD (NEVER WRITE): "Mere seene se LAL khoon nikal raha, dimaag mein CHAOS baj raha!" / "Mera PAWN block tumhare MEMORIES ko CORRUPT karti!" / "Ab FINAL move aati!" / "PAIN mujhe kill karega!"
-- GOOD (WRITE LIKE THIS): "Seene se KHOON beh raha hai, par abhi khel KHATAM nahi hua!" / "Meri ek CHAAL teri saari yaadein MITA degi!" / "Ab aakhri CHAAL meri hai... baazi abhi ZINDA hai!" / "Yeh dard mujhe TOD nahi sakta!"
-- ZERO markdown stars (**word**) inside dialogue! Instead, simply CAPITALIZE 1-2 natural punch words (e.g., "KHOON", "KHATAM", "CHECKMATE") so our compositor highlights them in glowing gold!
+Speaker A (IMMUTABLE VISUAL DNA): {char_a['name']} (Gender: {char_a.get('gender', 'male')}) — {char_a['visual_dna']}
+Speaker B (IMMUTABLE VISUAL DNA): {char_b['name']} (Gender: {char_b.get('gender', 'female')}) — {char_b['visual_dna']}
+NATURAL JJK / SOLO-LEVELING HINDI-DUB HINGLISH LOCK (CRITICAL):
+- 6-10 words per line! Crisp, cinematic, goosebumps-inducing Hindi-dub Hinglish.
+- STRICTLY BANNED: stiff Sanskrit ('dhwansh', 'vibhram', 'pratishodh', 'sanhari'), broken English-verb Hinglish ('ignites hoti hai', 'attack aati hai', 'kaamp utha attack'), boring scenery openers ('Neon se jagmagata skyline...').
+- BAD: "Neon se jagmagata skyline par Kaven ki shakti ignites hoti hai!"
+- GOOD: "Teen second baad poora shehar RAKH hone wala tha — aur {char_a['name']} muskuraya!"
+- GOOD: "Uski SILVER aankhen chamki, aur hawa mein bijli garaj uthi!"
+- ZERO markdown stars (**word**). Simply CAPITALIZE 1-2 natural punch words per line.
+- KILLER EPISODE-SPECIFIC END-CARD QUESTION (`comment_cta`): Must ask a sharp, episode-specific shock question tied to THIS episode's twist (NEVER generic "Kya asli baadshah ka raaz aapko hairaan karega?").
 Previous Episode Exact Last Line: {prev_ending}
 Current Episode Locked Beat: {json.dumps(cur_beat, ensure_ascii=False)}
 Next Episode Setup: {json.dumps(next_beat, ensure_ascii=False)}
@@ -690,53 +696,52 @@ Return strict JSON:
   "episode_title": "{cur_beat.get('title', f'Episode {ep_num}') if cur_beat else f'Episode {ep_num}'}",
   "youtube_title": "Viral Hindi-English Shorts title under 70 chars with #Shorts",
   "caption_hashtags": "2-line gripping caption + 8 viral hashtags for YT Shorts & IG Reels",
-  "comment_cta": "1 short cliffhanger question for the end card (under 55 chars)",
-  "closing_line": "Exact last spoken twist line",
+  "comment_cta": "Sharp episode-specific shock question under 54 chars (NEVER generic!)",
+  "closing_line": "Exact last spoken twist line (6-10 words)",
   "act1_dialogue": [
-    {{"speaker": "NARRATOR", "line": "0-3s SCROLL-STOPPER VIRAL HOOK: shocking concrete danger/rule that hooks a total stranger instantly! (8-12 words, ZERO boring scenery!)"}},
-    {{"speaker": "NARRATOR", "line": "Escalating threat: giant enemy or deadly trap closing in right now! (8-12 words)"}},
-    {{"speaker": "NARRATOR", "line": "Everyone else panics or flees — stakes become life-or-death! (8-12 words)"}},
-    {{"speaker": "NARRATOR", "line": "Hero {char_a['name']} introduced in 3rd-person with hidden deadly secret/power! (8-12 words)"}},
-    {{"speaker": "NARRATOR", "line": "Rival {char_b['name']} springs a ruthless trap — par {char_a['name']} ek kadam peeche NAHI hata! (8-12 words)"}},
-    {{"speaker": "NARRATOR", "line": "Hero's hidden power/plan IGNITES — jaw-dropping visual shift! (8-12 words)"}},
-    {{"speaker": "NARRATOR", "line": "Mid-reel twist spike that makes scrolling away impossible! (8-12 words)"}}
+    {{"speaker": "NARRATOR", "line": "0-3s BRUTAL MID-ACTION SCROLL-STOPPER HOOK (6-10 words, ZERO scenery!)"}},
+    {{"speaker": "NARRATOR", "line": "Immediate lethal danger closing in right now (6-10 words)"}},
+    {{"speaker": "NARRATOR", "line": "Chaos erupts — stakes become life-or-death (6-10 words)"}},
+    {{"speaker": "NARRATOR", "line": "Hero {char_a['name']} steps forward with hidden deadly secret (6-10 words)"}},
+    {{"speaker": "NARRATOR", "line": "Rival {char_b['name']} springs ruthless trap — par {char_a['name']} nahi ruka! (6-10 words)"}},
+    {{"speaker": "NARRATOR", "line": "Hero's hidden power AWAKENS — jaw-dropping visual shift! (6-10 words)"}},
+    {{"speaker": "NARRATOR", "line": "Mid-reel twist spike that locks attention (6-10 words)"}}
   ],
   "act2_dialogue": [
-    {{"speaker": "NARRATOR", "line": "Rival unleashes their deadliest attack — aasmaan KAAMP utha! (8-12 words)"}},
-    {{"speaker": "NARRATOR", "line": "Hero leaps straight into the storm with zero fear! (8-12 words)"}},
-    {{"speaker": "NARRATOR", "line": "Explosive signature strike — pure goosebumps action clash! (8-12 words)"}},
-    {{"speaker": "NARRATOR", "line": "One devastating hit — enemy shattered in seconds! (8-12 words)"}},
-    {{"speaker": "NARRATOR", "line": "Smoke clears — enemy drops to its knees, silence falls! (8-12 words)"}},
-    {{"speaker": "NARRATOR", "line": "Par khel abhi KHATAM nahi hua tha... (6-10 words)"}},
-    {{"speaker": "NARRATOR", "line": "Chilling boss/twist reveal + Episode {ep_num + 1} ke liye SUBSCRIBE karo! (8-12 words)"}}
+    {{"speaker": "NARRATOR", "line": "Rival unleashes deadliest strike — aasmaan KAAMP utha! (6-10 words)"}},
+    {{"speaker": "NARRATOR", "line": "Hero sprints straight into the storm with zero fear! (6-10 words)"}},
+    {{"speaker": "NARRATOR", "line": "Explosive signature clash — pure sakuga impact! (6-10 words)"}},
+    {{"speaker": "NARRATOR", "line": "One devastating hit — enemy shattered in seconds! (6-10 words)"}},
+    {{"speaker": "NARRATOR", "line": "Smoke clears — enemy drops to its knees! (6-10 words)"}},
+    {{"speaker": "NARRATOR", "line": "Par asli khel abhi KHATAM nahi hua tha... (6-9 words)"}},
+    {{"speaker": "NARRATOR", "line": "Chilling episode-specific cliffhanger shock reveal! (6-10 words)"}}
   ],
   "panels": [
     {{
       "id": "p1",
-      "shot_type": "wide_establishing / full_body_threat / crowd_chaos / scale_backview / macro_prop_insert / full_body_action / wide_clash / boss_reveal / dramatic_closeup",
+      "shot_type": "wide_action / full_body_threat / crowd_chaos / scale_backview / macro_prop_insert / dramatic_closeup / wide_clash / full_body_action / boss_reveal",
       "focus_char": "A or B or BOTH",
-      "prompt": "Detailed 9:16 vertical full-bleed dark anime cinema action keyframe literally illustrating this exact narration beat (environment + dramatic lighting + dynamic action pose first, then character visual_dna), zero white background, zero close-up headshot, zero text"
+      "prompt": "MAPPA/Ufotable dark cel-shaded anime keyframe LITERALLY depicting Line 1's exact subject & action (inject character visual_dna verbatim if A or B appears), zero random bald men, zero text/logos/watches"
     }}
   ],
   "cuts": [
     {{
       "panel": "p1",
-      "mode": "zoom_in / zoom_out / crash_zoom / pan_lr / pan_rl",
-      "fx": "normal / shake / chroma / multipanel / split / twist_shock",
+      "action_level": "normal / impact / climax",
+      "mode": "zoom_in / zoom_out / crash_zoom / pan_lr / pan_rl / whip_pan",
+      "fx": "normal / shake / chroma / twist_shock",
       "trans": "cut / slash / impact / whip / sakuga",
-      "sfx_word": "optional BOOM! / SLASH! / CRACK! on action hits else empty",
-      "speaker": "{char_a['name']}",
-      "subtitle": "Short punchy Hinglish subtitle line (3-8 words)"
+      "sfx_word": "",
+      "speaker": "NARRATOR",
+      "subtitle": "Exact matching narration line"
     }}
   ]
 }}
-IMPORTANT (10/10 CINEMA + 90% COLD-VIEWER MAGNET RULES):
-- ZERO RECAP BAN: NEVER start with "Pichle episode me..." or any recap. Start 0-3s directly mid-action/shock so a brand-new stranger stops scrolling instantly, while remaining 100% continuous with the previous episode's last line for the Day-31 full movie!
-- 3-8s INVISIBLE CONTEXT WEAVE: Slip the emotional stakes into 1 sharp dialogue line so a cold viewer immediately understands the tension AND gets curious to binge Ep 1!
-- DOUBLE OPEN LOOP ENDING: Final 4s must deliver a forward cliffhanger (subscribe for next ep) + subtle hint of an earlier secret (binge past episodes).
-- PRO CAMERA ANGLES (never repeat same angle twice in a row): add "angle" on each panel ("ecu_eyes", "dutch_tilt", "low_angle_looming", "ots_tension", "wide_silhouette") and "mood" on each panel & cut ("danger", "mind_game", "flashback", "rage", "emotional", "normal").
-- "panels" MUST contain 14 to 18 distinct, non-repeating high-action 2D Dark Manhwa/Anime visual panels (p1 through p14..p18) so a brand-new crisp anime frame appears every ~3.0 seconds! STRICTLY NO boring office/corporate/talking-head portraits — use dynamic action poses, glowing eyes, kinetic camera angles, rain/fire atmosphere, and dramatic silhouettes!
-- "cuts" MUST match the EXACT number of panels (14 to 18 cuts, one per panel p1..pN in order), with the final cut using fx="twist_shock" and mood="danger" or "rage".
+IMPORTANT (10/10 ULTRA-MAX CINEMA RULES):
+- ZERO RECAP & ZERO SCENERY OPENER: Start 0-3s directly mid-action/shock.
+- 1-TO-1 VISUAL-SCRIPT LOCK: Panel pK MUST literally show the exact visual noun/action in narration line K (14 panels p1..p14 matching the 14 lines).
+- PRO CAMERA ANGLES (never repeat twice in a row): add "angle" on each panel ("ecu_eyes", "dutch_tilt", "low_angle_looming", "ots_tension", "wide_silhouette") and "mood" on each panel & cut ("danger", "mind_game", "flashback", "rage", "emotional", "normal").
+- "cuts" MUST match the EXACT number of panels (14 cuts, p1..p14), with action_level="impact" on power awakening & clashes and action_level="climax", fx="twist_shock", mood="danger" on the climax/final cuts.
 """
     sb = None
     best_sb = None
@@ -767,18 +772,19 @@ IMPORTANT (10/10 CINEMA + 90% COLD-VIEWER MAGNET RULES):
         critique_note = issues or "Sharpen 3s cold-viewer hook, remove any recap/cliche, and ensure 14-18 distinct high-drama panels."
         time.sleep(2)
     sb = sb or best_sb
-    # v27.2 DEDICATED HINGLISH DIALOGUE POLISH PASS (eliminates broken AI grammar & English-slop!)
+    # v31.0 ULTRA-MAX HINGLISH DUB POLISH PASS + 100% SUBTITLE-TO-AUDIO EXACT LOCK
     try:
         polish_sys = (
-            "You are India's #1 Hindi Anime Dub Dialogue Director (Solo Leveling / Death Note Hindi Dub level). "
-            "Rewrite these Hinglish anime dialogue lines so EVERY SINGLE LINE sounds 100% natural, razor-sharp, "
-            "grammatically perfect spoken Hindi-English (Roman script, ZERO Devanagari, ZERO ** markdown stars). "
-            "STRICT RULES: (1) Keep EVERY line as speaker='NARRATOR' in 3rd-person epic Kaliyuga storytelling (ZERO 1st-person 'Main... karungi/karunga'!), keeping ALL 14 lines (7+7) with ZERO duplicate lines! "
-            "(2) Fix ALL awkward English-Hindi hybrids AND ALL spelling typos (e.g. GUAUSE->GAUGE, RISSK->RISK, CONTROLL->CONTROL, KHILAFWARZI->KHILAFWAZI). Zero misspelled English or Hinglish words! "
-            "(3) Keep clear, concrete storytelling so a new viewer understands WHO, WHERE, and WHAT is happening — no vague cryptic gibberish. "
-            "(4) Strictly match Hindi verb gender to each character's gender (NARRATOR uses neutral/masculine epic narrator tone). "
-            "(5) 10-16 words per line so the episode runs a full 48-55 seconds. CAPITALIZE 1-2 dramatic words per line (plain CAPS, no asterisks). "
-            "Return strict JSON: {\"act1_dialogue\": [...], \"act2_dialogue\": [...], \"closing_line\": \"...\"}."
+            "You are India's #1 Hindi Anime Dub Dialogue Director (Jujutsu Kaisen / Solo Leveling Hindi Dub level). "
+            "Rewrite these 14 Hinglish anime lines so EVERY SINGLE LINE is razor-sharp, 6-10 words, 100% natural spoken Hindi-dub Hinglish "
+            "(Roman script, ZERO Devanagari, ZERO ** markdown stars). "
+            "HARD RULES: (1) Keep EVERY line as speaker='NARRATOR' in 3rd-person epic storytelling (7 in act1_dialogue + 7 in act2_dialogue, ZERO duplicates). "
+            "(2) Line 1 MUST be a brutal 0-3s mid-action scroll-stopper (NEVER boring scenery like 'Neon se jagmagata skyline...'). "
+            "(3) STRICTLY BAN stiff Sanskrit words (dhwansh, vibhram, pratishodh, sanhari) and broken English-verb Hinglish (ignites hoti hai, attack aati hai, kaamp utha attack). "
+            "(4) Enforce strict Hindi gender agreement and fix all typos. "
+            "(5) CAPITALIZE 1-2 dramatic power words per line (plain CAPS, no asterisks). "
+            "(6) Ensure comment_cta is a sharp, episode-specific shock question (under 54 chars, NEVER generic 'Kya asli baadshah ka raaz aapko hairaan karega?'). "
+            "Return strict JSON: {\"act1_dialogue\": [...], \"act2_dialogue\": [...], \"closing_line\": \"...\", \"comment_cta\": \"...\"}."
         )
         polish_in = {
             "char_a": {"name": char_a.get("name"), "gender": char_a.get("gender", "male")},
@@ -786,19 +792,70 @@ IMPORTANT (10/10 CINEMA + 90% COLD-VIEWER MAGNET RULES):
             "act1_dialogue": sb.get("act1_dialogue", []),
             "act2_dialogue": sb.get("act2_dialogue", []),
             "closing_line": sb.get("closing_line", ""),
+            "comment_cta": sb.get("comment_cta", ""),
         }
-        polished = call_llm_json(polish_sys, json.dumps(polish_in, ensure_ascii=False), temperature=0.35, max_tokens=2048)
+        polished = call_llm_json(polish_sys, json.dumps(polish_in, ensure_ascii=False), temperature=0.32, max_tokens=2048)
         if isinstance(polished, dict):
             p1 = polished.get("act1_dialogue") or []
             p2 = polished.get("act2_dialogue") or []
             if len(p1) >= 3 and len(p2) >= 3:
-                sb["act1_dialogue"] = [{"speaker": x.get("speaker", char_a["name"]), "line": re.sub(r"\*{1,2}", "", str(x.get("line", ""))).strip()} for x in p1]
-                sb["act2_dialogue"] = [{"speaker": x.get("speaker", char_b["name"]), "line": re.sub(r"\*{1,2}", "", str(x.get("line", ""))).strip()} for x in p2]
+                sb["act1_dialogue"] = [{"speaker": "NARRATOR", "line": re.sub(r"\*{1,2}", "", str(x.get("line", ""))).strip()} for x in p1]
+                sb["act2_dialogue"] = [{"speaker": "NARRATOR", "line": re.sub(r"\*{1,2}", "", str(x.get("line", ""))).strip()} for x in p2]
                 if polished.get("closing_line"):
                     sb["closing_line"] = re.sub(r"\*{1,2}", "", str(polished["closing_line"])).strip()
-                print(f"[Showrunner v27.2] Hinglish Dialogue Polish Pass OK ({len(p1)}+{len(p2)} lines)")
+                if polished.get("comment_cta"):
+                    sb["comment_cta"] = re.sub(r"\*{1,2}", "", str(polished["comment_cta"])).strip()
+                print(f"[Showrunner v31.0] JJK/Solo-Leveling Hinglish Dub Polish OK ({len(p1)}+{len(p2)} lines)")
     except Exception as _pe:
-        print(f"[Showrunner v27.2] Dialogue polish skipped cleanly: {_pe}")
+        print(f"[Showrunner v31.0] Dialogue polish skipped cleanly: {_pe}")
+
+    # v31.0 HARD GRAMMAR SANITIZER + 100% SUBTITLE-TO-AUDIO EXACT LOCK
+    # Clean EVERY line ONCE right here so Gemini TTS and on-screen subtitles read the EXACT SAME array!
+    def _clean_dlg_list(items):
+        out = []
+        for x in (items or []):
+            if isinstance(x, dict):
+                raw_ln = str(x.get("line", "")).strip()
+                spk = str(x.get("speaker") or "NARRATOR").strip() or "NARRATOR"
+            else:
+                raw_ln = str(x).strip()
+                spk = "NARRATOR"
+            cleaned = sanitize_hinglish_dub_line(raw_ln)
+            if cleaned:
+                out.append({"speaker": spk, "line": cleaned})
+        return out
+
+    sb["act1_dialogue"] = _clean_dlg_list(sb.get("act1_dialogue"))
+    sb["act2_dialogue"] = _clean_dlg_list(sb.get("act2_dialogue"))
+    all_cleaned_lines = [d["line"] for d in sb["act1_dialogue"]] + [d["line"] for d in sb["act2_dialogue"]]
+    if all_cleaned_lines:
+        sb["closing_line"] = all_cleaned_lines[-1]
+    elif sb.get("closing_line"):
+        sb["closing_line"] = sanitize_hinglish_dub_line(str(sb["closing_line"]))
+
+    # Sync cuts[i]["subtitle"] verbatim to all_cleaned_lines + ensure action_level populated
+    cuts_list = sb.get("cuts") or []
+    n_cuts = len(cuts_list)
+    for idx_c, c_item in enumerate(cuts_list):
+        if isinstance(c_item, dict):
+            if idx_c < len(all_cleaned_lines):
+                c_item["subtitle"] = all_cleaned_lines[idx_c]
+            if not c_item.get("action_level"):
+                fx_v = str(c_item.get("fx") or "").lower()
+                tr_v = str(c_item.get("trans") or "").lower()
+                if idx_c >= max(1, n_cuts - 2) or fx_v == "twist_shock" or tr_v == "sakuga":
+                    c_item["action_level"] = "climax"
+                elif tr_v == "impact" or "shake" in fx_v or idx_c in (5, 8, 9, 10):
+                    c_item["action_level"] = "impact"
+                else:
+                    c_item["action_level"] = "normal"
+
+    # Killer episode-specific CTA guard (ban generic filler question)
+    raw_cta = sanitize_hinglish_dub_line(str(sb.get("comment_cta") or "")).strip()
+    generic_phrases = ("asli baadshah ka raaz", "hairaan karega", "comment 'ep", "next twist")
+    if (not raw_cta) or any(gp in raw_cta.lower() for gp in generic_phrases):
+        raw_cta = f"Kya {char_a.get('name', 'Hero')} is jaal se bach payega? Bolo!"
+    sb["comment_cta"] = raw_cta[:54]
 
     sb["season_id"] = season_id
     sb["season_title"] = bible.get("title", season_id)

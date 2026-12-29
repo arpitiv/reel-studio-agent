@@ -40,10 +40,10 @@
       "gemini-4-neon"
     ],
     "image_fallback_order": [
-      "huggingface",
-      "pollinations",
       "cloudflare",
-      "gemini_image"
+      "gemini_image",
+      "huggingface",
+      "pollinations"
     ],
     "study_mode": false,
     "benchmark_channels": [],
@@ -459,8 +459,7 @@
       "visual_engine": "storybook_v18",
       "character_bible": "Calm, observant modern person in minimalist dark coat or sweater in quiet urban rain, library, or evening cafe scenes, soulful 2D ink-and-wash storybook art",
       "content_engine": "normal",
-      "legacy_name": "How The World Works EN",
-      "_synced_theme_sig": "||Global Human Psychology, Stoic Wisdom, Quiet Confidence, Overthinking & Social Intelligence in crisp, calm, high-retention English."
+      "legacy_name": "How The World Works EN"
     }
   ]
 }

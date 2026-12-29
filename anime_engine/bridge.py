@@ -10,7 +10,7 @@ from datetime import datetime, timezone
 from anime_engine.categories import CATEGORIES
 from anime_engine.showrunner import plan_deep_30_episode_season, write_episode_storyboard, recheck_single_episode
 from anime_engine.art_engine import generate_square_panel
-from anime_engine.voice_engine import generate_act_audio, generate_full_episode_audio, sanitize_dialogue_gender, resolve_character_voice, pick_narrator_voice
+from anime_engine.voice_engine import generate_act_audio, generate_full_episode_audio, sanitize_dialogue_gender, sanitize_hinglish_dub_line, resolve_character_voice, pick_narrator_voice
 from anime_engine.compositor import render_episode_dual
 from anime_engine.releases_store import ensure_season_release, upload_release_asset, update_catalog
 
@@ -40,7 +40,7 @@ def _lock_panel_character_dna(panel: dict, sb: dict, art_style: str) -> str:
             "macro_insert": "DRAMATIC MACRO INSERT CLOSE-UP of glowing weapon/hand/artifact surging with golden fire or lightning in rain, NO face",
             "macro_prop_insert": "DRAMATIC MACRO INSERT CLOSE-UP of glowing weapon/hand/artifact surging with golden fire or lightning in rain, NO face",
         }.get(shot, "EPIC WIDE 9:16 DARK ANIME CINEMA SCENE, rich atmospheric environment, NO close-up portrait")
-        return f"FULL-BLEED 9:16 DARK ANIME MOVIE KEYFRAME ({shot_directive}, NO white background): {raw}"
+        return f"FULL-BLEED 9:16 DARK ANIME MOVIE KEYFRAME ({shot_directive}, NO white background, NO bald/unlisted characters, NO text/logos/signage): {raw}"
 
     # Wide / full-body action shots: inject compact outfit/hair cue ONLY (keeps camera pulled back for full-body action!)
     if shot in ("wide_action", "full_body_action", "full_body_threat", "scale_backview", "wide_clash"):
@@ -49,8 +49,9 @@ def _lock_panel_character_dna(panel: dict, sb: dict, art_style: str) -> str:
             if shot == "scale_backview"
             else "WIDE FULL-BODY DYNAMIC ACTION ANIME SHOT showing entire body in motion, huge environment, energy clash, NO headshot"
         )
-        short_a = dna_a[:95] if dna_a else ""
-        short_b = dna_b[:95] if dna_b else ""
+        # v31.0 IMMUTABLE FULL VISUAL_DNA LOCK (verbatim hair, eyes, jacket, age, facial build — ZERO character drift!)
+        short_a = dna_a
+        short_b = dna_b
         dna_parts = []
         if focus in ("A", name_a.upper()) and short_a:
             dna_parts.append(f"{name_a}: {short_a}")
@@ -62,7 +63,7 @@ def _lock_panel_character_dna(panel: dict, sb: dict, art_style: str) -> str:
             if short_b:
                 dna_parts.append(f"{name_b}: {short_b}")
         suffix = (" | OUTFIT/HAIR: " + "; ".join(dna_parts)) if dna_parts else ""
-        return f"FULL-BLEED 9:16 DARK ANIME ACTION MOVIE KEYFRAME ({shot_prefix}, NO white background): {raw}{suffix}"
+        return f"FULL-BLEED 9:16 DARK ANIME ACTION MOVIE KEYFRAME ({shot_prefix}, NO white background, NO bald/unlisted characters, NO text/logos/signage): {raw}{suffix}"
 
     # Dramatic close-up / eye_closeup / emotional shots (max 25% of episode): inject full frozen character DNA
     dna_parts = []
@@ -78,9 +79,9 @@ def _lock_panel_character_dna(panel: dict, sb: dict, art_style: str) -> str:
     if dna_parts:
         return (
             f"FULL-BLEED 9:16 DARK ANIME CINEMA FRAME (dramatic intense expression, glowing rim light, dark rainy neon background, "
-            f"NO studio portrait, NO white background): {raw} | CHARACTER APPEARANCE: " + "; ".join(dna_parts)
+            f"NO studio portrait, NO white background, NO bald/unlisted characters, NO text/logos/signage): {raw} | CHARACTER APPEARANCE: " + "; ".join(dna_parts)
         )
-    return f"FULL-BLEED 9:16 DARK ANIME CINEMA FRAME (rich dark environment, NO white background): {raw}"
+    return f"FULL-BLEED 9:16 DARK ANIME CINEMA FRAME (rich dark environment, NO white background, NO bald/unlisted characters, NO text/logos/signage): {raw}"
 
 def _load_json(path: Path, default):
     if path.exists():
@@ -175,7 +176,7 @@ def _ensure_channel_season(brand: dict, custom_topic: str = "") -> tuple[dict, s
 def produce_anime_episode_for_brand(brand: dict, work_dir: Path, out_mp4: Path, custom_topic: str = "") -> tuple[dict, dict]:
     """Render a Kaliyuga-Grade 14-18 panel 60s 9:16 Anime Short + 16:9 Movie cut with hard quality gates."""
     ch, season_id, ep_num = _ensure_channel_season(brand, custom_topic=custom_topic)
-    print(f"[ANIME ENGINE v27.1] Rendering {brand['id']} -> {season_id} EP {ep_num:02d} (Viral Hook Lock v30.1)")
+    print(f"[ANIME ENGINE v27.1] Rendering {brand['id']} -> {season_id} EP {ep_num:02d} (Ultra-Max Anime Cinema v31.0)")
 
     sb = write_episode_storyboard(season_id, ep_num, str(DATA_DIR))
     cat_key = sb.get("category") or ch.get("category") or "action_romance"
@@ -305,7 +306,7 @@ def produce_anime_episode_for_brand(brand: dict, work_dir: Path, out_mp4: Path, 
         "season_id": season_id,
         "episode_num": ep_num,
         "aira_audit": {"overall_score": 9},
-        "council": {"aira_verdict": f"Viral Hook Lock v30.1 ({len(real_panels)}/{len(panels_list)} Real 2D Panels · EP {ep_num:02d}/{int(ch.get('total_episodes') or 10)})"},
+        "council": {"aira_verdict": f"Ultra-Max Anime Cinema v31.0 ({len(real_panels)}/{len(panels_list)} Real 2D Panels · EP {ep_num:02d}/{int(ch.get('total_episodes') or 10)})"},
         "beats": sb.get("panels", []),
     }
     render_meta = {
@@ -315,7 +316,7 @@ def produce_anime_episode_for_brand(brand: dict, work_dir: Path, out_mp4: Path, 
         "visual_score": 9,
         "visual_fixes": 0,
         "providers": sorted(providers_used) or ["cloudflare"],
-        "tts_engine": "gemini_viral_hook_v30_1",
+        "tts_engine": "gemini_ultramax_v31",
         "draft_only": False,
         "short_9x16_url": url_9,
         "movie_16x9_url": url_16,
