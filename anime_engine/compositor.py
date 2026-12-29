@@ -8,7 +8,7 @@ import subprocess
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageEnhance, ImageOps, ImageFilter
 from anime_engine.categories import CATEGORIES
-from anime_engine.voice_engine import align_dialogue_to_audio
+from anime_engine.voice_engine import align_dialogue_to_audio, _sanitize_roman_hinglish
 
 VIG_CACHE = {}
 
@@ -486,53 +486,58 @@ def draw_overlay(img: Image.Image, sub: str, spk: str, ep_badge: str, accent_rgb
     )
     draw.text((bx0 + 21, by0 + 10), ep_badge, font=f_b, fill=(255, 236, 185, 255))
 
+    sub = _sanitize_roman_hinglish(sub) if sub else ""
     if sub:
         f_spk = load_font(26 if W == 1080 else 24, bold=True)
         f_sub = load_font(48 if W == 1080 else 42, bold=True)
-        max_w = W - (110 if W == 1080 else 240)
+        max_w = W - (140 if W == 1080 else 280)
         lines = _wrap_text_px(draw, sub, f_sub, max_w)
         line_h = 62 if W == 1080 else 54
         total_h = len(lines) * line_h
-        y_start = int(H * (0.83 if W == 1080 else 0.85)) - total_h
+        y_start = int(H * (0.835 if W == 1080 else 0.855)) - total_h
 
-        # Speaker tag pill directly above frosted subtitle box
+        # Speaker tag pill directly above frosted subtitle box (only for non-narrator dialogue)
         if spk and spk.strip().upper() not in ("NONE", "SFX", "BG", "SYSTEM", "NARRATOR", "ACTION"):
             col = tuple(spk_colors["A"] if spk.upper() == speaker_a.upper() else spk_colors["B"])
             sb = draw.textbbox((0, 0), spk.upper(), font=f_spk)
             sw = sb[2] - sb[0]
             sx = (W - sw) // 2
             draw.rounded_rectangle(
-                [sx - 20, y_start - 64, sx + sw + 20, y_start - 26],
+                [sx - 20, y_start - 74, sx + sw + 20, y_start - 36],
                 radius=9,
                 fill=(10, 8, 14, 215),
                 outline=col,
                 width=2,
             )
-            draw.text((sx, y_start - 60), spk.upper(), font=f_spk, fill=col)
+            draw.text((sx, y_start - 70), spk.upper(), font=f_spk, fill=col)
 
-        # v28.0 CLEAN BOXLESS CINEMA SUBTITLES: soft feathered bottom scrim (artwork breathes unobstructed!)
-        scrim_top = max(0, y_start - 72)
-        scrim_bot = min(H - 44 if W == 1080 else H, y_start + total_h + 44)
-        scrim_steps = 12
-        step_h = max(1, (scrim_bot - scrim_top) // scrim_steps)
-        for si in range(scrim_steps):
-            frac = (si + 1) / float(scrim_steps)
-            a_s = int(145 * (frac ** 1.35))
-            sy0 = scrim_top + si * step_h
-            sy1 = scrim_bot if si == scrim_steps - 1 else sy0 + step_h
-            draw.rectangle([0, sy0, W, sy1], fill=(5, 6, 12, a_s))
+        # v30.0 EXACT KALIYUGA 2099 DARK TRANSLUCENT SUBTITLE PILL CARD
+        max_line_w = max((draw.textbbox((0, 0), ln, font=f_sub)[2] for ln in lines), default=240)
+        pad_x = 34 if W == 1080 else 36
+        pad_y = 22 if W == 1080 else 20
+        box_x0 = max(36, (W - max_line_w) // 2 - pad_x)
+        box_x1 = min(W - 36, (W + max_line_w) // 2 + pad_x)
+        box_y0 = max(60, y_start - pad_y)
+        box_y1 = min(H - 54 if W == 1080 else H - 20, y_start + total_h + pad_y - 6)
+        draw.rounded_rectangle(
+            [box_x0, box_y0, box_x1, box_y1],
+            radius=20,
+            fill=(8, 10, 16, 202),
+            outline=(255, 255, 255, 28),
+            width=2,
+        )
 
-        # Word-by-word golden-yellow power-word highlighting
+        # Word-by-word golden-amber Kaliyuga power-word highlighting
         for i, line in enumerate(lines):
             y = y_start + i * line_h
             full_w = draw.textbbox((0, 0), line, font=f_sub)[2]
             x = (W - full_w) // 2
             for w in line.split():
                 col = (255, 198, 56, 255) if _is_power_word(w) else (255, 255, 255, 255)
-                for dx in (-3, -2, 0, 2, 3):
-                    for dy in (-3, -2, 0, 2, 3):
+                for dx in (-2, 0, 2):
+                    for dy in (-2, 0, 2):
                         if dx or dy:
-                            draw.text((x + dx, y + dy), w, font=f_sub, fill=(0, 0, 0, 245))
+                            draw.text((x + dx, y + dy), w, font=f_sub, fill=(0, 0, 0, 235))
                 draw.text((x, y), w, font=f_sub, fill=col)
                 x += draw.textbbox((0, 0), w + " ", font=f_sub)[2]
     return img
@@ -545,38 +550,37 @@ def build_soundtrack(act1_wav: str, act2_wav: str, bgm_mode: str, out_wav: str, 
     raw2 = load_mono_24k(act2_wav, 1.0, trim_silence=True)
     raw_total = (len(raw1) + len(raw2)) / float(sr)
 
+    # v30.0 KALIYUGA CINEMA PACING: preserve natural deep narrator gravity (never chipmunk 1.22x!)
     tempo = 1.0
-    if raw_total > 55.0:
-        tempo = min(1.22, raw_total / 54.5)
+    if raw_total > 60.5:
+        tempo = min(1.09, raw_total / 59.5)
         raw1 = load_mono_24k(act1_wav, tempo, trim_silence=True)
         raw2 = load_mono_24k(act2_wav, tempo, trim_silence=True)
 
-    p1 = int(0.18 * sr)
-    p2 = p1 + len(raw1) + int(0.24 * sr)
+    # Dramatic Kaliyuga breathing room: 0.35s dark opening swell + 0.55s Act1->Act2 tension beat
+    p1 = int(0.35 * sr)
+    p2 = p1 + len(raw1) + int(0.55 * sr)
     twist_t = (p2 + len(raw2)) / float(sr)
-    total_dur = twist_t + 3.0
+    total_dur = twist_t + 2.8
     n_tot = int(total_dur * sr)
 
     mix = np.zeros(n_tot, dtype=np.float32)
-    mix[p1:p1 + len(raw1)] += raw1 * 1.18
-    mix[p2:p2 + len(raw2)] += raw2 * 1.18
+    mix[p1:p1 + len(raw1)] += raw1 * 1.12
+    mix[p2:p2 + len(raw2)] += raw2 * 1.12
 
     t = np.arange(n_tot, dtype=np.float32) / float(sr)
     rng = np.random.default_rng(2099)
     bgm = np.zeros(n_tot, dtype=np.float32)
 
-    # v27.3 REAL STUDIO MP3 BGM + REAL WAV SFX ENGINE (replaces silent 52Hz sine wave!)
+    # v30.0 KALIYUGA 2099 PURE DARK SUB-DRONE CINEMA LOCK (100% bans cheesy guitar/pop bgm_brand_*.mp3!)
     repo_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    # v29.0 KALIYUGA DARK CINEMA BGM LOCK (permanently removes soft/happy piano from anime thriller shorts)
-    bgm_map = {
-        "action_drone": ["assets/bgm/bgm_brand_3_thriller.mp3", "assets/bgm/bgm_brand_1_suspense.mp3", "resources/bgm/bgm_tech_drive.mp3"],
-        "regression_brass": ["assets/bgm/bgm_brand_3_thriller.mp3", "assets/bgm/bgm_brand_1_suspense.mp3", "resources/bgm/bgm_finance_tension.mp3"],
-        "thriller_tick": ["assets/bgm/bgm_brand_3_thriller.mp3", "assets/bgm/bgm_brand_1_suspense.mp3", "resources/bgm/bgm_suspense.mp3"],
-        "romance_action": ["assets/bgm/bgm_brand_3_thriller.mp3", "assets/bgm/bgm_brand_1_suspense.mp3", "resources/bgm/bgm_suspense.mp3"],
-        "piano_romance": ["assets/bgm/bgm_brand_1_suspense.mp3", "assets/bgm/bgm_brand_3_thriller.mp3"],
-    }
+    dark_candidates = [
+        "assets/bgm/bgm_kaliyuga_dark_cinema.mp3",
+        "resources/bgm/bgm_suspense.mp3",
+        "resources/bgm/bgm_finance_tension.mp3",
+    ]
     bgm_loaded = False
-    for rel_p in bgm_map.get(bgm_mode, bgm_map["action_drone"]):
+    for rel_p in dark_candidates:
         full_p = os.path.join(repo_root, rel_p)
         if os.path.exists(full_p):
             try:
@@ -586,13 +590,13 @@ def build_soundtrack(act1_wav: str, act2_wav: str, bgm_mode: str, out_wav: str, 
                     looped = np.tile(track, reps)[:n_tot]
                     b_rms = float(np.sqrt(np.mean(looped ** 2) + 1e-10))
                     if b_rms > 1e-4:
-                        # Rich audible anime trailer BGM bed (0.145 RMS before ducking -> ducks smoothly to ~0.06 under voice)
-                        bgm += looped * (0.145 / b_rms)
+                        # Kaliyuga-calibrated dark sub-bass atmosphere (0.044 RMS bed -> ducks cleanly to ~0.014 under voice!)
+                        bgm += looped * (0.044 / b_rms)
                         bgm_loaded = True
-                        print(f"[Audio v27.3] Loaded real studio BGM: {rel_p}")
+                        print(f"[Audio v30.0] Loaded Kaliyuga Dark Cinema Bed: {rel_p}")
                         break
             except Exception as _be:
-                print(f"[Audio v27.3] BGM load warn ({rel_p}): {_be}")
+                print(f"[Audio v30.0] BGM load warn ({rel_p}): {_be}")
     if not bgm_loaded:
         f0 = 72.0 if bgm_mode != "thriller_tick" else 82.0
         pulse = 0.65 + 0.35 * np.sin(2 * np.pi * 1.45 * t)
@@ -682,26 +686,28 @@ def build_soundtrack(act1_wav: str, act2_wav: str, bgm_mode: str, out_wav: str, 
         sweep = np.sin(2 * np.pi * np.cumsum(1400 * np.exp(-lt * 5.0)) / float(sr)) * 0.25
         sfx[i0:i0 + m] += amp * (wn + sweep) * env
 
-    # Opening cinema hook boom at 0.05s so viewer locks in instantly!
-    if not _overlay_real_sfx(["assets/sfx/boom.wav", "resources/sfx/boom.wav"], 0.04, 0.36):
-        _add_boom(0.04, 0.65, 160.0, 36.0, 0.32)
+    # v30.0 KALIYUGA PUNCHY CINEMA SFX: deep opening boom + crisp whoosh/slash/impact on every dramatic cut!
+    if not _overlay_real_sfx(["assets/sfx/kaliyuga_boom.wav", "assets/sfx/boom.wav", "resources/sfx/boom.wav"], 0.04, 0.46):
+        _add_boom(0.04, 0.75, 155.0, 34.0, 0.42)
 
     for st_frac, tr_type in (cut_events or []):
-        st_s = max(0.05, st_frac * twist_t - 0.16)  # v28.1 J-Cut audio bridge
+        st_s = max(0.05, st_frac * twist_t - 0.10)
         if tr_type == "slash":
-            if not _overlay_real_sfx(["assets/sfx/whoosh.wav", "resources/sfx/whoosh.wav"], max(0.0, st_s - 0.08), 0.34):
-                _add_slash(st_s, 0.26, 0.24)
-            _add_boom(st_s, 0.45, 135.0, 40.0, 0.20)
+            if not _overlay_real_sfx(["assets/sfx/kaliyuga_slash.wav", "assets/sfx/kaliyuga_whoosh.wav", "assets/sfx/whoosh.wav"], max(0.0, st_s - 0.08), 0.44):
+                _add_slash(st_s, 0.28, 0.34)
         elif tr_type == "impact":
-            if not _overlay_real_sfx(["assets/sfx/boom.wav", "resources/sfx/boom.wav"], st_s, 0.44):
-                _add_boom(st_s, 0.80, 170.0, 32.0, 0.38)
+            if not _overlay_real_sfx(["assets/sfx/kaliyuga_boom.wav", "assets/sfx/boom.wav"], st_s, 0.52):
+                _add_boom(st_s, 0.85, 165.0, 32.0, 0.44)
         elif tr_type == "sakuga":
-            _overlay_real_sfx(["resources/sfx/glitch.wav", "assets/sfx/whoosh.wav"], max(0.0, st_s - 0.06), 0.36)
-            if not _overlay_real_sfx(["assets/sfx/boom.wav", "resources/sfx/boom.wav"], st_s, 0.52):
-                _add_boom(st_s, 1.05, 200.0, 28.0, 0.46)
+            _overlay_real_sfx(["assets/sfx/kaliyuga_slash.wav", "resources/sfx/glitch.wav"], max(0.0, st_s - 0.06), 0.42)
+            if not _overlay_real_sfx(["assets/sfx/kaliyuga_boom.wav", "assets/sfx/boom.wav"], st_s, 0.58):
+                _add_boom(st_s, 1.05, 190.0, 28.0, 0.50)
         elif tr_type == "whip":
-            if not _overlay_real_sfx(["assets/sfx/whoosh.wav", "resources/sfx/whoosh.wav"], max(0.0, st_s - 0.05), 0.28):
-                _add_slash(st_s, 0.20, 0.18)
+            if not _overlay_real_sfx(["assets/sfx/kaliyuga_whoosh.wav", "assets/sfx/whoosh.wav"], max(0.0, st_s - 0.06), 0.38):
+                _add_slash(st_s, 0.22, 0.26)
+        else:
+            # Subtle crisp cinematic whoosh on regular scene cuts (Kaliyuga 2099 signature feel!)
+            _overlay_real_sfx(["assets/sfx/kaliyuga_whoosh.wav", "assets/sfx/whoosh.wav"], max(0.0, st_s - 0.06), 0.24)
 
     # Cinema riser into cliffhanger + 0.28s beat-drop + massive boom on end card!
     _overlay_real_sfx(["assets/sfx/riser.wav", "resources/sfx/riser.wav"], max(0.0, twist_t - 2.4), 0.30)
@@ -709,7 +715,7 @@ def build_soundtrack(act1_wav: str, act2_wav: str, bgm_mode: str, out_wav: str, 
     # v28.1 5th Audio Layer: Subtle "Kankyo On" Ambient Atmosphere Bed (filtered rain/night air at -24dB)
     amb_nz = rng.standard_normal(n_tot).astype(np.float32)
     amb_k = np.ones(18, dtype=np.float32) / 18.0
-    amb_bed = np.convolve(amb_nz, amb_k, mode="same") * 0.032
+    amb_bed = np.convolve(amb_nz, amb_k, mode="same") * 0.016
 
     env = np.ones(n_tot, dtype=np.float32)
     env[int(pre_sil * sr):int((pre_sil + 0.28) * sr)] = 0.08
@@ -730,8 +736,9 @@ def build_soundtrack(act1_wav: str, act2_wav: str, bgm_mode: str, out_wav: str, 
     v_abs = np.abs(mix)
     kernel = np.ones(win, dtype=np.float32) / float(win)
     v_env = np.convolve(v_abs, kernel, mode="same")
-    duck = np.clip(1.0 - np.minimum(1.0, v_env / 0.055) * 0.65, 0.35, 1.0)
-    out = np.tanh(mix + (bgm * duck) + sfx) * 0.94
+    # v30.0 Deep Cinema Sidechain: ducks BGM cleanly to 0.28x while narrator speaks so voice owns 100% clarity
+    duck = np.clip(1.0 - np.minimum(1.0, v_env / 0.045) * 0.72, 0.28, 1.0)
+    out = np.tanh((mix + (bgm * duck) + sfx) * 0.92) * 0.95
 
     with wave.open(out_wav, "wb") as wf:
         wf.setnchannels(1)
@@ -791,8 +798,11 @@ def render_episode_dual(storyboard: dict, panel_paths: dict, act1_wav: str, act2
             else:
                 tr = "cut"
             c["trans"] = tr
-        if idx_c > 0 and tr != "cut":
-            cut_events.append((idx_c / float(len(cuts)), tr))
+        if idx_c > 0:
+            if tr != "cut":
+                cut_events.append((idx_c / float(len(cuts)), tr))
+            elif idx_c % 2 == 1:
+                cut_events.append((idx_c / float(len(cuts)), "cut"))
 
     mix_wav = os.path.join(work_dir, f"ep_{ep_num:02d}_mix.wav")
     mix_wav, twist_t, total_dur, audio_meta = build_soundtrack(act1_wav, act2_wav, cat["bgm_mode"], mix_wav, cut_events=cut_events)
@@ -898,7 +908,7 @@ def render_episode_dual(storyboard: dict, panel_paths: dict, act1_wav: str, act2
             "-s", f"{W}x{H}", "-r", str(fps), "-i", "-",
             "-i", mix_wav,
             "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-pix_fmt", "yuv420p",
-            "-af", "highpass=f=32,equalizer=f=55:t=q:w=1.4:g=3.0,equalizer=f=220:t=q:w=1.2:g=1.2,acompressor=threshold=-18dB:ratio=2.8:attack=12:release=140,loudnorm=I=-14:TP=-1.5:LRA=9",
+            "-af", "highpass=f=28,alimiter=limit=0.95:attack=5:release=50,loudnorm=I=-15:TP=-1.5:LRA=11",
             "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", out_mp4,
         ]
         proc = subprocess.Popen(cmd, stdin=subprocess.PIPE, stderr=subprocess.DEVNULL)

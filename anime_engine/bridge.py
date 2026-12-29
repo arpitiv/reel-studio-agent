@@ -20,9 +20,10 @@ DATA_DIR = ROOT / "data"
 
 
 def _lock_panel_character_dna(panel: dict, sb: dict, art_style: str) -> str:
-    """Hard-injects the frozen visual_dna from season_bible into every panel prompt so character faces never drift."""
+    """v30.0 Kaliyuga Shot-Aware DNA Lock: enforces wide/full-body/scale/macro variety instead of 14 identical face close-ups!"""
     raw = str(panel.get("prompt") or art_style).strip()
     focus = str(panel.get("focus_char") or "A").strip().upper()
+    shot = str(panel.get("shot_type") or "wide_action").strip().lower()
     ca = sb.get("char_a") or {}
     cb = sb.get("char_b") or {}
     dna_a = str(ca.get("visual_dna") or "").strip()
@@ -30,7 +31,40 @@ def _lock_panel_character_dna(panel: dict, sb: dict, art_style: str) -> str:
     name_a = str(ca.get("name") or "Hero").strip()
     name_b = str(cb.get("name") or "Rival").strip()
 
-    # v28.3 CINEMATIC ACTION + 3-ANCHOR IDENTITY LOCK (rich dark scene FIRST + locked character DNA so zero blank white portraits!)
+    # Non-portrait world / scale / threat / macro shots: DO NOT flood FLUX with face/eye DNA!
+    if shot in ("wide_establishing", "crowd_chaos", "environment", "boss_reveal", "macro_insert", "macro_prop_insert") or focus in ("NONE", "WORLD", "CITY", "MONSTER"):
+        shot_directive = {
+            "wide_establishing": "EXTREME WIDE ESTABLISHING SHOT of towering dark neon cityscape in storm rain, tiny figures, epic cinema scale, NO close-up face",
+            "crowd_chaos": "WIDE DYNAMIC STREET SHOT of panicked crowd running through dark neon rain-soaked alley, red storm sky, NO close-up portrait",
+            "boss_reveal": "EPIC LOW-ANGLE WIDE SHOT of towering shadowy villain/boss overlooking dark city with lightning, full silhouette, NO headshot",
+            "macro_insert": "DRAMATIC MACRO INSERT CLOSE-UP of glowing weapon/hand/artifact surging with golden fire or lightning in rain, NO face",
+            "macro_prop_insert": "DRAMATIC MACRO INSERT CLOSE-UP of glowing weapon/hand/artifact surging with golden fire or lightning in rain, NO face",
+        }.get(shot, "EPIC WIDE 9:16 DARK ANIME CINEMA SCENE, rich atmospheric environment, NO close-up portrait")
+        return f"FULL-BLEED 9:16 DARK ANIME MOVIE KEYFRAME ({shot_directive}, NO white background): {raw}"
+
+    # Wide / full-body action shots: inject compact outfit/hair cue ONLY (keeps camera pulled back for full-body action!)
+    if shot in ("wide_action", "full_body_action", "full_body_threat", "scale_backview", "wide_clash"):
+        shot_prefix = (
+            "WIDE BACK-VIEW SCALE SHOT showing small hero from behind facing towering massive threat in rain"
+            if shot == "scale_backview"
+            else "WIDE FULL-BODY DYNAMIC ACTION ANIME SHOT showing entire body in motion, huge environment, energy clash, NO headshot"
+        )
+        short_a = dna_a[:95] if dna_a else ""
+        short_b = dna_b[:95] if dna_b else ""
+        dna_parts = []
+        if focus in ("A", name_a.upper()) and short_a:
+            dna_parts.append(f"{name_a}: {short_a}")
+        elif focus in ("B", name_b.upper()) and short_b:
+            dna_parts.append(f"{name_b}: {short_b}")
+        elif focus == "BOTH":
+            if short_a:
+                dna_parts.append(f"{name_a}: {short_a}")
+            if short_b:
+                dna_parts.append(f"{name_b}: {short_b}")
+        suffix = (" | OUTFIT/HAIR: " + "; ".join(dna_parts)) if dna_parts else ""
+        return f"FULL-BLEED 9:16 DARK ANIME ACTION MOVIE KEYFRAME ({shot_prefix}, NO white background): {raw}{suffix}"
+
+    # Dramatic close-up / eye_closeup / emotional shots (max 25% of episode): inject full frozen character DNA
     dna_parts = []
     if focus in ("A", name_a.upper()) and dna_a:
         dna_parts.append(f"CHARACTER ({name_a}): {dna_a} (exact same hair, eyes, coat)")
@@ -43,10 +77,10 @@ def _lock_panel_character_dna(panel: dict, sb: dict, art_style: str) -> str:
             dna_parts.append(f"CHAR 2 ({name_b}): {dna_b}")
     if dna_parts:
         return (
-            f"FULL-BLEED 9:16 DARK ANIME ACTION MOVIE SCENE (wide/medium dynamic shot, rich dark rainy/neon environment, "
+            f"FULL-BLEED 9:16 DARK ANIME CINEMA FRAME (dramatic intense expression, glowing rim light, dark rainy neon background, "
             f"NO studio portrait, NO white background): {raw} | CHARACTER APPEARANCE: " + "; ".join(dna_parts)
         )
-    return f"FULL-BLEED 9:16 DARK ANIME ACTION MOVIE SCENE (wide/medium dynamic shot, rich dark environment, NO white background): {raw}"
+    return f"FULL-BLEED 9:16 DARK ANIME CINEMA FRAME (rich dark environment, NO white background): {raw}"
 
 def _load_json(path: Path, default):
     if path.exists():
@@ -141,7 +175,7 @@ def _ensure_channel_season(brand: dict, custom_topic: str = "") -> tuple[dict, s
 def produce_anime_episode_for_brand(brand: dict, work_dir: Path, out_mp4: Path, custom_topic: str = "") -> tuple[dict, dict]:
     """Render a Kaliyuga-Grade 14-18 panel 60s 9:16 Anime Short + 16:9 Movie cut with hard quality gates."""
     ch, season_id, ep_num = _ensure_channel_season(brand, custom_topic=custom_topic)
-    print(f"[ANIME ENGINE v27.1] Rendering {brand['id']} -> {season_id} EP {ep_num:02d} (Kaliyuga 2099 9:16 Cinema Master v29.0)")
+    print(f"[ANIME ENGINE v27.1] Rendering {brand['id']} -> {season_id} EP {ep_num:02d} (Kaliyuga Sound & Cinema Finale v30.0)")
 
     sb = write_episode_storyboard(season_id, ep_num, str(DATA_DIR))
     cat_key = sb.get("category") or ch.get("category") or "action_romance"
@@ -277,7 +311,7 @@ def produce_anime_episode_for_brand(brand: dict, work_dir: Path, out_mp4: Path, 
         "season_id": season_id,
         "episode_num": ep_num,
         "aira_audit": {"overall_score": 9},
-        "council": {"aira_verdict": f"Kaliyuga Cinema Master v29.0 ({len(real_panels)}/{len(panels_list)} Real 2D Panels · EP {ep_num:02d}/{int(ch.get('total_episodes') or 10)})"},
+        "council": {"aira_verdict": f"Kaliyuga Sound & Cinema Finale v30.0 ({len(real_panels)}/{len(panels_list)} Real 2D Panels · EP {ep_num:02d}/{int(ch.get('total_episodes') or 10)})"},
         "beats": sb.get("panels", []),
     }
     render_meta = {
@@ -287,7 +321,7 @@ def produce_anime_episode_for_brand(brand: dict, work_dir: Path, out_mp4: Path, 
         "visual_score": 9,
         "visual_fixes": 0,
         "providers": sorted(providers_used) or ["cloudflare"],
-        "tts_engine": "gemini_solo_cinema_narrator_v29",
+        "tts_engine": "gemini_kaliyuga_cinema_v30",
         "draft_only": False,
         "short_9x16_url": url_9,
         "movie_16x9_url": url_16,

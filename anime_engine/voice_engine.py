@@ -282,6 +282,96 @@ def _scrub_common_typos(text: str) -> str:
     return out
 
 
+def _sanitize_roman_hinglish(text: str) -> str:
+    """v30.0 Hard ASCII/Roman Guard: eliminates Devanagari/Unicode missing-glyph boxes (□□□□) forever."""
+    if not text:
+        return ""
+    import unicodedata
+    # Normalize curly quotes & dashes to clean ASCII/em-dash supported by DejaVuSans
+    t = (
+        text.replace("‘", "'").replace("’", "'")
+        .replace("“", '"').replace("”", '"')
+        .replace("–", "-").replace("…", "...")
+        .replace("—", " — ")
+    )
+    # Strip any Devanagari (U+0900..U+097F) or non-Latin glyphs that render as □□□□ in DejaVuSans
+    cleaned_chars = []
+    for ch in t:
+        cp = ord(ch)
+        if (32 <= cp <= 126) or ch == "—":
+            cleaned_chars.append(ch)
+        elif 0x0900 <= cp <= 0x097F:
+            # Drop stray Devanagari glyph cleanly so it never prints □□□□
+            cleaned_chars.append(" ")
+        else:
+            # Try ASCII decomposition for accented Latin letters
+            decomp = unicodedata.normalize("NFKD", ch).encode("ascii", "ignore").decode("ascii")
+            cleaned_chars.append(decomp if decomp else " ")
+    out = re.sub(r"\s{2,}", " ", "".join(cleaned_chars)).strip()
+    # Fix stray punctuation after stripped words
+    out = re.sub(r"\s+([.,!?])", r"\1", out)
+    return out
+
+
+def _fix_narrator_male_grammar(line: str) -> str:
+    """Prevents male Solo Cinema Narrator from accidentally reading a leaked female 1st-person verb (e.g. 'karungi')."""
+    if not line:
+        return line
+    swaps = [
+        (r"\bkarungi\b", "karunga"),
+        (r"\bmaarungi\b", "maarunga"),
+        (r"\bdungi\b", "dunga"),
+        (r"\blungi\b", "lunga"),
+        (r"\bjaungi\b", "jaunga"),
+        (r"\baaungi\b", "aaunga"),
+        (r"\bbolungi\b", "bolunga"),
+        (r"\bchhodungi\b", "chhodunga"),
+        (r"\brokungi\b", "rokunga"),
+        (r"\bdekhungi\b", "dekhunga"),
+        (r"\brahi\s+hoon\b", "raha hoon"),
+        (r"\brahi\s+thi\b", "raha tha"),
+    ]
+    out = line
+    for pat, rep in swaps:
+        out = re.sub(pat, rep, out, flags=re.IGNORECASE)
+    return out
+
+
+def _dedupe_narrator_lines(lines: list[dict]) -> list[dict]:
+    """v30.0 Dedupe Guard: removes accidental duplicate or near-duplicate consecutive lines (e.g. repeated cliffhanger)."""
+    out = []
+    prev_words = set()
+    for item in lines:
+        txt = item.get("line", "").strip()
+        if not txt:
+            continue
+        words = set(re.findall(r"[a-z0-9]+", txt.lower()))
+        if prev_words and words:
+            overlap = len(words & prev_words) / float(max(1, min(len(words), len(prev_words))))
+            if overlap >= 0.78:
+                continue
+        out.append(item)
+        prev_words = words
+    return out
+
+
+def _master_cinema_voice(wav_in: str, wav_out: str, sr: int = 24000):
+    """v30.0 Kaliyuga Voice-Only Studio Mastering: warm chest EQ + 3kHz clarity + tight vocal compression BEFORE BGM mix."""
+    import subprocess
+    af = (
+        "highpass=f=75,"
+        "equalizer=f=135:t=q:w=1.2:g=2.8,"
+        "equalizer=f=380:t=q:w=1.0:g=-1.8,"
+        "equalizer=f=3100:t=q:w=1.1:g=3.2,"
+        "acompressor=threshold=-20dB:ratio=3.2:attack=8:release=110:makeup=2.0,"
+        "alimiter=limit=0.94:attack=4:release=40"
+    )
+    subprocess.check_call(
+        ["ffmpeg", "-y", "-i", wav_in, "-af", af, "-ac", "1", "-ar", str(sr), wav_out],
+        stderr=subprocess.DEVNULL,
+    )
+
+
 def _synthesize_single_speaker_pcm(
     text_lines: list[str],
     speaker_name: str,
@@ -297,21 +387,32 @@ def _synthesize_single_speaker_pcm(
     - Eliminates dead model names and adds smart 429 cooldown rounds (18s -> 35s) so transient RPM spikes self-heal.
     - Duration-Bloat Sanity Guard prevents prompt-leak reads.
     """
-    raw_clean = "\n".join(_scrub_common_typos(re.sub(r"\*{1,2}", "", ln).strip()) for ln in text_lines if ln.strip())
+    clean_list = []
+    for ln in text_lines:
+        s = _sanitize_roman_hinglish(_scrub_common_typos(re.sub(r"\*{1,2}", "", ln).strip()))
+        if s:
+            # Ensure natural dramatic pause between lines so Gemini TTS breathes like Kaliyuga 2099
+            if not s.endswith((".", "!", "?", "...")):
+                s += "..."
+            clean_list.append(s)
+    raw_clean = "\n\n".join(clean_list)
     if not raw_clean:
         return None
     spoken_text = _humanize_caps_for_tts(raw_clean)
     word_count = max(1, len(spoken_text.split()))
-    max_ok_bytes = int(max(12.0, word_count * 0.85 + 4.5) * 24000 * 2)
+    max_ok_bytes = int(max(14.0, word_count * 0.95 + 6.0) * 24000 * 2)
 
-    style_hint = (
-        "Deep, intense, gravelly Hindi-English cinema trailer narrator (Kaliyuga 2099 / Solo Leveling Hindi Dub style). "
-        "Dramatic pauses, commanding studio voice, emotional weight. Zero whispering, zero monotone."
+    # Gemini 2.5 TTS responds best when director style cue is placed inline before the script!
+    directed_prompt = (
+        "Read the following Hindi-English anime thriller narration in a deep, gravelly, commanding movie-trailer narrator voice "
+        "(dark epic cinema style like Kaliyuga 2099). Take deliberate dramatic pauses at every '...' and line break, "
+        "build rising intensity during action beats, and drop to a chilling low tone on the final cliffhanger. "
+        "Read ONLY the narration lines below verbatim:\n\n"
+        + spoken_text
     )
     attempts = [
         {
-            "systemInstruction": {"parts": [{"text": style_hint}]},
-            "contents": [{"parts": [{"text": spoken_text}]}],
+            "contents": [{"parts": [{"text": directed_prompt}]}],
             "generationConfig": {
                 "responseModalities": ["AUDIO"],
                 "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice_name}}},
@@ -407,12 +508,13 @@ def _try_gemini_two_speaker_tts(
     if not cleaned:
         return False
 
-    # Scrub typos and normalize all lines to clean cinematic NARRATOR delivery (matches Kaliyuga 2099 1:04 benchmark)
+    # v30.0 Scrub typos, strip non-Latin □□□□ glyphs, fix male narrator grammar, and dedupe repeated lines
     narrator_lines: list[dict] = []
     for item in cleaned:
-        txt = _scrub_common_typos(str(item.get("line") or "").strip())
+        txt = _fix_narrator_male_grammar(_sanitize_roman_hinglish(_scrub_common_typos(str(item.get("line") or "").strip())))
         if txt:
             narrator_lines.append({"speaker": "NARRATOR", "line": txt})
+    narrator_lines = _dedupe_narrator_lines(narrator_lines)
     if not narrator_lines:
         return False
 
@@ -446,7 +548,14 @@ def _try_gemini_two_speaker_tts(
     full_arr = np.clip(arr, -0.98, 0.98)
 
     pcm_out = (full_arr * 32767.0).astype(np.int16).tobytes()
-    _write_pcm_to_wav(pcm_out, out_wav, sr=sr)
+    raw_tmp = out_wav + ".raw.wav"
+    _write_pcm_to_wav(pcm_out, raw_tmp, sr=sr)
+    try:
+        _master_cinema_voice(raw_tmp, out_wav, sr=sr)
+        if os.path.exists(raw_tmp):
+            os.remove(raw_tmp)
+    except Exception:
+        os.replace(raw_tmp, out_wav)
 
     # Energy-aligned line timings for tight subtitle sync
     aligned = align_dialogue_to_audio(full_arr, sr, narrator_lines, offset_s=0.0)

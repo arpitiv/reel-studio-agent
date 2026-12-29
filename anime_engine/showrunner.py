@@ -647,22 +647,25 @@ def write_episode_storyboard(season_id: str, ep_num: int, data_dir: str) -> dict
     char_b = chars[1] if len(chars) > 1 else {"name": "AIRA", "visual_dna": "silver-haired anime rival in white cloak", "seed": 654321}
 
     sys_prompt = (
-        "You are an award-winning Hinglish Anime Showrunner & Storyboard Director (Kaliyuga 2099 / Solo Leveling / Death Note Hindi Dub tier). "
-        "Write a gripping 55-62 second KALIYUGA 2099 SOLO CINEMA NARRATOR Anime Episode where EVERY line uses speaker=\"NARRATOR\" "
-        "(7 lines in act1_dialogue, 7 lines in act2_dialogue = 14 FULL EPIC NARRATION LINES; each line 10-15 words so total runtime is 55-62s — pure goosebumps cinema storytelling!). "
-        "MANDATORY 6-BEAT STORY STRUCTURE (so a brand-new stranger understands the ENTIRE plot in 3 seconds): "
-        "Beat 1 (0-8s, NARRATOR): Crystal-clear World + Stakes Hook naming the setting, deadly rule, and hero; "
-        "Beat 2 (8-18s, CHAR A + NARRATOR): Hero's exact danger/mission; "
-        "Beat 3 (18-30s, CHAR B + CHAR A): Sharp face-off revealing the rival/villain's trap (ZERO vague cryptic one-liners!); "
-        "Beat 4 (30-40s, NARRATOR + CHAR A): Shocking counter-move or awakening; "
-        "Beat 5 (40-48s, CHAR B + CHAR A): Explosive climax clash; "
-        "Beat 6 (48-55s, NARRATOR): Jaw-dropping cliffhanger hook ('Par [Hero] ko nahi pata tha...'). "
-        "STRICT LANGUAGE RULE: Natural everyday spoken Hindi-English (Roman script, ZERO Devanagari, ZERO ** asterisks). "
-        "KISHOTENKETSU + SHOW-DONT-TELL LOCK (v28.1): Beat 1 (0-3s) MUST show a CONCRETE physical danger/action (who, what object/weapon/rule, what happens if they fail) — STRICTLY BAN vague abstract edgelord poetry without plot context! Every line must advance the concrete story, and use (V.O.) ONLY for razor-sharp inner thoughts. "
-        "For visual cuts: mode in [zoom_in, zoom_out, crash_zoom, pan_lr, pan_rl], fx in [normal, shake, chroma, twist_shock] (STRICTLY NEVER multipanel or split), "
-        "trans in [cut, slash, impact, whip, sakuga], sfx_word ALWAYS empty string \"\" (clean full-bleed cinema). "
-        "1-TO-1 VISUAL SYNC RULE: Panel p1 MUST literally show the exact physical setting/action of Line 1, p2 shows Line 2, ..., p14 shows Line 14 — NEVER recycle static portraits! "
-        "Every single panel prompt MUST copy the character's frozen visual_dna verbatim so face, hair color, eye color, scar, and coat NEVER change! "
+        "You are India's #1 Hinglish Anime Showrunner & Storyboard Director (KALIYUGA 2099 1:04 benchmark tier). "
+        "Write a goosebumps 58-63 second KALIYUGA 2099 3RD-PERSON SOLO CINEMA NARRATOR Anime Episode where EVERY SINGLE LINE uses speaker=\"NARRATOR\" "
+        "and is written in 100% 3RD-PERSON EPIC STORYTELLING (NEVER 1st-person 'Main... karungi/karunga' — zero speaker confusion!). "
+        "Write 7 lines in act1_dialogue and 7 lines in act2_dialogue = 14 EPIC NARRATION LINES (each line 9-14 words, using '...' or '—' for dramatic cinema pauses, with 1-3 ALL-CAPS power words like 'AAKHIRI SHEHAR', 'KAAMP UTHA', 'KHATAM' so they glow gold in subtitles!). "
+        "MANDATORY 6-BEAT KALIYUGA STRUCTURE: "
+        "Beat 1 (Lines 1-2): World + concrete deadly threat hook (establishing cityscape + looming menace); "
+        "Beat 2 (Lines 3-5): Hero introduced in danger + hidden power/weapon tease; "
+        "Beat 3 (Lines 6-8): Giant confrontation / rival trap where everyone else flees, par Hero ek kadam bhi peeche nahi hata!; "
+        "Beat 4 (Lines 9-11): Explosive awakening & signature power clash (visceral visual action, ZERO confusing tech jargon like 'neural core' or 'pawn blocks'!); "
+        "Beat 5 (Lines 12-13): Devastating strike & enemy brought to its knees; "
+        "Beat 6 (Line 14): Chilling cliffhanger reveal ('Par khel abhi KHATAM nahi hua tha... upar aasmaan mein unka ASLI BAADSHAH jaag chuka tha!'). "
+        "STRICT LANGUAGE RULE: 100% Roman-script Hinglish ONLY (ZERO Devanagari characters, ZERO ** asterisks, ZERO duplicate lines!). "
+        "MANDATORY KALIYUGA SHOT-TYPE VARIETY (STRICTLY MAX 25% CLOSE-UPS — NEVER 14 HEADSHOTS!): "
+        "Rotate shot_type across panels p1..p14: p1=wide_establishing (city/world), p2=full_body_threat (giant enemy/villain), p3=crowd_chaos or wide_action, "
+        "p4=scale_backview (small hero from behind facing towering threat), p5=macro_prop_insert (glowing fist/weapon/artifact), p6=dramatic_closeup, "
+        "p7=wide_clash, p8=full_body_action (awakening aura), p9=wide_action, p10=macro_prop_insert, p11=full_body_action (mid-air leap/strike), "
+        "p12=wide_clash (massive explosion/slash), p13=boss_reveal (shadowy mastermind on high throne/rooftop), p14=dramatic_closeup (cliffhanger smirk/eyes). "
+        "For visual cuts: mode in [zoom_in, zoom_out, crash_zoom, pan_lr, pan_rl], fx in [normal, shake, chroma, twist_shock] (NEVER multipanel or split), "
+        "trans in [cut, slash, impact, whip, sakuga], sfx_word ALWAYS empty string \"\". "
         f"{COPYRIGHT_GUARD_RULE}"
     )
 
@@ -708,7 +711,7 @@ Return strict JSON:
   "panels": [
     {{
       "id": "p1",
-      "shot_type": "close_up / eye_closeup / macro_insert / wide_action / emotional",
+      "shot_type": "wide_establishing / full_body_threat / crowd_chaos / scale_backview / macro_prop_insert / full_body_action / wide_clash / boss_reveal / dramatic_closeup",
       "focus_char": "A or B or BOTH",
       "prompt": "Detailed 9:16 vertical full-bleed dark anime cinema action keyframe literally illustrating this exact narration beat (environment + dramatic lighting + dynamic action pose first, then character visual_dna), zero white background, zero close-up headshot, zero text"
     }}
@@ -768,7 +771,7 @@ IMPORTANT (10/10 CINEMA + 90% COLD-VIEWER MAGNET RULES):
             "You are India's #1 Hindi Anime Dub Dialogue Director (Solo Leveling / Death Note Hindi Dub level). "
             "Rewrite these Hinglish anime dialogue lines so EVERY SINGLE LINE sounds 100% natural, razor-sharp, "
             "grammatically perfect spoken Hindi-English (Roman script, ZERO Devanagari, ZERO ** markdown stars). "
-            "STRICT RULES: (1) Preserve NARRATOR, char_a, and char_b speaker names and keep ALL 12-14 lines (NEVER shorten the episode below 12 lines!). "
+            "STRICT RULES: (1) Keep EVERY line as speaker='NARRATOR' in 3rd-person epic Kaliyuga storytelling (ZERO 1st-person 'Main... karungi/karunga'!), keeping ALL 14 lines (7+7) with ZERO duplicate lines! "
             "(2) Fix ALL awkward English-Hindi hybrids AND ALL spelling typos (e.g. GUAUSE->GAUGE, RISSK->RISK, CONTROLL->CONTROL, KHILAFWARZI->KHILAFWAZI). Zero misspelled English or Hinglish words! "
             "(3) Keep clear, concrete storytelling so a new viewer understands WHO, WHERE, and WHAT is happening — no vague cryptic gibberish. "
             "(4) Strictly match Hindi verb gender to each character's gender (NARRATOR uses neutral/masculine epic narrator tone). "
