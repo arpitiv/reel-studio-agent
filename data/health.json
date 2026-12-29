@@ -1,16 +1,33 @@
 {
-  "last_check": "2026-12-28T15:12:36.139466+00:00",
-  "overall_status": "HEALTHY",
-  "auto_retried_date": "2026-12-27",
-  "crawl_attempts_today": {},
-  "auto_retried_brands": [],
-  "alerts": [],
+  "last_check": "2026-12-29T05:21:30.743631+00:00",
+  "overall_status": "ALERT",
+  "auto_retried_date": "2026-12-29",
+  "crawl_attempts_today": {
+    "brand_3_thriller": 1,
+    "brand_4_paisa": 1,
+    "brand_6_world_en": 1
+  },
+  "auto_retried_brands": [
+    "brand_3_thriller",
+    "brand_4_paisa",
+    "brand_6_world_en"
+  ],
+  "alerts": [
+    "[Aka Vow] Render failed: All Gemini TTS keys hit quota/429. Paused cleanly (Strict Gemini-Only Gate — zero robotic Edge-TTS fallback).",
+    "[Rewind X] Render failed: All Gemini TTS keys hit quota/429. Paused cleanly (Strict Gemini-Only Gate — zero robotic Edge-TTS fallback).",
+    "[The Quiet Mind] Missed today's (2026-12-29 IST) scheduled publish (last run 26.5h ago).",
+    "[ORION CRAWL] Rotated image provider order -> gemini_image first.",
+    "[ORION CRAWL CATCH-UP #1] Auto-dispatched daily_creator.yml for Aka Vow (brand_3_thriller).",
+    "[ORION CRAWL] Rotated image provider order -> huggingface first.",
+    "[ORION CRAWL CATCH-UP #1] Auto-dispatched daily_creator.yml for Rewind X (brand_4_paisa).",
+    "[ORION CRAWL CATCH-UP #1] Auto-dispatched daily_creator.yml for The Quiet Mind (brand_6_world_en)."
+  ],
   "brand_status": {
     "brand_1_suspense": {
       "status": "HEALTHY",
       "succeeded_today_ist": true,
-      "last_run_hours_ago": 16.4,
-      "last_title": "Waqt Badalte Hi Apne Badalte Hain",
+      "last_run_hours_ago": 6.5,
+      "last_title": "Chhoti Sangat Bada Nuksan",
       "recovery_mode": false,
       "publish_errors": []
     },
@@ -18,33 +35,33 @@
       "status": "PAUSED"
     },
     "brand_3_thriller": {
-      "status": "HEALTHY",
-      "succeeded_today_ist": true,
-      "last_run_hours_ago": 7.4,
+      "status": "ERROR",
+      "succeeded_today_ist": false,
+      "last_run_hours_ago": 4.8,
       "last_title": "FAILED_RUN",
       "recovery_mode": false,
       "publish_errors": []
     },
     "brand_4_paisa": {
-      "status": "HEALTHY",
-      "succeeded_today_ist": true,
-      "last_run_hours_ago": 13.0,
-      "last_title": "Kairo vs Raven: Mocking Drill Shocks Academy #Shorts",
+      "status": "ERROR",
+      "succeeded_today_ist": false,
+      "last_run_hours_ago": 2.9,
+      "last_title": "FAILED_RUN",
       "recovery_mode": false,
       "publish_errors": []
     },
     "brand_5_cinedecode": {
       "status": "HEALTHY",
       "succeeded_today_ist": true,
-      "last_run_hours_ago": 6.4,
-      "last_title": "Sniper Laser on Forehead! Silent Chess Heirs Ep 3 #Shorts",
+      "last_run_hours_ago": 2.1,
+      "last_title": "FAILED_RUN",
       "recovery_mode": false,
       "publish_errors": []
     },
     "brand_6_world_en": {
-      "status": "HEALTHY",
-      "succeeded_today_ist": true,
-      "last_run_hours_ago": 12.3,
+      "status": "MISSED_TODAY",
+      "succeeded_today_ist": false,
+      "last_run_hours_ago": 26.5,
       "last_title": "Why Telling Goals Fails",
       "recovery_mode": false,
       "publish_errors": []

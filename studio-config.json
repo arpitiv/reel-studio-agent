@@ -40,10 +40,10 @@
       "gemini-4-neon"
     ],
     "image_fallback_order": [
-      "cloudflare",
-      "gemini_image",
       "huggingface",
-      "pollinations"
+      "pollinations",
+      "cloudflare",
+      "gemini_image"
     ],
     "study_mode": false,
     "benchmark_channels": [],
