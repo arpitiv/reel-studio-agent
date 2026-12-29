@@ -6561,6 +6561,68 @@
         "likes": null,
         "comments": null
       }
+    },
+    {
+      "timestamp": "2026-12-29T09:56:50.214652+00:00",
+      "brand_id": "brand_4_paisa",
+      "blueprint_id": "anime_revenge_regression",
+      "song_mode": false,
+      "story_ad_mode": false,
+      "song_id": "",
+      "title": "Vault of Echoes: KAIRO vs NYRA #Shorts",
+      "hook": "THE ZERO-SUM DEBT Episode 03",
+      "caption": "Vault ke andar se aati hai aawaz, sirf ek hi raaz bacha!\n#Anime #Hinglish #VaultOfEchoes #Kairo #Nyra #EpicBattle #Shorts #MappaStyle",
+      "tags": [
+        "anime shorts",
+        "hindi anime",
+        "manhwa",
+        "revenge regression",
+        "THE ZERO-SUM DEBT"
+      ],
+      "topic": "THE ZERO-SUM DEBT — EP 03",
+      "summary": "Vault of Echoes",
+      "template": "mohalla_paradox",
+      "recovery_mode": false,
+      "duration": 48.84,
+      "beats_count": 14,
+      "quality_score": 9,
+      "visual_score": 9,
+      "visual_fixes": 0,
+      "aira_verdict": "Ultra-Max Anime Cinema v31.0 (14/14 Real 2D Panels · EP 03/10)",
+      "image_providers": [
+        "cf_flux_s4"
+      ],
+      "tts_engine": "gemini_ultramax_v31",
+      "publish": {
+        "vault": {
+          "status": "ok",
+          "asset_id": 964250361,
+          "blob_sha": "648dfc9136fcde282bf7a4de4856323293711ce1",
+          "filename": "brand_4_paisa_20261229_0941_Vault_of_Echoes_KAIRO_vs_NYRA_Shorts.mp4",
+          "asset_api_url": "https://api.github.com/repos/arpitiv/reel-studio-agent/releases/assets/964250361",
+          "download_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/reels-vault/brand_4_paisa_20261229_0941_Vault_of_Echoes_KAIRO_vs_NYRA_Shorts.mp4",
+          "size_bytes": 23806729
+        },
+        "drive": {
+          "status": "skipped",
+          "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy."
+        },
+        "instagram": {
+          "status": "ok",
+          "provider": "make_webhook",
+          "ig_user_id": "17841427547834387",
+          "response": "Accepted"
+        },
+        "youtube": {
+          "status": "ok",
+          "video_id": "6Z44I_3ieq4"
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
     }
   ]
 }

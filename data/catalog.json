@@ -144,6 +144,20 @@
           "panels_count": 16,
           "real_panels_count": 15,
           "rendered_at": "2026-12-28T02:09:13.051959+00:00"
+        },
+        {
+          "ep": 3,
+          "brand_id": "brand_4_paisa",
+          "title": "Vault of Echoes",
+          "youtube_title": "Vault of Echoes: KAIRO vs NYRA #Shorts",
+          "caption_hashtags": "Vault ke andar se aati hai aawaz, sirf ek hi raaz bacha!\n#Anime #Hinglish #VaultOfEchoes #Kairo #Nyra #EpicBattle #Shorts #MappaStyle",
+          "short_9x16_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/season-brand_4_paisa_s1_20261227_0131/brand_4_paisa_s1_20261227_0131_ep03_9x16.mp4",
+          "movie_16x9_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/season-brand_4_paisa_s1_20261227_0131/brand_4_paisa_s1_20261227_0131_ep03_16x9.mp4",
+          "short_duration_s": 48.84,
+          "clean_duration_s": 46.64,
+          "panels_count": 14,
+          "real_panels_count": 14,
+          "rendered_at": "2026-12-29T09:56:31.793877+00:00"
         }
       ],
       "full_movie": null
@@ -206,5 +220,5 @@
       "full_movie": null
     }
   },
-  "updated_at": "2026-12-29T09:20:04.703999+00:00"
+  "updated_at": "2026-12-29T09:56:31.794367+00:00"
 }
