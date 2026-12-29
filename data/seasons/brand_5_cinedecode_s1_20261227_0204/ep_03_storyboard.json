@@ -1,323 +1,355 @@
 {
   "ep": 3,
   "episode_title": "Frequency Trap",
-  "youtube_title": "Frequency Trap: KAVEN vs ZURI in Neon AAKHIRI SHEHAR #Shorts",
-  "caption_hashtags": "KAVEN ka mind‑wave blast se titan girta! 🔥\n#Anime #Hinglish #KaliYuga #FrequencyTrap #EpicBattle #Shorts #Viral #AnimeShorts",
-  "comment_cta": "Kya ASLI BAADSHAH ka raaz aapko hairaan karega?",
-  "closing_line": "Upar unka ASLI BAADSHAH jaag chuka tha, dhundla shadow smile...",
+  "youtube_title": "KAVEN vs ZURI: Frequency Trap #Shorts",
+  "caption_hashtags": "KAVEN's mind game turns deadly.\n#Anime #Hinglish #FrequencyTrap #Kaven #Zuri #EpicBattle #Shorts #MappaStyle",
+  "comment_cta": "KAVEN ko ZURI ki order ka sach pata chalega?",
+  "closing_line": "Neon tattoo pulsed, encrypted order demanded KAVEN's demise.",
   "act1_dialogue": [
     {
       "speaker": "NARRATOR",
-      "line": "NEON se jagmagata AAKHIRI SHEHAR ka skyline, jahaan khatarnaak plasma vortex ghoom raha hai."
+      "line": "Shehar RAKH hone wala tha — KAVEN muskuraya!"
     },
     {
       "speaker": "NARRATOR",
-      "line": "VISHAL steel‑clad TITAN shehar ki galiyon ko dhwansh ki ore dhakel raha hai."
+      "line": "Sniper bullets whizzed, chainlink fence sang metal."
     },
     {
       "speaker": "NARRATOR",
-      "line": "KAVEN ki chhalakti silver aankhen chhupi hui quantum pulse ko mehsoos karti hain."
+      "line": "Explosive charge erupted, dust choking every breath."
     },
     {
       "speaker": "NARRATOR",
-      "line": "Uske haath mein chipped ivory rook hai, jo har dhokhe ko vibhram mein badal deta."
+      "line": "KAVEN crouched, ivory rook glinting, mind humming."
     },
     {
       "speaker": "NARRATOR",
-      "line": "ZURI ka neon‑teal tattoo GLOW kar raha hai, ek bhayanak frequency trap set karti hai."
+      "line": "ZURI unleashed frequency trap — KAVEN nahi hila!"
     },
     {
       "speaker": "NARRATOR",
-      "line": "Bheed bhagti hai, lekin KAVEN ek kadam bhi peeche nahi hatata."
+      "line": "Silver eyes CHIR, aura surged, shadows shattered."
     },
     {
       "speaker": "NARRATOR",
-      "line": "Uski hidden mind‑wave ignites hoti hai, aasmaan mein ELECTRIC SURGE phailta hai."
+      "line": "Rival's earpiece crackled, blood spattered command echoed."
     }
   ],
   "act2_dialogue": [
     {
       "speaker": "NARRATOR",
-      "line": "ZURI ka KAAMP UTHA attack aati hai, uski aawaz mein THUNDEROUS echo gunjti hai."
+      "line": "Rival unleashes deadliest strike — aasmaan KAAMP utha!"
     },
     {
       "speaker": "NARRATOR",
-      "line": "KAVEN bina dar ke, plasma aura se ghira, STORM ki ore daudta hua aage badhta hai."
+      "line": "KAVEN sprinted into thunderstorm, boots crushing concrete."
     },
     {
       "speaker": "NARRATOR",
-      "line": "Uska signature 'Echo Blade' slash neon‑blue roshni se dushman ko JALAATA hai."
+      "line": "Lightning charged gauntlet collided, sky ripped, colors exploded."
     },
     {
       "speaker": "NARRATOR",
-      "line": "Ek KHATAM blast se titan ki dhadkan ruk jaati hai, dhool upar udti hai."
+      "line": "Impact shattered ZURI's shield, fragments raining like knives."
     },
     {
       "speaker": "NARRATOR",
-      "line": "Ghanere DHUAN se dushman ghutno par girta hai, shehar ki aawaz CHUP ho jaati hai."
+      "line": "Smoke cleared, ZURI fell, eyes flickering with defiance."
     },
     {
       "speaker": "NARRATOR",
-      "line": "Lekin khel abhi KHATAM nahi hua, aasmaan mein ab bhi josh bhara hai."
+      "line": "Par asli khel abhi KHATAM nahi hua tha..."
+    },
+    {
+      "speaker": "NARRATOR",
+      "line": "Neon tattoo pulsed, encrypted order demanded KAVEN's demise."
     }
   ],
   "panels": [
     {
       "id": "p1",
-      "shot_type": "wide_establishing",
+      "shot_type": "wide_action",
       "focus_char": "BOTH",
-      "prompt": "A sprawling neon‑lit metropolis under a stormy sky, plasma vortex swirling above the tallest spire, shadows deep, cinematic rim lighting.",
+      "prompt": "KAVEN muskuraya as city about to RAKH, explosion imminent",
       "angle": "low_angle_looming",
       "mood": "danger"
     },
     {
       "id": "p2",
-      "shot_type": "full_body_threat",
-      "focus_char": "B",
-      "prompt": "Massive steel‑clad titan looming over narrow alley, its eyes glowing crimson, rain slashing its armor.",
+      "shot_type": "closeup_bullets",
+      "focus_char": "BOTH",
+      "prompt": "Sniper bullets whizzing, chainlink fence vibrating with metal sang",
       "angle": "dutch_tilt",
       "mood": "danger"
     },
     {
       "id": "p3",
-      "shot_type": "crowd_chaos",
+      "shot_type": "explosion_mid",
       "focus_char": "BOTH",
-      "prompt": "Crowd of terrified civilians fleeing, bodies blurred, debris flying, neon signs flickering.",
+      "prompt": "Explosive charge erupts, dust clouds fill the air",
       "angle": "wide_silhouette",
-      "mood": "mind_game"
+      "mood": "danger"
     },
     {
       "id": "p4",
-      "shot_type": "scale_backview",
-      "focus_char": "A",
-      "prompt": "KAVEN seen from behind, silver eyes reflecting the vortex, stance ready, cape fluttering.",
-      "angle": "ots_tension",
-      "mood": "emotional"
+      "shot_type": "hero_crouch",
+      "focus_char": "KAVEN",
+      "prompt": "KAVEN crouches, ivory rook keychain glints, mind humming",
+      "angle": "ecu_eyes",
+      "mood": "mind_game"
     },
     {
       "id": "p5",
-      "shot_type": "macro_prop_insert",
-      "focus_char": "A",
-      "prompt": "Close‑up of chipped ivory rook keychain, electric runes pulsing, light reflecting on metal.",
-      "angle": "ecu_eyes",
-      "mood": "normal"
+      "shot_type": "trap_activation",
+      "focus_char": "ZURI",
+      "prompt": "ZURI releases frequency trap, KAVEN stands unmoving",
+      "angle": "ots_tension",
+      "mood": "danger"
     },
     {
       "id": "p6",
-      "shot_type": "dramatic_closeup",
-      "focus_char": "A",
-      "prompt": "Intense close‑up of KAVEN's silver eye, quantum pulse rippling, veins glowing.",
-      "angle": "ecu_eyes",
+      "shot_type": "power_awakening",
+      "focus_char": "KAVEN",
+      "prompt": "KAVEN's silver eyes CHIR, aura erupts, shadows shatter",
+      "angle": "closeup_eyes",
       "mood": "rage"
     },
     {
       "id": "p7",
-      "shot_type": "wide_clash",
-      "focus_char": "BOTH",
-      "prompt": "Explosive clash as KAVEN unleashes mind‑wave, energy arcs colliding with titan's armor, sparks raining.",
-      "angle": "low_angle_looming",
-      "mood": "danger"
-    },
-    {
-      "id": "p8",
-      "shot_type": "full_body_action",
-      "focus_char": "A",
-      "prompt": "KAVEN mid‑air, plasma aura enveloping, leaping towards the titan, dynamic motion lines.",
-      "angle": "dutch_tilt",
-      "mood": "rage"
-    },
-    {
-      "id": "p9",
-      "shot_type": "wide_clash",
-      "focus_char": "BOTH",
-      "prompt": "Titan staggered, massive explosion, cityscape illuminated, debris swirling, silhouettes of heroes.",
+      "shot_type": "earpiece_crackle",
+      "focus_char": "ZURI",
+      "prompt": "Rival's earpiece crackles, blood spatter command echoes",
       "angle": "wide_silhouette",
-      "mood": "danger"
-    },
-    {
-      "id": "p10",
-      "shot_type": "macro_prop_insert",
-      "focus_char": "B",
-      "prompt": "ZURI's neon‑teal tattoo pulsating, circuitry patterns glowing, hand clutching brass pocket watch.",
-      "angle": "ecu_eyes",
       "mood": "mind_game"
     },
     {
-      "id": "p11",
-      "shot_type": "full_body_action",
-      "focus_char": "A",
-      "prompt": "KAVEN delivering Echo Blade slash, neon‑blue blade arcing, enemy's armor cracking.",
-      "angle": "ots_tension",
+      "id": "p8",
+      "shot_type": "deadliest_strike",
+      "focus_char": "ZURI",
+      "prompt": "ZURI launches skyward KAAMP, deadly strike unleashed",
+      "angle": "low_angle_looming",
+      "mood": "danger"
+    },
+    {
+      "id": "p9",
+      "shot_type": "hero_sprint",
+      "focus_char": "KAVEN",
+      "prompt": "KAVEN sprints into thunderstorm, boots crush concrete",
+      "angle": "pan_rl",
       "mood": "rage"
     },
     {
-      "id": "p12",
-      "shot_type": "wide_clash",
+      "id": "p10",
+      "shot_type": "signature_clash",
       "focus_char": "BOTH",
-      "prompt": "Aftershock wave, titan on knees, smoke billowing, city lights flicker.",
-      "angle": "low_angle_looming",
+      "prompt": "Lightning‑charged gauntlet collides, sky rips, colors explode",
+      "angle": "crash_zoom",
+      "mood": "flashback"
+    },
+    {
+      "id": "p11",
+      "shot_type": "impact_shatter",
+      "focus_char": "ZURI",
+      "prompt": "Impact shatters ZURI's shield, fragments rain like knives",
+      "angle": "zoom_in",
+      "mood": "danger"
+    },
+    {
+      "id": "p12",
+      "shot_type": "smoke_clears",
+      "focus_char": "ZURI",
+      "prompt": "Smoke clears, ZURI falls, eyes flicker defiantly",
+      "angle": "pan_lr",
       "mood": "emotional"
     },
     {
       "id": "p13",
-      "shot_type": "boss_reveal",
+      "shot_type": "twist_not_over",
       "focus_char": "BOTH",
-      "prompt": "Shadowy mastermind perched on rooftop throne, eyes blazing, city below in ruin.",
+      "prompt": "Narrator reveals game not over, KHATAM still distant",
       "angle": "dutch_tilt",
-      "mood": "danger"
+      "mood": "mind_game"
     },
     {
       "id": "p14",
-      "shot_type": "dramatic_closeup",
+      "shot_type": "cliffhanger",
       "focus_char": "BOTH",
-      "prompt": "Close‑up of mastermind's smirking eyes, ASLI BAADSHAH aura shimmering, dark grin.",
-      "angle": "ecu_eyes",
+      "prompt": "Neon tattoo pulses, encrypted order demands KAVEN's demise",
+      "angle": "low_angle_looming",
       "mood": "danger"
     }
   ],
   "cuts": [
     {
       "panel": "p1",
-      "mode": "pan_lr",
+      "action_level": "normal",
+      "mode": "cut",
       "fx": "normal",
       "trans": "cut",
       "sfx_word": "",
-      "speaker": "KAVEN",
-      "subtitle": "Shehar ki aag, khatarnaak vortex!",
+      "speaker": "NARRATOR",
+      "subtitle": "Shehar RAKH hone wala tha — KAVEN muskuraya!",
+      "angle": "low_angle_looming",
       "mood": "danger"
     },
     {
       "panel": "p2",
-      "mode": "zoom_in",
+      "action_level": "normal",
+      "mode": "whip_pan",
       "fx": "shake",
-      "trans": "impact",
-      "sfx_word": "BOOM!",
-      "speaker": "KAVEN",
-      "subtitle": "Titan aane wala!",
+      "trans": "whip",
+      "sfx_word": "",
+      "speaker": "NARRATOR",
+      "subtitle": "Sniper bullets whizzed, chainlink fence sang metal.",
+      "angle": "dutch_tilt",
       "mood": "danger"
     },
     {
       "panel": "p3",
-      "mode": "pan_rl",
+      "action_level": "normal",
+      "mode": "crash_zoom",
       "fx": "normal",
-      "trans": "cut",
+      "trans": "impact",
       "sfx_word": "",
-      "speaker": "KAVEN",
-      "subtitle": "Log bhag rahe!",
-      "mood": "mind_game"
+      "speaker": "NARRATOR",
+      "subtitle": "Explosive charge erupted, dust choking every breath.",
+      "angle": "wide_silhouette",
+      "mood": "danger"
     },
     {
       "panel": "p4",
-      "mode": "zoom_out",
-      "fx": "normal",
-      "trans": "cut",
-      "sfx_word": "",
-      "speaker": "KAVEN",
-      "subtitle": "KAVEN ka peecha!",
-      "mood": "emotional"
-    },
-    {
-      "panel": "p5",
-      "mode": "crash_zoom",
-      "fx": "chroma",
-      "trans": "slash",
-      "sfx_word": "",
-      "speaker": "KAVEN",
-      "subtitle": "Rook ki shakti!",
-      "mood": "normal"
-    },
-    {
-      "panel": "p6",
+      "action_level": "normal",
       "mode": "zoom_in",
       "fx": "normal",
       "trans": "cut",
       "sfx_word": "",
-      "speaker": "KAVEN",
-      "subtitle": "Aankhon mein bijli!",
+      "speaker": "NARRATOR",
+      "subtitle": "KAVEN crouched, ivory rook glinting, mind humming.",
+      "angle": "ecu_eyes",
+      "mood": "mind_game"
+    },
+    {
+      "panel": "p5",
+      "action_level": "normal",
+      "mode": "pan_rl",
+      "fx": "normal",
+      "trans": "slash",
+      "sfx_word": "",
+      "speaker": "NARRATOR",
+      "subtitle": "ZURI unleashed frequency trap — KAVEN nahi hila!",
+      "angle": "ots_tension",
+      "mood": "danger"
+    },
+    {
+      "panel": "p6",
+      "action_level": "impact",
+      "mode": "zoom_in",
+      "fx": "twist_shock",
+      "trans": "impact",
+      "sfx_word": "",
+      "speaker": "NARRATOR",
+      "subtitle": "Silver eyes CHIR, aura surged, shadows shattered.",
+      "angle": "closeup_eyes",
       "mood": "rage"
     },
     {
       "panel": "p7",
+      "action_level": "normal",
       "mode": "pan_lr",
       "fx": "shake",
-      "trans": "impact",
-      "sfx_word": "CRASH!",
-      "speaker": "KAVEN",
-      "subtitle": "Energy clash!",
-      "mood": "danger"
-    },
-    {
-      "panel": "p8",
-      "mode": "zoom_out",
-      "fx": "normal",
-      "trans": "whip",
+      "trans": "cut",
       "sfx_word": "",
-      "speaker": "KAVEN",
-      "subtitle": "KAVEN udaan!",
-      "mood": "rage"
-    },
-    {
-      "panel": "p9",
-      "mode": "pan_rl",
-      "fx": "normal",
-      "trans": "impact",
-      "sfx_word": "",
-      "speaker": "KAVEN",
-      "subtitle": "Titan girta!",
-      "mood": "danger"
-    },
-    {
-      "panel": "p10",
-      "mode": "crash_zoom",
-      "fx": "chroma",
-      "trans": "slash",
-      "sfx_word": "",
-      "speaker": "KAVEN",
-      "subtitle": "Tattoo glow!",
+      "speaker": "NARRATOR",
+      "subtitle": "Rival's earpiece crackled, blood spattered command echoed.",
+      "angle": "wide_silhouette",
       "mood": "mind_game"
     },
     {
-      "panel": "p11",
-      "mode": "zoom_in",
-      "fx": "shake",
+      "panel": "p8",
+      "action_level": "normal",
+      "mode": "whip_pan",
+      "fx": "normal",
+      "trans": "whip",
+      "sfx_word": "",
+      "speaker": "NARRATOR",
+      "subtitle": "Rival unleashes deadliest strike — aasmaan KAAMP utha!",
+      "angle": "low_angle_looming",
+      "mood": "danger"
+    },
+    {
+      "panel": "p9",
+      "action_level": "impact",
+      "mode": "crash_zoom",
+      "fx": "twist_shock",
       "trans": "impact",
-      "sfx_word": "SLASH!",
-      "speaker": "KAVEN",
-      "subtitle": "Echo Blade!",
+      "sfx_word": "",
+      "speaker": "NARRATOR",
+      "subtitle": "KAVEN sprinted into thunderstorm, boots crushing concrete.",
+      "angle": "pan_rl",
       "mood": "rage"
     },
     {
+      "panel": "p10",
+      "action_level": "impact",
+      "mode": "zoom_in",
+      "fx": "twist_shock",
+      "trans": "impact",
+      "sfx_word": "",
+      "speaker": "NARRATOR",
+      "subtitle": "Lightning charged gauntlet collided, sky ripped, colors exploded.",
+      "angle": "crash_zoom",
+      "mood": "flashback"
+    },
+    {
+      "panel": "p11",
+      "action_level": "impact",
+      "mode": "zoom_in",
+      "fx": "normal",
+      "trans": "impact",
+      "sfx_word": "",
+      "speaker": "NARRATOR",
+      "subtitle": "Impact shattered ZURI's shield, fragments raining like knives.",
+      "angle": "zoom_in",
+      "mood": "danger"
+    },
+    {
       "panel": "p12",
+      "action_level": "impact",
       "mode": "pan_lr",
       "fx": "normal",
-      "trans": "cut",
+      "trans": "impact",
       "sfx_word": "",
-      "speaker": "KAVEN",
-      "subtitle": "Smoke settle!",
+      "speaker": "NARRATOR",
+      "subtitle": "Smoke cleared, ZURI fell, eyes flickering with defiance.",
+      "angle": "pan_lr",
       "mood": "emotional"
     },
     {
       "panel": "p13",
-      "mode": "zoom_out",
+      "action_level": "normal",
+      "mode": "cut",
       "fx": "normal",
-      "trans": "whip",
+      "trans": "cut",
       "sfx_word": "",
-      "speaker": "KAVEN",
-      "subtitle": "Boss ka aagman!",
-      "mood": "danger"
+      "speaker": "NARRATOR",
+      "subtitle": "Par asli khel abhi KHATAM nahi hua tha...",
+      "angle": "dutch_tilt",
+      "mood": "mind_game"
     },
     {
       "panel": "p14",
+      "action_level": "climax",
       "mode": "crash_zoom",
       "fx": "twist_shock",
-      "trans": "impact",
-      "sfx_word": "BOOM!",
-      "speaker": "KAVEN",
-      "subtitle": "ASLI BAADSHAH!",
+      "trans": "climax",
+      "sfx_word": "",
+      "speaker": "NARRATOR",
+      "subtitle": "Neon tattoo pulsed, encrypted order demanded KAVEN's demise.",
+      "angle": "low_angle_looming",
       "mood": "danger"
     }
   ],
-  "critic_score": 6.5,
+  "critic_score": 7.5,
   "critic_rewrites": 0,
   "season_id": "brand_5_cinedecode_s1_20261227_0204",
   "season_title": "SILENT CHESS HEIRS",
@@ -344,5 +376,5 @@
     "secret_motive": "She is the biological sister of the main Syndicate boss and plans to usurp the board by sacrificing Kaven as bait.",
     "seed": 922769
   },
-  "created_at": "2026-12-29T06:26:09.727398+00:00"
+  "created_at": "2026-12-29T09:10:03.031975+00:00"
 }
