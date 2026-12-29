@@ -1,284 +1,256 @@
 {
   "ep": 3,
   "episode_title": "Frequency Trap",
-  "youtube_title": "KAVEN vs ZURI: Mind Lock Laser Trap #Shorts",
-  "caption_hashtags": "Kavern's deadly mind game unfolds!🔥\n#AnimeShorts #HinglishDub #KaliYuga2099 #DarkAnime #MindTrap #FrequencyHack #Syndicate #EpicBattle",
-  "comment_cta": "Kaven ka next move kya hoga?",
-  "closing_line": "Par Kaven ko nahi pata tha ki Zuri ka Board Chair uske khilaf agenda रखता है.",
+  "youtube_title": "Sniper laser on his forehead... par Kaven nahi hila! #Kaliyuga2099 #Shorts",
+  "caption_hashtags": "Maut saamne khadi thi, par Kaven ne dimaag ka rukh hi badal diya.\n#AnimeHindi #DarkManhwa #Kaliyuga2099 #AnimeDub #HindiAnime #SoloLevelingStyle #EpicClash #AnimeReels",
+  "comment_cta": "Kya Kaven is syndicate chaal se bach paayega?",
+  "closing_line": "Zuri ki gardan par woh neon-teal nishaan achanak chamak utha... aur tabhi ek naya sandesh aaya!",
   "act1_dialogue": [
     {
       "speaker": "NARRATOR",
-      "line": "Kavern ke neon alleys, Syndicate ka 'Mind Lock' rule instantly kills any thinker who hesitates."
+      "line": "Andhere shipping container alley mein... maut ki laser seedhe Kaven ke maathe par tiki thi!"
     },
     {
       "speaker": "NARRATOR",
-      "line": "Ek sniper laser uske forehead par teekhi roshni se target karta, seconds mein brain overload."
+      "line": "Har taraf Syndicate ke clean-up agents chhupe the... aur escape ka rasta poori tarah BAND tha!"
     },
     {
       "speaker": "KAVEN",
-      "line": "Main is laser ko ignore nahi kar sakta, par dimag ko shant rakhna zaroori hai."
+      "line": "Yeh sniper laser mujhe dara nahi sakti... mujhe bas sahi frequency pakdani hai!"
     },
     {
       "speaker": "ZURI",
-      "line": "Yeh sirf ek signal hai, Syndicate ke Pawn Blocks tumhara soch circuit short-circuit karenge."
+      "line": "Tumhara yeh dimaag hi tumhari sabse badi kabra banne wali hai, Kaven... game KHATAM!"
     },
     {
       "speaker": "KAVEN",
-      "line": "Main aankhen band kar ke, ulte ginti shuru karta, frequency ko manipulate karunga."
+      "line": "Khel abhi shuru hua hai... aur is baazi ka raja main hi hoon!"
     },
     {
       "speaker": "NARRATOR",
-      "line": "Kavern ki dhadkan tez hoti, uski soch vibrate karti, snipers ke dimaag crack karte."
+      "line": "Achanak hawa mein ek ajeeb sa psychic shor goonj utha... aur sabka dimaag KAAMP utha!"
     }
   ],
   "act2_dialogue": [
     {
       "speaker": "ZURI",
-      "line": "Main tumhari frequency ko hijack karungi, tumhare Pawn Blocks ab mere control mein hain!"
+      "line": "Yeh kya kar diya tumne... hamare saare Pawn Blocks ek saath short-circuit kaise ho gaye?"
     },
     {
       "speaker": "KAVEN",
-      "line": "Mera rook keychain vibrate karta, hyper‑logic surge se frequency ko reverse karne ki soch aati."
+      "line": "Maine bas tumhari hi frequency ko... tumhare khilaf istemaal kar liya hai, Zuri!"
     },
     {
       "speaker": "NARRATOR",
-      "line": "Laser beams clash, neon teal aura explode, snipers ke dimaag ek saath shatter hote hain."
+      "line": "Ek hi jhatke mein saare dushman behosh ho gaye... aur poora ilaka sannate mein doob gaya!"
     },
     {
       "speaker": "KAVEN",
-      "line": "Main unke neural core par EMP blast chhodta, sabko zero second mein mute karta."
+      "line": "Ab sach batao... is board ke peechhe ka asli MAALIK kaun hai?"
     },
     {
       "speaker": "ZURI",
-      "line": "Par Zuri ka Board Chair uske khilaf agenda रखता है."
+      "line": "Mujhse mat poochho... kyunki hamara agla hukm aa chuka hai!"
     },
     {
       "speaker": "NARRATOR",
-      "line": "Par Kaven ko nahi pata tha ki Zuri ka Board Chair uske khilaf agenda रखता है."
+      "line": "Par achanak andhere mein ek naya khatra jaag utha... aur Kaven ka aakhri sach saamne aa gaya!"
     }
   ],
   "panels": [
     {
       "id": "p1",
-      "shot_type": "wide_action",
-      "focus_char": "KAVEN",
-      "angle": "low_angle_looming",
-      "mood": "danger",
-      "prompt": "Neon-lit narrow alley, sniper laser dot hovering over Kaven's forehead, rain splashing, electric shadows"
+      "shot_type": "wide_establishing",
+      "focus_char": "BOTH",
+      "prompt": "Detailed 9:16 vertical dark anime container alley, electric cobalt-blue shadows, sharp ink linework, sniper laser dot on ash-grey undercut hair youth, dramatic rim lighting, zero text"
     },
     {
       "id": "p2",
-      "shot_type": "close_up",
-      "focus_char": "ZURI",
-      "angle": "dutch_tilt",
-      "mood": "mind_game",
-      "prompt": "Zuri smirks, neon‑teal streak glowing, hand holding brass pocket watch, eyes locked on Kaven"
+      "shot_type": "full_body_threat",
+      "focus_char": "BOTH",
+      "prompt": "Detailed 9:16 vertical dark anime alley, syndicate agents in obsidian tactical gear with glowing neon visors, threatening posture, sharp ink lines, dramatic rim lighting, zero text"
     },
     {
       "id": "p3",
-      "shot_type": "macro_insert",
-      "focus_char": "KAVEN",
-      "angle": "ecu_eyes",
-      "mood": "danger",
-      "prompt": "Kaven's metallic silver eyes flare, clenches jaw, ivory rook keychain glints"
+      "shot_type": "crowd_chaos",
+      "focus_char": "BOTH",
+      "prompt": "Detailed 9:16 vertical dark anime shipping containers clashing in dark rain, cobalt-blue shadows, high-contrast glow, chaotic atmosphere, dynamic action angle, zero text"
     },
     {
       "id": "p4",
-      "shot_type": "emotional",
-      "focus_char": "BOTH",
-      "angle": "ots_tension",
-      "mood": "danger",
-      "prompt": "Sniper's laser intensifies, Kaven's forehead glowing, Zuri's tattoo pulses faintly"
+      "shot_type": "scale_backview",
+      "focus_char": "A",
+      "prompt": "Detailed 9:16 vertical dark anime backview of Kaven in oversized oil-stained canvas work jacket facing towering armed syndicate agents, dramatic rim lighting, zero text"
     },
     {
       "id": "p5",
-      "shot_type": "wide_action",
-      "focus_char": "KAVEN",
-      "angle": "low_angle_looming",
-      "mood": "danger",
-      "prompt": "Kaven closes eyes, counts backward, frequency waves ripple from his mind"
+      "shot_type": "macro_prop_insert",
+      "focus_char": "A",
+      "prompt": "Detailed 9:16 vertical dark anime macro shot of chipped ivory chess rook keychain dangling from belt loop, glowing silver metallic reflections, ink-lined cel-shaded style, zero text"
     },
     {
       "id": "p6",
-      "shot_type": "close_up",
-      "focus_char": "ZURI",
-      "angle": "dutch_tilt",
-      "mood": "mind_game",
-      "prompt": "Zuri whispers, hand gesturing, psychic net symbols flicker around her"
+      "shot_type": "dramatic_closeup",
+      "focus_char": "B",
+      "prompt": "Detailed 9:16 vertical dark anime closeup of Zuri with vivid amber gold eyes and razor-sharp raven bob, sleek crimson trench coat, tense expression, dramatic rim lighting, zero text"
     },
     {
       "id": "p7",
-      "shot_type": "wide_action",
-      "focus_char": "KAVEN",
-      "angle": "ots_tension",
-      "mood": "danger",
-      "prompt": "Laser beams clash, neon teal aura erupts, snipers' helmets crack"
+      "shot_type": "wide_clash",
+      "focus_char": "BOTH",
+      "prompt": "Detailed 9:16 vertical dark anime wide clash in narrow alley, electric blue sparks flying, high-contrast glow, obsidian shadows, ink-lined cel-shaded style, zero text"
     },
     {
       "id": "p8",
-      "shot_type": "macro_insert",
-      "focus_char": "KAVEN",
-      "angle": "ecu_eyes",
-      "mood": "rage",
-      "prompt": "Rook keychain emits high‑frequency pulse, Kaven's veins glow"
+      "shot_type": "full_body_action",
+      "focus_char": "A",
+      "prompt": "Detailed 9:16 vertical dark anime full-body action shot of Kaven unleashing a high-frequency psychic wave, ash-grey hair blowing, metallic silver eyes blazing, zero text"
     },
     {
       "id": "p9",
-      "shot_type": "close_up",
-      "focus_char": "ZURI",
-      "angle": "dutch_tilt",
-      "mood": "mind_game",
-      "prompt": "Zuri's neck tattoo shines bright teal, frequency lines spreading"
+      "shot_type": "wide_action",
+      "focus_char": "BOTH",
+      "prompt": "Detailed 9:16 vertical dark anime action shot of syndicate clean-up agents collapsing simultaneously, electric cobalt-blue visual shockwave rippling through alley, zero text"
     },
     {
       "id": "p10",
-      "shot_type": "wide_action",
-      "focus_char": "BOTH",
-      "angle": "low_angle_looming",
-      "mood": "danger",
-      "prompt": "EMP blast detonates from Kaven, neural cores explode in bright flash"
+      "shot_type": "macro_prop_insert",
+      "focus_char": "B",
+      "prompt": "Detailed 9:16 vertical dark anime macro shot of Zuri's solid-brass pocket watch spinning wildly out of time, obsidian background, dramatic rim lighting, zero text"
     },
     {
       "id": "p11",
-      "shot_type": "emotional",
-      "focus_char": "ZURI",
-      "angle": "ots_tension",
-      "mood": "danger",
-      "prompt": "Zuri's eyes widen, hidden board chair symbol appears on her watch"
+      "shot_type": "full_body_action",
+      "focus_char": "A",
+      "prompt": "Detailed 9:16 vertical dark anime dynamic action shot of Kaven leaping over rusted steel drum, heavy steel-toe boots striking ground with electric blue shockwave, zero text"
     },
     {
       "id": "p12",
-      "shot_type": "close_up",
-      "focus_char": "KAVEN",
-      "angle": "ecu_eyes",
-      "mood": "danger",
-      "prompt": "Kaven's breath ragged, sweat mixing with neon rain, rook keychain still humming"
+      "shot_type": "wide_clash",
+      "focus_char": "BOTH",
+      "prompt": "Detailed 9:16 vertical dark anime wide clash, heavy energy explosion in shipping container yard, obsidian shadows, electric cobalt-blue rim lighting, zero text"
     },
     {
       "id": "p13",
-      "shot_type": "wide_action",
-      "focus_char": "ZURI",
-      "angle": "dutch_tilt",
-      "mood": "danger",
-      "prompt": "Zuri steps back, tattoo pulses, unknown encrypted text glows on her wrist"
+      "shot_type": "boss_reveal",
+      "focus_char": "B",
+      "prompt": "Detailed 9:16 vertical dark anime cinematic boss reveal of Zuri touching her geometric neck tattoo as a faint neon-teal light pulses, shadowy alley background, zero text"
     },
     {
       "id": "p14",
-      "shot_type": "emotional",
-      "focus_char": "BOTH",
-      "angle": "ots_tension",
-      "mood": "danger",
-      "prompt": "Kaven and Zuri stare, tension thick, neon shadows forming a chessboard pattern on the ground"
+      "shot_type": "dramatic_closeup",
+      "focus_char": "B",
+      "prompt": "Detailed 9:16 vertical dark anime dramatic closeup of Zuri's amber gold eyes narrowing into a chillingly sweet smile under flickering neon light, zero text"
     }
   ],
   "cuts": [
     {
       "panel": "p1",
-      "mode": "crash_zoom",
-      "fx": "shake",
-      "trans": "impact",
-      "sfx_word": "LASER!",
+      "mode": "zoom_in",
+      "fx": "normal",
+      "trans": "cut",
+      "sfx_word": "",
       "speaker": "NARRATOR",
-      "subtitle": "Laser target locked"
+      "subtitle": "Laser maathe par tiki thi!"
     },
     {
       "panel": "p2",
-      "mode": "zoom_in",
-      "fx": "normal",
-      "trans": "cut",
-      "sfx_word": "",
-      "speaker": "ZURI",
-      "subtitle": "Game's on"
-    },
-    {
-      "panel": "p3",
-      "mode": "zoom_in",
-      "fx": "normal",
-      "trans": "cut",
-      "sfx_word": "",
-      "speaker": "KAVEN",
-      "subtitle": "Focus mode"
-    },
-    {
-      "panel": "p4",
-      "mode": "pan_rl",
-      "fx": "normal",
+      "mode": "pan_lr",
+      "fx": "shake",
       "trans": "slash",
       "sfx_word": "",
       "speaker": "NARRATOR",
-      "subtitle": "Pulse rising"
+      "subtitle": "Clean-up agents chhupe the!"
     },
     {
-      "panel": "p5",
+      "panel": "p3",
+      "mode": "crash_zoom",
+      "fx": "chroma",
+      "trans": "impact",
+      "sfx_word": "",
+      "speaker": "KAVEN",
+      "subtitle": "Yeh laser mujhe dara nahi sakti!"
+    },
+    {
+      "panel": "p4",
       "mode": "zoom_out",
       "fx": "normal",
       "trans": "cut",
       "sfx_word": "",
+      "speaker": "ZURI",
+      "subtitle": "Game KHATAM ho gaya!"
+    },
+    {
+      "panel": "p5",
+      "mode": "pan_rl",
+      "fx": "normal",
+      "trans": "whip",
+      "sfx_word": "",
       "speaker": "KAVEN",
-      "subtitle": "Counting down"
+      "subtitle": "Khel abhi shuru hua hai!"
     },
     {
       "panel": "p6",
-      "mode": "pan_lr",
-      "fx": "normal",
-      "trans": "cut",
+      "mode": "zoom_in",
+      "fx": "shake",
+      "trans": "impact",
       "sfx_word": "",
-      "speaker": "ZURI",
-      "subtitle": "Mind net"
+      "speaker": "NARRATOR",
+      "subtitle": "Psychic shor goonj utha!"
     },
     {
       "panel": "p7",
       "mode": "crash_zoom",
-      "fx": "shake",
-      "trans": "impact",
-      "sfx_word": "BOOM!",
-      "speaker": "NARRATOR",
-      "subtitle": "Clash!"
+      "fx": "chroma",
+      "trans": "slash",
+      "sfx_word": "",
+      "speaker": "ZURI",
+      "subtitle": "Short-circuit kaise ho gaya?"
     },
     {
       "panel": "p8",
-      "mode": "zoom_in",
+      "mode": "pan_lr",
       "fx": "normal",
-      "trans": "cut",
+      "trans": "sakuga",
       "sfx_word": "",
       "speaker": "KAVEN",
-      "subtitle": "Frequency surge"
+      "subtitle": "Maine frequency badal di!"
     },
     {
       "panel": "p9",
+      "mode": "zoom_out",
+      "fx": "shake",
+      "trans": "impact",
+      "sfx_word": "",
+      "speaker": "NARRATOR",
+      "subtitle": "Saare dushman behosh ho gaye!"
+    },
+    {
+      "panel": "p10",
       "mode": "zoom_in",
       "fx": "normal",
       "trans": "cut",
       "sfx_word": "",
-      "speaker": "ZURI",
-      "subtitle": "Tattoo glows"
-    },
-    {
-      "panel": "p10",
-      "mode": "crash_zoom",
-      "fx": "shake",
-      "trans": "impact",
-      "sfx_word": "EMP!",
       "speaker": "KAVEN",
-      "subtitle": "EMP blast"
+      "subtitle": "Asli maalik kaun hai?"
     },
     {
       "panel": "p11",
-      "mode": "zoom_out",
-      "fx": "normal",
-      "trans": "cut",
+      "mode": "pan_rl",
+      "fx": "chroma",
+      "trans": "whip",
       "sfx_word": "",
       "speaker": "ZURI",
-      "subtitle": "Hidden board"
+      "subtitle": "Agla hukm aa chuka hai!"
     },
     {
       "panel": "p12",
-      "mode": "pan_rl",
-      "fx": "normal",
-      "trans": "cut",
+      "mode": "crash_zoom",
+      "fx": "shake",
+      "trans": "impact",
       "sfx_word": "",
-      "speaker": "KAVEN",
-      "subtitle": "Breath ragged"
+      "speaker": "NARRATOR",
+      "subtitle": "Khatra phir se jaag utha!"
     },
     {
       "panel": "p13",
@@ -287,20 +259,20 @@
       "trans": "cut",
       "sfx_word": "",
       "speaker": "ZURI",
-      "subtitle": "Encrypted text"
+      "subtitle": "Neon-teal nishaan chamka!"
     },
     {
       "panel": "p14",
       "mode": "crash_zoom",
       "fx": "twist_shock",
-      "trans": "whip",
+      "trans": "sakuga",
       "sfx_word": "",
       "speaker": "NARRATOR",
-      "subtitle": "Next move?"
+      "subtitle": "Naya sandesh aa gaya!"
     }
   ],
   "critic_score": 7.5,
-  "critic_rewrites": 1,
+  "critic_rewrites": 0,
   "season_id": "brand_5_cinedecode_s1_20261227_0204",
   "season_title": "SILENT CHESS HEIRS",
   "category": "underdog_action",
@@ -326,5 +298,5 @@
     "secret_motive": "She is the biological sister of the main Syndicate boss and plans to usurp the board by sacrificing Kaven as bait.",
     "seed": 922769
   },
-  "created_at": "2026-12-29T02:52:49.598831+00:00"
+  "created_at": "2026-12-29T03:28:03.886450+00:00"
 }
