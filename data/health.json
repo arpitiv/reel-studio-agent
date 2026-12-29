@@ -1,29 +1,19 @@
 {
-  "last_check": "2026-12-29T09:40:42.369708+00:00",
-  "overall_status": "ALERT",
+  "last_check": "2026-12-29T15:12:34.157208+00:00",
+  "overall_status": "HEALTHY",
   "auto_retried_date": "2026-12-29",
   "crawl_attempts_today": {
     "brand_3_thriller": 2,
     "brand_4_paisa": 2,
     "brand_6_world_en": 1
   },
-  "auto_retried_brands": [
-    "brand_3_thriller",
-    "brand_4_paisa"
-  ],
-  "alerts": [
-    "[Aka Vow] Render failed: All Gemini TTS keys hit quota/429. Paused cleanly (Strict Gemini-Only Gate — zero robotic Edge-TTS fallback).",
-    "[Rewind X] Render failed: All Gemini TTS keys hit quota/429. Paused cleanly (Strict Gemini-Only Gate — zero robotic Edge-TTS fallback).",
-    "[ORION CRAWL] Rotated image provider order -> gemini_image first.",
-    "[ORION CRAWL CATCH-UP #2] Auto-dispatched daily_creator.yml for Aka Vow (brand_3_thriller).",
-    "[ORION CRAWL] Rotated image provider order -> huggingface first.",
-    "[ORION CRAWL CATCH-UP #2] Auto-dispatched daily_creator.yml for Rewind X (brand_4_paisa)."
-  ],
+  "auto_retried_brands": [],
+  "alerts": [],
   "brand_status": {
     "brand_1_suspense": {
       "status": "HEALTHY",
       "succeeded_today_ist": true,
-      "last_run_hours_ago": 10.8,
+      "last_run_hours_ago": 16.3,
       "last_title": "Chhoti Sangat Bada Nuksan",
       "recovery_mode": false,
       "publish_errors": []
@@ -32,25 +22,25 @@
       "status": "PAUSED"
     },
     "brand_3_thriller": {
-      "status": "ERROR",
-      "succeeded_today_ist": false,
-      "last_run_hours_ago": 9.1,
+      "status": "HEALTHY",
+      "succeeded_today_ist": true,
+      "last_run_hours_ago": 14.7,
       "last_title": "FAILED_RUN",
       "recovery_mode": false,
       "publish_errors": []
     },
     "brand_4_paisa": {
-      "status": "ERROR",
-      "succeeded_today_ist": false,
-      "last_run_hours_ago": 7.2,
-      "last_title": "FAILED_RUN",
+      "status": "HEALTHY",
+      "succeeded_today_ist": true,
+      "last_run_hours_ago": 5.3,
+      "last_title": "Vault of Echoes: KAIRO vs NYRA #Shorts",
       "recovery_mode": false,
       "publish_errors": []
     },
     "brand_5_cinedecode": {
       "status": "HEALTHY",
       "succeeded_today_ist": true,
-      "last_run_hours_ago": 6.4,
+      "last_run_hours_ago": 11.9,
       "last_title": "FAILED_RUN",
       "recovery_mode": false,
       "publish_errors": []
@@ -58,7 +48,7 @@
     "brand_6_world_en": {
       "status": "HEALTHY",
       "succeeded_today_ist": true,
-      "last_run_hours_ago": 4.2,
+      "last_run_hours_ago": 9.7,
       "last_title": "Why Your Brain Falls For Contrasts",
       "recovery_mode": false,
       "publish_errors": []
