@@ -1,294 +1,342 @@
 {
   "ep": 2,
   "episode_title": "Public Unravel",
-  "youtube_title": "Memory Enforcer's Dark Secret Exposed! #Shorts",
-  "caption_hashtags": "Public humiliation is just the beginning of a deadly trap. #Anime #HinglishAnime #Kaliyuga #DarkAnime #Shorts #Animation #Action #Webtoon",
-  "comment_cta": "Who is the Master Weaver watching them?",
-  "closing_line": "Par Riv ko nahi pata tha ki yeh anjaam nahi, balki ek NEW shuruwat thi...",
+  "youtube_title": "Riv vs Lyra: Neon Memory Clash #Shorts",
+  "caption_hashtags": "Riv ne apni yaad chhodi, duniya hil gayi.\n#NeonShadow #RivVsLyra #MemoryHeist #AnimeShort #Hinglish #DarkAnime #EpicClash #Shorts",
+  "comment_cta": "Kya uss red transmitter ka raaz aap samjhe?",
+  "closing_line": "Child's collar transmitter red blinked — koi dekh raha!",
   "act1_dialogue": [
     {
       "speaker": "NARRATOR",
-      "line": "Is NEON nagar mein, yaad bechna hi sabse bada CRIME hai aur sabse bada GAME!"
+      "line": "Shehar RAKH hone wala tha — Riv ne muskuraya!"
     },
     {
       "speaker": "NARRATOR",
-      "line": "Bheed ke samne ek masoom bache ki yaadein chheen ne ka PRESSURE badhta ja raha hai."
-    },
-    {
-      "speaker": "RIV",
-      "line": "Meri yeh hathheli KAMP rahi hai, par yeh PENALTY mujhe hi bharni hogi!"
-    },
-    {
-      "speaker": "LYRA",
-      "line": "Tumhari kamzori aaj sabke saamne EXPOSE ho jayegi, enforcer SAHAB!"
-    },
-    {
-      "speaker": "RIV",
-      "line": "Apni behan ki yaad MITA raha hoon taaki is bache ki rooh bach sake!"
+      "line": "Senior enforcer uski cheek ko holo-board se dhakka!"
     },
     {
       "speaker": "NARRATOR",
-      "line": "Tabhi bache ki kalar par ek HIDDEN transmitter achanak laal roshni mein chamak utha."
+      "line": "Crowd ke cheekh se dhuaan bhara, maut nigaah!"
     },
     {
-      "speaker": "RIV",
-      "line": "Yeh kya ho raha hai, kuch samajh nahi aa raha!"
+      "speaker": "NARRATOR",
+      "line": "Riv aage badha, Echo Blades ki chhupi roshni!"
     },
     {
-      "speaker": "LYRA",
-      "line": "Riv, humein yahan se nikalna hoga, yeh bahut HIgh RISK hai!"
+      "speaker": "NARRATOR",
+      "line": "Lyra ka trap jhatka, par Riv nahi hila!"
+    },
+    {
+      "speaker": "NARRATOR",
+      "line": "Riv ki amber aankhen CHIR, dhatu ki chamak!"
+    },
+    {
+      "speaker": "NARRATOR",
+      "line": "Mirage Lens flash, bachche ki wrist par glyph!"
     }
   ],
   "act2_dialogue": [
     {
-      "speaker": "LYRA",
-      "line": "Khel OVER ho chuka hai, kyunki koi tumhe pehle se hi TRACK kar raha hai!"
-    },
-    {
-      "speaker": "RIV",
-      "line": "Yeh nishaan... Master Weaver ka PLAN yahi se shuru hota hai!"
+      "speaker": "NARRATOR",
+      "line": "Lyra ka deadliest strike, aasmaan KAAMP utha!"
     },
     {
       "speaker": "NARRATOR",
-      "line": "Andheri galiyon ke us paar se ek DANGEROUS shatir nazar unhe gher leti hai."
-    },
-    {
-      "speaker": "RIV",
-      "line": "Humare peeche abhi ek bada HUNTER pad chuka hai!"
-    },
-    {
-      "speaker": "LYRA",
-      "line": "Signal seedhe mainframe se juda hai, humein turant YAHAN se bhagna hoga!"
+      "line": "Riv bina dare, toofan ki ore daudta!"
     },
     {
       "speaker": "NARRATOR",
-      "line": "Par Riv ko nahi pata tha ki yeh signal seedha uske apne PAST se juda tha."
+      "line": "Echo Blades se bijli, pura arena CHIR!"
     },
     {
-      "speaker": "RIV",
-      "line": "Yeh kya ho raha hai, hum kaise yahan se niklenge?"
+      "speaker": "NARRATOR",
+      "line": "Ek ZOR se dushman toot gaya, dhool!"
     },
     {
-      "speaker": "LYRA",
-      "line": "Riv, humein apni LIFE bachani hogi, chalo yahan se!"
+      "speaker": "NARRATOR",
+      "line": "Dhuaan hata, dushman ghutno par girta!"
+    },
+    {
+      "speaker": "NARRATOR",
+      "line": "Par asli khel abhi KHATAM nahi hua..."
+    },
+    {
+      "speaker": "NARRATOR",
+      "line": "Child's collar transmitter red blinked — koi dekh raha!"
     }
   ],
   "panels": [
     {
       "id": "p1",
-      "shot_type": "close_up",
+      "shot_type": "wide_action full_body_threat",
       "focus_char": "RIV",
-      "prompt": "Age 28, short spiky black hair with a single silver streak on the right, amber eyes, vertical scar across left cheek, wearing a charcoal trench coat with neon-teal lining, 2D ink-lined flat cel-shaded dark anime key visual, rain-drenched gothic neon city at midnight, dramatic chiaroscuro crimson and cold teal rim lighting, sharp ink linework, centered composition, zero text, zero watermark, ecu_eyes, danger"
+      "prompt": "Riv muskurata hua, shehar ke aage aag ka explosion ready, dark cel-shaded, rim lighting",
+      "angle": "low_angle_looming",
+      "mood": "danger"
     },
     {
       "id": "p2",
-      "shot_type": "wide_action",
-      "focus_char": "BOTH",
-      "prompt": "Age 28 Riv and Age 26 Lyra with long waist-length violet braid, jade green eyes, single silver ear cuff on left, crimson silk kimono threaded with gold circuitry, 2D ink-lined flat cel-shaded dark anime key visual, rainy neon street crowd, sharp ink linework, centered composition, zero text, zero watermark, dutch_tilt, mind_game"
+      "shot_type": "closeup mid_body",
+      "focus_char": "RIV",
+      "prompt": "Senior enforcer uski cheek ko holo-board se zor se dhakka deta, neon teal glow",
+      "angle": "dutch_tilt",
+      "mood": "danger"
     },
     {
       "id": "p3",
-      "shot_type": "macro_insert",
-      "focus_char": "A",
-      "prompt": "Age 28 Riv scarred cheek pressed against a glowing holographic board displaying memory over-weave counts, 2D ink-lined flat cel-shaded dark anime key visual, neon-lit alley at midnight, dramatic crimson lighting, sharp ink linework, centered composition, zero text, zero watermark, ots_tension, rage"
+      "shot_type": "wide_crowd_chaos",
+      "focus_char": "BOTH",
+      "prompt": "Crowd ke cheekh se dhuaan bhara, sab log ghabraaye hue, rain drenched",
+      "angle": "wide_silhouette",
+      "mood": "danger"
     },
     {
       "id": "p4",
-      "shot_type": "emotional",
+      "shot_type": "full_body_action",
       "focus_char": "RIV",
-      "prompt": "Age 28 Riv with trembling hands holding twin Echo Blades, amber eyes reflecting neon lights, vertical scar on left cheek, charcoal trench coat, 2D ink-lined flat cel-shaded dark anime key visual, gothic city rain, sharp ink linework, centered composition, zero text, zero watermark, low_angle_looming, emotional"
+      "prompt": "Riv aage badhta, Echo Blades ki chhupi roshni se haath chamak rahe",
+      "angle": "ecu_eyes",
+      "mood": "tension"
     },
     {
       "id": "p5",
-      "shot_type": "close_up",
+      "shot_type": "mid_shot trap",
       "focus_char": "LYRA",
-      "prompt": "Age 26 Lyra holding compact memory projector Mirage Lens, long waist-length violet braid, jade green eyes, single silver ear cuff, crimson silk kimono with gold circuitry, 2D ink-lined flat cel-shaded dark anime key visual, dark neon alley, sharp ink linework, centered composition, zero text, zero watermark, wide_silhouette, normal"
+      "prompt": "Lyra ka trap jhatka, aag ka blast, Riv ka stance solid",
+      "angle": "dutch_tilt",
+      "mood": "tension"
     },
     {
       "id": "p6",
-      "shot_type": "macro_insert",
-      "focus_char": "BOTH",
-      "prompt": "Age 28 Riv sacrificing his own memory crystal, glowing blue fragments shattering in his palm, 2D ink-lined flat cel-shaded dark anime key visual, rainy night, sharp ink linework, centered composition, zero text, zero watermark, ecu_eyes, danger"
+      "shot_type": "extreme_closeup",
+      "focus_char": "RIV",
+      "prompt": "Riv ki amber aankhen CHIR, dhatu ki chamak se roshni phailti",
+      "angle": "ecu_eyes",
+      "mood": "rage"
     },
     {
       "id": "p7",
-      "shot_type": "wide_action",
+      "shot_type": "closeup prop",
       "focus_char": "BOTH",
-      "prompt": "A young child's scarred wrist revealing a glowing hidden sigil of the Master Weaver under neon light, 2D ink-lined flat cel-shaded dark anime key visual, sharp ink linework, centered composition, zero text, zero watermark, dutch_tilt, mind_game"
+      "prompt": "Mirage Lens flash, bachche ki wrist par glowing glyph, red hue",
+      "angle": "closeup",
+      "mood": "mind_game"
     },
     {
       "id": "p8",
-      "shot_type": "close_up",
-      "focus_char": "RIV",
-      "prompt": "Age 28 Riv looking down with shock, amber eyes wide, scar visible on left cheek, charcoal trench coat, 2D ink-lined flat cel-shaded dark anime key visual, dark gothic city rain, sharp ink linework, centered composition, zero text, zero watermark, ots_tension, rage"
+      "shot_type": "mid_shot strike",
+      "focus_char": "LYRA",
+      "prompt": "Lyra ka deadliest strike aasmaan mein, shockwave se aati",
+      "angle": "low_angle_looming",
+      "mood": "danger"
     },
     {
       "id": "p9",
-      "shot_type": "macro_insert",
-      "focus_char": "BOTH",
-      "prompt": "A hidden transmitter on the child's collar blinking a sharp red light in the rain, 2D ink-lined flat cel-shaded dark anime key visual, sharp ink linework, centered composition, zero text, zero watermark, low_angle_looming, danger"
+      "shot_type": "full_body_sprint",
+      "focus_char": "RIV",
+      "prompt": "Riv bina dare toofan ki ore daudta, rain aur neon streaks",
+      "angle": "wide_silhouette",
+      "mood": "rage"
     },
     {
       "id": "p10",
-      "shot_type": "close_up",
-      "focus_char": "LYRA",
-      "prompt": "Age 26 Lyra scanning data on Mirage Lens, jade green eyes focused, violet braid, crimson silk kimono, 2D ink-lined flat cel-shaded dark anime key visual, dark neon alley, sharp ink linework, centered composition, zero text, zero watermark, wide_silhouette, mind_game"
+      "shot_type": "dynamic clash",
+      "focus_char": "RIV",
+      "prompt": "Echo Blades se bijli, pura arena CHIR, sparks rain",
+      "angle": "crash_zoom",
+      "mood": "rage"
     },
     {
       "id": "p11",
-      "shot_type": "wide_action",
+      "shot_type": "impact hit",
       "focus_char": "BOTH",
-      "prompt": "Age 28 Riv drawing Echo Blades and Age 26 Lyra activating Mirage Lens in unison, 2D ink-lined flat cel-shaded dark anime key visual, rain-drenched gothic alley, sharp ink linework, centered composition, zero text, zero watermark, dutch_tilt, emotional"
+      "prompt": "Ek ZOR se dushman toot gaya, dhool udi",
+      "angle": "pan_lr",
+      "mood": "rage"
     },
     {
       "id": "p12",
-      "shot_type": "close_up",
-      "focus_char": "RIV",
-      "prompt": "Age 28 Riv with determined gaze, single silver streak in black hair, amber eyes burning with resolve, charcoal trench coat, 2D ink-lined flat cel-shaded dark anime key visual, sharp ink linework, centered composition, zero text, zero watermark, ots_tension, rage"
+      "shot_type": "post_impact",
+      "focus_char": "BOTH",
+      "prompt": "Dhuaan hata, dushman ghutno par girta, rain drips",
+      "angle": "zoom_out",
+      "mood": "emotional"
     },
     {
       "id": "p13",
-      "shot_type": "macro_insert",
-      "focus_char": "BOTH",
-      "prompt": "A data signal pinging red across multiple holographic screens in a dark room, 2D ink-lined flat cel-shaded dark anime key visual, sharp ink linework, centered composition, zero text, zero watermark, ecu_eyes, danger"
+      "shot_type": "mid_shot tension",
+      "focus_char": "RIV",
+      "prompt": "Par asli khel abhi KHATAM nahi hua, Riv ka expression cold",
+      "angle": "dutch_tilt",
+      "mood": "mind_game"
     },
     {
       "id": "p14",
-      "shot_type": "close_up",
+      "shot_type": "closeup device",
       "focus_char": "BOTH",
-      "prompt": "Age 26 Lyra turning back with widened jade green eyes, silver ear cuff gleaming under crimson neon, 2D ink-lined flat cel-shaded dark anime key visual, sharp ink linework, centered composition, zero text, zero watermark, low_angle_looming, danger"
+      "prompt": "Child’s collar transmitter red blinked, ominous red light, rain droplets",
+      "angle": "closeup",
+      "mood": "danger"
     }
   ],
   "cuts": [
     {
       "panel": "p1",
+      "action_level": "normal",
       "mode": "zoom_in",
       "fx": "normal",
       "trans": "cut",
       "sfx_word": "",
       "speaker": "NARRATOR",
-      "subtitle": "Yaad bechna hi sabse bada GUNAH hai!"
+      "subtitle": "Shehar RAKH hone wala tha — Riv ne muskuraya!",
+      "mood": "danger"
     },
     {
       "panel": "p2",
+      "action_level": "normal",
       "mode": "pan_lr",
-      "fx": "shake",
-      "trans": "impact",
-      "sfx_word": "BOOM!",
+      "fx": "normal",
+      "trans": "slash",
+      "sfx_word": "",
       "speaker": "NARRATOR",
-      "subtitle": "Bheed ke samne chalta hai deadly KHEL."
+      "subtitle": "Senior enforcer uski cheek ko holo-board se dhakka!",
+      "mood": "danger"
     },
     {
       "panel": "p3",
-      "mode": "crash_zoom",
-      "fx": "chroma",
-      "trans": "slash",
-      "sfx_word": "SLASH!",
-      "speaker": "RIV",
-      "subtitle": "Hathheli kamp rahi hai par KIMAT chukani hogi!"
+      "action_level": "normal",
+      "mode": "whip_pan",
+      "fx": "normal",
+      "trans": "impact",
+      "sfx_word": "",
+      "speaker": "NARRATOR",
+      "subtitle": "Crowd ke cheekh se dhuaan bhara, maut nigaah!",
+      "mood": "danger"
     },
     {
       "panel": "p4",
-      "mode": "zoom_out",
+      "action_level": "normal",
+      "mode": "crash_zoom",
       "fx": "normal",
-      "trans": "cut",
+      "trans": "whip",
       "sfx_word": "",
-      "speaker": "LYRA",
-      "subtitle": "Tumhari kamzori aaj sabke saamne AAGAR hai!"
+      "speaker": "NARRATOR",
+      "subtitle": "Riv aage badha, Echo Blades ki chhupi roshni!",
+      "mood": "tension"
     },
     {
       "panel": "p5",
-      "mode": "pan_rl",
-      "fx": "normal",
-      "trans": "whip",
-      "sfx_word": "",
-      "speaker": "RIV",
-      "subtitle": "Behan ki yaad MITA raha hoon!"
-    },
-    {
-      "panel": "p6",
-      "mode": "zoom_in",
-      "fx": "twist_shock",
-      "trans": "sakuga",
-      "sfx_word": "CRACK!",
-      "speaker": "NARRATOR",
-      "subtitle": "Tabhi transmitter laal roshni mein chamka."
-    },
-    {
-      "panel": "p7",
-      "mode": "crash_zoom",
-      "fx": "chroma",
-      "trans": "impact",
-      "sfx_word": "BOOM!",
-      "speaker": "LYRA",
-      "subtitle": "Khel KHATAM ho chuka hai, koi track kar raha hai!"
-    },
-    {
-      "panel": "p8",
+      "action_level": "normal",
       "mode": "zoom_out",
       "fx": "normal",
       "trans": "cut",
       "sfx_word": "",
-      "speaker": "RIV",
-      "subtitle": "Yeh nishaan... Master Weaver ka JAAL!"
-    },
-    {
-      "panel": "p9",
-      "mode": "pan_lr",
-      "fx": "shake",
-      "trans": "slash",
-      "sfx_word": "SLASH!",
       "speaker": "NARRATOR",
-      "subtitle": "Andheri galiyon se shatir nazar gher leti hai."
+      "subtitle": "Lyra ka trap jhatka, par Riv nahi hila!",
+      "mood": "tension"
     },
     {
-      "panel": "p10",
+      "panel": "p6",
+      "action_level": "impact",
       "mode": "zoom_in",
-      "fx": "normal",
-      "trans": "whip",
-      "sfx_word": "",
-      "speaker": "RIV",
-      "subtitle": "Peeche ek bada SHIKAARI pad chuka hai!"
-    },
-    {
-      "panel": "p11",
-      "mode": "pan_rl",
-      "fx": "chroma",
+      "fx": "shake",
       "trans": "impact",
-      "sfx_word": "CRACK!",
-      "speaker": "LYRA",
-      "subtitle": "Signal mainframe se juda hai, bhagna hoga!"
+      "sfx_word": "",
+      "speaker": "NARRATOR",
+      "subtitle": "Riv ki amber aankhen CHIR, dhatu ki chamak!",
+      "mood": "rage"
     },
     {
-      "panel": "p12",
-      "mode": "zoom_in",
+      "panel": "p7",
+      "action_level": "normal",
+      "mode": "pan_rl",
+      "fx": "normal",
+      "trans": "slash",
+      "sfx_word": "",
+      "speaker": "NARRATOR",
+      "subtitle": "Mirage Lens flash, bachche ki wrist par glyph!",
+      "mood": "mind_game"
+    },
+    {
+      "panel": "p8",
+      "action_level": "normal",
+      "mode": "whip_pan",
       "fx": "normal",
       "trans": "cut",
       "sfx_word": "",
-      "speaker": "RIV",
-      "subtitle": "Baazi abhi ZINDA hai!"
+      "speaker": "NARRATOR",
+      "subtitle": "Lyra ka deadliest strike, aasmaan KAAMP utha!",
+      "mood": "danger"
+    },
+    {
+      "panel": "p9",
+      "action_level": "climax",
+      "mode": "crash_zoom",
+      "fx": "twist_shock",
+      "trans": "impact",
+      "sfx_word": "",
+      "speaker": "NARRATOR",
+      "subtitle": "Riv bina dare, toofan ki ore daudta!",
+      "mood": "rage"
+    },
+    {
+      "panel": "p10",
+      "action_level": "impact",
+      "mode": "zoom_in",
+      "fx": "shake",
+      "trans": "impact",
+      "sfx_word": "",
+      "speaker": "NARRATOR",
+      "subtitle": "Echo Blades se bijli, pura arena CHIR!",
+      "mood": "rage"
+    },
+    {
+      "panel": "p11",
+      "action_level": "impact",
+      "mode": "pan_lr",
+      "fx": "shake",
+      "trans": "slash",
+      "sfx_word": "",
+      "speaker": "NARRATOR",
+      "subtitle": "Ek ZOR se dushman toot gaya, dhool!",
+      "mood": "rage"
+    },
+    {
+      "panel": "p12",
+      "action_level": "impact",
+      "mode": "zoom_out",
+      "fx": "shake",
+      "trans": "impact",
+      "sfx_word": "",
+      "speaker": "NARRATOR",
+      "subtitle": "Dhuaan hata, dushman ghutno par girta!",
+      "mood": "emotional"
     },
     {
       "panel": "p13",
-      "mode": "crash_zoom",
-      "fx": "shake",
-      "trans": "sakuga",
-      "sfx_word": "BOOM!",
-      "speaker": "LYRA",
-      "subtitle": "Weaver ka signal aa raha hai!"
+      "action_level": "normal",
+      "mode": "whip",
+      "fx": "normal",
+      "trans": "cut",
+      "sfx_word": "",
+      "speaker": "NARRATOR",
+      "subtitle": "Par asli khel abhi KHATAM nahi hua...",
+      "mood": "mind_game"
     },
     {
       "panel": "p14",
-      "mode": "zoom_in",
+      "action_level": "climax",
+      "mode": "crash_zoom",
       "fx": "twist_shock",
-      "trans": "impact",
-      "sfx_word": "CRACK!",
+      "trans": "sakuga",
+      "sfx_word": "",
       "speaker": "NARRATOR",
-      "subtitle": "Par Riv ko nahi pata tha yeh aateet tha..."
+      "subtitle": "Child's collar transmitter red blinked — koi dekh raha!",
+      "mood": "danger"
     }
   ],
-  "critic_score": 7.6,
-  "critic_rewrites": 0,
+  "critic_score": 5.5,
+  "critic_rewrites": 1,
   "season_id": "brand_3_thriller_s1_20261227_0004",
   "season_title": "THE NEON SHADOW USURY",
   "category": "action_romance",
@@ -314,5 +362,5 @@
     "secret_motive": "She is the biological mother of RIV's paralyzed sibling, secretly funding the life‑support to atone for past sins",
     "seed": 563481
   },
-  "created_at": "2026-12-28T00:12:04.477201+00:00"
+  "created_at": "2026-12-29T10:26:10.447543+00:00"
 }
