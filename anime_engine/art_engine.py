@@ -218,7 +218,9 @@ def _try_pollinations_flux(prompt: str, seed: int, model: str = "flux") -> bytes
                 time.sleep(1.2)
                 return r.content
             print(f"[Art/Poll/{model}] try {attempt+1} HTTP {r.status_code} len={len(r.content)}")
-            if r.status_code in (402, 429, 500, 502, 503, 504):
+            if r.status_code == 402:
+                break
+            if r.status_code in (429, 500, 502, 503, 504):
                 time.sleep(3.0 + attempt * 3.5)
             else:
                 break
@@ -281,14 +283,15 @@ def generate_square_panel(prompt: str, out_path: str, seed: int = 424242, accent
     for retry_idx in range(2):
         cur_seed = seed + (retry_idx * 97)
         cur_prompt = _enforce_2d_manga_prompt(prompt, simplified=(retry_idx == 1))
+        # v30.3 2x CF QUOTA LOCK: FLUX.1-schnell native steps=4 (50% fewer neurons = ~2x daily episodes across 3 CF accounts!)
         providers = [
             ("paid_imagen_9x16", lambda s, p=cur_prompt: _try_paid_gemini_image(p)),
-            ("cf_flux_s8", lambda s, p=cur_prompt: _try_cloudflare_flux(p, s, steps=8, model_path="@cf/black-forest-labs/flux-1-schnell")),
-            ("cf_flux_s6", lambda s, p=cur_prompt: _try_cloudflare_flux(p, s + 13, steps=6, model_path="@cf/black-forest-labs/flux-1-schnell")),
+            ("cf_flux_s4", lambda s, p=cur_prompt: _try_cloudflare_flux(p, s, steps=4, model_path="@cf/black-forest-labs/flux-1-schnell")),
             ("gemini_img_9x16", lambda s, p=cur_prompt: _try_gemini_native_image(p)),
             ("hf_flux_9x16", lambda s, p=cur_prompt: _try_hf_flux(p, s)),
             ("cf_sdxl_lt", lambda s, p=cur_prompt: _try_cloudflare_flux(p, s, steps=4, model_path="@cf/bytedance/stable-diffusion-xl-lightning")),
-            ("pollinations_flux_9x16", lambda s, p=cur_prompt: _try_pollinations_flux(p, s, model="flux")),
+            ("cf_dreamshaper", lambda s, p=cur_prompt: _try_cloudflare_flux(p, s, steps=4, model_path="@cf/lykon/dreamshaper-8-lcm")),
+            ("pollinations_turbo_9x16", lambda s, p=cur_prompt: _try_pollinations_flux(p, s, model="turbo")),
         ]
         for pname, fn in providers:
             raw = fn(cur_seed)

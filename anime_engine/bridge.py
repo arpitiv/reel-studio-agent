@@ -323,6 +323,57 @@ def produce_anime_episode_for_brand(brand: dict, work_dir: Path, out_mp4: Path, 
     return plan, render_meta
 
 
+
+def _reuse_existing_episode_panels(season_id: str, ep_num: int, panels_list: list[dict], work_dir: Path) -> dict:
+    """v30.4 Zero-CF Re-render Helper: extracts clean subtitle-free anime frames from the already-rendered episode MP4."""
+    import subprocess, requests
+    from PIL import Image
+
+    cat = _load_json(DATA_DIR / "catalog.json", {"seasons": {}})
+    eps = (cat.get("seasons") or {}).get(season_id, {}).get("episodes") or []
+    ep_rec = next((e for e in eps if int(e.get("ep", -1)) == int(ep_num)), None)
+    url = (ep_rec or {}).get("short_9x16_url") or ""
+    if not url:
+        return {}
+    tmp_mp4 = str(work_dir / "existing_ep.mp4")
+    try:
+        r = requests.get(url, timeout=90, stream=True)
+        if r.status_code != 200:
+            return {}
+        with open(tmp_mp4, "wb") as f:
+            for chunk in r.iter_content(chunk_size=65536):
+                if chunk:
+                    f.write(chunk)
+        dur_s = float(subprocess.check_output(
+            ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "default=noprint_wrappers=1:nokey=1", tmp_mp4],
+            stderr=subprocess.DEVNULL,
+        ).decode().strip() or 55.0)
+    except Exception as exc:
+        print(f"[Re-render Reuse] Could not fetch existing MP4 ({exc})")
+        return {}
+
+    usable_dur = max(6.0, dur_s - 2.6)
+    n_p = max(1, len(panels_list))
+    out_map = {}
+    for idx, panel in enumerate(panels_list):
+        pid = panel.get("id") or f"p{idx + 1}"
+        t_sec = min(usable_dur - 0.2, ((idx + 0.5) / float(n_p)) * usable_dur)
+        raw_png = str(work_dir / f"_raw_{pid}.png")
+        out_png = str(work_dir / f"{pid}.png")
+        try:
+            subprocess.check_call(["ffmpeg", "-y", "-ss", f"{t_sec:.2f}", "-i", tmp_mp4, "-vframes", "1", raw_png], stderr=subprocess.DEVNULL)
+            im = Image.open(raw_png).convert("RGB")
+            W, H = im.size
+            # Crop cleanly between top badge (8%) and bottom subtitle pill (70%) -> zero old HUD!
+            clean = im.crop((0, int(H * 0.08), W, int(H * 0.70))).resize((1024, 1024), Image.Resampling.LANCZOS)
+            clean.save(out_png, format="PNG")
+            out_map[pid] = out_png
+        except Exception:
+            pass
+    print(f"[Re-render Reuse v30.4] Extracted {len(out_map)}/{n_p} clean subtitle-free panels from existing episode (0 CF neurons burned!)")
+    return out_map
+
+
 def rerender_specific_episode(season_id: str, ep_num: int, feedback: str = "") -> dict:
     """v26.1 True Full Re-render: updates beat (if feedback given), regenerates ALL 14-18 2D manga images fresh, voice, and both 9:16 & 16:9 MP4s."""
     import tempfile
@@ -362,7 +413,16 @@ def rerender_specific_episode(season_id: str, ep_num: int, feedback: str = "") -
         missing_pids = []
         providers_used = set()
 
-        for idx, panel in enumerate(panels_list, start=1):
+        fb_low = (feedback or "").lower()
+        fast_reuse = any(k in fb_low for k in ("voice", "audio", "sound", "pacing", "reuse", "fast"))
+        if fast_reuse:
+            reused = _reuse_existing_episode_panels(season_id, ep_num, panels_list, work_dir)
+            if len(reused) >= max(8, int(len(panels_list) * 0.7)):
+                panel_paths.update(reused)
+                real_panels.extend(reused.values())
+                providers_used.add("reused_clean_frames")
+
+        for idx, panel in enumerate([] if panel_paths else panels_list, start=1):
             pid = panel.get("id") or f"p{idx}"
             focus = (panel.get("focus_char") or "A").upper()
             base_seed = char_b_seed if focus == "B" else char_a_seed
@@ -386,10 +446,18 @@ def rerender_specific_episode(season_id: str, ep_num: int, feedback: str = "") -
 
         min_required = min(len(panels_list), max(10, int(math.ceil(len(panels_list) * 0.75))))
         if len(real_panels) < min_required:
-            raise RuntimeError(
-                f"HARD ART GATE BLOCKED RE-RENDER: Only {len(real_panels)}/{len(panels_list)} fresh real panels generated "
-                f"(need >= {min_required}). Check CF_ACCOUNTS / GEMINI_API_KEYS / HF_TOKEN."
-            )
+            # v30.4 Auto Zero-CF Fallback: reuse clean frames from existing episode instead of failing when CF quota is exhausted!
+            reused = _reuse_existing_episode_panels(season_id, ep_num, panels_list, work_dir)
+            if len(reused) >= min_required:
+                panel_paths = dict(reused)
+                real_panels = list(reused.values())
+                missing_pids = []
+                providers_used.add("reused_clean_frames_auto")
+            else:
+                raise RuntimeError(
+                    f"HARD ART GATE BLOCKED RE-RENDER: Only {len(real_panels)}/{len(panels_list)} fresh real panels generated "
+                    f"(need >= {min_required}). Check CF_ACCOUNTS / GEMINI_API_KEYS / HF_TOKEN."
+                )
 
         for m_idx, (pid, p_out) in enumerate(missing_pids):
             reuse_src = real_panels[(m_idx * 3) % len(real_panels)]
