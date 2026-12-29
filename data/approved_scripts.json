@@ -1,21 +1,6 @@
 {
   "scripts": [
     {
-      "timestamp": "2026-12-13T15:44",
-      "brand_id": "brand_1_suspense",
-      "title": "Desk No. 4 Ka Rule",
-      "beats_count": 14,
-      "overall_score": 8,
-      "scores": {
-        "hook": 8,
-        "logic": 9,
-        "pacing_visual": 8,
-        "interaction": 9,
-        "rewatch": 8
-      },
-      "aira_verdict": "P1 perfectly executes the prompt's Episode 1 directive with visceral library tension, realistic tactile props (highlighter roll, notebook doodle), and an organic enemies-to-lovers cliffhanger leading directly into Episode 2."
-    },
-    {
       "timestamp": "2026-12-13T16:30",
       "brand_id": "brand_2_whatif",
       "title": "Kya Hota Agar Saal Bhar Sirf Golgappe Khate?",
@@ -1199,6 +1184,15 @@
       "beats_count": 8,
       "overall_score": 4,
       "aira_verdict": "A sharp psychological breakdown with clean pacing that keeps retention locked from second one."
+    },
+    {
+      "timestamp": "2026-12-29T22:46",
+      "brand_id": "brand_1_suspense",
+      "format_id": "dialogue_clash",
+      "title": "Apni Kamzori Batane Ki Keemat",
+      "beats_count": 12,
+      "overall_score": 8,
+      "aira_verdict": "Opens immediately on a high-stakes client betrayal in raw spoken Hinglish, plants a concrete canteen clue, and delivers a sharp real-world twist with varied cinematic framing."
     }
   ]
 }

@@ -6623,6 +6623,68 @@
         "likes": null,
         "comments": null
       }
+    },
+    {
+      "timestamp": "2026-12-29T22:50:53.994605+00:00",
+      "brand_id": "brand_1_suspense",
+      "blueprint_id": "original",
+      "song_mode": false,
+      "story_ad_mode": false,
+      "song_id": "",
+      "title": "Apni Kamzori Batane Ki Keemat",
+      "hook": "Yaar, maine dost ko apni majboori kya batayi, usne mera sabse bada client chheen",
+      "caption": "Yahi hai zindagi ka kadwa sach: har kisi ke saamne apni kamzori mat kholo, kyunki log hamdardi nahi dikhate, mauka dhoondhte hain. Aap kya karoge? #ZindagiKaKadwaSach #LifeTruths #HindiStory #AsliSachStories",
+      "tags": [
+        "zindagi ka kadwa sach",
+        "apni kamzori kisi ko mat batao",
+        "matlabi dost story",
+        "hindi motivational story",
+        "asli sach stories"
+      ],
+      "topic": "Sharing your weaknesses openly invites exploitation instead of sympathy, even from close friends.",
+      "summary": "Kabir trusts his friend Rohit with his financial struggles and upcoming client deal over tea. Rohit secretly uses that exact vulnerability to paint Kabir as unreliable and steal the client at half the fee.",
+      "template": "psychology_mental_model",
+      "recovery_mode": false,
+      "duration": 59.01,
+      "beats_count": 12,
+      "quality_score": 8,
+      "visual_score": 9.9,
+      "visual_fixes": 0,
+      "aira_verdict": "Opens immediately on a high-stakes client betrayal in raw spoken Hinglish, plants a concrete canteen clue, and delivers a sharp real-world twist with varied cinematic framing.",
+      "image_providers": [
+        "panchatantra_stock_v22"
+      ],
+      "tts_engine": "gemini_1call",
+      "publish": {
+        "vault": {
+          "status": "ok",
+          "asset_id": 967970982,
+          "blob_sha": "baa49c68e712329c15490e70c5591c63c0e4b546",
+          "filename": "brand_1_suspense_20261229_2246_Apni_Kamzori_Batane_Ki_Keemat.mp4",
+          "asset_api_url": "https://api.github.com/repos/arpitiv/reel-studio-agent/releases/assets/967970982",
+          "download_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/reels-vault/brand_1_suspense_20261229_2246_Apni_Kamzori_Batane_Ki_Keemat.mp4",
+          "size_bytes": 15817003
+        },
+        "drive": {
+          "status": "skipped",
+          "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy."
+        },
+        "instagram": {
+          "status": "ok",
+          "provider": "make_webhook",
+          "ig_user_id": "17841435994968607",
+          "response": "Accepted"
+        },
+        "youtube": {
+          "status": "ok",
+          "video_id": "gwBJfNRXkHk"
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
     }
   ]
 }
