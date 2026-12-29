@@ -6493,6 +6493,12 @@
       "brand_id": "brand_4_paisa",
       "title": "FAILED_RUN",
       "error": "All Gemini TTS keys hit quota/429. Paused cleanly (Strict Gemini-Only Gate — zero robotic Edge-TTS fallback)."
+    },
+    {
+      "timestamp": "2026-12-29T03:18:19.507460+00:00",
+      "brand_id": "brand_5_cinedecode",
+      "title": "FAILED_RUN",
+      "error": "All Gemini TTS keys hit quota/429 after 3 cooldown rounds. Paused cleanly (Strict Gemini-Only Gate)."
     }
   ]
 }
