@@ -1,21 +1,6 @@
 {
   "scripts": [
     {
-      "timestamp": "2026-12-13T14:01",
-      "brand_id": "brand_1_suspense",
-      "title": "Episode 1: The Library Table War",
-      "beats_count": 15,
-      "overall_score": 9,
-      "scores": {
-        "hook": 8,
-        "logic": 9,
-        "pacing_visual": 9,
-        "interaction": 9,
-        "rewatch": 8
-      },
-      "aira_verdict": "Pitch 1 wins for capturing the quintessential Indian college rom-com banter and immediate visual tension through the highlighters."
-    },
-    {
       "timestamp": "2026-12-13T14:40",
       "brand_id": "brand_3_thriller",
       "title": "Watchtower 11: Rule Number 3",
@@ -1211,6 +1196,15 @@
       "beats_count": 7,
       "overall_score": 4,
       "aira_verdict": "Deep emotional mirror contrast and realistic human psychology keep retention locked from the very first second."
+    },
+    {
+      "timestamp": "2026-12-29T03:58",
+      "brand_id": "brand_6_world_en",
+      "format_id": "dialogue_clash",
+      "title": "Why Your Brain Gets Tricked Every Single Day",
+      "beats_count": 7,
+      "overall_score": 4,
+      "aira_verdict": "High-retention psychological breakdown with sharp pacing and clear real-world application."
     }
   ]
 }
