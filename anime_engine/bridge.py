@@ -10,7 +10,7 @@ from datetime import datetime, timezone
 from anime_engine.categories import CATEGORIES
 from anime_engine.showrunner import plan_deep_30_episode_season, write_episode_storyboard, recheck_single_episode
 from anime_engine.art_engine import generate_square_panel
-from anime_engine.voice_engine import generate_act_audio, sanitize_dialogue_gender, resolve_character_voice, pick_narrator_voice
+from anime_engine.voice_engine import generate_act_audio, generate_full_episode_audio, sanitize_dialogue_gender, resolve_character_voice, pick_narrator_voice
 from anime_engine.compositor import render_episode_dual
 from anime_engine.releases_store import ensure_season_release, upload_release_asset, update_catalog
 
@@ -175,7 +175,7 @@ def _ensure_channel_season(brand: dict, custom_topic: str = "") -> tuple[dict, s
 def produce_anime_episode_for_brand(brand: dict, work_dir: Path, out_mp4: Path, custom_topic: str = "") -> tuple[dict, dict]:
     """Render a Kaliyuga-Grade 14-18 panel 60s 9:16 Anime Short + 16:9 Movie cut with hard quality gates."""
     ch, season_id, ep_num = _ensure_channel_season(brand, custom_topic=custom_topic)
-    print(f"[ANIME ENGINE v27.1] Rendering {brand['id']} -> {season_id} EP {ep_num:02d} (Kaliyuga Sound & Cinema Finale v30.0)")
+    print(f"[ANIME ENGINE v27.1] Rendering {brand['id']} -> {season_id} EP {ep_num:02d} (Viral Hook Lock v30.1)")
 
     sb = write_episode_storyboard(season_id, ep_num, str(DATA_DIR))
     cat_key = sb.get("category") or ch.get("category") or "action_romance"
@@ -243,19 +243,13 @@ def produce_anime_episode_for_brand(brand: dict, work_dir: Path, out_mp4: Path, 
 
     act1_wav = str(work_dir / "act1.wav")
     act2_wav = str(work_dir / "act2.wav")
-    generate_act_audio(
+    generate_full_episode_audio(
         sb["act1_dialogue"],
-        spk_a, voice_a,
-        spk_b, voice_b,
-        cat_cfg["edge_voices"]["A"], cat_cfg["edge_voices"]["B"],
-        act1_wav,
-        narrator_voice=nav_voice,
-    )
-    generate_act_audio(
         sb["act2_dialogue"],
         spk_a, voice_a,
         spk_b, voice_b,
         cat_cfg["edge_voices"]["A"], cat_cfg["edge_voices"]["B"],
+        act1_wav,
         act2_wav,
         narrator_voice=nav_voice,
     )
@@ -311,7 +305,7 @@ def produce_anime_episode_for_brand(brand: dict, work_dir: Path, out_mp4: Path, 
         "season_id": season_id,
         "episode_num": ep_num,
         "aira_audit": {"overall_score": 9},
-        "council": {"aira_verdict": f"Kaliyuga Sound & Cinema Finale v30.0 ({len(real_panels)}/{len(panels_list)} Real 2D Panels · EP {ep_num:02d}/{int(ch.get('total_episodes') or 10)})"},
+        "council": {"aira_verdict": f"Viral Hook Lock v30.1 ({len(real_panels)}/{len(panels_list)} Real 2D Panels · EP {ep_num:02d}/{int(ch.get('total_episodes') or 10)})"},
         "beats": sb.get("panels", []),
     }
     render_meta = {
@@ -321,7 +315,7 @@ def produce_anime_episode_for_brand(brand: dict, work_dir: Path, out_mp4: Path, 
         "visual_score": 9,
         "visual_fixes": 0,
         "providers": sorted(providers_used) or ["cloudflare"],
-        "tts_engine": "gemini_kaliyuga_cinema_v30",
+        "tts_engine": "gemini_viral_hook_v30_1",
         "draft_only": False,
         "short_9x16_url": url_9,
         "movie_16x9_url": url_16,
@@ -414,19 +408,13 @@ def rerender_specific_episode(season_id: str, ep_num: int, feedback: str = "") -
 
         act1_wav = str(work_dir / "act1.wav")
         act2_wav = str(work_dir / "act2.wav")
-        generate_act_audio(
+        generate_full_episode_audio(
             sb["act1_dialogue"],
-            spk_a, voice_a,
-            spk_b, voice_b,
-            cat_cfg["edge_voices"]["A"], cat_cfg["edge_voices"]["B"],
-            act1_wav,
-            narrator_voice=nav_voice,
-        )
-        generate_act_audio(
             sb["act2_dialogue"],
             spk_a, voice_a,
             spk_b, voice_b,
             cat_cfg["edge_voices"]["A"], cat_cfg["edge_voices"]["B"],
+            act1_wav,
             act2_wav,
             narrator_voice=nav_voice,
         )

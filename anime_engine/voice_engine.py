@@ -54,12 +54,8 @@ def resolve_character_voice(char_dict: dict | None, fallback_voice: str, taken_v
 
 
 def pick_narrator_voice(voice_a: str, voice_b: str) -> str:
-    """Picks a deep commanding cinema trailer baritone voice distinct from Char A and Char B."""
-    taken = {(voice_a or "").lower(), (voice_b or "").lower()}
-    for cand in ("Charon", "Orus", "Fenrir", "Alnilam"):
-        if cand.lower() not in taken:
-            return cand
-    return "Charon"
+    """v30.1 Picks an energetic, intense action-anime trailer narrator (Fenrir/Orus — NEVER slow sleepy Charon whisper!)."""
+    return "Fenrir"
 
 
 def fix_hindi_gender_grammar(line: str, female: bool) -> str:
@@ -356,15 +352,16 @@ def _dedupe_narrator_lines(lines: list[dict]) -> list[dict]:
 
 
 def _master_cinema_voice(wav_in: str, wav_out: str, sr: int = 24000):
-    """v30.0 Kaliyuga Voice-Only Studio Mastering: warm chest EQ + 3kHz clarity + tight vocal compression BEFORE BGM mix."""
+    """v30.1 YT/IG Viral Voice Mastering: crushes boring dead pauses >0.26s + punchy anime dub EQ + crisp compression BEFORE BGM mix."""
     import subprocess
     af = (
-        "highpass=f=75,"
-        "equalizer=f=135:t=q:w=1.2:g=2.8,"
-        "equalizer=f=380:t=q:w=1.0:g=-1.8,"
-        "equalizer=f=3100:t=q:w=1.1:g=3.2,"
-        "acompressor=threshold=-20dB:ratio=3.2:attack=8:release=110:makeup=2.0,"
-        "alimiter=limit=0.94:attack=4:release=40"
+        "highpass=f=85,"
+        "silenceremove=start_periods=1:start_silence=0.04:start_threshold=-36dB:stop_periods=-1:stop_duration=0.26:stop_threshold=-34dB,"
+        "equalizer=f=140:t=q:w=1.2:g=2.2,"
+        "equalizer=f=360:t=q:w=1.0:g=-2.2,"
+        "equalizer=f=3200:t=q:w=1.1:g=3.8,"
+        "acompressor=threshold=-20dB:ratio=3.5:attack=6:release=95:makeup=2.5,"
+        "alimiter=limit=0.95:attack=4:release=35"
     )
     subprocess.check_call(
         ["ffmpeg", "-y", "-i", wav_in, "-af", af, "-ac", "1", "-ar", str(sr), wav_out],
@@ -390,24 +387,25 @@ def _synthesize_single_speaker_pcm(
     clean_list = []
     for ln in text_lines:
         s = _sanitize_roman_hinglish(_scrub_common_typos(re.sub(r"\*{1,2}", "", ln).strip()))
+        # Strip excessive ellipses that trigger slow sleepy whispering in Gemini TTS
+        s = re.sub(r"\.{3,}", ",", s).strip()
         if s:
-            # Ensure natural dramatic pause between lines so Gemini TTS breathes like Kaliyuga 2099
-            if not s.endswith((".", "!", "?", "...")):
-                s += "..."
+            if not s.endswith((".", "!", "?")):
+                s += "!"
             clean_list.append(s)
-    raw_clean = "\n\n".join(clean_list)
+    raw_clean = "\n".join(clean_list)
     if not raw_clean:
         return None
     spoken_text = _humanize_caps_for_tts(raw_clean)
     word_count = max(1, len(spoken_text.split()))
-    max_ok_bytes = int(max(14.0, word_count * 0.95 + 6.0) * 24000 * 2)
+    max_ok_bytes = int(max(18.0, word_count * 0.72 + 5.0) * 24000 * 2)
 
-    # Gemini 2.5 TTS responds best when director style cue is placed inline before the script!
+    # v30.1 HIGH-ENERGY ACTION ANIME DUB PROMPT (ZERO slow whisper, ZERO heavy breathing, instant 0-3s YT/IG hook!)
     directed_prompt = (
-        "Read the following Hindi-English anime thriller narration in a deep, gravelly, commanding movie-trailer narrator voice "
-        "(dark epic cinema style like Kaliyuga 2099). Take deliberate dramatic pauses at every '...' and line break, "
-        "build rising intensity during action beats, and drop to a chilling low tone on the final cliffhanger. "
-        "Read ONLY the narration lines below verbatim:\n\n"
+        "Speak as an intense, high-energy, fast-paced Hindi action-anime trailer narrator (Solo Leveling / Kaliyuga 2099 Hindi Dub style). "
+        "Deliver every line with crisp, bold, urgent energy, sharp vocal punch, and rising hype toward the climax. "
+        "Keep the pace tight and gripping for YouTube Shorts — STRICTLY NO slow whispering, NO heavy breathing/gasping, NO sleepy pauses. "
+        "Read ONLY the lines below:\n"
         + spoken_text
     )
     attempts = [
@@ -518,10 +516,10 @@ def _try_gemini_two_speaker_tts(
     if not narrator_lines:
         return False
 
-    nav_voice = narrator_voice or pick_narrator_voice(voice_a, voice_b) or "Charon"
+    nav_voice = narrator_voice or "Fenrir"
     # Prefer deep commanding cinema narrator voices
     if is_female_voice(nav_voice):
-        nav_voice = "Charon"
+        nav_voice = "Fenrir"
 
     sr = 24000
     pcm = _synthesize_single_speaker_pcm(
@@ -592,3 +590,103 @@ def generate_act_audio(
     raise VoiceQuotaPauseError(
         "All Gemini TTS keys hit quota/429 after 3 cooldown rounds. Paused cleanly (Strict Gemini-Only Gate)."
     )
+
+
+def generate_full_episode_audio(
+    act1_dialogue: list[dict],
+    act2_dialogue: list[dict],
+    speaker_a: str,
+    voice_a: str,
+    speaker_b: str,
+    voice_b: str,
+    edge_a: str,
+    edge_b: str,
+    act1_wav: str,
+    act2_wav: str,
+    narrator_voice: str = "Fenrir",
+) -> tuple[str, str]:
+    """
+    v30.1 SINGLE-CALL FULL-EPISODE VOICE LOCK:
+    Synthesizes Act 1 + Act 2 in ONE single Gemini TTS call (only 1 call/episode!),
+    eliminating mid-video voice switching forever, then splits cleanly into act1_wav & act2_wav.
+    """
+    import subprocess
+    c1 = sanitize_dialogue_gender(act1_dialogue, speaker_a, voice_a, speaker_b, voice_b)
+    c2 = sanitize_dialogue_gender(act2_dialogue, speaker_a, voice_a, speaker_b, voice_b)
+    n1 = _dedupe_narrator_lines([
+        {"speaker": "NARRATOR", "line": _fix_narrator_male_grammar(_sanitize_roman_hinglish(_scrub_common_typos(str(x.get("line") or "").strip())))}
+        for x in c1 if str(x.get("line") or "").strip()
+    ])
+    n2 = _dedupe_narrator_lines([
+        {"speaker": "NARRATOR", "line": _fix_narrator_male_grammar(_sanitize_roman_hinglish(_scrub_common_typos(str(x.get("line") or "").strip())))}
+        for x in c2 if str(x.get("line") or "").strip()
+    ])
+    all_lines = n1 + n2
+    if not all_lines:
+        raise VoiceQuotaPauseError("Empty episode script — cannot synthesize voice.")
+
+    full_wav = act1_wav + ".full.wav"
+    ok = _try_gemini_two_speaker_tts(
+        all_lines, speaker_a, voice_a, speaker_b, voice_b, full_wav, narrator_voice=narrator_voice or "Fenrir"
+    )
+    if not ok or not os.path.exists(full_wav):
+        raise VoiceQuotaPauseError(
+            "All Gemini TTS keys hit quota/429 after 3 cooldown rounds. Paused cleanly (Strict Gemini-Only Gate)."
+        )
+
+    # Read mastered full waveform & timings, then split cleanly at the exact end of Act 1 lines
+    with wave.open(full_wav, "rb") as wf:
+        sr = wf.getframerate()
+        arr = np.frombuffer(wf.readframes(wf.getnframes()), dtype=np.int16).astype(np.float32) / 32768.0
+    total_s = len(arr) / float(sr)
+
+    tpath = full_wav + ".timings.json"
+    all_timings = []
+    if os.path.exists(tpath):
+        try:
+            all_timings = json.loads(open(tpath, "r", encoding="utf-8").read()).get("lines") or []
+        except Exception:
+            all_timings = []
+
+    if all_timings and len(n1) > 0 and len(n2) > 0:
+        # Proportional character split aligned to exact timing boundaries
+        chars1 = sum(len(x["line"]) for x in n1)
+        chars_tot = max(1, chars1 + sum(len(x["line"]) for x in n2))
+        target_s = total_s * (chars1 / float(chars_tot))
+        # Find timing boundary closest to target_s
+        split_idx = 0
+        best_diff = 1e9
+        for idx_t, t_item in enumerate(all_timings[:-1], start=1):
+            diff = abs(float(t_item["end_s"]) - target_s)
+            if diff < best_diff:
+                best_diff = diff
+                split_idx = idx_t
+        split_s = float(all_timings[split_idx - 1]["end_s"]) if split_idx > 0 else target_s
+        split_sample = max(int(0.5 * sr), min(len(arr) - int(0.5 * sr), int(split_s * sr)))
+        t1 = all_timings[:split_idx]
+        t2 = [
+            {"start_s": round(max(0.0, float(x["start_s"]) - split_s), 4), "end_s": round(max(0.05, float(x["end_s"]) - split_s), 4), "speaker": "NARRATOR", "line": x["line"]}
+            for x in all_timings[split_idx:]
+        ]
+    else:
+        split_sample = len(arr) // 2
+        split_s = split_sample / float(sr)
+        t1 = [{"start_s": round(s0, 4), "end_s": round(s1, 4), "speaker": "NARRATOR", "line": ln} for s0, s1, _, ln in align_dialogue_to_audio(arr[:split_sample], sr, n1, 0.0)]
+        t2 = [{"start_s": round(s0, 4), "end_s": round(s1, 4), "speaker": "NARRATOR", "line": ln} for s0, s1, _, ln in align_dialogue_to_audio(arr[split_sample:], sr, n2, 0.0)]
+
+    _write_pcm_to_wav((np.clip(arr[:split_sample], -0.98, 0.98) * 32767.0).astype(np.int16).tobytes(), act1_wav, sr=sr)
+    _write_pcm_to_wav((np.clip(arr[split_sample:], -0.98, 0.98) * 32767.0).astype(np.int16).tobytes(), act2_wav, sr=sr)
+
+    with open(act1_wav + ".timings.json", "w", encoding="utf-8") as f1:
+        json.dump({"sr": sr, "duration_s": round(split_sample / float(sr), 4), "lines": t1}, f1, ensure_ascii=False, indent=2)
+    with open(act2_wav + ".timings.json", "w", encoding="utf-8") as f2:
+        json.dump({"sr": sr, "duration_s": round((len(arr) - split_sample) / float(sr), 4), "lines": t2}, f2, ensure_ascii=False, indent=2)
+
+    for tmp_p in (full_wav, tpath):
+        if os.path.exists(tmp_p):
+            try:
+                os.remove(tmp_p)
+            except Exception:
+                pass
+    print(f"[Voice v30.1] Single-Call Full-Episode Voice Lock OK ({total_s:.2f}s split at {split_s:.2f}s, voice={narrator_voice or 'Fenrir'})")
+    return act1_wav, act2_wav

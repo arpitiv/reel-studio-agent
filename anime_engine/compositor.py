@@ -550,18 +550,18 @@ def build_soundtrack(act1_wav: str, act2_wav: str, bgm_mode: str, out_wav: str, 
     raw2 = load_mono_24k(act2_wav, 1.0, trim_silence=True)
     raw_total = (len(raw1) + len(raw2)) / float(sr)
 
-    # v30.0 KALIYUGA CINEMA PACING: preserve natural deep narrator gravity (never chipmunk 1.22x!)
-    tempo = 1.0
-    if raw_total > 60.5:
-        tempo = min(1.09, raw_total / 59.5)
-        raw1 = load_mono_24k(act1_wav, tempo, trim_silence=True)
-        raw2 = load_mono_24k(act2_wav, tempo, trim_silence=True)
+    # v30.1 YT/IG SHORTS VIRAL PACING LOCK: crisp 1.05x baseline energy, max 1.15x if >56s (NEVER slow 69s!)
+    tempo = 1.05
+    if raw_total / tempo > 56.0:
+        tempo = min(1.16, raw_total / 54.5)
+    raw1 = load_mono_24k(act1_wav, tempo, trim_silence=True)
+    raw2 = load_mono_24k(act2_wav, tempo, trim_silence=True)
 
-    # Dramatic Kaliyuga breathing room: 0.35s dark opening swell + 0.55s Act1->Act2 tension beat
-    p1 = int(0.35 * sr)
-    p2 = p1 + len(raw1) + int(0.55 * sr)
+    # Zero dead-air YT/IG hook: instant 0.12s opening boom + tight 0.18s Act1->Act2 punch!
+    p1 = int(0.12 * sr)
+    p2 = p1 + len(raw1) + int(0.18 * sr)
     twist_t = (p2 + len(raw2)) / float(sr)
-    total_dur = twist_t + 2.8
+    total_dur = twist_t + 2.2
     n_tot = int(total_dur * sr)
 
     mix = np.zeros(n_tot, dtype=np.float32)

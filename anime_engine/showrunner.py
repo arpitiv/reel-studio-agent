@@ -693,20 +693,22 @@ Return strict JSON:
   "comment_cta": "1 short cliffhanger question for the end card (under 55 chars)",
   "closing_line": "Exact last spoken twist line",
   "act1_dialogue": [
-    {{"speaker": "NARRATOR", "line": "World + stakes cold hook naming the deadly rule & hero (12-16 words)"}},
-    {{"speaker": "NARRATOR", "line": "Immediate concrete threat happening right now (10-15 words)"}},
-    {{"speaker": "{char_a['name']}", "line": "Sharp natural Hinglish hero line (10-15 words)"}},
-    {{"speaker": "{char_b['name']}", "line": "Sharp rival/villain challenge revealing the trap (10-15 words)"}},
-    {{"speaker": "{char_a['name']}", "line": "Defiant counter-line (10-14 words)"}},
-    {{"speaker": "NARRATOR", "line": "Mid-episode twist escalation (10-14 words)"}}
+    {{"speaker": "NARRATOR", "line": "0-3s SCROLL-STOPPER VIRAL HOOK: shocking concrete danger/rule that hooks a total stranger instantly! (8-12 words, ZERO boring scenery!)"}},
+    {{"speaker": "NARRATOR", "line": "Escalating threat: giant enemy or deadly trap closing in right now! (8-12 words)"}},
+    {{"speaker": "NARRATOR", "line": "Everyone else panics or flees — stakes become life-or-death! (8-12 words)"}},
+    {{"speaker": "NARRATOR", "line": "Hero {char_a['name']} introduced in 3rd-person with hidden deadly secret/power! (8-12 words)"}},
+    {{"speaker": "NARRATOR", "line": "Rival {char_b['name']} springs a ruthless trap — par {char_a['name']} ek kadam peeche NAHI hata! (8-12 words)"}},
+    {{"speaker": "NARRATOR", "line": "Hero's hidden power/plan IGNITES — jaw-dropping visual shift! (8-12 words)"}},
+    {{"speaker": "NARRATOR", "line": "Mid-reel twist spike that makes scrolling away impossible! (8-12 words)"}}
   ],
   "act2_dialogue": [
-    {{"speaker": "{char_b['name']}", "line": "Ruthless reveal or attack line (10-15 words)"}},
-    {{"speaker": "{char_a['name']}", "line": "Hero's sudden realization or power-up (10-15 words)"}},
-    {{"speaker": "NARRATOR", "line": "Explosive climax action beat (10-15 words)"}},
-    {{"speaker": "{char_a['name']}", "line": "Climactic strike dialogue (8-14 words)"}},
-    {{"speaker": "{char_b['name']}", "line": "Shocking counter-twist reveal (10-15 words)"}},
-    {{"speaker": "NARRATOR", "line": "Chilling Episode cliffhanger hook leaving viewer desperate for next ep (12-16 words)"}}
+    {{"speaker": "NARRATOR", "line": "Rival unleashes their deadliest attack — aasmaan KAAMP utha! (8-12 words)"}},
+    {{"speaker": "NARRATOR", "line": "Hero leaps straight into the storm with zero fear! (8-12 words)"}},
+    {{"speaker": "NARRATOR", "line": "Explosive signature strike — pure goosebumps action clash! (8-12 words)"}},
+    {{"speaker": "NARRATOR", "line": "One devastating hit — enemy shattered in seconds! (8-12 words)"}},
+    {{"speaker": "NARRATOR", "line": "Smoke clears — enemy drops to its knees, silence falls! (8-12 words)"}},
+    {{"speaker": "NARRATOR", "line": "Par khel abhi KHATAM nahi hua tha... (6-10 words)"}},
+    {{"speaker": "NARRATOR", "line": "Chilling boss/twist reveal + Episode {ep_num + 1} ke liye SUBSCRIBE karo! (8-12 words)"}}
   ],
   "panels": [
     {{
