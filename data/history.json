@@ -6481,6 +6481,12 @@
         "likes": null,
         "comments": null
       }
+    },
+    {
+      "timestamp": "2026-12-29T00:31:45.012664+00:00",
+      "brand_id": "brand_3_thriller",
+      "title": "FAILED_RUN",
+      "error": "All Gemini TTS keys hit quota/429. Paused cleanly (Strict Gemini-Only Gate — zero robotic Edge-TTS fallback)."
     }
   ]
 }

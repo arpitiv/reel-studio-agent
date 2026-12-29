@@ -1,146 +1,146 @@
 {
   "ep": 3,
   "episode_title": "Echoed Deception",
-  "youtube_title": "False Memories Exposed in Neon City! #Shorts",
-  "caption_hashtags": "Riv and Lyra bend reality using stolen memories to shatter a deadly syndicate! #AnimeShorts #Kaliyuga2099 #Cyberpunk #HindiDub #AnimeEdit #MangaArt #ActionAnime #Webtoon",
-  "comment_cta": "Who planted that memory? Drop your theory below!",
-  "closing_line": "Par Riv ko nahi pata tha ki yeh data chip ek naye KHATRE ki shuruwat thi...",
+  "youtube_title": "False Memories Exposed! The Neon Shadow USURY Ep 3 #Shorts",
+  "caption_hashtags": "Rival gangs tear each other apart while Riv and Lyra strike from the shadows!\n#AnimeShorts #HinglishDub #DarkAnime #Cyberpunk #ActionAnime #Kaliyuga2099 #AnimeArt #Webtoon",
+  "comment_cta": "Kya Riv ko apni maa ka sach pata chalega?",
+  "closing_line": "Par Riv ko nahi pata tha ki yeh anjaam nahi, balki ek NEW shuruwat thi...",
   "act1_dialogue": [
     {
       "speaker": "NARRATOR",
-      "line": "Neon city ke andhere raasto mein, ek chhota sa CRACKED crystal badal sakta hai poori BAAT."
+      "line": "Midnight rain douses the neon alleys where every stolen memory carries a deadly price tag."
     },
     {
       "speaker": "NARRATOR",
-      "line": "Gangs ke beech gher chuke Riv aur Lyra par dushmanon ka pehra KHATARNAK tarike se badh raha hai."
+      "line": "Surrounded by armed rival enforcers, Riv draws his twin blades in the dark."
     },
     {
       "speaker": "RIV",
-      "line": "Inhe lagta hai yeh TRAP humare liye hai, par asal KHEL abhi shuru hua hai."
+      "line": "Inki ankhon mein DARR saaf dikh raha hai, inka ghamand abhi TODna padega."
     },
     {
       "speaker": "LYRA",
-      "line": "Tera yeh overconfidence tujhe bacha nahi sakega, kyunki yeh MEMORY loop sab khatam kar degi."
+      "line": "Tumhara yeh KHILAUDPAN tumhe bacha nahi payega, yahan sabhi ka ant tay hai!"
     },
     {
       "speaker": "RIV",
-      "line": "Yaadon ka yeh DHOKA unhi par ulta padega, mujhe bas ek sahi MAUKA chahiye."
+      "line": "Ant mera nahi, unka hoga jo sach se darte hain!"
     },
     {
       "speaker": "NARRATOR",
-      "line": "Crystal ka wo false echo dushman ke dimaag mein CHAOS failane laga, jo unhe apno ke khilaf kar diya."
+      "line": "A cracked crystal flares up, projecting a terrifying illusion of betrayal across the walls."
     }
   ],
   "act2_dialogue": [
     {
       "speaker": "LYRA",
-      "line": "Mirage Lens active ho chuka hai, ab dekho kaise inke apne unhe hi MITATE hain."
+      "line": "Yeh false memory loop unke dimaag ko poori tarah se CORRUPT kar degi!"
     },
     {
       "speaker": "RIV",
-      "line": "Never trust the echo... yeh wahi line hai jo meri MAA hamesha kaha karti thi!"
+      "line": "Maa kehti thi, NEVER trust the echo, aur aaj yeh sabhi usi jaal mein phans chuke hain!"
     },
     {
       "speaker": "NARRATOR",
-      "line": "Achanak crystal ke core se ek hidden data chip BAHAR nikli, jis par Project A stamp tha."
+      "line": "Chaos erupts as the rival syndicate turns on each other in a bloody frenzy."
     },
     {
       "speaker": "RIV",
-      "line": "Yeh RAHA wo saboot jo hum dhoond rahe the, ab inka poora SYSTEM crash hoga."
+      "line": "Khel KHATAM ho chuka hai, ab yahan se NIKALNA hoga!"
     },
     {
       "speaker": "LYRA",
-      "line": "Ruko Riv! Yeh signature... yeh toh Master Weaver ki asli CHHAAP hai!"
+      "line": "Ruko Riv! Yeh lo, crystal se ek SECRET data chip bahar aayi hai!"
     },
     {
       "speaker": "NARRATOR",
-      "line": "Par Riv ko nahi pata tha ki yeh data chip ek naye KHATRE ki shuruwat thi..."
+      "line": "Par Riv ko nahi pata tha ki yeh chip ek bhayanak raaz ka khulaasa karegi..."
     }
   ],
   "panels": [
     {
       "id": "p1",
-      "shot_type": "ecu_eyes",
-      "focus_char": "RIV",
-      "prompt": "2D ink-lined flat cel-shaded dark anime key visual, rain-drenched gothic neon city at midnight, dramatic chiaroscuro crimson and cold teal rim lighting, sharp ink linework, centered composition, zero text, zero watermark, age 28, short spiky black hair with a single silver streak on the right, amber eyes, vertical scar across left cheek, charcoal trench coat with neon-teal lining, black combat boots, extreme close-up of glowing amber eyes reflecting a cracked neon crystal."
+      "shot_type": "close_up",
+      "focus_char": "A",
+      "prompt": "2D ink-lined flat cel-shaded dark anime key visual, rain-drenched gothic neon city at midnight, dramatic chiaroscuro crimson and cold teal rim lighting, sharp ink linework, centered composition, zero text, zero watermark, age 28 male short spiky black hair with single silver streak on right, amber eyes, vertical scar across left cheek, charcoal trench coat with neon-teal lining, dual echo blades, ecu_eyes angle, danger mood"
     },
     {
       "id": "p2",
-      "shot_type": "wide_silhouette",
+      "shot_type": "wide_action",
       "focus_char": "BOTH",
-      "prompt": "2D ink-lined flat cel-shaded dark anime key visual, rain-drenched gothic neon city at midnight, dramatic chiaroscuro crimson and cold teal rim lighting, sharp ink linework, centered composition, zero text, zero watermark, Riv age 28 short spiky black hair with single silver streak, amber eyes, scar on left cheek, charcoal trench coat with neon-teal lining, Lyra age 26 waist-length violet braid, jade green eyes, single silver ear cuff, crimson silk kimono threaded with gold circuitry, wide silhouette action pose on a slick skyscraper rooftop amid heavy rain."
+      "prompt": "2D ink-lined flat cel-shaded dark anime key visual, rain-drenched gothic neon city at midnight, dramatic chiaroscuro crimson and cold teal rim lighting, sharp ink linework, centered composition, zero text, zero watermark, age 26 female long violet braid, jade green eyes, silver ear cuff, crimson silk kimono with gold circuitry, age 28 male in charcoal trench coat, dynamic action pose, low_angle_looming angle, danger mood"
     },
     {
       "id": "p3",
-      "shot_type": "close_up",
-      "focus_char": "RIV",
-      "prompt": "2D ink-lined flat cel-shaded dark anime key visual, rain-drenched gothic neon city at midnight, dramatic chiaroscuro crimson and cold teal rim lighting, sharp ink linework, centered composition, zero text, zero watermark, age 28, short spiky black hair with a single silver streak on the right, amber eyes, vertical scar across left cheek, charcoal trench coat with neon-teal lining, black combat boots, close-up of Riv holding twin Echo Blades with blue energy hum."
+      "shot_type": "macro_insert",
+      "focus_char": "A",
+      "prompt": "2D ink-lined flat cel-shaded dark anime key visual, rain-drenched gothic neon city at midnight, dramatic chiaroscuro crimson and cold teal rim lighting, sharp ink linework, centered composition, zero text, zero watermark, age 28 male gripping glowing twin daggers, amber eyes focused, dutch_tilt angle, rage mood"
     },
     {
       "id": "p4",
-      "shot_type": "dutch_tilt",
-      "focus_char": "LYRA",
-      "prompt": "2D ink-lined flat cel-shaded dark anime key visual, rain-drenched gothic neon city at midnight, dramatic chiaroscuro crimson and cold teal rim lighting, sharp ink linework, centered composition, zero text, zero watermark, age 26, long waist-length violet braid, jade green eyes, single silver ear cuff on left, crimson silk kimono threaded with gold circuitry, black leather gloves, dutch tilt angle projecting a glowing holographic Mirage Lens from her palm."
+      "shot_type": "close_up",
+      "focus_char": "B",
+      "prompt": "2D ink-lined flat cel-shaded dark anime key visual, rain-drenched gothic neon city at midnight, dramatic chiaroscuro crimson and cold teal rim lighting, sharp ink linework, centered composition, zero text, zero watermark, age 26 female holding compact memory projector called Mirage Lens, jade green eyes, silver ear cuff, ots_tension angle, mind_game mood"
     },
     {
       "id": "p5",
-      "shot_type": "ots_tension",
-      "focus_char": "RIV",
-      "prompt": "2D ink-lined flat cel-shaded dark anime key visual, rain-drenched gothic neon city at midnight, dramatic chiaroscuro crimson and cold teal rim lighting, sharp ink linework, centered composition, zero text, zero watermark, age 28, short spiky black hair with a single silver streak on the right, amber eyes, vertical scar across left cheek, charcoal trench coat with neon-teal lining, over-the-shoulder shot of Riv smirking against a horde of armed rival gangers in dark alleyways."
+      "shot_type": "emotional",
+      "focus_char": "A",
+      "prompt": "2D ink-lined flat cel-shaded dark anime key visual, rain-drenched gothic neon city at midnight, dramatic chiaroscuro crimson and cold teal rim lighting, sharp ink linework, centered composition, zero text, zero watermark, age 28 male vertical scar across left cheek, intense amber eyes reflecting neon glow, wide_silhouette angle, emotional mood"
     },
     {
       "id": "p6",
       "shot_type": "wide_action",
       "focus_char": "BOTH",
-      "prompt": "2D ink-lined flat cel-shaded dark anime key visual, rain-drenched gothic neon city at midnight, dramatic chiaroscuro crimson and cold teal rim lighting, sharp ink linework, centered composition, zero text, zero watermark, Riv age 28 short spiky black hair with single silver streak, amber eyes, scar on left cheek, charcoal trench coat with neon-teal lining, Lyra age 26 waist-length violet braid, jade green eyes, crimson silk kimono with gold circuitry, dynamic wide action shot as phantom memories fracture the air like glass shards."
+      "prompt": "2D ink-lined flat cel-shaded dark anime key visual, rain-drenched gothic neon city at midnight, dramatic chiaroscuro crimson and cold teal rim lighting, sharp ink linework, centered composition, zero text, zero watermark, cracked crystal projecting a phantom memory of a dead boss, rival gang members reacting in shock, low_angle_looming angle, danger mood"
     },
     {
       "id": "p7",
-      "shot_type": "macro_insert",
-      "focus_char": "BOTH",
-      "prompt": "2D ink-lined flat cel-shaded dark anime key visual, rain-drenched gothic neon city at midnight, dramatic chiaroscuro crimson and cold teal rim lighting, sharp ink linework, centered composition, zero text, zero watermark, macro insert shot of a glowing cracked crystal pulsing with red data lines and distorted digital memories."
+      "shot_type": "close_up",
+      "focus_char": "B",
+      "prompt": "2D ink-lined flat cel-shaded dark anime key visual, rain-drenched gothic neon city at midnight, dramatic chiaroscuro crimson and cold teal rim lighting, sharp ink linework, centered composition, zero text, zero watermark, age 26 female long violet braid swaying, jade green eyes glowing, crimson kimono gold circuitry patterns, ecu_eyes angle, mind_game mood"
     },
     {
       "id": "p8",
-      "shot_type": "low_angle_looming",
-      "focus_char": "RIV",
-      "prompt": "2D ink-lined flat cel-shaded dark anime key visual, rain-drenched gothic neon city at midnight, dramatic chiaroscuro crimson and cold teal rim lighting, sharp ink linework, centered composition, zero text, zero watermark, age 28, short spiky black hair with a single silver streak on the right, amber eyes, vertical scar across left cheek, charcoal trench coat with neon-teal lining, low angle looming shot of Riv stepping forward through chaos with twin blades gleaming."
+      "shot_type": "macro_insert",
+      "focus_char": "A",
+      "prompt": "2D ink-lined flat cel-shaded dark anime key visual, rain-drenched gothic neon city at midnight, dramatic chiaroscuro crimson and cold teal rim lighting, sharp ink linework, centered composition, zero text, zero watermark, age 28 male charcoal trench coat with neon-teal lining fluttering in wind, combat boots splashing water, dutch_tilt angle, rage mood"
     },
     {
       "id": "p9",
-      "shot_type": "close_up",
-      "focus_char": "LYRA",
-      "prompt": "2D ink-lined flat cel-shaded dark anime key visual, rain-drenched gothic neon city at midnight, dramatic chiaroscuro crimson and cold teal rim lighting, sharp ink linework, centered composition, zero text, zero watermark, age 26, long waist-length violet braid, jade green eyes, single silver ear cuff on left, crimson silk kimono threaded with gold circuitry, black leather gloves, close-up of Lyra manipulating floating holographic projection grids with intense focus."
+      "shot_type": "wide_action",
+      "focus_char": "BOTH",
+      "prompt": "2D ink-lined flat cel-shaded dark anime key visual, rain-drenched gothic neon city at midnight, dramatic chiaroscuro crimson and cold teal rim lighting, sharp ink linework, centered composition, zero text, zero watermark, rival gang members fighting each other in internal conflict, rain pouring, wide_silhouette angle, danger mood"
     },
     {
       "id": "p10",
-      "shot_type": "eye_closeup",
-      "focus_char": "RIV",
-      "prompt": "2D ink-lined flat cel-shaded dark anime key visual, rain-drenched gothic neon city at midnight, dramatic chiaroscuro crimson and cold teal rim lighting, sharp ink linework, centered composition, zero text, zero watermark, age 28, short spiky black hair with a single silver streak on the right, amber eyes, vertical scar across left cheek, charcoal trench coat with neon-teal lining, extreme eye close-up showing a sudden flood of suppressed childhood memories and tears of realization."
+      "shot_type": "close_up",
+      "focus_char": "A",
+      "prompt": "2D ink-lined flat cel-shaded dark anime key visual, rain-drenched gothic neon city at midnight, dramatic chiaroscuro crimson and cold teal rim lighting, sharp ink linework, centered composition, zero text, zero watermark, age 28 male smirking slightly, vertical scar on left cheek, short spiky black hair with silver streak, ots_tension angle, normal mood"
     },
     {
       "id": "p11",
-      "shot_type": "wide_action",
-      "focus_char": "BOTH",
-      "prompt": "2D ink-lined flat cel-shaded dark anime key visual, rain-drenched gothic neon city at midnight, dramatic chiaroscuro crimson and cold teal rim lighting, sharp ink linework, centered composition, zero text, zero watermark, Riv age 28 short spiky black hair with single silver streak, amber eyes, scar on left cheek, charcoal trench coat with neon-teal lining, Lyra age 26 waist-length violet braid, jade green eyes, crimson silk kimono with gold circuitry, wide explosive action shot as rival gangers turn on each other in confusion."
+      "shot_type": "emotional",
+      "focus_char": "B",
+      "prompt": "2D ink-lined flat cel-shaded dark anime key visual, rain-drenched gothic neon city at midnight, dramatic chiaroscuro crimson and cold teal rim lighting, sharp ink linework, centered composition, zero text, zero watermark, age 26 female catching ejected data chip from crystal, jade green eyes wide with surprise, silver ear cuff gleaming, low_angle_looming angle, emotional mood"
     },
     {
       "id": "p12",
       "shot_type": "macro_insert",
       "focus_char": "BOTH",
-      "prompt": "2D ink-lined flat cel-shaded dark anime key visual, rain-drenched gothic neon city at midnight, dramatic chiaroscuro crimson and cold teal rim lighting, sharp ink linework, centered composition, zero text, zero watermark, macro insert shot of a hidden data chip ejecting from the cracked crystal core with Project A glowing in bold neon lettering."
+      "prompt": "2D ink-lined flat cel-shaded dark anime key visual, rain-drenched gothic neon city at midnight, dramatic chiaroscuro crimson and cold teal rim lighting, sharp ink linework, centered composition, zero text, zero watermark, crystal core glowing intensely with Project A stamp visible on chip, ecu_eyes angle, danger mood"
     },
     {
       "id": "p13",
-      "shot_type": "close_up",
-      "focus_char": "LYRA",
-      "prompt": "2D ink-lined flat cel-shaded dark anime key visual, rain-drenched gothic neon city at midnight, dramatic chiaroscuro crimson and cold teal rim lighting, sharp ink linework, centered composition, zero text, zero watermark, age 26, long waist-length violet braid, jade green eyes, single silver ear cuff on left, crimson silk kimono threaded with gold circuitry, black leather gloves, close-up of Lyra catching the data chip with shocked widened eyes."
+      "shot_type": "wide_action",
+      "focus_char": "BOTH",
+      "prompt": "2D ink-lined flat cel-shaded dark anime key visual, rain-drenched gothic neon city at midnight, dramatic chiaroscuro crimson and cold teal rim lighting, sharp ink linework, centered composition, zero text, zero watermark, age 28 male and age 26 female slipping away into dark neon alleys as gang fights behind them, wide_silhouette angle, normal mood"
     },
     {
       "id": "p14",
-      "shot_type": "dutch_tilt",
-      "focus_char": "RIV",
-      "prompt": "2D ink-lined flat cel-shaded dark anime key visual, rain-drenched gothic neon city at midnight, dramatic chiaroscuro crimson and cold teal rim lighting, sharp ink linework, centered composition, zero text, zero watermark, age 28, short spiky black hair with a single silver streak on the right, amber eyes, vertical scar across left cheek, charcoal trench coat with neon-teal lining, black combat boots, dutch tilt final frame showing Riv standing frozen under flashing crimson hazard lights as the crystal emits a final ominous pulse."
+      "shot_type": "close_up",
+      "focus_char": "BOTH",
+      "prompt": "2D ink-lined flat cel-shaded dark anime key visual, rain-drenched gothic neon city at midnight, dramatic chiaroscuro crimson and cold teal rim lighting, sharp ink linework, centered composition, zero text, zero watermark, glowing data chip in hand with mysterious Master Weaver signature pulsing red, dutch_tilt angle, twist_shock mood"
     }
   ],
   "cuts": [
@@ -151,25 +151,25 @@
       "trans": "cut",
       "sfx_word": "",
       "speaker": "NARRATOR",
-      "subtitle": "Poori baat badal sakti hai"
+      "subtitle": "Midnight rain douses neon alleys"
     },
     {
       "panel": "p2",
       "mode": "pan_lr",
       "fx": "shake",
-      "trans": "impact",
-      "sfx_word": "BOOM!",
+      "trans": "slash",
+      "sfx_word": "SLASH!",
       "speaker": "NARRATOR",
-      "subtitle": "Khatarnak pehra badh raha hai"
+      "subtitle": "Enforcers surround the hero"
     },
     {
       "panel": "p3",
       "mode": "crash_zoom",
       "fx": "chroma",
-      "trans": "slash",
-      "sfx_word": "SLASH!",
+      "trans": "impact",
+      "sfx_word": "CLANG!",
       "speaker": "RIV",
-      "subtitle": "Asal khel abhi shuru hua"
+      "subtitle": "Inki ankhon mein DARR hai!"
     },
     {
       "panel": "p4",
@@ -178,7 +178,7 @@
       "trans": "whip",
       "sfx_word": "",
       "speaker": "LYRA",
-      "subtitle": "Memory loop sab khatam karegi"
+      "subtitle": "Tumhara ant tay hai!"
     },
     {
       "panel": "p5",
@@ -187,92 +187,92 @@
       "trans": "cut",
       "sfx_word": "",
       "speaker": "RIV",
-      "subtitle": "Yeh dhoka unhi par padega"
+      "subtitle": "Ant unka hoga!"
     },
     {
       "panel": "p6",
-      "mode": "zoom_in",
+      "mode": "crash_zoom",
       "fx": "twist_shock",
       "trans": "sakuga",
-      "sfx_word": "CRACK!",
+      "sfx_word": "BOOM!",
       "speaker": "NARRATOR",
-      "subtitle": "Dimaag mein chaos fail gaya"
+      "subtitle": "A terrifying illusion flares up"
     },
     {
       "panel": "p7",
-      "mode": "crash_zoom",
-      "fx": "chroma",
-      "trans": "impact",
-      "sfx_word": "ZING!",
+      "mode": "zoom_in",
+      "fx": "normal",
+      "trans": "cut",
+      "sfx_word": "",
       "speaker": "LYRA",
-      "subtitle": "Mirage Lens active ho chuka"
+      "subtitle": "Memory loop corrupts them!"
     },
     {
       "panel": "p8",
+      "mode": "pan_lr",
+      "fx": "shake",
+      "trans": "impact",
+      "sfx_word": "CRACK!",
+      "speaker": "RIV",
+      "subtitle": "Never trust the echo!"
+    },
+    {
+      "panel": "p9",
+      "mode": "zoom_out",
+      "fx": "chroma",
+      "trans": "slash",
+      "sfx_word": "SLASH!",
+      "speaker": "NARRATOR",
+      "subtitle": "Chaos erupts in the syndicate"
+    },
+    {
+      "panel": "p10",
+      "mode": "pan_rl",
+      "fx": "normal",
+      "trans": "cut",
+      "sfx_word": "",
+      "speaker": "RIV",
+      "subtitle": "Khel KHATAM ho chuka hai!"
+    },
+    {
+      "panel": "p11",
+      "mode": "crash_zoom",
+      "fx": "normal",
+      "trans": "whip",
+      "sfx_word": "",
+      "speaker": "LYRA",
+      "subtitle": "Ruko Riv! Yeh lo chip!"
+    },
+    {
+      "panel": "p12",
+      "mode": "zoom_in",
+      "fx": "multipanel",
+      "trans": "impact",
+      "sfx_word": "BEEP!",
+      "speaker": "NARRATOR",
+      "subtitle": "Project A stamp revealed"
+    },
+    {
+      "panel": "p13",
       "mode": "pan_lr",
       "fx": "normal",
       "trans": "cut",
       "sfx_word": "",
       "speaker": "RIV",
-      "subtitle": "Yeh meri maa ki line thi"
-    },
-    {
-      "panel": "p9",
-      "mode": "zoom_out",
-      "fx": "normal",
-      "trans": "whip",
-      "sfx_word": "",
-      "speaker": "NARRATOR",
-      "subtitle": "Hidden data chip bahar aayi"
-    },
-    {
-      "panel": "p10",
-      "mode": "zoom_in",
-      "fx": "shake",
-      "trans": "impact",
-      "sfx_word": "WHAM!",
-      "speaker": "RIV",
-      "subtitle": "Ab inka poora system crash"
-    },
-    {
-      "panel": "p11",
-      "mode": "pan_rl",
-      "fx": "chroma",
-      "trans": "slash",
-      "sfx_word": "SLASH!",
-      "speaker": "LYRA",
-      "subtitle": "Yeh Master Weaver ki chhaap"
-    },
-    {
-      "panel": "p12",
-      "mode": "crash_zoom",
-      "fx": "multipanel",
-      "trans": "sakuga",
-      "sfx_word": "BEEP!",
-      "speaker": "NARRATOR",
-      "subtitle": "Project A stamp confirm hua"
-    },
-    {
-      "panel": "p13",
-      "mode": "zoom_in",
-      "fx": "normal",
-      "trans": "cut",
-      "sfx_word": "",
-      "speaker": "LYRA",
-      "subtitle": "Yeh kya dekh liya maine"
+      "subtitle": "Ab yahan se NIKALNA hoga!"
     },
     {
       "panel": "p14",
       "mode": "crash_zoom",
       "fx": "twist_shock",
       "trans": "sakuga",
-      "sfx_word": "BOOM!",
+      "sfx_word": "ZAP!",
       "speaker": "NARRATOR",
-      "subtitle": "Naye khatre ki shuruwat hui"
+      "subtitle": "Ek NEW shuruwat ho chuki hai!"
     }
   ],
-  "critic_score": 4.5,
-  "critic_rewrites": 0,
+  "critic_score": 7.6,
+  "critic_rewrites": 1,
   "season_id": "brand_3_thriller_s1_20261227_0004",
   "season_title": "THE NEON SHADOW USURY",
   "category": "action_romance",
@@ -298,5 +298,5 @@
     "secret_motive": "She is the biological mother of RIV's paralyzed sibling, secretly funding the life‑support to atone for past sins",
     "seed": 563481
   },
-  "created_at": "2026-12-28T07:45:11.779400+00:00"
+  "created_at": "2026-12-29T00:29:57.884719+00:00"
 }
