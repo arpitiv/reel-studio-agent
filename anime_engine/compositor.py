@@ -769,17 +769,29 @@ def render_episode_dual(storyboard: dict, panel_paths: dict, act1_wav: str, act2
     ep_num = int(storyboard.get("ep", 1))
     cta = storyboard.get("comment_cta", f"Comment 'EP {ep_num+1}' for the next twist!")
 
+    # v30.2 Crash-Proof LLM Schema Normalizer: handles string cuts/panels cleanly (zero AttributeError!)
+    raw_cuts = storyboard.get("cuts") or []
+    if not isinstance(raw_cuts, list):
+        raw_cuts = []
+    norm_cuts = []
+    for _i, _c in enumerate(raw_cuts):
+        if isinstance(_c, dict):
+            norm_cuts.append(dict(_c))
+        elif isinstance(_c, str) and _c.strip():
+            norm_cuts.append({"panel": _c.strip(), "mode": "zoom_in", "fx": "normal", "trans": "slash" if _i % 3 == 1 else "cut", "speaker": speaker_a, "subtitle": ""})
+    raw_panels = [p for p in (storyboard.get("panels") or []) if isinstance(p, dict)]
+
     mood_by_panel = {}
-    for _c in storyboard.get("cuts", []):
+    for _c in norm_cuts:
         if _c.get("panel") and _c.get("mood"):
             mood_by_panel[_c["panel"]] = _c["mood"]
-    for _p in storyboard.get("panels", []):
+    for _p in raw_panels:
         if _p.get("id") and _p.get("mood") and _p["id"] not in mood_by_panel:
             mood_by_panel[_p["id"]] = _p["mood"]
 
     imgs = {k: cinema_grade_mood(Image.open(p).convert("RGB"), mood_by_panel.get(k, "normal")) for k, p in panel_paths.items()}
     first_key = next(iter(imgs.keys()))
-    cuts = storyboard.get("cuts", [])
+    cuts = norm_cuts
     if not cuts:
         cuts = [{"panel": k, "mode": "zoom_in", "fx": "normal", "trans": "slash" if i % 3 == 1 else "cut", "speaker": speaker_a, "subtitle": ""} for i, k in enumerate(imgs.keys())]
 
@@ -854,7 +866,7 @@ def render_episode_dual(storyboard: dict, panel_paths: dict, act1_wav: str, act2
     # Prevents showing Kaven's solo close-up while Zuri is speaking (or vice-versa)!
     speaker_b = storyboard.get("char_b", {}).get("name", "AIRA")
     panel_focus = {}
-    for _p in storyboard.get("panels", []):
+    for _p in raw_panels:
         pid = _p.get("id")
         fc = str(_p.get("focus_char") or "BOTH").strip().upper()
         if pid in imgs:
