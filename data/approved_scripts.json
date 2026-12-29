@@ -1,21 +1,6 @@
 {
   "scripts": [
     {
-      "timestamp": "2026-12-13T14:40",
-      "brand_id": "brand_3_thriller",
-      "title": "Watchtower 11: Rule Number 3",
-      "beats_count": 12,
-      "overall_score": 8,
-      "scores": {
-        "hook": 8,
-        "logic": 9,
-        "pacing_visual": 9,
-        "interaction": 8,
-        "rewatch": 8
-      },
-      "aira_verdict": "Pitch 1 delivers an airtight 0-2s survival hook with grounded physical clues (muddy boot tread, radio battery log) and sets up a hyper-engaging 50/50 decision cliffhanger perfectly structured for Season 1 Episode 1 audience retention."
-    },
-    {
       "timestamp": "2026-12-13T15:44",
       "brand_id": "brand_1_suspense",
       "title": "Desk No. 4 Ka Rule",
@@ -1205,6 +1190,15 @@
       "beats_count": 7,
       "overall_score": 4,
       "aira_verdict": "High-retention psychological breakdown with sharp pacing and clear real-world application."
+    },
+    {
+      "timestamp": "2026-12-29T05:23",
+      "brand_id": "brand_6_world_en",
+      "format_id": "dialogue_clash",
+      "title": "Why Your Brain Falls For Contrasts",
+      "beats_count": 8,
+      "overall_score": 4,
+      "aira_verdict": "A sharp psychological breakdown with clean pacing that keeps retention locked from second one."
     }
   ]
 }

@@ -6499,6 +6499,68 @@
       "brand_id": "brand_5_cinedecode",
       "title": "FAILED_RUN",
       "error": "All Gemini TTS keys hit quota/429 after 3 cooldown rounds. Paused cleanly (Strict Gemini-Only Gate)."
+    },
+    {
+      "timestamp": "2026-12-29T05:27:41.360983+00:00",
+      "brand_id": "brand_6_world_en",
+      "blueprint_id": "original",
+      "song_mode": false,
+      "story_ad_mode": false,
+      "song_id": "",
+      "title": "Why Your Brain Falls For Contrasts",
+      "hook": "Have you ever wondered why expensive items make average things look suddenly che",
+      "caption": "How the Contrast Principle secretly alters your daily decisions without you ever realizing it. #stoicmindset #psychology #darkpsychology #mindset",
+      "tags": [
+        "stoic mindset shorts",
+        "stoic mindset",
+        "dark psychology defense",
+        "dark psychology summary",
+        "psychology tricks"
+      ],
+      "topic": "The Contrast Principle: How Your Brain Gets Tricked Every Single Day",
+      "summary": "An exploration of the Contrast Principle and how human perception is constantly warped by immediate comparisons.",
+      "template": "zack_rapid",
+      "recovery_mode": false,
+      "duration": 38.53,
+      "beats_count": 8,
+      "quality_score": 4,
+      "visual_score": 9.9,
+      "visual_fixes": 0,
+      "aira_verdict": "A sharp psychological breakdown with clean pacing that keeps retention locked from second one.",
+      "image_providers": [
+        "panchatantra_stock_v22"
+      ],
+      "tts_engine": "edge",
+      "publish": {
+        "vault": {
+          "status": "ok",
+          "asset_id": 963025799,
+          "blob_sha": "3babb68515d72697d7903887bec753fb101f88df",
+          "filename": "brand_6_world_en_20261229_0523_Why_Your_Brain_Falls_For_Contrasts.mp4",
+          "asset_api_url": "https://api.github.com/repos/arpitiv/reel-studio-agent/releases/assets/963025799",
+          "download_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/reels-vault/brand_6_world_en_20261229_0523_Why_Your_Brain_Falls_For_Contrasts.mp4",
+          "size_bytes": 10190889
+        },
+        "drive": {
+          "status": "skipped",
+          "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy."
+        },
+        "instagram": {
+          "status": "ok",
+          "provider": "make_webhook",
+          "ig_user_id": "17841438646086027",
+          "response": "Accepted"
+        },
+        "youtube": {
+          "status": "ok",
+          "video_id": "vAJhUwJJUXI"
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
     }
   ]
 }
