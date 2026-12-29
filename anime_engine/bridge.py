@@ -42,8 +42,11 @@ def _lock_panel_character_dna(panel: dict, sb: dict, art_style: str) -> str:
         if dna_b:
             dna_parts.append(f"CHAR 2 ({name_b}): {dna_b}")
     if dna_parts:
-        return f"DARK CINEMATIC 2D ANIME ACTION SCENE (deep moody shadows, NO plain white background): {raw} | LOCKED IDENTITY: " + "; ".join(dna_parts)
-    return f"DARK CINEMATIC 2D ANIME ACTION SCENE (deep moody shadows, NO plain white background): {raw}"
+        return (
+            f"FULL-BLEED 9:16 DARK ANIME ACTION MOVIE SCENE (wide/medium dynamic shot, rich dark rainy/neon environment, "
+            f"NO studio portrait, NO white background): {raw} | CHARACTER APPEARANCE: " + "; ".join(dna_parts)
+        )
+    return f"FULL-BLEED 9:16 DARK ANIME ACTION MOVIE SCENE (wide/medium dynamic shot, rich dark environment, NO white background): {raw}"
 
 def _load_json(path: Path, default):
     if path.exists():
@@ -138,7 +141,7 @@ def _ensure_channel_season(brand: dict, custom_topic: str = "") -> tuple[dict, s
 def produce_anime_episode_for_brand(brand: dict, work_dir: Path, out_mp4: Path, custom_topic: str = "") -> tuple[dict, dict]:
     """Render a Kaliyuga-Grade 14-18 panel 60s 9:16 Anime Short + 16:9 Movie cut with hard quality gates."""
     ch, season_id, ep_num = _ensure_channel_season(brand, custom_topic=custom_topic)
-    print(f"[ANIME ENGINE v27.1] Rendering {brand['id']} -> {season_id} EP {ep_num:02d} (Kaliyuga 2D Manhwa Master)")
+    print(f"[ANIME ENGINE v27.1] Rendering {brand['id']} -> {season_id} EP {ep_num:02d} (Kaliyuga 2099 9:16 Cinema Master v29.0)")
 
     sb = write_episode_storyboard(season_id, ep_num, str(DATA_DIR))
     cat_key = sb.get("category") or ch.get("category") or "action_romance"
@@ -274,7 +277,7 @@ def produce_anime_episode_for_brand(brand: dict, work_dir: Path, out_mp4: Path, 
         "season_id": season_id,
         "episode_num": ep_num,
         "aira_audit": {"overall_score": 9},
-        "council": {"aira_verdict": f"Manga Master v27.1 ({len(real_panels)}/{len(panels_list)} Real 2D Panels · EP {ep_num:02d}/{int(ch.get('total_episodes') or 10)})"},
+        "council": {"aira_verdict": f"Kaliyuga Cinema Master v29.0 ({len(real_panels)}/{len(panels_list)} Real 2D Panels · EP {ep_num:02d}/{int(ch.get('total_episodes') or 10)})"},
         "beats": sb.get("panels", []),
     }
     render_meta = {
@@ -284,7 +287,7 @@ def produce_anime_episode_for_brand(brand: dict, work_dir: Path, out_mp4: Path, 
         "visual_score": 9,
         "visual_fixes": 0,
         "providers": sorted(providers_used) or ["cloudflare"],
-        "tts_engine": "gemini_native_synced_v26",
+        "tts_engine": "gemini_solo_cinema_narrator_v29",
         "draft_only": False,
         "short_9x16_url": url_9,
         "movie_16x9_url": url_16,

@@ -262,6 +262,26 @@ def _apply_inner_monologue_reverb(arr: np.ndarray, sr: int = 24000, wet: float =
     return np.clip(out, -0.96, 0.96).astype(np.float32)
 
 
+def _scrub_common_typos(text: str) -> str:
+    """Hard spelling guard: fixes recurring AI typos like RISSK, CONTROLL, GUAUSE before TTS & subtitles."""
+    fixes = {
+        r"\bRISSK\b": "RISK",
+        r"\brissk\b": "risk",
+        r"\bCONTROLL\b": "CONTROL",
+        r"\bcontroll\b": "control",
+        r"\bGUAUSE\b": "GAUGE",
+        r"\bguause\b": "gauge",
+        r"\bSYSTTEM\b": "SYSTEM",
+        r"\bSYSTUM\b": "SYSTEM",
+        r"\bKHILAFWARZI\b": "KHILAFWAZI",
+        r"\bTRAAP\b": "TRAP",
+    }
+    out = text
+    for pat, rep in fixes.items():
+        out = re.sub(pat, rep, out)
+    return out
+
+
 def _synthesize_single_speaker_pcm(
     text_lines: list[str],
     speaker_name: str,
@@ -269,28 +289,24 @@ def _synthesize_single_speaker_pcm(
     keys: list[str],
     tts_models: list[str],
     key_offset: int = 0,
-    is_narrator: bool = False,
+    is_narrator: bool = True,
 ) -> bytes | None:
     """
-    v28.0 ZERO-LEAK CINEMA TTS:
-    - Never embeds long English instructions inside contents[] (which caused Gemini TTS to read prompts aloud!).
-    - Sends clean, Title-cased dialogue text only (with concise style via short prefix or raw text retry).
-    - Enforces a Duration-Bloat Sanity Guard: if audio exceeds expected spoken length, retries with raw text ONLY.
+    v29.0 ZERO-429 KALIYUGA SOLO CINEMA NARRATOR TTS:
+    - Combines the ENTIRE Act into 1 single Gemini TTS call (only 2 calls per 60s episode vs 15 calls in v28.3!).
+    - Eliminates dead model names and adds smart 429 cooldown rounds (18s -> 35s) so transient RPM spikes self-heal.
+    - Duration-Bloat Sanity Guard prevents prompt-leak reads.
     """
-    raw_clean = "\n".join(re.sub(r"\*{1,2}", "", ln).strip() for ln in text_lines if ln.strip())
+    raw_clean = "\n".join(_scrub_common_typos(re.sub(r"\*{1,2}", "", ln).strip()) for ln in text_lines if ln.strip())
     if not raw_clean:
         return None
     spoken_text = _humanize_caps_for_tts(raw_clean)
     word_count = max(1, len(spoken_text.split()))
-    # Normal Hinglish speech is ~2.3-3.2 words/sec; cap generous upper bound so prompt-leaks are instantly caught
-    max_ok_bytes = int(max(9.0, word_count * 0.78 + 2.8) * 24000 * 2)
+    max_ok_bytes = int(max(12.0, word_count * 0.85 + 4.5) * 24000 * 2)
 
-    # Try 1: Short style instruction in systemInstruction + PURE dialogue in contents
-    # Try 2 (if bloated or rejected): PURE raw dialogue text ONLY, zero instruction!
     style_hint = (
-        "Deep commanding Hindi-English cinema trailer narrator. Clear, bold, zero whispering."
-        if is_narrator
-        else f"Bold clear theatrical Hindi-English anime dub voice for {speaker_name}. Zero whispering."
+        "Deep, intense, gravelly Hindi-English cinema trailer narrator (Kaliyuga 2099 / Solo Leveling Hindi Dub style). "
+        "Dramatic pauses, commanding studio voice, emotional weight. Zero whispering, zero monotone."
     )
     attempts = [
         {
@@ -312,34 +328,48 @@ def _synthesize_single_speaker_pcm(
 
     n_keys = len(keys)
     best_pcm = None
-    for payload_idx, payload in enumerate(attempts):
-        for model in tts_models:
-            for step in range(n_keys):
-                key = keys[(key_offset + step) % n_keys]
-                url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={key}"
-                try:
-                    r = requests.post(url, json=payload, timeout=75)
-                    if r.status_code == 200:
-                        parts = r.json()["candidates"][0]["content"]["parts"]
-                        for part in parts:
-                            b64 = (part.get("inlineData") or {}).get("data")
-                            if b64:
-                                pcm = base64.b64decode(b64)
-                                if len(pcm) <= max_ok_bytes:
-                                    return pcm
-                                print(f"[Voice v28.0] Duration guard triggered ({len(pcm)//48000:.1f}s for {word_count} words) — retrying raw text!")
-                                best_pcm = pcm
+    # Up to 3 cooldown rounds if all keys hit transient 429 RPM window (0s -> 18s -> 35s)
+    cooldowns = [0, 18, 35]
+    for round_idx, wait_s in enumerate(cooldowns):
+        if wait_s > 0:
+            print(f"[Voice v29.0] All keys hit 429 — calm RPM cooldown {wait_s}s (round {round_idx + 1}/3)...")
+            time.sleep(wait_s)
+        saw_429 = False
+        for payload_idx, payload in enumerate(attempts):
+            for model in tts_models:
+                for step in range(n_keys):
+                    key = keys[(key_offset + step) % n_keys]
+                    url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={key}"
+                    try:
+                        r = requests.post(url, json=payload, timeout=90)
+                        if r.status_code == 200:
+                            parts = r.json()["candidates"][0]["content"]["parts"]
+                            for part in parts:
+                                b64 = (part.get("inlineData") or {}).get("data")
+                                if b64:
+                                    pcm = base64.b64decode(b64)
+                                    if len(pcm) <= max_ok_bytes:
+                                        return pcm
+                                    print(f"[Voice v29.0] Duration guard ({len(pcm)//48000:.1f}s for {word_count}w) — retrying raw text!")
+                                    best_pcm = pcm
+                                    break
+                            if best_pcm and payload_idx == 0:
                                 break
-                        if best_pcm and payload_idx == 0:
+                        elif r.status_code in (400, 404):
                             break
-                    elif r.status_code in (400, 404):
-                        break
-                    elif r.status_code == 429:
-                        time.sleep(0.4)
-                except Exception as e:
-                    print(f"[Voice/Turn] err ({model}): {e}")
-            if best_pcm and payload_idx == 0:
-                break
+                        elif r.status_code == 429:
+                            saw_429 = True
+                            time.sleep(1.2)
+                        elif r.status_code >= 500:
+                            time.sleep(2.0)
+                    except Exception as e:
+                        print(f"[Voice v29.0] err ({model}): {e}")
+                if best_pcm and payload_idx == 0:
+                    break
+            if best_pcm:
+                return best_pcm
+        if not saw_429:
+            break
     return best_pcm
 
 
@@ -352,6 +382,7 @@ def _try_gemini_two_speaker_tts(
     out_wav: str,
     narrator_voice: str = "",
 ) -> bool:
+    """v29.0 Kaliyuga Solo Cinema Narrator Mode: 1 single commanding narrator call per Act (max 2 calls/episode!)."""
     keys = list(_parse_pool("GEMINI_API_KEYS", "GEMINI_API_KEY"))
     for _extra in ("GEMINI_API_KEY_2", "GEMINI_API_KEY_3", "GEMINI_API_KEY_4", "GEMINI_API_KEY_5"):
         _v = os.environ.get(_extra, "").strip()
@@ -360,7 +391,8 @@ def _try_gemini_two_speaker_tts(
     if not keys:
         return False
 
-    tts_models = ["gemini-2.5-flash-preview-tts", "gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts"]
+    # Only real, verified Gemini TTS models (removed dead gemini-3.8-* entries)
+    tts_models = ["gemini-2.5-flash-preview-tts", "gemini-2.5-pro-preview-tts"]
     try:
         mr = requests.get(f"https://generativelanguage.googleapis.com/v1beta/models?key={keys[0]}", timeout=12)
         if mr.status_code == 200:
@@ -375,127 +407,61 @@ def _try_gemini_two_speaker_tts(
     if not cleaned:
         return False
 
-    nav_voice = narrator_voice or pick_narrator_voice(voice_a, voice_b)
-
-    # v27.3 PER-TURN SINGLE-SPEAKER LOCK (NARRATOR + Char A + Char B)
-    turns: list[dict] = []
+    # Scrub typos and normalize all lines to clean cinematic NARRATOR delivery (matches Kaliyuga 2099 1:04 benchmark)
+    narrator_lines: list[dict] = []
     for item in cleaned:
-        if turns and turns[-1]["speaker"] == item["speaker"]:
-            turns[-1]["lines"].append(item["line"])
-        else:
-            turns.append({"speaker": item["speaker"], "lines": [item["line"]]})
+        txt = _scrub_common_typos(str(item.get("line") or "").strip())
+        if txt:
+            narrator_lines.append({"speaker": "NARRATOR", "line": txt})
+    if not narrator_lines:
+        return False
+
+    nav_voice = narrator_voice or pick_narrator_voice(voice_a, voice_b) or "Charon"
+    # Prefer deep commanding cinema narrator voices
+    if is_female_voice(nav_voice):
+        nav_voice = "Charon"
 
     sr = 24000
-    gap_samples = np.zeros(int(0.16 * sr), dtype=np.float32)
-    chunks: list[np.ndarray] = []
-    timings: list[dict] = []
-    cursor_s = 0.0
-    per_turn_ok = True
-
-    for t_idx, turn in enumerate(turns):
-        spk = turn["speaker"]
-        is_nav = spk.upper() == "NARRATOR"
-        if is_nav:
-            vname = nav_voice
-        elif spk.upper() == speaker_a.upper():
-            vname = voice_a
-        else:
-            vname = voice_b
-        pcm = _synthesize_single_speaker_pcm(
-            turn["lines"], spk, vname, keys, tts_models, key_offset=t_idx, is_narrator=is_nav
-        )
-        if not pcm:
-            per_turn_ok = False
-            break
-        arr = _trim_pcm16_silence(pcm, sr=sr)
-        if len(arr) < int(0.15 * sr):
-            per_turn_ok = False
-            break
-        # Normalize each turn to consistent loud cinema vocal RMS so voices never jump between whisper and shout!
-        rms = float(np.sqrt(np.mean(arr ** 2) + 1e-10))
-        if rms > 1e-4:
-            arr = np.clip(arr * (0.20 / rms), -0.95, 0.95)
-        # v28.1 Cinema Inner-Monologue Reverb for NARRATOR / (V.O.) lines (character dialogue stays razor-dry)
-        _has_vo = any(tag in ln.upper() for ln in turn["lines"] for tag in ("(V.O.)", "(THOUGHT)", "(VO)"))
-        if is_nav or _has_vo:
-            arr = _apply_inner_monologue_reverb(arr, sr=sr, wet=0.22 if is_nav else 0.30)
-        dur_s = len(arr) / float(sr)
-        weights = [max(4, len(ln)) for ln in turn["lines"]]
-        tot_w = float(sum(weights))
-        sub_cursor = cursor_s
-        for ln, w in zip(turn["lines"], weights):
-            ln_dur = dur_s * (w / tot_w)
-            timings.append({
-                "start_s": round(sub_cursor, 4),
-                "end_s": round(sub_cursor + ln_dur, 4),
-                "speaker": spk,
-                "line": ln,
-            })
-            sub_cursor += ln_dur
-        chunks.append(arr)
-        cursor_s += dur_s
-        if t_idx < len(turns) - 1:
-            chunks.append(gap_samples)
-            cursor_s += len(gap_samples) / float(sr)
-        time.sleep(0.22)
-
-    if per_turn_ok and chunks:
-        full_arr = np.clip(np.concatenate(chunks), -0.98, 0.98)
-        pcm_out = (full_arr * 32767.0).astype(np.int16).tobytes()
-        _write_pcm_to_wav(pcm_out, out_wav, sr=sr)
-        try:
-            with open(out_wav + ".timings.json", "w", encoding="utf-8") as tf:
-                json.dump({"sr": sr, "duration_s": round(cursor_s, 4), "lines": timings}, tf, ensure_ascii=False, indent=2)
-        except Exception:
-            pass
-        print(f"[Voice v28.1] 3-Voice Cinema Lock OK ({len(turns)} turns, {cursor_s:.2f}s, A={voice_a}, B={voice_b}, NAV={nav_voice})")
-        return True
-
-    # Fallback: single-call multi-speaker (maps NARRATOR -> speaker_a if quota tight)
-    fem_a = "FEMALE" if is_female_voice(voice_a) else "MALE"
-    fem_b = "FEMALE" if is_female_voice(voice_b) else "MALE"
-    script_lines = [
-        f"{(speaker_a if item['speaker'] == 'NARRATOR' else item['speaker'])}: {item['line']}"
-        for item in cleaned
-    ]
-    prompt = (
-        "Perform this Hindi-English (Hinglish) anime drama scene in a BOLD, CLEAR, FULL STUDIO DUB VOICE. "
-        f"STRICT VOICE LOCK: {speaker_a} MUST ALWAYS use {fem_a} voice ({voice_a}), and {speaker_b} MUST ALWAYS use {fem_b} voice ({voice_b}). "
-        "STRICTLY NO whispering, NO breathy ASMR, NO voice swaps. Speak ONLY the dialogue lines cleanly:\n\n"
-        + "\n".join(script_lines)
+    pcm = _synthesize_single_speaker_pcm(
+        [x["line"] for x in narrator_lines],
+        "NARRATOR",
+        nav_voice,
+        keys,
+        tts_models,
+        key_offset=0,
+        is_narrator=True,
     )
-    payload = {
-        "contents": [{"parts": [{"text": prompt}]}],
-        "generationConfig": {
-            "responseModalities": ["AUDIO"],
-            "speechConfig": {
-                "multiSpeakerVoiceConfig": {
-                    "speakerVoiceConfigs": [
-                        {"speaker": speaker_a, "voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice_a}}},
-                        {"speaker": speaker_b, "voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice_b}}},
-                    ]
-                }
-            },
-        },
-    }
-    for model in tts_models:
-        for key in keys:
-            url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={key}"
-            try:
-                r = requests.post(url, json=payload, timeout=90)
-                if r.status_code == 200:
-                    parts = r.json()["candidates"][0]["content"]["parts"]
-                    for part in parts:
-                        b64 = (part.get("inlineData") or {}).get("data")
-                        if b64:
-                            _write_pcm_to_wav(base64.b64decode(b64), out_wav, sr=24000)
-                            print(f"[Voice v28.1] Multi-Speaker Fallback OK ({model})")
-                            return True
-                elif r.status_code in (400, 404):
-                    break
-            except Exception as e:
-                print(f"[Voice] Gemini TTS fallback error ({model}): {e}")
-    return False
+    if not pcm:
+        return False
+
+    arr = _trim_pcm16_silence(pcm, sr=sr)
+    if len(arr) < int(0.5 * sr):
+        return False
+
+    # Normalize to rich cinema vocal RMS + subtle theater presence reverb
+    rms = float(np.sqrt(np.mean(arr ** 2) + 1e-10))
+    if rms > 1e-4:
+        arr = np.clip(arr * (0.21 / rms), -0.95, 0.95)
+    arr = _apply_inner_monologue_reverb(arr, sr=sr, wet=0.14)
+    full_arr = np.clip(arr, -0.98, 0.98)
+
+    pcm_out = (full_arr * 32767.0).astype(np.int16).tobytes()
+    _write_pcm_to_wav(pcm_out, out_wav, sr=sr)
+
+    # Energy-aligned line timings for tight subtitle sync
+    aligned = align_dialogue_to_audio(full_arr, sr, narrator_lines, offset_s=0.0)
+    timings = [
+        {"start_s": round(s0, 4), "end_s": round(s1, 4), "speaker": "NARRATOR", "line": ln}
+        for (s0, s1, _spk, ln) in aligned
+    ]
+    dur_s = len(full_arr) / float(sr)
+    try:
+        with open(out_wav + ".timings.json", "w", encoding="utf-8") as tf:
+            json.dump({"sr": sr, "duration_s": round(dur_s, 4), "lines": timings}, tf, ensure_ascii=False, indent=2)
+    except Exception:
+        pass
+    print(f"[Voice v29.0] Kaliyuga Solo Cinema Narrator OK (1 API call, {len(narrator_lines)} lines, {dur_s:.2f}s, voice={nav_voice})")
+    return True
 
 
 def generate_act_audio(
@@ -509,11 +475,11 @@ def generate_act_audio(
     out_wav: str,
     narrator_voice: str = "",
 ) -> str:
-    """Strict Gemini-Only Expressive Cinema Voice Gate: zero whisper, 100% gender-locked."""
+    """Strict Gemini-Only Kaliyuga Cinema Narrator Gate: 1 call/Act (2 calls/ep), zero 429 spam, zero robotic Edge-TTS."""
     if _try_gemini_two_speaker_tts(
         dialogue_lines, speaker_a, voice_a, speaker_b, voice_b, out_wav, narrator_voice=narrator_voice
     ):
         return out_wav
     raise VoiceQuotaPauseError(
-        "All Gemini TTS keys hit quota/429. Paused cleanly (Strict Gemini-Only Gate — zero robotic Edge-TTS fallback)."
+        "All Gemini TTS keys hit quota/429 after 3 cooldown rounds. Paused cleanly (Strict Gemini-Only Gate)."
     )

@@ -1,4 +1,4 @@
-"""AIRA Studio OS v27.2 — Kaliyuga-Grade 2D Dark Manhwa Image Engine (Zero Scanline, Zero 3D Portrait)."""
+"""AIRA Studio OS v29.0 — Kaliyuga 2099 9:16 Full-Bleed Dark Anime Cinema Engine (Zero White Portraits, Zero 3D)."""
 import os
 import io
 import time
@@ -24,7 +24,6 @@ def _load_cf_accounts() -> list[tuple[str, str]]:
         if not a or not t:
             return
         ha, ht = _extract_cf_hex_id(a), _extract_cf_hex_id(t)
-        # Auto-heal if user accidentally put token:account_id or pasted a dashboard URL!
         if ha:
             a = ha
         elif ht:
@@ -37,7 +36,6 @@ def _load_cf_accounts() -> list[tuple[str, str]]:
         for line in raw_pool.replace(",", "\n").splitlines():
             line = line.strip()
             if ":" in line:
-                # Handle optional https://... before splitting if needed
                 parts = line.split(":")
                 if len(parts) == 2:
                     _add(parts[0], parts[1])
@@ -56,32 +54,40 @@ _CF_EXHAUSTED: set[int] = set()
 _CF_DEPRECATED_MODELS: set[str] = set()
 
 
-MANGA_2D_LOCK = (
-    "Flat 2D Japanese anime & Korean manhwa webtoon action keyframe, bold black ink outlines, crisp hard-edge cel-shading, "
-    "Solo Leveling and Jujutsu Kaisen dark atmospheric animation style, dramatic neon/moonlit rim lighting, rich dark cinematic background environment, "
-    "STRICTLY NO plain white background, NO blank studio headshot, NO 3D render, NO CGI, NO semi-realistic airbrush portrait, NO smooth 3D skin, NO photorealism, NO text, NO speech bubbles, NO watermarks. "
+KALIYUGA_CINEMA_LOCK = (
+    "Full-bleed 9:16 vertical Japanese dark action anime movie keyframe, Solo Leveling and Jujutsu Kaisen cinema animation quality, "
+    "bold crisp black ink outlines, rich dark atmospheric background environment with dramatic rain, neon reflections, glowing fire or lightning rim lighting, "
+    "dynamic wide or medium action camera composition showing full scene and motion, "
+    "STRICTLY NO plain white or grey studio background, NO static close-up passport headshot staring at camera, "
+    "NO 3D render, NO CGI, NO semi-realistic airbrushed doll face, NO photorealism, NO text, NO speech bubbles, NO borders, NO watermarks. "
 )
+MANGA_2D_LOCK = KALIYUGA_CINEMA_LOCK
 NEGATIVE_2D_MANGA = (
+    "plain white background, grey background, studio portrait, headshot staring at camera, "
     "3d render, cgi, blender, unreal engine, photorealistic, realistic, semi-realistic painting, "
-    "airbrushed, oil painting, smooth 3d skin, doll face, blurry, watermark, text, speech bubble, logo"
+    "airbrushed, oil painting, smooth 3d skin, doll face, blurry, watermark, text, speech bubble, logo, white border, split panel"
 )
 
 
 def _enforce_2d_manga_prompt(prompt: str, simplified: bool = False) -> str:
     p = (prompt or "").strip()
+    # Strip any legacy portrait/1:1 cues that cause headshots
+    p = p.replace("1:1 square", "9:16 vertical full-bleed cinema scene").replace("close-up portrait", "dramatic medium action shot")
     if simplified:
-        # Clean, shorter prompt for retry pass if a provider choked on length or strict keywords
         short = p.replace("blood", "crimson energy").replace("kill", "clash").replace("dead", "fallen")
-        return ("2D dark anime manhwa panel, crisp black ink lineart, dramatic lighting, no 3D, no text. " + short)[:480]
-    if "NO 3D render" not in p:
-        p = MANGA_2D_LOCK + p
-    return p[:950]
+        return (
+            "Full-bleed 9:16 vertical dark Japanese action anime movie scene, crisp black ink lineart, "
+            "rich dark rainy neon environment, dramatic lighting, no white background, no 3D, no text. " + short
+        )[:520]
+    if "NO plain white or grey studio background" not in p:
+        p = KALIYUGA_CINEMA_LOCK + p
+    return p[:960]
 
 
 def _try_paid_gemini_image(prompt: str) -> bytes | None:
     for pos, key in PAID_IMG_POOL.iter_keys():
         url = f"https://generativelanguage.googleapis.com/v1beta/models/imagen-3.0-generate-002:predict?key={key}"
-        payload = {"instances": [{"prompt": prompt}], "parameters": {"sampleCount": 1, "aspectRatio": "1:1"}}
+        payload = {"instances": [{"prompt": prompt}], "parameters": {"sampleCount": 1, "aspectRatio": "9:16"}}
         try:
             r = requests.post(url, json=payload, timeout=75)
             if r.status_code == 200:
@@ -95,7 +101,7 @@ def _try_paid_gemini_image(prompt: str) -> bytes | None:
 
 
 def _try_gemini_native_image(prompt: str) -> bytes | None:
-    """Free-tier friendly Gemini native image generation fallback using rotated GEMINI_API_KEYS."""
+    """Free-tier friendly Gemini native 9:16 image generation using rotated GEMINI_API_KEYS."""
     keys = list(_parse_pool("GEMINI_API_KEYS", "GEMINI_API_KEY"))
     for _extra in ("GEMINI_API_KEY_2", "GEMINI_API_KEY_3", "GEMINI_API_KEY_4", "GEMINI_API_KEY_5"):
         _v = os.environ.get(_extra, "").strip()
@@ -105,7 +111,7 @@ def _try_gemini_native_image(prompt: str) -> bytes | None:
         return None
     models = ["gemini-2.5-flash-image", "gemini-2.0-flash-exp-image-generation"]
     payload = {
-        "contents": [{"parts": [{"text": f"Generate a 1:1 square image: {prompt}"}]}],
+        "contents": [{"parts": [{"text": f"Generate a full-bleed 9:16 vertical dark anime cinema frame: {prompt}"}]}],
         "generationConfig": {"responseModalities": ["IMAGE"]},
     }
     for model in models:
@@ -128,8 +134,8 @@ def _try_gemini_native_image(prompt: str) -> bytes | None:
     return None
 
 
-def _try_cloudflare_flux(prompt: str, seed: int, steps: int = 4, model_path: str = "@cf/black-forest-labs/flux-1-schnell") -> bytes | None:
-    """Primary ₹0 Engine: Multi-account Cloudflare FLUX.1-schnell (auto-skips 429 exhausted accounts & 410 deprecated models)."""
+def _try_cloudflare_flux(prompt: str, seed: int, steps: int = 8, model_path: str = "@cf/black-forest-labs/flux-1-schnell") -> bytes | None:
+    """Primary ₹0 Engine: Multi-account Cloudflare FLUX.1-schnell at max steps=8 (safe payload, zero HTTP 400)."""
     global _CF_IDX
     if not _CF_ACCOUNTS or model_path in _CF_DEPRECATED_MODELS:
         return None
@@ -143,9 +149,13 @@ def _try_cloudflare_flux(prompt: str, seed: int, steps: int = 4, model_path: str
         acc, tok = _CF_ACCOUNTS[pos]
         url = f"https://api.cloudflare.com/client/v4/accounts/{acc}/ai/run/{model_path}"
         headers = {"Authorization": f"Bearer {tok}", "Content-Type": "application/json"}
-        body = {"prompt": prompt, "steps": max(1, min(8, int(steps)))} if "flux" in model_path else {"prompt": prompt, "negative_prompt": NEGATIVE_2D_MANGA}
+        body = (
+            {"prompt": prompt, "steps": max(1, min(8, int(steps)))}
+            if "flux" in model_path
+            else {"prompt": prompt, "negative_prompt": NEGATIVE_2D_MANGA}
+        )
         try:
-            r = requests.post(url, headers=headers, json=body, timeout=65)
+            r = requests.post(url, headers=headers, json=body, timeout=75)
             if r.status_code == 200:
                 ctype = r.headers.get("content-type", "")
                 if ctype.startswith("image"):
@@ -181,10 +191,10 @@ def _try_hf_flux(prompt: str, seed: int) -> bytes | None:
     ]
     for pos, token in HF_POOL.iter_keys():
         headers = {"Authorization": f"Bearer {token}", "Content-Type": "application/json"}
-        payload = {"inputs": prompt, "parameters": {"width": 1024, "height": 1024, "seed": seed}}
+        payload = {"inputs": prompt, "parameters": {"width": 768, "height": 1344, "seed": seed}}
         for url in models:
             try:
-                r = requests.post(url, headers=headers, json=payload, timeout=70)
+                r = requests.post(url, headers=headers, json=payload, timeout=75)
                 if r.status_code == 200 and r.headers.get("content-type", "").startswith("image"):
                     return r.content
                 if r.status_code in (402, 429, 503):
@@ -197,11 +207,11 @@ def _try_hf_flux(prompt: str, seed: int) -> bytes | None:
 
 
 def _try_pollinations_flux(prompt: str, seed: int, model: str = "flux") -> bytes | None:
-    """Zero-cost Pollinations failover with polite backoff so 14/14 panels succeed even when CF neurons hit 0."""
-    encoded = urllib.parse.quote(prompt[:700], safe="")
+    """Zero-cost native 9:16 Pollinations FLUX failover."""
+    encoded = urllib.parse.quote(prompt[:720], safe="")
     for attempt in range(3):
         s_try = seed + attempt * 17
-        url = f"https://image.pollinations.ai/prompt/{encoded}?width=1024&height=1024&model={model}&seed={s_try}&nologo=true"
+        url = f"https://image.pollinations.ai/prompt/{encoded}?width=768&height=1344&model={model}&seed={s_try}&nologo=true"
         try:
             r = requests.get(url, timeout=80, headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"})
             if r.status_code == 200 and len(r.content) > 18000 and r.headers.get("content-type", "").startswith("image"):
@@ -219,7 +229,7 @@ def _try_pollinations_flux(prompt: str, seed: int, model: str = "flux") -> bytes
 
 
 def _decode_and_validate(raw_bytes: bytes | None):
-    """Rejects blank, solid, corrupt, low-contrast, or horizontal-scanline placeholder images."""
+    """v29.0 Gate: Rejects blank, corrupt, scanline, AND plain white/light-grey studio headshot backgrounds. Preserves 9:16 aspect ratio!"""
     if not raw_bytes or len(raw_bytes) < 18000:
         return None
     try:
@@ -233,33 +243,52 @@ def _decode_and_validate(raw_bytes: bytes | None):
         arr = np.array(gray, dtype=np.float32)
         mean_luma = float(np.mean(arr))
         std_luma = float(np.std(arr))
-        if mean_luma < 10.0 or mean_luma > 246.0 or std_luma < 14.0:
+        if mean_luma < 10.0 or mean_luma > 238.0 or std_luma < 15.0:
             return None
-        # Reject pure horizontal scanlines (low horizontal gradient vs vertical gradient)
+        # Reject pure horizontal scanlines
         gx = float(np.mean(np.abs(np.diff(arr, axis=1))))
         if gx < 1.8:
             return None
-        if im.size != (1024, 1024):
-            im = im.resize((1024, 1024), Image.Resampling.LANCZOS)
+        # v29.0 PLAIN WHITE / STUDIO BACKGROUND REJECTOR (checks top/left/right border bands)
+        h, w = arr.shape
+        bw = max(8, int(w * 0.08))
+        bh = max(8, int(h * 0.08))
+        borders = np.concatenate([
+            arr[:bh, :].ravel(),
+            arr[:, :bw].ravel(),
+            arr[:, -bw:].ravel(),
+        ])
+        bright_frac = float(np.mean(borders > 218.0))
+        border_std = float(np.std(borders))
+        if bright_frac > 0.45 and border_std < 30.0:
+            print(f"[Art v29.0] Rejected plain white/grey studio portrait (bright_border={bright_frac:.2f}, std={border_std:.1f})")
+            return None
+        # Preserve native 9:16 vertical aspect ratio (do NOT squash into 1024x1024!)
+        if im.height > im.width * 1.3:
+            if im.size != (768, 1344):
+                im = im.resize((768, 1344), Image.Resampling.LANCZOS)
+        else:
+            if im.size != (1024, 1024):
+                im = im.resize((1024, 1024), Image.Resampling.LANCZOS)
         return im
     except Exception:
         return None
 
 
 def generate_square_panel(prompt: str, out_path: str, seed: int = 424242, accent_rgb: list[int] | None = None, return_provider: bool = False):
-    """Generates a verified real 1024x1024 2D anime panel with zero silent scanline fallback."""
+    """Generates a verified Kaliyuga-grade dark cinema anime frame (9:16 native preferred, CF FLUX steps=8, zero white portraits)."""
     os.makedirs(os.path.dirname(out_path) or ".", exist_ok=True)
     for retry_idx in range(2):
         cur_seed = seed + (retry_idx * 97)
         cur_prompt = _enforce_2d_manga_prompt(prompt, simplified=(retry_idx == 1))
         providers = [
-            ("paid_imagen", lambda s, p=cur_prompt: _try_paid_gemini_image(p)),
-            ("cf_flux_s4", lambda s, p=cur_prompt: _try_cloudflare_flux(p, s, steps=4, model_path="@cf/black-forest-labs/flux-1-schnell")),
+            ("paid_imagen_9x16", lambda s, p=cur_prompt: _try_paid_gemini_image(p)),
+            ("cf_flux_s8", lambda s, p=cur_prompt: _try_cloudflare_flux(p, s, steps=8, model_path="@cf/black-forest-labs/flux-1-schnell")),
             ("cf_flux_s6", lambda s, p=cur_prompt: _try_cloudflare_flux(p, s + 13, steps=6, model_path="@cf/black-forest-labs/flux-1-schnell")),
-            ("gemini_img", lambda s, p=cur_prompt: _try_gemini_native_image(p)),
-            ("hf_flux", lambda s, p=cur_prompt: _try_hf_flux(p, s)),
+            ("gemini_img_9x16", lambda s, p=cur_prompt: _try_gemini_native_image(p)),
+            ("hf_flux_9x16", lambda s, p=cur_prompt: _try_hf_flux(p, s)),
             ("cf_sdxl_lt", lambda s, p=cur_prompt: _try_cloudflare_flux(p, s, steps=4, model_path="@cf/bytedance/stable-diffusion-xl-lightning")),
-            ("pollinations_flux", lambda s, p=cur_prompt: _try_pollinations_flux(p, s, model="flux")),
+            ("pollinations_flux_9x16", lambda s, p=cur_prompt: _try_pollinations_flux(p, s, model="flux")),
         ]
         for pname, fn in providers:
             raw = fn(cur_seed)

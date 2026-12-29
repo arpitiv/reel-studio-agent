@@ -648,8 +648,8 @@ def write_episode_storyboard(season_id: str, ep_num: int, data_dir: str) -> dict
 
     sys_prompt = (
         "You are an award-winning Hinglish Anime Showrunner & Storyboard Director (Kaliyuga 2099 / Solo Leveling / Death Note Hindi Dub tier). "
-        "Write a gripping 48-55 second 3-VOICE Manga Episode using NARRATOR + Character A + Character B with 12-14 FULL STORY LINES "
-        "(6-7 lines in act1_dialogue, 6-7 lines in act2_dialogue; each line 10-16 words so total runtime is 48-55s — NEVER a short 25s quote montage!). "
+        "Write a gripping 55-62 second KALIYUGA 2099 SOLO CINEMA NARRATOR Anime Episode where EVERY line uses speaker=\"NARRATOR\" "
+        "(7 lines in act1_dialogue, 7 lines in act2_dialogue = 14 FULL EPIC NARRATION LINES; each line 10-15 words so total runtime is 55-62s — pure goosebumps cinema storytelling!). "
         "MANDATORY 6-BEAT STORY STRUCTURE (so a brand-new stranger understands the ENTIRE plot in 3 seconds): "
         "Beat 1 (0-8s, NARRATOR): Crystal-clear World + Stakes Hook naming the setting, deadly rule, and hero; "
         "Beat 2 (8-18s, CHAR A + NARRATOR): Hero's exact danger/mission; "
@@ -659,8 +659,9 @@ def write_episode_storyboard(season_id: str, ep_num: int, data_dir: str) -> dict
         "Beat 6 (48-55s, NARRATOR): Jaw-dropping cliffhanger hook ('Par [Hero] ko nahi pata tha...'). "
         "STRICT LANGUAGE RULE: Natural everyday spoken Hindi-English (Roman script, ZERO Devanagari, ZERO ** asterisks). "
         "KISHOTENKETSU + SHOW-DONT-TELL LOCK (v28.1): Beat 1 (0-3s) MUST show a CONCRETE physical danger/action (who, what object/weapon/rule, what happens if they fail) — STRICTLY BAN vague abstract edgelord poetry without plot context! Every line must advance the concrete story, and use (V.O.) ONLY for razor-sharp inner thoughts. "
-        "For visual cuts: mode in [zoom_in, zoom_out, crash_zoom, pan_lr, pan_rl], fx in [normal, shake, chroma, twist_shock, multipanel, split], "
-        "trans in [cut, slash, impact, whip, sakuga], and sfx_word (BOOM!, SLASH!, CRACK!) ONLY on actual action/impact cuts. "
+        "For visual cuts: mode in [zoom_in, zoom_out, crash_zoom, pan_lr, pan_rl], fx in [normal, shake, chroma, twist_shock] (STRICTLY NEVER multipanel or split), "
+        "trans in [cut, slash, impact, whip, sakuga], sfx_word ALWAYS empty string \"\" (clean full-bleed cinema). "
+        "1-TO-1 VISUAL SYNC RULE: Panel p1 MUST literally show the exact physical setting/action of Line 1, p2 shows Line 2, ..., p14 shows Line 14 — NEVER recycle static portraits! "
         "Every single panel prompt MUST copy the character's frozen visual_dna verbatim so face, hair color, eye color, scar, and coat NEVER change! "
         f"{COPYRIGHT_GUARD_RULE}"
     )
@@ -709,7 +710,7 @@ Return strict JSON:
       "id": "p1",
       "shot_type": "close_up / eye_closeup / macro_insert / wide_action / emotional",
       "focus_char": "A or B or BOTH",
-      "prompt": "Detailed 1:1 square anime visual prompt incorporating frozen visual_dna + category art_style, centered composition, zero text, zero watermark"
+      "prompt": "Detailed 9:16 vertical full-bleed dark anime cinema action keyframe literally illustrating this exact narration beat (environment + dramatic lighting + dynamic action pose first, then character visual_dna), zero white background, zero close-up headshot, zero text"
     }}
   ],
   "cuts": [

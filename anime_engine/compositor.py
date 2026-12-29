@@ -127,9 +127,15 @@ def dual_crop_9x16(img: Image.Image, t_norm: float, mode: str = "zoom_in") -> Im
         x0, y0 = int(max_x * 0.86), int(max_y * 0.32)
     else:
         x0, y0 = int(max_x * 0.50), int(max_y * (0.42 - 0.10 * ease))
+    if cw > W:
+        cw = W
+        ch = min(H, int(cw * 16 / 9))
+    if ch > H:
+        ch = H
+        cw = min(W, int(ch * 9 / 16))
     x0 = max(0, min(W - cw, x0))
     y0 = max(0, min(H - ch, y0))
-    return img.crop((x0, y0, x0 + cw, y0 + ch)).resize((1080, 1920), Image.Resampling.BILINEAR)
+    return img.crop((x0, y0, x0 + cw, y0 + ch)).resize((1080, 1920), Image.Resampling.BICUBIC)
 
 
 def dual_crop_16x9(img: Image.Image, t_norm: float, mode: str = "tilt_up") -> Image.Image:
@@ -561,12 +567,13 @@ def build_soundtrack(act1_wav: str, act2_wav: str, bgm_mode: str, out_wav: str, 
 
     # v27.3 REAL STUDIO MP3 BGM + REAL WAV SFX ENGINE (replaces silent 52Hz sine wave!)
     repo_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    # v29.0 KALIYUGA DARK CINEMA BGM LOCK (permanently removes soft/happy piano from anime thriller shorts)
     bgm_map = {
-        "action_drone": ["assets/bgm/bgm_brand_3_thriller.mp3", "resources/bgm/bgm_tech_drive.mp3", "assets/bgm/bgm_brand_1_suspense.mp3"],
-        "regression_brass": ["assets/bgm/bgm_brand_3_thriller.mp3", "resources/bgm/bgm_finance_tension.mp3", "assets/bgm/bgm_brand_1_suspense.mp3"],
-        "thriller_tick": ["assets/bgm/bgm_brand_3_thriller.mp3", "resources/bgm/bgm_suspense.mp3", "assets/bgm/bgm_brand_1_suspense.mp3"],
-        "romance_action": ["assets/bgm/bgm_brand_5_cinedecode.mp3", "assets/bgm/bgm_brand_1_suspense.mp3", "resources/bgm/bgm_suspense.mp3"],
-        "piano_romance": ["resources/bgm/bgm_campus_lofi.mp3", "assets/bgm/bgm_brand_5_cinedecode.mp3"],
+        "action_drone": ["assets/bgm/bgm_brand_3_thriller.mp3", "assets/bgm/bgm_brand_1_suspense.mp3", "resources/bgm/bgm_tech_drive.mp3"],
+        "regression_brass": ["assets/bgm/bgm_brand_3_thriller.mp3", "assets/bgm/bgm_brand_1_suspense.mp3", "resources/bgm/bgm_finance_tension.mp3"],
+        "thriller_tick": ["assets/bgm/bgm_brand_3_thriller.mp3", "assets/bgm/bgm_brand_1_suspense.mp3", "resources/bgm/bgm_suspense.mp3"],
+        "romance_action": ["assets/bgm/bgm_brand_3_thriller.mp3", "assets/bgm/bgm_brand_1_suspense.mp3", "resources/bgm/bgm_suspense.mp3"],
+        "piano_romance": ["assets/bgm/bgm_brand_1_suspense.mp3", "assets/bgm/bgm_brand_3_thriller.mp3"],
     }
     bgm_loaded = False
     for rel_p in bgm_map.get(bgm_mode, bgm_map["action_drone"]):
@@ -755,13 +762,11 @@ def render_episode_dual(storyboard: dict, panel_paths: dict, act1_wav: str, act2
     ep_num = int(storyboard.get("ep", 1))
     cta = storyboard.get("comment_cta", f"Comment 'EP {ep_num+1}' for the next twist!")
 
-    storyboard["cuts"] = [c for c in (storyboard.get("cuts") or []) if isinstance(c, dict)]
-    storyboard["panels"] = [p for p in (storyboard.get("panels") or []) if isinstance(p, dict)]
     mood_by_panel = {}
-    for _c in storyboard["cuts"]:
+    for _c in storyboard.get("cuts", []):
         if _c.get("panel") and _c.get("mood"):
             mood_by_panel[_c["panel"]] = _c["mood"]
-    for _p in storyboard["panels"]:
+    for _p in storyboard.get("panels", []):
         if _p.get("id") and _p.get("mood") and _p["id"] not in mood_by_panel:
             mood_by_panel[_p["id"]] = _p["mood"]
 
@@ -871,9 +876,10 @@ def render_episode_dual(storyboard: dict, panel_paths: dict, act1_wav: str, act2
         elif active_spk == speaker_a.upper() and pf == "B":
             c["panel"] = panels_a[a_ptr % len(panels_a)]
             a_ptr += 1
-        # Auto-inject crisp Manga energy: 2x 2-panel split gutters + crash_zoom on impact beats
-        if idx_c in (3, 9) and idx_c + 1 < len(cuts) and c.get("fx") not in ("split", "twist_shock"):
-            c["fx"] = "multipanel"
+        # v29.0 KALIYUGA FULL-SCREEN 9:16 LOCK: strip any legacy split/multipanel so every cut is full-bleed cinema!
+        if c.get("fx") in ("multipanel", "split") or c.get("layout") == "multipanel":
+            c["fx"] = "normal"
+            c["layout"] = "fullscreen"
         if c.get("trans") in ("impact", "sakuga") and c.get("mode") in ("zoom_in", "pan_lr", "pan_rl"):
             c["mode"] = "crash_zoom"
         # v28.3 ZERO CONSECUTIVE SAME-PANEL GUARD (never freeze on 1 panel for 11 seconds!)
@@ -970,15 +976,7 @@ def render_episode_dual(storyboard: dict, panel_paths: dict, act1_wav: str, act2
                 clean_im = Image.fromarray(arr)
                 if int((fi + 1) / fpc) != ci:
                     prev_clean_frame = clean_im.copy()
-                intense_cut = (tr in ("impact", "sakuga", "slash") or fx == "twist_shock")
-                clean_im = draw_manga_ink_frame(clean_im, accent, intense=intense_cut)
-                sfx_w = str(c.get("sfx_word") or "").strip().upper()
-                if tr not in ("slash", "impact", "sakuga") and fx != "twist_shock":
-                    sfx_w = ""
-                if not sfx_w and tr in MANGA_SFX_WORDS and lf <= 14:
-                    sfx_w = MANGA_SFX_WORDS[tr][ci % len(MANGA_SFX_WORDS[tr])]
-                if sfx_w and lf <= 14:
-                    clean_im = draw_manga_sfx(clean_im, sfx_w, lf, accent)
+                # v29.0 KALIYUGA FULL-BLEED CINEMA: zero white outer border frame, zero cartoon text SFX stickers
                 im = draw_overlay(clean_im, sub, spk, badge, accent, spk_colors, speaker_a)
                 last_ci = ci
             else:
@@ -1010,6 +1008,6 @@ def render_episode_dual(storyboard: dict, panel_paths: dict, act1_wav: str, act2
         ret = proc.wait()
         if ret != 0:
             raise RuntimeError(f"FFmpeg encode failed ({ret}) for {out_mp4}")
-        print(f"[Compositor v28.3 Final Lock] Rendered {'16:9' if is_16x9 else '9:16'} -> {out_mp4}")
+        print(f"[Compositor v29.0 Kaliyuga Cinema Master] Rendered {'16:9' if is_16x9 else '9:16'} -> {out_mp4}")
 
     return round(twist_t, 2), round(total_dur, 2)
