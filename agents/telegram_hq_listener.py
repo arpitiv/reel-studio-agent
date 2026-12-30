@@ -17,6 +17,7 @@ import datetime as dt
 import html
 import json
 import os
+import sys
 import urllib.error
 import urllib.request
 from pathlib import Path
@@ -27,6 +28,9 @@ DEFAULT_OFFSET_PATH = ROOT_DIR / "data" / "telegram_offset.json"
 DEFAULT_CONFIG_PATH = ROOT_DIR / "studio-config.json"
 DEFAULT_HISTORY_PATH = ROOT_DIR / "data" / "history.json"
 DEFAULT_APPROVED_UPGRADES_PATH = ROOT_DIR / "data" / "approved_upgrades.json"
+
+if str(ROOT_DIR) not in sys.path:
+    sys.path.insert(0, str(ROOT_DIR))
 
 from agents.rinnsal_sqlite_memory import AiraSQLiteMemory
 from agents.telegram_hq_boardroom import TelegramHQBoardroom

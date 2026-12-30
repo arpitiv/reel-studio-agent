@@ -25,7 +25,7 @@ jobs:
           python-version: '3.11'
 
       - name: Poll Telegram HQ for 1-Tap Buttons & Commands
-        run: python3 -u agents/telegram_hq_listener.py
+        run: PYTHONPATH=. python3 -u agents/telegram_hq_listener.py
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_HQ_CHAT_ID: ${{ secrets.TELEGRAM_HQ_CHAT_ID }}
