@@ -1,3 +1,4 @@
+import re
 """Bridge between AIRA Studio OS v26.0 (agent1_creator.py) and the Kaliyuga-Grade Serialized 10-Ep Manga Anime Engine (v27.1)."""
 import os
 import math
@@ -289,7 +290,7 @@ def produce_anime_episode_for_brand(brand: dict, work_dir: Path, out_mp4: Path, 
     }
     update_catalog(str(DATA_DIR), season_id, sb.get("season_title", season_id), cat_key, ep_entry)
 
-    yt_title = (sb.get("youtube_title") or f"{sb.get('season_title', 'Anime')} Ep {ep_num} | {sb.get('episode_title', '')}").strip()[:96]
+    yt_title = re.sub(r"\b(EP|Episode)\s*\d+\b[:\-\|]?", "", (sb.get("youtube_title") or f"{sb.get('episode_title', sb.get('season_title', 'Dark Anime Story'))}").strip(), flags=re.I).strip(" |-:")[:96]
     caption = (sb.get("caption_hashtags") or f"{yt_title}\n\n#AnimeShorts #HindiAnime #Webtoon #Shorts").strip()
     tags = ["anime shorts", "hindi anime", "manhwa", cat_key.replace("_", " "), sb.get("season_title", "anime")]
 
@@ -297,10 +298,10 @@ def produce_anime_episode_for_brand(brand: dict, work_dir: Path, out_mp4: Path, 
         "title": yt_title,
         "caption": caption,
         "tags": tags,
-        "topic": f"{sb.get('season_title', season_id)} — EP {ep_num:02d}",
+        "topic": f"{sb.get('episode_title', sb.get('season_title', season_id))}",
         "summary": sb.get("episode_summary") or sb.get("episode_title", ""),
         "hook_line1": sb.get("season_title", ""),
-        "hook_line2": f"Episode {ep_num:02d}",
+        "hook_line2": str(sb.get("episode_title") or "Standalone Story")[:38],
         "blueprint_id": f"anime_{cat_key}",
         "anime_mode": True,
         "season_id": season_id,

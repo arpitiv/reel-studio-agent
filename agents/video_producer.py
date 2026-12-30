@@ -90,10 +90,13 @@ def sanitize_fictional_brands(text: str) -> str:
 
 
 def sanitize_image_prompt(text: str) -> str:
+    # v36.0 strict no-text guard prevents FLUX gibberish artifacts
+    _suffix = ', strictly no text, no letters, no words, no signs, no watermark, no typography, no logo'
     s = str(text or "")
     s = re.sub(r"\b(no|without|zero)\s+(glasses|spectacles|eyewear)\b", "clear bare unobstructed eyes", s, flags=re.I)
     s = re.sub(r"\b(no|without)\s+(beard|mustache)\b", "clean-shaven face", s, flags=re.I)
-    return s.strip()
+    _res = (s.strip())
+    return _res if 'no watermark' in _res.lower() else (_res + _suffix)
 
 
 def find_font(bold=True, devanagari=False):
@@ -1736,4 +1739,34 @@ def produce_and_publish_anime(brand: dict, config: dict, custom_topic: str = "",
                 print(f"[PUBLISH WARN] YouTube upload failed for {brand['id']}: {err_s}{hint}")
                 pub_results["youtube"] = {"status": "error", "error": err_s + hint}
 
+    return plan, {"render_meta": render_meta, "publish": pub_results}
+
+
+def produce_and_publish_kage_mascot(brand: dict, config: dict, custom_topic: str = "", skip_jitter: bool = False) -> tuple[dict, dict]:
+    """v36.0 Kage Rise Auto-Rotating 21-Day Original Mascot Kinetic Shorts Pipeline."""
+    from agents.challenge_engine import generate_daily_challenge_plan, advance_challenge_state
+    from agents.kage_mascot_engine import render_kage_mascot_video
+
+    plan = generate_daily_challenge_plan(brand, config, custom_topic=custom_topic)
+    work_dir = Path("tmp") / f"{brand['id']}_day{plan['day_num']:02d}"
+    work_dir.mkdir(parents=True, exist_ok=True)
+    out_mp4 = work_dir / f"kage_rise_day{plan['day_num']:02d}.mp4"
+    render_meta = render_kage_mascot_video(plan, work_dir, out_mp4, width=1080, height=1920, fps=30)
+
+    shield = _run_v35_pre_upload_shield_and_qa(brand, plan, out_mp4, render_meta, config)
+    pub_results = {"shield": shield}
+    caption, seo_tags, yt_cat_id = _build_seo_package(brand, plan)
+    base_title = f"{brand['id']}_day{plan['day_num']:02d}"
+    pub_results["vault"] = upload_to_github_vault(str(out_mp4), caption, base_title)
+
+    if shield.get("approved", True):
+        try:
+            yt_res = publish_youtube_short(
+                str(out_mp4), plan["title"], caption, seo_tags,
+                brand=brand, category_id=yt_cat_id,
+            )
+            pub_results["youtube"] = yt_res
+        except Exception as exc:
+            pub_results["youtube"] = {"ok": False, "error": str(exc)[:180]}
+    advance_challenge_state()
     return plan, {"render_meta": render_meta, "publish": pub_results}

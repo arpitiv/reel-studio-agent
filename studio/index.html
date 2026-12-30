@@ -10,7 +10,7 @@
 <link rel="manifest" href="./manifest.json" />
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
 <link rel="apple-touch-icon" href="./icon-192.png" />
-<title>AIRA Studio OS v35.2</title>
+<title>AIRA Studio OS v36.0</title>
 <script src="https://cdn.jsdelivr.net/npm/tweetnacl@1.0.3/nacl-fast.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/tweetnacl-sealedbox-js@1.2.0/sealedbox.web.min.js" defer></script>
 <style>
@@ -304,7 +304,7 @@ a { color: var(--accent); text-decoration: none; }
     </div>
     <div>
       <div class="brand-title" id="headerTitle">AIRA Studio</div>
-      <div class="brand-sub" id="headerSub">v35.2 · 16-Agent Live 1-Tap HQ</div>
+      <div class="brand-sub" id="headerSub">v36.0 · 16-Agent Live 1-Tap HQ</div>
     </div>
   </div>
   <div class="top-actions">
@@ -1807,7 +1807,7 @@ function submitDeepDiveCustom() {
 }
 
 
-/* ---------------- v32.0 MASTER CONTROL CENTER (1-TAP SWITCHES + TRIAL MODE) ---------------- */
+/* ---------------- v36.0 MASTER CONTROL CENTER (1-TAP SWITCHES + TRIAL MODE) ---------------- */
 async function ghWriteJson(path, obj, commitMsg) {
   const pat = getPat();
   if (!pat) { toast('Connect GitHub PAT in Settings first'); return false; }
@@ -1821,7 +1821,7 @@ async function ghWriteJson(path, obj, commitMsg) {
     let bin = '';
     bytes.forEach((b) => { bin += String.fromCharCode(b); });
     const content = btoa(bin);
-    const putBody = { message: commitMsg || `Update ${path} via AIRA Studio v32.0`, content, branch: getBranch() };
+    const putBody = { message: commitMsg || `Update ${path} via AIRA Studio v36.0`, content, branch: getBranch() };
     if (sha) putBody.sha = sha;
     const pr = await fetch(`https://api.github.com/repos/${getRepo()}/contents/${path}`, {
       method: 'PUT',
@@ -1895,7 +1895,7 @@ function triggerTrialBrand(brandId) {
 }
 
 
-/* ---------------- v34.0 16-AGENT EMPIRE LIVE COMMAND MAP ---------------- */
+/* ---------------- v36.0 16-AGENT EMPIRE LIVE COMMAND MAP ---------------- */
 const EMPIRE_AGENTS_V34 = [
   { name: 'AIRA', role: 'Chief of Staff & Telegram HQ', tier: 'core' },
   { name: 'Kael', role: 'Anti-Cliche Scriptwriter', tier: 'core' },
@@ -1923,7 +1923,7 @@ function mountEmpireAgentMapV34() {
   box.style.cssText = 'margin-top:16px;background:#FFFFFF;border:1px solid #E5E7EB;border-radius:18px;padding:14px;box-shadow:0 2px 10px rgba(15,23,42,0.045);';
   box.innerHTML =
     '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">' +
-      '<div style="font-size:12px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#475569;">16-Agent Empire Live Map · v34.0</div>' +
+      '<div style="font-size:12px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#475569;">16-Agent Empire Live Map · v36.0</div>' +
       '<span style="font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;background:#ECFDF5;color:#059669;">16/16 ONLINE</span>' +
     '</div>' +
     '<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">' +

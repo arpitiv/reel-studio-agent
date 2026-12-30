@@ -58,11 +58,19 @@ Return ONLY valid JSON:
         return ""
 
 def run_brand(brand: dict, config: dict, history: dict, insights: dict, custom_topic: str = "", skip_jitter: bool = False, force_song: bool = False, story_ad_mode: bool = False) -> dict:
+    if story_ad_mode and not config.get("global", {}).get("butterfly_production_enabled", False):
+        print(f"[PAUSED v36.0] Butterfly production disabled by user — skipping {brand['id']} story-ad.")
+        return {"brand_id": brand["id"], "brand_name": brand["name"], "status": "paused_butterfly"}
+    is_kage = (brand.get("content_engine") == "kage_mascot_21day" or brand.get("engine_mode") == "kage_mascot_21day") and not story_ad_mode and not force_song
     is_anime = (brand.get("content_engine") == "anime_series") and not story_ad_mode and not force_song
-    mode_tag = " [SUNDAY BUTTERFLY STORY-AD]" if story_ad_mode else (" [20-PHOTO ANIME ENGINE]" if is_anime else " [NORMAL]")
-    print(f"\n=== [AIRA STUDIO OS v24.0]{mode_tag} Brand: {brand['id']} ({brand['name']}) ===")
+    mode_tag = " [KAGE MASCOT 21-DAY ENGINE]" if is_kage else (" [PATH-1 STANDALONE ANIME]" if is_anime else " [NORMAL]")
+    print(f"\n=== [AIRA STUDIO OS v36.0]{mode_tag} Brand: {brand['id']} ({brand['name']}) ===")
 
-    if is_anime:
+    if is_kage:
+        plan, prod = produce_and_publish_kage_mascot(brand, config, custom_topic=custom_topic, skip_jitter=skip_jitter)
+        render_meta = prod["render_meta"]
+        pub_results = prod["publish"]
+    elif is_anime:
         plan, prod = produce_and_publish_anime(brand, config, custom_topic=custom_topic, skip_jitter=skip_jitter)
         render_meta = prod["render_meta"]
         pub_results = prod["publish"]

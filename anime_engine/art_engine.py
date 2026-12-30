@@ -58,7 +58,7 @@ KALIYUGA_CINEMA_LOCK = (
     "MAPPA / Ufotable dark cel-shaded anime key-art, razor-sharp black ink lineart, dramatic cyan/amber volumetric rim lighting, "
     "cinematic 9:16 vertical framing, rich dark atmospheric environment with dynamic rain or energy sparks, "
     "STRICTLY NO random bald men, NO unlisted characters, NO baked-in text, NO letters, NO signage, NO pocket watches, NO logos, "
-    "NO plain white studio background, NO 3D render, NO CGI, NO photorealism, NO speech bubbles, NO borders, NO watermarks. "
+    "NO plain white studio background, NO 3D render, NO CGI, NO photorealism, NO speech bubbles, NO borders, NO watermarks, strictly no text, no letters, no words, no signs, no typography, no logo. "
 )
 MANGA_2D_LOCK = KALIYUGA_CINEMA_LOCK
 NEGATIVE_2D_MANGA = (
@@ -77,7 +77,7 @@ def _enforce_2d_manga_prompt(prompt: str, simplified: bool = False) -> str:
         short = p.replace("blood", "crimson energy").replace("kill", "clash").replace("dead", "fallen")
         return (
             "Full-bleed 9:16 vertical dark Japanese action anime movie scene, crisp black ink lineart, "
-            "rich dark rainy neon environment, dramatic lighting, no white background, no 3D, no text. " + short
+            "rich dark rainy neon environment, dramatic lighting, no white background, no 3D, strictly no text, no letters, no words, no signs, no watermark, no typography. " + short
         )[:520]
     if "NO plain white or grey studio background" not in p:
         p = KALIYUGA_CINEMA_LOCK + p

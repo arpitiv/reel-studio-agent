@@ -6,7 +6,8 @@ import math
 import wave
 import subprocess
 import numpy as np
-from PIL import Image, ImageDraw, ImageFont, ImageEnhance, ImageOps, ImageFilter
+from PIL import Image
+from anime_engine.vfx_engine import apply_bw_manga_impact_frame, overlay_cinematic_rain, overlay_lightning_bolt, overlay_sword_slash_and_sparks, ImageDraw, ImageFont, ImageEnhance, ImageOps, ImageFilter
 from anime_engine.categories import CATEGORIES
 from anime_engine.voice_engine import align_dialogue_to_audio, _sanitize_roman_hinglish
 
@@ -502,8 +503,12 @@ def _is_power_word(word: str) -> bool:
     return False
 
 
+def _v36_sub_clean(s: str) -> str:
+    return re.sub(r'\bRAAR\b', 'RAAZ', re.sub(r'\bScurity\b', 'Security', s or '', flags=re.I), flags=re.I)
+
 def draw_overlay(img: Image.Image, sub: str, spk: str, ep_badge: str, accent_rgb: list[int], spk_colors: dict, speaker_a: str):
     """Kaliyuga-Grade HUD: frosted top badge, cinema bars, dark frosted subtitle pill + golden power-word highlights."""
+    sub = _v36_sub_clean(sub)
     draw = ImageDraw.Draw(img, "RGBA")
     W, H = img.size
 
@@ -1000,7 +1005,7 @@ def render_episode_dual(storyboard: dict, panel_paths: dict, act1_wav: str, act2
     for is_16x9, out_mp4 in [(False, out_9x16), (True, out_16x9)]:
         W, H = (1920, 1080) if is_16x9 else (1080, 1920)
         n_tot = n_vo if is_16x9 else (n_vo + n_end)
-        badge = f"{season_title}  ·  EP {ep_num:02d}"
+        badge = f"{season_title}"
         cmd = [
             "ffmpeg", "-y",
             "-f", "rawvideo", "-vcodec", "rawvideo", "-pix_fmt", "rgb24",
@@ -1091,6 +1096,15 @@ def render_episode_dual(storyboard: dict, panel_paths: dict, act1_wav: str, act2
                     speedlines_alpha=speed_a, flash_alpha=flash_a, flare_alpha=flare_a,
                     impact_flash_frame=imp_flash,
                 )
+                # v36.0 Path 1 Pro Hybrid Code-VFX Layer
+                if imp_flash == 1:
+                    clean_im = apply_bw_manga_impact_frame(clean_im, invert=(ci % 2 == 1))
+                elif tr in ('slash', 'sakuga') and lf <= 5:
+                    clean_im = overlay_sword_slash_and_sparks(clean_im, lf, tuple(accent[:3]), seed=ci * 31 + fi)
+                if al_f in ('climax', 'shock') and lf in (2, 3):
+                    clean_im = overlay_lightning_bolt(clean_im, seed=ci * 17 + lf, accent_rgb=tuple(accent[:3]))
+                elif str(c.get('fx', '')).lower() in ('rain', 'dark', 'moody') or ci % 3 == 0:
+                    clean_im = overlay_cinematic_rain(clean_im, fi, intensity=0.35)
                 clean_im = Image.fromarray(arr)
                 if int((fi + 1) / fpc) != ci:
                     prev_clean_frame = clean_im.copy()
@@ -1107,7 +1121,7 @@ def render_episode_dual(storyboard: dict, panel_paths: dict, act1_wav: str, act2
                     im = Image.new("RGB", (W, H), (7, 7, 11))
                 draw = ImageDraw.Draw(im, "RGBA")
                 total_eps = int(storyboard.get("total_episodes", 10))
-                next_line = "FULL 10-MIN 16:9 MOVIE · WATCH NOW!" if ep_num >= total_eps else f"EPISODE {ep_num + 1:02d}  ·  TOMORROW"
+                next_line = "NEW STANDALONE ANIME SHORT DAILY"
                 if ef >= 3:
                     a = min(255, int((ef - 3) * 32))
                     draw.rounded_rectangle([90, 720, W - 90, 1140], radius=24, fill=(8, 8, 14, int(a * 0.85)), outline=(255, 198, 56, a), width=4)
@@ -1115,7 +1129,7 @@ def render_episode_dual(storyboard: dict, panel_paths: dict, act1_wav: str, act2
                         (season_title[:28], load_font(58, True), 775, (255, 255, 255, a)),
                         (next_line, load_font(38, True), 895, (255, 198, 56, a)),
                         (cta[:52], load_font(30, False), 990, (220, 225, 238, a)),
-                        ("SUBSCRIBE FOR NEXT EPISODE ▶", load_font(28, True), 1065, (255, 92, 92, a)),
+                        ("SUBSCRIBE FOR MORE DARK STORIES ▶", load_font(28, True), 1065, (255, 92, 92, a)),
                     ]:
                         bb = draw.textbbox((0, 0), txt, font=fnt)
                         draw.text(((W - (bb[2] - bb[0])) // 2, y), txt, font=fnt, fill=col)

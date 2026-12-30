@@ -732,3 +732,22 @@ def generate_full_episode_audio(
                 pass
     print(f"[Voice v30.1] Single-Call Full-Episode Voice Lock OK ({total_s:.2f}s split at {split_s:.2f}s, voice={narrator_voice or 'Fenrir'})")
     return act1_wav, act2_wav
+
+
+# v36.0 Hinglish Spelling Cleaner (fixes 9825.mp4 typos like RAAR / Scurity)
+V36_HINGLISH_TYPO_FIXES = [
+    (r"\bRAAR\b", "RAAZ"),
+    (r"\braar\b", "raaz"),
+    (r"\bScurity\b", "Security"),
+    (r"\bscurity\b", "security"),
+    (r"\bSecrity\b", "Security"),
+    (r"\bsecrity\b", "security"),
+    (r"\bOject\b", "Project"),
+    (r"\bPhoer\b", "Power"),
+]
+
+def clean_hinglish_typos_v36(text: str) -> str:
+    out = text or ""
+    for pat, rep in V36_HINGLISH_TYPO_FIXES:
+        out = re.sub(pat, rep, out)
+    return out

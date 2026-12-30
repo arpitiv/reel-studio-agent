@@ -1,5 +1,5 @@
 {
-  "version": "32.0",
+  "version": "36.0",
   "team": {
     "founder_name": "Arpit",
     "aira": {
@@ -85,7 +85,10 @@
     "butterfly_academy_enabled": false,
     "butterfly_crashes_enabled": false,
     "manga_drip_enabled": true,
-    "visual_qa_min_score": 8.0
+    "visual_qa_min_score": 8.0,
+    "butterfly_production_enabled": false,
+    "anime_standalone_mode": true,
+    "anime_vfx_path": "path1_pro_hybrid"
   },
   "brands": [
     {
@@ -221,7 +224,9 @@
       "content_engine": "anime_series",
       "anime_category": "mind_game",
       "anime_flavor": "dark_gritty",
-      "legacy_name": "Kya Hota Agar IN"
+      "legacy_name": "Kya Hota Agar IN",
+      "standalone_mode": true,
+      "vfx_path": "path1_pro_hybrid"
     },
     {
       "id": "brand_3_thriller",
@@ -290,7 +295,9 @@
       "content_engine": "anime_series",
       "anime_category": "action_romance",
       "anime_flavor": "dark_gritty",
-      "legacy_name": "Aage Kya Hoga IN"
+      "legacy_name": "Aage Kya Hoga IN",
+      "standalone_mode": true,
+      "vfx_path": "path1_pro_hybrid"
     },
     {
       "id": "brand_4_paisa",
@@ -358,7 +365,9 @@
       "content_engine": "anime_series",
       "anime_category": "revenge_regression",
       "anime_flavor": "savage_fast",
-      "legacy_name": "Paisa & Dimag IN"
+      "legacy_name": "Paisa & Dimag IN",
+      "standalone_mode": true,
+      "vfx_path": "path1_pro_hybrid"
     },
     {
       "id": "brand_5_cinedecode",
@@ -369,11 +378,11 @@
       "language": "hinglish",
       "target_region": "IN",
       "template": "zack_rapid",
-      "content_mode": "standalone_documentary",
+      "content_mode": "kage_mascot_21day",
       "narrator_mode": "single",
       "ai_label": false,
       "art_style": "Classic Indian Panchatantra hand-drawn 2D storybook illustration, thick black ink outlines, warm ochre terracotta watercolor, expressive Indian characters, zero anime",
-      "niche": "Student Mindset, Comfort Zone, Phone/Dopamine Trap, Hostel Life, Nazar Psychology & Real Self-Growth for Indian youth.",
+      "niche": "Auto-Rotating 21-Day Self-Improvement, Glow-Up, Monk Mode & Discipline Protocol (Original KAGE Mascot Kinetic Shorts)",
       "voices": {
         "speaker_a": "hi-IN-MadhurNeural",
         "speaker_b": "hi-IN-MadhurNeural"
@@ -422,10 +431,11 @@
       "target_duration_sec": "55-75",
       "visual_engine": "storybook_v18",
       "character_bible": "Relatable Indian college/hostel student in casual t-shirt or hoodie at a late-night study desk or rooftop, warm atmospheric 2D storybook illustration",
-      "content_engine": "anime_series",
+      "content_engine": "kage_mascot_21day",
       "anime_category": "underdog_action",
       "anime_flavor": "savage_fast",
-      "legacy_name": "CineDecode 2D"
+      "legacy_name": "CineDecode 2D",
+      "engine_mode": "kage_mascot_21day"
     },
     {
       "id": "brand_6_world_en",
