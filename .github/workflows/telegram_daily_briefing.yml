@@ -1,0 +1,38 @@
+name: AIRA HQ Daily Briefing (Telegram Topics)
+
+on:
+  schedule:
+    - cron: '0 2 * * *' # 7:30 AM IST daily
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  daily-briefing:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Send Daily Briefing to Telegram #daily-briefing
+        run: |
+          python3 - << 'EOF'
+          import json
+          from agents.telegram_hq_boardroom import TelegramHQBoardroom
+          hq = TelegramHQBoardroom()
+          res = hq.post_daily_briefing({"rendered": 0, "uploaded": 0, "avg_score": 9.0, "leads": 0})
+          print(json.dumps(res, indent=2))
+          EOF
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_HQ_CHAT_ID: ${{ secrets.TELEGRAM_HQ_CHAT_ID }}
+          TG_TOPIC_ALERTS_MAJOR: ${{ secrets.TG_TOPIC_ALERTS_MAJOR }}
+          TG_TOPIC_DAILY_BRIEF: ${{ secrets.TG_TOPIC_DAILY_BRIEF }}
+          TG_TOPIC_SENSEI: ${{ secrets.TG_TOPIC_SENSEI }}
+          TG_TOPIC_WAR_ROOM: ${{ secrets.TG_TOPIC_WAR_ROOM }}

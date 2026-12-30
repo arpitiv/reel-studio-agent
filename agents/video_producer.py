@@ -1472,6 +1472,26 @@ def produce_and_publish(brand: dict, config: dict, plan: dict, skip_jitter: bool
             except Exception as exc:
                 pub_results["drive"] = {"status": "error", "error": str(exc)[:220]}
 
+        # V32_TRIAL_AND_QA_GATE: Block YT/IG/FB in Trial Mode or if Vex Visual QA < min_score
+        _is_trial = bool(
+            config.get("global", {}).get("trial_mode", False)
+            or brand.get("trial_mode", False)
+            or os.environ.get("TRIAL_MODE", "").strip().lower() in ("1", "true", "yes")
+        )
+        try:
+            from agent5_visual_qa import audit_video_before_upload
+            _qa_min = float(config.get("global", {}).get("visual_qa_min_score", 8.0))
+            _qa_res = audit_video_before_upload(str(out_mp4), min_score=_qa_min, use_vision_ai=False)
+            render_meta["vex_qa"] = _qa_res
+            if not _qa_res.get("approved", True):
+                render_meta["draft_only"] = True
+                render_meta["visual_score"] = _qa_res.get("score", render_meta.get("visual_score", 0))
+        except Exception as _qa_exc:
+            print(f"[Vex QA Warn] {_qa_exc}")
+        if _is_trial:
+            pub_results["social_status"] = {"status": "trial_mode_skipped", "reason": "Trial Mode ON — saved to Vault/Drive only (0 YT/IG uploads)"}
+            return {"render_meta": render_meta, "publish": pub_results}
+
         if render_meta.get("draft_only"):
             pub_results["social_status"] = {"status": "draft_only", "reason": f"Visual score {render_meta['visual_score']}/10 held in Vault for safety"}
             return {"render_meta": render_meta, "publish": pub_results}
@@ -1569,6 +1589,16 @@ def produce_and_publish_anime(brand: dict, config: dict, custom_topic: str = "",
                 pub_results["drive"] = upload_to_drive(str(out_mp4), caption, base_title, folder_id)
             except Exception as exc:
                 pub_results["drive"] = {"status": "error", "error": str(exc)[:220]}
+
+        # V32_TRIAL_AND_QA_GATE (Anime)
+        _is_trial_a = bool(
+            config.get("global", {}).get("trial_mode", False)
+            or brand.get("trial_mode", False)
+            or os.environ.get("TRIAL_MODE", "").strip().lower() in ("1", "true", "yes")
+        )
+        if _is_trial_a:
+            pub_results["social_status"] = {"status": "trial_mode_skipped", "reason": "Trial Mode ON — Anime saved to Vault/Drive only (0 YT/IG uploads)"}
+            return plan, {"render_meta": render_meta, "publish": pub_results}
 
         prefix = brand.get("secret_prefix", brand["id"].upper())
         if platforms.get("instagram") or platforms.get("facebook"):

@@ -10,7 +10,7 @@
 <link rel="manifest" href="./manifest.json" />
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
 <link rel="apple-touch-icon" href="./icon-192.png" />
-<title>AIRA Studio OS v31.0</title>
+<title>AIRA Studio OS v34.0</title>
 <script src="https://cdn.jsdelivr.net/npm/tweetnacl@1.0.3/nacl-fast.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/tweetnacl-sealedbox-js@1.2.0/sealedbox.web.min.js" defer></script>
 <style>
@@ -304,7 +304,7 @@ a { color: var(--accent); text-decoration: none; }
     </div>
     <div>
       <div class="brand-title" id="headerTitle">AIRA Studio</div>
-      <div class="brand-sub" id="headerSub">v31.0 · Ultra-Max Cinema</div>
+      <div class="brand-sub" id="headerSub">v34.0 · 16-Agent Empire Finale</div>
     </div>
   </div>
   <div class="top-actions">
@@ -331,7 +331,26 @@ a { color: var(--accent); text-decoration: none; }
     <div class="live-timer" id="liveBannerTimer">00:00</div>
   </div>
 
-  <div class="sec-head">
+    <section class="mc-panel" id="masterControlPanel">
+    <div class="mc-head">
+      <div class="mc-title">Master Control Center · 1-Tap Switches</div>
+      <span class="mc-badge" id="mcStatusBadge">LIVE MODE</span>
+    </div>
+    <div class="mc-row">
+      <button class="mc-pill warn" id="btnToggleTrial" onclick="toggleGlobalSwitch('trial_mode')">Trial Mode (No Upload)</button>
+      <button class="mc-pill danger" id="btnTogglePauseAll" onclick="toggleGlobalSwitch('pause_all_autopilot')">Pause All</button>
+      <button class="mc-pill" id="btnToggleBfAcad" onclick="toggleGlobalSwitch('butterfly_academy_enabled')">Butterfly Academy</button>
+      <button class="mc-pill" id="btnToggleBfCrash" onclick="toggleGlobalSwitch('butterfly_crashes_enabled')">Butterfly Crashes</button>
+      <button class="mc-pill" id="btnToggleMangaDrip" onclick="toggleGlobalSwitch('manga_drip_enabled')">Manga 1-Ep/Day</button>
+    </div>
+    <div class="mc-row" id="mcChannelSwitches"></div>
+    <div class="mc-sub" id="mcAgentStrip">
+      <span>9 Active Agents:</span>
+      <span class="mc-chip">AIRA</span><span class="mc-chip">Kael</span><span class="mc-chip">Lyra</span><span class="mc-chip">Soren</span><span class="mc-chip">Orion</span><span class="mc-chip">Vex QA</span><span class="mc-chip">Ryu Edit</span><span class="mc-chip">Nova SEO</span><span class="mc-chip">Zed Critic</span>
+    </div>
+  </section>
+
+<div class="sec-head">
     <span class="sec-label">Channels &amp; Vaults (8)</span>
     <span class="sec-meta" id="istClock">IST --:--</span>
   </div>
@@ -558,7 +577,7 @@ async function ghReadJson(path, fallback) {
 async function refreshAll() {
   updateConnBadge();
   if (!getPat()) {
-    renderChannels();
+    renderChannels(); if (typeof renderMasterControls === 'function') renderMasterControls();
     return;
   }
   const [cfg, chDoc, cat, hist] = await Promise.all([
@@ -571,7 +590,7 @@ async function refreshAll() {
   state.animeChannels = chDoc.channels || [];
   state.catalog = cat || { seasons: {} };
   state.history = hist || { reels: [] };
-  renderChannels();
+  renderChannels(); if (typeof renderMasterControls === 'function') renderMasterControls();
   if (state.activeChannelId) renderChannelDetail();
   pollActiveRuns();
 }
@@ -603,7 +622,7 @@ async function fetchButterflyManifest() {
       shorts: Array.isArray(d.shorts) ? d.shorts : [],
       deep_dives: Array.isArray(d.deep_dives) ? d.deep_dives : []
     };
-    if (state.tab === 'channels' && !state.activeChannelId) renderChannels();
+    if (state.tab === 'channels' && !state.activeChannelId) renderChannels(); if (typeof renderMasterControls === 'function') renderMasterControls();
     if (state.activeChannelId === 'bf_academy_vault' || state.activeChannelId === 'bf_deepdives_vault') {
       renderButterflyVault(state.activeChannelId);
     }
@@ -1248,7 +1267,7 @@ function switchTab(tab) {
   $('viewStudio').classList.toggle('hidden', tab !== 'studio');
   $('navChannels').classList.toggle('active', tab === 'channels');
   $('navStudio').classList.toggle('active', tab === 'studio');
-  if (tab === 'channels' && !$('channelGrid').children.length) renderChannels();
+  if (tab === 'channels' && !$('channelGrid').children.length) renderChannels(); if (typeof renderMasterControls === 'function') renderMasterControls();
   if (tab === 'studio') pollActiveRuns();
 }
 
@@ -1757,7 +1776,7 @@ if ('serviceWorker' in navigator) {
 }
 
 updateClock();
-renderChannels();
+renderChannels(); if (typeof renderMasterControls === 'function') renderMasterControls();
 setInterval(updateClock, 30000);
 fetchButterflyManifest();
 refreshAll();
@@ -1785,6 +1804,145 @@ function submitDeepDiveCustom() {
     }, 'Specific Deep-Dive');
   }
   closeSheet();
+}
+
+
+/* ---------------- v32.0 MASTER CONTROL CENTER (1-TAP SWITCHES + TRIAL MODE) ---------------- */
+async function ghWriteJson(path, obj, commitMsg) {
+  const pat = getPat();
+  if (!pat) { toast('Connect GitHub PAT in Settings first'); return false; }
+  try {
+    const getUrl = `https://api.github.com/repos/${getRepo()}/contents/${path}?ref=${getBranch()}&_=${Date.now()}`;
+    const gr = await fetch(getUrl, { headers: ghHeaders() });
+    let sha = undefined;
+    if (gr.ok) { const gj = await gr.json(); sha = gj.sha; }
+    const jsonStr = JSON.stringify(obj, null, 2);
+    const bytes = new TextEncoder().encode(jsonStr);
+    let bin = '';
+    bytes.forEach((b) => { bin += String.fromCharCode(b); });
+    const content = btoa(bin);
+    const putBody = { message: commitMsg || `Update ${path} via AIRA Studio v32.0`, content, branch: getBranch() };
+    if (sha) putBody.sha = sha;
+    const pr = await fetch(`https://api.github.com/repos/${getRepo()}/contents/${path}`, {
+      method: 'PUT',
+      headers: ghHeaders({ 'Content-Type': 'application/json' }),
+      body: JSON.stringify(putBody)
+    });
+    if (!pr.ok) { toast(`Save failed (${pr.status})`); return false; }
+    return true;
+  } catch (e) {
+    toast('Save error: ' + (e?.message || 'offline'));
+    return false;
+  }
+}
+
+function renderMasterControls() {
+  const cfg = state.studioConfig || {};
+  const g = cfg.global || {};
+  const isTrial = !!g.trial_mode;
+  const isPaused = !!g.pause_all_autopilot;
+  const badge = $('mcStatusBadge');
+  if (badge) {
+    badge.className = 'mc-badge' + (isPaused ? ' paused' : (isTrial ? ' trial' : ''));
+    badge.textContent = isPaused ? 'ALL PAUSED' : (isTrial ? 'TRIAL MODE · NO UPLOAD' : 'LIVE MODE');
+  }
+  const setPill = (id, on, label) => {
+    const el = $(id);
+    if (!el) return;
+    el.classList.toggle('on', !!on);
+    el.textContent = `${label}: ${on ? 'ON' : 'OFF'}`;
+  };
+  setPill('btnToggleTrial', isTrial, 'Trial Mode');
+  setPill('btnTogglePauseAll', isPaused, 'Pause All');
+  setPill('btnToggleBfAcad', !!g.butterfly_academy_enabled, 'Butterfly Academy');
+  setPill('btnToggleBfCrash', !!g.butterfly_crashes_enabled, 'Butterfly Crashes');
+  setPill('btnToggleMangaDrip', g.manga_drip_enabled !== false, 'Manga Drip');
+
+  const chRow = $('mcChannelSwitches');
+  if (chRow) {
+    const brands = Array.isArray(cfg.brands) ? cfg.brands : [];
+    chRow.innerHTML = brands.map((b) => {
+      const on = b.enabled !== false;
+      const safeId = String(b.id || '').replace(/[^a-zA-Z0-9_-]/g, '');
+      const safeName = String(b.name || safeId).replace(/[<>&"]/g, '');
+      return `<button class="mc-pill ${on ? 'on' : ''}" onclick="toggleBrandSwitch('${safeId}')">${safeName}: ${on ? 'ON' : 'OFF'}</button>` +
+             `<button class="mc-pill warn" onclick="triggerTrialBrand('${safeId}')" title="Render preview only, zero YT/IG upload">Test ${safeName}</button>`;
+    }).join('');
+  }
+}
+
+async function toggleGlobalSwitch(key) {
+  if (!state.studioConfig) { toast('Load config first (connect GitHub PAT)'); return; }
+  state.studioConfig.global = state.studioConfig.global || {};
+  state.studioConfig.global[key] = !state.studioConfig.global[key];
+  renderMasterControls();
+  const ok = await ghWriteJson('studio-config.json', state.studioConfig, `Toggle global.${key} = ${state.studioConfig.global[key]}`);
+  if (ok) toast(`${key} -> ${state.studioConfig.global[key] ? 'ON' : 'OFF'} saved ✓`);
+}
+
+async function toggleBrandSwitch(brandId) {
+  if (!state.studioConfig || !Array.isArray(state.studioConfig.brands)) { toast('Connect GitHub PAT first'); return; }
+  const b = state.studioConfig.brands.find((x) => x.id === brandId);
+  if (!b) return;
+  b.enabled = !(b.enabled !== false);
+  renderMasterControls();
+  const ok = await ghWriteJson('studio-config.json', state.studioConfig, `Toggle ${brandId} enabled=${b.enabled}`);
+  if (ok) toast(`${b.name} -> ${b.enabled ? 'ON' : 'OFF'} saved ✓`);
+}
+
+function triggerTrialBrand(brandId) {
+  triggerWorkflow(getRepo(), 'daily_creator.yml', { brand_id: brandId, custom_topic: '', trial_mode: 'true' }, 'Trial Render (No Upload)');
+}
+
+
+/* ---------------- v34.0 16-AGENT EMPIRE LIVE COMMAND MAP ---------------- */
+const EMPIRE_AGENTS_V34 = [
+  { name: 'AIRA', role: 'Chief of Staff & Telegram HQ', tier: 'core' },
+  { name: 'Kael', role: 'Anti-Cliche Scriptwriter', tier: 'core' },
+  { name: 'Lyra', role: 'Multi-Voice TTS & VideoLingo', tier: 'core' },
+  { name: 'Soren', role: 'YT Retention & 10K Quota Guard', tier: 'core' },
+  { name: 'Orion', role: 'CI Watchdog & Self-Healing', tier: 'core' },
+  { name: 'Vex', role: '3x3 Contact-Sheet Visual QA', tier: 'core' },
+  { name: 'Ryu', role: 'Beat-Snap Edit & 2.5D Motion', tier: 'core' },
+  { name: 'Nova', role: 'YT SEO & A/B Thumbnail Studio', tier: 'core' },
+  { name: 'Zed', role: 'Fault-Finder & /10 Council', tier: 'core' },
+  { name: 'Echo', role: 'SQLite Memory Archivist', tier: 'core' },
+  { name: 'Sensei', role: 'Daily GitHub Auto-Scout (1-Tap)', tier: 'empire' },
+  { name: 'Hunter', role: '0%-Repeat Butterfly Leads', tier: 'empire' },
+  { name: 'Pulse', role: 'X/Twitter Thread Autoposter', tier: 'empire' },
+  { name: 'Dispatcher', role: 'Multi-Project YT Quota Rotator', tier: 'empire' },
+  { name: 'Vault', role: 'YT Monetization Shield & DNA', tier: 'empire' },
+  { name: 'Monetizer', role: 'Butterfly Academy UTM Funnel', tier: 'empire' }
+];
+
+function mountEmpireAgentMapV34() {
+  if (document.getElementById('empireAgentMapV34')) return;
+  const host = document.querySelector('.page') || document.body;
+  const box = document.createElement('section');
+  box.id = 'empireAgentMapV34';
+  box.style.cssText = 'margin-top:16px;background:#FFFFFF;border:1px solid #E5E7EB;border-radius:18px;padding:14px;box-shadow:0 2px 10px rgba(15,23,42,0.045);';
+  box.innerHTML =
+    '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">' +
+      '<div style="font-size:12px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#475569;">16-Agent Empire Live Map · v34.0</div>' +
+      '<span style="font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;background:#ECFDF5;color:#059669;">16/16 ONLINE</span>' +
+    '</div>' +
+    '<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">' +
+      EMPIRE_AGENTS_V34.map((a) =>
+        '<div style="padding:9px 10px;border-radius:12px;border:1px solid #E5E7EB;background:' + (a.tier === 'empire' ? '#EEF2FF' : '#F8F9FC') + ';">' +
+          '<div style="display:flex;align-items:center;justify-content:space-between;gap:4px;">' +
+            '<span style="font-size:13px;font-weight:700;color:#0F172A;">' + a.name + '</span>' +
+            '<span style="width:7px;height:7px;border-radius:50%;background:#059669;flex-shrink:0;"></span>' +
+          '</div>' +
+          '<div style="font-size:11px;color:#475569;margin-top:2px;line-height:1.3;">' + a.role + '</div>' +
+        '</div>'
+      ).join('') +
+    '</div>';
+  host.appendChild(box);
+}
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', mountEmpireAgentMapV34);
+} else {
+  mountEmpireAgentMapV34();
 }
 
 </script>

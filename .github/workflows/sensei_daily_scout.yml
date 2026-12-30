@@ -1,0 +1,46 @@
+name: Sensei Daily Auto-Scout (Safe Draft Only)
+
+on:
+  schedule:
+    - cron: '30 1 * * *' # 7:00 AM IST daily
+  workflow_dispatch:
+    inputs:
+      urgent_free_llm_only:
+        description: 'Only scan free LLM backup repos (1M token watchdog mode)'
+        required: false
+        default: 'false'
+
+permissions:
+  contents: read
+
+jobs:
+  sensei-scout:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Run Sensei Daily Auto-Scout (Never Auto-Merges)
+        run: |
+          python3 - << 'EOF'
+          import json, os
+          from agents.sensei_repo_scout import run_daily_scout
+          urgent = os.environ.get("URGENT_LLM", "false").lower() == "true"
+          res = run_daily_scout(urgent_free_llm_only=urgent)
+          print(json.dumps(res, indent=2))
+          EOF
+        env:
+          URGENT_LLM: ${{ github.event.inputs.urgent_free_llm_only || 'false' }}
+
+      - name: Upload Sensei Draft Proposals Artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sensei-draft-proposals
+          path: skills/proposed/
+          if-no-files-found: ignore

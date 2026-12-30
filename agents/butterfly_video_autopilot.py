@@ -439,6 +439,22 @@ def _publish_social(mp4_path: Path, public_url: str, title: str, summary_pts: Li
 
 
 def run_autopilot(max_lessons: int = 2, dry_run: bool = False) -> None:
+    # V32_BUTTERFLY_SWITCH_GATE: Respect 1-Tap Studio Master Control switches
+    _cfg_p = ROOT / "studio-config.json"
+    if _cfg_p.exists():
+        try:
+            _g = json.loads(_cfg_p.read_text(encoding="utf-8")).get("global", {})
+            if _g.get("pause_all_autopilot", False):
+                print("[PAUSE ALL ACTIVE] Butterfly autopilot halted by Studio Master Control.")
+                return
+            if not _g.get("butterfly_academy_enabled", True) and not dry_run:
+                print("[BUTTERFLY ACADEMY OFF] Production paused via 1-Tap Studio Master Control.")
+                return
+            if _g.get("trial_mode", False) or os.environ.get("TRIAL_MODE", "").strip().lower() in ("1", "true", "yes"):
+                dry_run = True
+                print("[TRIAL MODE ACTIVE] Butterfly running in dry_run (0 YT/IG uploads).")
+        except Exception as _ce:
+            print(f"[Butterfly Config Warn] {_ce}")
     curriculum = json.loads(CURRICULUM_PATH.read_text(encoding="utf-8"))
     all_lessons = curriculum.get("lessons", [])
     api, repo_id = (None, "") if dry_run else _get_hf_client_and_repo()

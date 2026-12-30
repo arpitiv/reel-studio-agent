@@ -1,0 +1,97 @@
+{
+  "version": "1.0.0",
+  "default_order": [
+    "experientiallabs",
+    "nvidia_nim",
+    "groq",
+    "openrouter_free",
+    "gemini_free",
+    "cerebras",
+    "bytez"
+  ],
+  "watchdog": {
+    "primary_provider": "experientiallabs",
+    "daily_token_budget": 1000000,
+    "warn_threshold_pct": 85,
+    "consecutive_fail_alert": 3
+  },
+  "providers": {
+    "experientiallabs": {
+      "label": "ExperientialLabs (1M Free/Day)",
+      "api_format": "openai",
+      "base_url": "https://api.experientiallabs.ai/v1",
+      "env_key": "EXPERIENTIALLABS_API_KEY",
+      "models": ["deepseek-v4.1-flash", "gpt-6-luna", "claude-haiku-5.5"],
+      "rpm_limit": 30,
+      "daily_token_limit": 1000000,
+      "timeout_s": 25,
+      "cost_tier": "free_promo"
+    },
+    "nvidia_nim": {
+      "label": "NVIDIA NIM Free (40 RPM)",
+      "api_format": "openai",
+      "base_url": "https://integrate.api.nvidia.com/v1",
+      "env_key": "NVIDIA_API_KEY",
+      "models": ["meta/llama-3.3-70b-instruct", "deepseek-ai/deepseek-r1"],
+      "rpm_limit": 40,
+      "daily_token_limit": 0,
+      "timeout_s": 30,
+      "cost_tier": "free"
+    },
+    "groq": {
+      "label": "Groq Free Fast",
+      "api_format": "openai",
+      "base_url": "https://api.groq.com/openai/v1",
+      "env_key": "GROQ_API_KEY",
+      "models": ["llama-3.3-70b-versatile", "llama-3.1-8b-instant"],
+      "rpm_limit": 30,
+      "daily_token_limit": 500000,
+      "timeout_s": 18,
+      "cost_tier": "free"
+    },
+    "openrouter_free": {
+      "label": "OpenRouter Free Tier",
+      "api_format": "openai",
+      "base_url": "https://openrouter.ai/api/v1",
+      "env_key": "OPENROUTER_API_KEY",
+      "models": ["deepseek/deepseek-chat:free", "meta-llama/llama-3.3-70b-instruct:free"],
+      "rpm_limit": 20,
+      "daily_token_limit": 0,
+      "timeout_s": 30,
+      "cost_tier": "free"
+    },
+    "gemini_free": {
+      "label": "Google Gemini Free",
+      "api_format": "gemini",
+      "base_url": "https://generativelanguage.googleapis.com/v1beta",
+      "env_key": "GEMINI_API_KEY",
+      "models": ["gemini-2.5-flash"],
+      "rpm_limit": 15,
+      "daily_token_limit": 0,
+      "timeout_s": 25,
+      "cost_tier": "free"
+    },
+    "cerebras": {
+      "label": "Cerebras Free Ultra-Fast",
+      "api_format": "openai",
+      "base_url": "https://api.cerebras.ai/v1",
+      "env_key": "CEREBRAS_API_KEY",
+      "models": ["llama-3.3-70b"],
+      "rpm_limit": 30,
+      "daily_token_limit": 1000000,
+      "timeout_s": 15,
+      "cost_tier": "free"
+    },
+    "bytez": {
+      "label": "Bytez Model API Free",
+      "api_format": "openai",
+      "base_url": "https://api.bytez.com/models/v2/openai/v1",
+      "env_key": "BYTEZ_API_KEY",
+      "models": ["meta-llama/Llama-3.3-70B-Instruct"],
+      "rpm_limit": 20,
+      "daily_token_limit": 0,
+      "timeout_s": 30,
+      "cost_tier": "free"
+    }
+  }
+}

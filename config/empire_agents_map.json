@@ -1,0 +1,23 @@
+{
+  "version": "34.0.0",
+  "total_agents": 16,
+  "platform_focus": "YouTube-First (AdSense Monetization Shield Active)",
+  "agents": [
+    {"id": "aira", "name": "AIRA", "role": "Chief of Staff & Telegram HQ", "tier": "core", "module": "agents/telegram_hq_boardroom.py"},
+    {"id": "kael", "name": "Kael", "role": "Story & Anti-Cliche Scriptwriter", "tier": "core", "module": "agents/story_room.py"},
+    {"id": "lyra", "name": "Lyra", "role": "Multi-Voice TTS & VideoLingo Dubbing", "tier": "core", "module": "agents/tts_multivoice_engine.py"},
+    {"id": "soren", "name": "Soren", "role": "YT Retention Loop & 10K Quota Guard", "tier": "core", "module": "agents/soren_retention_loop.py"},
+    {"id": "orion", "name": "Orion", "role": "CI Watchdog & Self-Healing", "tier": "core", "module": "agents/agent3_watchdog.py"},
+    {"id": "vex", "name": "Vex", "role": "3x3 Contact-Sheet Visual QA", "tier": "core", "module": "agents/vex_contact_sheet_qa.py"},
+    {"id": "ryu", "name": "Ryu", "role": "Beat-Snap Edit Director & 2.5D Motion", "tier": "core", "module": "agents/patch_motion_renderer.py"},
+    {"id": "nova", "name": "Nova", "role": "YT SEO, Humanizer & A/B Thumbnails", "tier": "core", "module": "agents/nova_thumbnail_studio.py"},
+    {"id": "zed", "name": "Zed", "role": "Chief Fault-Finder & /10 Council", "tier": "core", "module": "agents/quality_council.py"},
+    {"id": "echo", "name": "Echo", "role": "Zero-Dep SQLite Memory Archivist", "tier": "core", "module": "agents/rinnsal_sqlite_memory.py"},
+    {"id": "sensei", "name": "Sensei", "role": "Daily GitHub Auto-Scout (1-Tap PR)", "tier": "empire", "module": "agents/sensei_repo_scout.py"},
+    {"id": "hunter", "name": "Hunter", "role": "Daily 0%-Repeat Butterfly Leads", "tier": "empire", "module": "agents/hunter_butterfly_leads.py"},
+    {"id": "pulse", "name": "Pulse", "role": "X/Twitter Thread Autoposter", "tier": "empire", "module": "agents/pulse_x_autoposter.py"},
+    {"id": "dispatcher", "name": "Dispatcher", "role": "Multi-Project YT Quota Rotator", "tier": "empire", "module": "agents/dispatcher_yt_rotator.py"},
+    {"id": "vault", "name": "Vault", "role": "YouTube Monetization Shield & Brand DNA", "tier": "empire", "module": "agents/monetization_shield.py"},
+    {"id": "monetizer", "name": "Monetizer", "role": "Butterfly Academy UTM Funnel CTAs", "tier": "empire", "module": "agents/monetizer_funnel.py"}
+  ]
+}

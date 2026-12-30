@@ -277,8 +277,17 @@ def _decode_and_validate(raw_bytes: bytes | None):
         return None
 
 
+# V32_CHECKPOINT_CACHE: Zero-Waste Panel Resume + Quota Circuit-Breaker
+_CF_PANELS_THIS_RUN = 0
+_MAX_CF_PANELS_PER_RUN = int(os.environ.get("MAX_CF_PANELS_PER_RUN", "24"))
+
+
 def generate_square_panel(prompt: str, out_path: str, seed: int = 424242, accent_rgb: list[int] | None = None, return_provider: bool = False):
     """Generates a verified Kaliyuga-grade dark cinema anime frame (9:16 native preferred, CF FLUX steps=8, zero white portraits)."""
+    # v32.0 Zero-Waste Checkpoint: reuse valid cached panel on disk without spending Cloudflare tokens
+    if out_path and os.path.exists(out_path) and os.path.getsize(out_path) > 4096:
+        print(f"[Art v32.0 CACHE HIT] Reusing {os.path.basename(out_path)} (0 CF tokens spent)")
+        return (out_path, "checkpoint_cache") if locals().get("return_provider", False) else out_path
     os.makedirs(os.path.dirname(out_path) or ".", exist_ok=True)
     for retry_idx in range(2):
         cur_seed = seed + (retry_idx * 97)

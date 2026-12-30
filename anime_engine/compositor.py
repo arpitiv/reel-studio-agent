@@ -176,7 +176,7 @@ def dual_crop_16x9(img: Image.Image, t_norm: float, mode: str = "tilt_up") -> Im
         x0, y0 = int(max_x * 0.50), int(max_y * 0.34)
     x0 = max(0, min(W - cw, x0))
     y0 = max(0, min(H - ch, y0))
-    return img.crop((x0, y0, x0 + cw, y0 + ch)).resize((1920, 1080), Image.Resampling.BILINEAR)
+    return img.crop((x0, y0, x0 + cw, y0 + ch)).resize((1920, 1080), Image.Resampling.LANCZOS)
 
 
 def _apply_dutch_tilt(img: Image.Image, deg: float = 2.6) -> Image.Image:
@@ -236,7 +236,7 @@ def apply_eye_cutin(base_img, eye_img, t_norm: float, accent_rgb: list[int]):
     strip_h = 340 if W == 1080 else 280
     y0 = int(H * 0.35)
     cw, ch = eye_img.size
-    band = eye_img.crop((0, int(ch * 0.32), cw, int(ch * 0.62))).resize((W, strip_h), Image.Resampling.BILINEAR)
+    band = eye_img.crop((0, int(ch * 0.32), cw, int(ch * 0.62))).resize((W, strip_h), Image.Resampling.LANCZOS)
     dx_off = int((1.0 - ease) * W)
 
     mask = Image.new("L", (W, H), 0)
@@ -356,7 +356,7 @@ def draw_manga_sfx(img: Image.Image, sfx_word: str, lf: int, accent_rgb: list[in
     td.text((tx + 8, ty + 8), sfx_word, font=fnt, fill=(*accent_rgb, int(alpha * 0.85)))
     td.text((tx, ty), sfx_word, font=fnt, fill=(255, 240, 120, alpha))
 
-    rotated = txt_layer.rotate(-11, resample=Image.Resampling.BILINEAR, center=(tx + tw // 2, ty + th // 2))
+    rotated = txt_layer.rotate(-11, resample=Image.Resampling.LANCZOS, center=(tx + tw // 2, ty + th // 2))
     out = Image.alpha_composite(img.convert("RGBA"), rotated).convert("RGB")
     return out
 

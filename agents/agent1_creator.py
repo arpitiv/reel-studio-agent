@@ -1,6 +1,7 @@
 import argparse
 import datetime
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -144,6 +145,7 @@ def main():
     parser.add_argument("--now", action="store_true", help="Skip human jitter delay / manual trigger")
     parser.add_argument("--song-mode", action="store_true", help="Force Song Vault reel mode for targeted brand(s)")
     parser.add_argument("--story-ad", action="store_true", help="Run weekly unique emotional Butterfly Story-Ad (85% story + 15% natural mention)")
+    parser.add_argument("--trial", action="store_true", help="Trial Mode: render & vault preview ONLY — ZERO upload to YouTube/Instagram/Facebook")
     args = parser.parse_args()
 
     cfg_path = ROOT / "studio-config.json"
@@ -153,6 +155,14 @@ def main():
     config = load_json(cfg_path, {})
     history = load_json(hist_path, {"reels": []})
     insights = load_json(ins_path, {"brand_insights": {}})
+
+    # v32.0 Global Pause Kill-Switch & Trial Mode
+    if config.get("global", {}).get("pause_all_autopilot", False) and not args.now:
+        print("[PAUSE ALL ACTIVE] Scheduled autopilot paused via Studio Master Control.")
+        return
+    if args.trial or os.environ.get("TRIAL_MODE", "").strip().lower() in ("1", "true", "yes"):
+        config.setdefault("global", {})["trial_mode"] = True
+        print("[TRIAL MODE ACTIVE] Rendering for Vault/Telegram preview ONLY — YT/IG/FB upload blocked.")
 
     # Respect Study Mode on scheduled cron runs (manual --now test runs remain allowed!)
     if config.get("global", {}).get("study_mode", False) and not args.now:

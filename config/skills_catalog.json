@@ -1,0 +1,435 @@
+{
+  "version": "34.0.0",
+  "loading_strategy": "progressive_on_demand",
+  "description": "Agents load ONLY the specific skill entries matching their current task to avoid prompt bloat.",
+  "skills": [
+    {
+      "id": "failover_router",
+      "agent": [
+        "AIRA",
+        "Kael",
+        "Zed",
+        "Nova",
+        "Sensei"
+      ],
+      "type": "connect",
+      "module": "agents/llm_failover_router.py",
+      "source_patterns": [
+        "0xzr/freellmpool",
+        "shihabshahrier/freelm",
+        "dklymentiev/free-llm-api-stack",
+        "cheahjs/free-llm-api-resources"
+      ],
+      "tags": [
+        "llm",
+        "failover",
+        "watchdog",
+        "zero_cost"
+      ]
+    },
+    {
+      "id": "multivoice_tts",
+      "agent": [
+        "Lyra"
+      ],
+      "type": "connect_hybrid",
+      "module": "agents/tts_multivoice_engine.py",
+      "source_patterns": [
+        "k2-fsa/sherpa-onnx",
+        "hexgrad/Kokoro-82M",
+        "rhasspy/piper",
+        "CodeBySonu95/VoxSherpa-TTS"
+      ],
+      "tags": [
+        "tts",
+        "hindi",
+        "english",
+        "japanese",
+        "multi_speaker",
+        "cpu_fast"
+      ]
+    },
+    {
+      "id": "beat_audio_mastering",
+      "agent": [
+        "Lyra",
+        "Ryu",
+        "Vault"
+      ],
+      "type": "connect_hybrid",
+      "module": "agents/beat_audio_engine.py",
+      "source_patterns": [
+        "Leonxlnx/earshot",
+        "MiLLeForest/beat-sync-video",
+        "openverse.org"
+      ],
+      "tags": [
+        "audio",
+        "beat_sync",
+        "ducking",
+        "lufs",
+        "sfx",
+        "copyright_free"
+      ]
+    },
+    {
+      "id": "patch_motion_renderer",
+      "agent": [
+        "Ryu"
+      ],
+      "type": "absorb_pattern",
+      "module": "agents/patch_motion_renderer.py",
+      "source_patterns": [
+        "heau-io/openmotion",
+        "mmagdyelsafty/faceless-video-pipeline",
+        "0x0funky/agent-sprite-forge",
+        "gehtalexey/claude-video-studio"
+      ],
+      "tags": [
+        "motion_graphics",
+        "25d_parallax",
+        "vox_doc",
+        "butterfly_motion",
+        "kinetic_captions"
+      ]
+    },
+    {
+      "id": "split_beat_director",
+      "agent": [
+        "Ryu"
+      ],
+      "type": "absorb_pattern",
+      "module": "agents/agent6_edit_director.py",
+      "source_patterns": [
+        "JunOhhhh/reo-video",
+        "colesthio/OpenMontage",
+        "MiLLeForest/beat-sync-video"
+      ],
+      "tags": [
+        "pacing",
+        "editing",
+        "beat_snap",
+        "camera_moves"
+      ]
+    },
+    {
+      "id": "visual_qa_contact_sheet",
+      "agent": [
+        "Vex",
+        "Zed"
+      ],
+      "type": "internal",
+      "module": "agents/agent5_visual_qa.py",
+      "source_patterns": [
+        "vercel-labs/agent-browser",
+        "Playwright CLI"
+      ],
+      "tags": [
+        "qa",
+        "contact_sheet",
+        "anti_blank"
+      ]
+    },
+    {
+      "id": "seo_humanizer",
+      "agent": [
+        "Nova"
+      ],
+      "type": "absorb_pattern",
+      "module": "agents/agent7_packaging_seo.py",
+      "source_patterns": [
+        "AgriciDaniel/claude-seo",
+        "every-app/open-seo",
+        "blader/humanizer"
+      ],
+      "tags": [
+        "seo",
+        "youtube",
+        "humanizer",
+        "packaging"
+      ]
+    },
+    {
+      "id": "growth_critic",
+      "agent": [
+        "Zed"
+      ],
+      "type": "internal",
+      "module": "agents/agent8_growth_critic.py",
+      "source_patterns": [
+        "Viprasol-Tech/claude-youtube-analytics-skills"
+      ],
+      "tags": [
+        "critic",
+        "retention",
+        "fault_finder"
+      ]
+    },
+    {
+      "id": "story_hooks_2d",
+      "agent": [
+        "Kael"
+      ],
+      "type": "absorb_pattern",
+      "file": "skills/story_hooks_2d.md",
+      "source_patterns": [
+        "internal"
+      ],
+      "tags": [
+        "script",
+        "hooks",
+        "retention"
+      ]
+    },
+    {
+      "id": "lyra_voice_editor",
+      "agent": [
+        "Lyra"
+      ],
+      "type": "absorb_pattern",
+      "file": "skills/lyra_voice_editor.md",
+      "source_patterns": [
+        "internal"
+      ],
+      "tags": [
+        "voice",
+        "pacing",
+        "dialogue"
+      ]
+    },
+    {
+      "id": "monetization_shield",
+      "agent": [
+        "Vault",
+        "Zed"
+      ],
+      "type": "hard_gate",
+      "module": "agents/monetization_shield.py",
+      "source_patterns": [
+        "YouTube YPP 2025-2026 Inauthentic Content & Disclosure Policy"
+      ],
+      "tags": [
+        "monetization",
+        "ypp",
+        "anti_template",
+        "ymyl_finance",
+        "disclosure"
+      ]
+    },
+    {
+      "id": "quality_council",
+      "agent": [
+        "Zed",
+        "Kael",
+        "Lyra",
+        "Ryu",
+        "Vex",
+        "Nova",
+        "Vault"
+      ],
+      "type": "hard_gate",
+      "module": "agents/quality_council.py",
+      "source_patterns": [
+        "All-Agent /10 Council + Max 2 Silent Retries"
+      ],
+      "tags": [
+        "fault_finder",
+        "quality_gate",
+        "auto_retry"
+      ]
+    },
+    {
+      "id": "vex_contact_sheet_qa",
+      "agent": [
+        "Vex"
+      ],
+      "type": "internal",
+      "module": "agents/vex_contact_sheet_qa.py",
+      "source_patterns": [
+        "3x3 Contact-Sheet 1-Call Vision Grid"
+      ],
+      "tags": [
+        "visual_qa",
+        "contact_sheet",
+        "anti_frozen"
+      ]
+    },
+    {
+      "id": "sensei_daily_scout",
+      "agent": [
+        "Sensei"
+      ],
+      "type": "autonomous_draft_only",
+      "module": "agents/sensei_repo_scout.py",
+      "source_patterns": [
+        "MervinPraison/PraisonAI",
+        "cheahjs/free-llm-api-resources"
+      ],
+      "tags": [
+        "github_scout",
+        "sandbox_draft",
+        "1_tap_approval"
+      ]
+    },
+    {
+      "id": "soren_retention_loop",
+      "agent": [
+        "Soren",
+        "Dispatcher"
+      ],
+      "type": "connect_hybrid",
+      "module": "agents/soren_retention_loop.py",
+      "source_patterns": [
+        "pauling-ai/youtube-mcp-server",
+        "CaiqueDourado/youtube-retention-csv"
+      ],
+      "tags": [
+        "youtube_analytics",
+        "retention_curve",
+        "quota_guard"
+      ]
+    },
+    {
+      "id": "rinnsal_sqlite_memory",
+      "agent": [
+        "AIRA",
+        "Echo",
+        "Zed"
+      ],
+      "type": "internal",
+      "module": "agents/rinnsal_sqlite_memory.py",
+      "source_patterns": [
+        "ellmos-ai/rinnsal"
+      ],
+      "tags": [
+        "sqlite",
+        "memory",
+        "approvals",
+        "zero_dependency"
+      ]
+    },
+    {
+      "id": "telegram_hq_boardroom",
+      "agent": [
+        "AIRA"
+      ],
+      "type": "connect_hybrid",
+      "module": "agents/telegram_hq_boardroom.py",
+      "source_patterns": [
+        "ellmos-ai/rinnsal",
+        "MervinPraison/PraisonAI"
+      ],
+      "tags": [
+        "telegram",
+        "topics",
+        "1_tap_approval",
+        "commands"
+      ]
+    },
+    {
+      "id": "dispatcher_yt_rotator",
+      "agent": [
+        "Dispatcher"
+      ],
+      "type": "internal",
+      "module": "agents/dispatcher_yt_rotator.py",
+      "source_patterns": [
+        "pauling-ai/youtube-mcp-server"
+      ],
+      "tags": [
+        "youtube",
+        "quota_rotation",
+        "stagger",
+        "multi_project"
+      ]
+    },
+    {
+      "id": "hunter_butterfly_leads",
+      "agent": [
+        "Hunter"
+      ],
+      "type": "connect_hybrid",
+      "module": "agents/hunter_butterfly_leads.py",
+      "source_patterns": [
+        "Panniantong/Agent-Reach",
+        "ScrapeGraphAI"
+      ],
+      "tags": [
+        "leads",
+        "butterfly",
+        "zero_repeat",
+        "dedup"
+      ]
+    },
+    {
+      "id": "monetizer_funnel",
+      "agent": [
+        "Monetizer",
+        "Vault"
+      ],
+      "type": "internal",
+      "module": "agents/monetizer_funnel.py",
+      "source_patterns": [
+        "Butterfly Academy UTM Funnel"
+      ],
+      "tags": [
+        "utm",
+        "pinned_cta",
+        "brand_dna",
+        "ymyl_safe"
+      ]
+    },
+    {
+      "id": "pulse_x_autoposter",
+      "agent": [
+        "Pulse"
+      ],
+      "type": "connect_hybrid",
+      "module": "agents/pulse_x_autoposter.py",
+      "source_patterns": [
+        "X API v2 + YMYL Sanitizer + Daily Cap"
+      ],
+      "tags": [
+        "x",
+        "twitter",
+        "autopost",
+        "threads"
+      ]
+    },
+    {
+      "id": "videolingo_dubbing",
+      "agent": [
+        "Lyra"
+      ],
+      "type": "absorb_pattern",
+      "module": "agents/videolingo_dubbing.py",
+      "source_patterns": [
+        "Huanshere/VideoLingo"
+      ],
+      "tags": [
+        "dubbing",
+        "srt",
+        "multilang",
+        "india_global"
+      ]
+    },
+    {
+      "id": "nova_thumbnail_studio",
+      "agent": [
+        "Nova"
+      ],
+      "type": "internal",
+      "module": "agents/nova_thumbnail_studio.py",
+      "source_patterns": [
+        "mmagdyelsafty/faceless-video-pipeline",
+        "Lovedevandgames/youtube-thumbnail-studio"
+      ],
+      "tags": [
+        "thumbnail",
+        "ab_test",
+        "ctr",
+        "youtube"
+      ]
+    }
+  ]
+}

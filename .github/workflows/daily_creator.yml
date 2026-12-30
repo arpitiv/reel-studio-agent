@@ -18,6 +18,10 @@ on:
         description: 'Optional custom topic override'
         required: false
         default: ''
+      trial_mode:
+        description: 'Trial Mode (true = render & vault only, ZERO YT/IG upload)'
+        required: false
+        default: 'false'
 
 permissions:
   contents: write
@@ -44,6 +48,7 @@ jobs:
       - name: Run Studio Production Pipeline (AIRA × Kael × Lyra)
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TRIAL_MODE: ${{ github.event.inputs.trial_mode || 'false' }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}

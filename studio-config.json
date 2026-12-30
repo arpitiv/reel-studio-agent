@@ -1,5 +1,5 @@
 {
-  "version": "25.0",
+  "version": "32.0",
   "team": {
     "founder_name": "Arpit",
     "aira": {
@@ -30,6 +30,31 @@
       "role": "Watchdog & Systems Engineer",
       "voice": "Orus",
       "avatar": "avatars/orion.jpg"
+    },
+    "agent5": {
+      "name": "Vex",
+      "role": "Visual QA & Frame Critic",
+      "module": "agents/agent5_visual_qa.py"
+    },
+    "agent6": {
+      "name": "Ryu",
+      "role": "AI Edit Director (Pacing)",
+      "module": "agents/agent6_edit_director.py"
+    },
+    "agent7": {
+      "name": "Nova",
+      "role": "SEO, Packaging & Humanizer",
+      "module": "agents/agent7_packaging_seo.py"
+    },
+    "agent8": {
+      "name": "Zed",
+      "role": "App Growth & Brutal Critic (Groq)",
+      "module": "agents/agent8_growth_critic.py"
+    },
+    "archivist": {
+      "name": "Echo",
+      "role": "Silent Memory Archivist",
+      "module": "agents/agent8_growth_critic.py"
     }
   },
   "global": {
@@ -54,7 +79,13 @@
     "keep_history_limit": 1200,
     "meta_token_connected_date": "2026-12-17",
     "meta_token_remind_days": 59,
-    "script_style_note": "Gen-Z relatable Indian psychology, punchy 3-second hook, natural Hinglish, zero preachy textbook lectures"
+    "script_style_note": "Gen-Z relatable Indian psychology, punchy 3-second hook, natural Hinglish, zero preachy textbook lectures",
+    "trial_mode": false,
+    "pause_all_autopilot": false,
+    "butterfly_academy_enabled": false,
+    "butterfly_crashes_enabled": false,
+    "manga_drip_enabled": true,
+    "visual_qa_min_score": 8.0
   },
   "brands": [
     {
