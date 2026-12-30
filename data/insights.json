@@ -1,28 +1,28 @@
 {
-  "last_daily_pulse": "2026-12-28T21:26:17.322385+00:00",
+  "last_daily_pulse": "2026-12-29T21:27:39.739382+00:00",
   "last_weekly_analysis": "2026-12-27T05:15:39.570866+00:00",
   "trending_seeds": [
     {
       "source": "GoogleNews-IN",
-      "title": "U.S. strikes Cuba LIVE updates: Trump warns Cuba of ‘crippling, devastating’ attack if it retaliates - The Hindu"
+      "title": "U.S. attack on Cuba LIVE updates: Top U.S., Cuban diplomats spar over airstrikes at emergency UN Security Council meeting - The Hindu"
     },
     {
       "source": "GoogleNews-IN",
-      "title": "Sheikh ⁠Hasina arrives at India border as ousted ex-PM vows to return to Bangladesh - The Guardian"
+      "title": "What did Sheikh Hasina achieve by a failed attempt to return to Bangladesh? - Al Jazeera"
     },
     {
       "source": "GoogleNews-IN",
-      "title": "Extreme snowfall kills at least nine in Kashmir region - The Guardian"
+      "title": "From airlifting stranded civilians to dropping supplies: IAF bolsters rescue efforts as avalanches cut off parts of Kashmir, Ladakh | India "
     },
     {
       "source": "GoogleNews-IN",
-      "title": "500 GB of child abuse material: US couple’s second cache uncovered - The Indian Express"
+      "title": "‘Protect your own dignity’: Shami hits back at Azam Khan after remark on divorce - The Times of India"
     }
   ],
   "brand_insights": {
     "brand_1_suspense": {
       "recovery_mode": false,
-      "reels_count": 22,
+      "reels_count": 23,
       "total_views": 0,
       "ig_views": 0,
       "fb_views": 0,
@@ -59,7 +59,7 @@
     },
     "brand_2_whatif": {
       "recovery_mode": false,
-      "reels_count": 20,
+      "reels_count": 21,
       "total_views": 0,
       "ig_views": 0,
       "fb_views": 0,
@@ -131,7 +131,7 @@
     },
     "brand_4_paisa": {
       "recovery_mode": false,
-      "reels_count": 17,
+      "reels_count": 18,
       "total_views": 0,
       "ig_views": 0,
       "fb_views": 0,
@@ -205,7 +205,7 @@
     },
     "brand_6_world_en": {
       "recovery_mode": false,
-      "reels_count": 16,
+      "reels_count": 17,
       "total_views": 0,
       "ig_views": 0,
       "fb_views": 0,
@@ -242,7 +242,7 @@
     }
   },
   "network_summary": {
-    "total_reels_rendered": 107,
+    "total_reels_rendered": 111,
     "total_views": 0,
     "total_likes": 0,
     "total_comments": 0,

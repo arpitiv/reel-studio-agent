@@ -1,208 +1,68 @@
 {
   "ep": 3,
   "episode_title": "Vault of Echoes",
-  "youtube_title": "Kairo vs Nyra: Vault of Echoes Battle! #Shorts",
-  "caption_hashtags": "Kairo hacks the vault, Nyra attacks! Who will survive?\n#AnimeShorts #HinglishDub #ManhwaStyle #VaultOfEchoes #Kairo #Nyra #EpicBattle #Shorts",
-  "comment_cta": "Kya aapko lagta hai Kairo jeetega?",
-  "closing_line": "Now, Nyra, be silent. Your dreams are nothing compared to the power of the Null Edge!",
+  "youtube_title": "Vault of Echoes: KAIRO vs NYRA #Shorts",
+  "caption_hashtags": "Vault ke andar se aati hai aawaz, sirf ek hi raaz bacha!\n#Anime #Hinglish #VaultOfEchoes #Kairo #Nyra #EpicBattle #Shorts #MappaStyle",
+  "comment_cta": "Kya KAIRO ka sigil sabko mita dega?",
+  "closing_line": "Crystal ki roshni map dikha rahi, koi chhupa raaz!",
   "act1_dialogue": [
     {
       "speaker": "NARRATOR",
-      "line": "In the Academy, the laser grid scans the corridor, eliminating anyone lingering for more than ten seconds."
-    },
-    {
-      "speaker": "KAIRO",
-      "line": "I will hack the Null Edge, I will make every pulse beat in sync with my memories."
+      "line": "Vault explode hone wala tha — KAIRO muskuraya!"
     },
     {
       "speaker": "NARRATOR",
-      "line": "Kairo's staff creates a vortex, reversing the laser beams towards Nyra."
-    },
-    {
-      "speaker": "KAIRO",
-      "line": "Now, be silent, Nyra. Your dreams are nothing compared to the power of the Null Edge!"
-    },
-    {
-      "speaker": "NYRA",
-      "line": "I am not just a guard, I am the guardian of the vault, your bloodline serves as my tool..."
+      "line": "Security drones ne laser net phenk diya!"
     },
     {
       "speaker": "NARRATOR",
-      "line": "The vault explodes, painting the sky with neon sigils, but Kairo remains unaware..."
+      "line": "Alarms ki goonj, dhadkan tez, sab khatre mein!"
+    },
+    {
+      "speaker": "NARRATOR",
+      "line": "KAIRO ne Null Edge ki chhupi frequency activate ki!"
+    },
+    {
+      "speaker": "NARRATOR",
+      "line": "NYRA ne electric grid trap set ki — KAIRO nahi hila!"
+    },
+    {
+      "speaker": "NARRATOR",
+      "line": "KAIRO ki silver aankhen chamki, Null Edge RAKH roshni!"
+    },
+    {
+      "speaker": "NARRATOR",
+      "line": "Vault ki deewar se aag ka echo crystal nikla!"
     }
   ],
   "act2_dialogue": [
     {
       "speaker": "NARRATOR",
-      "line": "As Kairo battles, the vault's explosion paints the sky with neon sigils."
-    },
-    {
-      "speaker": "KAIRO",
-      "line": "I will hack the Null Edge, making each pulse beat in sync with my memories."
+      "line": "NYRA ka Pulse Fang aasmaan KAAMP utha!"
     },
     {
       "speaker": "NARRATOR",
-      "line": "Kairo's staff creates a vortex, reversing the laser beams towards Nyra."
-    },
-    {
-      "speaker": "KAIRO",
-      "line": "Now, be silent, Nyra. Your dreams are nothing compared to the power of the Null Edge!"
-    },
-    {
-      "speaker": "NYRA",
-      "line": "I am not just a guard, I am the guardian of the vault, your bloodline serves as my tool..."
+      "line": "KAIRO sprint karta storm ki ore, bina darr!"
     },
     {
       "speaker": "NARRATOR",
-      "line": "The vault explodes, painting the sky with neon sigils, but Kairo remains unaware..."
-    },
-    {
-      "speaker": "KAIRO",
-      "line": "I will hack the Null Edge, making each pulse beat in sync with my memories."
+      "line": "Explosive signature clash — violet sparks pure sakuga!"
     },
     {
       "speaker": "NARRATOR",
-      "line": "Kairo's staff creates a vortex, reversing the laser beams towards Nyra."
-    },
-    {
-      "speaker": "KAIRO",
-      "line": "Now, be silent, Nyra. Your dreams are nothing compared to the power of the Null Edge!"
-    },
-    {
-      "speaker": "NYRA",
-      "line": "I am not just a guard, I am the guardian of the vault, your bloodline serves as my tool..."
+      "line": "Ek THUNDEROUS hit, enemy crystal CHIR tut gaya!"
     },
     {
       "speaker": "NARRATOR",
-      "line": "The vault explodes, painting the sky with neon sigils, but Kairo remains unaware..."
-    },
-    {
-      "speaker": "KAIRO",
-      "line": "I will hack the Null Edge, making each pulse beat in sync with my memories."
+      "line": "Dhool saaf hui, dushman ghutno pe gir gaya!"
     },
     {
       "speaker": "NARRATOR",
-      "line": "Kairo's staff creates a vortex, reversing the laser beams towards Nyra."
-    },
-    {
-      "speaker": "KAIRO",
-      "line": "Now, be silent, Nyra. Your dreams are nothing compared to the power of the Null Edge!"
-    },
-    {
-      "speaker": "NYRA",
-      "line": "I am not just a guard, I am the guardian of the vault, your bloodline serves as my tool..."
+      "line": "Par asli khel abhi KHATAM nahi hua..."
     },
     {
       "speaker": "NARRATOR",
-      "line": "The vault explodes, painting the sky with neon sigils, but Kairo remains unaware..."
-    },
-    {
-      "speaker": "KAIRO",
-      "line": "I will hack the Null Edge, making each pulse beat in sync with my memories."
-    },
-    {
-      "speaker": "NARRATOR",
-      "line": "Kairo's staff creates a vortex, reversing the laser beams towards Nyra."
-    },
-    {
-      "speaker": "KAIRO",
-      "line": "Now, be silent, Nyra. Your dreams are nothing compared to the power of the Null Edge!"
-    },
-    {
-      "speaker": "NYRA",
-      "line": "I am not just a guard, I am the guardian of the vault, your bloodline serves as my tool..."
-    },
-    {
-      "speaker": "NARRATOR",
-      "line": "The vault explodes, painting the sky with neon sigils, but Kairo remains unaware..."
-    },
-    {
-      "speaker": "KAIRO",
-      "line": "I will hack the Null Edge, making each pulse beat in sync with my memories."
-    },
-    {
-      "speaker": "NARRATOR",
-      "line": "Kairo's staff creates a vortex, reversing the laser beams towards Nyra."
-    },
-    {
-      "speaker": "KAIRO",
-      "line": "Now, be silent, Nyra. Your dreams are nothing compared to the power of the Null Edge!"
-    },
-    {
-      "speaker": "NYRA",
-      "line": "I am not just a guard, I am the guardian of the vault, your bloodline serves as my tool..."
-    },
-    {
-      "speaker": "NARRATOR",
-      "line": "The vault explodes, painting the sky with neon sigils, but Kairo remains unaware..."
-    },
-    {
-      "speaker": "KAIRO",
-      "line": "I will hack the Null Edge, making each pulse beat in sync with my memories."
-    },
-    {
-      "speaker": "NARRATOR",
-      "line": "Kairo's staff creates a vortex, reversing the laser beams towards Nyra."
-    },
-    {
-      "speaker": "KAIRO",
-      "line": "Now, be silent, Nyra. Your dreams are nothing compared to the power of the Null Edge!"
-    },
-    {
-      "speaker": "NYRA",
-      "line": "I am not just a guard, I am the guardian of the vault, your bloodline serves as my tool..."
-    },
-    {
-      "speaker": "NARRATOR",
-      "line": "The vault explodes, painting the sky with neon sigils, but Kairo remains unaware..."
-    },
-    {
-      "speaker": "KAIRO",
-      "line": "I will hack the Null Edge, making each pulse beat in sync with my memories."
-    },
-    {
-      "speaker": "NARRATOR",
-      "line": "Kairo's staff creates a vortex, reversing the laser beams towards Nyra."
-    },
-    {
-      "speaker": "KAIRO",
-      "line": "Now, be silent, Nyra. Your dreams are nothing compared to the power of the Null Edge!"
-    },
-    {
-      "speaker": "NYRA",
-      "line": "I am not just a guard, I am the guardian of the vault, your bloodline serves as my tool..."
-    },
-    {
-      "speaker": "NARRATOR",
-      "line": "The vault explodes, painting the sky with neon sigils, but Kairo remains unaware..."
-    },
-    {
-      "speaker": "KAIRO",
-      "line": "I will hack the Null Edge, making each pulse beat in sync with my memories."
-    },
-    {
-      "speaker": "NARRATOR",
-      "line": "Kairo's staff creates a vortex, reversing the laser beams towards Nyra."
-    },
-    {
-      "speaker": "KAIRO",
-      "line": "Now, be silent, Nyra. Your dreams are nothing compared to the power of the Null Edge!"
-    },
-    {
-      "speaker": "NYRA",
-      "line": "I am not just a guard, I am the guardian of the vault, your bloodline serves as my tool..."
-    },
-    {
-      "speaker": "NARRATOR",
-      "line": "The vault explodes, painting the sky with neon sigils, but Kairo remains unaware..."
-    },
-    {
-      "speaker": "KAIRO",
-      "line": "I will hack the Null Edge, making each pulse beat in sync with my memories."
-    },
-    {
-      "speaker": "NARRATOR",
-      "line": "Kairo's staff creates a vortex, reversing the laser beams towards Nyra."
+      "line": "Crystal ki roshni map dikha rahi, koi chhupa raaz!"
     }
   ],
   "panels": [
@@ -210,258 +70,258 @@
       "id": "p1",
       "shot_type": "wide_action",
       "focus_char": "BOTH",
-      "angle": "dutch_tilt",
-      "mood": "danger",
-      "prompt": "Red laser grid sweeps Academy corridor, beams slicing air, Kairo mid-dash, 2D ink-lined flat cel-shaded manhwa style, molten gold and midnight indigo lighting, fractured golden hourglass motifs, sharp ink linework, cinematic chiaroscuro, centered composition, zero text, zero watermark"
+      "prompt": "KAIRO muskurate hue vault explode hone ki shakti ko dekh raha, crystal shards hawa mein",
+      "angle": "low_angle_looming",
+      "mood": "danger"
     },
     {
       "id": "p2",
-      "shot_type": "wide_action",
-      "focus_char": "A",
-      "angle": "low_angle_looming",
-      "mood": "danger",
-      "prompt": "Kairo wielding twin-blade staff Null Edge humming violet, red beams closing, 2D ink-lined flat cel-shaded manhwa style, molten gold and midnight indigo lighting, fractured golden hourglass motifs, sharp ink linework, cinematic chiaroscuro, centered composition, zero text, zero watermark"
+      "shot_type": "full_body_threat",
+      "focus_char": "BOTH",
+      "prompt": "Security drones laser net fire kar rahe, beam KAIRO ki taraf",
+      "angle": "wide_silhouette",
+      "mood": "danger"
     },
     {
       "id": "p3",
-      "shot_type": "eye_closeup",
-      "focus_char": "A",
-      "angle": "ecu_eyes",
-      "mood": "mind_game",
-      "prompt": "Kairo's ice-blue eyes, thin scar across left eyebrow, determined glare, 2D ink-lined flat cel-shaded manhwa style, molten gold and midnight indigo lighting, fractured golden hourglass motifs, sharp ink linework, cinematic chiaroscuro, centered composition, zero text, zero watermark"
+      "shot_type": "crowd_chaos",
+      "focus_char": "BOTH",
+      "prompt": "Alarms ki goonj, sab log panic mein, red lights flash",
+      "angle": "dutch_tilt",
+      "mood": "danger"
     },
     {
       "id": "p4",
-      "shot_type": "macro_insert",
+      "shot_type": "macro_prop_insert",
       "focus_char": "A",
-      "angle": "ots_tension",
-      "mood": "mind_game",
-      "prompt": "Close-up of Null Edge staff tip glowing faint violet light, humming energy, 2D ink-lined flat cel-shaded manhwa style, molten gold and midnight indigo lighting, fractured golden hourglass motifs, sharp ink linework, cinematic chiaroscuro, centered composition, zero text, zero watermark"
+      "prompt": "KAIRO Null Edge staff ko chhupi frequency ke liye activate karta, violet glow se",
+      "angle": "ecu_eyes",
+      "mood": "mind_game"
     },
     {
       "id": "p5",
-      "shot_type": "close_up",
+      "shot_type": "dramatic_closeup",
       "focus_char": "B",
-      "angle": "dutch_tilt",
-      "mood": "rage",
-      "prompt": "Nyra charging compact gauntlet gun Pulse Fang, neon teal streaks on hair, amber glowing eyes, 2D ink-lined flat cel-shaded manhwa style, molten gold and midnight indigo lighting, fractured golden hourglass motifs, sharp ink linework, cinematic chiaroscuro, centered composition, zero text, zero watermark"
+      "prompt": "NYRA electric grid trap set karti, hand gesture se energy surge",
+      "angle": "ots_tension",
+      "mood": "danger"
     },
     {
       "id": "p6",
-      "shot_type": "wide_action",
-      "focus_char": "B",
+      "shot_type": "full_body_action",
+      "focus_char": "A",
+      "prompt": "KAIRO ki silver aankhen chamak rahi, Null Edge se RAKH roshni nikalti",
       "angle": "low_angle_looming",
-      "mood": "rage",
-      "prompt": "Nyra firing concussive sound wave, visible shock ripples, crimson combat dress, 2D ink-lined flat cel-shaded manhwa style, molten gold and midnight indigo lighting, fractured golden hourglass motifs, sharp ink linework, cinematic chiaroscuro, centered composition, zero text, zero watermark"
+      "mood": "rage"
     },
     {
       "id": "p7",
-      "shot_type": "emotional",
-      "focus_char": "A",
-      "angle": "eye_closeup",
-      "mood": "flashback",
-      "prompt": "Kairo's hand touching Echo Crystal, ten-year countdown engraving faintly visible, violet aura, 2D ink-lined flat cel-shaded manhwa style, molten gold and midnight indigo lighting, fractured golden hourglass motifs, sharp ink linework, cinematic chiaroscuro, centered composition, zero text, zero watermark"
+      "shot_type": "wide_clash",
+      "focus_char": "BOTH",
+      "prompt": "Vault ki deewar se aag ka echo crystal nikalta, bright orange glow",
+      "angle": "dutch_tilt",
+      "mood": "flashback"
     },
     {
       "id": "p8",
-      "shot_type": "macro_insert",
-      "focus_char": "A",
-      "angle": "ots_tension",
-      "mood": "danger",
-      "prompt": "Echo Crystal heart beating like a living pulse, violet light throbbing, 2D ink-lined flat cel-shaded manhwa style, molten gold and midnight indigo lighting, fractured golden hourglass motifs, sharp ink linework, cinematic chiaroscuro, centered composition, zero text, zero watermark"
+      "shot_type": "full_body_action",
+      "focus_char": "B",
+      "prompt": "NYRA Pulse Fang aasmaan ki taraf fire karta, KAAMP wave se",
+      "angle": "ecs_eyes",
+      "mood": "danger"
     },
     {
       "id": "p9",
-      "shot_type": "wide_action",
-      "focus_char": "BOTH",
+      "shot_type": "full_body_action",
+      "focus_char": "A",
+      "prompt": "KAIRO storm ki ore sprint karta, determination face",
       "angle": "wide_silhouette",
-      "mood": "danger",
-      "prompt": "Vortex forming around Kairo, laser beams reversing direction, Nyra recoiling, dramatic silhouettes, 2D ink-lined flat cel-shaded manhwa style, molten gold and midnight indigo lighting, fractured golden hourglass motifs, sharp ink linework, cinematic chiaroscuro, centered composition, zero text, zero watermark"
+      "mood": "danger"
     },
     {
       "id": "p10",
-      "shot_type": "close_up",
-      "focus_char": "B",
-      "angle": "ecu_eyes",
-      "mood": "rage",
-      "prompt": "Nyra angry face, tattoo of broken chain on forearm glowing teal, amber eyes fierce, 2D ink-lined flat cel-shaded manhwa style, molten gold and midnight indigo lighting, fractured golden hourglass motifs, sharp ink linework, cinematic chiaroscuro, centered composition, zero text, zero watermark"
+      "shot_type": "full_body_action",
+      "focus_char": "BOTH",
+      "prompt": "Violet sparks explode, signature clash between Null Edge and Pulse Fang",
+      "angle": "crash_zoom",
+      "mood": "rage"
     },
     {
       "id": "p11",
-      "shot_type": "emotional",
-      "focus_char": "BOTH",
-      "angle": "dutch_tilt",
-      "mood": "rage",
-      "prompt": "Clash of Null Edge staff vs Pulse Fang gauntlet, sparks flying, both characters strained, 2D ink-lined flat cel-shaded manhwa style, molten gold and midnight indigo lighting, fractured golden hourglass motifs, sharp ink linework, cinematic chiaroscuro, centered composition, zero text, zero watermark"
+      "shot_type": "dramatic_closeup",
+      "focus_char": "B",
+      "prompt": "THUNDEROUS hit se enemy crystal CHIR tutta, shards fly",
+      "angle": "zoom_in",
+      "mood": "danger"
     },
     {
       "id": "p12",
-      "shot_type": "macro_insert",
-      "focus_char": "A",
-      "angle": "ots_tension",
-      "mood": "flashback",
-      "prompt": "Neon sigil erupting from Kairo's coat, gold fractal patterns spreading, 2D ink-lined flat cel-shaded manhwa style, molten gold and midnight indigo lighting, fractured golden hourglass motifs, sharp ink linework, cinematic chiaroscuro, centered composition, zero text, zero watermark"
+      "shot_type": "wide_action",
+      "focus_char": "B",
+      "prompt": "Dhool saaf hoti, dushman ghutno pe girta, defeated pose",
+      "angle": "pan_lr",
+      "mood": "emotional"
     },
     {
       "id": "p13",
       "shot_type": "wide_action",
       "focus_char": "BOTH",
-      "angle": "low_angle_looming",
-      "mood": "danger",
-      "prompt": "Vault interior exploding, shards of crystal and metal flying, neon sigil reflected, 2D ink-lined flat cel-shaded manhwa style, molten gold and midnight indigo lighting, fractured golden hourglass motifs, sharp ink linework, cinematic chiaroscuro, centered composition, zero text, zero watermark"
+      "prompt": "KAIRO aur NYRA stare, but KHATAM fight abhi shuru nahi",
+      "angle": "pan_rl",
+      "mood": "mind_game"
     },
     {
       "id": "p14",
-      "shot_type": "eye_closeup",
-      "focus_char": "A",
-      "angle": "eye_closeup",
-      "mood": "danger",
-      "prompt": "Kairo's shocked face, eyes wide, neon sigil reflected in pupils, 2D ink-lined flat cel-shaded manhwa style, molten gold and midnight indigo lighting, fractured golden hourglass motifs, sharp ink linework, cinematic chiaroscuro, centered composition, zero text, zero watermark"
+      "shot_type": "wide_action",
+      "focus_char": "BOTH",
+      "prompt": "Crystal ki roshni map project hoti, hidden vaults ka raaz reveal",
+      "angle": "crash_zoom",
+      "mood": "danger"
     }
   ],
   "cuts": [
     {
       "panel": "p1",
+      "action_level": "normal",
       "mode": "zoom_in",
       "fx": "normal",
       "trans": "cut",
-      "sfx_word": "SLASH!",
+      "sfx_word": "",
       "speaker": "NARRATOR",
-      "subtitle": "Laser grid active!",
-      "mood": "danger"
+      "subtitle": "Vault explode hone wala tha — KAIRO muskuraya!"
     },
     {
       "panel": "p2",
-      "mode": "crash_zoom",
-      "fx": "shake",
-      "trans": "impact",
-      "sfx_word": "BOOM!",
-      "speaker": "KAIRO",
-      "subtitle": "Null Edge humming!",
-      "mood": "danger"
-    },
-    {
-      "panel": "p3",
-      "mode": "zoom_in",
-      "fx": "normal",
-      "trans": "cut",
-      "sfx_word": "",
-      "speaker": "KAIRO",
-      "subtitle": "Focus, ab main hack karunga",
-      "mood": "mind_game"
-    },
-    {
-      "panel": "p4",
-      "mode": "zoom_out",
-      "fx": "normal",
-      "trans": "cut",
-      "sfx_word": "",
-      "speaker": "KAIRO",
-      "subtitle": "Vibration feels alive",
-      "mood": "mind_game"
-    },
-    {
-      "panel": "p5",
+      "action_level": "normal",
       "mode": "pan_lr",
       "fx": "normal",
       "trans": "cut",
       "sfx_word": "",
-      "speaker": "NYRA",
-      "subtitle": "Pulse Fang ready!",
-      "mood": "rage"
+      "speaker": "NARRATOR",
+      "subtitle": "Security drones ne laser net phenk diya!"
+    },
+    {
+      "panel": "p3",
+      "action_level": "normal",
+      "mode": "crash_zoom",
+      "fx": "normal",
+      "trans": "cut",
+      "sfx_word": "",
+      "speaker": "NARRATOR",
+      "subtitle": "Alarms ki goonj, dhadkan tez, sab khatre mein!"
+    },
+    {
+      "panel": "p4",
+      "action_level": "normal",
+      "mode": "zoom_out",
+      "fx": "normal",
+      "trans": "cut",
+      "sfx_word": "",
+      "speaker": "NARRATOR",
+      "subtitle": "KAIRO ne Null Edge ki chhupi frequency activate ki!"
+    },
+    {
+      "panel": "p5",
+      "action_level": "normal",
+      "mode": "whip_pan",
+      "fx": "normal",
+      "trans": "cut",
+      "sfx_word": "",
+      "speaker": "NARRATOR",
+      "subtitle": "NYRA ne electric grid trap set ki — KAIRO nahi hila!"
     },
     {
       "panel": "p6",
-      "mode": "crash_zoom",
+      "action_level": "impact",
+      "mode": "zoom_in",
       "fx": "shake",
       "trans": "impact",
-      "sfx_word": "CRACK!",
-      "speaker": "NYRA",
-      "subtitle": "Sound wave blast!",
-      "mood": "rage"
+      "sfx_word": "",
+      "speaker": "NARRATOR",
+      "subtitle": "KAIRO ki silver aankhen chamki, Null Edge RAKH roshni!"
     },
     {
       "panel": "p7",
-      "mode": "zoom_in",
-      "fx": "normal",
-      "trans": "cut",
+      "action_level": "impact",
+      "mode": "pan_rl",
+      "fx": "shake",
+      "trans": "impact",
       "sfx_word": "",
-      "speaker": "KAIRO",
-      "subtitle": "Echo Crystal, tumhara raaz?",
-      "mood": "flashback"
+      "speaker": "NARRATOR",
+      "subtitle": "Vault ki deewar se aag ka echo crystal nikla!"
     },
     {
       "panel": "p8",
-      "mode": "zoom_out",
-      "fx": "normal",
-      "trans": "cut",
+      "action_level": "impact",
+      "mode": "crash_zoom",
+      "fx": "shake",
+      "trans": "impact",
       "sfx_word": "",
       "speaker": "NARRATOR",
-      "subtitle": "Heart beats like a pulse",
-      "mood": "danger"
+      "subtitle": "NYRA ka Pulse Fang aasmaan KAAMP utha!"
     },
     {
       "panel": "p9",
-      "mode": "pan_rl",
-      "fx": "normal",
-      "trans": "slash",
-      "sfx_word": "SLASH!",
-      "speaker": "KAIRO",
-      "subtitle": "Vortex reverse!",
-      "mood": "danger"
+      "action_level": "impact",
+      "mode": "zoom_out",
+      "fx": "shake",
+      "trans": "impact",
+      "sfx_word": "",
+      "speaker": "NARRATOR",
+      "subtitle": "KAIRO sprint karta storm ki ore, bina darr!"
     },
     {
       "panel": "p10",
-      "mode": "zoom_in",
-      "fx": "normal",
-      "trans": "cut",
+      "action_level": "impact",
+      "mode": "whip_pan",
+      "fx": "shake",
+      "trans": "impact",
       "sfx_word": "",
-      "speaker": "NYRA",
-      "subtitle": "Tattoo glow, power!",
-      "mood": "rage"
+      "speaker": "NARRATOR",
+      "subtitle": "Explosive signature clash — violet sparks pure sakuga!"
     },
     {
       "panel": "p11",
-      "mode": "crash_zoom",
+      "action_level": "impact",
+      "mode": "zoom_in",
       "fx": "shake",
       "trans": "impact",
-      "sfx_word": "BOOM!",
-      "speaker": "KAIRO",
-      "subtitle": "Clash of wills!",
-      "mood": "rage"
+      "sfx_word": "",
+      "speaker": "NARRATOR",
+      "subtitle": "Ek THUNDEROUS hit, enemy crystal CHIR tut gaya!"
     },
     {
       "panel": "p12",
-      "mode": "zoom_out",
-      "fx": "normal",
-      "trans": "cut",
+      "action_level": "impact",
+      "mode": "pan_lr",
+      "fx": "shake",
+      "trans": "impact",
       "sfx_word": "",
       "speaker": "NARRATOR",
-      "subtitle": "Sigil erupts!",
-      "mood": "flashback"
+      "subtitle": "Dhool saaf hui, dushman ghutno pe gir gaya!"
     },
     {
       "panel": "p13",
-      "mode": "crash_zoom",
-      "fx": "shake",
-      "trans": "impact",
-      "sfx_word": "BOOM!",
-      "speaker": "NARRATOR",
-      "subtitle": "Vault shatters!",
-      "mood": "danger"
-    },
-    {
-      "panel": "p14",
-      "mode": "zoom_in",
+      "action_level": "climax",
+      "mode": "pan_rl",
       "fx": "twist_shock",
       "trans": "whip",
       "sfx_word": "",
-      "speaker": "KAIRO",
-      "subtitle": "Kya hua ab?",
-      "mood": "danger"
+      "speaker": "NARRATOR",
+      "subtitle": "Par asli khel abhi KHATAM nahi hua..."
+    },
+    {
+      "panel": "p14",
+      "action_level": "climax",
+      "mode": "crash_zoom",
+      "fx": "twist_shock",
+      "trans": "whip",
+      "sfx_word": "",
+      "speaker": "NARRATOR",
+      "subtitle": "Crystal ki roshni map dikha rahi, koi chhupa raaz!"
     }
   ],
-  "critic_score": 8.5,
+  "critic_score": 5.2,
   "critic_rewrites": 1,
   "season_id": "brand_4_paisa_s1_20261227_0131",
   "season_title": "THE ZERO-SUM DEBT",
@@ -488,5 +348,5 @@
     "secret_motive": "She is the hidden heir of the Academy’s founder and aims to resurrect the original debt‑ledger to rewrite history, unaware that doing so would erase KAIRO’s sister’s existence",
     "seed": 934687
   },
-  "created_at": "2026-12-29T02:27:30.866329+00:00"
+  "created_at": "2026-12-29T09:48:58.089696+00:00"
 }

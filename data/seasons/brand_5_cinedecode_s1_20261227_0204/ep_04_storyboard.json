@@ -1,60 +1,56 @@
 {
   "ep": 4,
   "episode_title": "The Cipher Ledger",
-  "youtube_title": "Kaven Finds His Name in the Syndicate Ledger! #Shorts #Kaliyuga2099",
-  "caption_hashtags": "Uncovering the dark Syndicate truth beneath the dock rails.\n#AnimeHindi #SoloLeveling #DarkAnime #HinglishDub #AnimeEdits #Webtoon #ActionAnime #Kaliyuga2099",
-  "comment_cta": "Kya Zuri sach mein dushman hai?",
-  "closing_line": "Par Kaven ko nahi pata tha ki Zuri ka screen security feed uske apne hi chehre ko maximum clearance par lock kar chuka tha.",
+  "youtube_title": "KAVEN vs ZURI: Ledger Reveal Shocks! #Shorts",
+  "caption_hashtags": "KAVEN ki birth name ledger mein, ZURI ka betrayal?\n#Anime #Hinglish #DarkFantasy #MappaStyle #Cinematic #EpicBattle #Shorts #Viral",
+  "comment_cta": "KAVEN ka birth name kaunse secret syndicate se linked?",
+  "closing_line": "One massive blow — enemy shattered, ash RAKH!",
   "act1_dialogue": [
     {
       "speaker": "NARRATOR",
-      "line": "Andhere sub-surface rail tunnels mein Kaven ne ek chori ki hui LEDGER steel drum par patki!"
+      "line": "Dock EXPLODE ho raha, KAVEN ki aankhen chamak rahi!"
     },
     {
       "speaker": "NARRATOR",
-      "line": "Pehle hi panne par uska bachpan ka asli naam ek KHATARNAAK saazish ke taur par likha tha!"
-    },
-    {
-      "speaker": "KAVEN",
-      "line": "Yeh mera bachpan ka accident koi random hadsa nahi tha... yeh sab pehle se PLAN kiya gaya tha!"
-    },
-    {
-      "speaker": "ZURI",
-      "line": "Tumhe lagta hai ki tum yahan sirf ek aam musafir ho? Tum asli Player One ho, Kaven!"
-    },
-    {
-      "speaker": "KAVEN",
-      "line": "Agar main is system ka hissa hoon, toh main is poori board ko tod kar RAKH dunga!"
+      "line": "Killer drone ghoom raha, KAVEN ke paas chhupa SHAKTI!"
     },
     {
       "speaker": "NARRATOR",
-      "line": "Terminal ki screen achanak laal roshni mein chamki, aur ek live surveillance feed saamne aayi!"
+      "line": "Shadows flash, electric bolts RAKH karte sab!"
+    },
+    {
+      "speaker": "NARRATOR",
+      "line": "KAVEN aage badhta, chhupa plasma dagger nikalta!"
+    },
+    {
+      "speaker": "NARRATOR",
+      "line": "ZURI trap set karti, par KAVEN nahi hila!"
+    },
+    {
+      "speaker": "NARRATOR",
+      "line": "KAVEN ki silver aankhen CHIR, plasma surge!"
+    },
+    {
+      "speaker": "NARRATOR",
+      "line": "Ledger page glow, KAVEN ka birth name flash!"
     }
   ],
   "act2_dialogue": [
     {
-      "speaker": "ZURI",
-      "line": "Khel KHATAM ho chuka hai, Kaven! Tum sirf ek sacrificial bait thay is poori chaal ke liye!"
-    },
-    {
-      "speaker": "KAVEN",
-      "line": "Meri metallic silver aankhein Zuri par tik gayi, aur mere haath ka rook keychain zor se KAANP utha!"
+      "speaker": "NARRATOR",
+      "line": "ZURI deadliest strike unleash, aasmaan KAAMP utha!"
     },
     {
       "speaker": "NARRATOR",
-      "line": "Ek teiz mechanical click ke sath, Zuri ne seedhe Kaven ke collar par ek tracking beacon CHIPka diya!"
-    },
-    {
-      "speaker": "KAVEN",
-      "line": "Tumne mere bharose ka SODA kiya hai... main tumhe is dhokhe ki KEEMAT zaroor dunga!"
-    },
-    {
-      "speaker": "ZURI",
-      "line": "High-tier Pawn Block active ho chuka hai, ab tumhara har ek muscle freeze ho CHUKA hai!"
+      "line": "KAVEN storm ki ore daudta, koi darr nahi!"
     },
     {
       "speaker": "NARRATOR",
-      "line": "Par Kaven ko nahi pata tha ki Zuri ka screen security feed uske apne hi chehre ko maximum clearance par lock kar chuka tha."
+      "line": "Explosive signature clash — neon swords CHIR, blood spray!"
+    },
+    {
+      "speaker": "NARRATOR",
+      "line": "One massive blow — enemy shattered, ash RAKH!"
     }
   ],
   "panels": [
@@ -62,216 +58,258 @@
       "id": "p1",
       "shot_type": "wide_action",
       "focus_char": "KAVEN",
-      "prompt": "Detailed 9:16 vertical dark anime keyframe, low_angle_looming, mood: danger, Kaven slamming an old ledgers on a rusted steel drum inside a dark damp subterranean rail tunnel, electric cobalt-blue rim lighting, messy ash-grey undercut hair, oil-stained canvas work jacket, sharp ink linework."
+      "prompt": "MAPPA/Ufotable dark cel-shaded anime keyframe showing dock about to explode, KAVEN with ash-grey undercut, metallic silver eyes, smirking, holding chipped ivory rook keychain, no text",
+      "angle": "low_angle_looming",
+      "mood": "danger"
     },
     {
       "id": "p2",
-      "shot_type": "close_up",
+      "shot_type": "full_body_threat",
       "focus_char": "KAVEN",
-      "prompt": "Detailed 9:16 vertical dark anime keyframe, ecu_eyes, mood: rage, Kaven's piercing metallic silver eyes staring down at page one of the inked ledger, jagged scar cutting through his left eyebrow, obsidian shadows, high-contrast glow."
+      "prompt": "Metallic killer drone hovering menacingly, KAVEN in foreground, ash-grey hair, scar on left eyebrow, tense stance",
+      "angle": "dutch_tilt",
+      "mood": "danger"
     },
     {
       "id": "p3",
-      "shot_type": "emotional",
-      "focus_char": "KAVEN",
-      "prompt": "Detailed 9:16 vertical dark anime keyframe, dutch_tilt, mood: mind_game, Kaven clutching his oversized oil-stained canvas jacket collar in anger, chipped ivory chess rook keychain dangling from his belt loop, dramatic rim lighting."
+      "shot_type": "wide_silhouette",
+      "focus_char": "BOTH",
+      "prompt": "Electric bolts RAKH across dark tunnel, silhouettes of KAVEN and ZURI illuminated",
+      "angle": "wide_silhouette",
+      "mood": "danger"
     },
     {
       "id": "p4",
-      "shot_type": "wide_action",
-      "focus_char": "ZURI",
-      "prompt": "Detailed 9:16 vertical dark anime keyframe, ots_tension, mood: danger, Zuri standing before a flickering terminal in the dark rail tunnel, tailored crimson trench coat over silk blouse, sleek raven-black bob with neon-teal streak, vivid amber gold eyes."
+      "shot_type": "closeup",
+      "focus_char": "KAVEN",
+      "prompt": "Extreme close-up of KAVEN's hand pulling plasma dagger from jacket, ash-grey hair, silver eyes",
+      "angle": "ecu_eyes",
+      "mood": "mind_game"
     },
     {
       "id": "p5",
-      "shot_type": "close_up",
-      "focus_char": "KAVEN",
-      "prompt": "Detailed 9:16 vertical dark anime keyframe, low_angle_looming, mood: rage, Kaven clenching his steel-toe boots against the grated floor, black ribbed turtleneck, aggressive posture, ink-lined cel-shaded dark manhwa style."
+      "shot_type": "full_body_action",
+      "focus_char": "ZURI",
+      "prompt": "ZURI with raven-black bob and teal streak deploying hidden trap, brass pocket watch glinting",
+      "angle": "pan_lr",
+      "mood": "danger"
     },
     {
       "id": "p6",
-      "shot_type": "wide_action",
-      "focus_char": "BOTH",
-      "prompt": "Detailed 9:16 vertical dark anime keyframe, dutch_tilt, mood: danger, the subterranean terminal screen suddenly flashing crimson red light across Zuri and Kaven's faces, electric cobalt-blue shadows, zero text."
+      "shot_type": "dramatic_closeup",
+      "focus_char": "KAVEN",
+      "prompt": "Extreme close-up of KAVEN's metallic silver eyes glowing CHIR, plasma energy radiating outward",
+      "angle": "ecu_eyes",
+      "mood": "rage"
     },
     {
       "id": "p7",
-      "shot_type": "close_up",
-      "focus_char": "ZURI",
-      "prompt": "Detailed 9:16 vertical dark anime keyframe, ecu_eyes, mood: mind_game, Zuri giving a cold ruthless smirk, vivid amber gold eyes reflecting red code, geometric tattoo of a chessboard grid running down the side of her neck."
+      "shot_type": "macro_prop_insert",
+      "focus_char": "BOTH",
+      "prompt": "Close-up of chipped ivory rook keychain and ledger page glowing, KAVEN's birth name illuminated",
+      "angle": "zoom_in",
+      "mood": "mind_game"
     },
     {
       "id": "p8",
-      "shot_type": "emotional",
-      "focus_char": "KAVEN",
-      "prompt": "Detailed 9:16 vertical dark anime keyframe, ots_tension, mood: rage, Kaven spinning around sharply, metallic silver eyes wide open in shock, ash-grey hair blowing across his brow, jagged eyebrow scar."
+      "shot_type": "wide_action",
+      "focus_char": "ZURI",
+      "prompt": "ZURI unleashing massive energy blast toward sky, hair swirling, KAVEN's silver eyes in background",
+      "angle": "pan_rl",
+      "mood": "danger"
     },
     {
       "id": "p9",
-      "shot_type": "wide_action",
-      "focus_char": "ZURI",
-      "prompt": "Detailed 9:16 vertical dark anime keyframe, low_angle_looming, mood: danger, Zuri's swift hand slapping a glowing tracking beacon patch onto the back of Kaven's canvas jacket collar, crimson trench coat billowing."
+      "shot_type": "low_angle_looming",
+      "focus_char": "KAVEN",
+      "prompt": "KAVEN sprinting into raging storm, rain and lightning, ash-grey hair whipping",
+      "angle": "low_angle_looming",
+      "mood": "danger"
     },
     {
       "id": "p10",
-      "shot_type": "close_up",
-      "focus_char": "KAVEN",
-      "prompt": "Detailed 9:16 vertical dark anime keyframe, ecu_eyes, mood: danger, Kaven reaching his hand toward his belt loop where the chipped ivory chess rook keychain hangs, bruised knuckles, high-contrast glow."
+      "shot_type": "wide_clash",
+      "focus_char": "BOTH",
+      "prompt": "Neon swords clash, sparks CHIR, both characters in dynamic pose, blood spray",
+      "angle": "dutch_tilt",
+      "mood": "rage"
     },
     {
       "id": "p11",
-      "shot_type": "wide_action",
-      "focus_char": "BOTH",
-      "prompt": "Detailed 9:16 vertical dark anime keyframe, dutch_tilt, mood: rage, Zuri extending her palm forward casting high-tier Pawn Block, blue digital squares paralyzing Kaven's limbs against the rusted rail tunnel wall."
+      "shot_type": "impact",
+      "focus_char": "ZURI",
+      "prompt": "ZURI delivering crushing blow, enemy exploding into ash, RAKH effect visible",
+      "angle": "crash_zoom",
+      "mood": "rage"
     },
     {
       "id": "p12",
-      "shot_type": "close_up",
-      "focus_char": "KAVEN",
-      "prompt": "Detailed 9:16 vertical dark anime keyframe, emotional, mood: danger, Kaven gritting his teeth in intense pain as electric data frequencies ripple across his neck and arms, ash-grey undercut strands falling over brow."
+      "shot_type": "dramatic_closeup",
+      "focus_char": "ZURI",
+      "prompt": "Smoke clearing, enemy on knees, eyes flickering, tense atmosphere",
+      "angle": "zoom_out",
+      "mood": "emotional"
     },
     {
       "id": "p13",
-      "shot_type": "wide_action",
-      "focus_char": "ZURI",
-      "prompt": "Detailed 9:16 vertical dark anime keyframe, ots_tension, mood: danger, Zuri pressing a heavy solid-brass pocket watch remote, her tailored crimson coat fluttering under heavy subterranean wind."
+      "shot_type": "wide_silhouette",
+      "focus_char": "BOTH",
+      "prompt": "Silhouetted KAVEN and ZURI facing each other, dark background, no text",
+      "angle": "wide_silhouette",
+      "mood": "mind_game"
     },
     {
       "id": "p14",
-      "shot_type": "emotional",
-      "focus_char": "BOTH",
-      "prompt": "Detailed 9:16 vertical dark anime keyframe, low_angle_looming, mood: danger, massive surveillance terminal displaying Zuri's face with maximum security clearance blinking in red over Kaven's frozen silhouette."
+      "shot_type": "full_body_action",
+      "focus_char": "ZURI",
+      "prompt": "ZURI looking at holographic surveillance feed, KAVEN's face locked, CHIR effect",
+      "angle": "ots_tension",
+      "mood": "danger"
     }
   ],
   "cuts": [
     {
       "panel": "p1",
-      "mode": "crash_zoom",
-      "fx": "shake",
-      "trans": "impact",
+      "action_level": "normal",
+      "mode": "zoom_in",
+      "fx": "normal",
+      "trans": "cut",
       "sfx_word": "",
       "speaker": "NARRATOR",
-      "subtitle": "Ledger steel drum par patki!"
+      "subtitle": "Dock EXPLODE ho raha, KAVEN ki aankhen chamak rahi!"
     },
     {
       "panel": "p2",
-      "mode": "zoom_in",
-      "fx": "normal",
-      "trans": "cut",
+      "action_level": "normal",
+      "mode": "pan_lr",
+      "fx": "shake",
+      "trans": "slash",
       "sfx_word": "",
       "speaker": "NARRATOR",
-      "subtitle": "Pehla panna aur KHATARNAAK saazish!"
+      "subtitle": "Killer drone ghoom raha, KAVEN ke paas chhupa SHAKTI!"
     },
     {
       "panel": "p3",
-      "mode": "pan_lr",
-      "fx": "normal",
-      "trans": "slash",
+      "action_level": "normal",
+      "mode": "pan_rl",
+      "fx": "chroma",
+      "trans": "impact",
       "sfx_word": "",
-      "speaker": "KAVEN",
-      "subtitle": "Yeh hadsa PLAN kiya gaya tha!"
+      "speaker": "NARRATOR",
+      "subtitle": "Shadows flash, electric bolts RAKH karte sab!"
     },
     {
       "panel": "p4",
-      "mode": "zoom_out",
-      "fx": "chroma",
+      "action_level": "normal",
+      "mode": "crash_zoom",
+      "fx": "normal",
       "trans": "whip",
       "sfx_word": "",
-      "speaker": "ZURI",
-      "subtitle": "Tum asli Player One ho!"
+      "speaker": "NARRATOR",
+      "subtitle": "KAVEN aage badhta, chhupa plasma dagger nikalta!"
     },
     {
       "panel": "p5",
-      "mode": "crash_zoom",
-      "fx": "shake",
-      "trans": "impact",
+      "action_level": "normal",
+      "mode": "whip_pan",
+      "fx": "normal",
+      "trans": "cut",
       "sfx_word": "",
-      "speaker": "KAVEN",
-      "subtitle": "Main poori board tod dunga!"
+      "speaker": "NARRATOR",
+      "subtitle": "ZURI trap set karti, par KAVEN nahi hila!"
     },
     {
       "panel": "p6",
+      "action_level": "impact",
       "mode": "zoom_in",
-      "fx": "twist_shock",
-      "trans": "sakuga",
+      "fx": "normal",
+      "trans": "impact",
       "sfx_word": "",
       "speaker": "NARRATOR",
-      "subtitle": "Terminal screen laal roshni mein chamki!"
+      "subtitle": "KAVEN ki silver aankhen CHIR, plasma surge!"
     },
     {
       "panel": "p7",
-      "mode": "pan_rl",
+      "action_level": "normal",
+      "mode": "zoom_out",
       "fx": "normal",
-      "trans": "cut",
+      "trans": "slash",
       "sfx_word": "",
-      "speaker": "ZURI",
-      "subtitle": "Khel KHATAM ho chuka hai!"
+      "speaker": "NARRATOR",
+      "subtitle": "Ledger page glow, KAVEN ka birth name flash!"
     },
     {
       "panel": "p8",
-      "mode": "crash_zoom",
-      "fx": "shake",
-      "trans": "impact",
+      "action_level": "normal",
+      "mode": "pan_lr",
+      "fx": "normal",
+      "trans": "whip",
       "sfx_word": "",
-      "speaker": "KAVEN",
-      "subtitle": "Rook keychain zor se kaanp utha!"
+      "speaker": "NARRATOR",
+      "subtitle": "ZURI deadliest strike unleash, aasmaan KAAMP utha!"
     },
     {
       "panel": "p9",
-      "mode": "zoom_in",
-      "fx": "normal",
-      "trans": "slash",
-      "sfx_word": "",
-      "speaker": "NARRATOR",
-      "subtitle": "Collar par tracking beacon chipka!"
-    },
-    {
-      "panel": "p10",
-      "mode": "pan_lr",
-      "fx": "normal",
-      "trans": "cut",
-      "sfx_word": "",
-      "speaker": "KAVEN",
-      "subtitle": "Tumne mere bharose ka soda kiya!"
-    },
-    {
-      "panel": "p11",
-      "mode": "zoom_out",
-      "fx": "chroma",
-      "trans": "whip",
-      "sfx_word": "",
-      "speaker": "ZURI",
-      "subtitle": "Tumhare limbs freeze ho chuke hain!"
-    },
-    {
-      "panel": "p12",
+      "action_level": "impact",
       "mode": "crash_zoom",
-      "fx": "shake",
+      "fx": "normal",
       "trans": "impact",
       "sfx_word": "",
       "speaker": "NARRATOR",
-      "subtitle": "Dhokhe ki keemat zaroor milegi!"
+      "subtitle": "KAVEN storm ki ore daudta, koi darr nahi!"
     },
     {
-      "panel": "p13",
-      "mode": "zoom_in",
+      "panel": "p10",
+      "action_level": "impact",
+      "mode": "pan_rl",
       "fx": "normal",
-      "trans": "slash",
-      "sfx_word": "",
-      "speaker": "ZURI",
-      "subtitle": "Master remote active!"
-    },
-    {
-      "panel": "p14",
-      "mode": "crash_zoom",
-      "fx": "twist_shock",
       "trans": "sakuga",
       "sfx_word": "",
       "speaker": "NARRATOR",
-      "subtitle": "Security feed maximum clearance par lock!"
+      "subtitle": "Explosive signature clash — neon swords CHIR, blood spray!"
+    },
+    {
+      "panel": "p11",
+      "action_level": "impact",
+      "mode": "whip",
+      "fx": "normal",
+      "trans": "impact",
+      "sfx_word": "",
+      "speaker": "NARRATOR",
+      "subtitle": "One massive blow — enemy shattered, ash RAKH!"
+    },
+    {
+      "panel": "p12",
+      "action_level": "impact",
+      "mode": "zoom_out",
+      "fx": "normal",
+      "trans": "cut",
+      "sfx_word": "",
+      "speaker": "NARRATOR",
+      "subtitle": "Smoke clears, foe knees pe, eyes flicker!"
+    },
+    {
+      "panel": "p13",
+      "action_level": "normal",
+      "mode": "pan_lr",
+      "fx": "normal",
+      "trans": "slash",
+      "sfx_word": "",
+      "speaker": "NARRATOR",
+      "subtitle": "Par asli khel abhi KHATAM nahi hua..."
+    },
+    {
+      "panel": "p14",
+      "action_level": "climax",
+      "mode": "crash_zoom",
+      "fx": "twist_shock",
+      "trans": "impact",
+      "sfx_word": "",
+      "speaker": "NARRATOR",
+      "subtitle": "ZURI ka feed KAVEN ko lock karta, CHIR?"
     }
   ],
-  "critic_score": 6.2,
+  "critic_score": 3.8,
   "critic_rewrites": 0,
   "season_id": "brand_5_cinedecode_s1_20261227_0204",
   "season_title": "SILENT CHESS HEIRS",
@@ -298,5 +336,5 @@
     "secret_motive": "She is the biological sister of the main Syndicate boss and plans to usurp the board by sacrificing Kaven as bait.",
     "seed": 922769
   },
-  "created_at": "2026-12-29T03:15:41.983200+00:00"
+  "created_at": "2026-12-30T04:26:12.315653+00:00"
 }

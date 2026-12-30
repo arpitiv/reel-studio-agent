@@ -1,0 +1,352 @@
+{
+  "ep": 4,
+  "episode_title": "Chain of Truth",
+  "youtube_title": "Nyra ka Khaufnak Sach! Kairo ki Behen Khatre Mein? #Shorts",
+  "caption_hashtags": "Ancient ledger khulte hi badal gayi poori jung! Kya Nyra Kairo ko dokha degi?\n#AnimeHindi #SoloLeveling #AnimeReels #ActionAnime #Kairo #JujutsuKaisen #MangaEdit #HindiDub",
+  "comment_cta": "Kya Nyra Kairo ki behen ko sach mein mita degi?",
+  "closing_line": "Andhere se aayi aawaz — chabi tumhari hai, taala MERA!",
+  "act1_dialogue": [
+    {
+      "speaker": "NARRATOR",
+      "line": "Nyra ka tattoo achanak TEAL roshni se DAHAK utha!"
+    },
+    {
+      "speaker": "NARRATOR",
+      "line": "Deewar phati... aur saamne ek KHAUFNAK ledger khula!"
+    },
+    {
+      "speaker": "NARRATOR",
+      "line": "Panno par Kairo ki behen ka NAAM likha tha!"
+    },
+    {
+      "speaker": "NARRATOR",
+      "line": "Ek jhatke mein uska wajood MITAAYA ja sakta tha!"
+    },
+    {
+      "speaker": "NARRATOR",
+      "line": "Kairo ne gusse mein Null Edge ko KAS kar pakda!"
+    },
+    {
+      "speaker": "NARRATOR",
+      "line": "Deewar ka nishan Kairo ke coat se HUBAHU mila!"
+    },
+    {
+      "speaker": "NARRATOR",
+      "line": "Nyra ka chehra sach jaan kar poora ZARD pada!"
+    }
+  ],
+  "act2_dialogue": [
+    {
+      "speaker": "NARRATOR",
+      "line": "Par Kairo ek kadam bhi PEECHE nahi hata!"
+    },
+    {
+      "speaker": "NARRATOR",
+      "line": "Echo Crystal hawa mein tezi se GARJANE laga!"
+    },
+    {
+      "speaker": "NARRATOR",
+      "line": "Violet roshni ne pure kamre ko CHIR diya!"
+    },
+    {
+      "speaker": "NARRATOR",
+      "line": "Nyra ki Pulse Fang zameen par DHADAM se giri!"
+    },
+    {
+      "speaker": "NARRATOR",
+      "line": "Sachai ke wazan se poora kamra KAAMP gaya!"
+    },
+    {
+      "speaker": "NARRATOR",
+      "line": "Nyra ke kaanpte haath abhi bhi LACHAR the..."
+    },
+    {
+      "speaker": "NARRATOR",
+      "line": "Andhere se aayi aawaz — chabi tumhari hai, taala MERA!"
+    }
+  ],
+  "panels": [
+    {
+      "id": "p1",
+      "shot_type": "dramatic_closeup",
+      "focus_char": "B",
+      "angle": "dutch_tilt",
+      "mood": "danger",
+      "prompt": "MAPPA dark cel-shaded anime keyframe, extreme close-up of Nyra, age 25, waist-length midnight black hair in high ponytail with neon teal streaks, amber glowing eyes wide with shock, broken-chain tattoo on left forearm violently igniting with blazing neon teal light, molten gold rim lighting, dark indigo chamber background, sharp ink linework, zero text, zero watermark"
+    },
+    {
+      "id": "p2",
+      "shot_type": "full_body_threat",
+      "focus_char": "B",
+      "angle": "low_angle_looming",
+      "mood": "mind_game",
+      "prompt": "Ufotable dark cel-shaded anime keyframe, low-angle shot, stone wall sliding open with fracturing dust, revealing an ancient dark ornate ledger glowing with ominous golden runes, Nyra in crimson combat dress and thigh-high boots watching in horror, volumetric midnight shadows, zero text, zero watermark"
+    },
+    {
+      "id": "p3",
+      "shot_type": "macro_prop_insert",
+      "focus_char": "BOTH",
+      "angle": "ecu_eyes",
+      "mood": "emotional",
+      "prompt": "2D ink-lined flat cel-shaded manhwa anime key visual, macro close-up of aged yellow parchment pages inscribed with dark ink sigils and a faded portrait silhouette of a young girl marked with an erasure cross, molten gold particles rising, sharp chiaroscuro lighting, zero text, zero watermark"
+    },
+    {
+      "id": "p4",
+      "shot_type": "scale_backview",
+      "focus_char": "A",
+      "angle": "wide_silhouette",
+      "mood": "danger",
+      "prompt": "MAPPA dark cel-shaded anime keyframe, wide silhouette shot, a ghostly human silhouette dissolving into scattered golden dust particles inside a giant fractured hourglass background, heavy midnight indigo contrast, oppressive cinematic dread, zero text, zero watermark"
+    },
+    {
+      "id": "p5",
+      "shot_type": "dramatic_closeup",
+      "focus_char": "A",
+      "angle": "ots_tension",
+      "mood": "rage",
+      "prompt": "Ufotable dark cel-shaded anime keyframe, over-the-shoulder tension view of Kairo, age 27, shaved head with single silver streak, thin vertical scar across left eyebrow, ice-blue eyes blazing with cold wrath, black tactical coat with crimson piping, white-knuckled grip on twin-blade staff Null Edge humming violet light, zero text, zero watermark"
+    },
+    {
+      "id": "p6",
+      "shot_type": "macro_prop_insert",
+      "focus_char": "A",
+      "angle": "dutch_tilt",
+      "mood": "mind_game",
+      "prompt": "2D ink-lined flat cel-shaded manhwa anime key visual, split visual comparison showing the ancient stone crest carved above the wall vault perfectly matching the crimson-piped family sigil on Kairo's tactical coat, sharp ink hatching, midnight indigo and amber chiaroscuro, zero text, zero watermark"
+    },
+    {
+      "id": "p7",
+      "shot_type": "dramatic_closeup",
+      "focus_char": "B",
+      "angle": "ecu_eyes",
+      "mood": "mind_game",
+      "prompt": "MAPPA dark cel-shaded anime keyframe, extreme close-up of Nyra's face turning pale, amber eyes trembling in terrifying realization, silver hoop earring on right ear catching neon teal glare, dark ponytail strands drifting, cold indigo atmospheric lighting, zero text, zero watermark"
+    },
+    {
+      "id": "p8",
+      "shot_type": "full_body_action",
+      "focus_char": "A",
+      "angle": "low_angle_looming",
+      "mood": "danger",
+      "prompt": "Ufotable dark cel-shaded anime keyframe, low-angle heroic stance of Kairo standing immovable on cracked stone floor, tactical coat flaring, twin-blade staff Null Edge grounded, ice-blue eyes locked forward with absolute resolve, zero retreat, zero text, zero watermark"
+    },
+    {
+      "id": "p9",
+      "shot_type": "wide_action",
+      "focus_char": "BOTH",
+      "angle": "dutch_tilt",
+      "mood": "danger",
+      "prompt": "MAPPA dark cel-shaded anime keyframe, dynamic mid-air shot of an Echo Crystal levitating between Kairo and Nyra, violently vibrating with shockwaves of teal and molten gold resonance, air rippling with sonic distortion, debris lifting, zero text, zero watermark"
+    },
+    {
+      "id": "p10",
+      "shot_type": "wide_clash",
+      "focus_char": "A",
+      "angle": "wide_silhouette",
+      "mood": "rage",
+      "prompt": "Ufotable dark cel-shaded sakuga anime keyframe, wide shot of Kairo swinging the twin-blade staff Null Edge, a massive crescent of blazing violet energy tearing clean through the stone chamber, shattering indigo pillars into fragments, high-contrast dynamic action, zero text, zero watermark"
+    },
+    {
+      "id": "p11",
+      "shot_type": "macro_prop_insert",
+      "focus_char": "B",
+      "angle": "low_angle_looming",
+      "mood": "danger",
+      "prompt": "2D ink-lined flat cel-shaded manhwa anime key visual, low-angle impact view of Nyra's compact gauntlet gun Pulse Fang crashing onto the fractured stone floor, concussive teal sparks bursting from its barrel across dark flagstones, zero text, zero watermark"
+    },
+    {
+      "id": "p12",
+      "shot_type": "crowd_chaos",
+      "focus_char": "BOTH",
+      "angle": "wide_silhouette",
+      "mood": "danger",
+      "prompt": "MAPPA dark cel-shaded anime keyframe, wide atmospheric shot of the ancient vaulted vault trembling under immense acoustic pressure, molten gold dust raining from cracked ceiling arches, deep midnight shadows swallowing the perimeter, zero text, zero watermark"
+    },
+    {
+      "id": "p13",
+      "shot_type": "dramatic_closeup",
+      "focus_char": "B",
+      "angle": "ots_tension",
+      "mood": "emotional",
+      "prompt": "Ufotable dark cel-shaded anime keyframe, over-the-shoulder shot of Nyra's trembling gloved hands hovering inches above the open ancient ledger, broken-chain tattoo flickering faintly teal, crimson dress fabric ruffled, amber eyes shadowed, zero text, zero watermark"
+    },
+    {
+      "id": "p14",
+      "shot_type": "boss_reveal",
+      "focus_char": "BOTH",
+      "angle": "dutch_tilt",
+      "mood": "danger",
+      "prompt": "MAPPA dark cel-shaded anime keyframe, chilling boss reveal, a towering menacing dark silhouette stepping out from pitch-black ventilation archway behind Kairo and Nyra, two piercing glowing yellow eyes piercing the midnight indigo mist, sinister rim lighting, zero text, zero watermark"
+    }
+  ],
+  "cuts": [
+    {
+      "panel": "p1",
+      "action_level": "normal",
+      "mode": "crash_zoom",
+      "fx": "chroma",
+      "trans": "cut",
+      "sfx_word": "",
+      "speaker": "NARRATOR",
+      "subtitle": "Nyra ka tattoo achanak TEAL roshni se DAHAK utha!"
+    },
+    {
+      "panel": "p2",
+      "action_level": "normal",
+      "mode": "pan_lr",
+      "fx": "normal",
+      "trans": "slash",
+      "sfx_word": "",
+      "speaker": "NARRATOR",
+      "subtitle": "Deewar phati... aur saamne ek KHAUFNAK ledger khula!"
+    },
+    {
+      "panel": "p3",
+      "action_level": "normal",
+      "mode": "zoom_in",
+      "fx": "normal",
+      "trans": "cut",
+      "sfx_word": "",
+      "speaker": "NARRATOR",
+      "subtitle": "Panno par Kairo ki behen ka NAAM likha tha!"
+    },
+    {
+      "panel": "p4",
+      "action_level": "normal",
+      "mode": "zoom_out",
+      "fx": "normal",
+      "trans": "whip",
+      "sfx_word": "",
+      "speaker": "NARRATOR",
+      "subtitle": "Ek jhatke mein uska wajood MITAAYA ja sakta tha!"
+    },
+    {
+      "panel": "p5",
+      "action_level": "normal",
+      "mode": "crash_zoom",
+      "fx": "shake",
+      "trans": "cut",
+      "sfx_word": "",
+      "speaker": "NARRATOR",
+      "subtitle": "Kairo ne gusse mein Null Edge ko KAS kar pakda!"
+    },
+    {
+      "panel": "p6",
+      "action_level": "impact",
+      "mode": "whip_pan",
+      "fx": "twist_shock",
+      "trans": "impact",
+      "sfx_word": "",
+      "speaker": "NARRATOR",
+      "subtitle": "Deewar ka nishan Kairo ke coat se HUBAHU mila!"
+    },
+    {
+      "panel": "p7",
+      "action_level": "normal",
+      "mode": "zoom_in",
+      "fx": "chroma",
+      "trans": "cut",
+      "sfx_word": "",
+      "speaker": "NARRATOR",
+      "subtitle": "Nyra ka chehra sach jaan kar poora ZARD pada!"
+    },
+    {
+      "panel": "p8",
+      "action_level": "normal",
+      "mode": "pan_rl",
+      "fx": "normal",
+      "trans": "slash",
+      "sfx_word": "",
+      "speaker": "NARRATOR",
+      "subtitle": "Par Kairo ek kadam bhi PEECHE nahi hata!"
+    },
+    {
+      "panel": "p9",
+      "action_level": "impact",
+      "mode": "crash_zoom",
+      "fx": "shake",
+      "trans": "impact",
+      "sfx_word": "",
+      "speaker": "NARRATOR",
+      "subtitle": "Echo Crystal hawa mein tezi se GARJANE laga!"
+    },
+    {
+      "panel": "p10",
+      "action_level": "impact",
+      "mode": "whip_pan",
+      "fx": "twist_shock",
+      "trans": "sakuga",
+      "sfx_word": "",
+      "speaker": "NARRATOR",
+      "subtitle": "Violet roshni ne pure kamre ko CHIR diya!"
+    },
+    {
+      "panel": "p11",
+      "action_level": "impact",
+      "mode": "crash_zoom",
+      "fx": "shake",
+      "trans": "impact",
+      "sfx_word": "",
+      "speaker": "NARRATOR",
+      "subtitle": "Nyra ki Pulse Fang zameen par DHADAM se giri!"
+    },
+    {
+      "panel": "p12",
+      "action_level": "climax",
+      "mode": "zoom_out",
+      "fx": "shake",
+      "trans": "whip",
+      "sfx_word": "",
+      "speaker": "NARRATOR",
+      "subtitle": "Sachai ke wazan se poora kamra KAAMP gaya!"
+    },
+    {
+      "panel": "p13",
+      "action_level": "normal",
+      "mode": "zoom_in",
+      "fx": "chroma",
+      "trans": "cut",
+      "sfx_word": "",
+      "speaker": "NARRATOR",
+      "subtitle": "Nyra ke kaanpte haath abhi bhi LACHAR the..."
+    },
+    {
+      "panel": "p14",
+      "action_level": "climax",
+      "mode": "crash_zoom",
+      "fx": "twist_shock",
+      "trans": "impact",
+      "sfx_word": "",
+      "speaker": "NARRATOR",
+      "subtitle": "Andhere se aayi aawaz — chabi tumhari hai, taala MERA!"
+    }
+  ],
+  "critic_score": 4.8,
+  "critic_rewrites": 0,
+  "season_id": "brand_4_paisa_s1_20261227_0131",
+  "season_title": "THE ZERO-SUM DEBT",
+  "category": "revenge_regression",
+  "char_a": {
+    "slot": "A",
+    "name": "KAIRO",
+    "role": "Protagonist",
+    "gender": "male",
+    "visual_dna": "Age 27; shaved head with a single long silver streak on the right side; ice‑blue eyes; thin vertical scar across left eyebrow; black tactical coat with crimson piping, fitted dark trousers, combat boots; carries a twin‑blade staff named \"Null Edge\" that hums with faint violet light",
+    "speech_style": "Cold clipped sentences mixed with dry sarcasm, occasional Hinglish interjections like \"Abey, samajh nahi aata?\"",
+    "fatal_flaw": "Obsessive need to control every outcome, leading him to micromanage allies and ignore his own limits",
+    "secret_motive": "He secretly seeks to free his younger sister, who was also bound to the Debt‑Thread and hidden deep within the Academy’s forbidden archives",
+    "seed": 177848
+  },
+  "char_b": {
+    "slot": "B",
+    "name": "NYRA",
+    "role": "Deuteragonist / Rival / Love Interest",
+    "gender": "female",
+    "visual_dna": "Age 25; waist‑length midnight black hair styled in a high ponytail with neon teal streaks; amber eyes with a faint glow; a silver hoop earring on the right ear and a tattoo of a broken chain on her left forearm; crimson combat dress with black leather accents, thigh‑high boots; wields a compact gauntlet gun called \"Pulse Fang\" that fires concussive sound waves",
+    "speech_style": "Sharp, rapid Hinglish with witty retorts, often saying \"Kya baat hai, boss!\" before delivering a jab",
+    "fatal_flaw": "She trusts her own intuition over hard data, causing reckless gambles",
+    "secret_motive": "She is the hidden heir of the Academy’s founder and aims to resurrect the original debt‑ledger to rewrite history, unaware that doing so would erase KAIRO’s sister’s existence",
+    "seed": 934687
+  },
+  "created_at": "2026-12-30T01:36:47.966100+00:00"
+}
