@@ -1,5 +1,5 @@
 {
-  "last_check": "2026-12-30T09:38:31.004651+00:00",
+  "last_check": "2026-12-30T15:15:14.639532+00:00",
   "overall_status": "HEALTHY",
   "auto_retried_date": "2026-12-30",
   "crawl_attempts_today": {
@@ -11,7 +11,7 @@
     "brand_1_suspense": {
       "status": "HEALTHY",
       "succeeded_today_ist": true,
-      "last_run_hours_ago": 10.8,
+      "last_run_hours_ago": 16.4,
       "last_title": "Apni Kamzori Batane Ki Keemat",
       "recovery_mode": false,
       "publish_errors": []
@@ -22,7 +22,7 @@
     "brand_3_thriller": {
       "status": "HEALTHY",
       "succeeded_today_ist": true,
-      "last_run_hours_ago": 9.3,
+      "last_run_hours_ago": 14.9,
       "last_title": "Bina Hathiyaar Chalaye Poora Gang Khatam! #Shorts",
       "recovery_mode": false,
       "publish_errors": []
@@ -30,7 +30,7 @@
     "brand_4_paisa": {
       "status": "HEALTHY",
       "succeeded_today_ist": true,
-      "last_run_hours_ago": 7.9,
+      "last_run_hours_ago": 13.5,
       "last_title": "Nyra ka Khaufnak Sach! Kairo ki Behen Khatre Mein? #Shorts",
       "recovery_mode": false,
       "publish_errors": []
@@ -38,7 +38,7 @@
     "brand_5_cinedecode": {
       "status": "HEALTHY",
       "succeeded_today_ist": true,
-      "last_run_hours_ago": 5.1,
+      "last_run_hours_ago": 10.7,
       "last_title": "KAVEN vs ZURI: Ledger Reveal Shocks! #Shorts",
       "recovery_mode": false,
       "publish_errors": []
@@ -46,7 +46,7 @@
     "brand_6_world_en": {
       "status": "HEALTHY",
       "succeeded_today_ist": true,
-      "last_run_hours_ago": 6.8,
+      "last_run_hours_ago": 12.4,
       "last_title": "Why Incompetent People Always Sound So Confident",
       "recovery_mode": false,
       "publish_errors": []
