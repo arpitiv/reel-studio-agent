@@ -402,7 +402,7 @@ def render_kage_mascot_video(
     # 2. Preload mascot PNG poses & precompute static grids for fast 30 FPS CPU compositing
     pose_cache: dict[str, Image.Image] = {}
     ghost_cache: dict[str, Image.Image] = {}
-    for p in MASCOT_DIR.glob("*.png"):
+    for p in list(MASCOT_DIR.glob("*.webp")) + list(MASCOT_DIR.glob("*.png")):
         im = Image.open(p).convert("RGBA")
         # Target mascot height ~ 68% of canvas height
         target_h = int(height * 0.68)

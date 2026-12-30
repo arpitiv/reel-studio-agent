@@ -10,7 +10,7 @@
 <link rel="manifest" href="./manifest.json" />
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
 <link rel="apple-touch-icon" href="./icon-192.png" />
-<title>AIRA Studio OS v36.0</title>
+<title>AIRA Studio OS v36.1</title>
 <script src="https://cdn.jsdelivr.net/npm/tweetnacl@1.0.3/nacl-fast.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/tweetnacl-sealedbox-js@1.2.0/sealedbox.web.min.js" defer></script>
 <style>
@@ -304,7 +304,7 @@ a { color: var(--accent); text-decoration: none; }
     </div>
     <div>
       <div class="brand-title" id="headerTitle">AIRA Studio</div>
-      <div class="brand-sub" id="headerSub">v36.0 · 16-Agent Live 1-Tap HQ</div>
+      <div class="brand-sub" id="headerSub">v36.1 · 16-Agent Live 1-Tap HQ</div>
     </div>
   </div>
   <div class="top-actions">
@@ -1807,7 +1807,7 @@ function submitDeepDiveCustom() {
 }
 
 
-/* ---------------- v36.0 MASTER CONTROL CENTER (1-TAP SWITCHES + TRIAL MODE) ---------------- */
+/* ---------------- v36.1 MASTER CONTROL CENTER (1-TAP SWITCHES + TRIAL MODE) ---------------- */
 async function ghWriteJson(path, obj, commitMsg) {
   const pat = getPat();
   if (!pat) { toast('Connect GitHub PAT in Settings first'); return false; }
@@ -1821,7 +1821,7 @@ async function ghWriteJson(path, obj, commitMsg) {
     let bin = '';
     bytes.forEach((b) => { bin += String.fromCharCode(b); });
     const content = btoa(bin);
-    const putBody = { message: commitMsg || `Update ${path} via AIRA Studio v36.0`, content, branch: getBranch() };
+    const putBody = { message: commitMsg || `Update ${path} via AIRA Studio v36.1`, content, branch: getBranch() };
     if (sha) putBody.sha = sha;
     const pr = await fetch(`https://api.github.com/repos/${getRepo()}/contents/${path}`, {
       method: 'PUT',
@@ -1895,49 +1895,205 @@ function triggerTrialBrand(brandId) {
 }
 
 
-/* ---------------- v36.0 16-AGENT EMPIRE LIVE COMMAND MAP ---------------- */
+/* ---------------- v36.1 16-AGENT INTERACTIVE VISUAL WORKFLOW CANVAS ---------------- */
 const EMPIRE_AGENTS_V34 = [
-  { name: 'AIRA', role: 'Chief of Staff & Telegram HQ', tier: 'core' },
-  { name: 'Kael', role: 'Anti-Cliche Scriptwriter', tier: 'core' },
-  { name: 'Lyra', role: 'Multi-Voice TTS & VideoLingo', tier: 'core' },
-  { name: 'Soren', role: 'YT Retention & 10K Quota Guard', tier: 'core' },
-  { name: 'Orion', role: 'CI Watchdog & Self-Healing', tier: 'core' },
-  { name: 'Vex', role: '3x3 Contact-Sheet Visual QA', tier: 'core' },
-  { name: 'Ryu', role: 'Beat-Snap Edit & 2.5D Motion', tier: 'core' },
-  { name: 'Nova', role: 'YT SEO & A/B Thumbnail Studio', tier: 'core' },
-  { name: 'Zed', role: 'Fault-Finder & /10 Council', tier: 'core' },
-  { name: 'Echo', role: 'SQLite Memory Archivist', tier: 'core' },
-  { name: 'Sensei', role: 'Daily GitHub Auto-Scout (1-Tap)', tier: 'empire' },
-  { name: 'Hunter', role: '0%-Repeat Butterfly Leads', tier: 'empire' },
-  { name: 'Pulse', role: 'X/Twitter Thread Autoposter', tier: 'empire' },
-  { name: 'Dispatcher', role: 'Multi-Project YT Quota Rotator', tier: 'empire' },
-  { name: 'Vault', role: 'YT Monetization Shield & DNA', tier: 'empire' },
-  { name: 'Monetizer', role: 'Butterfly Academy UTM Funnel', tier: 'empire' }
+  { id: 'soren', stage: 1, name: 'Soren', icon: '📡', role: 'YT Retention & Scout', status: 'live', cron: '2:30 AM & 4:00 AM IST + 3x Views Sync', engine: 'agent2_analyst.py + morning_scout.py', detail: 'Tracks YouTube retention, views velocity, and feeds winning angles into Kael every morning.' },
+  { id: 'sensei', stage: 1, name: 'Sensei', icon: '🥷', role: 'GitHub Upgrade Scout', status: 'live', cron: '7:00 AM IST Daily', engine: 'sensei_repo_scout.py', detail: 'Scans verified open-source video/AI repos daily and sends 1-tap safe upgrade drafts to Telegram HQ.' },
+  { id: 'kael', stage: 2, name: 'Kael', icon: '✍️', role: 'Story & 21-Day Writer', status: 'live', cron: '3:45 AM – 7:30 AM IST (6 Channels)', engine: 'story_room.py + challenge_engine.py', detail: 'Writes standalone anime scripts (Kuro Chaal, Aka Vow, Rewind X) and auto-rotating 21-Day Kage Rise scripts.' },
+  { id: 'zed', stage: 2, name: 'Zed', icon: '⚖️', role: 'Quality Critic (/10)', status: 'live', cron: 'Inline Pre-Production Gate', engine: 'quality_council.py', detail: 'Audits every script for cold-viewer 3s hook, pacing, and zero-cliche quality before rendering.' },
+  { id: 'lyra', stage: 3, name: 'Lyra', icon: '🎬', role: 'TTS + Path-1 VFX + Kage', status: 'live', cron: '3:45 AM – 7:30 AM IST (6 Channels)', engine: 'video_producer.py + kage_mascot_engine.py + vfx_engine.py', detail: 'Renders 30 FPS CPU Shorts: Gemini/Edge Hindi VO, Path-1 Sakuga VFX (B&W impact, slashes, rain), and Kage 8-Pose Mascot kinetics.' },
+  { id: 'echo', stage: 3, name: 'Echo', icon: '🧠', role: 'SQLite Run Memory', status: 'live', cron: 'Inline Persistent Memory', engine: 'rinnsal_sqlite_memory.py', detail: 'Logs every produced topic, hook, and performance metric to guarantee 0% topic repetition.' },
+  { id: 'vex', stage: 4, name: 'Vex', icon: '👁️', role: '3x3 Visual QA Gate', status: 'live', cron: 'Pre-Upload Automatic Audit', engine: 'vex_contact_sheet_qa.py', detail: 'Generates a 3x3 contact sheet of the rendered MP4 and blocks glitched frames before upload.' },
+  { id: 'vault', stage: 4, name: 'Vault', icon: '🛡️', role: 'YT Monetization Shield', status: 'live', cron: 'Pre-Upload Safety Gate', engine: 'monetization_shield.py', detail: 'Verifies YMYL safety, original visuals, and clean metadata before publishing to YouTube & GitHub Vault.' },
+  { id: 'aira', stage: 5, name: 'AIRA', icon: '⚡', role: 'Telegram HQ & 15m Poll', status: 'live', cron: '7:30 AM Brief + Every 15m Listener', engine: 'telegram_hq_boardroom.py + telegram_hq_listener.py', detail: 'Runs the 4-Topic Telegram HQ Boardroom, Monday CEO Brief, and 1-tap Approve/Vault/Pause commands.' },
+  { id: 'orion', stage: 5, name: 'Orion', icon: '🔧', role: 'CI Self-Heal Watchdog', status: 'live', cron: '9:00 AM, 2:30 PM, 8:00 PM IST', engine: 'agent3_watchdog.py', detail: 'Audits all 6 daily runs 3x/day and auto-recovers any missed or failed GitHub Actions render.' },
+  { id: 'nova', stage: 6, name: 'Nova', icon: '🖼️', role: 'A/B Thumbnail Studio', status: 'standby', cron: 'Standby (Ready for 16:9)', engine: 'nova_thumbnail_studio.py', detail: '1280x720 A/B thumbnail scorer ready in code; kept on standby while channels focus on vertical Shorts.' },
+  { id: 'ryu', stage: 6, name: 'Ryu', icon: '✨', role: '2.5D Motion Helper', status: 'standby', cron: 'Standby (VFX in vfx_engine)', engine: 'patch_motion_renderer.py', detail: 'Motion helper module on standby; live VFX now handled directly by Path-1 vfx_engine and kage_mascot_engine.' },
+  { id: 'dispatcher', stage: 6, name: 'Dispatcher', icon: '🔀', role: 'Multi-GCP YT Rotator', status: 'standby', cron: 'Standby (Single OAuth Active)', engine: 'dispatcher_yt_rotator.py', detail: 'Multi-project quota rotator ready when daily volume scales beyond single YouTube OAuth quota.' },
+  { id: 'pulse', stage: 6, name: 'Pulse', icon: '𝕏', role: 'X/Twitter Autoposter', status: 'paused', cron: 'Off (No X_BEARER_TOKEN)', engine: 'pulse_x_autoposter.py', detail: 'Disabled: no X API key configured and no cron trigger active. Sends 0 posts until you enable it.' },
+  { id: 'hunter', stage: 6, name: 'Hunter', icon: '🎯', role: 'Butterfly Leads Scout', status: 'paused', cron: 'Paused by User (v36.1)', engine: 'hunter_butterfly_leads.py', detail: 'Paused along with all Butterfly production workflows.' },
+  { id: 'monetizer', stage: 6, name: 'Monetizer', icon: '💎', role: 'Butterfly UTM Funnel', status: 'paused', cron: 'Paused by User (v36.1)', engine: 'monetizer_funnel.py', detail: 'Paused along with all Butterfly production workflows.' }
 ];
+
+const WF_STAGES_V36 = [
+  { id: 1, tag: '01 · TRIGGER & INTEL', color: '#38BDF8' },
+  { id: 2, tag: '02 · WRITERS ROOM', color: '#A78BFA' },
+  { id: 3, tag: '03 · CPU RENDER ENGINE', color: '#F59E0B' },
+  { id: 4, tag: '04 · QA & SHIELD GATE', color: '#10B981' },
+  { id: 5, tag: '05 · PUBLISH & HQ', color: '#F43F5E' }
+];
+
+function injectWorkflowStylesV36() {
+  if (document.getElementById('airaWfStylesV36')) return;
+  const st = document.createElement('style');
+  st.id = 'airaWfStylesV36';
+  st.textContent = `
+    #empireAgentMapV34 {
+      margin-top: 16px;
+      border-radius: 22px;
+      padding: 16px 14px 18px;
+      background:
+        radial-gradient(circle at 18% 0%, rgba(245,158,11,0.14), transparent 45%),
+        radial-gradient(circle at 88% 100%, rgba(16,185,129,0.14), transparent 48%),
+        radial-gradient(rgba(148,163,184,0.14) 1px, transparent 1px),
+        #0A0D14;
+      background-size: 100% 100%, 100% 100%, 18px 18px, 100% 100%;
+      border: 1px solid rgba(148,163,184,0.22);
+      box-shadow: 0 18px 40px rgba(2,6,23,0.42);
+      color: #F8FAFC;
+      position: relative;
+      overflow: hidden;
+    }
+    .wf-head { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px; }
+    .wf-title { font-size:12px; font-weight:800; letter-spacing:0.09em; text-transform:uppercase; color:#F8FAFC; display:flex; align-items:center; gap:7px; }
+    .wf-live-dot { width:8px; height:8px; border-radius:50%; background:#10B981; box-shadow:0 0 10px #10B981; animation: wfPulse 1.8s infinite; }
+    .wf-pills { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px; align-items:center; justify-content:space-between; }
+    .wf-pill-grp { display:flex; gap:6px; flex-wrap:wrap; }
+    .wf-pill { font-size:10px; font-weight:700; padding:3px 9px; border-radius:999px; letter-spacing:0.04em; border:1px solid transparent; }
+    .wf-pill.live { background:rgba(16,185,129,0.14); color:#34D399; border-color:rgba(16,185,129,0.35); }
+    .wf-pill.standby { background:rgba(245,158,11,0.14); color:#FBBF24; border-color:rgba(245,158,11,0.32); }
+    .wf-pill.paused { background:rgba(148,163,184,0.14); color:#94A3B8; border-color:rgba(148,163,184,0.28); }
+    .wf-sim-btn { font-size:10px; font-weight:800; padding:5px 11px; border-radius:999px; border:1px solid rgba(250,204,21,0.45); background:linear-gradient(135deg, rgba(245,158,11,0.24), rgba(234,179,8,0.08)); color:#FDE68A; cursor:pointer; letter-spacing:0.04em; }
+    .wf-sim-btn:active { transform:scale(0.96); }
+    .wf-stage-lbl { font-size:9.5px; font-weight:800; letter-spacing:0.12em; color:#94A3B8; margin:0 0 6px 2px; display:flex; align-items:center; gap:6px; }
+    .wf-stage-bar { width:14px; height:3px; border-radius:2px; }
+    .wf-row { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; position:relative; z-index:2; }
+    .wf-node {
+      background:rgba(15,23,42,0.86);
+      backdrop-filter:blur(10px);
+      border:1px solid rgba(148,163,184,0.22);
+      border-radius:14px;
+      padding:10px 10px 9px;
+      cursor:pointer;
+      transition:transform 0.18s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      position:relative;
+    }
+    .wf-node:active { transform:scale(0.97); }
+    .wf-node.active-wave { border-color:#FACC15 !important; box-shadow:0 0 22px rgba(250,204,21,0.36); transform:translateY(-1px); }
+    .wf-node-top { display:flex; align-items:center; justify-content:space-between; gap:4px; }
+    .wf-node-name { font-size:12.5px; font-weight:800; color:#F8FAFC; display:flex; align-items:center; gap:5px; }
+    .wf-node-role { font-size:10.5px; color:#94A3B8; margin-top:3px; line-height:1.25; }
+    .wf-port { width:7px; height:7px; border-radius:50%; flex-shrink:0; }
+    .wf-port.live { background:#10B981; box-shadow:0 0 8px #10B981; }
+    .wf-port.standby { background:#F59E0B; box-shadow:0 0 6px rgba(245,158,11,0.7); }
+    .wf-port.paused { background:#64748B; }
+    .wf-pipe { height:24px; width:100%; display:block; margin:1px 0; overflow:visible; }
+    .wf-pipe path.base { stroke:rgba(148,163,184,0.26); stroke-width:2; fill:none; }
+    .wf-pipe path.flow { stroke-width:2.4; fill:none; stroke-dasharray:7 11; animation: wfDash 1.25s linear infinite; }
+    .wf-dock { margin-top:14px; padding-top:12px; border-top:1px dashed rgba(148,163,184,0.22); }
+    .wf-dock-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px; margin-top:7px; }
+    .wf-mini { background:rgba(15,23,42,0.58); border:1px solid rgba(148,163,184,0.16); border-radius:11px; padding:7px 8px; cursor:pointer; }
+    .wf-mini-top { display:flex; align-items:center; justify-content:space-between; }
+    .wf-mini-name { font-size:11px; font-weight:700; color:#CBD5E1; }
+    .wf-mini-sub { font-size:9px; color:#64748B; margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .wf-drawer { margin-top:12px; padding:11px 12px; border-radius:14px; background:rgba(30,41,59,0.88); border:1px solid rgba(250,204,21,0.35); display:none; }
+    .wf-drawer.open { display:block; animation: wfFade 0.18s ease; }
+    @keyframes wfDash { to { stroke-dashoffset: -36; } }
+    @keyframes wfPulse { 0%,100% { opacity:1; transform:scale(1); } 50% { opacity:0.45; transform:scale(0.85); } }
+    @keyframes wfFade { from { opacity:0; transform:translateY(4px); } to { opacity:1; transform:translateY(0); } }
+  `;
+  document.head.appendChild(st);
+}
 
 function mountEmpireAgentMapV34() {
   if (document.getElementById('empireAgentMapV34')) return;
+  injectWorkflowStylesV36();
   const host = document.querySelector('.page') || document.body;
   const box = document.createElement('section');
   box.id = 'empireAgentMapV34';
-  box.style.cssText = 'margin-top:16px;background:#FFFFFF;border:1px solid #E5E7EB;border-radius:18px;padding:14px;box-shadow:0 2px 10px rgba(15,23,42,0.045);';
-  box.innerHTML =
-    '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">' +
-      '<div style="font-size:12px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#475569;">16-Agent Empire Live Map · v36.0</div>' +
-      '<span style="font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;background:#ECFDF5;color:#059669;">16/16 ONLINE</span>' +
-    '</div>' +
-    '<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">' +
-      EMPIRE_AGENTS_V34.map((a) =>
-        '<div style="padding:9px 10px;border-radius:12px;border:1px solid #E5E7EB;background:' + (a.tier === 'empire' ? '#EEF2FF' : '#F8F9FC') + ';">' +
-          '<div style="display:flex;align-items:center;justify-content:space-between;gap:4px;">' +
-            '<span style="font-size:13px;font-weight:700;color:#0F172A;">' + a.name + '</span>' +
-            '<span style="width:7px;height:7px;border-radius:50%;background:#059669;flex-shrink:0;"></span>' +
+
+  const liveCnt = EMPIRE_AGENTS_V34.filter((a) => a.status === 'live').length;
+  const stbyCnt = EMPIRE_AGENTS_V34.filter((a) => a.status === 'standby').length;
+  const pzdCnt = EMPIRE_AGENTS_V34.filter((a) => a.status === 'paused').length;
+
+  let flowHtml = '';
+  WF_STAGES_V36.forEach((stg, idx) => {
+    const nodes = EMPIRE_AGENTS_V34.filter((a) => a.stage === stg.id);
+    flowHtml +=
+      '<div class="wf-stage-lbl"><span class="wf-stage-bar" style="background:' + stg.color + ';"></span>' + stg.tag + '</div>' +
+      '<div class="wf-row">' +
+      nodes.map((a) =>
+        '<div class="wf-node" data-agent="' + a.id + '" data-stage="' + stg.id + '" style="border-left:3px solid ' + stg.color + ';">' +
+          '<div class="wf-node-top">' +
+            '<span class="wf-node-name">' + a.icon + ' ' + a.name + '</span>' +
+            '<span class="wf-port ' + a.status + '" title="' + a.status.toUpperCase() + '"></span>' +
           '</div>' +
-          '<div style="font-size:11px;color:#475569;margin-top:2px;line-height:1.3;">' + a.role + '</div>' +
+          '<div class="wf-node-role">' + a.role + '</div>' +
         '</div>'
       ).join('') +
+      '</div>';
+    if (idx < WF_STAGES_V36.length - 1) {
+      const nextCol = WF_STAGES_V36[idx + 1].color;
+      flowHtml +=
+        '<svg class="wf-pipe" viewBox="0 0 320 24" preserveAspectRatio="none">' +
+          '<path class="base" d="M 80 0 C 80 12, 160 12, 160 24 M 240 0 C 240 12, 160 12, 160 24 M 160 12 C 160 18, 80 18, 80 24 M 160 12 C 160 18, 240 18, 240 24" />' +
+          '<path class="flow" stroke="' + nextCol + '" d="M 80 0 C 80 12, 160 12, 160 24 M 240 0 C 240 12, 160 12, 160 24" />' +
+        '</svg>';
+    }
+  });
+
+  const dockNodes = EMPIRE_AGENTS_V34.filter((a) => a.stage === 6);
+  const dockHtml =
+    '<div class="wf-dock">' +
+      '<div class="wf-stage-lbl"><span class="wf-stage-bar" style="background:#64748B;"></span>STANDBY & PAUSED MODULES (TAP TO INSPECT)</div>' +
+      '<div class="wf-dock-grid">' +
+        dockNodes.map((a) =>
+          '<div class="wf-mini" data-agent="' + a.id + '">' +
+            '<div class="wf-mini-top"><span class="wf-mini-name">' + a.icon + ' ' + a.name + '</span><span class="wf-port ' + a.status + '"></span></div>' +
+            '<div class="wf-mini-sub">' + a.status.toUpperCase() + ' · ' + a.role + '</div>' +
+          '</div>'
+        ).join('') +
+      '</div>' +
     '</div>';
+
+  box.innerHTML =
+    '<div class="wf-head">' +
+      '<div class="wf-title"><span class="wf-live-dot"></span>AIRA Agent Workflow · v36.1</div>' +
+      '<button type="button" class="wf-sim-btn" id="wfSimBtnV36">▶ Run Pulse</button>' +
+    '</div>' +
+    '<div class="wf-pills">' +
+      '<div class="wf-pill-grp">' +
+        '<span class="wf-pill live">' + liveCnt + ' LIVE</span>' +
+        '<span class="wf-pill standby">' + stbyCnt + ' STANDBY</span>' +
+        '<span class="wf-pill paused">' + pzdCnt + ' PAUSED</span>' +
+      '</div>' +
+      '<span style="font-size:10px;color:#64748B;">Tap any node</span>' +
+    '</div>' +
+    flowHtml +
+    dockHtml +
+    '<div class="wf-drawer" id="wfInspectorV36"></div>';
+
   host.appendChild(box);
+
+  const inspector = box.querySelector('#wfInspectorV36');
+  box.querySelectorAll('[data-agent]').forEach((el) => {
+    el.addEventListener('click', () => {
+      const ag = EMPIRE_AGENTS_V34.find((x) => x.id === el.getAttribute('data-agent'));
+      if (!ag) return;
+      inspector.innerHTML =
+        '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">' +
+          '<div style="font-size:13px;font-weight:800;color:#F8FAFC;">' + ag.icon + ' ' + ag.name + ' — ' + ag.role + '</div>' +
+          '<span class="wf-pill ' + ag.status + '">' + ag.status.toUpperCase() + '</span>' +
+        '</div>' +
+        '<div style="font-size:11px;color:#CBD5E1;margin-top:6px;line-height:1.4;">' + ag.detail + '</div>' +
+        '<div style="font-size:10px;color:#94A3B8;margin-top:6px;"><b>Schedule:</b> ' + ag.cron + ' &nbsp;·&nbsp; <b>Module:</b> ' + ag.engine + '</div>';
+      inspector.classList.add('open');
+    });
+  });
+
+  const simBtn = box.querySelector('#wfSimBtnV36');
+  if (simBtn) {
+    simBtn.addEventListener('click', () => {
+      WF_STAGES_V36.forEach((stg, i) => {
+        setTimeout(() => {
+          box.querySelectorAll('.wf-node[data-stage="' + stg.id + '"]').forEach((n) => {
+            n.classList.add('active-wave');
+            setTimeout(() => n.classList.remove('active-wave'), 520);
+          });
+        }, i * 320);
+      });
+    });
+  }
 }
 if (document.readyState === 'loading') {
   document.addEventListener('DOMContentLoaded', mountEmpireAgentMapV34);
