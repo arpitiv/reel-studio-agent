@@ -1,17 +1,19 @@
 #!/usr/bin/env python3
 """
-AIRA Studio OS v33.0 — Multi-Provider ₹0 LLM Failover Router + 1M Token Watchdog
-===============================================================================
+AIRA Studio OS v34.1 — Permanent 6-Provider ₹0 LLM Failover Router + Multi-Key Rotation
+=======================================================================================
 Zero-dependency Python router inspired by:
   - 0xzr/freellmpool (provider pooling & daily usage tracking)
   - shihabshahrier/freelm (cooldown + smart failover on 429/5xx/timeout)
   - dklymentiev/free-llm-api-stack (single providers.json source of truth)
 
-Automatically shifts traffic across free tiers (ExperientialLabs 1M/day ->
-NVIDIA NIM 40 RPM -> Groq -> OpenRouter Free -> Gemini Free -> Cerebras -> Bytez)
-and emits a structured MAJOR_ALERT payload when the primary 1M-token provider
-hits >=85% daily quota or fails 3 consecutive times (ready for Telegram HQ +
-Sensei auto-discovery trigger in Part 2/3).
+100% Permanent Zero-Card Free Tier Chain:
+  1. NVIDIA NIM (NVIDIA_API_KEY) — 40 RPM free
+  2. Groq (GROQ_API_KEY + GROQ_API_KEY_2 + GROQ_API_KEYS rotation) — openai/gpt-oss-120b
+  3. Google Gemini (GEMINI_API_KEY.._5 + GEMINI_API_KEYS rotation)
+  4. OpenRouter Free (OPENROUTER_API_KEY) — 200 RPD :free models
+  5. GitHub Models (built-in GITHUB_TOKEN) — 150 RPD Low / 50 RPD High free
+  6. Cloudflare Workers AI (CF_ACCOUNT_ID + CF_API_TOKEN) — 10K Neurons/day free
 """
 from __future__ import annotations
 
@@ -109,10 +111,10 @@ class LLMFailoverRouter:
 
     def _check_watchdog(self, provider_id: str) -> None:
         wd = self.config.get("watchdog", {})
-        primary = wd.get("primary_provider", "experientiallabs")
+        primary = wd.get("primary_provider", "nvidia_nim")
         if provider_id != primary:
             return
-        budget = int(wd.get("daily_token_budget", 1000000))
+        budget = int(wd.get("daily_token_budget", 0))
         warn_pct = float(wd.get("warn_threshold_pct", 85))
         fail_limit = int(wd.get("consecutive_fail_alert", 3))
 
@@ -137,12 +139,40 @@ class LLMFailoverRouter:
         prompt_chars = sum(len(str(m.get("content", ""))) for m in messages)
         return max(1, (prompt_chars + len(reply_text)) // 4)
 
+    @staticmethod
+    def _resolve_keys(cfg: Dict[str, Any], environ: Dict[str, str]) -> List[str]:
+        """Collect all unique non-empty API keys from env_keys (including comma-separated lists)."""
+        raw_names: List[str] = []
+        if isinstance(cfg.get("env_keys"), list):
+            raw_names.extend(str(k) for k in cfg["env_keys"] if k)
+        if cfg.get("env_key") and cfg["env_key"] not in raw_names:
+            raw_names.insert(0, str(cfg["env_key"]))
+        keys: List[str] = []
+        for name in raw_names:
+            val = str(environ.get(name, "")).strip()
+            if not val:
+                continue
+            for part in val.split(","):
+                k = part.strip()
+                if k and k not in keys:
+                    keys.append(k)
+        return keys
+
     def _build_request(
-        self, cfg: Dict[str, Any], api_key: str, model: str, messages: List[Dict[str, str]],
-        max_tokens: int, temperature: float
+        self,
+        cfg: Dict[str, Any],
+        api_key: str,
+        model: str,
+        messages: List[Dict[str, str]],
+        max_tokens: int,
+        temperature: float,
+        account_id: str = "",
     ) -> Tuple[str, Dict[str, str], Dict[str, Any]]:
         api_fmt = cfg.get("api_format", "openai")
         base_url = str(cfg["base_url"]).rstrip("/")
+        if "{account_id}" in base_url:
+            base_url = base_url.replace("{account_id}", account_id)
+
         if api_fmt == "gemini":
             url = f"{base_url}/models/{model}:generateContent?key={api_key}"
             contents = []
@@ -160,7 +190,7 @@ class LLMFailoverRouter:
         headers = {
             "Content-Type": "application/json",
             "Authorization": f"Bearer {api_key}",
-            "User-Agent": "AIRA-Studio-OS/33.0",
+            "User-Agent": "AIRA-Studio-OS/34.1",
         }
         payload = {
             "model": model,
@@ -192,7 +222,7 @@ class LLMFailoverRouter:
         temperature: float = 0.7,
         env: Optional[Dict[str, str]] = None,
     ) -> Dict[str, Any]:
-        """Try providers in priority order with silent 429/5xx/timeout failover."""
+        """Try providers (and each rotated key per provider) with silent 429/5xx/timeout failover."""
         environ = env if env is not None else os.environ
         providers = self.config.get("providers", {})
         chain = order or self.config.get("default_order", list(providers.keys()))
@@ -203,10 +233,19 @@ class LLMFailoverRouter:
             cfg = providers.get(pid)
             if not cfg:
                 continue
-            api_key = environ.get(cfg.get("env_key", ""), "").strip()
-            if not api_key:
+
+            account_id = ""
+            if cfg.get("account_id_env"):
+                account_id = str(environ.get(cfg["account_id_env"], "")).strip()
+                if not account_id:
+                    errors.append({"provider": pid, "reason": f"missing_{cfg['account_id_env']}"})
+                    continue
+
+            keys = self._resolve_keys(cfg, environ)
+            if not keys:
                 errors.append({"provider": pid, "reason": "missing_key"})
                 continue
+
             cd_until = float(self.state["cooldown_until"].get(pid, 0))
             if cd_until > now:
                 errors.append({"provider": pid, "reason": "cooldown", "retry_in_s": round(cd_until - now, 1)})
@@ -214,45 +253,53 @@ class LLMFailoverRouter:
 
             model = (cfg.get("models") or [""])[0]
             timeout_s = int(cfg.get("timeout_s", 25))
-            url, headers, payload = self._build_request(cfg, api_key, model, messages, max_tokens, temperature)
-            status, body = self.transport(url, headers, payload, timeout_s)
+            provider_failed_all_keys = True
+            last_status = 500
 
-            if status == 200:
-                try:
-                    reply, reported_tokens = self._parse_reply(cfg.get("api_format", "openai"), body)
-                    used = reported_tokens if reported_tokens is not None else self._estimate_tokens(messages, reply)
-                    self.state["tokens_used"][pid] = int(self.state["tokens_used"].get(pid, 0)) + used
-                    self.state["requests_ok"][pid] = int(self.state["requests_ok"].get(pid, 0)) + 1
-                    self.state["consecutive_fails"][pid] = 0
-                    self.state["cooldown_until"].pop(pid, None)
-                    self._check_watchdog(pid)
-                    self._save_state()
-                    return {
-                        "ok": True,
-                        "provider": pid,
-                        "model": model,
-                        "content": reply,
-                        "tokens_used": used,
-                        "failover_chain_errors": errors,
-                        "alerts": list(self.alerts),
-                    }
-                except Exception as exc:
-                    status, body = 502, f"parse_error: {exc}"
+            for key_idx, api_key in enumerate(keys, start=1):
+                url, headers, payload = self._build_request(
+                    cfg, api_key, model, messages, max_tokens, temperature, account_id=account_id
+                )
+                status, body = self.transport(url, headers, payload, timeout_s)
 
-            # Failure path: record failure + cooldown + watchdog check
-            self.state["requests_fail"][pid] = int(self.state["requests_fail"].get(pid, 0)) + 1
-            self.state["consecutive_fails"][pid] = int(self.state["consecutive_fails"].get(pid, 0)) + 1
-            # 429 gets longer cooldown; 5xx/timeout gets short cooldown
-            mult = 2 if status == 429 else 1
-            self.state["cooldown_until"][pid] = now + (self.cooldown_s * mult)
-            self._check_watchdog(pid)
-            self._save_state()
-            errors.append({"provider": pid, "status": status, "reason": body[:180]})
+                if status == 200:
+                    try:
+                        reply, reported_tokens = self._parse_reply(cfg.get("api_format", "openai"), body)
+                        used = reported_tokens if reported_tokens is not None else self._estimate_tokens(messages, reply)
+                        self.state["tokens_used"][pid] = int(self.state["tokens_used"].get(pid, 0)) + used
+                        self.state["requests_ok"][pid] = int(self.state["requests_ok"].get(pid, 0)) + 1
+                        self.state["consecutive_fails"][pid] = 0
+                        self.state["cooldown_until"].pop(pid, None)
+                        self._check_watchdog(pid)
+                        self._save_state()
+                        return {
+                            "ok": True,
+                            "provider": pid,
+                            "key_slot": key_idx,
+                            "model": model,
+                            "content": reply,
+                            "tokens_used": used,
+                            "failover_chain_errors": errors,
+                            "alerts": list(self.alerts),
+                        }
+                    except Exception as exc:
+                        status, body = 502, f"parse_error: {exc}"
+
+                last_status = status
+                errors.append({"provider": pid, "key_slot": key_idx, "status": status, "reason": body[:180]})
+
+            if provider_failed_all_keys:
+                self.state["requests_fail"][pid] = int(self.state["requests_fail"].get(pid, 0)) + 1
+                self.state["consecutive_fails"][pid] = int(self.state["consecutive_fails"].get(pid, 0)) + 1
+                mult = 2 if last_status == 429 else 1
+                self.state["cooldown_until"][pid] = now + (self.cooldown_s * mult)
+                self._check_watchdog(pid)
+                self._save_state()
 
         # All providers exhausted -> emit total exhaustion MAJOR_ALERT
         alert = self._emit_watchdog_alert(
             f"all_providers_exhausted_{self.state['date']}",
-            f"All {len(chain)} free LLM providers failed or lacked keys.",
+            f"All {len(chain)} permanent free LLM providers failed or lacked keys.",
             "ALL",
         )
         return {
@@ -265,8 +312,8 @@ class LLMFailoverRouter:
 
     def get_usage_report(self) -> Dict[str, Any]:
         wd = self.config.get("watchdog", {})
-        primary = wd.get("primary_provider", "experientiallabs")
-        budget = int(wd.get("daily_token_budget", 1000000))
+        primary = wd.get("primary_provider", "nvidia_nim")
+        budget = int(wd.get("daily_token_budget", 0))
         used_primary = int(self.state["tokens_used"].get(primary, 0))
         return {
             "date": self.state["date"],

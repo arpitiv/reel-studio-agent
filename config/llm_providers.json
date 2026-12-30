@@ -1,97 +1,99 @@
 {
-  "version": "1.0.0",
+  "version": "1.1.0",
   "default_order": [
-    "experientiallabs",
     "nvidia_nim",
     "groq",
-    "openrouter_free",
     "gemini_free",
-    "cerebras",
-    "bytez"
+    "openrouter_free",
+    "github_models",
+    "cloudflare_ai"
   ],
   "watchdog": {
-    "primary_provider": "experientiallabs",
-    "daily_token_budget": 1000000,
+    "primary_provider": "nvidia_nim",
+    "daily_token_budget": 0,
     "warn_threshold_pct": 85,
     "consecutive_fail_alert": 3
   },
   "providers": {
-    "experientiallabs": {
-      "label": "ExperientialLabs (1M Free/Day)",
-      "api_format": "openai",
-      "base_url": "https://api.experientiallabs.ai/v1",
-      "env_key": "EXPERIENTIALLABS_API_KEY",
-      "models": ["deepseek-v4.1-flash", "gpt-6-luna", "claude-haiku-5.5"],
-      "rpm_limit": 30,
-      "daily_token_limit": 1000000,
-      "timeout_s": 25,
-      "cost_tier": "free_promo"
-    },
     "nvidia_nim": {
-      "label": "NVIDIA NIM Free (40 RPM)",
+      "label": "NVIDIA NIM Permanent Free (40 RPM)",
       "api_format": "openai",
       "base_url": "https://integrate.api.nvidia.com/v1",
       "env_key": "NVIDIA_API_KEY",
+      "env_keys": ["NVIDIA_API_KEY", "NVIDIA_API_KEY_2"],
       "models": ["meta/llama-3.3-70b-instruct", "deepseek-ai/deepseek-r1"],
       "rpm_limit": 40,
       "daily_token_limit": 0,
       "timeout_s": 30,
-      "cost_tier": "free"
+      "cost_tier": "permanent_free"
     },
     "groq": {
-      "label": "Groq Free Fast",
+      "label": "Groq Permanent Free (Multi-Key Rotation)",
       "api_format": "openai",
       "base_url": "https://api.groq.com/openai/v1",
       "env_key": "GROQ_API_KEY",
-      "models": ["llama-3.3-70b-versatile", "llama-3.1-8b-instant"],
+      "env_keys": ["GROQ_API_KEY", "GROQ_API_KEY_2", "GROQ_API_KEYS"],
+      "models": ["openai/gpt-oss-120b", "openai/gpt-oss-20b"],
       "rpm_limit": 30,
       "daily_token_limit": 500000,
       "timeout_s": 18,
-      "cost_tier": "free"
-    },
-    "openrouter_free": {
-      "label": "OpenRouter Free Tier",
-      "api_format": "openai",
-      "base_url": "https://openrouter.ai/api/v1",
-      "env_key": "OPENROUTER_API_KEY",
-      "models": ["deepseek/deepseek-chat:free", "meta-llama/llama-3.3-70b-instruct:free"],
-      "rpm_limit": 20,
-      "daily_token_limit": 0,
-      "timeout_s": 30,
-      "cost_tier": "free"
+      "cost_tier": "permanent_free"
     },
     "gemini_free": {
-      "label": "Google Gemini Free",
+      "label": "Google Gemini Free (5-Key Rotation)",
       "api_format": "gemini",
       "base_url": "https://generativelanguage.googleapis.com/v1beta",
       "env_key": "GEMINI_API_KEY",
+      "env_keys": [
+        "GEMINI_API_KEY",
+        "GEMINI_API_KEY_2",
+        "GEMINI_API_KEY_3",
+        "GEMINI_API_KEY_4",
+        "GEMINI_API_KEY_5",
+        "GEMINI_API_KEYS"
+      ],
       "models": ["gemini-2.5-flash"],
       "rpm_limit": 15,
       "daily_token_limit": 0,
       "timeout_s": 25,
-      "cost_tier": "free"
+      "cost_tier": "permanent_free"
     },
-    "cerebras": {
-      "label": "Cerebras Free Ultra-Fast",
+    "openrouter_free": {
+      "label": "OpenRouter Permanent Free (200 RPD)",
       "api_format": "openai",
-      "base_url": "https://api.cerebras.ai/v1",
-      "env_key": "CEREBRAS_API_KEY",
-      "models": ["llama-3.3-70b"],
-      "rpm_limit": 30,
-      "daily_token_limit": 1000000,
-      "timeout_s": 15,
-      "cost_tier": "free"
-    },
-    "bytez": {
-      "label": "Bytez Model API Free",
-      "api_format": "openai",
-      "base_url": "https://api.bytez.com/models/v2/openai/v1",
-      "env_key": "BYTEZ_API_KEY",
-      "models": ["meta-llama/Llama-3.3-70B-Instruct"],
+      "base_url": "https://openrouter.ai/api/v1",
+      "env_key": "OPENROUTER_API_KEY",
+      "env_keys": ["OPENROUTER_API_KEY", "OPENROUTER_API_KEY_2"],
+      "models": ["deepseek/deepseek-chat:free", "meta-llama/llama-3.3-70b-instruct:free"],
       "rpm_limit": 20,
       "daily_token_limit": 0,
       "timeout_s": 30,
-      "cost_tier": "free"
+      "cost_tier": "permanent_free"
+    },
+    "github_models": {
+      "label": "GitHub Models Built-In Free (GITHUB_TOKEN)",
+      "api_format": "openai",
+      "base_url": "https://models.github.ai/inference",
+      "env_key": "GITHUB_TOKEN",
+      "env_keys": ["GITHUB_TOKEN"],
+      "models": ["openai/gpt-4.1-mini", "openai/gpt-4.1-nano"],
+      "rpm_limit": 15,
+      "daily_token_limit": 0,
+      "timeout_s": 25,
+      "cost_tier": "permanent_free"
+    },
+    "cloudflare_ai": {
+      "label": "Cloudflare Workers AI Free (10K Neurons/Day)",
+      "api_format": "openai",
+      "base_url": "https://api.cloudflare.com/client/v4/accounts/{account_id}/ai/v1",
+      "env_key": "CF_API_TOKEN",
+      "env_keys": ["CF_API_TOKEN"],
+      "account_id_env": "CF_ACCOUNT_ID",
+      "models": ["@cf/meta/llama-3.3-70b-instruct-fp8-fast"],
+      "rpm_limit": 20,
+      "daily_token_limit": 0,
+      "timeout_s": 25,
+      "cost_tier": "permanent_free"
     }
   }
 }

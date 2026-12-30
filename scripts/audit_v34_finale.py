@@ -86,12 +86,12 @@ def main() -> int:
     idx_txt = (ROOT / "studio" / "index.html").read_text(encoding="utf-8")
     sw_txt = (ROOT / "studio" / "sw.js").read_text(encoding="utf-8")
     pwa_ok = (
-        "<title>AIRA Studio OS v34.0</title>" in idx_txt
-        and "v34.0 · 16-Agent Empire Finale" in idx_txt
+        "<title>AIRA Studio OS v34.1</title>" in idx_txt
+        and "v34.1 · 16-Agent Permanent Autopilot" in idx_txt
         and "mountEmpireAgentMapV34" in idx_txt
-        and "aira-studio-os-v34-0-0" in sw_txt
+        and "aira-studio-os-v34-1-0" in sw_txt
     )
-    record("3. PWA v34.0 Parity + 16-Agent Map", pwa_ok, "index.html & sw.js locked to v34.0")
+    record("3. PWA v34.1 Parity + 16-Agent Map", pwa_ok, "index.html & sw.js locked to v34.1")
 
     # 4. JS Syntax Check (node --check)
     js_errs = []
@@ -114,13 +114,26 @@ def main() -> int:
     # 5-10. Part 1 & Part 2 Regressions
     with tempfile.TemporaryDirectory() as td:
         tdir = Path(td)
-        router = LLMFailoverRouter(
-            state_path=tdir / "llm.json",
-            cooldown_s=1,
-            transport=lambda u, h, p, t: (429, "limit") if "experientiallabs" in u else (200, json.dumps({"choices": [{"message": {"content": "ok"}}], "usage": {"total_tokens": 20}})),
+        def _mock_llm(u, h, p, t):
+            auth = h.get("Authorization", "")
+            if "nvidia.com" in u or "groq_k1" in auth:
+                return 429, "rate_limit"
+            if "api.groq.com" in u and "groq_k2" in auth:
+                return 200, json.dumps({"choices": [{"message": {"content": "ok_groq2"}}], "usage": {"total_tokens": 22}})
+            if "models.github.ai" in u or "api.cloudflare.com" in u:
+                return 200, json.dumps({"choices": [{"message": {"content": "ok_fallback"}}], "usage": {"total_tokens": 18}})
+            return 500, "unexpected"
+
+        router = LLMFailoverRouter(state_path=tdir / "llm.json", cooldown_s=1, transport=_mock_llm)
+        r_llm = router.chat([{"role": "user", "content": "hi"}], env={"NVIDIA_API_KEY": "nv1", "GROQ_API_KEY": "groq_k1", "GROQ_API_KEY_2": "groq_k2"})
+        r_gh = router.chat([{"role": "user", "content": "hi"}], order=["github_models"], env={"GITHUB_TOKEN": "gh_tok"})
+        r_cf = router.chat([{"role": "user", "content": "hi"}], order=["cloudflare_ai"], env={"CF_ACCOUNT_ID": "acc123", "CF_API_TOKEN": "cf_tok"})
+        ok_llm = (
+            r_llm["ok"] and r_llm["provider"] == "groq" and r_llm.get("key_slot") == 2 and r_llm.get("model") == "openai/gpt-oss-120b"
+            and r_gh["ok"] and r_gh["provider"] == "github_models"
+            and r_cf["ok"] and r_cf["provider"] == "cloudflare_ai"
         )
-        r_llm = router.chat([{"role": "user", "content": "hi"}], env={"EXPERIENTIALLABS_API_KEY": "a", "NVIDIA_API_KEY": "b"})
-        record("5. [Reg P1] LLM Failover Router", r_llm["ok"] and r_llm["provider"] == "nvidia_nim")
+        record("5. [Reg P1] 6-Provider Multi-Key LLM Failover", ok_llm, f"groq_slot={r_llm.get('key_slot')}, gh={r_gh['ok']}, cf={r_cf['ok']}")
 
         v_wav = tdir / "v.wav"
         r_tts = synthesize_multivoice_script("[Narrator] Watch this level.\n[Kuro] Liquidity trap!", v_wav, work_dir=tdir / "t", allow_tone_fallback=True)
@@ -266,7 +279,7 @@ def main() -> int:
         f"skills={len(cat.get('skills', []))}, missing={len(missing_sk)}",
     )
 
-    print(f"\n=== FINALE v34.0 AUDIT SUMMARY: {passed} PASS / {failed} FAIL ===")
+    print(f"\n=== FINALE v34.1 AUDIT SUMMARY: {passed} PASS / {failed} FAIL ===")
     return 0 if failed == 0 else 1
 
 
