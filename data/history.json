@@ -6753,6 +6753,68 @@
         "likes": null,
         "comments": null
       }
+    },
+    {
+      "timestamp": "2026-12-30T01:42:49.641055+00:00",
+      "brand_id": "brand_4_paisa",
+      "blueprint_id": "anime_revenge_regression",
+      "song_mode": false,
+      "story_ad_mode": false,
+      "song_id": "",
+      "title": "Nyra ka Khaufnak Sach! Kairo ki Behen Khatre Mein? #Shorts",
+      "hook": "THE ZERO-SUM DEBT Episode 04",
+      "caption": "Ancient ledger khulte hi badal gayi poori jung! Kya Nyra Kairo ko dokha degi?\n#AnimeHindi #SoloLeveling #AnimeReels #ActionAnime #Kairo #JujutsuKaisen #MangaEdit #HindiDub",
+      "tags": [
+        "anime shorts",
+        "hindi anime",
+        "manhwa",
+        "revenge regression",
+        "THE ZERO-SUM DEBT"
+      ],
+      "topic": "THE ZERO-SUM DEBT — EP 04",
+      "summary": "Chain of Truth",
+      "template": "mohalla_paradox",
+      "recovery_mode": false,
+      "duration": 49.84,
+      "beats_count": 14,
+      "quality_score": 9,
+      "visual_score": 9,
+      "visual_fixes": 0,
+      "aira_verdict": "Ultra-Max Anime Cinema v31.0 (14/14 Real 2D Panels · EP 04/10)",
+      "image_providers": [
+        "cf_flux_s4"
+      ],
+      "tts_engine": "gemini_ultramax_v31",
+      "publish": {
+        "vault": {
+          "status": "ok",
+          "asset_id": 968699130,
+          "blob_sha": "89b6721345a45ebf37f96b8ea55e38b1673391b7",
+          "filename": "brand_4_paisa_20261230_0134_Nyra_ka_Khaufnak_Sach_Kairo_ki_Behen.mp4",
+          "asset_api_url": "https://api.github.com/repos/arpitiv/reel-studio-agent/releases/assets/968699130",
+          "download_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/reels-vault/brand_4_paisa_20261230_0134_Nyra_ka_Khaufnak_Sach_Kairo_ki_Behen.mp4",
+          "size_bytes": 24379285
+        },
+        "drive": {
+          "status": "skipped",
+          "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy."
+        },
+        "instagram": {
+          "status": "ok",
+          "provider": "make_webhook",
+          "ig_user_id": "17841427547834387",
+          "response": "Accepted"
+        },
+        "youtube": {
+          "status": "ok",
+          "video_id": "rcK1tBHMuJ8"
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
     }
   ]
 }
