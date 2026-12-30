@@ -1,0 +1,46 @@
+name: AIRA HQ Telegram 1-Tap & Command Listener
+
+on:
+  schedule:
+    - cron: '*/15 * * * *' # Polls every 15 minutes (₹0/month)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: telegram-hq-listener
+  cancel-in-progress: false
+
+jobs:
+  listen-hq:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Poll Telegram HQ for 1-Tap Buttons & Commands
+        run: python3 -u agents/telegram_hq_listener.py
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_HQ_CHAT_ID: ${{ secrets.TELEGRAM_HQ_CHAT_ID }}
+          TG_TOPIC_ALERTS_MAJOR: ${{ secrets.TG_TOPIC_ALERTS_MAJOR }}
+          TG_TOPIC_DAILY_BRIEF: ${{ secrets.TG_TOPIC_DAILY_BRIEF }}
+          TG_TOPIC_SENSEI: ${{ secrets.TG_TOPIC_SENSEI }}
+          TG_TOPIC_WAR_ROOM: ${{ secrets.TG_TOPIC_WAR_ROOM }}
+
+      - name: Commit HQ Decisions & Offset (Only If Changed)
+        run: |
+          git config user.name "AIRA Studio Bot"
+          git config user.email "bot@reelstudio.local"
+          git add data/telegram_offset.json data/approved_upgrades.json data/aira_hq_memory.db studio-config.json 2>/dev/null || true
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(hq): sync Telegram 1-Tap decisions & commands"
+            git pull --rebase --autostash origin main || true
+            git push
+          fi

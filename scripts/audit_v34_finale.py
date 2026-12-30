@@ -86,12 +86,12 @@ def main() -> int:
     idx_txt = (ROOT / "studio" / "index.html").read_text(encoding="utf-8")
     sw_txt = (ROOT / "studio" / "sw.js").read_text(encoding="utf-8")
     pwa_ok = (
-        "<title>AIRA Studio OS v35.0</title>" in idx_txt
-        and "v35.0 · 16-Agent Live Production Engine" in idx_txt
+        "<title>AIRA Studio OS v35.1</title>" in idx_txt
+        and "v35.1 · 16-Agent Live 1-Tap HQ" in idx_txt
         and "mountEmpireAgentMapV34" in idx_txt
-        and "aira-studio-os-v35-0-0" in sw_txt
+        and "aira-studio-os-v35-1-0" in sw_txt
     )
-    record("3. PWA v35.0 Parity + 16-Agent Map", pwa_ok, "index.html & sw.js locked to v35.0")
+    record("3. PWA v35.1 Parity + 16-Agent Map", pwa_ok, "index.html & sw.js locked to v35.1")
 
     # 4. JS Syntax Check (node --check)
     js_errs = []
@@ -298,7 +298,51 @@ def main() -> int:
     )
     record("23. [v35.0] Live Pipeline Wiring", wire_ok, "story_room + video_producer(2x) + agent1 + daily_creator + briefing")
 
-    print(f"\n=== FINALE v35.0 AUDIT SUMMARY: {passed} PASS / {failed} FAIL ===")
+
+    # 24. [v35.1] Telegram 1-Tap Listener & Live Commands
+    from agents.telegram_hq_listener import TelegramHQListener
+    with tempfile.TemporaryDirectory() as td:
+        tdir = Path(td)
+        cfg_f = tdir / "cfg.json"
+        cfg_f.write_text(json.dumps({"global": {"pause_all_autopilot": False}, "brands": [{"id": "b1", "enabled": True}]}), encoding="utf-8")
+        calls = []
+        mock_updates = [
+            {"update_id": 100, "message": {"chat": {"id": -9999}, "text": "/pause"}},
+            {"update_id": 101, "callback_query": {"id": "cq1", "data": "approve:sensei_demo", "message": {"chat": {"id": -1006065840238}, "message_thread_id": 5}}},
+            {"update_id": 102, "message": {"chat": {"id": -1006065840238}, "message_thread_id": 4, "text": "/pause"}},
+            {"update_id": 103, "message": {"chat": {"id": -1006065840238}, "message_thread_id": 4, "text": "/status"}},
+            {"update_id": 104, "message": {"chat": {"id": -1006065840238}, "message_thread_id": 4, "text": "/resume"}},
+        ]
+        def _mock_tg(url, payload):
+            calls.append((url.rsplit("/", 1)[-1], payload))
+            if url.endswith("/getUpdates"):
+                return 200, json.dumps({"ok": True, "result": mock_updates})
+            return 200, json.dumps({"ok": True, "result": True})
+
+        lis = TelegramHQListener(
+            bot_token="123:T",
+            hq_chat_id="-1006065840238",
+            offset_path=tdir / "off.json",
+            config_path=cfg_f,
+            history_path=tdir / "hist.json",
+            approved_upgrades_path=tdir / "upg.json",
+            memory=AiraSQLiteMemory(db_path=tdir / "hq.db"),
+            api_call=_mock_tg,
+        )
+        r_lis = lis.poll_once()
+        final_cfg = json.loads(cfg_f.read_text(encoding="utf-8"))
+        upg = json.loads((tdir / "upg.json").read_text(encoding="utf-8"))
+        ok_lis = (
+            r_lis["ok"]
+            and r_lis["last_update_id"] == 104
+            and r_lis["processed_count"] == 4
+            and final_cfg["global"]["pause_all_autopilot"] is False
+            and upg["decisions"][0]["approval_id"] == "sensei_demo"
+            and any(m == "answerCallbackQuery" for m, _ in calls)
+        )
+        record("24. [v35.1] Telegram 1-Tap Listener", ok_lis, f"processed={r_lis['processed_count']}, offset={r_lis['last_update_id']}")
+
+    print(f"\n=== FINALE v35.1 AUDIT SUMMARY: {passed} PASS / {failed} FAIL ===")
     return 0 if failed == 0 else 1
 
 

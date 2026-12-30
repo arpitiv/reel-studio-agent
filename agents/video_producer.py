@@ -1491,10 +1491,8 @@ def _run_v35_pre_upload_shield_and_qa(brand: dict, plan: dict, out_mp4: Path, re
                 approval_id=f"shield_{brand.get('id', 'ch')[:10]}_{slug}",
                 title=_html.escape(f"Upload Held by Shield: {brand.get('name', brand.get('id', 'Channel'))}"),
                 summary=(
-                    f"Video: <b>{_html.escape(str(plan.get('title', ''))[:90])}</b>
-"
-                    f"Reason: {reason_txt}
-"
+                    f"Video: <b>{_html.escape(str(plan.get('title', ''))[:90])}</b>\n"
+                    f"Reason: {reason_txt}\n"
                     f"<i>Saved safely to Vault/Drive. Zero risky YouTube upload.</i>"
                 ),
                 topic="alerts-major",
