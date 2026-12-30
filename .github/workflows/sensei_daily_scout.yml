@@ -26,14 +26,46 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Run Sensei Daily Auto-Scout (Never Auto-Merges)
+      - name: Run Sensei Daily Auto-Scout + Dispatch Telegram 1-Tap Cards
         run: |
           python3 - << 'EOF'
-          import json, os
+          import json, os, re
           from agents.sensei_repo_scout import run_daily_scout
+          from agents.telegram_hq_boardroom import TelegramHQBoardroom
+
           urgent = os.environ.get("URGENT_LLM", "false").lower() == "true"
           res = run_daily_scout(urgent_free_llm_only=urgent)
           print(json.dumps(res, indent=2))
+
+          hq = TelegramHQBoardroom()
+          cards = res.get("telegram_cards") or []
+          tg_results = []
+          if cards:
+              for card in cards:
+                  title = card.get("title", "Sensei Upgrade Proposal")
+                  slug = re.sub(r"[^a-z0-9]+", "_", title.lower()).strip("_")[:36]
+                  body = (
+                      f"Pillar: <b>{card.get('pillar', 'general')}</b> | Stars: <b>{card.get('stars', 0)}</b>\n"
+                      f"{card.get('summary', '')}\n"
+                      f"Draft: <code>{os.path.basename(card.get('draft_file', ''))}</code>\n"
+                      f"<i>Auto-merge is OFF — tap below to approve or vault.</i>"
+                  )
+                  tg_results.append(
+                      hq.post_major_approval_card(
+                          approval_id=f"sensei_{slug}",
+                          title=title,
+                          body=body,
+                          topic="sensei-upgrades",
+                      )
+                  )
+          else:
+              tg_results.append(
+                  hq.log_minor_event(
+                      "Sensei",
+                      f"Daily scout checked {res.get('rejected_count', 0)} repos — 0 met strict MIT/Apache CPU gate today.",
+                  )
+              )
+          print("TELEGRAM_DISPATCH:", json.dumps(tg_results, indent=2))
           EOF
         env:
           URGENT_LLM: ${{ github.event.inputs.urgent_free_llm_only || 'false' }}
@@ -46,6 +78,12 @@ jobs:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
           CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_HQ_CHAT_ID: ${{ secrets.TELEGRAM_HQ_CHAT_ID }}
+          TG_TOPIC_ALERTS_MAJOR: ${{ secrets.TG_TOPIC_ALERTS_MAJOR }}
+          TG_TOPIC_DAILY_BRIEF: ${{ secrets.TG_TOPIC_DAILY_BRIEF }}
+          TG_TOPIC_SENSEI: ${{ secrets.TG_TOPIC_SENSEI }}
+          TG_TOPIC_WAR_ROOM: ${{ secrets.TG_TOPIC_WAR_ROOM }}
 
       - name: Upload Sensei Draft Proposals Artifact
         if: always()

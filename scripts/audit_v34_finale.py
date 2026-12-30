@@ -86,12 +86,12 @@ def main() -> int:
     idx_txt = (ROOT / "studio" / "index.html").read_text(encoding="utf-8")
     sw_txt = (ROOT / "studio" / "sw.js").read_text(encoding="utf-8")
     pwa_ok = (
-        "<title>AIRA Studio OS v34.1</title>" in idx_txt
-        and "v34.1 · 16-Agent Permanent Autopilot" in idx_txt
+        "<title>AIRA Studio OS v34.2</title>" in idx_txt
+        and "v34.2 · 16-Agent Live Telegram HQ" in idx_txt
         and "mountEmpireAgentMapV34" in idx_txt
-        and "aira-studio-os-v34-1-0" in sw_txt
+        and "aira-studio-os-v34-2-0" in sw_txt
     )
-    record("3. PWA v34.1 Parity + 16-Agent Map", pwa_ok, "index.html & sw.js locked to v34.1")
+    record("3. PWA v34.2 Parity + 16-Agent Map", pwa_ok, "index.html & sw.js locked to v34.2")
 
     # 4. JS Syntax Check (node --check)
     js_errs = []
@@ -279,7 +279,7 @@ def main() -> int:
         f"skills={len(cat.get('skills', []))}, missing={len(missing_sk)}",
     )
 
-    print(f"\n=== FINALE v34.1 AUDIT SUMMARY: {passed} PASS / {failed} FAIL ===")
+    print(f"\n=== FINALE v34.2 AUDIT SUMMARY: {passed} PASS / {failed} FAIL ===")
     return 0 if failed == 0 else 1
 
 
