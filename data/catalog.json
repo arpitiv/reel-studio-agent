@@ -111,6 +111,20 @@
             "cf_flux_s4"
           ],
           "rendered_at": "2026-12-29T10:33:17.625086+00:00"
+        },
+        {
+          "ep": 3,
+          "brand_id": "brand_3_thriller",
+          "title": "Echoed Deception",
+          "youtube_title": "Bina Hathiyaar Chalaye Poora Gang Khatam! #Shorts",
+          "caption_hashtags": "Riv ne toote crystal se dushman ko aapas mein bhida diya! Kya ye uski maa ki aakhri chaal thi?\n#AnimeHindi #NeonShadowUsury #SoloLeveling #AnimeReels #DarkAnime #HindiDub #OtakuIndia #MindGames",
+          "short_9x16_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/season-brand_3_thriller_s1_20261227_0004/brand_3_thriller_s1_20261227_0004_ep03_9x16.mp4",
+          "movie_16x9_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/season-brand_3_thriller_s1_20261227_0004/brand_3_thriller_s1_20261227_0004_ep03_16x9.mp4",
+          "short_duration_s": 46.76,
+          "clean_duration_s": 44.56,
+          "panels_count": 14,
+          "real_panels_count": 14,
+          "rendered_at": "2026-12-30T00:21:40.207374+00:00"
         }
       ],
       "full_movie": null
@@ -223,5 +237,5 @@
       "full_movie": null
     }
   },
-  "updated_at": "2026-12-29T10:33:17.625453+00:00"
+  "updated_at": "2026-12-30T00:21:40.207892+00:00"
 }

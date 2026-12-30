@@ -6691,6 +6691,68 @@
       "brand_id": "brand_2_whatif",
       "title": "FAILED_RUN",
       "error": "HARD ART GATE BLOCKED UPLOAD: Only 0/14 real anime panels generated (need >= 11). Check CF_ACCOUNTS / GEMINI_API_KEYS / HF_TOKEN — ZERO broken video uploaded!"
+    },
+    {
+      "timestamp": "2026-12-30T00:23:14.338285+00:00",
+      "brand_id": "brand_3_thriller",
+      "blueprint_id": "anime_action_romance",
+      "song_mode": false,
+      "story_ad_mode": false,
+      "song_id": "",
+      "title": "Bina Hathiyaar Chalaye Poora Gang Khatam! #Shorts",
+      "hook": "THE NEON SHADOW USURY Episode 03",
+      "caption": "Riv ne toote crystal se dushman ko aapas mein bhida diya! Kya ye uski maa ki aakhri chaal thi?\n#AnimeHindi #NeonShadowUsury #SoloLeveling #AnimeReels #DarkAnime #HindiDub #OtakuIndia #MindGames",
+      "tags": [
+        "anime shorts",
+        "hindi anime",
+        "manhwa",
+        "action romance",
+        "THE NEON SHADOW USURY"
+      ],
+      "topic": "THE NEON SHADOW USURY — EP 03",
+      "summary": "Echoed Deception",
+      "template": "unturned_suspense",
+      "recovery_mode": false,
+      "duration": 46.76,
+      "beats_count": 14,
+      "quality_score": 9,
+      "visual_score": 9,
+      "visual_fixes": 0,
+      "aira_verdict": "Ultra-Max Anime Cinema v31.0 (14/14 Real 2D Panels · EP 03/10)",
+      "image_providers": [
+        "cf_flux_s4"
+      ],
+      "tts_engine": "gemini_ultramax_v31",
+      "publish": {
+        "vault": {
+          "status": "ok",
+          "asset_id": 968361996,
+          "blob_sha": "c4e1ea21e524a8d65349623ed622e9f15f0a2241",
+          "filename": "brand_3_thriller_20261230_0011_Bina_Hathiyaar_Chalaye_Poora_Gang_Kh.mp4",
+          "asset_api_url": "https://api.github.com/repos/arpitiv/reel-studio-agent/releases/assets/968361996",
+          "download_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/reels-vault/brand_3_thriller_20261230_0011_Bina_Hathiyaar_Chalaye_Poora_Gang_Kh.mp4",
+          "size_bytes": 22797078
+        },
+        "drive": {
+          "status": "skipped",
+          "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy."
+        },
+        "instagram": {
+          "status": "ok",
+          "provider": "make_webhook",
+          "ig_user_id": "17841460487644024",
+          "response": "Accepted"
+        },
+        "youtube": {
+          "status": "ok",
+          "video_id": "ss4BumUTvBI"
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
     }
   ]
 }
