@@ -6883,6 +6883,68 @@
         "likes": null,
         "comments": null
       }
+    },
+    {
+      "timestamp": "2026-12-30T04:31:51.730968+00:00",
+      "brand_id": "brand_5_cinedecode",
+      "blueprint_id": "anime_underdog_action",
+      "song_mode": false,
+      "story_ad_mode": false,
+      "song_id": "",
+      "title": "KAVEN vs ZURI: Ledger Reveal Shocks! #Shorts",
+      "hook": "SILENT CHESS HEIRS Episode 04",
+      "caption": "KAVEN ki birth name ledger mein, ZURI ka betrayal?\n#Anime #Hinglish #DarkFantasy #MappaStyle #Cinematic #EpicBattle #Shorts #Viral",
+      "tags": [
+        "anime shorts",
+        "hindi anime",
+        "manhwa",
+        "underdog action",
+        "SILENT CHESS HEIRS"
+      ],
+      "topic": "SILENT CHESS HEIRS — EP 04",
+      "summary": "The Cipher Ledger",
+      "template": "zack_rapid",
+      "recovery_mode": false,
+      "duration": 47.76,
+      "beats_count": 14,
+      "quality_score": 9,
+      "visual_score": 9,
+      "visual_fixes": 0,
+      "aira_verdict": "Ultra-Max Anime Cinema v31.0 (14/14 Real 2D Panels · EP 04/10)",
+      "image_providers": [
+        "cf_flux_s4"
+      ],
+      "tts_engine": "gemini_ultramax_v31",
+      "publish": {
+        "vault": {
+          "status": "ok",
+          "asset_id": 969398568,
+          "blob_sha": "d5e739f230c0f0d8d13ef84a409869df09425440",
+          "filename": "brand_5_cinedecode_20261230_0422_KAVEN_vs_ZURI_Ledger_Reveal_Shocks_S.mp4",
+          "asset_api_url": "https://api.github.com/repos/arpitiv/reel-studio-agent/releases/assets/969398568",
+          "download_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/reels-vault/brand_5_cinedecode_20261230_0422_KAVEN_vs_ZURI_Ledger_Reveal_Shocks_S.mp4",
+          "size_bytes": 22761631
+        },
+        "drive": {
+          "status": "skipped",
+          "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy."
+        },
+        "instagram": {
+          "status": "ok",
+          "provider": "make_webhook",
+          "ig_user_id": "17841475136584035",
+          "response": "Accepted"
+        },
+        "youtube": {
+          "status": "ok",
+          "video_id": "nLIVZRit7Nk"
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
     }
   ]
 }
