@@ -86,12 +86,12 @@ def main() -> int:
     idx_txt = (ROOT / "studio" / "index.html").read_text(encoding="utf-8")
     sw_txt = (ROOT / "studio" / "sw.js").read_text(encoding="utf-8")
     pwa_ok = (
-        "<title>AIRA Studio OS v34.3</title>" in idx_txt
-        and "v34.3 · 16-Agent Live Telegram HQ" in idx_txt
+        "<title>AIRA Studio OS v35.0</title>" in idx_txt
+        and "v35.0 · 16-Agent Live Production Engine" in idx_txt
         and "mountEmpireAgentMapV34" in idx_txt
-        and "aira-studio-os-v34-3-0" in sw_txt
+        and "aira-studio-os-v35-0-0" in sw_txt
     )
-    record("3. PWA v34.3 Parity + 16-Agent Map", pwa_ok, "index.html & sw.js locked to v34.3")
+    record("3. PWA v35.0 Parity + 16-Agent Map", pwa_ok, "index.html & sw.js locked to v35.0")
 
     # 4. JS Syntax Check (node --check)
     js_errs = []
@@ -279,7 +279,26 @@ def main() -> int:
         f"skills={len(cat.get('skills', []))}, missing={len(missing_sk)}",
     )
 
-    print(f"\n=== FINALE v34.3 AUDIT SUMMARY: {passed} PASS / {failed} FAIL ===")
+
+    # 23. [v35.0] Live Pipeline Wiring (story_room + video_producer + agent1 + daily_creator.yml)
+    sr_t = (ROOT / "agents" / "story_room.py").read_text(encoding="utf-8")
+    vp_t = (ROOT / "agents" / "video_producer.py").read_text(encoding="utf-8")
+    a1_t = (ROOT / "agents" / "agent1_creator.py").read_text(encoding="utf-8")
+    dc_t = (ROOT / ".github" / "workflows" / "daily_creator.yml").read_text(encoding="utf-8")
+    tb_t = (ROOT / ".github" / "workflows" / "telegram_daily_briefing.yml").read_text(encoding="utf-8")
+    wire_ok = (
+        "V35_PERMANENT_FAILOVER_HOOK" in sr_t
+        and vp_t.count("_run_v35_pre_upload_shield_and_qa(") >= 2
+        and "V35_TELEGRAM_HQ_ROUTING" in a1_t
+        and "models: read" in dc_t
+        and "NVIDIA_API_KEY" in dc_t
+        and "GROQ_API_KEY_2" in dc_t
+        and "TELEGRAM_HQ_CHAT_ID" in dc_t
+        and "data/history.json" in tb_t
+    )
+    record("23. [v35.0] Live Pipeline Wiring", wire_ok, "story_room + video_producer(2x) + agent1 + daily_creator + briefing")
+
+    print(f"\n=== FINALE v35.0 AUDIT SUMMARY: {passed} PASS / {failed} FAIL ===")
     return 0 if failed == 0 else 1
 
 

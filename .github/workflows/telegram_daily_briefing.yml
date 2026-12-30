@@ -21,14 +21,37 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Send Daily Briefing to Telegram #daily-briefing
+      - name: Send Live Daily Briefing to Telegram #daily-briefing
         run: |
           python3 - << 'EOF'
-          import json
+          import datetime as dt, json
+          from pathlib import Path
           from agents.telegram_hq_boardroom import TelegramHQBoardroom
+
+          today_utc = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d")
+          hist_path = Path("data/history.json")
+          reels = []
+          if hist_path.exists():
+              try:
+                  reels = json.loads(hist_path.read_text(encoding="utf-8")).get("reels", [])
+              except Exception:
+                  reels = []
+
+          todays = [r for r in reels if str(r.get("timestamp", "")).startswith(today_utc) and r.get("title") != "FAILED_RUN"]
+          rendered = len(todays)
+          uploaded = sum(1 for r in todays if ((r.get("publish") or {}).get("youtube") or {}).get("status") == "ok")
+          scores = [float(r.get("quality_score")) for r in todays if r.get("quality_score") is not None]
+          avg_score = round(sum(scores) / len(scores), 1) if scores else 0.0
+
           hq = TelegramHQBoardroom()
-          res = hq.post_daily_briefing({"rendered": 0, "uploaded": 0, "avg_score": 9.0, "leads": 0})
-          print(json.dumps(res, indent=2))
+          leads = int(hq.memory.get_fact("hunter", "leads_today", 0) or 0)
+          res = hq.post_daily_briefing({
+              "rendered": rendered,
+              "uploaded": uploaded,
+              "avg_score": avg_score,
+              "leads": leads,
+          })
+          print(json.dumps({"today_utc": today_utc, "rendered": rendered, "uploaded": uploaded, "avg_score": avg_score, "tg": res}, indent=2))
           EOF
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

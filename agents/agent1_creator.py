@@ -233,7 +233,24 @@ def main():
             "Mistakes Notebook updated. Open Boardroom to review or retry.",
         )
         subj = "AIRA Studio OS · Production Alert"
-    send_telegram(tg)
+    # V35_TELEGRAM_HQ_ROUTING: Minor OK logs -> muted #war-room-logs | Major errors -> unmuted #alerts-major
+    try:
+        from agents.telegram_hq_boardroom import TelegramHQBoardroom
+        _hq = TelegramHQBoardroom()
+        if _hq.bot_token and _hq.chat_id:
+            if not err_runs:
+                _hq.log_minor_event("Agent1", f"Batch complete: {len(ok_runs)} OK | " + " ; ".join(items)[:600])
+            else:
+                import html as _html
+                _hq.send_to_topic(
+                    "alerts-major",
+                    f"<b>Agent 1 Production Alert</b> ({len(ok_runs)} OK · {len(err_runs)} BLOCKED)\n" + _html.escape("\n".join(items[:6])),
+                    silent=False,
+                )
+        else:
+            send_telegram(tg)
+    except Exception:
+        send_telegram(tg)
     send_email_alert(subj, plain)
     if err_runs and not ok_runs:
         sys.exit(1)

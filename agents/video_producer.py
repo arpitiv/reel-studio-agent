@@ -1437,6 +1437,82 @@ def _build_seo_package(brand: dict, plan: dict) -> tuple:
     return full_desc, clean_tags, defaults["category_id"]
 
 
+
+def _run_v35_pre_upload_shield_and_qa(brand: dict, plan: dict, out_mp4: Path, render_meta: dict, config: dict) -> dict:
+    """V35 Live Pre-Upload Gate: Vex 3x3 Contact-Sheet QA + YouTube Monetization Shield + Telegram #alerts-major."""
+    result = {"approved": True, "shield": None, "vex_3x3": None, "reasons": []}
+    try:
+        from agents.vex_contact_sheet_qa import build_contact_sheet_and_audit
+        vex_res = build_contact_sheet_and_audit(Path(out_mp4))
+        result["vex_3x3"] = vex_res
+        render_meta["vex_3x3_qa"] = vex_res
+        if not vex_res.get("approved", True):
+            result["approved"] = False
+            result["reasons"].append(f"Vex 3x3 QA failed ({vex_res.get('score', 0)}/10)")
+    except Exception as exc:
+        print(f"[V35 Vex 3x3 Warn] {exc}")
+
+    try:
+        from agents.monetization_shield import evaluate_monetization_shield
+        beats_txt = " ".join(
+            str(b.get("narration") or b.get("dialogue") or b.get("caption_line") or "")
+            for b in (plan.get("beats") or [])
+        ).strip()
+        full_script = " ".join(
+            p for p in [str(plan.get("hook_line1", "")), str(plan.get("hook_line2", "")), beats_txt, str(plan.get("summary", ""))] if p
+        ).strip() or str(plan.get("title", ""))
+        visual_mode = "anime_25d" if brand.get("content_engine") == "anime_series" else str(brand.get("template") or "butterfly_motion")
+        shield_res = evaluate_monetization_shield(
+            channel_id=brand.get("id", "unknown"),
+            title=str(plan.get("title", "")),
+            script_text=full_script,
+            visual_mode=visual_mode,
+            audio_sources=[str(render_meta.get("tts_engine", "edge_tts")), "bgm_royalty_free"],
+        )
+        result["shield"] = shield_res
+        render_meta["monetization_shield"] = shield_res
+        if not shield_res.get("safe_to_upload", True):
+            result["approved"] = False
+            flags = shield_res.get("blocking_flags") or shield_res.get("warnings") or ["Monetization risk"]
+            result["reasons"].append("Monetization Shield: " + "; ".join(str(f) for f in flags[:3]))
+    except Exception as exc:
+        print(f"[V35 Shield Warn] {exc}")
+
+    if not result["approved"]:
+        render_meta["draft_only"] = True
+        render_meta["shield_blocked_reasons"] = result["reasons"]
+        try:
+            import html as _html
+            from agents.telegram_hq_boardroom import TelegramHQBoardroom
+            hq = TelegramHQBoardroom()
+            slug = re.sub(r"[^a-z0-9]+", "_", str(plan.get("title", "video")).lower()).strip("_")[:28]
+            reason_txt = _html.escape(" | ".join(result["reasons"]))
+            hq.post_major_approval_card(
+                approval_id=f"shield_{brand.get('id', 'ch')[:10]}_{slug}",
+                title=_html.escape(f"Upload Held by Shield: {brand.get('name', brand.get('id', 'Channel'))}"),
+                summary=(
+                    f"Video: <b>{_html.escape(str(plan.get('title', ''))[:90])}</b>
+"
+                    f"Reason: {reason_txt}
+"
+                    f"<i>Saved safely to Vault/Drive. Zero risky YouTube upload.</i>"
+                ),
+                topic="alerts-major",
+            )
+        except Exception as tg_exc:
+            print(f"[V35 Telegram Alert Warn] {tg_exc}")
+    else:
+        try:
+            from agents.telegram_hq_boardroom import TelegramHQBoardroom
+            TelegramHQBoardroom().log_minor_event(
+                "Shield+Vex",
+                f"PASS for {brand.get('id')}: '{str(plan.get('title', ''))[:50]}'",
+            )
+        except Exception:
+            pass
+    return result
+
+
 def produce_and_publish(brand: dict, config: dict, plan: dict, skip_jitter: bool = False) -> dict:
     safe_slug = re.sub(r"[^a-zA-Z0-9_-]+", "_", plan["title"])[:36].strip("_") or "reel"
     stamp = datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%d_%H%M")
@@ -1492,6 +1568,7 @@ def produce_and_publish(brand: dict, config: dict, plan: dict, skip_jitter: bool
             pub_results["social_status"] = {"status": "trial_mode_skipped", "reason": "Trial Mode ON — saved to Vault/Drive only (0 YT/IG uploads)"}
             return {"render_meta": render_meta, "publish": pub_results}
 
+        _v35_gate = _run_v35_pre_upload_shield_and_qa(brand, plan, out_mp4, render_meta, config)
         if render_meta.get("draft_only"):
             pub_results["social_status"] = {"status": "draft_only", "reason": f"Visual score {render_meta['visual_score']}/10 held in Vault for safety"}
             return {"render_meta": render_meta, "publish": pub_results}
@@ -1598,6 +1675,11 @@ def produce_and_publish_anime(brand: dict, config: dict, custom_topic: str = "",
         )
         if _is_trial_a:
             pub_results["social_status"] = {"status": "trial_mode_skipped", "reason": "Trial Mode ON — Anime saved to Vault/Drive only (0 YT/IG uploads)"}
+            return plan, {"render_meta": render_meta, "publish": pub_results}
+
+        _v35_gate_a = _run_v35_pre_upload_shield_and_qa(brand, plan, out_mp4, render_meta, config)
+        if render_meta.get("draft_only"):
+            pub_results["social_status"] = {"status": "shield_held", "reason": "; ".join(_v35_gate_a.get("reasons") or ["Held by V35 Shield/QA"])}
             return plan, {"render_meta": render_meta, "publish": pub_results}
 
         prefix = brand.get("secret_prefix", brand["id"].upper())

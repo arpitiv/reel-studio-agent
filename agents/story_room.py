@@ -243,6 +243,32 @@ def call_gemini_json(prompt: str, model: str = "gemini-4-hydrogen", fallback_mod
     else:
         err_trail.append("no_gemini_keys")
 
+    # V35_PERMANENT_FAILOVER_HOOK: 6-Provider Zero-Card Permanent Router (NVIDIA -> Groq Multi-Key -> OpenRouter -> GitHub Models -> Cloudflare)
+    try:
+        from agents.llm_failover_router import LLMFailoverRouter
+        _router = LLMFailoverRouter()
+        _r = _router.chat(
+            [{"role": "user", "content": prompt + "\n\nReturn ONLY valid JSON."}],
+            order=["nvidia_nim", "groq", "openrouter_free", "github_models", "cloudflare_ai"],
+            max_tokens=2200,
+            temperature=temperature,
+        )
+        if _r.get("ok") and _r.get("content"):
+            _txt = str(_r["content"])
+            _s, _e = _txt.find("{"), _txt.rfind("}")
+            if _s != -1 and _e != -1:
+                _parsed = json.loads(_txt[_s : _e + 1])
+                print(f"[LLM FAILOVER v35.0] Succeeded via {_r.get('provider')} ({_r.get('model')})")
+                try:
+                    from agents.telegram_hq_boardroom import TelegramHQBoardroom
+                    TelegramHQBoardroom().log_minor_event("LLM-Router", f"Auto-healed via {_r.get('provider')} ({_r.get('model')})")
+                except Exception:
+                    pass
+                return _parsed
+        err_trail.append(f"RouterV35:{len(_r.get('errors') or [])}_errs")
+    except Exception as _r_exc:
+        err_trail.append(f"RouterV35:{sanitize_err(_r_exc)[:90]}")
+
     # Free Multi-Provider Safety Net #1: Groq Llama-3.3-70B (free tier, ultra-fast JSON)
     try:
         groq_res = _call_groq_llama_json(prompt, temperature=temperature)
