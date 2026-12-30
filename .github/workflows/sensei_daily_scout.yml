@@ -29,7 +29,7 @@ jobs:
       - name: Run Sensei Daily Auto-Scout + Dispatch Telegram 1-Tap Cards
         run: |
           python3 - << 'EOF'
-          import json, os, re
+          import html, json, os, re
           from agents.sensei_repo_scout import run_daily_scout
           from agents.telegram_hq_boardroom import TelegramHQBoardroom
 
@@ -42,19 +42,23 @@ jobs:
           tg_results = []
           if cards:
               for card in cards:
-                  title = card.get("title", "Sensei Upgrade Proposal")
-                  slug = re.sub(r"[^a-z0-9]+", "_", title.lower()).strip("_")[:36]
-                  body = (
-                      f"Pillar: <b>{card.get('pillar', 'general')}</b> | Stars: <b>{card.get('stars', 0)}</b>\n"
-                      f"{card.get('summary', '')}\n"
-                      f"Draft: <code>{os.path.basename(card.get('draft_file', ''))}</code>\n"
+                  raw_title = str(card.get("title", "Sensei Upgrade Proposal"))
+                  slug = re.sub(r"[^a-z0-9]+", "_", raw_title.lower()).strip("_")[:36]
+                  safe_title = html.escape(raw_title)
+                  safe_summary = html.escape(str(card.get("summary", "")))
+                  safe_pillar = html.escape(str(card.get("pillar", "general")))
+                  safe_draft = html.escape(os.path.basename(str(card.get("draft_file", ""))))
+                  summary_html = (
+                      f"Pillar: <b>{safe_pillar}</b> | Stars: <b>{card.get('stars', 0)}</b>\n"
+                      f"{safe_summary}\n"
+                      f"Draft: <code>{safe_draft}</code>\n"
                       f"<i>Auto-merge is OFF — tap below to approve or vault.</i>"
                   )
                   tg_results.append(
                       hq.post_major_approval_card(
                           approval_id=f"sensei_{slug}",
-                          title=title,
-                          body=body,
+                          title=safe_title,
+                          summary=summary_html,
                           topic="sensei-upgrades",
                       )
                   )
