@@ -1,20 +1,23 @@
 {
-  "last_check": "2026-12-29T15:12:34.157208+00:00",
-  "overall_status": "HEALTHY",
-  "auto_retried_date": "2026-12-29",
+  "last_check": "2026-12-30T04:21:34.196649+00:00",
+  "overall_status": "ALERT",
+  "auto_retried_date": "2026-12-30",
   "crawl_attempts_today": {
-    "brand_3_thriller": 2,
-    "brand_4_paisa": 2,
-    "brand_6_world_en": 1
+    "brand_5_cinedecode": 1
   },
-  "auto_retried_brands": [],
-  "alerts": [],
+  "auto_retried_brands": [
+    "brand_5_cinedecode"
+  ],
+  "alerts": [
+    "[Kage Rise] Render failed: HARD ART GATE BLOCKED UPLOAD: Only 1/14 real anime panels generated (need >= 11). Check CF_ACCOUNTS / GEMINI_API_KEYS / HF_TOKEN — ZERO broken video uploaded!",
+    "[ORION CRAWL CATCH-UP #1] Auto-dispatched daily_creator.yml for Kage Rise (brand_5_cinedecode)."
+  ],
   "brand_status": {
     "brand_1_suspense": {
       "status": "HEALTHY",
       "succeeded_today_ist": true,
-      "last_run_hours_ago": 16.3,
-      "last_title": "Chhoti Sangat Bada Nuksan",
+      "last_run_hours_ago": 5.5,
+      "last_title": "Apni Kamzori Batane Ki Keemat",
       "recovery_mode": false,
       "publish_errors": []
     },
@@ -24,23 +27,23 @@
     "brand_3_thriller": {
       "status": "HEALTHY",
       "succeeded_today_ist": true,
-      "last_run_hours_ago": 14.7,
-      "last_title": "FAILED_RUN",
+      "last_run_hours_ago": 4.0,
+      "last_title": "Bina Hathiyaar Chalaye Poora Gang Khatam! #Shorts",
       "recovery_mode": false,
       "publish_errors": []
     },
     "brand_4_paisa": {
       "status": "HEALTHY",
       "succeeded_today_ist": true,
-      "last_run_hours_ago": 5.3,
-      "last_title": "Vault of Echoes: KAIRO vs NYRA #Shorts",
+      "last_run_hours_ago": 2.6,
+      "last_title": "Nyra ka Khaufnak Sach! Kairo ki Behen Khatre Mein? #Shorts",
       "recovery_mode": false,
       "publish_errors": []
     },
     "brand_5_cinedecode": {
-      "status": "HEALTHY",
-      "succeeded_today_ist": true,
-      "last_run_hours_ago": 11.9,
+      "status": "ERROR",
+      "succeeded_today_ist": false,
+      "last_run_hours_ago": 2.1,
       "last_title": "FAILED_RUN",
       "recovery_mode": false,
       "publish_errors": []
@@ -48,8 +51,8 @@
     "brand_6_world_en": {
       "status": "HEALTHY",
       "succeeded_today_ist": true,
-      "last_run_hours_ago": 9.7,
-      "last_title": "Why Your Brain Falls For Contrasts",
+      "last_run_hours_ago": 1.5,
+      "last_title": "Why Incompetent People Always Sound So Confident",
       "recovery_mode": false,
       "publish_errors": []
     }
