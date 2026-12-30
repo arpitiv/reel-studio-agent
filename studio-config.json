@@ -81,7 +81,7 @@
     "meta_token_remind_days": 59,
     "script_style_note": "Gen-Z relatable Indian psychology, punchy 3-second hook, natural Hinglish, zero preachy textbook lectures",
     "trial_mode": false,
-    "pause_all_autopilot": false,
+    "pause_all_autopilot": true,
     "butterfly_academy_enabled": false,
     "butterfly_crashes_enabled": false,
     "manga_drip_enabled": true,
