@@ -6821,6 +6821,68 @@
       "brand_id": "brand_5_cinedecode",
       "title": "FAILED_RUN",
       "error": "HARD ART GATE BLOCKED UPLOAD: Only 1/14 real anime panels generated (need >= 11). Check CF_ACCOUNTS / GEMINI_API_KEYS / HF_TOKEN — ZERO broken video uploaded!"
+    },
+    {
+      "timestamp": "2026-12-30T02:49:52.466249+00:00",
+      "brand_id": "brand_6_world_en",
+      "blueprint_id": "original",
+      "song_mode": false,
+      "story_ad_mode": false,
+      "song_id": "",
+      "title": "Why Incompetent People Always Sound So Confident",
+      "hook": "Have you ever noticed how the person who knows the least always speaks with abso",
+      "caption": "Why do incompetent people always sound so confident? The psychology behind the loudest voices in the room. #psychology #stoic #mindset #quietconfidence",
+      "tags": [
+        "stoic mindset shorts",
+        "stoic mindset",
+        "dark psychology defense",
+        "dark psychology summary",
+        "human psychology"
+      ],
+      "topic": "The Dunning-Kruger Effect: How low competence breeds supreme overconfidence.",
+      "summary": "An exploration of the Dunning-Kruger effect, showing why incompetent people talk with absolute authority while experts hesitate.",
+      "template": "zack_rapid",
+      "recovery_mode": false,
+      "duration": 53.37,
+      "beats_count": 8,
+      "quality_score": 5,
+      "visual_score": 9.9,
+      "visual_fixes": 0,
+      "aira_verdict": "A sharp psychological breakdown with a powerful counter-intuitive twist on expertise and confidence.",
+      "image_providers": [
+        "panchatantra_stock_v22"
+      ],
+      "tts_engine": "gemini_1call",
+      "publish": {
+        "vault": {
+          "status": "ok",
+          "asset_id": 968981194,
+          "blob_sha": "ef53e27f3524136a5ac479918e87706e43b4e6bb",
+          "filename": "brand_6_world_en_20261230_0247_Why_Incompetent_People_Always_Sound.mp4",
+          "asset_api_url": "https://api.github.com/repos/arpitiv/reel-studio-agent/releases/assets/968981194",
+          "download_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/reels-vault/brand_6_world_en_20261230_0247_Why_Incompetent_People_Always_Sound.mp4",
+          "size_bytes": 12837513
+        },
+        "drive": {
+          "status": "skipped",
+          "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy."
+        },
+        "instagram": {
+          "status": "ok",
+          "provider": "make_webhook",
+          "ig_user_id": "17841438646086027",
+          "response": "Accepted"
+        },
+        "youtube": {
+          "status": "ok",
+          "video_id": "Ei6fpCjyKzA"
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
     }
   ]
 }
