@@ -6945,6 +6945,69 @@
         "likes": null,
         "comments": null
       }
+    },
+    {
+      "timestamp": "2026-12-31T10:07:28.892545+00:00",
+      "brand_id": "brand_1_suspense",
+      "blueprint_id": "original",
+      "song_mode": false,
+      "story_ad_mode": false,
+      "song_id": "",
+      "title": "Zindagi Ka Kadwa Sach: 10 Second Gussa",
+      "hook": "Sirf das second ke gusse ne ek jhatke mein paanch saal ka career tabah kiya!",
+      "caption": "Gusse mein liya gaya faisla hamesha mehenga padta hai. Know this psychological trap before you react. #zindagikakadwasach #lifetruths #stoicmindset #relationshiptruths",
+      "tags": [
+        "zindagi ka kadwa sach",
+        "zindagi ka kadwa sach status",
+        "gussa control",
+        "life lessons hindi",
+        "human psychology"
+      ],
+      "topic": "गुस्से में लिए गए एक फैसले की कीमत पूरी ज़िंदगी क्यों चुकानी पड़ती है",
+      "summary": "Office corridor mein 10 second ke gusse mein Kabir ne resignation fek diya. Par agle din jab sach samne aaya toh samajh aaya ki gusse ka faisla hamesha pachtawa deta hai.",
+      "template": "psychology_mental_model",
+      "recovery_mode": false,
+      "duration": 62.88,
+      "beats_count": 12,
+      "quality_score": 4,
+      "visual_score": 9.9,
+      "visual_fixes": 0,
+      "aira_verdict": "Relatable Indian corporate conflict paired with deep philosophical twist captures maximum watch-time and fierce comment debate.",
+      "image_providers": [
+        "panchatantra_stock_v22",
+        "gemini_photo_director_v22_1"
+      ],
+      "tts_engine": "gemini_1call",
+      "publish": {
+        "vault": {
+          "status": "ok",
+          "asset_id": 977306138,
+          "blob_sha": "17bbedceb96e82137766d3381e0697159b6616c0",
+          "filename": "brand_1_suspense_20261231_1004_Zindagi_Ka_Kadwa_Sach_10_Second_Guss.mp4",
+          "asset_api_url": "https://api.github.com/repos/arpitiv/reel-studio-agent/releases/assets/977306138",
+          "download_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/reels-vault/brand_1_suspense_20261231_1004_Zindagi_Ka_Kadwa_Sach_10_Second_Guss.mp4",
+          "size_bytes": 15920514
+        },
+        "drive": {
+          "status": "skipped",
+          "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy."
+        },
+        "instagram": {
+          "status": "ok",
+          "provider": "make_webhook",
+          "ig_user_id": "17841435994968607",
+          "response": "Accepted"
+        },
+        "youtube": {
+          "status": "ok",
+          "video_id": "icud1Y5BhV4"
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
     }
   ]
 }

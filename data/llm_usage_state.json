@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-31",
+  "tokens_used": {
+    "groq": 12926
+  },
+  "requests_ok": {
+    "groq": 2
+  },
+  "requests_fail": {
+    "nvidia_nim": 2
+  },
+  "consecutive_fails": {
+    "nvidia_nim": 2,
+    "groq": 0
+  },
+  "cooldown_until": {
+    "nvidia_nim": 1798711527.3013158
+  },
+  "major_alerts_sent": []
+}
