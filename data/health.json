@@ -1,5 +1,5 @@
 {
-  "last_check": "2026-12-31T09:40:33.599355+00:00",
+  "last_check": "2026-12-31T15:13:17.538170+00:00",
   "overall_status": "ALERT",
   "auto_retried_date": "2026-12-31",
   "crawl_attempts_today": {
@@ -9,28 +9,18 @@
     "brand_5_cinedecode": 2,
     "brand_6_world_en": 2
   },
-  "auto_retried_brands": [
-    "brand_1_suspense",
-    "brand_4_paisa",
-    "brand_5_cinedecode",
-    "brand_6_world_en"
-  ],
+  "auto_retried_brands": [],
   "alerts": [
-    "[Asli Sach Stories] Missed today's (2026-12-31 IST) scheduled publish (last run 34.8h ago).",
-    "[Rewind X] Missed today's (2026-12-31 IST) scheduled publish (last run 32.0h ago).",
-    "[Kage Rise] Missed today's (2026-12-31 IST) scheduled publish (last run 29.1h ago).",
-    "[The Quiet Mind] Missed today's (2026-12-31 IST) scheduled publish (last run 30.8h ago).",
-    "[ORION CRAWL CATCH-UP #2] Auto-dispatched daily_creator.yml for Asli Sach Stories (brand_1_suspense).",
-    "[ORION CRAWL CATCH-UP #2] Auto-dispatched daily_creator.yml for Rewind X (brand_4_paisa).",
-    "[ORION CRAWL CATCH-UP #2] Auto-dispatched daily_creator.yml for Kage Rise (brand_5_cinedecode).",
-    "[ORION CRAWL CATCH-UP #2] Auto-dispatched daily_creator.yml for The Quiet Mind (brand_6_world_en)."
+    "[Rewind X] Missed today's (2026-12-31 IST) scheduled publish (last run 37.5h ago).",
+    "[Kage Rise] Missed today's (2026-12-31 IST) scheduled publish (last run 34.7h ago).",
+    "[The Quiet Mind] Missed today's (2026-12-31 IST) scheduled publish (last run 36.4h ago)."
   ],
   "brand_status": {
     "brand_1_suspense": {
-      "status": "MISSED_TODAY",
-      "succeeded_today_ist": false,
-      "last_run_hours_ago": 34.8,
-      "last_title": "Apni Kamzori Batane Ki Keemat",
+      "status": "HEALTHY",
+      "succeeded_today_ist": true,
+      "last_run_hours_ago": 5.1,
+      "last_title": "Zindagi Ka Kadwa Sach: 10 Second Gussa",
       "recovery_mode": false,
       "publish_errors": []
     },
@@ -43,7 +33,7 @@
     "brand_4_paisa": {
       "status": "MISSED_TODAY",
       "succeeded_today_ist": false,
-      "last_run_hours_ago": 32.0,
+      "last_run_hours_ago": 37.5,
       "last_title": "Nyra ka Khaufnak Sach! Kairo ki Behen Khatre Mein? #Shorts",
       "recovery_mode": false,
       "publish_errors": []
@@ -51,7 +41,7 @@
     "brand_5_cinedecode": {
       "status": "MISSED_TODAY",
       "succeeded_today_ist": false,
-      "last_run_hours_ago": 29.1,
+      "last_run_hours_ago": 34.7,
       "last_title": "KAVEN vs ZURI: Ledger Reveal Shocks! #Shorts",
       "recovery_mode": false,
       "publish_errors": []
@@ -59,7 +49,7 @@
     "brand_6_world_en": {
       "status": "MISSED_TODAY",
       "succeeded_today_ist": false,
-      "last_run_hours_ago": 30.8,
+      "last_run_hours_ago": 36.4,
       "last_title": "Why Incompetent People Always Sound So Confident",
       "recovery_mode": false,
       "publish_errors": []
