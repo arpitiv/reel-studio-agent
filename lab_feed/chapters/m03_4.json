@@ -1,0 +1,217 @@
+{
+  "chapter_id": "m03_4",
+  "mod_id": "m03",
+  "title": "Corporate Actions, Circuit Limits & Verified 2026 Trading Charges (STT/Taxes)",
+  "title_hi": "कॉर्पोरेट एक्शन, सर्किट लिमिट और 2026 के सटीक ट्रेडिंग चार्ज व टैक्स",
+  "engine": "statement_xray",
+  "last_verified": "2026-12",
+  "country_pack": true,
+  "disclaimer": "Educational simulation only — not investment advice.",
+  "beats": [
+    {
+      "id": "b1",
+      "label": "Dividends, Bonus Shares & ",
+      "aira_caption": "Why did your ₹1,000 stock drop to ₹200 overnight after a 1:5 split — and why did you lose ₹0? Plus: SEBI's ASM trap, the April 2",
+      "aira_caption_gl": "Why did your ₹1,000 stock drop to ₹200 overnight after a 1:5 split — and why did you lose ₹0? Plus: SEBI's ASM trap, the April 2",
+      "audio_script_in": "Hi, main AIRA hoon! Aaj hum seekhenge Corporate Actions, Circuit Limits & Verified 2026 Trading Charges (STT/Taxes). Why did your ₹1,000 stock drop to ₹200 overnight after a 1:5 split — and why did you lose ₹0? Plus: SEBI's ASM trap, the April 2026 F&O STT  Neeche Answer tap karke apna instinct check karo.",
+      "audio_script_gl": "Hi, I am AIRA! Today we explore Corporate Actions, Circuit Limits & Verified 2026 Trading Charges (STT/Taxes). Why did your ₹1,000 stock drop to ₹200 overnight after a 1:5 split — and why did you lose ₹0? Plus: SEBI's ASM trap, the April 2026 F&O STT  Tap Answer below to test your instinct.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean visual metaphor representing Dividends, Bonus Shares & Stock Splits — Why They Are NOT Free Magic in personal finance and markets, sleek glass and matte-slate 3D objects",
+      "audio_url_in": "audio/m03_4_b1_in.mp3",
+      "audio_url_gl": "audio/m03_4_b1_gl.mp3",
+      "visual_url": "img/m03_4_b1.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "M03 · INSTINCT HOOK",
+        "headline_in": "Dividends, Bonus Shares & Stock Splits — Why They Are NOT Free M",
+        "headline_gl": "Dividends, Bonus Shares & Stock Splits — Why They Are NOT Free M",
+        "cards": [
+          {
+            "k": "Topic",
+            "v": "Beat 1/3"
+          },
+          {
+            "k": "Mode",
+            "v": "Easy"
+          },
+          {
+            "k": "Focus",
+            "v": "Intuition"
+          }
+        ]
+      },
+      "prompt": "Under India's 2026 equity tax rules, how much Long-Term Capital Gain (LTCG, held > 12 months) is 100% tax-free EVERY financial yea",
+      "prompt_gl": "Under India's 2026 equity tax rules, how much Long-Term Capital Gain (LTCG, held > 12 months) is 100% tax-free EVERY financial yea",
+      "options": [
+        {
+          "id": "o1",
+          "label": "₹1,25,000 per financial year (above that taxed at 12.5%)",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "India allows ₹1,25,000 of tax-free equity LTCG every financial year — letting you legally reset cost basis before March 31."
+        },
+        {
+          "id": "o2",
+          "label": "₹0 — taxed at 30% from the first rupee",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! India allows ₹1,25,000 of tax-free equity LTCG every financial year — letting you legally reset cost basis before March 31."
+        },
+        {
+          "id": "o3",
+          "label": "₹50,00,000 per financial year",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! India allows ₹1,25,000 of tax-free equity LTCG every financial year — letting you legally reset cost basis before March 31."
+        },
+        {
+          "id": "o4",
+          "label": "₹10,00,000 per month",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! India allows ₹1,25,000 of tax-free equity LTCG every financial year — letting you legally reset cost basis before March 31."
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "label": "Share Buybacks & Rights Is",
+      "aira_caption": "Ab khud interactive board par try karo: Share Buybacks & Rights Issues: When Your Ownership Slice Grows Automatically",
+      "aira_caption_gl": "Now try the interactive board yourself: Share Buybacks & Rights Issues: When Your Ownership Slice Grows Automatically",
+      "audio_script_in": "Ab khud try karo! Is interactive board par Share Buybacks & Rights Issues: When Your Ownership Slice Grows Automatically ka concept haath se test karo, aur phir neeche Answer tap karo.",
+      "audio_script_gl": "Now try it yourself! Interact with the live board for Share Buybacks & Rights Issues: When Your Ownership Slice Grows Automatically, then tap Answer below to check your understanding.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean 3D glowing translucent charts and geometric financial blocks representing Share Buybacks & Rights Issues: When Your Ownership Slice Grows Automatically",
+      "audio_url_in": "audio/m03_4_b2_in.mp3",
+      "audio_url_gl": "audio/m03_4_b2_gl.mp3",
+      "visual_url": "img/m03_4_b2.webp",
+      "engine": "statement_xray",
+      "diagram": {
+        "badge": "TAP ROWS TO SPOT RED FLAGS · CORPORATE ACTIONS, CIRCU",
+        "rows": [
+          {
+            "k": "Core Metric Check",
+            "v": "Verified Healthy",
+            "flag": false
+          },
+          {
+            "k": "Hidden Leak / Trap",
+            "v": "Red Flag Detected",
+            "flag": true
+          },
+          {
+            "k": "Long-Term Sustainability",
+            "v": "Inspect Cash & Risk",
+            "flag": false
+          }
+        ]
+      },
+      "prompt": "Effective April 1, 2026 in India, what happens if an options trader lets a deep In-The-Money (ITM) option expire unclosed instead ",
+      "prompt_gl": "Effective April 1, 2026 in India, what happens if an options trader lets a deep In-The-Money (ITM) option expire unclosed instead ",
+      "options": [
+        {
+          "id": "o1",
+          "label": "STT drops to 0% on expiry",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! From April 1, 2026, exercised options trigger 0.15% STT on full intrinsic value — far costlier than squaring off beforehand."
+        },
+        {
+          "id": "o2",
+          "label": "The exchange refunds the option premium",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! From April 1, 2026, exercised options trigger 0.15% STT on full intrinsic value — far costlier than squaring off beforehand."
+        },
+        {
+          "id": "o3",
+          "label": "0.15% STT is charged on the ENTIRE intrinsic value (not just premium), which can crush profits",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "From April 1, 2026, exercised options trigger 0.15% STT on full intrinsic value — far costlier than squaring off beforehand."
+        },
+        {
+          "id": "o4",
+          "label": "The option automatically rolls over into next year for free",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! From April 1, 2026, exercised options trigger 0.15% STT on full intrinsic value — far costlier than squaring off beforehand."
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "label": "Final Decision",
+      "aira_caption": "Final check: Splits/bonuses/dividends don't create free money; buy before Ex-Date under T+1; avoid ASM/Lower-Circuit traps; hold 12+ ",
+      "aira_caption_gl": "Final check: Splits/bonuses/dividends don't create free money; buy before Ex-Date under T+1; avoid ASM/Lower-Circuit traps; hold 12+ ",
+      "audio_script_in": "Ab ek final real-life decision check! Yaad rakho, Splits/bonuses/dividends don't create free money; buy before Ex-Date under T+1; avoid ASM/Lower-Circuit traps; hold 12+ months for Neeche Answer tap karke apna score lock karo.",
+      "audio_script_gl": "Time for a final real-life decision check! Remember, Splits/bonuses/dividends don't create free money; buy before Ex-Date under T+1; avoid ASM/Lower-Circuit traps; hold 12+ months for Tap Answer below to lock your score.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: sleek emerald glass shield protecting golden coins and clean geometric balance scale representing disciplined investing in Module 3 Complete: 3 Market-Mechanics Rules to Remember Forever",
+      "audio_url_in": "audio/m03_4_b3_in.mp3",
+      "audio_url_gl": "audio/m03_4_b3_gl.mp3",
+      "visual_url": "img/m03_4_b3.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "FINAL DISCIPLINE CHECK",
+        "headline_in": "Module 3 Complete: 3 Market-Mechanics Rules to Remember Forever",
+        "headline_gl": "Module 3 Complete: 3 Market-Mechanics Rules to Remember Forever",
+        "cards": [
+          {
+            "k": "Rule",
+            "v": "Process First"
+          },
+          {
+            "k": "Risk",
+            "v": "Controlled"
+          },
+          {
+            "k": "Next",
+            "v": "Deep Read"
+          }
+        ]
+      },
+      "prompt": "Your broker flashes an 'ASM Stage 4' warning on a tiny loss-making stock that hit +5% Upper Circuit 30 days in a row. What is the ",
+      "prompt_gl": "Your broker flashes an 'ASM Stage 4' warning on a tiny loss-making stock that hit +5% Upper Circuit 30 days in a row. What is the ",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Put your entire savings in before it hits Day 31",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! ASM Stage 4 signals severe surveillance for abnormal price moves — chasing operator staircases traps retail in zero-buyer Lower Circuit"
+        },
+        {
+          "id": "o2",
+          "label": "Stay far away — SEBI is flagging abnormal price manipulation risk where retail gets trapped in ",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "ASM Stage 4 signals severe surveillance for abnormal price moves — chasing operator staircases traps retail in zero-buyer Lower Circuits."
+        },
+        {
+          "id": "o3",
+          "label": "Use 5× MIS leverage to double faster",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! ASM Stage 4 signals severe surveillance for abnormal price moves — chasing operator staircases traps retail in zero-buyer Lower Circuit"
+        },
+        {
+          "id": "o4",
+          "label": "Take a personal loan to buy before it reaches Stage 5",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! ASM Stage 4 signals severe surveillance for abnormal price moves — chasing operator staircases traps retail in zero-buyer Lower Circuit"
+        }
+      ]
+    }
+  ]
+}

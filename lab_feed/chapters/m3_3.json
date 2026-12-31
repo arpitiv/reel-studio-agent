@@ -1,0 +1,262 @@
+{
+  "chapter_id": "m3_3",
+  "mod_id": "m3",
+  "title": "ATR (Average True Range): Stop-Loss Math That Beats Noise",
+  "title_hi": "ATR (एवरेज ट्रू रेंज): शोर को हराने वाला स्टॉप-लॉस गणित",
+  "engine": "candle_trade_sim",
+  "last_verified": "2026-12",
+  "country_pack": false,
+  "disclaimer": "Educational simulation only — not investment advice.",
+  "beats": [
+    {
+      "id": "b1",
+      "label": "ATR: Measuring How Wildly ",
+      "aira_caption": "Ever had a stock shake you out by 2 rupees right before rocketing 10% in your direction? ATR is the shock absorber that measures",
+      "aira_caption_gl": "Ever had a stock shake you out by 2 rupees right before rocketing 10% in your direction? ATR is the shock absorber that measures",
+      "audio_script_in": "Hi, main AIRA hoon! Aaj hum seekhenge ATR (Average True Range): Stop-Loss Math That Beats Noise. Ever had a stock shake you out by 2 rupees right before rocketing 10% in your direction? ATR is the shock absorber that measures daily noise Neeche Answer tap karke apna instinct check karo.",
+      "audio_script_gl": "Hi, I am AIRA! Today we explore ATR (Average True Range): Stop-Loss Math That Beats Noise. Ever had a stock shake you out by 2 rupees right before rocketing 10% in your direction? ATR is the shock absorber that measures daily noise Tap Answer below to test your instinct.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean visual metaphor representing ATR: Measuring How Wildly a Stock Normally Breathes in personal finance and markets, sleek glass and matte-slate 3D objects",
+      "audio_url_in": "audio/m3_3_b1_in.mp3",
+      "audio_url_gl": "audio/m3_3_b1_gl.mp3",
+      "visual_url": "img/m3_3_b1.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "M3 · INSTINCT HOOK",
+        "headline_in": "ATR: Measuring How Wildly a Stock Normally Breathes",
+        "headline_gl": "ATR: Measuring How Wildly a Stock Normally Breathes",
+        "cards": [
+          {
+            "k": "Topic",
+            "v": "Beat 1/3"
+          },
+          {
+            "k": "Mode",
+            "v": "Easy"
+          },
+          {
+            "k": "Focus",
+            "v": "Intuition"
+          }
+        ]
+      },
+      "prompt": "What single question does ATR (Average True Range) actually answer?",
+      "prompt_gl": "What single question does ATR (Average True Range) actually answer?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "How much a stock normally swings per candle on average (volatility), including overnight gaps",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "ATR ignores direction completely and measures pure average price range including overnight gaps."
+        },
+        {
+          "id": "o2",
+          "label": "Whether a stock is guaranteed to go up tomorrow",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! ATR ignores direction completely and measures pure average price range including overnight gaps."
+        },
+        {
+          "id": "o3",
+          "label": "The exact fair P/E valuation of a company",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! ATR ignores direction completely and measures pure average price range including overnight gaps."
+        },
+        {
+          "id": "o4",
+          "label": "How much dividend cash a company pays every quarter",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! ATR ignores direction completely and measures pure average price range including overnight gaps."
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "label": "Why Stops Inside 1x ATR Ge",
+      "aira_caption": "Ab khud interactive board par try karo: Why Stops Inside 1x ATR Get Clipped by Random Noise",
+      "aira_caption_gl": "Now try the interactive board yourself: Why Stops Inside 1x ATR Get Clipped by Random Noise",
+      "audio_script_in": "Ab khud try karo! Is interactive board par Why Stops Inside 1x ATR Get Clipped by Random Noise ka concept haath se test karo, aur phir neeche Answer tap karo.",
+      "audio_script_gl": "Now try it yourself! Interact with the live board for Why Stops Inside 1x ATR Get Clipped by Random Noise, then tap Answer below to check your understanding.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean 3D glowing translucent charts and geometric financial blocks representing Why Stops Inside 1x ATR Get Clipped by Random Noise",
+      "audio_url_in": "audio/m3_3_b2_in.mp3",
+      "audio_url_gl": "audio/m3_3_b2_gl.mp3",
+      "visual_url": "img/m3_3_b2.webp",
+      "engine": "candle_trade_sim",
+      "diagram": {
+        "candles": [
+          [
+            100,
+            103,
+            99,
+            102
+          ],
+          [
+            102,
+            105,
+            101,
+            104
+          ],
+          [
+            104,
+            106,
+            102,
+            103
+          ],
+          [
+            103,
+            107,
+            102,
+            106
+          ],
+          [
+            106,
+            110,
+            105,
+            109
+          ],
+          [
+            109,
+            112,
+            107,
+            108
+          ],
+          [
+            108,
+            114,
+            107,
+            113
+          ],
+          [
+            113,
+            117,
+            111,
+            116
+          ],
+          [
+            116,
+            119,
+            114,
+            115
+          ],
+          [
+            115,
+            122,
+            114,
+            121
+          ]
+        ],
+        "badge": "HISTORICAL REGIME · ATR (AVERAGE TRUE RANGE): ST"
+      },
+      "prompt": "Why does placing a flat 2% Stop-Loss fail badly on a volatile small-cap with 4.2% daily ATR?",
+      "prompt_gl": "Why does placing a flat 2% Stop-Loss fail badly on a volatile small-cap with 4.2% daily ATR?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Because exchanges outlaw 2% stops on volatile stocks",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Stops inside 1.0x ATR sit straight inside normal daily noise; calibrate stops to 1.5x–2.0x ATR and shrink share count instead."
+        },
+        {
+          "id": "o2",
+          "label": "Because 2% sits at only 0.48x ATR — deep inside normal morning noise, causing constant prematur",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Stops inside 1.0x ATR sit straight inside normal daily noise; calibrate stops to 1.5x–2.0x ATR and shrink share count instead."
+        },
+        {
+          "id": "o3",
+          "label": "Because volatile stocks never drop more than 1% in a day",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Stops inside 1.0x ATR sit straight inside normal daily noise; calibrate stops to 1.5x–2.0x ATR and shrink share count instead."
+        },
+        {
+          "id": "o4",
+          "label": "Because 2% stops force brokerage fees to jump 10x",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Stops inside 1.0x ATR sit straight inside normal daily noise; calibrate stops to 1.5x–2.0x ATR and shrink share count instead."
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "label": "Final Decision",
+      "aira_caption": "Final check: Apply ATR (Average True Range): Stop-Loss Math That Beats Noise with discipline and clear rules.",
+      "aira_caption_gl": "Final check: Apply ATR (Average True Range): Stop-Loss Math That Beats Noise with discipline and clear rules.",
+      "audio_script_in": "Ab ek final real-life decision check! Yaad rakho, Apply ATR (Average True Range): Stop-Loss Math That Beats Noise with discipline and clear rules. Neeche Answer tap karke apna score lock karo.",
+      "audio_script_gl": "Time for a final real-life decision check! Remember, Apply ATR (Average True Range): Stop-Loss Math That Beats Noise with discipline and clear rules. Tap Answer below to lock your score.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: sleek emerald glass shield protecting golden coins and clean geometric balance scale representing disciplined investing in When ATR Fails: Earnings Gaps & Overnight Shock Slippage",
+      "audio_url_in": "audio/m3_3_b3_in.mp3",
+      "audio_url_gl": "audio/m3_3_b3_gl.mp3",
+      "visual_url": "img/m3_3_b3.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "FINAL DISCIPLINE CHECK",
+        "headline_in": "When ATR Fails: Earnings Gaps & Overnight Shock Slippage",
+        "headline_gl": "When ATR Fails: Earnings Gaps & Overnight Shock Slippage",
+        "cards": [
+          {
+            "k": "Rule",
+            "v": "Process First"
+          },
+          {
+            "k": "Risk",
+            "v": "Controlled"
+          },
+          {
+            "k": "Next",
+            "v": "Deep Read"
+          }
+        ]
+      },
+      "prompt": "Why can ATR NOT fully protect you from a surprise overnight earnings crash?",
+      "prompt_gl": "Why can ATR NOT fully protect you from a surprise overnight earnings crash?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Because ATR only runs on laptop browsers, not mobile apps",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! During overnight gaps your stop fills at the first open print, creating slippage far past the planned ATR stop."
+        },
+        {
+          "id": "o2",
+          "label": "Because ATR deletes Stop-Losses every Thursday evening",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! During overnight gaps your stop fills at the first open print, creating slippage far past the planned ATR stop."
+        },
+        {
+          "id": "o3",
+          "label": "Because ATR measures normal past swings — a shock gap can open 5x–6x ATR past your Stop-Loss pr",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "During overnight gaps your stop fills at the first open print, creating slippage far past the planned ATR stop."
+        },
+        {
+          "id": "o4",
+          "label": "Because brokers ignore Stop-Losses after 10:00 AM",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! During overnight gaps your stop fills at the first open print, creating slippage far past the planned ATR stop."
+        }
+      ]
+    }
+  ]
+}

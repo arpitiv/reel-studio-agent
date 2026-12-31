@@ -1,0 +1,262 @@
+{
+  "chapter_id": "m2_5",
+  "mod_id": "m2",
+  "title": "Single-Candle Patterns Part 2 (Hammer, Hanging Man & Stars)",
+  "title_hi": "सिंगल-कैंडल पैटर्न भाग 2 (हैमर, हैंगिंग मैन और स्टार्स)",
+  "engine": "candle_trade_sim",
+  "last_verified": "2026-12",
+  "country_pack": false,
+  "disclaimer": "Educational simulation only — not investment advice.",
+  "beats": [
+    {
+      "id": "b1",
+      "label": "Meet the Hammer: A Rescue ",
+      "aira_caption": "Four scary-sounding candlestick names are actually just TWO simple shapes — and their chart location tells you the whole story.",
+      "aira_caption_gl": "Four scary-sounding candlestick names are actually just TWO simple shapes — and their chart location tells you the whole story.",
+      "audio_script_in": "Hi, main AIRA hoon! Aaj hum seekhenge Single-Candle Patterns Part 2 (Hammer, Hanging Man & Stars). Four scary-sounding candlestick names are actually just TWO simple shapes — and their chart location tells you the whole story. Neeche Answer tap karke apna instinct check karo.",
+      "audio_script_gl": "Hi, I am AIRA! Today we explore Single-Candle Patterns Part 2 (Hammer, Hanging Man & Stars). Four scary-sounding candlestick names are actually just TWO simple shapes — and their chart location tells you the whole story. Tap Answer below to test your instinct.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean visual metaphor representing Meet the Hammer: A Rescue Tail After a Drop in personal finance and markets, sleek glass and matte-slate 3D objects",
+      "audio_url_in": "audio/m2_5_b1_in.mp3",
+      "audio_url_gl": "audio/m2_5_b1_gl.mp3",
+      "visual_url": "img/m2_5_b1.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "M2 · INSTINCT HOOK",
+        "headline_in": "Meet the Hammer: A Rescue Tail After a Drop",
+        "headline_gl": "Meet the Hammer: A Rescue Tail After a Drop",
+        "cards": [
+          {
+            "k": "Topic",
+            "v": "Beat 1/3"
+          },
+          {
+            "k": "Mode",
+            "v": "Easy"
+          },
+          {
+            "k": "Focus",
+            "v": "Intuition"
+          }
+        ]
+      },
+      "prompt": "Which of these makes a Hammer signal genuinely stronger?",
+      "prompt_gl": "Which of these makes a Hammer signal genuinely stronger?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "It forms after a clear multi-day drop with a lower tail 2x+ the body and green next-day proof",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "A genuine Hammer needs a prior decline, a lower tail at least 2x the body, and next-candle confirmation above it."
+        },
+        {
+          "id": "o2",
+          "label": "It has a green body even though its lower tail is shorter than the body",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! A genuine Hammer needs a prior decline, a lower tail at least 2x the body, and next-candle confirmation above it."
+        },
+        {
+          "id": "o3",
+          "label": "It appears in the middle of a flat, choppy sideways range",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! A genuine Hammer needs a prior decline, a lower tail at least 2x the body, and next-candle confirmation above it."
+        },
+        {
+          "id": "o4",
+          "label": "You buy immediately at 3:29 PM without waiting for the next candle",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! A genuine Hammer needs a prior decline, a lower tail at least 2x the body, and next-candle confirmation above it."
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "label": "Shooting Star: Sellers Sla",
+      "aira_caption": "Ab khud interactive board par try karo: Shooting Star: Sellers Slammed the Peak Right Back Down",
+      "aira_caption_gl": "Now try the interactive board yourself: Shooting Star: Sellers Slammed the Peak Right Back Down",
+      "audio_script_in": "Ab khud try karo! Is interactive board par Shooting Star: Sellers Slammed the Peak Right Back Down ka concept haath se test karo, aur phir neeche Answer tap karo.",
+      "audio_script_gl": "Now try it yourself! Interact with the live board for Shooting Star: Sellers Slammed the Peak Right Back Down, then tap Answer below to check your understanding.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean 3D glowing translucent charts and geometric financial blocks representing Shooting Star: Sellers Slammed the Peak Right Back Down",
+      "audio_url_in": "audio/m2_5_b2_in.mp3",
+      "audio_url_gl": "audio/m2_5_b2_gl.mp3",
+      "visual_url": "img/m2_5_b2.webp",
+      "engine": "candle_trade_sim",
+      "diagram": {
+        "candles": [
+          [
+            120,
+            122,
+            117,
+            118
+          ],
+          [
+            118,
+            120,
+            114,
+            115
+          ],
+          [
+            115,
+            117,
+            111,
+            112
+          ],
+          [
+            112,
+            115,
+            109,
+            114
+          ],
+          [
+            114,
+            116,
+            108,
+            109
+          ],
+          [
+            109,
+            111,
+            103,
+            104
+          ],
+          [
+            104,
+            107,
+            101,
+            106
+          ],
+          [
+            106,
+            112,
+            105,
+            111
+          ],
+          [
+            111,
+            116,
+            110,
+            115
+          ],
+          [
+            115,
+            121,
+            114,
+            120
+          ]
+        ],
+        "badge": "HISTORICAL REGIME · SINGLE-CANDLE PATTERNS PART "
+      },
+      "prompt": "A stock drops from ₹420 to ₹370, then prints a Hammer with low ₹352 and close ₹374. You enter on next-day proof at ₹378. Where doe",
+      "prompt_gl": "A stock drops from ₹420 to ₹370, then prints a Hammer with low ₹352 and close ₹374. You enter on next-day proof at ₹378. Where doe",
+      "options": [
+        {
+          "id": "o1",
+          "label": "At ₹374 because that was the Hammer's close",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! If price breaks below the Hammer's lowest tail tip, the buyers who rescued that level have lost control, so exiting just beneath it cap"
+        },
+        {
+          "id": "o2",
+          "label": "Nowhere — just hold forever until it comes back",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! If price breaks below the Hammer's lowest tail tip, the buyers who rescued that level have lost control, so exiting just beneath it cap"
+        },
+        {
+          "id": "o3",
+          "label": "At ₹420 where the decline first started",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! If price breaks below the Hammer's lowest tail tip, the buyers who rescued that level have lost control, so exiting just beneath it cap"
+        },
+        {
+          "id": "o4",
+          "label": "Just below ₹352 (around ₹350), where the Hammer rescue story is disproved",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "If price breaks below the Hammer's lowest tail tip, the buyers who rescued that level have lost control, so exiting just beneath it caps your risk."
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "label": "Final Decision",
+      "aira_caption": "Final check: Apply Single-Candle Patterns Part 2 (Hammer, Hanging Man & Stars) with discipline and clear rules.",
+      "aira_caption_gl": "Final check: Apply Single-Candle Patterns Part 2 (Hammer, Hanging Man & Stars) with discipline and clear rules.",
+      "audio_script_in": "Ab ek final real-life decision check! Yaad rakho, Apply Single-Candle Patterns Part 2 (Hammer, Hanging Man & Stars) with discipline and clear rules. Neeche Answer tap karke apna score lock karo.",
+      "audio_script_gl": "Time for a final real-life decision check! Remember, Apply Single-Candle Patterns Part 2 (Hammer, Hanging Man & Stars) with discipline and clear rules. Tap Answer below to lock your score.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: sleek emerald glass shield protecting golden coins and clean geometric balance scale representing disciplined investing in Single Candles Complete — Next: Two-Candle Teams!",
+      "audio_url_in": "audio/m2_5_b3_in.mp3",
+      "audio_url_gl": "audio/m2_5_b3_gl.mp3",
+      "visual_url": "img/m2_5_b3.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "FINAL DISCIPLINE CHECK",
+        "headline_in": "Single Candles Complete — Next: Two-Candle Teams!",
+        "headline_gl": "Single Candles Complete — Next: Two-Candle Teams!",
+        "cards": [
+          {
+            "k": "Rule",
+            "v": "Process First"
+          },
+          {
+            "k": "Risk",
+            "v": "Controlled"
+          },
+          {
+            "k": "Next",
+            "v": "Deep Read"
+          }
+        ]
+      },
+      "prompt": "Why should beginners avoid shorting a Shooting Star blindly during a super-strong uptrend?",
+      "prompt_gl": "Why should beginners avoid shorting a Shooting Star blindly during a super-strong uptrend?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Because Shooting Stars only work on 1-minute charts",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! In roaring rallies, one Shooting Star is often a brief profit-booking pause; waiting for the next candle to close below it prevents get"
+        },
+        {
+          "id": "o2",
+          "label": "Because strong buying momentum often treats one afternoon pullback as a discount unless the nex",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "In roaring rallies, one Shooting Star is often a brief profit-booking pause; waiting for the next candle to close below it prevents getting run over."
+        },
+        {
+          "id": "o3",
+          "label": "Because Shooting Stars are always bullish continuation signals",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! In roaring rallies, one Shooting Star is often a brief profit-booking pause; waiting for the next candle to close below it prevents get"
+        },
+        {
+          "id": "o4",
+          "label": "Because long upper wicks mean nobody was trading that day",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! In roaring rallies, one Shooting Star is often a brief profit-booking pause; waiting for the next candle to close below it prevents get"
+        }
+      ]
+    }
+  ]
+}

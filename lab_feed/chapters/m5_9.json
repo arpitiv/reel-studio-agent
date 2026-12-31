@@ -1,0 +1,216 @@
+{
+  "chapter_id": "m5_9",
+  "mod_id": "m5",
+  "title": "Sunk Cost & Averaging Down: When Buying Lower Is Smart vs Suicide",
+  "title_hi": "संक कॉस्ट और एवरेजिंग डाउन: नीचे खरीदना कब समझदारी है और कब आत्मघाती",
+  "engine": "scenario_visual_card",
+  "last_verified": "2026-12",
+  "country_pack": false,
+  "disclaimer": "Educational simulation only — not investment advice.",
+  "beats": [
+    {
+      "id": "b1",
+      "label": "Throwing Good Money Into a",
+      "aira_caption": "Imagine Kabir buys a ₹400 movie ticket on a Sunday afternoon. Twenty minutes into the film, it is horribly boring and giving him",
+      "aira_caption_gl": "Imagine Kabir buys a ₹400 movie ticket on a Sunday afternoon. Twenty minutes into the film, it is horribly boring and giving him",
+      "audio_script_in": "Hi, main AIRA hoon! Aaj hum seekhenge Sunk Cost & Averaging Down: When Buying Lower Is Smart vs Suicide. Imagine Kabir buys a ₹400 movie ticket on a Sunday afternoon. Twenty minutes into the film, it is horribly boring and giving him a headache. Neeche Answer tap karke apna instinct check karo.",
+      "audio_script_gl": "Hi, I am AIRA! Today we explore Sunk Cost & Averaging Down: When Buying Lower Is Smart vs Suicide. Imagine Kabir buys a ₹400 movie ticket on a Sunday afternoon. Twenty minutes into the film, it is horribly boring and giving him a headache. Tap Answer below to test your instinct.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean visual metaphor representing Throwing Good Money Into a Cracked, Sinking Ship in personal finance and markets, sleek glass and matte-slate 3D objects",
+      "audio_url_in": "audio/m5_9_b1_in.mp3",
+      "audio_url_gl": "audio/m5_9_b1_gl.mp3",
+      "visual_url": "img/m5_9_b1.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "M5 · INSTINCT HOOK",
+        "headline_in": "Throwing Good Money Into a Cracked, Sinking Ship",
+        "headline_gl": "Throwing Good Money Into a Cracked, Sinking Ship",
+        "cards": [
+          {
+            "k": "Topic",
+            "v": "Beat 1/3"
+          },
+          {
+            "k": "Mode",
+            "v": "Easy"
+          },
+          {
+            "k": "Focus",
+            "v": "Intuition"
+          }
+        ]
+      },
+      "prompt": "What is the Sunk Cost Fallacy in investing?",
+      "prompt_gl": "What is the Sunk Cost Fallacy in investing?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Pouring fresh money into a failing investment purely because you already spent or lost money in",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Spot on! Sunk costs are already gone — throwing fresh cash after a bad trade just multiplies your risk on your worst pick."
+        },
+        {
+          "id": "o2",
+          "label": "Investing a fixed monthly amount into a diversified Nifty 50 Index Fund",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Spot on! Sunk costs are already gone — throwing fresh cash after a bad trade just multiplies your risk on your worst pick."
+        },
+        {
+          "id": "o3",
+          "label": "Using a hard Stop-Loss to exit at -1R",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Spot on! Sunk costs are already gone — throwing fresh cash after a bad trade just multiplies your risk on your worst pick."
+        },
+        {
+          "id": "o4",
+          "label": "Taking a 50/50 partial profit at +2R",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Spot on! Sunk costs are already gone — throwing fresh cash after a bad trade just multiplies your risk on your worst pick."
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "label": "How a Tiny ₹10,000 Bet Mor",
+      "aira_caption": "Ab khud interactive board par try karo: How a Tiny ₹10,000 Bet Morphs Into a ₹54,000 Disaster",
+      "aira_caption_gl": "Now try the interactive board yourself: How a Tiny ₹10,000 Bet Morphs Into a ₹54,000 Disaster",
+      "audio_script_in": "Ab khud try karo! Is interactive board par How a Tiny ₹10,000 Bet Morphs Into a ₹54,000 Disaster ka concept haath se test karo, aur phir neeche Answer tap karo.",
+      "audio_script_gl": "Now try it yourself! Interact with the live board for How a Tiny ₹10,000 Bet Morphs Into a ₹54,000 Disaster, then tap Answer below to check your understanding.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean 3D glowing translucent charts and geometric financial blocks representing How a Tiny ₹10,000 Bet Morphs Into a ₹54,000 Disaster",
+      "audio_url_in": "audio/m5_9_b2_in.mp3",
+      "audio_url_gl": "audio/m5_9_b2_gl.mp3",
+      "visual_url": "img/m5_9_b2.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "SUNK COST & AVERAGING DOWN: WHEN BUY",
+        "headline_in": "How a Tiny ₹10,000 Bet Morphs Into a ₹54,000 Disaster",
+        "headline_gl": "How a Tiny ₹10,000 Bet Morphs Into a ₹54,000 Disaster",
+        "cards": [
+          {
+            "k": "Focus",
+            "v": "Easy Mode"
+          },
+          {
+            "k": "Step",
+            "v": "Beat 2/3"
+          },
+          {
+            "k": "Goal",
+            "v": "Clarity"
+          }
+        ]
+      },
+      "prompt": "What is 'Pyramiding' (Averaging UP) as used by professional trend traders?",
+      "prompt_gl": "What is 'Pyramiding' (Averaging UP) as used by professional trend traders?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Doubling your bet every time a losing stock drops another -20%",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Correct! Pyramiding puts your biggest capital into proven winners while keeping total risk tightly controlled."
+        },
+        {
+          "id": "o2",
+          "label": "Adding smaller pieces (e.g., 50% → 30% → 20%) ONLY upward as a winning stock proves you right, ",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Correct! Pyramiding puts your biggest capital into proven winners while keeping total risk tightly controlled."
+        },
+        {
+          "id": "o3",
+          "label": "Putting 100% of your account into one penny stock",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Correct! Pyramiding puts your biggest capital into proven winners while keeping total risk tightly controlled."
+        },
+        {
+          "id": "o4",
+          "label": "Removing your Stop-Loss once a stock turns green",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Correct! Pyramiding puts your biggest capital into proven winners while keeping total risk tightly controlled."
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "label": "Final Decision",
+      "aira_caption": "Final check: Apply Sunk Cost & Averaging Down: When Buying Lower Is Smart vs Suicide with discipline and clear rules.",
+      "aira_caption_gl": "Final check: Apply Sunk Cost & Averaging Down: When Buying Lower Is Smart vs Suicide with discipline and clear rules.",
+      "audio_script_in": "Ab ek final real-life decision check! Yaad rakho, Apply Sunk Cost & Averaging Down: When Buying Lower Is Smart vs Suicide with discipline and clear rules. Neeche Answer tap karke apna score lock karo.",
+      "audio_script_gl": "Time for a final real-life decision check! Remember, Apply Sunk Cost & Averaging Down: When Buying Lower Is Smart vs Suicide with discipline and clear rules. Tap Answer below to lock your score.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: sleek emerald glass shield protecting golden coins and clean geometric balance scale representing disciplined investing in Your 4-Rule Sunk-Cost & Averaging Shield",
+      "audio_url_in": "audio/m5_9_b3_in.mp3",
+      "audio_url_gl": "audio/m5_9_b3_gl.mp3",
+      "visual_url": "img/m5_9_b3.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "FINAL DISCIPLINE CHECK",
+        "headline_in": "Your 4-Rule Sunk-Cost & Averaging Shield",
+        "headline_gl": "Your 4-Rule Sunk-Cost & Averaging Shield",
+        "cards": [
+          {
+            "k": "Rule",
+            "v": "Process First"
+          },
+          {
+            "k": "Risk",
+            "v": "Controlled"
+          },
+          {
+            "k": "Next",
+            "v": "Deep Read"
+          }
+        ]
+      },
+      "prompt": "A stock crashes from ₹400 to ₹100 (-75%). If you average down at ₹100 and it slides to ₹20, how much did your new ₹100 money lose?",
+      "prompt_gl": "A stock crashes from ₹400 to ₹100 (-75%). If you average down at ₹100 and it slides to ₹20, how much did your new ₹100 money lose?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Only -20% because it already fell earlier",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Spot on! Dropping from 100 to 20 is an -80% loss on your fresh money. Never ask 'How much lower can it go?'"
+        },
+        {
+          "id": "o2",
+          "label": "0% because you lowered your average price",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Spot on! Dropping from 100 to 20 is an -80% loss on your fresh money. Never ask 'How much lower can it go?'"
+        },
+        {
+          "id": "o3",
+          "label": "-80% — proving that a stock down -75% can still inflict an account-crippling wipeout",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Spot on! Dropping from 100 to 20 is an -80% loss on your fresh money. Never ask 'How much lower can it go?'"
+        },
+        {
+          "id": "o4",
+          "label": "-5% because old highs protect new buyers",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Spot on! Dropping from 100 to 20 is an -80% loss on your fresh money. Never ask 'How much lower can it go?'"
+        }
+      ]
+    }
+  ]
+}

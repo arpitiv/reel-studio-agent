@@ -1,0 +1,216 @@
+{
+  "chapter_id": "m5_2",
+  "mod_id": "m5",
+  "title": "FOMO (Fear of Missing Out): Why Chasing Green Candles Burns Cash",
+  "title_hi": "फोमो (छूट जाने का डर): भागती हरी कैंडल का पीछा पैसा क्यों जलाता है",
+  "engine": "scenario_visual_card",
+  "last_verified": "2026-12",
+  "country_pack": false,
+  "disclaimer": "Educational simulation only — not investment advice.",
+  "beats": [
+    {
+      "id": "b1",
+      "label": "Why Chasing a Speeding Gre",
+      "aira_caption": "You see a train already speeding out of the station. Would you sprint and jump onto the moving door — or calmly wait 15 minutes ",
+      "aira_caption_gl": "You see a train already speeding out of the station. Would you sprint and jump onto the moving door — or calmly wait 15 minutes ",
+      "audio_script_in": "Hi, main AIRA hoon! Aaj hum seekhenge FOMO (Fear of Missing Out): Why Chasing Green Candles Burns Cash. You see a train already speeding out of the station. Would you sprint and jump onto the moving door — or calmly wait 15 minutes for the next Neeche Answer tap karke apna instinct check karo.",
+      "audio_script_gl": "Hi, I am AIRA! Today we explore FOMO (Fear of Missing Out): Why Chasing Green Candles Burns Cash. You see a train already speeding out of the station. Would you sprint and jump onto the moving door — or calmly wait 15 minutes for the next Tap Answer below to test your instinct.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean visual metaphor representing Why Chasing a Speeding Green Candle Always Burns Cash in personal finance and markets, sleek glass and matte-slate 3D objects",
+      "audio_url_in": "audio/m5_2_b1_in.mp3",
+      "audio_url_gl": "audio/m5_2_b1_gl.mp3",
+      "visual_url": "img/m5_2_b1.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "M5 · INSTINCT HOOK",
+        "headline_in": "Why Chasing a Speeding Green Candle Always Burns Cash",
+        "headline_gl": "Why Chasing a Speeding Green Candle Always Burns Cash",
+        "cards": [
+          {
+            "k": "Topic",
+            "v": "Beat 1/3"
+          },
+          {
+            "k": "Mode",
+            "v": "Easy"
+          },
+          {
+            "k": "Focus",
+            "v": "Intuition"
+          }
+        ]
+      },
+      "prompt": "Why do Limit Orders beat raw willpower for stopping FOMO chases at market open?",
+      "prompt_gl": "Why do Limit Orders beat raw willpower for stopping FOMO chases at market open?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Because Limit Orders guarantee your stock will double immediately",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! A Limit Order enforces your calm pre-market price ceiling mechanically so you never get filled at a stretched FOMO top."
+        },
+        {
+          "id": "o2",
+          "label": "Because Limit Orders remove your Stop-Loss automatically",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! A Limit Order enforces your calm pre-market price ceiling mechanically so you never get filled at a stretched FOMO top."
+        },
+        {
+          "id": "o3",
+          "label": "Because brokers give free bonus shares on Limit Orders",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! A Limit Order enforces your calm pre-market price ceiling mechanically so you never get filled at a stretched FOMO top."
+        },
+        {
+          "id": "o4",
+          "label": "Because if the stock gaps up past your pre-planned max entry price, the Limit Order automatical",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "A Limit Order enforces your calm pre-market price ceiling mechanically so you never get filled at a stretched FOMO top."
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "label": "Why Stretched Candles Snap",
+      "aira_caption": "Ab khud interactive board par try karo: Why Stretched Candles Snap Back Toward the 20 EMA",
+      "aira_caption_gl": "Now try the interactive board yourself: Why Stretched Candles Snap Back Toward the 20 EMA",
+      "audio_script_in": "Ab khud try karo! Is interactive board par Why Stretched Candles Snap Back Toward the 20 EMA ka concept haath se test karo, aur phir neeche Answer tap karo.",
+      "audio_script_gl": "Now try it yourself! Interact with the live board for Why Stretched Candles Snap Back Toward the 20 EMA, then tap Answer below to check your understanding.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean 3D glowing translucent charts and geometric financial blocks representing Why Stretched Candles Snap Back Toward the 20 EMA",
+      "audio_url_in": "audio/m5_2_b2_in.mp3",
+      "audio_url_gl": "audio/m5_2_b2_gl.mp3",
+      "visual_url": "img/m5_2_b2.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "FOMO (FEAR OF MISSING OUT): WHY CHAS",
+        "headline_in": "Why Stretched Candles Snap Back Toward the 20 EMA",
+        "headline_gl": "Why Stretched Candles Snap Back Toward the 20 EMA",
+        "cards": [
+          {
+            "k": "Focus",
+            "v": "Easy Mode"
+          },
+          {
+            "k": "Step",
+            "v": "Beat 2/3"
+          },
+          {
+            "k": "Goal",
+            "v": "Clarity"
+          }
+        ]
+      },
+      "prompt": "A stock on your watchlist has already surged +7% straight up (more than 2x ATR above its 20 EMA). What is the disciplined move?",
+      "prompt_gl": "A stock on your watchlist has already surged +7% straight up (more than 2x ATR above its 20 EMA). What is the disciplined move?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Place an immediate market order before it hits +15%",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Stretched moves past 2x ATR frequently snap back to the 20 EMA; waiting for a pullback or letting it go preserves both capital and R:R."
+        },
+        {
+          "id": "o2",
+          "label": "Do not chase — set a pullback alert near the 20 EMA or base retest, or let it go cleanly (₹0 lo",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Stretched moves past 2x ATR frequently snap back to the 20 EMA; waiting for a pullback or letting it go preserves both capital and R:R."
+        },
+        {
+          "id": "o3",
+          "label": "Double your share count to make up for arriving late",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Stretched moves past 2x ATR frequently snap back to the 20 EMA; waiting for a pullback or letting it go preserves both capital and R:R."
+        },
+        {
+          "id": "o4",
+          "label": "Put a tiny 0.1% Stop-Loss and chase with 5x margin",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Stretched moves past 2x ATR frequently snap back to the 20 EMA; waiting for a pullback or letting it go preserves both capital and R:R."
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "label": "Final Decision",
+      "aira_caption": "Final check: Apply FOMO (Fear of Missing Out): Why Chasing Green Candles Burns Cash with discipline and clear rules.",
+      "aira_caption_gl": "Final check: Apply FOMO (Fear of Missing Out): Why Chasing Green Candles Burns Cash with discipline and clear rules.",
+      "audio_script_in": "Ab ek final real-life decision check! Yaad rakho, Apply FOMO (Fear of Missing Out): Why Chasing Green Candles Burns Cash with discipline and clear rules. Neeche Answer tap karke apna score lock karo.",
+      "audio_script_gl": "Time for a final real-life decision check! Remember, Apply FOMO (Fear of Missing Out): Why Chasing Green Candles Burns Cash with discipline and clear rules. Tap Answer below to lock your score.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: sleek emerald glass shield protecting golden coins and clean geometric balance scale representing disciplined investing in 4 Permanent Rules to Kill FOMO Forever",
+      "audio_url_in": "audio/m5_2_b3_in.mp3",
+      "audio_url_gl": "audio/m5_2_b3_gl.mp3",
+      "visual_url": "img/m5_2_b3.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "FINAL DISCIPLINE CHECK",
+        "headline_in": "4 Permanent Rules to Kill FOMO Forever",
+        "headline_gl": "4 Permanent Rules to Kill FOMO Forever",
+        "cards": [
+          {
+            "k": "Rule",
+            "v": "Process First"
+          },
+          {
+            "k": "Risk",
+            "v": "Controlled"
+          },
+          {
+            "k": "Next",
+            "v": "Deep Read"
+          }
+        ]
+      },
+      "prompt": "Why is adding a 'Planned? (Y/N)' column to your 30-trade journal one of the fastest cures for FOMO?",
+      "prompt_gl": "Why is adding a 'Planned? (Y/N)' column to your 30-trade journal one of the fastest cures for FOMO?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Because separating Planned vs Impulse trades shows in black and white how much real cash unplan",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Seeing that your Planned setups are profitable while Impulse FOMO trades cause your drawdown gives you hard data to eliminate chasing."
+        },
+        {
+          "id": "o2",
+          "label": "Because it makes brokers refund brokerage fees on unplanned trades",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Seeing that your Planned setups are profitable while Impulse FOMO trades cause your drawdown gives you hard data to eliminate chasing."
+        },
+        {
+          "id": "o3",
+          "label": "Because unplanned trades always have higher Expectancy",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Seeing that your Planned setups are profitable while Impulse FOMO trades cause your drawdown gives you hard data to eliminate chasing."
+        },
+        {
+          "id": "o4",
+          "label": "Because it automatically places Stop-Losses for you",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Seeing that your Planned setups are profitable while Impulse FOMO trades cause your drawdown gives you hard data to eliminate chasing."
+        }
+      ]
+    }
+  ]
+}

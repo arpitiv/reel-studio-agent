@@ -1,0 +1,200 @@
+{
+  "chapter_id": "m11_6",
+  "mod_id": "m11",
+  "title": "Corporate Bonds & Credit Ratings: AAA vs AA vs Junk-Bond Traps",
+  "title_hi": "कॉर्पोरेट बॉन्ड और क्रेडिट रेटिंग: AAA बनाम AA बनाम जंक-बॉन्ड जाल से बचाव",
+  "engine": "allocation_buckets",
+  "last_verified": "2026-12",
+  "country_pack": false,
+  "disclaimer": "Educational simulation only — not investment advice.",
+  "beats": [
+    {
+      "id": "b1",
+      "label": "What Is a Corporate Bond —",
+      "aira_caption": "A shiny online bond app promises '12.5% Fixed Return!' while government bonds pay 7% — remember why: chasing +3% extra yield on ",
+      "aira_caption_gl": "A shiny online bond app promises '12.5% Fixed Return!' while government bonds pay 7% — remember why: chasing +3% extra yield on ",
+      "audio_script_in": "Hi, main AIRA hoon! Aaj hum seekhenge Corporate Bonds & Credit Ratings: AAA vs AA vs Junk-Bond Traps. A shiny online bond app promises '12.5% Fixed Return!' while government bonds pay 7% — remember why: chasing +3% extra yield on a shaky borr Neeche Answer tap karke apna instinct check karo.",
+      "audio_script_gl": "Hi, I am AIRA! Today we explore Corporate Bonds & Credit Ratings: AAA vs AA vs Junk-Bond Traps. A shiny online bond app promises '12.5% Fixed Return!' while government bonds pay 7% — remember why: chasing +3% extra yield on a shaky borr Tap Answer below to test your instinct.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean visual metaphor representing What Is a Corporate Bond — And Why Companies Pay More Than the Government in personal finance and markets, sleek glass and matte-slate 3D objects",
+      "audio_url_in": "audio/m11_6_b1_in.mp3",
+      "audio_url_gl": "audio/m11_6_b1_gl.mp3",
+      "visual_url": "img/m11_6_b1.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "M11 · INSTINCT HOOK",
+        "headline_in": "What Is a Corporate Bond — And Why Companies Pay More Than the G",
+        "headline_gl": "What Is a Corporate Bond — And Why Companies Pay More Than the G",
+        "cards": [
+          {
+            "k": "Topic",
+            "v": "Beat 1/3"
+          },
+          {
+            "k": "Mode",
+            "v": "Easy"
+          },
+          {
+            "k": "Focus",
+            "v": "Intuition"
+          }
+        ]
+      },
+      "prompt": "Why did the 2018–2020 IL&FS, DHFL, and Credit-Risk Debt Fund episodes prove that chasing +1.5%–2% extra yield inside your 'safe' D",
+      "prompt_gl": "Why did the 2018–2020 IL&FS, DHFL, and Credit-Risk Debt Fund episodes prove that chasing +1.5%–2% extra yield inside your 'safe' D",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Because safe Government Bonds always pay 20% interest",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Lending has asymmetric risk: capped upside vs massive downside. Take risk in Equities (uncapped upside) and keep Debt boring in Soverei"
+        },
+        {
+          "id": "o2",
+          "label": "Because corporate bond interest is legally illegal in India",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Lending has asymmetric risk: capped upside vs massive downside. Take risk in Equities (uncapped upside) and keep Debt boring in Soverei"
+        },
+        {
+          "id": "o3",
+          "label": "Because Debt Funds automatically convert into gold during crashes",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Lending has asymmetric risk: capped upside vs massive downside. Take risk in Equities (uncapped upside) and keep Debt boring in Soverei"
+        },
+        {
+          "id": "o4",
+          "label": "Because bond upside is strictly capped at fixed interest, while a single default or downgrade c",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Lending has asymmetric risk: capped upside vs massive downside. Take risk in Equities (uncapped upside) and keep Debt boring in Sovereign/AAA."
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "label": "The IL&FS, DHFL & Credit-R",
+      "aira_caption": "Ab khud interactive board par try karo: The IL&FS, DHFL & Credit-Risk Lessons Every Indian Investor Must Know",
+      "aira_caption_gl": "Now try the interactive board yourself: The IL&FS, DHFL & Credit-Risk Lessons Every Indian Investor Must Know",
+      "audio_script_in": "Ab khud try karo! Is interactive board par The IL&FS, DHFL & Credit-Risk Lessons Every Indian Investor Must Know ka concept haath se test karo, aur phir neeche Answer tap karo.",
+      "audio_script_gl": "Now try it yourself! Interact with the live board for The IL&FS, DHFL & Credit-Risk Lessons Every Indian Investor Must Know, then tap Answer below to check your understanding.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean 3D glowing translucent charts and geometric financial blocks representing The IL&FS, DHFL & Credit-Risk Lessons Every Indian Investor Must Know",
+      "audio_url_in": "audio/m11_6_b2_in.mp3",
+      "audio_url_gl": "audio/m11_6_b2_gl.mp3",
+      "visual_url": "img/m11_6_b2.webp",
+      "engine": "allocation_buckets",
+      "diagram": {
+        "default_eq": 60
+      },
+      "prompt": "You run the 60-Second X-Ray on two Direct Liquid/Short-Term Debt Funds. Fund A holds 98% Sovereign + AAA with 0.20% TER and PRC A-",
+      "prompt_gl": "You run the 60-Second X-Ray on two Direct Liquid/Short-Term Debt Funds. Fund A holds 98% Sovereign + AAA with 0.20% TER and PRC A-",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Fund A — 98% Sovereign+AAA, low Direct TER, and PRC A-I protect principal without hidden credit",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Emergency and near-term debt must prioritize 100% capital safety, low Direct expenses, and matched duration — never BBB credit bets."
+        },
+        {
+          "id": "o2",
+          "label": "Fund B — chasing +1.1% extra yield inside emergency money is always worth taking BBB risk",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Emergency and near-term debt must prioritize 100% capital safety, low Direct expenses, and matched duration — never BBB credit bets."
+        },
+        {
+          "id": "o3",
+          "label": "Neither — put 100% of emergency cash into an unrated 12% P2P lending app",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Emergency and near-term debt must prioritize 100% capital safety, low Direct expenses, and matched duration — never BBB credit bets."
+        },
+        {
+          "id": "o4",
+          "label": "Put 100% of emergency cash into bank AT1 Perpetual Bonds",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Emergency and near-term debt must prioritize 100% capital safety, low Direct expenses, and matched duration — never BBB credit bets."
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "label": "Final Decision",
+      "aira_caption": "Final check: Apply Corporate Bonds & Credit Ratings: AAA vs AA vs Junk-Bond Traps with discipline and clear rules.",
+      "aira_caption_gl": "Final check: Apply Corporate Bonds & Credit Ratings: AAA vs AA vs Junk-Bond Traps with discipline and clear rules.",
+      "audio_script_in": "Ab ek final real-life decision check! Yaad rakho, Apply Corporate Bonds & Credit Ratings: AAA vs AA vs Junk-Bond Traps with discipline and clear rules. Neeche Answer tap karke apna score lock karo.",
+      "audio_script_gl": "Time for a final real-life decision check! Remember, Apply Corporate Bonds & Credit Ratings: AAA vs AA vs Junk-Bond Traps with discipline and clear rules. Tap Answer below to lock your score.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: sleek emerald glass shield protecting golden coins and clean geometric balance scale representing disciplined investing in Your 4-Rule Corporate Bond & Credit-Safety Playbook",
+      "audio_url_in": "audio/m11_6_b3_in.mp3",
+      "audio_url_gl": "audio/m11_6_b3_gl.mp3",
+      "visual_url": "img/m11_6_b3.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "FINAL DISCIPLINE CHECK",
+        "headline_in": "Your 4-Rule Corporate Bond & Credit-Safety Playbook",
+        "headline_gl": "Your 4-Rule Corporate Bond & Credit-Safety Playbook",
+        "cards": [
+          {
+            "k": "Rule",
+            "v": "Process First"
+          },
+          {
+            "k": "Risk",
+            "v": "Controlled"
+          },
+          {
+            "k": "Next",
+            "v": "Deep Read"
+          }
+        ]
+      },
+      "prompt": "What makes a 'Callable' clause inside a high-coupon Corporate Bond subtly unfavorable for the bond buyer?",
+      "prompt_gl": "What makes a 'Callable' clause inside a high-coupon Corporate Bond subtly unfavorable for the bond buyer?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "It forces the buyer to call the company CEO every month to collect interest",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Callable bonds create asymmetric math: if rates rise you stay stuck with low coupons; if rates fall the issuer calls the bond back righ"
+        },
+        {
+          "id": "o2",
+          "label": "If interest rates drop sharply, the company can cancel and repay your high-coupon bond early — ",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Callable bonds create asymmetric math: if rates rise you stay stuck with low coupons; if rates fall the issuer calls the bond back right when it becomes va"
+        },
+        {
+          "id": "o3",
+          "label": "It doubles the company's legal obligation to pay extra dividends",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Callable bonds create asymmetric math: if rates rise you stay stuck with low coupons; if rates fall the issuer calls the bond back righ"
+        },
+        {
+          "id": "o4",
+          "label": "It converts the corporate bond into a sovereign Government Security automatically",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Callable bonds create asymmetric math: if rates rise you stay stuck with low coupons; if rates fall the issuer calls the bond back righ"
+        }
+      ]
+    }
+  ]
+}

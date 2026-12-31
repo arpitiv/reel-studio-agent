@@ -1,0 +1,217 @@
+{
+  "chapter_id": "m6_3",
+  "mod_id": "m6",
+  "title": "Profit & Loss (P&L) Statement Explained Like a Chai-Shop Ledger",
+  "title_hi": "लाभ-हानि खाता (पी एंड एल): चाय की दुकान के बही-खाते से समझें",
+  "engine": "statement_xray",
+  "last_verified": "2026-12",
+  "country_pack": false,
+  "disclaimer": "Educational simulation only — not investment advice.",
+  "beats": [
+    {
+      "id": "b1",
+      "label": "Why Every Corporate P&L Is",
+      "aira_caption": "People hear 'Profit & Loss Statement' and immediately imagine a terrifying wall of accountant jargon.",
+      "aira_caption_gl": "People hear 'Profit & Loss Statement' and immediately imagine a terrifying wall of accountant jargon.",
+      "audio_script_in": "Hi, main AIRA hoon! Aaj hum seekhenge Profit & Loss (P&L) Statement Explained Like a Chai-Shop Ledger. People hear 'Profit & Loss Statement' and immediately imagine a terrifying wall of accountant jargon. Neeche Answer tap karke apna instinct check karo.",
+      "audio_script_gl": "Hi, I am AIRA! Today we explore Profit & Loss (P&L) Statement Explained Like a Chai-Shop Ledger. People hear 'Profit & Loss Statement' and immediately imagine a terrifying wall of accountant jargon. Tap Answer below to test your instinct.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean visual metaphor representing Why Every Corporate P&L Is Just a Bigger Chai-Shop Notebook in personal finance and markets, sleek glass and matte-slate 3D objects",
+      "audio_url_in": "audio/m6_3_b1_in.mp3",
+      "audio_url_gl": "audio/m6_3_b1_gl.mp3",
+      "visual_url": "img/m6_3_b1.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "M6 · INSTINCT HOOK",
+        "headline_in": "Why Every Corporate P&L Is Just a Bigger Chai-Shop Notebook",
+        "headline_gl": "Why Every Corporate P&L Is Just a Bigger Chai-Shop Notebook",
+        "cards": [
+          {
+            "k": "Topic",
+            "v": "Beat 1/3"
+          },
+          {
+            "k": "Mode",
+            "v": "Easy"
+          },
+          {
+            "k": "Focus",
+            "v": "Intuition"
+          }
+        ]
+      },
+      "prompt": "Why is Depreciation recorded as an expense on the Profit & Loss Statement even though no new cash leaves the bank that month?",
+      "prompt_gl": "Why is Depreciation recorded as an expense on the Profit & Loss Statement even though no new cash leaves the bank that month?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Because companies are allowed to invent random expenses to avoid paying dividends",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Correct! Depreciation is a non-cash expense that matches the real aging of machinery fairly against the years in which that equipment e"
+        },
+        {
+          "id": "o2",
+          "label": "Because banks charge a hidden monthly penalty on every machine",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Correct! Depreciation is a non-cash expense that matches the real aging of machinery fairly against the years in which that equipment e"
+        },
+        {
+          "id": "o3",
+          "label": "To spread the upfront cost of aging equipment fairly across its useful life, reflecting real we",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Correct! Depreciation is a non-cash expense that matches the real aging of machinery fairly against the years in which that equipment earns sales."
+        },
+        {
+          "id": "o4",
+          "label": "To artificially inflate the company's Revenue from Operations",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Correct! Depreciation is a non-cash expense that matches the real aging of machinery fairly against the years in which that equipment e"
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "label": "Operating Revenue vs Other",
+      "aira_caption": "Ab khud interactive board par try karo: Operating Revenue vs Other Income",
+      "aira_caption_gl": "Now try the interactive board yourself: Operating Revenue vs Other Income",
+      "audio_script_in": "Ab khud try karo! Is interactive board par Operating Revenue vs Other Income ka concept haath se test karo, aur phir neeche Answer tap karo.",
+      "audio_script_gl": "Now try it yourself! Interact with the live board for Operating Revenue vs Other Income, then tap Answer below to check your understanding.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean 3D glowing translucent charts and geometric financial blocks representing Operating Revenue vs Other Income",
+      "audio_url_in": "audio/m6_3_b2_in.mp3",
+      "audio_url_gl": "audio/m6_3_b2_gl.mp3",
+      "visual_url": "img/m6_3_b2.webp",
+      "engine": "statement_xray",
+      "diagram": {
+        "badge": "TAP ROWS TO SPOT RED FLAGS · PROFIT & LOSS (P&L) STAT",
+        "rows": [
+          {
+            "k": "Core Metric Check",
+            "v": "Verified Healthy",
+            "flag": false
+          },
+          {
+            "k": "Hidden Leak / Trap",
+            "v": "Red Flag Detected",
+            "flag": true
+          },
+          {
+            "k": "Long-Term Sustainability",
+            "v": "Inspect Cash & Risk",
+            "flag": false
+          }
+        ]
+      },
+      "prompt": "A company doubled its total Net Profit in 3 years, yet its EPS (Earnings Per Share) actually fell. What most likely happened?",
+      "prompt_gl": "A company doubled its total Net Profit in 3 years, yet its EPS (Earnings Per Share) actually fell. What most likely happened?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "The company paid zero income tax for three straight years",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Spot on! EPS divides Net Profit by Total Shares — so heavy share dilution shrinks each shareholder's real slice even if total profit ri"
+        },
+        {
+          "id": "o2",
+          "label": "Its stock price rose too quickly on the exchange",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Spot on! EPS divides Net Profit by Total Shares — so heavy share dilution shrinks each shareholder's real slice even if total profit ri"
+        },
+        {
+          "id": "o3",
+          "label": "It reduced its shop rent and raw-material costs",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Spot on! EPS divides Net Profit by Total Shares — so heavy share dilution shrinks each shareholder's real slice even if total profit ri"
+        },
+        {
+          "id": "o4",
+          "label": "It issued so many new shares (share dilution) that each individual share's slice of profit shra",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Spot on! EPS divides Net Profit by Total Shares — so heavy share dilution shrinks each shareholder's real slice even if total profit rises."
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "label": "Final Decision",
+      "aira_caption": "Final check: Apply Profit & Loss (P&L) Statement Explained Like a Chai-Shop Ledger with discipline and clear rules.",
+      "aira_caption_gl": "Final check: Apply Profit & Loss (P&L) Statement Explained Like a Chai-Shop Ledger with discipline and clear rules.",
+      "audio_script_in": "Ab ek final real-life decision check! Yaad rakho, Apply Profit & Loss (P&L) Statement Explained Like a Chai-Shop Ledger with discipline and clear rules. Neeche Answer tap karke apna score lock karo.",
+      "audio_script_gl": "Time for a final real-life decision check! Remember, Apply Profit & Loss (P&L) Statement Explained Like a Chai-Shop Ledger with discipline and clear rules. Tap Answer below to lock your score.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: sleek emerald glass shield protecting golden coins and clean geometric balance scale representing disciplined investing in From Corner Chai Stall to Multi-Crore NSE Giant",
+      "audio_url_in": "audio/m6_3_b3_in.mp3",
+      "audio_url_gl": "audio/m6_3_b3_gl.mp3",
+      "visual_url": "img/m6_3_b3.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "FINAL DISCIPLINE CHECK",
+        "headline_in": "From Corner Chai Stall to Multi-Crore NSE Giant",
+        "headline_gl": "From Corner Chai Stall to Multi-Crore NSE Giant",
+        "cards": [
+          {
+            "k": "Rule",
+            "v": "Process First"
+          },
+          {
+            "k": "Risk",
+            "v": "Controlled"
+          },
+          {
+            "k": "Next",
+            "v": "Deep Read"
+          }
+        ]
+      },
+      "prompt": "Which of the following is the clearest P&L warning sign of a dangerous debt burden?",
+      "prompt_gl": "Which of the following is the clearest P&L warning sign of a dangerous debt burden?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Interest Expense is consuming 45% to 50% of the company's Operating Profit (EBIT)",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Exactly right! When lenders swallow nearly half of EBIT every year, shareholders face high risk if even a single slow season hits."
+        },
+        {
+          "id": "o2",
+          "label": "Operating Revenue is growing faster than Other Income",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Exactly right! When lenders swallow nearly half of EBIT every year, shareholders face high risk if even a single slow season hits."
+        },
+        {
+          "id": "o3",
+          "label": "Gross Profit is 60% of Revenue",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Exactly right! When lenders swallow nearly half of EBIT every year, shareholders face high risk if even a single slow season hits."
+        },
+        {
+          "id": "o4",
+          "label": "EPS has risen steadily for five straight years",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Exactly right! When lenders swallow nearly half of EBIT every year, shareholders face high risk if even a single slow season hits."
+        }
+      ]
+    }
+  ]
+}

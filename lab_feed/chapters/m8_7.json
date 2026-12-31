@@ -1,0 +1,201 @@
+{
+  "chapter_id": "m8_7",
+  "mod_id": "m8",
+  "title": "Intrinsic Value vs Time Value: Why OTM Options Bleed Toward ₹0",
+  "title_hi": "इंट्रिंसिक वैल्यू बनाम टाइम वैल्यू: OTM ऑप्शंस ₹0 की ओर क्यों पिघलते हैं?",
+  "engine": "options_payoff_lab",
+  "last_verified": "2026-12",
+  "country_pack": true,
+  "disclaimer": "Educational simulation only — not investment advice.",
+  "beats": [
+    {
+      "id": "b1",
+      "label": "Why Every Option You Buy I",
+      "aira_caption": "Every option is a solid diamond (Intrinsic Value) frozen inside a melting block of ice (Time Value) — and OTM options have ZERO ",
+      "aira_caption_gl": "Every option is a solid diamond (Intrinsic Value) frozen inside a melting block of ice (Time Value) — and OTM options have ZERO ",
+      "audio_script_in": "Hi, main AIRA hoon! Aaj hum seekhenge Intrinsic Value vs Time Value: Why OTM Options Bleed Toward ₹0. Every option is a solid diamond (Intrinsic Value) frozen inside a melting block of ice (Time Value) — and OTM options have ZERO diamond insi Neeche Answer tap karke apna instinct check karo.",
+      "audio_script_gl": "Hi, I am AIRA! Today we explore Intrinsic Value vs Time Value: Why OTM Options Bleed Toward ₹0. Every option is a solid diamond (Intrinsic Value) frozen inside a melting block of ice (Time Value) — and OTM options have ZERO diamond insi Tap Answer below to test your instinct.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean visual metaphor representing Why Every Option You Buy Is a Melting Ice Cube With a Diamond Inside! in personal finance and markets, sleek glass and matte-slate 3D objects",
+      "audio_url_in": "audio/m8_7_b1_in.mp3",
+      "audio_url_gl": "audio/m8_7_b1_gl.mp3",
+      "visual_url": "img/m8_7_b1.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "M8 · INSTINCT HOOK",
+        "headline_in": "Why Every Option You Buy Is a Melting Ice Cube With a Diamond In",
+        "headline_gl": "Why Every Option You Buy Is a Melting Ice Cube With a Diamond In",
+        "cards": [
+          {
+            "k": "Topic",
+            "v": "Beat 1/3"
+          },
+          {
+            "k": "Mode",
+            "v": "Easy"
+          },
+          {
+            "k": "Focus",
+            "v": "Intuition"
+          }
+        ]
+      },
+      "prompt": "Which option strike carries the HIGHEST absolute rupee/dollar amount of Time Value?",
+      "prompt_gl": "Which option strike carries the HIGHEST absolute rupee/dollar amount of Time Value?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Deep In-The-Money (Deep ITM)",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Time Value prices uncertainty — and uncertainty peaks right at the 50-50 ATM strike, tapering off toward both Deep ITM and Far OTM."
+        },
+        {
+          "id": "o2",
+          "label": "Far Out-of-The-Money (Far OTM)",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Time Value prices uncertainty — and uncertainty peaks right at the 50-50 ATM strike, tapering off toward both Deep ITM and Far OTM."
+        },
+        {
+          "id": "o3",
+          "label": "Expired options on expiry evening",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Time Value prices uncertainty — and uncertainty peaks right at the 50-50 ATM strike, tapering off toward both Deep ITM and Far OTM."
+        },
+        {
+          "id": "o4",
+          "label": "At-The-Money (ATM), because outcome uncertainty is at its peak 50-50 point",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Time Value prices uncertainty — and uncertainty peaks right at the 50-50 ATM strike, tapering off toward both Deep ITM and Far OTM."
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "label": "Why Intrinsic Value Can NE",
+      "aira_caption": "Ab khud interactive board par try karo: Why Intrinsic Value Can NEVER Be Negative (The Walk-Away Shield)",
+      "aira_caption_gl": "Now try the interactive board yourself: Why Intrinsic Value Can NEVER Be Negative (The Walk-Away Shield)",
+      "audio_script_in": "Ab khud try karo! Is interactive board par Why Intrinsic Value Can NEVER Be Negative (The Walk-Away Shield) ka concept haath se test karo, aur phir neeche Answer tap karo.",
+      "audio_script_gl": "Now try it yourself! Interact with the live board for Why Intrinsic Value Can NEVER Be Negative (The Walk-Away Shield), then tap Answer below to check your understanding.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean 3D glowing translucent charts and geometric financial blocks representing Why Intrinsic Value Can NEVER Be Negative (The Walk-Away Shield)",
+      "audio_url_in": "audio/m8_7_b2_in.mp3",
+      "audio_url_gl": "audio/m8_7_b2_gl.mp3",
+      "visual_url": "img/m8_7_b2.webp",
+      "engine": "options_payoff_lab",
+      "diagram": {
+        "strike": 100,
+        "premium": 5
+      },
+      "prompt": "How does an option's Time Value decay as Expiry Day approaches?",
+      "prompt_gl": "How does an option's Time Value decay as Expiry Day approaches?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Non-linearly — slowly at first, then plunging fastest in the final days toward ₹0",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Time Value decays roughly with the square root of time remaining, creating a steep decay cliff in the final week before hitting ₹0 at expiry!"
+        },
+        {
+          "id": "o2",
+          "label": "In a perfectly flat straight line losing the exact same amount every day",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Time Value decays roughly with the square root of time remaining, creating a steep decay cliff in the final week before hitting ₹0 at e"
+        },
+        {
+          "id": "o3",
+          "label": "Fastest 90 days before expiry and slowest on the final day",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Time Value decays roughly with the square root of time remaining, creating a steep decay cliff in the final week before hitting ₹0 at e"
+        },
+        {
+          "id": "o4",
+          "label": "Time Value never decays if the stock stays flat",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Time Value decays roughly with the square root of time remaining, creating a steep decay cliff in the final week before hitting ₹0 at e"
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "label": "Final Decision",
+      "aira_caption": "Final check: Apply Intrinsic Value vs Time Value: Why OTM Options Bleed Toward ₹0 with discipline and clear rules.",
+      "aira_caption_gl": "Final check: Apply Intrinsic Value vs Time Value: Why OTM Options Bleed Toward ₹0 with discipline and clear rules.",
+      "audio_script_in": "Ab ek final real-life decision check! Yaad rakho, Apply Intrinsic Value vs Time Value: Why OTM Options Bleed Toward ₹0 with discipline and clear rules. Neeche Answer tap karke apna score lock karo.",
+      "audio_script_gl": "Time for a final real-life decision check! Remember, Apply Intrinsic Value vs Time Value: Why OTM Options Bleed Toward ₹0 with discipline and clear rules. Tap Answer below to lock your score.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: sleek emerald glass shield protecting golden coins and clean geometric balance scale representing disciplined investing in Intrinsic & Time Value Locked — Next Up: Option Greeks!",
+      "audio_url_in": "audio/m8_7_b3_in.mp3",
+      "audio_url_gl": "audio/m8_7_b3_gl.mp3",
+      "visual_url": "img/m8_7_b3.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "FINAL DISCIPLINE CHECK",
+        "headline_in": "Intrinsic & Time Value Locked — Next Up: Option Greeks!",
+        "headline_gl": "Intrinsic & Time Value Locked — Next Up: Option Greeks!",
+        "cards": [
+          {
+            "k": "Rule",
+            "v": "Process First"
+          },
+          {
+            "k": "Risk",
+            "v": "Controlled"
+          },
+          {
+            "k": "Next",
+            "v": "Deep Read"
+          }
+        ]
+      },
+      "prompt": "Nifty stays completely flat at 24,000 from Monday to Expiry at 3:30 PM. What happens to a trader who bought 24,100 CE (OTM) for ₹8",
+      "prompt_gl": "Nifty stays completely flat at 24,000 from Monday to Expiry at 3:30 PM. What happens to a trader who bought 24,100 CE (OTM) for ₹8",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Break even (0% loss) because the market never fell",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! An OTM option contains ₹0 Intrinsic Value and 100% Time Value — if Spot finishes below the Call Strike at expiry, 100% of the premium v"
+        },
+        {
+          "id": "o2",
+          "label": "100% total loss — the OTM option melts completely to ₹0 at expiry",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "An OTM option contains ₹0 Intrinsic Value and 100% Time Value — if Spot finishes below the Call Strike at expiry, 100% of the premium vanishes!"
+        },
+        {
+          "id": "o3",
+          "label": "They receive a 50% refund of unused Time Value from the exchange",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! An OTM option contains ₹0 Intrinsic Value and 100% Time Value — if Spot finishes below the Call Strike at expiry, 100% of the premium v"
+        },
+        {
+          "id": "o4",
+          "label": "The option automatically rolls into next month for free",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! An OTM option contains ₹0 Intrinsic Value and 100% Time Value — if Spot finishes below the Call Strike at expiry, 100% of the premium v"
+        }
+      ]
+    }
+  ]
+}

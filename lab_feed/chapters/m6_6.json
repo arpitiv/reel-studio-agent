@@ -1,0 +1,217 @@
+{
+  "chapter_id": "m6_6",
+  "mod_id": "m6",
+  "title": "Debt-to-Equity & Interest Coverage: Spotting Time-Bomb Companies Early",
+  "title_hi": "डेट-टू-इक्विटी और इंटरेस्ट कवरेज: कर्ज़ के टाइम-बम को पहले ही पहचानें",
+  "engine": "statement_xray",
+  "last_verified": "2026-12",
+  "country_pack": false,
+  "disclaimer": "Educational simulation only — not investment advice.",
+  "beats": [
+    {
+      "id": "b1",
+      "label": "Why Legendary Investor Pet",
+      "aira_caption": "Almost every famous corporate wipeout in stock market history shared one silent killer — crushing debt that looked harmless duri",
+      "aira_caption_gl": "Almost every famous corporate wipeout in stock market history shared one silent killer — crushing debt that looked harmless duri",
+      "audio_script_in": "Hi, main AIRA hoon! Aaj hum seekhenge Debt-to-Equity & Interest Coverage: Spotting Time-Bomb Companies Early. Almost every famous corporate wipeout in stock market history shared one silent killer — crushing debt that looked harmless during boom year Neeche Answer tap karke apna instinct check karo.",
+      "audio_script_gl": "Hi, I am AIRA! Today we explore Debt-to-Equity & Interest Coverage: Spotting Time-Bomb Companies Early. Almost every famous corporate wipeout in stock market history shared one silent killer — crushing debt that looked harmless during boom year Tap Answer below to test your instinct.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean visual metaphor representing Why Legendary Investor Peter Lynch Said Zero-Debt Firms Never Die in personal finance and markets, sleek glass and matte-slate 3D objects",
+      "audio_url_in": "audio/m6_6_b1_in.mp3",
+      "audio_url_gl": "audio/m6_6_b1_gl.mp3",
+      "visual_url": "img/m6_6_b1.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "M6 · INSTINCT HOOK",
+        "headline_in": "Why Legendary Investor Peter Lynch Said Zero-Debt Firms Never Di",
+        "headline_gl": "Why Legendary Investor Peter Lynch Said Zero-Debt Firms Never Di",
+        "cards": [
+          {
+            "k": "Topic",
+            "v": "Beat 1/3"
+          },
+          {
+            "k": "Mode",
+            "v": "Easy"
+          },
+          {
+            "k": "Focus",
+            "v": "Intuition"
+          }
+        ]
+      },
+      "prompt": "Why should you NOT reject a top commercial bank simply because its Debt-to-Equity ratio is 8.0x?",
+      "prompt_gl": "Why should you NOT reject a top commercial bank simply because its Debt-to-Equity ratio is 8.0x?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Because banks never have to repay customer deposits",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Correct! Customer deposits sit on the Liabilities side of a bank's Balance Sheet because money is its core inventory — judge banks by b"
+        },
+        {
+          "id": "o2",
+          "label": "Because banks are legally forbidden from earning profit",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Correct! Customer deposits sit on the Liabilities side of a bank's Balance Sheet because money is its core inventory — judge banks by b"
+        },
+        {
+          "id": "o3",
+          "label": "Because D/E of 8.0x is completely safe for every manufacturing factory too",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Correct! Customer deposits sit on the Liabilities side of a bank's Balance Sheet because money is its core inventory — judge banks by b"
+        },
+        {
+          "id": "o4",
+          "label": "Because money (customer deposits) is a bank's raw material and is recorded under Liabilities, s",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Correct! Customer deposits sit on the Liabilities side of a bank's Balance Sheet because money is its core inventory — judge banks by bad-loan ratios and c"
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "label": "Good Debt vs Toxic Debt: C",
+      "aira_caption": "Ab khud interactive board par try karo: Good Debt vs Toxic Debt: Check Why They Borrowed",
+      "aira_caption_gl": "Now try the interactive board yourself: Good Debt vs Toxic Debt: Check Why They Borrowed",
+      "audio_script_in": "Ab khud try karo! Is interactive board par Good Debt vs Toxic Debt: Check Why They Borrowed ka concept haath se test karo, aur phir neeche Answer tap karo.",
+      "audio_script_gl": "Now try it yourself! Interact with the live board for Good Debt vs Toxic Debt: Check Why They Borrowed, then tap Answer below to check your understanding.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean 3D glowing translucent charts and geometric financial blocks representing Good Debt vs Toxic Debt: Check Why They Borrowed",
+      "audio_url_in": "audio/m6_6_b2_in.mp3",
+      "audio_url_gl": "audio/m6_6_b2_gl.mp3",
+      "visual_url": "img/m6_6_b2.webp",
+      "engine": "statement_xray",
+      "diagram": {
+        "badge": "TAP ROWS TO SPOT RED FLAGS · DEBT-TO-EQUITY & INTERES",
+        "rows": [
+          {
+            "k": "Core Metric Check",
+            "v": "Verified Healthy",
+            "flag": false
+          },
+          {
+            "k": "Hidden Leak / Trap",
+            "v": "Red Flag Detected",
+            "flag": true
+          },
+          {
+            "k": "Long-Term Sustainability",
+            "v": "Inspect Cash & Risk",
+            "flag": false
+          }
+        ]
+      },
+      "prompt": "Firm A has ₹100 Cr in Total Debt and ₹130 Cr in Cash. What is Firm A's true Net Debt position?",
+      "prompt_gl": "Firm A has ₹100 Cr in Total Debt and ₹130 Cr in Cash. What is Firm A's true Net Debt position?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Net Cash positive of ₹30 Cr — its cash exceeds its entire debt",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Spot on! Net Debt = Total Debt minus Cash = ₹100 Cr minus ₹130 Cr = -₹30 Cr (meaning +₹30 Cr of Net Cash!)."
+        },
+        {
+          "id": "o2",
+          "label": "Net Debt of ₹230 Cr because cash and debt add together",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Spot on! Net Debt = Total Debt minus Cash = ₹100 Cr minus ₹130 Cr = -₹30 Cr (meaning +₹30 Cr of Net Cash!)."
+        },
+        {
+          "id": "o3",
+          "label": "Net Debt of ₹100 Cr because cash does not count",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Spot on! Net Debt = Total Debt minus Cash = ₹100 Cr minus ₹130 Cr = -₹30 Cr (meaning +₹30 Cr of Net Cash!)."
+        },
+        {
+          "id": "o4",
+          "label": "Guaranteed bankruptcy within 12 months",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Spot on! Net Debt = Total Debt minus Cash = ₹100 Cr minus ₹130 Cr = -₹30 Cr (meaning +₹30 Cr of Net Cash!)."
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "label": "Final Decision",
+      "aira_caption": "Final check: Apply Debt-to-Equity & Interest Coverage: Spotting Time-Bomb Companies Early with discipline and clear rules.",
+      "aira_caption_gl": "Final check: Apply Debt-to-Equity & Interest Coverage: Spotting Time-Bomb Companies Early with discipline and clear rules.",
+      "audio_script_in": "Ab ek final real-life decision check! Yaad rakho, Apply Debt-to-Equity & Interest Coverage: Spotting Time-Bomb Companies Early with discipline and clear rules. Neeche Answer tap karke apna score lock karo.",
+      "audio_script_gl": "Time for a final real-life decision check! Remember, Apply Debt-to-Equity & Interest Coverage: Spotting Time-Bomb Companies Early with discipline and clear rules. Tap Answer below to lock your score.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: sleek emerald glass shield protecting golden coins and clean geometric balance scale representing disciplined investing in Your 3-Number Debt Safety Shield",
+      "audio_url_in": "audio/m6_6_b3_in.mp3",
+      "audio_url_gl": "audio/m6_6_b3_gl.mp3",
+      "visual_url": "img/m6_6_b3.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "FINAL DISCIPLINE CHECK",
+        "headline_in": "Your 3-Number Debt Safety Shield",
+        "headline_gl": "Your 3-Number Debt Safety Shield",
+        "cards": [
+          {
+            "k": "Rule",
+            "v": "Process First"
+          },
+          {
+            "k": "Risk",
+            "v": "Controlled"
+          },
+          {
+            "k": "Next",
+            "v": "Deep Read"
+          }
+        ]
+      },
+      "prompt": "What is 'De-Leveraging', and why do fundamental investors love spotting it early?",
+      "prompt_gl": "What is 'De-Leveraging', and why do fundamental investors love spotting it early?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Taking out bigger loans every year to buy back shares",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Exactly right! Paying down debt permanently shrinks interest expense, lifting bottom-line earnings and lowering bankruptcy risk simulta"
+        },
+        {
+          "id": "o2",
+          "label": "Steadily paying down debt from strong cash flow, which permanently cuts interest costs and boos",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Exactly right! Paying down debt permanently shrinks interest expense, lifting bottom-line earnings and lowering bankruptcy risk simultaneously."
+        },
+        {
+          "id": "o3",
+          "label": "Hiding bank loans inside subsidiary footnotes",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Exactly right! Paying down debt permanently shrinks interest expense, lifting bottom-line earnings and lowering bankruptcy risk simulta"
+        },
+        {
+          "id": "o4",
+          "label": "Cutting employee salaries to zero during a boom",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Exactly right! Paying down debt permanently shrinks interest expense, lifting bottom-line earnings and lowering bankruptcy risk simulta"
+        }
+      ]
+    }
+  ]
+}

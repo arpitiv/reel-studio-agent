@@ -1,0 +1,262 @@
+{
+  "chapter_id": "m2_14",
+  "mod_id": "m2",
+  "title": "Reversal Chart Patterns (Double Top/Bottom & Head and Shoulders)",
+  "title_hi": "रिवर्सल चार्ट पैटर्न (डबल टॉप, डबल बॉटम और हेड एंड शोल्डर्स)",
+  "engine": "candle_trade_sim",
+  "last_verified": "2026-12",
+  "country_pack": false,
+  "disclaimer": "Educational simulation only — not investment advice.",
+  "beats": [
+    {
+      "id": "b1",
+      "label": "Why Big Turning Shapes Nee",
+      "aira_caption": "Single candles show one day's mood. When dozens of candles work together over weeks, they draw giant M, W, and 3-bump footprints",
+      "aira_caption_gl": "Single candles show one day's mood. When dozens of candles work together over weeks, they draw giant M, W, and 3-bump footprints",
+      "audio_script_in": "Hi, main AIRA hoon! Aaj hum seekhenge Reversal Chart Patterns (Double Top/Bottom & Head and Shoulders). Single candles show one day's mood. When dozens of candles work together over weeks, they draw giant M, W, and 3-bump footprints warning an  Neeche Answer tap karke apna instinct check karo.",
+      "audio_script_gl": "Hi, I am AIRA! Today we explore Reversal Chart Patterns (Double Top/Bottom & Head and Shoulders). Single candles show one day's mood. When dozens of candles work together over weeks, they draw giant M, W, and 3-bump footprints warning an  Tap Answer below to test your instinct.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean visual metaphor representing Why Big Turning Shapes Need Time in personal finance and markets, sleek glass and matte-slate 3D objects",
+      "audio_url_in": "audio/m2_14_b1_in.mp3",
+      "audio_url_gl": "audio/m2_14_b1_gl.mp3",
+      "visual_url": "img/m2_14_b1.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "M2 · INSTINCT HOOK",
+        "headline_in": "Why Big Turning Shapes Need Time",
+        "headline_gl": "Why Big Turning Shapes Need Time",
+        "cards": [
+          {
+            "k": "Topic",
+            "v": "Beat 1/3"
+          },
+          {
+            "k": "Mode",
+            "v": "Easy"
+          },
+          {
+            "k": "Focus",
+            "v": "Intuition"
+          }
+        ]
+      },
+      "prompt": "A Double Bottom ('W') forms with both lows at ₹300 and its middle Neckline peak at ₹345. Using the simple Height Rule, what is the",
+      "prompt_gl": "A Double Bottom ('W') forms with both lows at ₹300 and its middle Neckline peak at ₹345. Using the simple Height Rule, what is the",
+      "options": [
+        {
+          "id": "o1",
+          "label": "₹360 (adding ₹15)",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Measured Height = Neckline minus Bottom (₹345 − ₹300 = ₹45). Projecting ₹45 above ₹345 gives an estimated target zone near ₹390."
+        },
+        {
+          "id": "o2",
+          "label": "₹690 (always doubling the Neckline)",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Measured Height = Neckline minus Bottom (₹345 − ₹300 = ₹45). Projecting ₹45 above ₹345 gives an estimated target zone near ₹390."
+        },
+        {
+          "id": "o3",
+          "label": "₹390 (Height is ₹45 from ₹300 to ₹345; adding ₹45 above ₹345 gives ₹390)",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Measured Height = Neckline minus Bottom (₹345 − ₹300 = ₹45). Projecting ₹45 above ₹345 gives an estimated target zone near ₹390."
+        },
+        {
+          "id": "o4",
+          "label": "₹300 (going straight back to the bottom)",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Measured Height = Neckline minus Bottom (₹345 − ₹300 = ₹45). Projecting ₹45 above ₹345 gives an estimated target zone near ₹390."
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "label": "Double Bottom ('W' Shape):",
+      "aira_caption": "Ab khud interactive board par try karo: Double Bottom ('W' Shape): Two Drops, Floor Held",
+      "aira_caption_gl": "Now try the interactive board yourself: Double Bottom ('W' Shape): Two Drops, Floor Held",
+      "audio_script_in": "Ab khud try karo! Is interactive board par Double Bottom ('W' Shape): Two Drops, Floor Held ka concept haath se test karo, aur phir neeche Answer tap karo.",
+      "audio_script_gl": "Now try it yourself! Interact with the live board for Double Bottom ('W' Shape): Two Drops, Floor Held, then tap Answer below to check your understanding.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean 3D glowing translucent charts and geometric financial blocks representing Double Bottom ('W' Shape): Two Drops, Floor Held",
+      "audio_url_in": "audio/m2_14_b2_in.mp3",
+      "audio_url_gl": "audio/m2_14_b2_gl.mp3",
+      "visual_url": "img/m2_14_b2.webp",
+      "engine": "candle_trade_sim",
+      "diagram": {
+        "candles": [
+          [
+            120,
+            122,
+            117,
+            118
+          ],
+          [
+            118,
+            120,
+            114,
+            115
+          ],
+          [
+            115,
+            117,
+            111,
+            112
+          ],
+          [
+            112,
+            115,
+            109,
+            114
+          ],
+          [
+            114,
+            116,
+            108,
+            109
+          ],
+          [
+            109,
+            111,
+            103,
+            104
+          ],
+          [
+            104,
+            107,
+            101,
+            106
+          ],
+          [
+            106,
+            112,
+            105,
+            111
+          ],
+          [
+            111,
+            116,
+            110,
+            115
+          ],
+          [
+            115,
+            121,
+            114,
+            120
+          ]
+        ],
+        "badge": "HISTORICAL REGIME · REVERSAL CHART PATTERNS (DOU"
+      },
+      "prompt": "In a classic Head & Shoulders top after a strong Uptrend, what does the lower Right Shoulder tell you in plain English?",
+      "prompt_gl": "In a classic Head & Shoulders top after a strong Uptrend, what does the lower Right Shoulder tell you in plain English?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Buyers failed to beat the Head's peak, printing a Lower High that reveals buying energy is tiri",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "The Right Shoulder failing below the Head is a clear Lower High showing momentum fatigue; a Neckline break then confirms the reversal."
+        },
+        {
+          "id": "o2",
+          "label": "Buyers just doubled their strength and guaranteed a new all-time high",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! The Right Shoulder failing below the Head is a clear Lower High showing momentum fatigue; a Neckline break then confirms the reversal."
+        },
+        {
+          "id": "o3",
+          "label": "The company announced a surprise bonus issue",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! The Right Shoulder failing below the Head is a clear Lower High showing momentum fatigue; a Neckline break then confirms the reversal."
+        },
+        {
+          "id": "o4",
+          "label": "The stock is permanently locked in an Uptrend",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! The Right Shoulder failing below the Head is a clear Lower High showing momentum fatigue; a Neckline break then confirms the reversal."
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "label": "Final Decision",
+      "aira_caption": "Final check: Apply Reversal Chart Patterns (Double Top/Bottom & Head and Shoulders) with discipline and clear rules.",
+      "aira_caption_gl": "Final check: Apply Reversal Chart Patterns (Double Top/Bottom & Head and Shoulders) with discipline and clear rules.",
+      "audio_script_in": "Ab ek final real-life decision check! Yaad rakho, Apply Reversal Chart Patterns (Double Top/Bottom & Head and Shoulders) with discipline and clear rules. Neeche Answer tap karke apna score lock karo.",
+      "audio_script_gl": "Time for a final real-life decision check! Remember, Apply Reversal Chart Patterns (Double Top/Bottom & Head and Shoulders) with discipline and clear rules. Tap Answer below to lock your score.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: sleek emerald glass shield protecting golden coins and clean geometric balance scale representing disciplined investing in The 3-Step Reversal Pattern Rule",
+      "audio_url_in": "audio/m2_14_b3_in.mp3",
+      "audio_url_gl": "audio/m2_14_b3_gl.mp3",
+      "visual_url": "img/m2_14_b3.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "FINAL DISCIPLINE CHECK",
+        "headline_in": "The 3-Step Reversal Pattern Rule",
+        "headline_gl": "The 3-Step Reversal Pattern Rule",
+        "cards": [
+          {
+            "k": "Rule",
+            "v": "Process First"
+          },
+          {
+            "k": "Risk",
+            "v": "Controlled"
+          },
+          {
+            "k": "Next",
+            "v": "Deep Read"
+          }
+        ]
+      },
+      "prompt": "A stock forms two peaks at ₹800 and dips to ₹765, while its Neckline sits at ₹740. Why should you NOT panic-sell shouting 'Double ",
+      "prompt_gl": "A stock forms two peaks at ₹800 and dips to ₹765, while its Neckline sits at ₹740. Why should you NOT panic-sell shouting 'Double ",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Because Double Tops only happen on 1-minute charts",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Half-drawn patterns trap impatient traders constantly; wait for a clean Daily close below the Neckline before treating a Double Top as "
+        },
+        {
+          "id": "o2",
+          "label": "Because ₹765 is always the lowest price a stock can reach",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Half-drawn patterns trap impatient traders constantly; wait for a clean Daily close below the Neckline before treating a Double Top as "
+        },
+        {
+          "id": "o3",
+          "label": "Because Double Tops never work on Indian stocks",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Half-drawn patterns trap impatient traders constantly; wait for a clean Daily close below the Neckline before treating a Double Top as "
+        },
+        {
+          "id": "o4",
+          "label": "Because the pattern is UNFINISHED until ₹740 actually breaks on a Daily close — it could still ",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Half-drawn patterns trap impatient traders constantly; wait for a clean Daily close below the Neckline before treating a Double Top as confirmed."
+        }
+      ]
+    }
+  ]
+}

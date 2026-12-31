@@ -1,0 +1,217 @@
+{
+  "chapter_id": "m7_2",
+  "mod_id": "m7",
+  "title": "P/E Ratio Decoded: How Many Years of Profit Are You Paying For?",
+  "title_hi": "पी/ई अनुपात को समझें: आप कितने साल के मुनाफ़े की कीमत दे रहे हैं?",
+  "engine": "statement_xray",
+  "last_verified": "2026-12",
+  "country_pack": false,
+  "disclaimer": "Educational simulation only — not investment advice.",
+  "beats": [
+    {
+      "id": "b1",
+      "label": "Buying a College Canteen: ",
+      "aira_caption": "Buying a stock without checking its P/E ratio is like buying a juice shop without asking how much profit it makes each year. Let",
+      "aira_caption_gl": "Buying a stock without checking its P/E ratio is like buying a juice shop without asking how much profit it makes each year. Let",
+      "audio_script_in": "Hi, main AIRA hoon! Aaj hum seekhenge P/E Ratio Decoded: How Many Years of Profit Are You Paying For?. Buying a stock without checking its P/E ratio is like buying a juice shop without asking how much profit it makes each year. Let us decode E Neeche Answer tap karke apna instinct check karo.",
+      "audio_script_gl": "Hi, I am AIRA! Today we explore P/E Ratio Decoded: How Many Years of Profit Are You Paying For?. Buying a stock without checking its P/E ratio is like buying a juice shop without asking how much profit it makes each year. Let us decode E Tap Answer below to test your instinct.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean visual metaphor representing Buying a College Canteen: Why Price Alone Tells You Nothing in personal finance and markets, sleek glass and matte-slate 3D objects",
+      "audio_url_in": "audio/m7_2_b1_in.mp3",
+      "audio_url_gl": "audio/m7_2_b1_gl.mp3",
+      "visual_url": "img/m7_2_b1.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "M7 · INSTINCT HOOK",
+        "headline_in": "Buying a College Canteen: Why Price Alone Tells You Nothing",
+        "headline_gl": "Buying a College Canteen: Why Price Alone Tells You Nothing",
+        "cards": [
+          {
+            "k": "Topic",
+            "v": "Beat 1/3"
+          },
+          {
+            "k": "Mode",
+            "v": "Easy"
+          },
+          {
+            "k": "Focus",
+            "v": "Intuition"
+          }
+        ]
+      },
+      "prompt": "Stock A trades at ₹50 with EPS of ₹1. Stock B trades at ₹2,000 with EPS of ₹100. Which stock is cheaper relative to its annual pro",
+      "prompt_gl": "Stock A trades at ₹50 with EPS of ₹1. Stock B trades at ₹2,000 with EPS of ₹100. Which stock is cheaper relative to its annual pro",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Stock A, because ₹50 is much lower than ₹2,000",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Stock B's P/E is ₹2,000 ÷ ₹100 = 20x, while Stock A's P/E is ₹50 ÷ ₹1 = 50x. You pay 2.5 times less per rupee of profit for Stock B."
+        },
+        {
+          "id": "o2",
+          "label": "Both are equally priced because both earn positive profit",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Stock B's P/E is ₹2,000 ÷ ₹100 = 20x, while Stock A's P/E is ₹50 ÷ ₹1 = 50x. You pay 2.5 times less per rupee of profit for Stock B."
+        },
+        {
+          "id": "o3",
+          "label": "Cannot be compared because their share prices are too far apart",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Stock B's P/E is ₹2,000 ÷ ₹100 = 20x, while Stock A's P/E is ₹50 ÷ ₹1 = 50x. You pay 2.5 times less per rupee of profit for Stock B."
+        },
+        {
+          "id": "o4",
+          "label": "Stock B, because its P/E is 20x versus Stock A's 50x P/E",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Stock B's P/E is ₹2,000 ÷ ₹100 = 20x, while Stock A's P/E is ₹50 ÷ ₹1 = 50x. You pay 2.5 times less per rupee of profit for Stock B."
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "label": "The P/E Ratio: How Many Ye",
+      "aira_caption": "Ab khud interactive board par try karo: The P/E Ratio: How Many Years of Profit Are You Paying?",
+      "aira_caption_gl": "Now try the interactive board yourself: The P/E Ratio: How Many Years of Profit Are You Paying?",
+      "audio_script_in": "Ab khud try karo! Is interactive board par The P/E Ratio: How Many Years of Profit Are You Paying? ka concept haath se test karo, aur phir neeche Answer tap karo.",
+      "audio_script_gl": "Now try it yourself! Interact with the live board for The P/E Ratio: How Many Years of Profit Are You Paying?, then tap Answer below to check your understanding.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean 3D glowing translucent charts and geometric financial blocks representing The P/E Ratio: How Many Years of Profit Are You Paying?",
+      "audio_url_in": "audio/m7_2_b2_in.mp3",
+      "audio_url_gl": "audio/m7_2_b2_gl.mp3",
+      "visual_url": "img/m7_2_b2.webp",
+      "engine": "statement_xray",
+      "diagram": {
+        "badge": "TAP ROWS TO SPOT RED FLAGS · P/E RATIO DECODED: HOW M",
+        "rows": [
+          {
+            "k": "Core Metric Check",
+            "v": "Verified Healthy",
+            "flag": false
+          },
+          {
+            "k": "Hidden Leak / Trap",
+            "v": "Red Flag Detected",
+            "flag": true
+          },
+          {
+            "k": "Long-Term Sustainability",
+            "v": "Inspect Cash & Risk",
+            "flag": false
+          }
+        ]
+      },
+      "prompt": "Why can a stock trading at a super-low 5x Trailing P/E turn out to be a dangerous Value Trap?",
+      "prompt_gl": "Why can a stock trading at a super-low 5x Trailing P/E turn out to be a dangerous Value Trap?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Last year's profit may have been boosted by a one-time asset sale or a peak cycle about to coll",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "When temporary windfall gains disappear or core profits collapse next year, EPS shrinks sharply and that 'cheap' 5x P/E stock can jump to 40x–50x overnight"
+        },
+        {
+          "id": "o2",
+          "label": "A P/E below 10x is legally banned by market regulators",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! When temporary windfall gains disappear or core profits collapse next year, EPS shrinks sharply and that 'cheap' 5x P/E stock can jump "
+        },
+        {
+          "id": "o3",
+          "label": "Low P/E stocks are not allowed to pay dividends to shareholders",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! When temporary windfall gains disappear or core profits collapse next year, EPS shrinks sharply and that 'cheap' 5x P/E stock can jump "
+        },
+        {
+          "id": "o4",
+          "label": "Trailing P/E always ignores the company's actual share price",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! When temporary windfall gains disappear or core profits collapse next year, EPS shrinks sharply and that 'cheap' 5x P/E stock can jump "
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "label": "Final Decision",
+      "aira_caption": "Final check: Apply P/E Ratio Decoded: How Many Years of Profit Are You Paying For? with discipline and clear rules.",
+      "aira_caption_gl": "Final check: Apply P/E Ratio Decoded: How Many Years of Profit Are You Paying For? with discipline and clear rules.",
+      "audio_script_in": "Ab ek final real-life decision check! Yaad rakho, Apply P/E Ratio Decoded: How Many Years of Profit Are You Paying For? with discipline and clear rules. Neeche Answer tap karke apna score lock karo.",
+      "audio_script_gl": "Time for a final real-life decision check! Remember, Apply P/E Ratio Decoded: How Many Years of Profit Are You Paying For? with discipline and clear rules. Tap Answer below to lock your score.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: sleek emerald glass shield protecting golden coins and clean geometric balance scale representing disciplined investing in Your 4-Step P/E Reality Check Before Buying Any Stock",
+      "audio_url_in": "audio/m7_2_b3_in.mp3",
+      "audio_url_gl": "audio/m7_2_b3_gl.mp3",
+      "visual_url": "img/m7_2_b3.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "FINAL DISCIPLINE CHECK",
+        "headline_in": "Your 4-Step P/E Reality Check Before Buying Any Stock",
+        "headline_gl": "Your 4-Step P/E Reality Check Before Buying Any Stock",
+        "cards": [
+          {
+            "k": "Rule",
+            "v": "Process First"
+          },
+          {
+            "k": "Risk",
+            "v": "Controlled"
+          },
+          {
+            "k": "Next",
+            "v": "Deep Read"
+          }
+        ]
+      },
+      "prompt": "You want to check if an Indian IT company at 24x P/E is fairly priced. What is the BEST benchmark to compare it against?",
+      "prompt_gl": "You want to check if an Indian IT company at 24x P/E is fairly priced. What is the BEST benchmark to compare it against?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "A public-sector coal mining company trading at 8x P/E",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Every sector has unique margins, debt, and growth economics. Always compare P/E within the same industry and against the stock's own 5-"
+        },
+        {
+          "id": "o2",
+          "label": "Direct IT sector peers and the company's own 5-year median P/E",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Every sector has unique margins, debt, and growth economics. Always compare P/E within the same industry and against the stock's own 5-year historical medi"
+        },
+        {
+          "id": "o3",
+          "label": "The lowest-priced penny stock on the stock exchange",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Every sector has unique margins, debt, and growth economics. Always compare P/E within the same industry and against the stock's own 5-"
+        },
+        {
+          "id": "o4",
+          "label": "A loss-making startup with a negative P/E",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Every sector has unique margins, debt, and growth economics. Always compare P/E within the same industry and against the stock's own 5-"
+        }
+      ]
+    }
+  ]
+}

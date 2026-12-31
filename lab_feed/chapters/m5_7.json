@@ -1,0 +1,216 @@
+{
+  "chapter_id": "m5_7",
+  "mod_id": "m5",
+  "title": "Overtrading & Boredom: Why Sitting in Cash Is a Valid Position",
+  "title_hi": "ओवरट्रेडिंग और बोरियत: नकद में शांत बैठना भी एक मजबूत रणनीति है",
+  "engine": "scenario_visual_card",
+  "last_verified": "2026-12",
+  "country_pack": false,
+  "disclaimer": "Educational simulation only — not investment advice.",
+  "beats": [
+    {
+      "id": "b1",
+      "label": "Why You Do NOT Get Paid Pe",
+      "aira_caption": "In school, college, and regular jobs, you are taught one lifelong rule: more effort equals better results.",
+      "aira_caption_gl": "In school, college, and regular jobs, you are taught one lifelong rule: more effort equals better results.",
+      "audio_script_in": "Hi, main AIRA hoon! Aaj hum seekhenge Overtrading & Boredom: Why Sitting in Cash Is a Valid Position. In school, college, and regular jobs, you are taught one lifelong rule: more effort equals better results. Neeche Answer tap karke apna instinct check karo.",
+      "audio_script_gl": "Hi, I am AIRA! Today we explore Overtrading & Boredom: Why Sitting in Cash Is a Valid Position. In school, college, and regular jobs, you are taught one lifelong rule: more effort equals better results. Tap Answer below to test your instinct.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean visual metaphor representing Why You Do NOT Get Paid Per Hour in the Stock Market in personal finance and markets, sleek glass and matte-slate 3D objects",
+      "audio_url_in": "audio/m5_7_b1_in.mp3",
+      "audio_url_gl": "audio/m5_7_b1_gl.mp3",
+      "visual_url": "img/m5_7_b1.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "M5 · INSTINCT HOOK",
+        "headline_in": "Why You Do NOT Get Paid Per Hour in the Stock Market",
+        "headline_gl": "Why You Do NOT Get Paid Per Hour in the Stock Market",
+        "cards": [
+          {
+            "k": "Topic",
+            "v": "Beat 1/3"
+          },
+          {
+            "k": "Mode",
+            "v": "Easy"
+          },
+          {
+            "k": "Focus",
+            "v": "Intuition"
+          }
+        ]
+      },
+      "prompt": "What did Barber & Odean's famous study of 66,465 real brokerage accounts prove about trading frequency?",
+      "prompt_gl": "What did Barber & Odean's famous study of 66,465 real brokerage accounts prove about trading frequency?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "The most hyperactive traders earned double the returns of patient investors",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Spot on! Patient accounts averaged 18.5%/yr while hyperactive overtraders plunged to 11.4%/yr — losing over 7% every year."
+        },
+        {
+          "id": "o2",
+          "label": "Trading frequency had zero effect on annual returns",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Spot on! Patient accounts averaged 18.5%/yr while hyperactive overtraders plunged to 11.4%/yr — losing over 7% every year."
+        },
+        {
+          "id": "o3",
+          "label": "The most hyperactive traders earned over 7% less per year than patient investors due to overact",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Spot on! Patient accounts averaged 18.5%/yr while hyperactive overtraders plunged to 11.4%/yr — losing over 7% every year."
+        },
+        {
+          "id": "o4",
+          "label": "Only traders placing 20 trades per day made money",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Spot on! Patient accounts averaged 18.5%/yr while hyperactive overtraders plunged to 11.4%/yr — losing over 7% every year."
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "label": "The Famous Proof: Trading ",
+      "aira_caption": "Ab khud interactive board par try karo: The Famous Proof: Trading Is Hazardous to Your Wealth",
+      "aira_caption_gl": "Now try the interactive board yourself: The Famous Proof: Trading Is Hazardous to Your Wealth",
+      "audio_script_in": "Ab khud try karo! Is interactive board par The Famous Proof: Trading Is Hazardous to Your Wealth ka concept haath se test karo, aur phir neeche Answer tap karo.",
+      "audio_script_gl": "Now try it yourself! Interact with the live board for The Famous Proof: Trading Is Hazardous to Your Wealth, then tap Answer below to check your understanding.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean 3D glowing translucent charts and geometric financial blocks representing The Famous Proof: Trading Is Hazardous to Your Wealth",
+      "audio_url_in": "audio/m5_7_b2_in.mp3",
+      "audio_url_gl": "audio/m5_7_b2_gl.mp3",
+      "visual_url": "img/m5_7_b2.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "OVERTRADING & BOREDOM: WHY SITTING I",
+        "headline_in": "The Famous Proof: Trading Is Hazardous to Your Wealth",
+        "headline_gl": "The Famous Proof: Trading Is Hazardous to Your Wealth",
+        "cards": [
+          {
+            "k": "Focus",
+            "v": "Easy Mode"
+          },
+          {
+            "k": "Step",
+            "v": "Beat 2/3"
+          },
+          {
+            "k": "Goal",
+            "v": "Clarity"
+          }
+        ]
+      },
+      "prompt": "How does a '3-Ticket Weekly Cap' cure Overtrading?",
+      "prompt_gl": "How does a '3-Ticket Weekly Cap' cure Overtrading?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "It forces you to buy 3 stocks every Monday morning at 9:15 AM",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Correct! Just like Buffett's punch card, limiting yourself to max 3 weekly tickets immediately filters out random boredom trades."
+        },
+        {
+          "id": "o2",
+          "label": "It removes your Stop-Loss on the first 3 trades",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Correct! Just like Buffett's punch card, limiting yourself to max 3 weekly tickets immediately filters out random boredom trades."
+        },
+        {
+          "id": "o3",
+          "label": "It triples your position size on every setup",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Correct! Just like Buffett's punch card, limiting yourself to max 3 weekly tickets immediately filters out random boredom trades."
+        },
+        {
+          "id": "o4",
+          "label": "It creates healthy scarcity so you reject sloppy Grade-C boredom candles and save clicks strict",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Correct! Just like Buffett's punch card, limiting yourself to max 3 weekly tickets immediately filters out random boredom trades."
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "label": "Final Decision",
+      "aira_caption": "Final check: Apply Overtrading & Boredom: Why Sitting in Cash Is a Valid Position with discipline and clear rules.",
+      "aira_caption_gl": "Final check: Apply Overtrading & Boredom: Why Sitting in Cash Is a Valid Position with discipline and clear rules.",
+      "audio_script_in": "Ab ek final real-life decision check! Yaad rakho, Apply Overtrading & Boredom: Why Sitting in Cash Is a Valid Position with discipline and clear rules. Neeche Answer tap karke apna score lock karo.",
+      "audio_script_gl": "Time for a final real-life decision check! Remember, Apply Overtrading & Boredom: Why Sitting in Cash Is a Valid Position with discipline and clear rules. Tap Answer below to lock your score.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: sleek emerald glass shield protecting golden coins and clean geometric balance scale representing disciplined investing in Your 4-Rule Patience Shield Against Overtrading",
+      "audio_url_in": "audio/m5_7_b3_in.mp3",
+      "audio_url_gl": "audio/m5_7_b3_gl.mp3",
+      "visual_url": "img/m5_7_b3.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "FINAL DISCIPLINE CHECK",
+        "headline_in": "Your 4-Rule Patience Shield Against Overtrading",
+        "headline_gl": "Your 4-Rule Patience Shield Against Overtrading",
+        "cards": [
+          {
+            "k": "Rule",
+            "v": "Process First"
+          },
+          {
+            "k": "Risk",
+            "v": "Controlled"
+          },
+          {
+            "k": "Next",
+            "v": "Deep Read"
+          }
+        ]
+      },
+      "prompt": "Why is sitting in 100% Cash during a choppy, sideways week considered a smart, active position?",
+      "prompt_gl": "Why is sitting in 100% Cash during a choppy, sideways week considered a smart, active position?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "It shields you from choppy drawdowns (0% loss), saves fees, and keeps dry powder ready for real",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Spot on! Cash is armor during choppy markets and dry powder when clean trends return."
+        },
+        {
+          "id": "o2",
+          "label": "Because stocks are closed during sideways weeks",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Spot on! Cash is armor during choppy markets and dry powder when clean trends return."
+        },
+        {
+          "id": "o3",
+          "label": "Because holding Cash doubles your money overnight",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Spot on! Cash is armor during choppy markets and dry powder when clean trends return."
+        },
+        {
+          "id": "o4",
+          "label": "Because Cash is only for people who never plan to invest",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Spot on! Cash is armor during choppy markets and dry powder when clean trends return."
+        }
+      ]
+    }
+  ]
+}

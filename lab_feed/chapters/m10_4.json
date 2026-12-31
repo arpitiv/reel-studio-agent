@@ -1,0 +1,200 @@
+{
+  "chapter_id": "m10_4",
+  "mod_id": "m10",
+  "title": "Goal-Based Bucketing & Glide Paths: Protecting 1-Year, 5-Year & 20-Year Money",
+  "title_hi": "लक्ष्य-आधारित बकेटिंग और ग्लाइड पाथ: 1-वर्ष, 5-वर्ष और 20-वर्ष के पैसे की सुरक्षा",
+  "engine": "allocation_buckets",
+  "last_verified": "2026-12",
+  "country_pack": false,
+  "disclaimer": "Educational simulation only — not investment advice.",
+  "beats": [
+    {
+      "id": "b1",
+      "label": "Why Putting Every Goal in ",
+      "aira_caption": "Imagine saving for 7 years for your dream MBA or home down payment, only for a sudden 35% stock crash to hit 2 months before the",
+      "aira_caption_gl": "Imagine saving for 7 years for your dream MBA or home down payment, only for a sudden 35% stock crash to hit 2 months before the",
+      "audio_script_in": "Hi, main AIRA hoon! Aaj hum seekhenge Goal-Based Bucketing & Glide Paths: Protecting 1-Year, 5-Year & 20-Year Money. Imagine saving for 7 years for your dream MBA or home down payment, only for a sudden 35% stock crash to hit 2 months before the deadline. G Neeche Answer tap karke apna instinct check karo.",
+      "audio_script_gl": "Hi, I am AIRA! Today we explore Goal-Based Bucketing & Glide Paths: Protecting 1-Year, 5-Year & 20-Year Money. Imagine saving for 7 years for your dream MBA or home down payment, only for a sudden 35% stock crash to hit 2 months before the deadline. G Tap Answer below to test your instinct.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean visual metaphor representing Why Putting Every Goal in One Big Pot Always Ends in Regret in personal finance and markets, sleek glass and matte-slate 3D objects",
+      "audio_url_in": "audio/m10_4_b1_in.mp3",
+      "audio_url_gl": "audio/m10_4_b1_gl.mp3",
+      "visual_url": "img/m10_4_b1.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "M10 · INSTINCT HOOK",
+        "headline_in": "Why Putting Every Goal in One Big Pot Always Ends in Regret",
+        "headline_gl": "Why Putting Every Goal in One Big Pot Always Ends in Regret",
+        "cards": [
+          {
+            "k": "Topic",
+            "v": "Beat 1/3"
+          },
+          {
+            "k": "Mode",
+            "v": "Easy"
+          },
+          {
+            "k": "Focus",
+            "v": "Intuition"
+          }
+        ]
+      },
+      "prompt": "You started a 10-year education fund at 80% Equity, and a roaring bull market hits 100% of your ₹15 lakh target by Year 8 (2 years",
+      "prompt_gl": "You started a 10-year education fund at 80% Equity, and a roaring bull market hits 100% of your ₹15 lakh target by Year 8 (2 years",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Stop playing — lock the full target amount into safe Debt/Liquid Funds immediately so a Year-9 ",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "When you have already won the game for a fixed-date goal, stop taking equity risk! Locking in your target corpus immediately protects your deadline from a "
+        },
+        {
+          "id": "o2",
+          "label": "Keep 100% in Small-Cap Equities to try turning ₹15 lakh into ₹30 lakh before admission",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! When you have already won the game for a fixed-date goal, stop taking equity risk! Locking in your target corpus immediately protects y"
+        },
+        {
+          "id": "o3",
+          "label": "Withdraw half for a luxury vacation since you are ahead of schedule",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! When you have already won the game for a fixed-date goal, stop taking equity risk! Locking in your target corpus immediately protects y"
+        },
+        {
+          "id": "o4",
+          "label": "Switch the entire fund into volatile options contracts",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! When you have already won the game for a fixed-date goal, stop taking equity risk! Locking in your target corpus immediately protects y"
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "label": "What Is a Glide Path? Why ",
+      "aira_caption": "Ab khud interactive board par try karo: What Is a Glide Path? Why Pilots Never Dive Straight Down at the Runway",
+      "aira_caption_gl": "Now try the interactive board yourself: What Is a Glide Path? Why Pilots Never Dive Straight Down at the Runway",
+      "audio_script_in": "Ab khud try karo! Is interactive board par What Is a Glide Path? Why Pilots Never Dive Straight Down at the Runway ka concept haath se test karo, aur phir neeche Answer tap karo.",
+      "audio_script_gl": "Now try it yourself! Interact with the live board for What Is a Glide Path? Why Pilots Never Dive Straight Down at the Runway, then tap Answer below to check your understanding.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean 3D glowing translucent charts and geometric financial blocks representing What Is a Glide Path? Why Pilots Never Dive Straight Down at the Runway",
+      "audio_url_in": "audio/m10_4_b2_in.mp3",
+      "audio_url_gl": "audio/m10_4_b2_gl.mp3",
+      "visual_url": "img/m10_4_b2.webp",
+      "engine": "allocation_buckets",
+      "diagram": {
+        "default_eq": 60
+      },
+      "prompt": "Why should a 60-year-old retiree's Retirement Glide Path typically hold 40%–50% Equity rather than dropping all the way to 0% Equi",
+      "prompt_gl": "Why should a 60-year-old retiree's Retirement Glide Path typically hold 40%–50% Equity rather than dropping all the way to 0% Equi",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Because banks do not allow seniors to open fixed deposits",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Unlike a one-day house closing, retirement spans 30+ years. Keeping Bucket 1 in safe cash/debt (3 yrs of bills) while keeping 40%–50% i"
+        },
+        {
+          "id": "o2",
+          "label": "Because retirement lasts 30+ years and 0% Equity loses steadily to multi-decade inflation",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Unlike a one-day house closing, retirement spans 30+ years. Keeping Bucket 1 in safe cash/debt (3 yrs of bills) while keeping 40%–50% in Equities lets your"
+        },
+        {
+          "id": "o3",
+          "label": "Because Equity never drops in value for people over 60",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Unlike a one-day house closing, retirement spans 30+ years. Keeping Bucket 1 in safe cash/debt (3 yrs of bills) while keeping 40%–50% i"
+        },
+        {
+          "id": "o4",
+          "label": "Because retirees spend 100% of their entire corpus on Day 1",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Unlike a one-day house closing, retirement spans 30+ years. Keeping Bucket 1 in safe cash/debt (3 yrs of bills) while keeping 40%–50% i"
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "label": "Final Decision",
+      "aira_caption": "Final check: Apply Goal-Based Bucketing & Glide Paths: Protecting 1-Year, 5-Year & 20-Year Money with discipline and clear rules.",
+      "aira_caption_gl": "Final check: Apply Goal-Based Bucketing & Glide Paths: Protecting 1-Year, 5-Year & 20-Year Money with discipline and clear rules.",
+      "audio_script_in": "Ab ek final real-life decision check! Yaad rakho, Apply Goal-Based Bucketing & Glide Paths: Protecting 1-Year, 5-Year & 20-Year Money with discipline and clear rules. Neeche Answer tap karke apna score lock karo.",
+      "audio_script_gl": "Time for a final real-life decision check! Remember, Apply Goal-Based Bucketing & Glide Paths: Protecting 1-Year, 5-Year & 20-Year Money with discipline and clear rules. Tap Answer below to lock your score.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: sleek emerald glass shield protecting golden coins and clean geometric balance scale representing disciplined investing in Build Your 3-Bucket Goal Sheet Tonight in 10 Minutes",
+      "audio_url_in": "audio/m10_4_b3_in.mp3",
+      "audio_url_gl": "audio/m10_4_b3_gl.mp3",
+      "visual_url": "img/m10_4_b3.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "FINAL DISCIPLINE CHECK",
+        "headline_in": "Build Your 3-Bucket Goal Sheet Tonight in 10 Minutes",
+        "headline_gl": "Build Your 3-Bucket Goal Sheet Tonight in 10 Minutes",
+        "cards": [
+          {
+            "k": "Rule",
+            "v": "Process First"
+          },
+          {
+            "k": "Risk",
+            "v": "Controlled"
+          },
+          {
+            "k": "Next",
+            "v": "Deep Read"
+          }
+        ]
+      },
+      "prompt": "When should you ideally begin your Glide Path (stopping new Equity SIPs and gradually shifting Equity into safe Debt via STP) for ",
+      "prompt_gl": "When should you ideally begin your Glide Path (stopping new Equity SIPs and gradually shifting Equity into safe Debt via STP) for ",
+      "options": [
+        {
+          "id": "o1",
+          "label": "One week before the payment deadline",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Starting your de-risking runway 24 to 36 months before the deadline gives you a smooth, tax-smart descent into safe Debt/Cash so a sudd"
+        },
+        {
+          "id": "o2",
+          "label": "On Day 1 of Year 1 (never buy Equity at all)",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Starting your de-risking runway 24 to 36 months before the deadline gives you a smooth, tax-smart descent into safe Debt/Cash so a sudd"
+        },
+        {
+          "id": "o3",
+          "label": "Roughly 3 years (24 to 36 months) before the target deadline",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Starting your de-risking runway 24 to 36 months before the deadline gives you a smooth, tax-smart descent into safe Debt/Cash so a sudden late bear market "
+        },
+        {
+          "id": "o4",
+          "label": "Only after a 40% stock market crash has already happened",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Starting your de-risking runway 24 to 36 months before the deadline gives you a smooth, tax-smart descent into safe Debt/Cash so a sudd"
+        }
+      ]
+    }
+  ]
+}

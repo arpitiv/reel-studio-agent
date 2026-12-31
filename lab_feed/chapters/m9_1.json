@@ -1,0 +1,201 @@
+{
+  "chapter_id": "m9_1",
+  "mod_id": "m9",
+  "title": "Option Buying vs Option Selling: Win-Rate vs Tail-Risk Tradeoff",
+  "title_hi": "ऑप्शन खरीदना बनाम बेचना: जीत दर बनाम टेल-रिस्क का संतुलन",
+  "engine": "options_payoff_lab",
+  "last_verified": "2026-12",
+  "country_pack": true,
+  "disclaimer": "Educational simulation only — not investment advice.",
+  "beats": [
+    {
+      "id": "b1",
+      "label": "The Customer vs The Insura",
+      "aira_caption": "Why do 9 out of 10 retail option buyers lose money while seasoned option sellers win 70% of the time — yet one sudden crash can ",
+      "aira_caption_gl": "Why do 9 out of 10 retail option buyers lose money while seasoned option sellers win 70% of the time — yet one sudden crash can ",
+      "audio_script_in": "Hi, main AIRA hoon! Aaj hum seekhenge Option Buying vs Option Selling: Win-Rate vs Tail-Risk Tradeoff. Why do 9 out of 10 retail option buyers lose money while seasoned option sellers win 70% of the time — yet one sudden crash can wipe out an  Neeche Answer tap karke apna instinct check karo.",
+      "audio_script_gl": "Hi, I am AIRA! Today we explore Option Buying vs Option Selling: Win-Rate vs Tail-Risk Tradeoff. Why do 9 out of 10 retail option buyers lose money while seasoned option sellers win 70% of the time — yet one sudden crash can wipe out an  Tap Answer below to test your instinct.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean visual metaphor representing The Customer vs The Insurance Company in personal finance and markets, sleek glass and matte-slate 3D objects",
+      "audio_url_in": "audio/m9_1_b1_in.mp3",
+      "audio_url_gl": "audio/m9_1_b1_gl.mp3",
+      "visual_url": "img/m9_1_b1.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "M9 · INSTINCT HOOK",
+        "headline_in": "The Customer vs The Insurance Company",
+        "headline_gl": "The Customer vs The Insurance Company",
+        "cards": [
+          {
+            "k": "Topic",
+            "v": "Beat 1/3"
+          },
+          {
+            "k": "Mode",
+            "v": "Easy"
+          },
+          {
+            "k": "Focus",
+            "v": "Intuition"
+          }
+        ]
+      },
+      "prompt": "In how many of the 5 possible market paths (fast rally, slow rally, sideways, mild drop, sharp crash) does a standalone Call Optio",
+      "prompt_gl": "In how many of the 5 possible market paths (fast rally, slow rally, sideways, mild drop, sharp crash) does a standalone Call Optio",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Only 1 out of 5 paths (sharp crash)",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! A Call buyer needs direction, magnitude, and speed all at once. Slow rallies, flat markets, mild drops, and crashes all cause Theta dec"
+        },
+        {
+          "id": "o2",
+          "label": "4 out of 5 paths — only a fast, large rally beats both the Strike and Theta decay",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "A Call buyer needs direction, magnitude, and speed all at once. Slow rallies, flat markets, mild drops, and crashes all cause Theta decay or intrinsic loss"
+        },
+        {
+          "id": "o3",
+          "label": "2 out of 5 paths (mild drop and sharp crash)",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! A Call buyer needs direction, magnitude, and speed all at once. Slow rallies, flat markets, mild drops, and crashes all cause Theta dec"
+        },
+        {
+          "id": "o4",
+          "label": "Zero paths — because option buying has capped risk",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! A Call buyer needs direction, magnitude, and speed all at once. Slow rallies, flat markets, mild drops, and crashes all cause Theta dec"
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "label": "Why Option Sellers Win 4 O",
+      "aira_caption": "Ab khud interactive board par try karo: Why Option Sellers Win 4 Out of 5 Paths — And What They Pay for It",
+      "aira_caption_gl": "Now try the interactive board yourself: Why Option Sellers Win 4 Out of 5 Paths — And What They Pay for It",
+      "audio_script_in": "Ab khud try karo! Is interactive board par Why Option Sellers Win 4 Out of 5 Paths — And What They Pay for It ka concept haath se test karo, aur phir neeche Answer tap karo.",
+      "audio_script_gl": "Now try it yourself! Interact with the live board for Why Option Sellers Win 4 Out of 5 Paths — And What They Pay for It, then tap Answer below to check your understanding.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean 3D glowing translucent charts and geometric financial blocks representing Why Option Sellers Win 4 Out of 5 Paths — And What They Pay for It",
+      "audio_url_in": "audio/m9_1_b2_in.mp3",
+      "audio_url_gl": "audio/m9_1_b2_gl.mp3",
+      "visual_url": "img/m9_1_b2.webp",
+      "engine": "options_payoff_lab",
+      "diagram": {
+        "strike": 100,
+        "premium": 5
+      },
+      "prompt": "Why do experienced risk managers strongly warn retail traders against selling Naked Options even though their win-rate can exceed ",
+      "prompt_gl": "Why do experienced risk managers strongly warn retail traders against selling Naked Options even though their win-rate can exceed ",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Because naked option sellers cannot earn Theta decay",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Naked selling caps your profit at the small premium collected while exposing you to massive Tail Risk on freak overnight gaps where sto"
+        },
+        {
+          "id": "o2",
+          "label": "Because NSE bans option selling for all individual investors",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Naked selling caps your profit at the small premium collected while exposing you to massive Tail Risk on freak overnight gaps where sto"
+        },
+        {
+          "id": "o3",
+          "label": "Because uncapped Tail Risk from a single overnight gap can wipe out months of small profits and",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Naked selling caps your profit at the small premium collected while exposing you to massive Tail Risk on freak overnight gaps where stop-losses cannot exec"
+        },
+        {
+          "id": "o4",
+          "label": "Because naked sellers earn unlimited profit with zero margin",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Naked selling caps your profit at the small premium collected while exposing you to massive Tail Risk on freak overnight gaps where sto"
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "label": "Final Decision",
+      "aira_caption": "Final check: Apply Option Buying vs Option Selling: Win-Rate vs Tail-Risk Tradeoff with discipline and clear rules.",
+      "aira_caption_gl": "Final check: Apply Option Buying vs Option Selling: Win-Rate vs Tail-Risk Tradeoff with discipline and clear rules.",
+      "audio_script_in": "Ab ek final real-life decision check! Yaad rakho, Apply Option Buying vs Option Selling: Win-Rate vs Tail-Risk Tradeoff with discipline and clear rules. Neeche Answer tap karke apna score lock karo.",
+      "audio_script_gl": "Time for a final real-life decision check! Remember, Apply Option Buying vs Option Selling: Win-Rate vs Tail-Risk Tradeoff with discipline and clear rules. Tap Answer below to lock your score.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: sleek emerald glass shield protecting golden coins and clean geometric balance scale representing disciplined investing in Never Trade Unlimited Risk — Always Know Your Max Loss Before Clicking Buy or Sell",
+      "audio_url_in": "audio/m9_1_b3_in.mp3",
+      "audio_url_gl": "audio/m9_1_b3_gl.mp3",
+      "visual_url": "img/m9_1_b3.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "FINAL DISCIPLINE CHECK",
+        "headline_in": "Never Trade Unlimited Risk — Always Know Your Max Loss Before Cl",
+        "headline_gl": "Never Trade Unlimited Risk — Always Know Your Max Loss Before Cl",
+        "cards": [
+          {
+            "k": "Rule",
+            "v": "Process First"
+          },
+          {
+            "k": "Risk",
+            "v": "Controlled"
+          },
+          {
+            "k": "Next",
+            "v": "Deep Read"
+          }
+        ]
+      },
+      "prompt": "What are the TWO biggest benefits of adding a cheap protective long option to a short option position (converting a Naked Short in",
+      "prompt_gl": "What are the TWO biggest benefits of adding a cheap protective long option to a short option position (converting a Naked Short in",
+      "options": [
+        {
+          "id": "o1",
+          "label": "It guarantees 100% win-rate and eliminates brokerage taxes",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Pairing a short option with a further-OTM long option creates a hard ceiling on losses (killing Tail Risk) and unlocks major NSE SPAN M"
+        },
+        {
+          "id": "o2",
+          "label": "It removes Expiry Day and turns Theta into zero",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Pairing a short option with a further-OTM long option creates a hard ceiling on losses (killing Tail Risk) and unlocks major NSE SPAN M"
+        },
+        {
+          "id": "o3",
+          "label": "It makes your maximum profit unlimited while doubling margin",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Pairing a short option with a further-OTM long option creates a hard ceiling on losses (killing Tail Risk) and unlocks major NSE SPAN M"
+        },
+        {
+          "id": "o4",
+          "label": "It strictly caps your worst-case Tail Risk AND slashes required SPAN Margin by roughly 65%–70%",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Pairing a short option with a further-OTM long option creates a hard ceiling on losses (killing Tail Risk) and unlocks major NSE SPAN Margin relief."
+        }
+      ]
+    }
+  ]
+}

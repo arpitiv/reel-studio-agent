@@ -1,0 +1,262 @@
+{
+  "chapter_id": "m4_8",
+  "mod_id": "m4",
+  "title": "Leverage & Margin Trap: How 5x Margin Wipes Out Good Traders",
+  "title_hi": "लीवरेज और मार्जिन का जाल: 5 गुना मार्जिन अच्छे ट्रेडरों को कैसे डुबोता है",
+  "engine": "candle_trade_sim",
+  "last_verified": "2026-12",
+  "country_pack": false,
+  "disclaimer": "Educational simulation only — not investment advice.",
+  "beats": [
+    {
+      "id": "b1",
+      "label": "How 5x Margin Turns a Norm",
+      "aira_caption": "Borrow ₹4,00,000 from a strict lender to add to your ₹1,00,000: a +10% move feels like +50%, but one routine -20% dip leaves you",
+      "aira_caption_gl": "Borrow ₹4,00,000 from a strict lender to add to your ₹1,00,000: a +10% move feels like +50%, but one routine -20% dip leaves you",
+      "audio_script_in": "Hi, main AIRA hoon! Aaj hum seekhenge Leverage & Margin Trap: How 5x Margin Wipes Out Good Traders. Borrow ₹4,00,000 from a strict lender to add to your ₹1,00,000: a +10% move feels like +50%, but one routine -20% dip leaves you with ₹0. Neeche Answer tap karke apna instinct check karo.",
+      "audio_script_gl": "Hi, I am AIRA! Today we explore Leverage & Margin Trap: How 5x Margin Wipes Out Good Traders. Borrow ₹4,00,000 from a strict lender to add to your ₹1,00,000: a +10% move feels like +50%, but one routine -20% dip leaves you with ₹0. Tap Answer below to test your instinct.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean visual metaphor representing How 5x Margin Turns a Normal Dip Into Total Wipeout in personal finance and markets, sleek glass and matte-slate 3D objects",
+      "audio_url_in": "audio/m4_8_b1_in.mp3",
+      "audio_url_gl": "audio/m4_8_b1_gl.mp3",
+      "visual_url": "img/m4_8_b1.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "M4 · INSTINCT HOOK",
+        "headline_in": "How 5x Margin Turns a Normal Dip Into Total Wipeout",
+        "headline_gl": "How 5x Margin Turns a Normal Dip Into Total Wipeout",
+        "cards": [
+          {
+            "k": "Topic",
+            "v": "Beat 1/3"
+          },
+          {
+            "k": "Mode",
+            "v": "Easy"
+          },
+          {
+            "k": "Focus",
+            "v": "Intuition"
+          }
+        ]
+      },
+      "prompt": "How can a trader using 5x Margin be 100% RIGHT about a stock's final direction (₹100 → ₹120) and STILL suffer a massive -80% loss?",
+      "prompt_gl": "How can a trader using 5x Margin be 100% RIGHT about a stock's final direction (₹100 → ₹120) and STILL suffer a massive -80% loss?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Because brokers keep 80% of all profits on margin accounts",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Leverage steals your staying power: a temporary -16% shakeout wipes -80% of your cash on 5x margin and triggers forced liquidation at t"
+        },
+        {
+          "id": "o2",
+          "label": "Because 5x margin automatically reverses your Buy order into a Sell order",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Leverage steals your staying power: a temporary -16% shakeout wipes -80% of your cash on 5x margin and triggers forced liquidation at t"
+        },
+        {
+          "id": "o3",
+          "label": "Because stocks cannot legally rise after hitting ₹100",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Leverage steals your staying power: a temporary -16% shakeout wipes -80% of your cash on 5x margin and triggers forced liquidation at t"
+        },
+        {
+          "id": "o4",
+          "label": "Because a temporary -16% dip triggers broker Auto-Square-Off (-80% of equity), kicking you out ",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Leverage steals your staying power: a temporary -16% shakeout wipes -80% of your cash on 5x margin and triggers forced liquidation at the bottom."
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "label": "Being Right on Direction —",
+      "aira_caption": "Ab khud interactive board par try karo: Being Right on Direction — and Still Getting Wiped Out",
+      "aira_caption_gl": "Now try the interactive board yourself: Being Right on Direction — and Still Getting Wiped Out",
+      "audio_script_in": "Ab khud try karo! Is interactive board par Being Right on Direction — and Still Getting Wiped Out ka concept haath se test karo, aur phir neeche Answer tap karo.",
+      "audio_script_gl": "Now try it yourself! Interact with the live board for Being Right on Direction — and Still Getting Wiped Out, then tap Answer below to check your understanding.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean 3D glowing translucent charts and geometric financial blocks representing Being Right on Direction — and Still Getting Wiped Out",
+      "audio_url_in": "audio/m4_8_b2_in.mp3",
+      "audio_url_gl": "audio/m4_8_b2_gl.mp3",
+      "visual_url": "img/m4_8_b2.webp",
+      "engine": "candle_trade_sim",
+      "diagram": {
+        "candles": [
+          [
+            120,
+            122,
+            117,
+            118
+          ],
+          [
+            118,
+            120,
+            114,
+            115
+          ],
+          [
+            115,
+            117,
+            111,
+            112
+          ],
+          [
+            112,
+            115,
+            109,
+            114
+          ],
+          [
+            114,
+            116,
+            108,
+            109
+          ],
+          [
+            109,
+            111,
+            103,
+            104
+          ],
+          [
+            104,
+            107,
+            101,
+            106
+          ],
+          [
+            106,
+            112,
+            105,
+            111
+          ],
+          [
+            111,
+            116,
+            110,
+            115
+          ],
+          [
+            115,
+            121,
+            114,
+            120
+          ]
+        ],
+        "badge": "HISTORICAL REGIME · LEVERAGE & MARGIN TRAP: HOW "
+      },
+      "prompt": "What happens if you hold ₹5,00,000 of stock overnight on 5x Margin (₹1,00,000 yours + ₹4,00,000 borrowed) and bad news gaps the st",
+      "prompt_gl": "What happens if you hold ₹5,00,000 of stock overnight on 5x Margin (₹1,00,000 yours + ₹4,00,000 borrowed) and bad news gaps the st",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Your Stop-Loss executes at midnight and limits your loss to -1%",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! A -25% gap on ₹5,00,000 equals a -₹1,25,000 loss — wiping out your ₹1,00,000 and leaving you owing ₹25,000. 1x Cash can never go below "
+        },
+        {
+          "id": "o2",
+          "label": "Your entire ₹1,00,000 is wiped out AND you legally owe your broker an extra ₹25,000 in negative",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "A -25% gap on ₹5,00,000 equals a -₹1,25,000 loss — wiping out your ₹1,00,000 and leaving you owing ₹25,000. 1x Cash can never go below ₹0."
+        },
+        {
+          "id": "o3",
+          "label": "The exchange cancels the gap and refunds your money",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! A -25% gap on ₹5,00,000 equals a -₹1,25,000 loss — wiping out your ₹1,00,000 and leaving you owing ₹25,000. 1x Cash can never go below "
+        },
+        {
+          "id": "o4",
+          "label": "You only lose ₹25,000 and keep ₹75,000 safely",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! A -25% gap on ₹5,00,000 equals a -₹1,25,000 loss — wiping out your ₹1,00,000 and leaving you owing ₹25,000. 1x Cash can never go below "
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "label": "Final Decision",
+      "aira_caption": "Final check: Apply Leverage & Margin Trap: How 5x Margin Wipes Out Good Traders with discipline and clear rules.",
+      "aira_caption_gl": "Final check: Apply Leverage & Margin Trap: How 5x Margin Wipes Out Good Traders with discipline and clear rules.",
+      "audio_script_in": "Ab ek final real-life decision check! Yaad rakho, Apply Leverage & Margin Trap: How 5x Margin Wipes Out Good Traders with discipline and clear rules. Neeche Answer tap karke apna score lock karo.",
+      "audio_script_gl": "Time for a final real-life decision check! Remember, Apply Leverage & Margin Trap: How 5x Margin Wipes Out Good Traders with discipline and clear rules. Tap Answer below to lock your score.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: sleek emerald glass shield protecting golden coins and clean geometric balance scale representing disciplined investing in 4 Permanent Rules to Beat the Leverage Trap Forever",
+      "audio_url_in": "audio/m4_8_b3_in.mp3",
+      "audio_url_gl": "audio/m4_8_b3_gl.mp3",
+      "visual_url": "img/m4_8_b3.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "FINAL DISCIPLINE CHECK",
+        "headline_in": "4 Permanent Rules to Beat the Leverage Trap Forever",
+        "headline_gl": "4 Permanent Rules to Beat the Leverage Trap Forever",
+        "cards": [
+          {
+            "k": "Rule",
+            "v": "Process First"
+          },
+          {
+            "k": "Risk",
+            "v": "Controlled"
+          },
+          {
+            "k": "Next",
+            "v": "Deep Read"
+          }
+        ]
+      },
+      "prompt": "Why does Butterfly Academy mandate mastering 1x Cash Equity for at least 12 profitable months before ever considering leverage?",
+      "prompt_gl": "Why does Butterfly Academy mandate mastering 1x Cash Equity for at least 12 profitable months before ever considering leverage?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Because 1x Cash Equity cannot ever have a losing trade",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Unproven skill multiplied by 5x only blows up five times faster. 1x Cash gives you zero interest, zero margin calls, and calm compoundi"
+        },
+        {
+          "id": "o2",
+          "label": "Because brokers forbid profitable traders from using 1x Cash",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Unproven skill multiplied by 5x only blows up five times faster. 1x Cash gives you zero interest, zero margin calls, and calm compoundi"
+        },
+        {
+          "id": "o3",
+          "label": "Because leverage only multiplies your existing skill — proving positive Expectancy at 1x Cash a",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Unproven skill multiplied by 5x only blows up five times faster. 1x Cash gives you zero interest, zero margin calls, and calm compounding."
+        },
+        {
+          "id": "o4",
+          "label": "Because 1x Cash automatically gives you 5x returns with zero risk",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Unproven skill multiplied by 5x only blows up five times faster. 1x Cash gives you zero interest, zero margin calls, and calm compoundi"
+        }
+      ]
+    }
+  ]
+}

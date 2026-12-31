@@ -1,0 +1,208 @@
+{
+  "chapter_id": "m02_4",
+  "mod_id": "m02",
+  "title": "Module 2 Case Study: Building a 3-Bucket 'Zero-Stress' Safety System",
+  "title_hi": "मॉड्यूल 2 केस स्टडी: 3-बकेट 'ज़ीरो-स्ट्रेस' सेफ्टी सिस्टम बनाना",
+  "engine": "curve_slider_lab",
+  "last_verified": "2026-12",
+  "country_pack": true,
+  "disclaimer": "Educational simulation only — not investment advice.",
+  "beats": [
+    {
+      "id": "b1",
+      "label": "Why Putting All Your Money",
+      "aira_caption": "Why do smart people still panic-sell their best investments during a market crash? Because they put short-term cash and long-ter",
+      "aira_caption_gl": "Why do smart people still panic-sell their best investments during a market crash? Because they put short-term cash and long-ter",
+      "audio_script_in": "Hi, main AIRA hoon! Aaj hum seekhenge Module 2 Case Study: Building a 3-Bucket 'Zero-Stress' Safety System. Why do smart people still panic-sell their best investments during a market crash? Because they put short-term cash and long-term wealth int Neeche Answer tap karke apna instinct check karo.",
+      "audio_script_gl": "Hi, I am AIRA! Today we explore Module 2 Case Study: Building a 3-Bucket 'Zero-Stress' Safety System. Why do smart people still panic-sell their best investments during a market crash? Because they put short-term cash and long-term wealth int Tap Answer below to test your instinct.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean visual metaphor representing Why Putting All Your Money in One Place Always Breaks Under Pressure in personal finance and markets, sleek glass and matte-slate 3D objects",
+      "audio_url_in": "audio/m02_4_b1_in.mp3",
+      "audio_url_gl": "audio/m02_4_b1_gl.mp3",
+      "visual_url": "img/m02_4_b1.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "M02 · INSTINCT HOOK",
+        "headline_in": "Why Putting All Your Money in One Place Always Breaks Under Pres",
+        "headline_gl": "Why Putting All Your Money in One Place Always Breaks Under Pres",
+        "cards": [
+          {
+            "k": "Topic",
+            "v": "Beat 1/3"
+          },
+          {
+            "k": "Mode",
+            "v": "Easy"
+          },
+          {
+            "k": "Focus",
+            "v": "Intuition"
+          }
+        ]
+      },
+      "prompt": "You need ₹4,00,000 in exactly 24 months for college tuition. Which bucket does this money belong in?",
+      "prompt_gl": "You need ₹4,00,000 in exactly 24 months for college tuition. Which bucket does this money belong in?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Bucket 2 (FD Ladder / Arbitrage Fund / Short AAA Debt — zero equity risk)",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Any fixed goal under 5 years belongs in Bucket 2 so a sudden −30% equity crash cannot derail your deadline."
+        },
+        {
+          "id": "o2",
+          "label": "Bucket 3 (100% small-cap equity funds)",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Any fixed goal under 5 years belongs in Bucket 2 so a sudden −30% equity crash cannot derail your deadline."
+        },
+        {
+          "id": "o3",
+          "label": "High-leverage futures trading",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Any fixed goal under 5 years belongs in Bucket 2 so a sudden −30% equity crash cannot derail your deadline."
+        },
+        {
+          "id": "o4",
+          "label": "Unlisted pre-IPO startups with a 7-year lock-in",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Any fixed goal under 5 years belongs in Bucket 2 so a sudden −30% equity crash cannot derail your deadline."
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "label": "Protecting Your 3-Year MBA",
+      "aira_caption": "Ab khud interactive board par try karo: Protecting Your 3-Year MBA, Wedding, or Down Payment",
+      "aira_caption_gl": "Now try the interactive board yourself: Protecting Your 3-Year MBA, Wedding, or Down Payment",
+      "audio_script_in": "Ab khud try karo! Is interactive board par Protecting Your 3-Year MBA, Wedding, or Down Payment ka concept haath se test karo, aur phir neeche Answer tap karo.",
+      "audio_script_gl": "Now try it yourself! Interact with the live board for Protecting Your 3-Year MBA, Wedding, or Down Payment, then tap Answer below to check your understanding.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean 3D glowing translucent charts and geometric financial blocks representing Protecting Your 3-Year MBA, Wedding, or Down Payment",
+      "audio_url_in": "audio/m02_4_b2_in.mp3",
+      "audio_url_gl": "audio/m02_4_b2_gl.mp3",
+      "visual_url": "img/m02_4_b2.webp",
+      "engine": "curve_slider_lab",
+      "diagram": {
+        "mode": "interactive_4bucket",
+        "base_in": 100000,
+        "base_gl": 1000,
+        "inflation": 6,
+        "years": 15,
+        "fd_rate_in": 7.0,
+        "fd_rate_gl": 4.5,
+        "tax": 20,
+        "show_sliders": true
+      },
+      "prompt": "You invested for a 10-year home down payment in Bucket 3 equity. When should you begin your Glide Path into Bucket 2?",
+      "prompt_gl": "You invested for a 10-year home down payment in Bucket 3 equity. When should you begin your Glide Path into Bucket 2?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "The night before signing the house contract",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Starting a 3-year Glide Path ensures a sudden Year-9 crash cannot wipe out a decade of disciplined saving."
+        },
+        {
+          "id": "o2",
+          "label": "3 years before your goal date (shifting roughly 1/3rd per year into safe debt)",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Starting a 3-year Glide Path ensures a sudden Year-9 crash cannot wipe out a decade of disciplined saving."
+        },
+        {
+          "id": "o3",
+          "label": "Never — keep 100% in stocks until the day you pay",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Starting a 3-year Glide Path ensures a sudden Year-9 crash cannot wipe out a decade of disciplined saving."
+        },
+        {
+          "id": "o4",
+          "label": "10 years before buying, keeping 100% in cash from Day 1",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Starting a 3-year Glide Path ensures a sudden Year-9 crash cannot wipe out a decade of disciplined saving."
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "label": "Final Decision",
+      "aira_caption": "Final check: Separate every rupee into 3 Time-Horizon Buckets (0–1 yr Liquid Shield, 1–5 yr Goal Bridge, 5+ yr Growth Fortress), reba",
+      "aira_caption_gl": "Final check: Separate every rupee into 3 Time-Horizon Buckets (0–1 yr Liquid Shield, 1–5 yr Goal Bridge, 5+ yr Growth Fortress), reba",
+      "audio_script_in": "Ab ek final real-life decision check! Yaad rakho, Separate every rupee into 3 Time-Horizon Buckets (0–1 yr Liquid Shield, 1–5 yr Goal Bridge, 5+ yr Growth Fortress), rebalance once Neeche Answer tap karke apna score lock karo.",
+      "audio_script_gl": "Time for a final real-life decision check! Remember, Separate every rupee into 3 Time-Horizon Buckets (0–1 yr Liquid Shield, 1–5 yr Goal Bridge, 5+ yr Growth Fortress), rebalance once Tap Answer below to lock your score.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: sleek emerald glass shield protecting golden coins and clean geometric balance scale representing disciplined investing in Your Safe-Assets Fortress Is Complete — Welcome to the Stock Market!",
+      "audio_url_in": "audio/m02_4_b3_in.mp3",
+      "audio_url_gl": "audio/m02_4_b3_gl.mp3",
+      "visual_url": "img/m02_4_b3.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "FINAL DISCIPLINE CHECK",
+        "headline_in": "Your Safe-Assets Fortress Is Complete — Welcome to the Stock Mar",
+        "headline_gl": "Your Safe-Assets Fortress Is Complete — Welcome to the Stock Mar",
+        "cards": [
+          {
+            "k": "Rule",
+            "v": "Process First"
+          },
+          {
+            "k": "Risk",
+            "v": "Controlled"
+          },
+          {
+            "k": "Next",
+            "v": "Deep Read"
+          }
+        ]
+      },
+      "prompt": "Why did Priya's 3-Bucket Portfolio drop only −10.9% during a brutal −35% stock-market crash?",
+      "prompt_gl": "Why did Priya's 3-Bucket Portfolio drop only −10.9% during a brutal −35% stock-market crash?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "She predicted the crash and sold everything a week early",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Smart asset allocation (3 Buckets + Gold airbag) cushions crashes automatically without needing crystal-ball market timing."
+        },
+        {
+          "id": "o2",
+          "label": "Her broker paused losses on her account",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Smart asset allocation (3 Buckets + Gold airbag) cushions crashes automatically without needing crystal-ball market timing."
+        },
+        {
+          "id": "o3",
+          "label": "Buckets 1 & 2 stayed rock-solid while her 10% Gold ETF airbag rallied +20%",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Smart asset allocation (3 Buckets + Gold airbag) cushions crashes automatically without needing crystal-ball market timing."
+        },
+        {
+          "id": "o4",
+          "label": "The government compensated all retail equity losses that year",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Smart asset allocation (3 Buckets + Gold airbag) cushions crashes automatically without needing crystal-ball market timing."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,217 @@
+{
+  "chapter_id": "m6_9",
+  "mod_id": "m6",
+  "title": "Promoter Holding, Pledging & Corporate Governance Red Flags",
+  "title_hi": "प्रमोटर हिस्सेदारी, शेयर गिरवी और कॉर्पोरेट गवर्नेंस के खतरे",
+  "engine": "statement_xray",
+  "last_verified": "2026-12",
+  "country_pack": false,
+  "disclaimer": "Educational simulation only — not investment advice.",
+  "beats": [
+    {
+      "id": "b1",
+      "label": "Numbers Can Be Dressed Up ",
+      "aira_caption": "A company can fake glowing profits for years — learn how to spot shady promoters, pledged-share time bombs, and governance red f",
+      "aira_caption_gl": "A company can fake glowing profits for years — learn how to spot shady promoters, pledged-share time bombs, and governance red f",
+      "audio_script_in": "Hi, main AIRA hoon! Aaj hum seekhenge Promoter Holding, Pledging & Corporate Governance Red Flags. A company can fake glowing profits for years — learn how to spot shady promoters, pledged-share time bombs, and governance red flags in 5 mi Neeche Answer tap karke apna instinct check karo.",
+      "audio_script_gl": "Hi, I am AIRA! Today we explore Promoter Holding, Pledging & Corporate Governance Red Flags. A company can fake glowing profits for years — learn how to spot shady promoters, pledged-share time bombs, and governance red flags in 5 mi Tap Answer below to test your instinct.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean visual metaphor representing Numbers Can Be Dressed Up — Character Cannot in personal finance and markets, sleek glass and matte-slate 3D objects",
+      "audio_url_in": "audio/m6_9_b1_in.mp3",
+      "audio_url_gl": "audio/m6_9_b1_gl.mp3",
+      "visual_url": "img/m6_9_b1.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "M6 · INSTINCT HOOK",
+        "headline_in": "Numbers Can Be Dressed Up — Character Cannot",
+        "headline_gl": "Numbers Can Be Dressed Up — Character Cannot",
+        "cards": [
+          {
+            "k": "Topic",
+            "v": "Beat 1/3"
+          },
+          {
+            "k": "Mode",
+            "v": "Easy"
+          },
+          {
+            "k": "Focus",
+            "v": "Intuition"
+          }
+        ]
+      },
+      "prompt": "A company reports 24% ROE and strong sales, but its Statutory Auditor suddenly resigns mid-year citing lack of cooperation from ma",
+      "prompt_gl": "A company reports 24% ROE and strong sales, but its Statutory Auditor suddenly resigns mid-year citing lack of cooperation from ma",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Treat it as a severe governance red flag and stay away until verified",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Auditors rarely quit paying clients; a mid-year resignation citing lack of cooperation is one of the strongest warning signs of hidden accounting trouble."
+        },
+        {
+          "id": "o2",
+          "label": "Buy immediately because the stock dip makes the P/E ratio cheaper",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Auditors rarely quit paying clients; a mid-year resignation citing lack of cooperation is one of the strongest warning signs of hidden "
+        },
+        {
+          "id": "o3",
+          "label": "Ignore it because auditor changes happen randomly every quarter",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Auditors rarely quit paying clients; a mid-year resignation citing lack of cooperation is one of the strongest warning signs of hidden "
+        },
+        {
+          "id": "o4",
+          "label": "Double your position since high ROE guarantees safety",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Auditors rarely quit paying clients; a mid-year resignation citing lack of cooperation is one of the strongest warning signs of hidden "
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "label": "Reading the Full Ownership",
+      "aira_caption": "Ab khud interactive board par try karo: Reading the Full Ownership Table: Promoters, Institutions & Public",
+      "aira_caption_gl": "Now try the interactive board yourself: Reading the Full Ownership Table: Promoters, Institutions & Public",
+      "audio_script_in": "Ab khud try karo! Is interactive board par Reading the Full Ownership Table: Promoters, Institutions & Public ka concept haath se test karo, aur phir neeche Answer tap karo.",
+      "audio_script_gl": "Now try it yourself! Interact with the live board for Reading the Full Ownership Table: Promoters, Institutions & Public, then tap Answer below to check your understanding.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean 3D glowing translucent charts and geometric financial blocks representing Reading the Full Ownership Table: Promoters, Institutions & Public",
+      "audio_url_in": "audio/m6_9_b2_in.mp3",
+      "audio_url_gl": "audio/m6_9_b2_gl.mp3",
+      "visual_url": "img/m6_9_b2.webp",
+      "engine": "statement_xray",
+      "diagram": {
+        "badge": "TAP ROWS TO SPOT RED FLAGS · PROMOTER HOLDING, PLEDGI",
+        "rows": [
+          {
+            "k": "Core Metric Check",
+            "v": "Verified Healthy",
+            "flag": false
+          },
+          {
+            "k": "Hidden Leak / Trap",
+            "v": "Red Flag Detected",
+            "flag": true
+          },
+          {
+            "k": "Long-Term Sustainability",
+            "v": "Inspect Cash & Risk",
+            "flag": false
+          }
+        ]
+      },
+      "prompt": "Why can a public company paying ₹50 crore in above-market rent to a warehouse owned privately by the promoter's family hurt minori",
+      "prompt_gl": "Why can a public company paying ₹50 crore in above-market rent to a warehouse owned privately by the promoter's family hurt minori",
+      "options": [
+        {
+          "id": "o1",
+          "label": "It increases the company's Free Cash Flow every year",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Overpriced Related Party Transactions transfer profits away from public shareholders directly into private entities owned solely by ins"
+        },
+        {
+          "id": "o2",
+          "label": "It quietly siphons public company profits out into the promoter's 100% private pocket",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Overpriced Related Party Transactions transfer profits away from public shareholders directly into private entities owned solely by insiders."
+        },
+        {
+          "id": "o3",
+          "label": "It reduces the company's total debt automatically",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Overpriced Related Party Transactions transfer profits away from public shareholders directly into private entities owned solely by ins"
+        },
+        {
+          "id": "o4",
+          "label": "It improves corporate governance ratings",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Overpriced Related Party Transactions transfer profits away from public shareholders directly into private entities owned solely by ins"
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "label": "Final Decision",
+      "aira_caption": "Final check: Apply Promoter Holding, Pledging & Corporate Governance Red Flags with discipline and clear rules.",
+      "aira_caption_gl": "Final check: Apply Promoter Holding, Pledging & Corporate Governance Red Flags with discipline and clear rules.",
+      "audio_script_in": "Ab ek final real-life decision check! Yaad rakho, Apply Promoter Holding, Pledging & Corporate Governance Red Flags with discipline and clear rules. Neeche Answer tap karke apna score lock karo.",
+      "audio_script_gl": "Time for a final real-life decision check! Remember, Apply Promoter Holding, Pledging & Corporate Governance Red Flags with discipline and clear rules. Tap Answer below to lock your score.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: sleek emerald glass shield protecting golden coins and clean geometric balance scale representing disciplined investing in The 5-Point Integrity Filter Before You Buy Any Stock",
+      "audio_url_in": "audio/m6_9_b3_in.mp3",
+      "audio_url_gl": "audio/m6_9_b3_gl.mp3",
+      "visual_url": "img/m6_9_b3.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "FINAL DISCIPLINE CHECK",
+        "headline_in": "The 5-Point Integrity Filter Before You Buy Any Stock",
+        "headline_gl": "The 5-Point Integrity Filter Before You Buy Any Stock",
+        "cards": [
+          {
+            "k": "Rule",
+            "v": "Process First"
+          },
+          {
+            "k": "Risk",
+            "v": "Controlled"
+          },
+          {
+            "k": "Next",
+            "v": "Deep Read"
+          }
+        ]
+      },
+      "prompt": "Under SEBI rules, a promoter reduces holding from 82% to 75% shortly after an IPO to meet minimum public shareholding rules. How s",
+      "prompt_gl": "Under SEBI rules, a promoter reduces holding from 82% to 75% shortly after an IPO to meet minimum public shareholding rules. How s",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Proof that the company is going bankrupt next month",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! SEBI caps promoter holding at 75% so at least 25% stays public; trimming from 82% to 75% is mandatory compliance, not a red flag."
+        },
+        {
+          "id": "o2",
+          "label": "A signal that share pledging has hit 100%",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! SEBI caps promoter holding at 75% so at least 25% stays public; trimming from 82% to 75% is mandatory compliance, not a red flag."
+        },
+        {
+          "id": "o3",
+          "label": "Routine regulatory compliance rather than panic dumping",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "SEBI caps promoter holding at 75% so at least 25% stays public; trimming from 82% to 75% is mandatory compliance, not a red flag."
+        },
+        {
+          "id": "o4",
+          "label": "Evidence that the statutory auditor has resigned",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! SEBI caps promoter holding at 75% so at least 25% stays public; trimming from 82% to 75% is mandatory compliance, not a red flag."
+        }
+      ]
+    }
+  ]
+}

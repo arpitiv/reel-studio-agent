@@ -1,0 +1,200 @@
+{
+  "chapter_id": "m04_2",
+  "mod_id": "m04",
+  "title": "Index Funds, ETFs & The Direct vs Regular Fee Trap",
+  "title_hi": "इंडेक्स फंड्स, ETF और डायरेक्ट बनाम रेगुलर फीस का जाल",
+  "engine": "allocation_buckets",
+  "last_verified": "2026-12",
+  "country_pack": true,
+  "disclaimer": "Educational simulation only — not investment advice.",
+  "beats": [
+    {
+      "id": "b1",
+      "label": "Why Mutual Funds Are the U",
+      "aira_caption": "One single word on a mutual fund screen — 'Regular' instead of 'Direct' — quietly transfers ₹12.56 lakh of your hard-earned comp",
+      "aira_caption_gl": "One single word on a mutual fund screen — 'Regular' instead of 'Direct' — quietly transfers ₹12.56 lakh of your hard-earned comp",
+      "audio_script_in": "Hi, main AIRA hoon! Aaj hum seekhenge Index Funds, ETFs & The Direct vs Regular Fee Trap. One single word on a mutual fund screen — 'Regular' instead of 'Direct' — quietly transfers ₹12.56 lakh of your hard-earned compounding to a Neeche Answer tap karke apna instinct check karo.",
+      "audio_script_gl": "Hi, I am AIRA! Today we explore Index Funds, ETFs & The Direct vs Regular Fee Trap. One single word on a mutual fund screen — 'Regular' instead of 'Direct' — quietly transfers ₹12.56 lakh of your hard-earned compounding to a Tap Answer below to test your instinct.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean visual metaphor representing Why Mutual Funds Are the Ultimate Beginner Superpower in personal finance and markets, sleek glass and matte-slate 3D objects",
+      "audio_url_in": "audio/m04_2_b1_in.mp3",
+      "audio_url_gl": "audio/m04_2_b1_gl.mp3",
+      "visual_url": "img/m04_2_b1.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "M04 · INSTINCT HOOK",
+        "headline_in": "Why Mutual Funds Are the Ultimate Beginner Superpower",
+        "headline_gl": "Why Mutual Funds Are the Ultimate Beginner Superpower",
+        "cards": [
+          {
+            "k": "Topic",
+            "v": "Beat 1/3"
+          },
+          {
+            "k": "Mode",
+            "v": "Easy"
+          },
+          {
+            "k": "Focus",
+            "v": "Intuition"
+          }
+        ]
+      },
+      "prompt": "A bank relationship manager pitches a brand-new ₹10 NAV NFO claiming it is '20 times cheaper' than an existing ₹200 NAV index fund",
+      "prompt_gl": "A bank relationship manager pitches a brand-new ₹10 NAV NFO claiming it is '20 times cheaper' than an existing ₹200 NAV index fund",
+      "options": [
+        {
+          "id": "o1",
+          "label": "The ₹10 fund will double twice as fast because you get more units",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Mutual fund returns depend strictly on the percentage growth of underlying stocks, never on whether one unit costs ₹10 or ₹200."
+        },
+        {
+          "id": "o2",
+          "label": "NAV price is completely irrelevant to returns — if both rise 10%, ₹10,000 becomes ₹11,000 in bo",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Mutual fund returns depend strictly on the percentage growth of underlying stocks, never on whether one unit costs ₹10 or ₹200."
+        },
+        {
+          "id": "o3",
+          "label": "A ₹200 NAV fund is legally prohibited from growing past ₹300",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Mutual fund returns depend strictly on the percentage growth of underlying stocks, never on whether one unit costs ₹10 or ₹200."
+        },
+        {
+          "id": "o4",
+          "label": "NFOs are exempt from expense ratios for the first 5 years",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Mutual fund returns depend strictly on the percentage growth of underlying stocks, never on whether one unit costs ₹10 or ₹200."
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "label": "Why 75%–85% of Large-Cap A",
+      "aira_caption": "Ab khud interactive board par try karo: Why 75%–85% of Large-Cap Active Funds Trail Their Own Index",
+      "aira_caption_gl": "Now try the interactive board yourself: Why 75%–85% of Large-Cap Active Funds Trail Their Own Index",
+      "audio_script_in": "Ab khud try karo! Is interactive board par Why 75%–85% of Large-Cap Active Funds Trail Their Own Index ka concept haath se test karo, aur phir neeche Answer tap karo.",
+      "audio_script_gl": "Now try it yourself! Interact with the live board for Why 75%–85% of Large-Cap Active Funds Trail Their Own Index, then tap Answer below to check your understanding.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean 3D glowing translucent charts and geometric financial blocks representing Why 75%–85% of Large-Cap Active Funds Trail Their Own Index",
+      "audio_url_in": "audio/m04_2_b2_in.mp3",
+      "audio_url_gl": "audio/m04_2_b2_gl.mp3",
+      "visual_url": "img/m04_2_b2.webp",
+      "engine": "allocation_buckets",
+      "diagram": {
+        "default_eq": 60
+      },
+      "prompt": "Why should a 20-year-old wealth builder avoid the IDCW (dividend payout) option in an equity mutual fund?",
+      "prompt_gl": "Why should a 20-year-old wealth builder avoid the IDCW (dividend payout) option in an equity mutual fund?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "IDCW funds are banned from buying Nifty 50 companies",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! IDCW is not free bonus money — it reduces your NAV by the exact payout, taxes you at your slab rate, and interrupts compounding."
+        },
+        {
+          "id": "o2",
+          "label": "IDCW plans charge a 5% annual penalty every December",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! IDCW is not free bonus money — it reduces your NAV by the exact payout, taxes you at your slab rate, and interrupts compounding."
+        },
+        {
+          "id": "o3",
+          "label": "IDCW pays guaranteed extra interest on top of the stock market",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! IDCW is not free bonus money — it reduces your NAV by the exact payout, taxes you at your slab rate, and interrupts compounding."
+        },
+        {
+          "id": "o4",
+          "label": "IDCW simply pulls cash out of your own NAV, triggers slab-rate tax every year, and breaks compo",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "IDCW is not free bonus money — it reduces your NAV by the exact payout, taxes you at your slab rate, and interrupts compounding."
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "label": "Final Decision",
+      "aira_caption": "Final check: ['Your mutual fund units are held safely by an independent Custodian; a lower ₹10 NFO NAV never makes a fund cheaper.', ",
+      "aira_caption_gl": "Final check: ['Your mutual fund units are held safely by an independent Custodian; a lower ₹10 NFO NAV never makes a fund cheaper.', ",
+      "audio_script_in": "Ab ek final real-life decision check! Yaad rakho, ['Your mutual fund units are held safely by an independent Custodian; a lower ₹10 NFO NAV never makes a fund cheaper.', \"One word  Neeche Answer tap karke apna score lock karo.",
+      "audio_script_gl": "Time for a final real-life decision check! Remember, ['Your mutual fund units are held safely by an independent Custodian; a lower ₹10 NFO NAV never makes a fund cheaper.', \"One word  Tap Answer below to lock your score.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: sleek emerald glass shield protecting golden coins and clean geometric balance scale representing disciplined investing in The 4-Point Checklist to Pick Any Mutual Fund in 60 Seconds",
+      "audio_url_in": "audio/m04_2_b3_in.mp3",
+      "audio_url_gl": "audio/m04_2_b3_gl.mp3",
+      "visual_url": "img/m04_2_b3.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "FINAL DISCIPLINE CHECK",
+        "headline_in": "The 4-Point Checklist to Pick Any Mutual Fund in 60 Seconds",
+        "headline_gl": "The 4-Point Checklist to Pick Any Mutual Fund in 60 Seconds",
+        "cards": [
+          {
+            "k": "Rule",
+            "v": "Process First"
+          },
+          {
+            "k": "Risk",
+            "v": "Controlled"
+          },
+          {
+            "k": "Next",
+            "v": "Deep Read"
+          }
+        ]
+      },
+      "prompt": "Under 2026 India tax rules, how are gains from a Listed Gold ETF taxed if you sell after holding for 15 months?",
+      "prompt_gl": "Under 2026 India tax rules, how are gains from a Listed Gold ETF taxed if you sell after holding for 15 months?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "100% tax-free with no limit",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Listed Gold ETFs qualify as long-term after 12 months and are taxed at 12.5% flat LTCG (without the ₹1.25L equity exemption)."
+        },
+        {
+          "id": "o2",
+          "label": "20% flat STCG rate",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Listed Gold ETFs qualify as long-term after 12 months and are taxed at 12.5% flat LTCG (without the ₹1.25L equity exemption)."
+        },
+        {
+          "id": "o3",
+          "label": "12.5% flat LTCG rate (with no ₹1.25 lakh equity exemption and no indexation)",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Listed Gold ETFs qualify as long-term after 12 months and are taxed at 12.5% flat LTCG (without the ₹1.25L equity exemption)."
+        },
+        {
+          "id": "o4",
+          "label": "30% flat crypto tax rate",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Listed Gold ETFs qualify as long-term after 12 months and are taxed at 12.5% flat LTCG (without the ₹1.25L equity exemption)."
+        }
+      ]
+    }
+  ]
+}

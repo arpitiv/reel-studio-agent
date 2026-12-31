@@ -1,0 +1,217 @@
+{
+  "chapter_id": "m12_3",
+  "mod_id": "m12",
+  "title": "F&O Turnover Math & Tax Audit Thresholds (Not Your Total Volume!)",
+  "title_hi": "F&O टर्नओवर गणित और टैक्स ऑडिट सीमा (आपका कुल वॉल्यूम नहीं!)",
+  "engine": "statement_xray",
+  "last_verified": "2026-12",
+  "country_pack": true,
+  "disclaimer": "Educational simulation only — not investment advice.",
+  "beats": [
+    {
+      "id": "b1",
+      "label": "Why '₹10 Crore Contract Vo",
+      "aira_caption": "Terrified because your broker app shows '₹12 crore F&O trading volume' on a ₹50,000 student account? Relax — under ICAI rules, y",
+      "aira_caption_gl": "Terrified because your broker app shows '₹12 crore F&O trading volume' on a ₹50,000 student account? Relax — under ICAI rules, y",
+      "audio_script_in": "Hi, main AIRA hoon! Aaj hum seekhenge F&O Turnover Math & Tax Audit Thresholds (Not Your Total Volume!). Terrified because your broker app shows '₹12 crore F&O trading volume' on a ₹50,000 student account? Relax — under ICAI rules, your ACTUAL T Neeche Answer tap karke apna instinct check karo.",
+      "audio_script_gl": "Hi, I am AIRA! Today we explore F&O Turnover Math & Tax Audit Thresholds (Not Your Total Volume!). Terrified because your broker app shows '₹12 crore F&O trading volume' on a ₹50,000 student account? Relax — under ICAI rules, your ACTUAL T Tap Answer below to test your instinct.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean visual metaphor representing Why '₹10 Crore Contract Volume' Does NOT Equal '₹10 Crore Tax Turnover'! in personal finance and markets, sleek glass and matte-slate 3D objects",
+      "audio_url_in": "audio/m12_3_b1_in.mp3",
+      "audio_url_gl": "audio/m12_3_b1_gl.mp3",
+      "visual_url": "img/m12_3_b1.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "M12 · INSTINCT HOOK",
+        "headline_in": "Why '₹10 Crore Contract Volume' Does NOT Equal '₹10 Crore Tax Tu",
+        "headline_gl": "Why '₹10 Crore Contract Volume' Does NOT Equal '₹10 Crore Tax Tu",
+        "cards": [
+          {
+            "k": "Topic",
+            "v": "Beat 1/3"
+          },
+          {
+            "k": "Mode",
+            "v": "Easy"
+          },
+          {
+            "k": "Focus",
+            "v": "Intuition"
+          }
+        ]
+      },
+      "prompt": "Under the revised ICAI 2022+ Guidance Note, how is Tax Turnover calculated for Equity & Index Options trading on NSE/BSE?",
+      "prompt_gl": "Under the revised ICAI 2022+ Guidance Note, how is Tax Turnover calculated for Equity & Index Options trading on NSE/BSE?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Total notional contract value of every lot bought plus sold",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! ICAI's 8th Edition Guidance Note (2022) simplified Options turnover to match Futures: strictly the sum of absolute profits and losses w"
+        },
+        {
+          "id": "o2",
+          "label": "Sum of absolute profits and absolute losses (ignoring minus signs), WITHOUT adding option sale ",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "ICAI's 8th Edition Guidance Note (2022) simplified Options turnover to match Futures: strictly the sum of absolute profits and losses without adding option"
+        },
+        {
+          "id": "o3",
+          "label": "Only positive winning trades while ignoring all losing trades",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! ICAI's 8th Edition Guidance Note (2022) simplified Options turnover to match Futures: strictly the sum of absolute profits and losses w"
+        },
+        {
+          "id": "o4",
+          "label": "Total money deposited from your bank account into your broker app",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! ICAI's 8th Edition Guidance Note (2022) simplified Options turnover to match Futures: strictly the sum of absolute profits and losses w"
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "label": "Section 44AB Tax Audit Dec",
+      "aira_caption": "Ab khud interactive board par try karo: Section 44AB Tax Audit Decision Tree: Why 99% of Indian Retail Traders Do NOT Need an Audit!",
+      "aira_caption_gl": "Now try the interactive board yourself: Section 44AB Tax Audit Decision Tree: Why 99% of Indian Retail Traders Do NOT Need an Audit!",
+      "audio_script_in": "Ab khud try karo! Is interactive board par Section 44AB Tax Audit Decision Tree: Why 99% of Indian Retail Traders Do NOT Need an Audit! ka concept haath se test karo, aur phir neeche Answer tap karo.",
+      "audio_script_gl": "Now try it yourself! Interact with the live board for Section 44AB Tax Audit Decision Tree: Why 99% of Indian Retail Traders Do NOT Need an Audit!, then tap Answer below to check your understanding.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean 3D glowing translucent charts and geometric financial blocks representing Section 44AB Tax Audit Decision Tree: Why 99% of Indian Retail Traders Do NOT Need an Audit!",
+      "audio_url_in": "audio/m12_3_b2_in.mp3",
+      "audio_url_gl": "audio/m12_3_b2_gl.mp3",
+      "visual_url": "img/m12_3_b2.webp",
+      "engine": "statement_xray",
+      "diagram": {
+        "badge": "TAP ROWS TO SPOT RED FLAGS · F&O TURNOVER MATH & TAX ",
+        "rows": [
+          {
+            "k": "Core Metric Check",
+            "v": "Verified Healthy",
+            "flag": false
+          },
+          {
+            "k": "Hidden Leak / Trap",
+            "v": "Red Flag Detected",
+            "flag": true
+          },
+          {
+            "k": "Long-Term Sustainability",
+            "v": "Inspect Cash & Risk",
+            "flag": false
+          }
+        ]
+      },
+      "prompt": "Because 100% of NSE/BSE/MCX F&O transactions are executed digitally through bank channels (zero cash), what is the Section 44AB(a)",
+      "prompt_gl": "Because 100% of NSE/BSE/MCX F&O transactions are executed digitally through bank channels (zero cash), what is the Section 44AB(a)",
+      "options": [
+        {
+          "id": "o1",
+          "label": "₹10 lakh",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Under Section 44AB(a), businesses with >=95% digital receipts and payments (100% true for exchange F&O) have a ₹10 crore Tax Audit turn"
+        },
+        {
+          "id": "o2",
+          "label": "₹1 crore",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Under Section 44AB(a), businesses with >=95% digital receipts and payments (100% true for exchange F&O) have a ₹10 crore Tax Audit turn"
+        },
+        {
+          "id": "o3",
+          "label": "₹10 crore",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Under Section 44AB(a), businesses with >=95% digital receipts and payments (100% true for exchange F&O) have a ₹10 crore Tax Audit turnover threshold!"
+        },
+        {
+          "id": "o4",
+          "label": "₹50 lakh",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Under Section 44AB(a), businesses with >=95% digital receipts and payments (100% true for exchange F&O) have a ₹10 crore Tax Audit turn"
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "label": "Final Decision",
+      "aira_caption": "Final check: Apply F&O Turnover Math & Tax Audit Thresholds (Not Your Total Volume!) with discipline and clear rules.",
+      "aira_caption_gl": "Final check: Apply F&O Turnover Math & Tax Audit Thresholds (Not Your Total Volume!) with discipline and clear rules.",
+      "audio_script_in": "Ab ek final real-life decision check! Yaad rakho, Apply F&O Turnover Math & Tax Audit Thresholds (Not Your Total Volume!) with discipline and clear rules. Neeche Answer tap karke apna score lock karo.",
+      "audio_script_gl": "Time for a final real-life decision check! Remember, Apply F&O Turnover Math & Tax Audit Thresholds (Not Your Total Volume!) with discipline and clear rules. Tap Answer below to lock your score.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: sleek emerald glass shield protecting golden coins and clean geometric balance scale representing disciplined investing in Your 4-Rule F&O Turnover & Zero-Panic Tax Audit Playbook",
+      "audio_url_in": "audio/m12_3_b3_in.mp3",
+      "audio_url_gl": "audio/m12_3_b3_gl.mp3",
+      "visual_url": "img/m12_3_b3.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "FINAL DISCIPLINE CHECK",
+        "headline_in": "Your 4-Rule F&O Turnover & Zero-Panic Tax Audit Playbook",
+        "headline_gl": "Your 4-Rule F&O Turnover & Zero-Panic Tax Audit Playbook",
+        "cards": [
+          {
+            "k": "Rule",
+            "v": "Process First"
+          },
+          {
+            "k": "Risk",
+            "v": "Controlled"
+          },
+          {
+            "k": "Next",
+            "v": "Deep Read"
+          }
+        ]
+      },
+      "prompt": "Under Section 44AA, when is an individual Indian F&O / Intraday trader required to maintain formal digital Books of Accounts (P&L ",
+      "prompt_gl": "Under Section 44AA, when is an individual Indian F&O / Intraday trader required to maintain formal digital Books of Accounts (P&L ",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Whenever they make even ₹100 of trading profit",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Under Section 44AA for individuals, Books of Accounts apply if business income > ₹2.5 lakh OR business turnover > ₹25 lakh (combined ac"
+        },
+        {
+          "id": "o2",
+          "label": "Only when their contract volume crosses ₹100 crore",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Under Section 44AA for individuals, Books of Accounts apply if business income > ₹2.5 lakh OR business turnover > ₹25 lakh (combined ac"
+        },
+        {
+          "id": "o3",
+          "label": "Never — individual traders are exempt from Section 44AA",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Under Section 44AA for individuals, Books of Accounts apply if business income > ₹2.5 lakh OR business turnover > ₹25 lakh (combined ac"
+        },
+        {
+          "id": "o4",
+          "label": "When their combined trading profit exceeds ₹2,50,000 OR their combined trading turnover across ",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Under Section 44AA for individuals, Books of Accounts apply if business income > ₹2.5 lakh OR business turnover > ₹25 lakh (combined across all brokers und"
+        }
+      ]
+    }
+  ]
+}

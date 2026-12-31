@@ -1,0 +1,262 @@
+{
+  "chapter_id": "m2_16",
+  "mod_id": "m2",
+  "title": "Putting It All Together: Multi-Timeframe Checklist & Pro Habits",
+  "title_hi": "सब कुछ एक साथ जोड़ना: मल्टी-टाइमफ्रेम चेकलिस्ट और अनुभवी आदतें",
+  "engine": "candle_trade_sim",
+  "last_verified": "2026-12",
+  "country_pack": false,
+  "disclaimer": "Educational simulation only — not investment advice.",
+  "beats": [
+    {
+      "id": "b1",
+      "label": "The Zoom-Out Telescope: Al",
+      "aira_caption": "You now know candles, trends, zones, trendlines, breakouts, volume, gaps, and patterns. Here is how calm pros combine ALL of the",
+      "aira_caption_gl": "You now know candles, trends, zones, trendlines, breakouts, volume, gaps, and patterns. Here is how calm pros combine ALL of the",
+      "audio_script_in": "Hi, main AIRA hoon! Aaj hum seekhenge Putting It All Together: Multi-Timeframe Checklist & Pro Habits. You now know candles, trends, zones, trendlines, breakouts, volume, gaps, and patterns. Here is how calm pros combine ALL of them in under 6 Neeche Answer tap karke apna instinct check karo.",
+      "audio_script_gl": "Hi, I am AIRA! Today we explore Putting It All Together: Multi-Timeframe Checklist & Pro Habits. You now know candles, trends, zones, trendlines, breakouts, volume, gaps, and patterns. Here is how calm pros combine ALL of them in under 6 Tap Answer below to test your instinct.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean visual metaphor representing The Zoom-Out Telescope: Always Start Big in personal finance and markets, sleek glass and matte-slate 3D objects",
+      "audio_url_in": "audio/m2_16_b1_in.mp3",
+      "audio_url_gl": "audio/m2_16_b1_gl.mp3",
+      "visual_url": "img/m2_16_b1.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "M2 · INSTINCT HOOK",
+        "headline_in": "The Zoom-Out Telescope: Always Start Big",
+        "headline_gl": "The Zoom-Out Telescope: Always Start Big",
+        "cards": [
+          {
+            "k": "Topic",
+            "v": "Beat 1/3"
+          },
+          {
+            "k": "Mode",
+            "v": "Easy"
+          },
+          {
+            "k": "Focus",
+            "v": "Intuition"
+          }
+        ]
+      },
+      "prompt": "Your total learning capital is ₹1,00,000 and you follow the strict 1% Survival Rule (max ₹1,000 risk per trade). You plan to buy a",
+      "prompt_gl": "Your total learning capital is ₹1,00,000 and you follow the strict 1% Survival Rule (max ₹1,000 risk per trade). You plan to buy a",
+      "options": [
+        {
+          "id": "o1",
+          "label": "250 shares (investing the entire ₹1,00,000)",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Position sizing formula: Max Rupee Risk (₹1,000) / Risk Per Share (₹25) = 40 shares — keeping your total loss capped at 1% if wrong."
+        },
+        {
+          "id": "o2",
+          "label": "100 shares (risking ₹2,500)",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Position sizing formula: Max Rupee Risk (₹1,000) / Risk Per Share (₹25) = 40 shares — keeping your total loss capped at 1% if wrong."
+        },
+        {
+          "id": "o3",
+          "label": "40 shares (₹1,000 max risk divided by ₹25 risk per share = 40 shares)",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Position sizing formula: Max Rupee Risk (₹1,000) / Risk Per Share (₹25) = 40 shares — keeping your total loss capped at 1% if wrong."
+        },
+        {
+          "id": "o4",
+          "label": "10 shares always, regardless of exit distance",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Position sizing formula: Max Rupee Risk (₹1,000) / Risk Per Share (₹25) = 40 shares — keeping your total loss capped at 1% if wrong."
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "label": "When Timeframes Disagree, ",
+      "aira_caption": "Ab khud interactive board par try karo: When Timeframes Disagree, Wait Calmly",
+      "aira_caption_gl": "Now try the interactive board yourself: When Timeframes Disagree, Wait Calmly",
+      "audio_script_in": "Ab khud try karo! Is interactive board par When Timeframes Disagree, Wait Calmly ka concept haath se test karo, aur phir neeche Answer tap karo.",
+      "audio_script_gl": "Now try it yourself! Interact with the live board for When Timeframes Disagree, Wait Calmly, then tap Answer below to check your understanding.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean 3D glowing translucent charts and geometric financial blocks representing When Timeframes Disagree, Wait Calmly",
+      "audio_url_in": "audio/m2_16_b2_in.mp3",
+      "audio_url_gl": "audio/m2_16_b2_gl.mp3",
+      "visual_url": "img/m2_16_b2.webp",
+      "engine": "candle_trade_sim",
+      "diagram": {
+        "candles": [
+          [
+            100,
+            103,
+            99,
+            102
+          ],
+          [
+            102,
+            105,
+            101,
+            104
+          ],
+          [
+            104,
+            106,
+            102,
+            103
+          ],
+          [
+            103,
+            107,
+            102,
+            106
+          ],
+          [
+            106,
+            110,
+            105,
+            109
+          ],
+          [
+            109,
+            112,
+            107,
+            108
+          ],
+          [
+            108,
+            114,
+            107,
+            113
+          ],
+          [
+            113,
+            117,
+            111,
+            116
+          ],
+          [
+            116,
+            119,
+            114,
+            115
+          ],
+          [
+            115,
+            122,
+            114,
+            121
+          ]
+        ],
+        "badge": "HISTORICAL REGIME · PUTTING IT ALL TOGETHER: MUL"
+      },
+      "prompt": "In the 3-Layer Multi-Timeframe view (Map, Road & Footstep), what is the primary job of the Weekly chart?",
+      "prompt_gl": "In the 3-Layer Multi-Timeframe view (Map, Road & Footstep), what is the primary job of the Weekly chart?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "To catch 2-minute intraday scalps at 9:16 AM",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! The Weekly chart serves as your top-down Map so you align with the multi-month current and spot giant walls before dropping to the Dail"
+        },
+        {
+          "id": "o2",
+          "label": "To act as your Big Map — revealing the dominant multi-month trend and major overhead ceilings o",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "The Weekly chart serves as your top-down Map so you align with the multi-month current and spot giant walls before dropping to the Daily chart."
+        },
+        {
+          "id": "o3",
+          "label": "To replace checking Volume and safety exits",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! The Weekly chart serves as your top-down Map so you align with the multi-month current and spot giant walls before dropping to the Dail"
+        },
+        {
+          "id": "o4",
+          "label": "To guarantee every stock goes up on Mondays",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! The Weekly chart serves as your top-down Map so you align with the multi-month current and spot giant walls before dropping to the Dail"
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "label": "Final Decision",
+      "aira_caption": "Final check: Apply Putting It All Together: Multi-Timeframe Checklist & Pro Habits with discipline and clear rules.",
+      "aira_caption_gl": "Final check: Apply Putting It All Together: Multi-Timeframe Checklist & Pro Habits with discipline and clear rules.",
+      "audio_script_in": "Ab ek final real-life decision check! Yaad rakho, Apply Putting It All Together: Multi-Timeframe Checklist & Pro Habits with discipline and clear rules. Neeche Answer tap karke apna score lock karo.",
+      "audio_script_gl": "Time for a final real-life decision check! Remember, Apply Putting It All Together: Multi-Timeframe Checklist & Pro Habits with discipline and clear rules. Tap Answer below to lock your score.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: sleek emerald glass shield protecting golden coins and clean geometric balance scale representing disciplined investing in Bridge Forward: Raw Chart First, Tools Second",
+      "audio_url_in": "audio/m2_16_b3_in.mp3",
+      "audio_url_gl": "audio/m2_16_b3_gl.mp3",
+      "visual_url": "img/m2_16_b3.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "FINAL DISCIPLINE CHECK",
+        "headline_in": "Bridge Forward: Raw Chart First, Tools Second",
+        "headline_gl": "Bridge Forward: Raw Chart First, Tools Second",
+        "cards": [
+          {
+            "k": "Rule",
+            "v": "Process First"
+          },
+          {
+            "k": "Risk",
+            "v": "Controlled"
+          },
+          {
+            "k": "Next",
+            "v": "Deep Read"
+          }
+        ]
+      },
+      "prompt": "Why do seasoned investors say 'Cash is also a position' during choppy Sideways weeks or steep broad Downtrends?",
+      "prompt_gl": "Why do seasoned investors say 'Cash is also a position' during choppy Sideways weeks or steep broad Downtrends?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Sitting calmly in cash protects your capital from low-probability chop and keeps you 100% ready",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Patience is an active edge: staying in cash avoids forced B-grade trades during messy markets so your full capital is ready for A+ opportunities."
+        },
+        {
+          "id": "o2",
+          "label": "Because you should never invest in the stock market at all",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Patience is an active edge: staying in cash avoids forced B-grade trades during messy markets so your full capital is ready for A+ oppo"
+        },
+        {
+          "id": "o3",
+          "label": "Because brokers give 50% monthly interest on cash",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Patience is an active edge: staying in cash avoids forced B-grade trades during messy markets so your full capital is ready for A+ oppo"
+        },
+        {
+          "id": "o4",
+          "label": "Because cash automatically turns into Bull Flags",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Patience is an active edge: staying in cash avoids forced B-grade trades during messy markets so your full capital is ready for A+ oppo"
+        }
+      ]
+    }
+  ]
+}

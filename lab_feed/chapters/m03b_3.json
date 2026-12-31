@@ -1,0 +1,216 @@
+{
+  "chapter_id": "m03b_3",
+  "mod_id": "m03b",
+  "title": "Penny Stock Illiquidity, Lower Circuits & Operator Manipulation",
+  "title_hi": "पेनी स्टॉक्स, लोअर सर्किट और ऑपरेटर ट्रैप की सच्चाई",
+  "engine": "scenario_visual_card",
+  "last_verified": "2026-12",
+  "country_pack": true,
+  "disclaimer": "Educational simulation only — not investment advice.",
+  "beats": [
+    {
+      "id": "b1",
+      "label": "Why a ₹8 Stock Can Be 10× ",
+      "aira_caption": "A ₹5 stock looks ten times cheaper than a ₹5,000 stock — until it hits fifteen straight Lower Circuits with zero buyers and turn",
+      "aira_caption_gl": "A ₹5 stock looks ten times cheaper than a ₹5,000 stock — until it hits fifteen straight Lower Circuits with zero buyers and turn",
+      "audio_script_in": "Hi, main AIRA hoon! Aaj hum seekhenge Penny Stock Illiquidity, Lower Circuits & Operator Manipulation. A ₹5 stock looks ten times cheaper than a ₹5,000 stock — until it hits fifteen straight Lower Circuits with zero buyers and turns your ₹20,0 Neeche Answer tap karke apna instinct check karo.",
+      "audio_script_gl": "Hi, I am AIRA! Today we explore Penny Stock Illiquidity, Lower Circuits & Operator Manipulation. A ₹5 stock looks ten times cheaper than a ₹5,000 stock — until it hits fifteen straight Lower Circuits with zero buyers and turns your ₹20,0 Tap Answer below to test your instinct.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean visual metaphor representing Why a ₹8 Stock Can Be 10× More Expensive Than a ₹3,000 Stock in personal finance and markets, sleek glass and matte-slate 3D objects",
+      "audio_url_in": "audio/m03b_3_b1_in.mp3",
+      "audio_url_gl": "audio/m03b_3_b1_gl.mp3",
+      "visual_url": "img/m03b_3_b1.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "M03B · INSTINCT HOOK",
+        "headline_in": "Why a ₹8 Stock Can Be 10× More Expensive Than a ₹3,000 Stock",
+        "headline_gl": "Why a ₹8 Stock Can Be 10× More Expensive Than a ₹3,000 Stock",
+        "cards": [
+          {
+            "k": "Topic",
+            "v": "Beat 1/3"
+          },
+          {
+            "k": "Mode",
+            "v": "Easy"
+          },
+          {
+            "k": "Focus",
+            "v": "Intuition"
+          }
+        ]
+      },
+      "prompt": "Company A trades at ₹3,000 per share with ₹300 crore real annual profit. Penny Company B trades at ₹5 per share with ₹0 profit and",
+      "prompt_gl": "Company A trades at ₹3,000 per share with ₹300 crore real annual profit. Penny Company B trades at ₹5 per share with ₹0 profit and",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Company B is safer because you can buy more shares for ₹10,000",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Valuation equals share price multiplied by total shares; a ₹5 stock with massive share count and zero profit is vastly overvalued compa"
+        },
+        {
+          "id": "o2",
+          "label": "Company B is automatically 600× cheaper than Company A",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Valuation equals share price multiplied by total shares; a ₹5 stock with massive share count and zero profit is vastly overvalued compa"
+        },
+        {
+          "id": "o3",
+          "label": "Company B is actually far more expensive and riskier despite its ₹5 share price",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Valuation equals share price multiplied by total shares; a ₹5 stock with massive share count and zero profit is vastly overvalued compared to a profitable "
+        },
+        {
+          "id": "o4",
+          "label": "Share count does not affect a company's total valuation",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Valuation equals share price multiplied by total shares; a ₹5 stock with massive share count and zero profit is vastly overvalued compa"
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "label": "Locked in Lower Circuit: W",
+      "aira_caption": "Ab khud interactive board par try karo: Locked in Lower Circuit: Watching Your Money Drop 5% Every Morning",
+      "aira_caption_gl": "Now try the interactive board yourself: Locked in Lower Circuit: Watching Your Money Drop 5% Every Morning",
+      "audio_script_in": "Ab khud try karo! Is interactive board par Locked in Lower Circuit: Watching Your Money Drop 5% Every Morning ka concept haath se test karo, aur phir neeche Answer tap karo.",
+      "audio_script_gl": "Now try it yourself! Interact with the live board for Locked in Lower Circuit: Watching Your Money Drop 5% Every Morning, then tap Answer below to check your understanding.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean 3D glowing translucent charts and geometric financial blocks representing Locked in Lower Circuit: Watching Your Money Drop 5% Every Morning",
+      "audio_url_in": "audio/m03b_3_b2_in.mp3",
+      "audio_url_gl": "audio/m03b_3_b2_gl.mp3",
+      "visual_url": "img/m03b_3_b2.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "PENNY STOCK ILLIQUIDITY, LOWER CIRCU",
+        "headline_in": "Locked in Lower Circuit: Watching Your Money Drop 5% Every Morni",
+        "headline_gl": "Locked in Lower Circuit: Watching Your Money Drop 5% Every Morni",
+        "cards": [
+          {
+            "k": "Focus",
+            "v": "Easy Mode"
+          },
+          {
+            "k": "Step",
+            "v": "Beat 2/3"
+          },
+          {
+            "k": "Goal",
+            "v": "Clarity"
+          }
+        ]
+      },
+      "prompt": "Which shareholding footprint on NSE/BSE is a classic warning sign of a penny-stock Operator Trap?",
+      "prompt_gl": "Which shareholding footprint on NSE/BSE is a classic warning sign of a penny-stock Operator Trap?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Promoter holding dropping sharply toward single digits while retail public holding jumps near 9",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "When promoters quietly dump their stake onto retail investors while institutions stay at 0%, insiders are using retail hype as their exit."
+        },
+        {
+          "id": "o2",
+          "label": "Steady 65% promoter holding with zero pledged shares and growing mutual fund ownership",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! When promoters quietly dump their stake onto retail investors while institutions stay at 0%, insiders are using retail hype as their ex"
+        },
+        {
+          "id": "o3",
+          "label": "Consistent dividend payouts backed by rising audited free cash flow",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! When promoters quietly dump their stake onto retail investors while institutions stay at 0%, insiders are using retail hype as their ex"
+        },
+        {
+          "id": "o4",
+          "label": "High daily liquidity on Nifty 50 with tight 0.02% spreads",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! When promoters quietly dump their stake onto retail investors while institutions stay at 0%, insiders are using retail hype as their ex"
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "label": "Final Decision",
+      "aira_caption": "Final check: ['Low share price does not mean cheap — always check total company value and audited profits.', 'Illiquidity and Lower C",
+      "aira_caption_gl": "Final check: ['Low share price does not mean cheap — always check total company value and audited profits.', 'Illiquidity and Lower C",
+      "audio_script_in": "Ab ek final real-life decision check! Yaad rakho, ['Low share price does not mean cheap — always check total company value and audited profits.', 'Illiquidity and Lower Circuits lo Neeche Answer tap karke apna score lock karo.",
+      "audio_script_gl": "Time for a final real-life decision check! Remember, ['Low share price does not mean cheap — always check total company value and audited profits.', 'Illiquidity and Lower Circuits lo Tap Answer below to lock your score.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: sleek emerald glass shield protecting golden coins and clean geometric balance scale representing disciplined investing in The 4-Rule Beginner Filter That Blocks 99% of Operator Traps",
+      "audio_url_in": "audio/m03b_3_b3_in.mp3",
+      "audio_url_gl": "audio/m03b_3_b3_gl.mp3",
+      "visual_url": "img/m03b_3_b3.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "FINAL DISCIPLINE CHECK",
+        "headline_in": "The 4-Rule Beginner Filter That Blocks 99% of Operator Traps",
+        "headline_gl": "The 4-Rule Beginner Filter That Blocks 99% of Operator Traps",
+        "cards": [
+          {
+            "k": "Rule",
+            "v": "Process First"
+          },
+          {
+            "k": "Risk",
+            "v": "Controlled"
+          },
+          {
+            "k": "Next",
+            "v": "Deep Read"
+          }
+        ]
+      },
+      "prompt": "Why should beginners avoid averaging down by putting more money into a falling, zero-profit penny stock?",
+      "prompt_gl": "Why should beginners avoid averaging down by putting more money into a falling, zero-profit penny stock?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Brokers prohibit buying the same stock twice in one year",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Averaging down only works on sound, profitable assets during temporary dips — adding cash to a broken penny trap just feeds more money "
+        },
+        {
+          "id": "o2",
+          "label": "Adding fresh money to a broken business compounds a small mistake into a much larger loss",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Averaging down only works on sound, profitable assets during temporary dips — adding cash to a broken penny trap just feeds more money into a falling cage."
+        },
+        {
+          "id": "o3",
+          "label": "Exchanges automatically double taxes when you average down",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Averaging down only works on sound, profitable assets during temporary dips — adding cash to a broken penny trap just feeds more money "
+        },
+        {
+          "id": "o4",
+          "label": "Averaging down prevents you from ever receiving dividends",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Averaging down only works on sound, profitable assets during temporary dips — adding cash to a broken penny trap just feeds more money "
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1366 @@
+{
+  "version": "2.0",
+  "total": 136,
+  "chapters": [
+    {
+      "seq": 1,
+      "chapter_id": "m01_1",
+      "mod_id": "m01",
+      "mod_title": "Module 1 · Personal Finance, Money & Credit Survival",
+      "title": "Why Money Silently Shrinks: Inflation & The Real Reason Markets Exist",
+      "engine": "curve_slider_lab",
+      "country_pack": false,
+      "status": "published"
+    },
+    {
+      "seq": 2,
+      "chapter_id": "m01_2",
+      "mod_id": "m01",
+      "mod_title": "Module 1 · Personal Finance, Money & Credit Survival",
+      "title": "Budgeting & The 6-Month Emergency Fund (Your Financial Armor)",
+      "engine": "curve_slider_lab",
+      "country_pack": false,
+      "status": "queued"
+    },
+    {
+      "seq": 3,
+      "chapter_id": "m01_3",
+      "mod_id": "m01",
+      "mod_title": "Module 1 · Personal Finance, Money & Credit Survival",
+      "title": "Good Debt vs Bad Debt, Credit Cards & Credit Score (CIBIL / FICO)",
+      "engine": "curve_slider_lab",
+      "country_pack": false,
+      "status": "queued"
+    },
+    {
+      "seq": 4,
+      "chapter_id": "m01_4",
+      "mod_id": "m01",
+      "mod_title": "Module 1 · Personal Finance, Money & Credit Survival",
+      "title": "Insurance First: Term Life vs ULIP Trap & Health Insurance",
+      "engine": "curve_slider_lab",
+      "country_pack": false,
+      "status": "queued"
+    },
+    {
+      "seq": 5,
+      "chapter_id": "m01_5",
+      "mod_id": "m01",
+      "mod_title": "Module 1 · Personal Finance, Money & Credit Survival",
+      "title": "Module 1 Case Study: Rohan vs Kabir — Same Salary, ₹1.4 Crore Difference",
+      "engine": "curve_slider_lab",
+      "country_pack": false,
+      "status": "queued"
+    },
+    {
+      "seq": 6,
+      "chapter_id": "m02_1",
+      "mod_id": "m02",
+      "mod_title": "Module 2 · Safe Savings, Fixed Income & Tax-Advantaged Accounts",
+      "title": "Fixed Deposits, T-Bills & How Bonds Actually Work (The Seesaw Rule)",
+      "engine": "curve_slider_lab",
+      "country_pack": true,
+      "status": "queued"
+    },
+    {
+      "seq": 7,
+      "chapter_id": "m02_2",
+      "mod_id": "m02",
+      "mod_title": "Module 2 · Safe Savings, Fixed Income & Tax-Advantaged Accounts",
+      "title": "Tax-Advantaged Wealth Accounts: PPF, EPF & NPS",
+      "engine": "curve_slider_lab",
+      "country_pack": true,
+      "status": "queued"
+    },
+    {
+      "seq": 8,
+      "chapter_id": "m02_3",
+      "mod_id": "m02",
+      "mod_title": "Module 2 · Safe Savings, Fixed Income & Tax-Advantaged Accounts",
+      "title": "Gold & Real Estate (REITs / InvITs) — Smart Alternatives Without Millions",
+      "engine": "curve_slider_lab",
+      "country_pack": true,
+      "status": "queued"
+    },
+    {
+      "seq": 9,
+      "chapter_id": "m02_4",
+      "mod_id": "m02",
+      "mod_title": "Module 2 · Safe Savings, Fixed Income & Tax-Advantaged Accounts",
+      "title": "Module 2 Case Study: Building a 3-Bucket 'Zero-Stress' Safety System",
+      "engine": "curve_slider_lab",
+      "country_pack": true,
+      "status": "queued"
+    },
+    {
+      "seq": 10,
+      "chapter_id": "m03_1",
+      "mod_id": "m03",
+      "mod_title": "Module 3 · How Stock Markets Actually Work",
+      "title": "What Is a Share & How IPOs Work (From Local Shop to Listed Company)",
+      "engine": "statement_xray",
+      "country_pack": true,
+      "status": "queued"
+    },
+    {
+      "seq": 11,
+      "chapter_id": "m03_2",
+      "mod_id": "m03",
+      "mod_title": "Module 3 · How Stock Markets Actually Work",
+      "title": "Who Holds Your Money & Shares? The 5-Player Market Safety Map",
+      "engine": "statement_xray",
+      "country_pack": true,
+      "status": "queued"
+    },
+    {
+      "seq": 12,
+      "chapter_id": "m03_3",
+      "mod_id": "m03",
+      "mod_title": "Module 3 · How Stock Markets Actually Work",
+      "title": "Inside the Order Book: Bid, Ask, Slippage & Every Order Type Explained",
+      "engine": "statement_xray",
+      "country_pack": true,
+      "status": "queued"
+    },
+    {
+      "seq": 13,
+      "chapter_id": "m03_4",
+      "mod_id": "m03",
+      "mod_title": "Module 3 · How Stock Markets Actually Work",
+      "title": "Corporate Actions, Circuit Limits & Verified 2026 Trading Charges (STT/Taxes)",
+      "engine": "statement_xray",
+      "country_pack": true,
+      "status": "queued"
+    },
+    {
+      "seq": 14,
+      "chapter_id": "m03b_1",
+      "mod_id": "m03b",
+      "mod_title": "Module 4 · Real-World Market Reality & Traps",
+      "title": "Why 9 Out of 10 Retail Traders Lose Money",
+      "engine": "scenario_visual_card",
+      "country_pack": true,
+      "status": "queued"
+    },
+    {
+      "seq": 15,
+      "chapter_id": "m03b_2",
+      "mod_id": "m03b",
+      "mod_title": "Module 4 · Real-World Market Reality & Traps",
+      "title": "Pump-and-Dump Schemes, Telegram Tips & Fake Finfluencer Traps",
+      "engine": "scenario_visual_card",
+      "country_pack": true,
+      "status": "queued"
+    },
+    {
+      "seq": 16,
+      "chapter_id": "m03b_3",
+      "mod_id": "m03b",
+      "mod_title": "Module 4 · Real-World Market Reality & Traps",
+      "title": "Penny Stock Illiquidity, Lower Circuits & Operator Manipulation",
+      "engine": "scenario_visual_card",
+      "country_pack": true,
+      "status": "queued"
+    },
+    {
+      "seq": 17,
+      "chapter_id": "m03b_4",
+      "mod_id": "m03b",
+      "mod_title": "Module 4 · Real-World Market Reality & Traps",
+      "title": "IPO Hype, Grey Market Euphoria & Post-Listing Hangovers",
+      "engine": "scenario_visual_card",
+      "country_pack": true,
+      "status": "queued"
+    },
+    {
+      "seq": 18,
+      "chapter_id": "m03b_5",
+      "mod_id": "m03b",
+      "mod_title": "Module 4 · Real-World Market Reality & Traps",
+      "title": "FOMO, News-Spike Traps & Your Pre-Trade Scam Checklist",
+      "engine": "scenario_visual_card",
+      "country_pack": true,
+      "status": "queued"
+    },
+    {
+      "seq": 19,
+      "chapter_id": "m04_1",
+      "mod_id": "m04",
+      "mod_title": "Module 5 · Long-Term Investing, Mutual Funds & Goal Portfolios",
+      "title": "Investing vs Trading vs Gambling — Choosing Your First Path",
+      "engine": "allocation_buckets",
+      "country_pack": true,
+      "status": "queued"
+    },
+    {
+      "seq": 20,
+      "chapter_id": "m04_2",
+      "mod_id": "m04",
+      "mod_title": "Module 5 · Long-Term Investing, Mutual Funds & Goal Portfolios",
+      "title": "Index Funds, ETFs & The Direct vs Regular Fee Trap",
+      "engine": "allocation_buckets",
+      "country_pack": true,
+      "status": "queued"
+    },
+    {
+      "seq": 21,
+      "chapter_id": "m04_3",
+      "mod_id": "m04",
+      "mod_title": "Module 5 · Long-Term Investing, Mutual Funds & Goal Portfolios",
+      "title": "SIP Math, CAGR vs XIRR & The Magic of Back-Loaded Compounding",
+      "engine": "allocation_buckets",
+      "country_pack": true,
+      "status": "queued"
+    },
+    {
+      "seq": 22,
+      "chapter_id": "m04_4",
+      "mod_id": "m04",
+      "mod_title": "Module 5 · Long-Term Investing, Mutual Funds & Goal Portfolios",
+      "title": "Core-Satellite Portfolios, Retirement Planning, Rebalancing & SWP",
+      "engine": "allocation_buckets",
+      "country_pack": true,
+      "status": "queued"
+    },
+    {
+      "seq": 23,
+      "chapter_id": "m6_1",
+      "mod_id": "m6",
+      "mod_title": "Module 10 · Fundamental Analysis & Financial Statements",
+      "title": "What Is Fundamental Analysis? Buying a Business, Not a Ticker",
+      "engine": "statement_xray",
+      "country_pack": false,
+      "status": "queued"
+    },
+    {
+      "seq": 24,
+      "chapter_id": "m6_2",
+      "mod_id": "m6",
+      "mod_title": "Module 10 · Fundamental Analysis & Financial Statements",
+      "title": "Reading an Annual Report in 15 Minutes (Without Falling Asleep)",
+      "engine": "statement_xray",
+      "country_pack": false,
+      "status": "queued"
+    },
+    {
+      "seq": 25,
+      "chapter_id": "m6_3",
+      "mod_id": "m6",
+      "mod_title": "Module 10 · Fundamental Analysis & Financial Statements",
+      "title": "Profit & Loss (P&L) Statement Explained Like a Chai-Shop Ledger",
+      "engine": "statement_xray",
+      "country_pack": false,
+      "status": "queued"
+    },
+    {
+      "seq": 26,
+      "chapter_id": "m6_4",
+      "mod_id": "m6",
+      "mod_title": "Module 10 · Fundamental Analysis & Financial Statements",
+      "title": "Operating Margins (EBITDA & PAT): Why High Sales Can Mean Zero Profit",
+      "engine": "statement_xray",
+      "country_pack": false,
+      "status": "queued"
+    },
+    {
+      "seq": 27,
+      "chapter_id": "m6_5",
+      "mod_id": "m6",
+      "mod_title": "Module 10 · Fundamental Analysis & Financial Statements",
+      "title": "Balance Sheet Decoded: Assets, Liabilities & Net Worth",
+      "engine": "statement_xray",
+      "country_pack": false,
+      "status": "queued"
+    },
+    {
+      "seq": 28,
+      "chapter_id": "m6_6",
+      "mod_id": "m6",
+      "mod_title": "Module 10 · Fundamental Analysis & Financial Statements",
+      "title": "Debt-to-Equity & Interest Coverage: Spotting Time-Bomb Companies Early",
+      "engine": "statement_xray",
+      "country_pack": false,
+      "status": "queued"
+    },
+    {
+      "seq": 29,
+      "chapter_id": "m6_7",
+      "mod_id": "m6",
+      "mod_title": "Module 10 · Fundamental Analysis & Financial Statements",
+      "title": "Cash Flow Statement: Why Cash From Operations (CFO) Never Lies",
+      "engine": "statement_xray",
+      "country_pack": false,
+      "status": "queued"
+    },
+    {
+      "seq": 30,
+      "chapter_id": "m6_8",
+      "mod_id": "m6",
+      "mod_title": "Module 10 · Fundamental Analysis & Financial Statements",
+      "title": "Profitability Ratios: ROE, ROCE & Asset Turnover Made Simple",
+      "engine": "statement_xray",
+      "country_pack": false,
+      "status": "queued"
+    },
+    {
+      "seq": 31,
+      "chapter_id": "m6_9",
+      "mod_id": "m6",
+      "mod_title": "Module 10 · Fundamental Analysis & Financial Statements",
+      "title": "Promoter Holding, Pledging & Corporate Governance Red Flags",
+      "engine": "statement_xray",
+      "country_pack": false,
+      "status": "queued"
+    },
+    {
+      "seq": 32,
+      "chapter_id": "m6_10",
+      "mod_id": "m6",
+      "mod_title": "Module 10 · Fundamental Analysis & Financial Statements",
+      "title": "Economic Moat: Why Some Companies Stay #1 for 30 Years",
+      "engine": "statement_xray",
+      "country_pack": false,
+      "status": "queued"
+    },
+    {
+      "seq": 33,
+      "chapter_id": "m7_1",
+      "mod_id": "m7",
+      "mod_title": "Module 11 · Valuation, Financial Modelling & India Sectors",
+      "title": "Price vs Value: Why a ₹100 Stock Can Be Expensive and a ₹10,000 Stock Cheap",
+      "engine": "statement_xray",
+      "country_pack": false,
+      "status": "queued"
+    },
+    {
+      "seq": 34,
+      "chapter_id": "m7_2",
+      "mod_id": "m7",
+      "mod_title": "Module 11 · Valuation, Financial Modelling & India Sectors",
+      "title": "P/E Ratio Decoded: How Many Years of Profit Are You Paying For?",
+      "engine": "statement_xray",
+      "country_pack": false,
+      "status": "queued"
+    },
+    {
+      "seq": 35,
+      "chapter_id": "m7_2b",
+      "mod_id": "m7",
+      "mod_title": "Module 11 · Valuation, Financial Modelling & India Sectors",
+      "title": "P/B & PEG Ratios: Valuing Banks & High-Growth Stocks",
+      "engine": "statement_xray",
+      "country_pack": false,
+      "status": "queued"
+    },
+    {
+      "seq": 36,
+      "chapter_id": "m7_3",
+      "mod_id": "m7",
+      "mod_title": "Module 11 · Valuation, Financial Modelling & India Sectors",
+      "title": "EV/EBITDA & Price-to-Sales: Valuing Debt-Heavy & High-Growth Firms",
+      "engine": "statement_xray",
+      "country_pack": false,
+      "status": "queued"
+    },
+    {
+      "seq": 37,
+      "chapter_id": "m7_4",
+      "mod_id": "m7",
+      "mod_title": "Module 11 · Valuation, Financial Modelling & India Sectors",
+      "title": "Intrinsic Value & DCF Basics (Without Scary Excel Formulas)",
+      "engine": "statement_xray",
+      "country_pack": false,
+      "status": "queued"
+    },
+    {
+      "seq": 38,
+      "chapter_id": "m7_5",
+      "mod_id": "m7",
+      "mod_title": "Module 11 · Valuation, Financial Modelling & India Sectors",
+      "title": "Margin of Safety: Buying ₹100 of Business Value for ₹70",
+      "engine": "statement_xray",
+      "country_pack": false,
+      "status": "queued"
+    },
+    {
+      "seq": 39,
+      "chapter_id": "m7_6",
+      "mod_id": "m7",
+      "mod_title": "Module 11 · Valuation, Financial Modelling & India Sectors",
+      "title": "Banking & NBFC Sector: NIM, CASA, GNPA & Credit Cost Explained",
+      "engine": "statement_xray",
+      "country_pack": false,
+      "status": "queued"
+    },
+    {
+      "seq": 40,
+      "chapter_id": "m7_7",
+      "mod_id": "m7",
+      "mod_title": "Module 11 · Valuation, Financial Modelling & India Sectors",
+      "title": "IT & Pharma Sectors: Deal Pipeline, Currency Tailwinds & USFDA Checks",
+      "engine": "statement_xray",
+      "country_pack": false,
+      "status": "queued"
+    },
+    {
+      "seq": 41,
+      "chapter_id": "m7_8",
+      "mod_id": "m7",
+      "mod_title": "Module 11 · Valuation, Financial Modelling & India Sectors",
+      "title": "FMCG, Auto & Retail: Volume Growth & Same-Store Sales",
+      "engine": "statement_xray",
+      "country_pack": false,
+      "status": "queued"
+    },
+    {
+      "seq": 42,
+      "chapter_id": "m7_9",
+      "mod_id": "m7",
+      "mod_title": "Module 11 · Valuation, Financial Modelling & India Sectors",
+      "title": "Cyclical Sectors (Metals, Cement, Real Estate): When Low P/E Is a Trap!",
+      "engine": "statement_xray",
+      "country_pack": false,
+      "status": "queued"
+    },
+    {
+      "seq": 43,
+      "chapter_id": "m7_10",
+      "mod_id": "m7",
+      "mod_title": "Module 11 · Valuation, Financial Modelling & India Sectors",
+      "title": "Your 10-Point Fundamental Checklist: Rejecting Bad Stocks in 5 Minutes",
+      "engine": "statement_xray",
+      "country_pack": false,
+      "status": "queued"
+    },
+    {
+      "seq": 44,
+      "chapter_id": "m4_1",
+      "mod_id": "m4",
+      "mod_title": "Module 8 · Risk Math, Position Sizing & Expectancy",
+      "title": "The 1%–2% Survival Shield: Why Position Size Beats Prediction",
+      "engine": "candle_trade_sim",
+      "country_pack": false,
+      "status": "queued"
+    },
+    {
+      "seq": 45,
+      "chapter_id": "m4_2",
+      "mod_id": "m4",
+      "mod_title": "Module 8 · Risk Math, Position Sizing & Expectancy",
+      "title": "Position Sizing Formula Made Easy (Exact ₹ Share-Count Math)",
+      "engine": "candle_trade_sim",
+      "country_pack": false,
+      "status": "queued"
+    },
+    {
+      "seq": 46,
+      "chapter_id": "m4_3",
+      "mod_id": "m4",
+      "mod_title": "Module 8 · Risk Math, Position Sizing & Expectancy",
+      "title": "Asymmetric Drawdown Math: Why a 50% Loss Needs a 100% Gain",
+      "engine": "candle_trade_sim",
+      "country_pack": false,
+      "status": "queued"
+    },
+    {
+      "seq": 47,
+      "chapter_id": "m4_4",
+      "mod_id": "m4",
+      "mod_title": "Module 8 · Risk Math, Position Sizing & Expectancy",
+      "title": "Risk-to-Reward (1:2 & 1:3): Winning Only 40% and Still Growing",
+      "engine": "candle_trade_sim",
+      "country_pack": false,
+      "status": "queued"
+    },
+    {
+      "seq": 48,
+      "chapter_id": "m4_5",
+      "mod_id": "m4",
+      "mod_title": "Module 8 · Risk Math, Position Sizing & Expectancy",
+      "title": "Expectancy: The One Number Every Pro Tracks",
+      "engine": "candle_trade_sim",
+      "country_pack": false,
+      "status": "queued"
+    },
+    {
+      "seq": 49,
+      "chapter_id": "m4_6",
+      "mod_id": "m4",
+      "mod_title": "Module 8 · Risk Math, Position Sizing & Expectancy",
+      "title": "Portfolio Heat & Correlation: Why 5 Bank Stocks Are Actually 1 Bet",
+      "engine": "candle_trade_sim",
+      "country_pack": false,
+      "status": "queued"
+    },
+    {
+      "seq": 50,
+      "chapter_id": "m4_7",
+      "mod_id": "m4",
+      "mod_title": "Module 8 · Risk Math, Position Sizing & Expectancy",
+      "title": "Kelly Criterion vs Half-Kelly: How Much Is Too Much?",
+      "engine": "candle_trade_sim",
+      "country_pack": false,
+      "status": "queued"
+    },
+    {
+      "seq": 51,
+      "chapter_id": "m4_8",
+      "mod_id": "m4",
+      "mod_title": "Module 8 · Risk Math, Position Sizing & Expectancy",
+      "title": "Leverage & Margin Trap: How 5x Margin Wipes Out Good Traders",
+      "engine": "candle_trade_sim",
+      "country_pack": false,
+      "status": "queued"
+    },
+    {
+      "seq": 52,
+      "chapter_id": "m5_1",
+      "mod_id": "m5",
+      "mod_title": "Module 9 · Trading Psychology & Mindset Vault",
+      "title": "The Market Emotion Wave: Euphoria, Panic & Capitulation",
+      "engine": "scenario_visual_card",
+      "country_pack": false,
+      "status": "queued"
+    },
+    {
+      "seq": 53,
+      "chapter_id": "m5_2",
+      "mod_id": "m5",
+      "mod_title": "Module 9 · Trading Psychology & Mindset Vault",
+      "title": "FOMO (Fear of Missing Out): Why Chasing Green Candles Burns Cash",
+      "engine": "scenario_visual_card",
+      "country_pack": false,
+      "status": "queued"
+    },
+    {
+      "seq": 54,
+      "chapter_id": "m5_3",
+      "mod_id": "m5",
+      "mod_title": "Module 9 · Trading Psychology & Mindset Vault",
+      "title": "Loss Aversion: Why a ₹5,000 Loss Hurts Twice as Much as a ₹5,000 Gain",
+      "engine": "scenario_visual_card",
+      "country_pack": false,
+      "status": "queued"
+    },
+    {
+      "seq": 55,
+      "chapter_id": "m5_4",
+      "mod_id": "m5",
+      "mod_title": "Module 9 · Trading Psychology & Mindset Vault",
+      "title": "Revenge Trading & Tilt: The 2-Loss Circuit Breaker Rule",
+      "engine": "scenario_visual_card",
+      "country_pack": false,
+      "status": "queued"
+    },
+    {
+      "seq": 56,
+      "chapter_id": "m5_5",
+      "mod_id": "m5",
+      "mod_title": "Module 9 · Trading Psychology & Mindset Vault",
+      "title": "Disposition Effect: Cutting Winners Early & Holding Losers Forever",
+      "engine": "scenario_visual_card",
+      "country_pack": false,
+      "status": "queued"
+    },
+    {
+      "seq": 57,
+      "chapter_id": "m5_6",
+      "mod_id": "m5",
+      "mod_title": "Module 9 · Trading Psychology & Mindset Vault",
+      "title": "Confirmation Bias & Echo Chambers: Surviving Finfluencer Noise",
+      "engine": "scenario_visual_card",
+      "country_pack": false,
+      "status": "queued"
+    },
+    {
+      "seq": 58,
+      "chapter_id": "m5_7",
+      "mod_id": "m5",
+      "mod_title": "Module 9 · Trading Psychology & Mindset Vault",
+      "title": "Overtrading & Boredom: Why Sitting in Cash Is a Valid Position",
+      "engine": "scenario_visual_card",
+      "country_pack": false,
+      "status": "queued"
+    },
+    {
+      "seq": 59,
+      "chapter_id": "m5_8",
+      "mod_id": "m5",
+      "mod_title": "Module 9 · Trading Psychology & Mindset Vault",
+      "title": "Anchoring Bias: Why Your Buy Price Means Nothing to the Market",
+      "engine": "scenario_visual_card",
+      "country_pack": false,
+      "status": "queued"
+    },
+    {
+      "seq": 60,
+      "chapter_id": "m5_9",
+      "mod_id": "m5",
+      "mod_title": "Module 9 · Trading Psychology & Mindset Vault",
+      "title": "Sunk Cost & Averaging Down: When Buying Lower Is Smart vs Suicide",
+      "engine": "scenario_visual_card",
+      "country_pack": false,
+      "status": "queued"
+    },
+    {
+      "seq": 61,
+      "chapter_id": "m5_10",
+      "mod_id": "m5",
+      "mod_title": "Module 9 · Trading Psychology & Mindset Vault",
+      "title": "The 90-Second Pre-Trade Ritual & Calm Mistake Journal Loop",
+      "engine": "scenario_visual_card",
+      "country_pack": false,
+      "status": "queued"
+    },
+    {
+      "seq": 62,
+      "chapter_id": "m2_1",
+      "mod_id": "m2",
+      "mod_title": "Module 6 · Complete Chart Reading & Patterns (Zero to Advance)",
+      "title": "What Is a Stock Chart? (From Zero + 5 Universal Laws)",
+      "engine": "candle_trade_sim",
+      "country_pack": false,
+      "status": "queued"
+    },
+    {
+      "seq": 63,
+      "chapter_id": "m2_2",
+      "mod_id": "m2",
+      "mod_title": "Module 6 · Complete Chart Reading & Patterns (Zero to Advance)",
+      "title": "Timeframes Made Simple (1-Min Noise vs Daily Calm)",
+      "engine": "candle_trade_sim",
+      "country_pack": false,
+      "status": "queued"
+    },
+    {
+      "seq": 64,
+      "chapter_id": "m2_3",
+      "mod_id": "m2",
+      "mod_title": "Module 6 · Complete Chart Reading & Patterns (Zero to Advance)",
+      "title": "Anatomy of ONE Candlestick (The 4-Number Buyer-Seller Story)",
+      "engine": "candle_trade_sim",
+      "country_pack": false,
+      "status": "queued"
+    },
+    {
+      "seq": 65,
+      "chapter_id": "m2_4",
+      "mod_id": "m2",
+      "mod_title": "Module 6 · Complete Chart Reading & Patterns (Zero to Advance)",
+      "title": "Single-Candle Patterns Part 1 (Marubozu, Doji & Spinning Top)",
+      "engine": "candle_trade_sim",
+      "country_pack": false,
+      "status": "queued"
+    },
+    {
+      "seq": 66,
+      "chapter_id": "m2_5",
+      "mod_id": "m2",
+      "mod_title": "Module 6 · Complete Chart Reading & Patterns (Zero to Advance)",
+      "title": "Single-Candle Patterns Part 2 (Hammer, Hanging Man & Stars)",
+      "engine": "candle_trade_sim",
+      "country_pack": false,
+      "status": "queued"
+    },
+    {
+      "seq": 67,
+      "chapter_id": "m2_6",
+      "mod_id": "m2",
+      "mod_title": "Module 6 · Complete Chart Reading & Patterns (Zero to Advance)",
+      "title": "Multi-Candle Patterns Part 1 (Engulfing & Harami — 3 Examples Each)",
+      "engine": "candle_trade_sim",
+      "country_pack": false,
+      "status": "queued"
+    },
+    {
+      "seq": 68,
+      "chapter_id": "m2_7",
+      "mod_id": "m2",
+      "mod_title": "Module 6 · Complete Chart Reading & Patterns (Zero to Advance)",
+      "title": "Multi-Candle Patterns Part 2 (Morning Star, Evening Star, Piercing & Dark Cloud)",
+      "engine": "candle_trade_sim",
+      "country_pack": false,
+      "status": "queued"
+    },
+    {
+      "seq": 69,
+      "chapter_id": "m2_8",
+      "mod_id": "m2",
+      "mod_title": "Module 6 · Complete Chart Reading & Patterns (Zero to Advance)",
+      "title": "Market Trends From Scratch (Uptrend, Downtrend & Sideways)",
+      "engine": "candle_trade_sim",
+      "country_pack": false,
+      "status": "queued"
+    },
+    {
+      "seq": 70,
+      "chapter_id": "m2_9",
+      "mod_id": "m2",
+      "mod_title": "Module 6 · Complete Chart Reading & Patterns (Zero to Advance)",
+      "title": "Support & Resistance Zones (Why Floors Beat Thin Lines)",
+      "engine": "candle_trade_sim",
+      "country_pack": false,
+      "status": "queued"
+    },
+    {
+      "seq": 71,
+      "chapter_id": "m2_10",
+      "mod_id": "m2",
+      "mod_title": "Module 6 · Complete Chart Reading & Patterns (Zero to Advance)",
+      "title": "Trendlines & Channels (Draw Cleanly Without Forcing Lines)",
+      "engine": "candle_trade_sim",
+      "country_pack": false,
+      "status": "queued"
+    },
+    {
+      "seq": 72,
+      "chapter_id": "m2_11",
+      "mod_id": "m2",
+      "mod_title": "Module 6 · Complete Chart Reading & Patterns (Zero to Advance)",
+      "title": "Breakouts vs Fakeouts (Why Beginners Buy Traps)",
+      "engine": "candle_trade_sim",
+      "country_pack": false,
+      "status": "queued"
+    },
+    {
+      "seq": 73,
+      "chapter_id": "m2_12",
+      "mod_id": "m2",
+      "mod_title": "Module 6 · Complete Chart Reading & Patterns (Zero to Advance)",
+      "title": "Volume Basics (The Lie Detector Under Every Candle)",
+      "engine": "candle_trade_sim",
+      "country_pack": false,
+      "status": "queued"
+    },
+    {
+      "seq": 74,
+      "chapter_id": "m2_13",
+      "mod_id": "m2",
+      "mod_title": "Module 6 · Complete Chart Reading & Patterns (Zero to Advance)",
+      "title": "Gaps & Opening Bell Chaos (Why Prices Jump Overnight)",
+      "engine": "candle_trade_sim",
+      "country_pack": false,
+      "status": "queued"
+    },
+    {
+      "seq": 75,
+      "chapter_id": "m2_14",
+      "mod_id": "m2",
+      "mod_title": "Module 6 · Complete Chart Reading & Patterns (Zero to Advance)",
+      "title": "Reversal Chart Patterns (Double Top/Bottom & Head and Shoulders)",
+      "engine": "candle_trade_sim",
+      "country_pack": false,
+      "status": "queued"
+    },
+    {
+      "seq": 76,
+      "chapter_id": "m2_15",
+      "mod_id": "m2",
+      "mod_title": "Module 6 · Complete Chart Reading & Patterns (Zero to Advance)",
+      "title": "Continuation Chart Patterns (Flags, Triangles & Cup and Handle)",
+      "engine": "candle_trade_sim",
+      "country_pack": false,
+      "status": "queued"
+    },
+    {
+      "seq": 77,
+      "chapter_id": "m2_16",
+      "mod_id": "m2",
+      "mod_title": "Module 6 · Complete Chart Reading & Patterns (Zero to Advance)",
+      "title": "Putting It All Together: Multi-Timeframe Checklist & Pro Habits",
+      "engine": "candle_trade_sim",
+      "country_pack": false,
+      "status": "queued"
+    },
+    {
+      "seq": 78,
+      "chapter_id": "m3_1",
+      "mod_id": "m3",
+      "mod_title": "Module 7 · Volume, Volatility (ATR) & Core Indicators",
+      "title": "First Principles & Volume: The Lie Detector Behind Every Move",
+      "engine": "candle_trade_sim",
+      "country_pack": false,
+      "status": "queued"
+    },
+    {
+      "seq": 79,
+      "chapter_id": "m3_2",
+      "mod_id": "m3",
+      "mod_title": "Module 7 · Volume, Volatility (ATR) & Core Indicators",
+      "title": "Moving Averages (20 / 50 / 200 EMA): Dynamic Trends — Part A",
+      "engine": "candle_trade_sim",
+      "country_pack": false,
+      "status": "queued"
+    },
+    {
+      "seq": 80,
+      "chapter_id": "m3_3",
+      "mod_id": "m3",
+      "mod_title": "Module 7 · Volume, Volatility (ATR) & Core Indicators",
+      "title": "ATR (Average True Range): Stop-Loss Math That Beats Noise",
+      "engine": "candle_trade_sim",
+      "country_pack": false,
+      "status": "queued"
+    },
+    {
+      "seq": 81,
+      "chapter_id": "m3_4",
+      "mod_id": "m3",
+      "mod_title": "Module 7 · Volume, Volatility (ATR) & Core Indicators",
+      "title": "RSI & Momentum Divergence: Busting the 70/30 Myth",
+      "engine": "candle_trade_sim",
+      "country_pack": false,
+      "status": "queued"
+    },
+    {
+      "seq": 82,
+      "chapter_id": "m3_5",
+      "mod_id": "m3",
+      "mod_title": "Module 7 · Volume, Volatility (ATR) & Core Indicators",
+      "title": "VWAP: The Institutional Execution Benchmark",
+      "engine": "candle_trade_sim",
+      "country_pack": false,
+      "status": "queued"
+    },
+    {
+      "seq": 83,
+      "chapter_id": "m3_6",
+      "mod_id": "m3",
+      "mod_title": "Module 7 · Volume, Volatility (ATR) & Core Indicators",
+      "title": "MACD Made Simple: Trend Waves, Signal Line & Fakeout Traps",
+      "engine": "candle_trade_sim",
+      "country_pack": false,
+      "status": "queued"
+    },
+    {
+      "seq": 84,
+      "chapter_id": "m3_7",
+      "mod_id": "m3",
+      "mod_title": "Module 7 · Volume, Volatility (ATR) & Core Indicators",
+      "title": "Bollinger Bands & Supertrend: Squeeze Breakouts & Trailing Stops",
+      "engine": "candle_trade_sim",
+      "country_pack": false,
+      "status": "queued"
+    },
+    {
+      "seq": 85,
+      "chapter_id": "m3_8",
+      "mod_id": "m3",
+      "mod_title": "Module 7 · Volume, Volatility (ATR) & Core Indicators",
+      "title": "Indicator Overload Trap (Why 2 Clean Tools Beat 10 Messy Ones)",
+      "engine": "candle_trade_sim",
+      "country_pack": false,
+      "status": "queued"
+    },
+    {
+      "seq": 86,
+      "chapter_id": "m3_9",
+      "mod_id": "m3",
+      "mod_title": "Module 7 · Volume, Volatility (ATR) & Core Indicators",
+      "title": "Intraday Execution Playbook: ORB & VWAP Pullbacks",
+      "engine": "candle_trade_sim",
+      "country_pack": false,
+      "status": "queued"
+    },
+    {
+      "seq": 87,
+      "chapter_id": "m3_10",
+      "mod_id": "m3",
+      "mod_title": "Module 7 · Volume, Volatility (ATR) & Core Indicators",
+      "title": "When Indicators FAIL: Whipsaws, Wipeout Autopsy & Replay Drill",
+      "engine": "candle_trade_sim",
+      "country_pack": false,
+      "status": "queued"
+    },
+    {
+      "seq": 88,
+      "chapter_id": "m10_1",
+      "mod_id": "m10",
+      "mod_title": "Module 14 · Wealth Architecture, Portfolio Construction & Financial Independence",
+      "title": "Asset Allocation Science: Why Your Mix Beats Stock Picking 90% of the Time",
+      "engine": "allocation_buckets",
+      "country_pack": false,
+      "status": "queued"
+    },
+    {
+      "seq": 89,
+      "chapter_id": "m10_2",
+      "mod_id": "m10",
+      "mod_title": "Module 14 · Wealth Architecture, Portfolio Construction & Financial Independence",
+      "title": "Portfolio Rebalancing: The Automated \"Buy Low, Sell High\" Machine",
+      "engine": "allocation_buckets",
+      "country_pack": false,
+      "status": "queued"
+    },
+    {
+      "seq": 90,
+      "chapter_id": "m10_3",
+      "mod_id": "m10",
+      "mod_title": "Module 14 · Wealth Architecture, Portfolio Construction & Financial Independence",
+      "title": "Market-Cap & Factor Investing: Large, Mid, Small-Cap & Quality/Momentum Tilts",
+      "engine": "allocation_buckets",
+      "country_pack": false,
+      "status": "queued"
+    },
+    {
+      "seq": 91,
+      "chapter_id": "m10_4",
+      "mod_id": "m10",
+      "mod_title": "Module 14 · Wealth Architecture, Portfolio Construction & Financial Independence",
+      "title": "Goal-Based Bucketing & Glide Paths: Protecting 1-Year, 5-Year & 20-Year Money",
+      "engine": "allocation_buckets",
+      "country_pack": false,
+      "status": "queued"
+    },
+    {
+      "seq": 92,
+      "chapter_id": "m10_5",
+      "mod_id": "m10",
+      "mod_title": "Module 14 · Wealth Architecture, Portfolio Construction & Financial Independence",
+      "title": "Crash-Proofing Your Portfolio: Bear Markets, Sequence of Returns Risk & Dry Powder",
+      "engine": "allocation_buckets",
+      "country_pack": false,
+      "status": "queued"
+    },
+    {
+      "seq": 93,
+      "chapter_id": "m10_6",
+      "mod_id": "m10",
+      "mod_title": "Module 14 · Wealth Architecture, Portfolio Construction & Financial Independence",
+      "title": "Financial Independence (FIRE) Math: The 25x Corpus & Safe Withdrawal Rate (SWP)",
+      "engine": "allocation_buckets",
+      "country_pack": false,
+      "status": "queued"
+    },
+    {
+      "seq": 94,
+      "chapter_id": "m10_7",
+      "mod_id": "m10",
+      "mod_title": "Module 14 · Wealth Architecture, Portfolio Construction & Financial Independence",
+      "title": "Human Capital & Income Stacking: Why Your First ₹10 Lakh Comes From Skills, Not Stocks",
+      "engine": "allocation_buckets",
+      "country_pack": false,
+      "status": "queued"
+    },
+    {
+      "seq": 95,
+      "chapter_id": "m10_8",
+      "mod_id": "m10",
+      "mod_title": "Module 14 · Wealth Architecture, Portfolio Construction & Financial Independence",
+      "title": "Protecting Generational Wealth: Nominations, Wills, Estate Basics & Scam-Proofing",
+      "engine": "allocation_buckets",
+      "country_pack": false,
+      "status": "queued"
+    },
+    {
+      "seq": 96,
+      "chapter_id": "m11_1",
+      "mod_id": "m11",
+      "mod_title": "Module 15 · Commodities (Gold/Crude), Forex & Bonds",
+      "title": "Gold Investing in India: Physical vs Gold ETFs vs Sovereign Gold Bonds",
+      "engine": "allocation_buckets",
+      "country_pack": false,
+      "status": "queued"
+    },
+    {
+      "seq": 97,
+      "chapter_id": "m11_2",
+      "mod_id": "m11",
+      "mod_title": "Module 15 · Commodities (Gold/Crude), Forex & Bonds",
+      "title": "Silver & Crude Oil Cycles: How Global Energy Moves Indian Stocks",
+      "engine": "allocation_buckets",
+      "country_pack": false,
+      "status": "queued"
+    },
+    {
+      "seq": 98,
+      "chapter_id": "m11_3",
+      "mod_id": "m11",
+      "mod_title": "Module 15 · Commodities (Gold/Crude), Forex & Bonds",
+      "title": "Forex & Dollar-Rupee Basics: Why Exchange Rates Move IT, Imports & Global Stocks",
+      "engine": "allocation_buckets",
+      "country_pack": false,
+      "status": "queued"
+    },
+    {
+      "seq": 99,
+      "chapter_id": "m11_4",
+      "mod_id": "m11",
+      "mod_title": "Module 15 · Commodities (Gold/Crude), Forex & Bonds",
+      "title": "RBI Repo Rate, Inflation & Bonds: The Bond Seesaw Explained",
+      "engine": "allocation_buckets",
+      "country_pack": false,
+      "status": "queued"
+    },
+    {
+      "seq": 100,
+      "chapter_id": "m11_5",
+      "mod_id": "m11",
+      "mod_title": "Module 15 · Commodities (Gold/Crude), Forex & Bonds",
+      "title": "Government Securities (G-Secs), T-Bills & RBI Retail Direct",
+      "engine": "allocation_buckets",
+      "country_pack": false,
+      "status": "queued"
+    },
+    {
+      "seq": 101,
+      "chapter_id": "m11_6",
+      "mod_id": "m11",
+      "mod_title": "Module 15 · Commodities (Gold/Crude), Forex & Bonds",
+      "title": "Corporate Bonds & Credit Ratings: AAA vs AA vs Junk-Bond Traps",
+      "engine": "allocation_buckets",
+      "country_pack": false,
+      "status": "queued"
+    },
+    {
+      "seq": 102,
+      "chapter_id": "m11_7",
+      "mod_id": "m11",
+      "mod_title": "Module 15 · Commodities (Gold/Crude), Forex & Bonds",
+      "title": "REITs & InvITs in India: Commercial Real-Estate Rent From ₹300",
+      "engine": "allocation_buckets",
+      "country_pack": false,
+      "status": "queued"
+    },
+    {
+      "seq": 103,
+      "chapter_id": "m8_1",
+      "mod_id": "m8",
+      "mod_title": "Module 12 · Futures & Options Theory (Margins & Greeks)",
+      "title": "Derivatives Explained Simply: Why Futures & Options Exist",
+      "engine": "options_payoff_lab",
+      "country_pack": true,
+      "status": "queued"
+    },
+    {
+      "seq": 104,
+      "chapter_id": "m8_2",
+      "mod_id": "m8",
+      "mod_title": "Module 12 · Futures & Options Theory (Margins & Greeks)",
+      "title": "Futures Contracts: Lot Size, Expiry, MTM & Margin Mechanics",
+      "engine": "options_payoff_lab",
+      "country_pack": true,
+      "status": "queued"
+    },
+    {
+      "seq": 105,
+      "chapter_id": "m8_3",
+      "mod_id": "m8",
+      "mod_title": "Module 12 · Futures & Options Theory (Margins & Greeks)",
+      "title": "Futures Pricing, Contango, Backwardation & Hedging a Portfolio",
+      "engine": "options_payoff_lab",
+      "country_pack": true,
+      "status": "queued"
+    },
+    {
+      "seq": 106,
+      "chapter_id": "m8_4",
+      "mod_id": "m8",
+      "mod_title": "Module 12 · Futures & Options Theory (Margins & Greeks)",
+      "title": "Call Options Explained Like a House Booking Token (Buyer vs Seller)",
+      "engine": "options_payoff_lab",
+      "country_pack": true,
+      "status": "queued"
+    },
+    {
+      "seq": 107,
+      "chapter_id": "m8_5",
+      "mod_id": "m8",
+      "mod_title": "Module 12 · Futures & Options Theory (Margins & Greeks)",
+      "title": "Put Options Explained Like Car Insurance (Protecting Against Crashes)",
+      "engine": "options_payoff_lab",
+      "country_pack": true,
+      "status": "queued"
+    },
+    {
+      "seq": 108,
+      "chapter_id": "m8_6",
+      "mod_id": "m8",
+      "mod_title": "Module 12 · Futures & Options Theory (Margins & Greeks)",
+      "title": "Strike Price & Moneyness: ITM, ATM & OTM Without Confusion",
+      "engine": "options_payoff_lab",
+      "country_pack": true,
+      "status": "queued"
+    },
+    {
+      "seq": 109,
+      "chapter_id": "m8_7",
+      "mod_id": "m8",
+      "mod_title": "Module 12 · Futures & Options Theory (Margins & Greeks)",
+      "title": "Intrinsic Value vs Time Value: Why OTM Options Bleed Toward ₹0",
+      "engine": "options_payoff_lab",
+      "country_pack": true,
+      "status": "queued"
+    },
+    {
+      "seq": 110,
+      "chapter_id": "m8_8",
+      "mod_id": "m8",
+      "mod_title": "Module 12 · Futures & Options Theory (Margins & Greeks)",
+      "title": "Option Greeks Part 1 — Delta & Gamma (How Fast Your Option Moves)",
+      "engine": "options_payoff_lab",
+      "country_pack": true,
+      "status": "queued"
+    },
+    {
+      "seq": 111,
+      "chapter_id": "m8_9",
+      "mod_id": "m8",
+      "mod_title": "Module 12 · Futures & Options Theory (Margins & Greeks)",
+      "title": "Option Greeks Part 2 — Theta (Time Decay) & Vega (Volatility Shock)",
+      "engine": "options_payoff_lab",
+      "country_pack": true,
+      "status": "queued"
+    },
+    {
+      "seq": 112,
+      "chapter_id": "m8_10",
+      "mod_id": "m8",
+      "mod_title": "Module 12 · Futures & Options Theory (Margins & Greeks)",
+      "title": "Implied Volatility (IV) & The Earnings 'IV Crush' Trap",
+      "engine": "options_payoff_lab",
+      "country_pack": true,
+      "status": "queued"
+    },
+    {
+      "seq": 113,
+      "chapter_id": "m9_1",
+      "mod_id": "m9",
+      "mod_title": "Module 13 · Practical Option Strategies & Hedging",
+      "title": "Option Buying vs Option Selling: Win-Rate vs Tail-Risk Tradeoff",
+      "engine": "options_payoff_lab",
+      "country_pack": true,
+      "status": "queued"
+    },
+    {
+      "seq": 114,
+      "chapter_id": "m9_2",
+      "mod_id": "m9",
+      "mod_title": "Module 13 · Practical Option Strategies & Hedging",
+      "title": "Bull Call Spread & Bear Put Spread: Capping Your Risk Like a Pro",
+      "engine": "options_payoff_lab",
+      "country_pack": true,
+      "status": "queued"
+    },
+    {
+      "seq": 115,
+      "chapter_id": "m9_3",
+      "mod_id": "m9",
+      "mod_title": "Module 13 · Practical Option Strategies & Hedging",
+      "title": "Credit Spreads (Bull Put & Bear Call): Earning Theta With a Safety Net",
+      "engine": "options_payoff_lab",
+      "country_pack": true,
+      "status": "queued"
+    },
+    {
+      "seq": 116,
+      "chapter_id": "m9_4",
+      "mod_id": "m9",
+      "mod_title": "Module 13 · Practical Option Strategies & Hedging",
+      "title": "Covered Call & Cash-Secured Put: Rent-Income on Quality Stocks",
+      "engine": "options_payoff_lab",
+      "country_pack": true,
+      "status": "queued"
+    },
+    {
+      "seq": 117,
+      "chapter_id": "m9_5",
+      "mod_id": "m9",
+      "mod_title": "Module 13 · Practical Option Strategies & Hedging",
+      "title": "Straddle & Strangle: Trading Big News Moves (And Why Most Buyers Lose)",
+      "engine": "options_payoff_lab",
+      "country_pack": true,
+      "status": "queued"
+    },
+    {
+      "seq": 118,
+      "chapter_id": "m9_6",
+      "mod_id": "m9",
+      "mod_title": "Module 13 · Practical Option Strategies & Hedging",
+      "title": "Iron Condor: Profiting From Sideways Markets With Defined Max Loss",
+      "engine": "options_payoff_lab",
+      "country_pack": true,
+      "status": "queued"
+    },
+    {
+      "seq": 119,
+      "chapter_id": "m9_7",
+      "mod_id": "m9",
+      "mod_title": "Module 13 · Practical Option Strategies & Hedging",
+      "title": "Expiry-Day & Weekly Option Traps: Gamma Spikes & Zero-Hero Myths",
+      "engine": "options_payoff_lab",
+      "country_pack": true,
+      "status": "queued"
+    },
+    {
+      "seq": 120,
+      "chapter_id": "m9_8",
+      "mod_id": "m9",
+      "mod_title": "Module 13 · Practical Option Strategies & Hedging",
+      "title": "India 2026 F&O Survival Rulebook (STT 0.15% & When NOT to Touch F&O)",
+      "engine": "options_payoff_lab",
+      "country_pack": true,
+      "status": "queued"
+    },
+    {
+      "seq": 121,
+      "chapter_id": "m12_1",
+      "mod_id": "m12",
+      "mod_title": "Module 16 · Markets & Taxation Playbook (2026 ITR)",
+      "title": "Equity Capital Gains 2026: STCG (20%), LTCG (12.5% Above ₹1.25L) & FIFO",
+      "engine": "statement_xray",
+      "country_pack": true,
+      "status": "queued"
+    },
+    {
+      "seq": 122,
+      "chapter_id": "m12_2",
+      "mod_id": "m12",
+      "mod_title": "Module 16 · Markets & Taxation Playbook (2026 ITR)",
+      "title": "Intraday vs F&O Income: Speculative vs Non-Speculative Business Income",
+      "engine": "statement_xray",
+      "country_pack": true,
+      "status": "queued"
+    },
+    {
+      "seq": 123,
+      "chapter_id": "m12_3",
+      "mod_id": "m12",
+      "mod_title": "Module 16 · Markets & Taxation Playbook (2026 ITR)",
+      "title": "F&O Turnover Math & Tax Audit Thresholds (Not Your Total Volume!)",
+      "engine": "statement_xray",
+      "country_pack": true,
+      "status": "queued"
+    },
+    {
+      "seq": 124,
+      "chapter_id": "m12_4",
+      "mod_id": "m12",
+      "mod_title": "Module 16 · Markets & Taxation Playbook (2026 ITR)",
+      "title": "ITR-2 vs ITR-3 Step-by-Step: Choosing the Right Form Before July 31",
+      "engine": "statement_xray",
+      "country_pack": true,
+      "status": "queued"
+    },
+    {
+      "seq": 125,
+      "chapter_id": "m12_5",
+      "mod_id": "m12",
+      "mod_title": "Module 16 · Markets & Taxation Playbook (2026 ITR)",
+      "title": "Tax-Loss Harvesting, Set-Off Rules & Carry-Forward (Before March 31)",
+      "engine": "statement_xray",
+      "country_pack": true,
+      "status": "queued"
+    },
+    {
+      "seq": 126,
+      "chapter_id": "m12_6",
+      "mod_id": "m12",
+      "mod_title": "Module 16 · Markets & Taxation Playbook (2026 ITR)",
+      "title": "Schedule FA (Foreign Assets) & Crypto/VDA 30% + 1% TDS Filing",
+      "engine": "statement_xray",
+      "country_pack": true,
+      "status": "queued"
+    },
+    {
+      "seq": 127,
+      "chapter_id": "m13_1",
+      "mod_id": "m13",
+      "mod_title": "Module 17 · US Stocks, Crypto (VDA) & Complete Trading System",
+      "title": "Global & US Markets Explained: Top-500 Index, Tech-100, Fed Rates & Fractional Shares",
+      "engine": "candle_trade_sim",
+      "country_pack": false,
+      "status": "queued"
+    },
+    {
+      "seq": 128,
+      "chapter_id": "m13_2",
+      "mod_id": "m13",
+      "mod_title": "Module 17 · US Stocks, Crypto (VDA) & Complete Trading System",
+      "title": "Investing in Global Stocks From India: RBI LRS, TCS & FINRA/SIPC 2026 Rules",
+      "engine": "candle_trade_sim",
+      "country_pack": false,
+      "status": "queued"
+    },
+    {
+      "seq": 129,
+      "chapter_id": "m13_3",
+      "mod_id": "m13",
+      "mod_title": "Module 17 · US Stocks, Crypto (VDA) & Complete Trading System",
+      "title": "Crypto (VDA) Reality Check: Custody, Perpetual Futures Traps & FIU-IND",
+      "engine": "candle_trade_sim",
+      "country_pack": false,
+      "status": "queued"
+    },
+    {
+      "seq": 130,
+      "chapter_id": "m13_3b",
+      "mod_id": "m13",
+      "mod_title": "Module 17 · US Stocks, Crypto (VDA) & Complete Trading System",
+      "title": "Crypto Market Cycles: Bitcoin Halving, Dominance & On-Chain Signals",
+      "engine": "candle_trade_sim",
+      "country_pack": false,
+      "status": "queued"
+    },
+    {
+      "seq": 131,
+      "chapter_id": "m13_4",
+      "mod_id": "m13",
+      "mod_title": "Module 17 · US Stocks, Crypto (VDA) & Complete Trading System",
+      "title": "Defining Your Edge: Writing a 1-Page Setup & Invalidation Rulebook",
+      "engine": "candle_trade_sim",
+      "country_pack": false,
+      "status": "queued"
+    },
+    {
+      "seq": 132,
+      "chapter_id": "m13_5",
+      "mod_id": "m13",
+      "mod_title": "Module 17 · US Stocks, Crypto (VDA) & Complete Trading System",
+      "title": "Manual Backtesting Without Curve-Fitting (Using Past-Data Replays)",
+      "engine": "candle_trade_sim",
+      "country_pack": false,
+      "status": "queued"
+    },
+    {
+      "seq": 133,
+      "chapter_id": "m13_6",
+      "mod_id": "m13",
+      "mod_title": "Module 17 · US Stocks, Crypto (VDA) & Complete Trading System",
+      "title": "Journaling Metrics That Actually Matter: Expectancy, R-Multiples & Mistake Tags",
+      "engine": "candle_trade_sim",
+      "country_pack": false,
+      "status": "queued"
+    },
+    {
+      "seq": 134,
+      "chapter_id": "m13_7",
+      "mod_id": "m13",
+      "mod_title": "Module 17 · US Stocks, Crypto (VDA) & Complete Trading System",
+      "title": "Scaling Capital Safely: From Paper Mode to ₹10k to ₹10 Lakh",
+      "engine": "candle_trade_sim",
+      "country_pack": false,
+      "status": "queued"
+    },
+    {
+      "seq": 135,
+      "chapter_id": "m13_8",
+      "mod_id": "m13",
+      "mod_title": "Module 17 · US Stocks, Crypto (VDA) & Complete Trading System",
+      "title": "Core + Satellite Architecture: Combining Boring Wealth With Active Skill",
+      "engine": "candle_trade_sim",
+      "country_pack": false,
+      "status": "queued"
+    },
+    {
+      "seq": 136,
+      "chapter_id": "m13_9",
+      "mod_id": "m13",
+      "mod_title": "Module 17 · US Stocks, Crypto (VDA) & Complete Trading System",
+      "title": "Your Lifelong Investor & Trader Graduation Charter (131/131 Complete!)",
+      "engine": "candle_trade_sim",
+      "country_pack": false,
+      "status": "queued"
+    }
+  ]
+}

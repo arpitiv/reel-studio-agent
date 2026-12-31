@@ -1,0 +1,201 @@
+{
+  "chapter_id": "m9_3",
+  "mod_id": "m9",
+  "title": "Credit Spreads (Bull Put & Bear Call): Earning Theta With a Safety Net",
+  "title_hi": "क्रेडिट स्प्रेड (बुल पुट और बियर कॉल): सुरक्षा जाल के साथ थीटा कमाना",
+  "engine": "options_payoff_lab",
+  "last_verified": "2026-12",
+  "country_pack": true,
+  "disclaimer": "Educational simulation only — not investment advice.",
+  "beats": [
+    {
+      "id": "b1",
+      "label": "The Reinsurance Analogy: C",
+      "aira_caption": "What if cash landed in your brokerage account on Day 1, daily Theta worked in your favor while you attended class, and you still",
+      "aira_caption_gl": "What if cash landed in your brokerage account on Day 1, daily Theta worked in your favor while you attended class, and you still",
+      "audio_script_in": "Hi, main AIRA hoon! Aaj hum seekhenge Credit Spreads (Bull Put & Bear Call): Earning Theta With a Safety Net. What if cash landed in your brokerage account on Day 1, daily Theta worked in your favor while you attended class, and you still had an iron Neeche Answer tap karke apna instinct check karo.",
+      "audio_script_gl": "Hi, I am AIRA! Today we explore Credit Spreads (Bull Put & Bear Call): Earning Theta With a Safety Net. What if cash landed in your brokerage account on Day 1, daily Theta worked in your favor while you attended class, and you still had an iron Tap Answer below to test your instinct.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean visual metaphor representing The Reinsurance Analogy: Collect Rent, Cap the Disaster in personal finance and markets, sleek glass and matte-slate 3D objects",
+      "audio_url_in": "audio/m9_3_b1_in.mp3",
+      "audio_url_gl": "audio/m9_3_b1_gl.mp3",
+      "visual_url": "img/m9_3_b1.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "M9 · INSTINCT HOOK",
+        "headline_in": "The Reinsurance Analogy: Collect Rent, Cap the Disaster",
+        "headline_gl": "The Reinsurance Analogy: Collect Rent, Cap the Disaster",
+        "cards": [
+          {
+            "k": "Topic",
+            "v": "Beat 1/3"
+          },
+          {
+            "k": "Mode",
+            "v": "Easy"
+          },
+          {
+            "k": "Focus",
+            "v": "Intuition"
+          }
+        ]
+      },
+      "prompt": "In a Nifty Bull Put Spread (Sell 23,700 PE at ₹125, Buy 23,500 PE at ₹50 when Spot is 24,000), what happens if Nifty closes comple",
+      "prompt_gl": "In a Nifty Bull Put Spread (Sell 23,700 PE at ₹125, Buy 23,500 PE at ₹50 when Spot is 24,000), what happens if Nifty closes comple",
+      "options": [
+        {
+          "id": "o1",
+          "label": "You lose ₹75 because the stock failed to rally",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Because Nifty closed above your short 23,700 Put strike, both Puts finish OTM at ₹0 and you keep the entire ₹75 Net Credit — zero rally"
+        },
+        {
+          "id": "o2",
+          "label": "You break even at ₹0 because Nifty did not move",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Because Nifty closed above your short 23,700 Put strike, both Puts finish OTM at ₹0 and you keep the entire ₹75 Net Credit — zero rally"
+        },
+        {
+          "id": "o3",
+          "label": "You lose ₹125 due to Theta decay",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Because Nifty closed above your short 23,700 Put strike, both Puts finish OTM at ₹0 and you keep the entire ₹75 Net Credit — zero rally"
+        },
+        {
+          "id": "o4",
+          "label": "Both Puts expire worthless at ₹0 and you keep 100% of your ₹75 Net Credit (Max Profit!)",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Because Nifty closed above your short 23,700 Put strike, both Puts finish OTM at ₹0 and you keep the entire ₹75 Net Credit — zero rally required!"
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "label": "Bear Call Spread: Getting ",
+      "aira_caption": "Ab khud interactive board par try karo: Bear Call Spread: Getting Paid Whenever Price Stays Below Resistance",
+      "aira_caption_gl": "Now try the interactive board yourself: Bear Call Spread: Getting Paid Whenever Price Stays Below Resistance",
+      "audio_script_in": "Ab khud try karo! Is interactive board par Bear Call Spread: Getting Paid Whenever Price Stays Below Resistance ka concept haath se test karo, aur phir neeche Answer tap karo.",
+      "audio_script_gl": "Now try it yourself! Interact with the live board for Bear Call Spread: Getting Paid Whenever Price Stays Below Resistance, then tap Answer below to check your understanding.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean 3D glowing translucent charts and geometric financial blocks representing Bear Call Spread: Getting Paid Whenever Price Stays Below Resistance",
+      "audio_url_in": "audio/m9_3_b2_in.mp3",
+      "audio_url_gl": "audio/m9_3_b2_gl.mp3",
+      "visual_url": "img/m9_3_b2.webp",
+      "engine": "options_payoff_lab",
+      "diagram": {
+        "strike": 100,
+        "premium": 5
+      },
+      "prompt": "When is a Credit Spread generally preferred over a Debit Spread?",
+      "prompt_gl": "When is a Credit Spread generally preferred over a Debit Spread?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "When IV Percentile / India VIX is HIGH (>50%), so option premiums are inflated and Theta + IV C",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "High IV inflates option premiums, letting Credit Spread sellers collect rich ~1/3rd width credits and profit from both daily Theta decay and post-event IV "
+        },
+        {
+          "id": "o2",
+          "label": "When IV Percentile is at a 52-week low (10%) and premiums are tiny",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! High IV inflates option premiums, letting Credit Spread sellers collect rich ~1/3rd width credits and profit from both daily Theta deca"
+        },
+        {
+          "id": "o3",
+          "label": "When you want unlimited upside profit on a 10x breakout",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! High IV inflates option premiums, letting Credit Spread sellers collect rich ~1/3rd width credits and profit from both daily Theta deca"
+        },
+        {
+          "id": "o4",
+          "label": "When you refuse to use a protective wing option",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! High IV inflates option premiums, letting Credit Spread sellers collect rich ~1/3rd width credits and profit from both daily Theta deca"
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "label": "Final Decision",
+      "aira_caption": "Final check: Apply Credit Spreads (Bull Put & Bear Call): Earning Theta With a Safety Net with discipline and clear rules.",
+      "aira_caption_gl": "Final check: Apply Credit Spreads (Bull Put & Bear Call): Earning Theta With a Safety Net with discipline and clear rules.",
+      "audio_script_in": "Ab ek final real-life decision check! Yaad rakho, Apply Credit Spreads (Bull Put & Bear Call): Earning Theta With a Safety Net with discipline and clear rules. Neeche Answer tap karke apna score lock karo.",
+      "audio_script_gl": "Time for a final real-life decision check! Remember, Apply Credit Spreads (Bull Put & Bear Call): Earning Theta With a Safety Net with discipline and clear rules. Tap Answer below to lock your score.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: sleek emerald glass shield protecting golden coins and clean geometric balance scale representing disciplined investing in Sell Fear With a Safety Net — Bank 50%, Respect Your Stop, Never Expire Pinned",
+      "audio_url_in": "audio/m9_3_b3_in.mp3",
+      "audio_url_gl": "audio/m9_3_b3_gl.mp3",
+      "visual_url": "img/m9_3_b3.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "FINAL DISCIPLINE CHECK",
+        "headline_in": "Sell Fear With a Safety Net — Bank 50%, Respect Your Stop, Never",
+        "headline_gl": "Sell Fear With a Safety Net — Bank 50%, Respect Your Stop, Never",
+        "cards": [
+          {
+            "k": "Rule",
+            "v": "Process First"
+          },
+          {
+            "k": "Risk",
+            "v": "Controlled"
+          },
+          {
+            "k": "Next",
+            "v": "Deep Read"
+          }
+        ]
+      },
+      "prompt": "Why should you NEVER allow a stock Credit Spread to expire when the stock price is hovering right between your Short and Long stri",
+      "prompt_gl": "Why should you NEVER allow a stock Credit Spread to expire when the stock price is hovering right between your Short and Long stri",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Because exchanges double the Max Profit if you hold past expiry",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! If a stock finishes between strikes, your protective wing expires worthless at ₹0 while your short ITM option gets assigned a full unhe"
+        },
+        {
+          "id": "o2",
+          "label": "Because of Pin Risk: your protective Long option expires worthless while your ITM Short option ",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "If a stock finishes between strikes, your protective wing expires worthless at ₹0 while your short ITM option gets assigned a full unhedged stock position "
+        },
+        {
+          "id": "o3",
+          "label": "Because both legs automatically turn into Call Options",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! If a stock finishes between strikes, your protective wing expires worthless at ₹0 while your short ITM option gets assigned a full unhe"
+        },
+        {
+          "id": "o4",
+          "label": "Because Theta stops working between two strikes",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! If a stock finishes between strikes, your protective wing expires worthless at ₹0 while your short ITM option gets assigned a full unhe"
+        }
+      ]
+    }
+  ]
+}

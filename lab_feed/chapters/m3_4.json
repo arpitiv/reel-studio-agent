@@ -1,0 +1,262 @@
+{
+  "chapter_id": "m3_4",
+  "mod_id": "m3",
+  "title": "RSI & Momentum Divergence: Busting the 70/30 Myth",
+  "title_hi": "RSI और मोमेंटम डायवर्जेंस: 70/30 मिथक का असली सच",
+  "engine": "candle_trade_sim",
+  "last_verified": "2026-12",
+  "country_pack": false,
+  "disclaimer": "Educational simulation only — not investment advice.",
+  "beats": [
+    {
+      "id": "b1",
+      "label": "What RSI Actually Measures",
+      "aira_caption": "Millions of beginners lose money shorting stocks just because RSI crossed 70. Learn what RSI actually measures — a car speedomet",
+      "aira_caption_gl": "Millions of beginners lose money shorting stocks just because RSI crossed 70. Learn what RSI actually measures — a car speedomet",
+      "audio_script_in": "Hi, main AIRA hoon! Aaj hum seekhenge RSI & Momentum Divergence: Busting the 70/30 Myth. Millions of beginners lose money shorting stocks just because RSI crossed 70. Learn what RSI actually measures — a car speedometer, NOT a br Neeche Answer tap karke apna instinct check karo.",
+      "audio_script_gl": "Hi, I am AIRA! Today we explore RSI & Momentum Divergence: Busting the 70/30 Myth. Millions of beginners lose money shorting stocks just because RSI crossed 70. Learn what RSI actually measures — a car speedometer, NOT a br Tap Answer below to test your instinct.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean visual metaphor representing What RSI Actually Measures (Hint: Strength, Not Tops) in personal finance and markets, sleek glass and matte-slate 3D objects",
+      "audio_url_in": "audio/m3_4_b1_in.mp3",
+      "audio_url_gl": "audio/m3_4_b1_gl.mp3",
+      "visual_url": "img/m3_4_b1.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "M3 · INSTINCT HOOK",
+        "headline_in": "What RSI Actually Measures (Hint: Strength, Not Tops)",
+        "headline_gl": "What RSI Actually Measures (Hint: Strength, Not Tops)",
+        "cards": [
+          {
+            "k": "Topic",
+            "v": "Beat 1/3"
+          },
+          {
+            "k": "Mode",
+            "v": "Easy"
+          },
+          {
+            "k": "Focus",
+            "v": "Intuition"
+          }
+        ]
+      },
+      "prompt": "What is the #1 mistake beginners make when reading RSI above 70?",
+      "prompt_gl": "What is the #1 mistake beginners make when reading RSI above 70?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Treating 70 as a mandatory automatic short-sell wall even during strong uptrends",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Strong uptrends routinely hold RSI above 70 for weeks; shorting purely on RSI > 70 wipes out traders."
+        },
+        {
+          "id": "o2",
+          "label": "Checking the 200 EMA before placing any trade",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Strong uptrends routinely hold RSI above 70 for weeks; shorting purely on RSI > 70 wipes out traders."
+        },
+        {
+          "id": "o3",
+          "label": "Waiting for price structure to break before selling",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Strong uptrends routinely hold RSI above 70 for weeks; shorting purely on RSI > 70 wipes out traders."
+        },
+        {
+          "id": "o4",
+          "label": "Using a 14-period standard setting",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Strong uptrends routinely hold RSI above 70 for weeks; shorting purely on RSI > 70 wipes out traders."
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "label": "Why 'Overbought' Can Stay ",
+      "aira_caption": "Ab khud interactive board par try karo: Why 'Overbought' Can Stay Overbought for 6 Straight Weeks",
+      "aira_caption_gl": "Now try the interactive board yourself: Why 'Overbought' Can Stay Overbought for 6 Straight Weeks",
+      "audio_script_in": "Ab khud try karo! Is interactive board par Why 'Overbought' Can Stay Overbought for 6 Straight Weeks ka concept haath se test karo, aur phir neeche Answer tap karo.",
+      "audio_script_gl": "Now try it yourself! Interact with the live board for Why 'Overbought' Can Stay Overbought for 6 Straight Weeks, then tap Answer below to check your understanding.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean 3D glowing translucent charts and geometric financial blocks representing Why 'Overbought' Can Stay Overbought for 6 Straight Weeks",
+      "audio_url_in": "audio/m3_4_b2_in.mp3",
+      "audio_url_gl": "audio/m3_4_b2_gl.mp3",
+      "visual_url": "img/m3_4_b2.webp",
+      "engine": "candle_trade_sim",
+      "diagram": {
+        "candles": [
+          [
+            120,
+            122,
+            117,
+            118
+          ],
+          [
+            118,
+            120,
+            114,
+            115
+          ],
+          [
+            115,
+            117,
+            111,
+            112
+          ],
+          [
+            112,
+            115,
+            109,
+            114
+          ],
+          [
+            114,
+            116,
+            108,
+            109
+          ],
+          [
+            109,
+            111,
+            103,
+            104
+          ],
+          [
+            104,
+            107,
+            101,
+            106
+          ],
+          [
+            106,
+            112,
+            105,
+            111
+          ],
+          [
+            111,
+            116,
+            110,
+            115
+          ],
+          [
+            115,
+            121,
+            114,
+            120
+          ]
+        ],
+        "badge": "HISTORICAL REGIME · RSI & MOMENTUM DIVERGENCE: B"
+      },
+      "prompt": "In a strong uptrend, Price prints a Higher High (₹1,000 -> ₹1,060) while RSI prints a Lower High (74 -> 61). What is this warning ",
+      "prompt_gl": "In a strong uptrend, Price prints a Higher High (₹1,000 -> ₹1,060) while RSI prints a Lower High (74 -> 61). What is this warning ",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Golden Cross",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Higher price peaks on lower RSI peaks reveal fading momentum — tighten trailing stops and await structure break."
+        },
+        {
+          "id": "o2",
+          "label": "ATR Squeeze",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Higher price peaks on lower RSI peaks reveal fading momentum — tighten trailing stops and await structure break."
+        },
+        {
+          "id": "o3",
+          "label": "Volume Climax",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Higher price peaks on lower RSI peaks reveal fading momentum — tighten trailing stops and await structure break."
+        },
+        {
+          "id": "o4",
+          "label": "Bearish Divergence — warning that upward momentum is weakening",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Higher price peaks on lower RSI peaks reveal fading momentum — tighten trailing stops and await structure break."
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "label": "Final Decision",
+      "aira_caption": "Final check: Apply RSI & Momentum Divergence: Busting the 70/30 Myth with discipline and clear rules.",
+      "aira_caption_gl": "Final check: Apply RSI & Momentum Divergence: Busting the 70/30 Myth with discipline and clear rules.",
+      "audio_script_in": "Ab ek final real-life decision check! Yaad rakho, Apply RSI & Momentum Divergence: Busting the 70/30 Myth with discipline and clear rules. Neeche Answer tap karke apna score lock karo.",
+      "audio_script_gl": "Time for a final real-life decision check! Remember, Apply RSI & Momentum Divergence: Busting the 70/30 Myth with discipline and clear rules. Tap Answer below to lock your score.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: sleek emerald glass shield protecting golden coins and clean geometric balance scale representing disciplined investing in Clean RSI Execution: Speedometer + Road + Trigger",
+      "audio_url_in": "audio/m3_4_b3_in.mp3",
+      "audio_url_gl": "audio/m3_4_b3_gl.mp3",
+      "visual_url": "img/m3_4_b3.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "FINAL DISCIPLINE CHECK",
+        "headline_in": "Clean RSI Execution: Speedometer + Road + Trigger",
+        "headline_gl": "Clean RSI Execution: Speedometer + Road + Trigger",
+        "cards": [
+          {
+            "k": "Rule",
+            "v": "Process First"
+          },
+          {
+            "k": "Risk",
+            "v": "Controlled"
+          },
+          {
+            "k": "Next",
+            "v": "Deep Read"
+          }
+        ]
+      },
+      "prompt": "Why is Hidden Bullish Divergence often safer than Regular Divergence for beginners?",
+      "prompt_gl": "Why is Hidden Bullish Divergence often safer than Regular Divergence for beginners?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Because it joins an existing uptrend pullback instead of trying to fight the trend",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Hidden divergence trades WITH the prevailing trend rather than attempting risky counter-trend reversal guesses."
+        },
+        {
+          "id": "o2",
+          "label": "Because it promises a 100% win rate with zero Stop-Losses needed",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Hidden divergence trades WITH the prevailing trend rather than attempting risky counter-trend reversal guesses."
+        },
+        {
+          "id": "o3",
+          "label": "Because it only appears once every ten years",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Hidden divergence trades WITH the prevailing trend rather than attempting risky counter-trend reversal guesses."
+        },
+        {
+          "id": "o4",
+          "label": "Because it completely ignores price charts",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Hidden divergence trades WITH the prevailing trend rather than attempting risky counter-trend reversal guesses."
+        }
+      ]
+    }
+  ]
+}

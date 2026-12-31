@@ -1,0 +1,208 @@
+{
+  "chapter_id": "m02_3",
+  "mod_id": "m02",
+  "title": "Gold & Real Estate (REITs / InvITs) — Smart Alternatives Without Millions",
+  "title_hi": "गोल्ड और रियल एस्टेट (REITs / InvITs) — बिना करोड़ों के स्मार्ट निवेश",
+  "engine": "curve_slider_lab",
+  "last_verified": "2026-12",
+  "country_pack": true,
+  "disclaimer": "Educational simulation only — not investment advice.",
+  "beats": [
+    {
+      "id": "b1",
+      "label": "Gold Is Not a Growth Engin",
+      "aira_caption": "Buying gold jewelry starts you at an instant −20% loss, and buying a rental flat on an 8.5% loan for 2.5% rent bleeds cash every",
+      "aira_caption_gl": "Buying gold jewelry starts you at an instant −20% loss, and buying a rental flat on an 8.5% loan for 2.5% rent bleeds cash every",
+      "audio_script_in": "Hi, main AIRA hoon! Aaj hum seekhenge Gold & Real Estate (REITs / InvITs) — Smart Alternatives Without Millions. Buying gold jewelry starts you at an instant −20% loss, and buying a rental flat on an 8.5% loan for 2.5% rent bleeds cash every month. Pros Neeche Answer tap karke apna instinct check karo.",
+      "audio_script_gl": "Hi, I am AIRA! Today we explore Gold & Real Estate (REITs / InvITs) — Smart Alternatives Without Millions. Buying gold jewelry starts you at an instant −20% loss, and buying a rental flat on an 8.5% loan for 2.5% rent bleeds cash every month. Pros Tap Answer below to test your instinct.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean visual metaphor representing Gold Is Not a Growth Engine — It Is Your Portfolio's Crisis Airbag in personal finance and markets, sleek glass and matte-slate 3D objects",
+      "audio_url_in": "audio/m02_3_b1_in.mp3",
+      "audio_url_gl": "audio/m02_3_b1_gl.mp3",
+      "visual_url": "img/m02_3_b1.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "M02 · INSTINCT HOOK",
+        "headline_in": "Gold Is Not a Growth Engine — It Is Your Portfolio's Crisis Airb",
+        "headline_gl": "Gold Is Not a Growth Engine — It Is Your Portfolio's Crisis Airb",
+        "cards": [
+          {
+            "k": "Topic",
+            "v": "Beat 1/3"
+          },
+          {
+            "k": "Mode",
+            "v": "Easy"
+          },
+          {
+            "k": "Focus",
+            "v": "Intuition"
+          }
+        ]
+      },
+      "prompt": "Why does ₹1,00,000 spent on showroom gold jewelry require roughly a +25% gold rally just to break even?",
+      "prompt_gl": "Why does ₹1,00,000 spent on showroom gold jewelry require roughly a +25% gold rally just to break even?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Gold prices drop 25% every Diwali",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Recovering from ₹80,000 back to ₹1,00,000 requires a +25% gain (20,000 / 80,000 = 25%) — making charges are sunk on Day 1."
+        },
+        {
+          "id": "o2",
+          "label": "3% GST + 12%–20% making charges leave only ~₹80,000 of actual pure gold on Day 1",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Recovering from ₹80,000 back to ₹1,00,000 requires a +25% gain (20,000 / 80,000 = 25%) — making charges are sunk on Day 1."
+        },
+        {
+          "id": "o3",
+          "label": "Jewelers charge 25% annual maintenance fees",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Recovering from ₹80,000 back to ₹1,00,000 requires a +25% gain (20,000 / 80,000 = 25%) — making charges are sunk on Day 1."
+        },
+        {
+          "id": "o4",
+          "label": "RBI freezes gold resale for 5 years after purchase",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Recovering from ₹80,000 back to ₹1,00,000 requires a +25% gain (20,000 / 80,000 = 25%) — making charges are sunk on Day 1."
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "label": "Why Gold ETFs Beat Payment",
+      "aira_caption": "Ab khud interactive board par try karo: Why Gold ETFs Beat Payment-App 'Digital Gold' Every Time",
+      "aira_caption_gl": "Now try the interactive board yourself: Why Gold ETFs Beat Payment-App 'Digital Gold' Every Time",
+      "audio_script_in": "Ab khud try karo! Is interactive board par Why Gold ETFs Beat Payment-App 'Digital Gold' Every Time ka concept haath se test karo, aur phir neeche Answer tap karo.",
+      "audio_script_gl": "Now try it yourself! Interact with the live board for Why Gold ETFs Beat Payment-App 'Digital Gold' Every Time, then tap Answer below to check your understanding.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean 3D glowing translucent charts and geometric financial blocks representing Why Gold ETFs Beat Payment-App 'Digital Gold' Every Time",
+      "audio_url_in": "audio/m02_3_b2_in.mp3",
+      "audio_url_gl": "audio/m02_3_b2_gl.mp3",
+      "visual_url": "img/m02_3_b2.webp",
+      "engine": "curve_slider_lab",
+      "diagram": {
+        "mode": "interactive_4bucket",
+        "base_in": 100000,
+        "base_gl": 1000,
+        "inflation": 6,
+        "years": 15,
+        "fd_rate_in": 7.0,
+        "fd_rate_gl": 4.5,
+        "tax": 20,
+        "show_sliders": true
+      },
+      "prompt": "Under SEBI regulations, what minimum percentage of Net Distributable Cash Flow must a listed REIT distribute to investors?",
+      "prompt_gl": "Under SEBI regulations, what minimum percentage of Net Distributable Cash Flow must a listed REIT distribute to investors?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "25%",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! SEBI mandates that REITs and InvITs distribute at least 90% of net distributable cash flow to unit-holders."
+        },
+        {
+          "id": "o2",
+          "label": "50%",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! SEBI mandates that REITs and InvITs distribute at least 90% of net distributable cash flow to unit-holders."
+        },
+        {
+          "id": "o3",
+          "label": "10%",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! SEBI mandates that REITs and InvITs distribute at least 90% of net distributable cash flow to unit-holders."
+        },
+        {
+          "id": "o4",
+          "label": "90%",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "SEBI mandates that REITs and InvITs distribute at least 90% of net distributable cash flow to unit-holders."
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "label": "Final Decision",
+      "aira_caption": "Final check: Gold is a 5%–10% crisis airbag (buy Gold ETFs, skip jewelry & Digital Gold); listed REITs/InvITs pay out 90%+ of net cas",
+      "aira_caption_gl": "Final check: Gold is a 5%–10% crisis airbag (buy Gold ETFs, skip jewelry & Digital Gold); listed REITs/InvITs pay out 90%+ of net cas",
+      "audio_script_in": "Ab ek final real-life decision check! Yaad rakho, Gold is a 5%–10% crisis airbag (buy Gold ETFs, skip jewelry & Digital Gold); listed REITs/InvITs pay out 90%+ of net cash flow (~6 Neeche Answer tap karke apna score lock karo.",
+      "audio_script_gl": "Time for a final real-life decision check! Remember, Gold is a 5%–10% crisis airbag (buy Gold ETFs, skip jewelry & Digital Gold); listed REITs/InvITs pay out 90%+ of net cash flow (~6 Tap Answer below to lock your score.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: sleek emerald glass shield protecting golden coins and clean geometric balance scale representing disciplined investing in 3 Rules to Own Gold & Real Estate Like a Pro",
+      "audio_url_in": "audio/m02_3_b3_in.mp3",
+      "audio_url_gl": "audio/m02_3_b3_gl.mp3",
+      "visual_url": "img/m02_3_b3.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "FINAL DISCIPLINE CHECK",
+        "headline_in": "3 Rules to Own Gold & Real Estate Like a Pro",
+        "headline_gl": "3 Rules to Own Gold & Real Estate Like a Pro",
+        "cards": [
+          {
+            "k": "Rule",
+            "v": "Process First"
+          },
+          {
+            "k": "Risk",
+            "v": "Controlled"
+          },
+          {
+            "k": "Next",
+            "v": "Deep Read"
+          }
+        ]
+      },
+      "prompt": "Should you park your 6-month Emergency Fund inside a listed Office REIT yielding 7%?",
+      "prompt_gl": "Should you park your 6-month Emergency Fund inside a listed Office REIT yielding 7%?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "No — REIT unit prices can drop 15%–25% when interest rates rise or offices go vacant",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "REITs are market-traded real assets for 5+ year horizons — emergency funds belong strictly in zero-volatility liquid accounts."
+        },
+        {
+          "id": "o2",
+          "label": "Yes — 7% is higher than a savings account",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! REITs are market-traded real assets for 5+ year horizons — emergency funds belong strictly in zero-volatility liquid accounts."
+        },
+        {
+          "id": "o3",
+          "label": "Yes — SEBI guarantees REIT unit prices never fall",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! REITs are market-traded real assets for 5+ year horizons — emergency funds belong strictly in zero-volatility liquid accounts."
+        },
+        {
+          "id": "o4",
+          "label": "Yes — REIT dividends are paid daily like a savings sweep",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! REITs are market-traded real assets for 5+ year horizons — emergency funds belong strictly in zero-volatility liquid accounts."
+        }
+      ]
+    }
+  ]
+}

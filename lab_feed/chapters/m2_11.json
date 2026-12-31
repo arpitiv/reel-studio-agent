@@ -1,0 +1,262 @@
+{
+  "chapter_id": "m2_11",
+  "mod_id": "m2",
+  "title": "Breakouts vs Fakeouts (Why Beginners Buy Traps)",
+  "title_hi": "ब्रेकआउट बनाम फेकआउट (क्यों नए निवेशक जाल खरीद लेते हैं)",
+  "engine": "candle_trade_sim",
+  "last_verified": "2026-12",
+  "country_pack": false,
+  "disclaimer": "Educational simulation only — not investment advice.",
+  "beats": [
+    {
+      "id": "b1",
+      "label": "The Coiled Spring: What a ",
+      "aira_caption": "More than half of all intraday 'breakouts' snap back into painful traps — learn the Close Rule, Retest Handshake, and Volume pro",
+      "aira_caption_gl": "More than half of all intraday 'breakouts' snap back into painful traps — learn the Close Rule, Retest Handshake, and Volume pro",
+      "audio_script_in": "Hi, main AIRA hoon! Aaj hum seekhenge Breakouts vs Fakeouts (Why Beginners Buy Traps). More than half of all intraday 'breakouts' snap back into painful traps — learn the Close Rule, Retest Handshake, and Volume proof that prot Neeche Answer tap karke apna instinct check karo.",
+      "audio_script_gl": "Hi, I am AIRA! Today we explore Breakouts vs Fakeouts (Why Beginners Buy Traps). More than half of all intraday 'breakouts' snap back into painful traps — learn the Close Rule, Retest Handshake, and Volume proof that prot Tap Answer below to test your instinct.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean visual metaphor representing The Coiled Spring: What a Breakout Really Is in personal finance and markets, sleek glass and matte-slate 3D objects",
+      "audio_url_in": "audio/m2_11_b1_in.mp3",
+      "audio_url_gl": "audio/m2_11_b1_gl.mp3",
+      "visual_url": "img/m2_11_b1.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "M2 · INSTINCT HOOK",
+        "headline_in": "The Coiled Spring: What a Breakout Really Is",
+        "headline_gl": "The Coiled Spring: What a Breakout Really Is",
+        "cards": [
+          {
+            "k": "Topic",
+            "v": "Beat 1/3"
+          },
+          {
+            "k": "Mode",
+            "v": "Easy"
+          },
+          {
+            "k": "Focus",
+            "v": "Intuition"
+          }
+        ]
+      },
+      "prompt": "Why do many experienced traders prefer waiting for a 'Retest Handshake' after a breakout instead of chasing a stock already up 11%",
+      "prompt_gl": "Why do many experienced traders prefer waiting for a 'Retest Handshake' after a breakout instead of chasing a stock already up 11%",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Because retests guarantee the stock will double in 3 days",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! A Retest Handshake confirms Role Reversal in real time, lets fakeouts expose themselves before you risk money, and keeps your safety ex"
+        },
+        {
+          "id": "o2",
+          "label": "Because stock exchanges ban buying on the first breakout day",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! A Retest Handshake confirms Role Reversal in real time, lets fakeouts expose themselves before you risk money, and keeps your safety ex"
+        },
+        {
+          "id": "o3",
+          "label": "Because chasing up 11% is always safer than waiting",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! A Retest Handshake confirms Role Reversal in real time, lets fakeouts expose themselves before you risk money, and keeps your safety ex"
+        },
+        {
+          "id": "o4",
+          "label": "Because waiting filters out fakeouts that collapse back inside the box and offers a much tighte",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "A Retest Handshake confirms Role Reversal in real time, lets fakeouts expose themselves before you risk money, and keeps your safety exit close."
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "label": "Never Trust a Poke — Wait ",
+      "aira_caption": "Ab khud interactive board par try karo: Never Trust a Poke — Wait for the Close",
+      "aira_caption_gl": "Now try the interactive board yourself: Never Trust a Poke — Wait for the Close",
+      "audio_script_in": "Ab khud try karo! Is interactive board par Never Trust a Poke — Wait for the Close ka concept haath se test karo, aur phir neeche Answer tap karo.",
+      "audio_script_gl": "Now try it yourself! Interact with the live board for Never Trust a Poke — Wait for the Close, then tap Answer below to check your understanding.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean 3D glowing translucent charts and geometric financial blocks representing Never Trust a Poke — Wait for the Close",
+      "audio_url_in": "audio/m2_11_b2_in.mp3",
+      "audio_url_gl": "audio/m2_11_b2_gl.mp3",
+      "visual_url": "img/m2_11_b2.webp",
+      "engine": "candle_trade_sim",
+      "diagram": {
+        "candles": [
+          [
+            120,
+            122,
+            117,
+            118
+          ],
+          [
+            118,
+            120,
+            114,
+            115
+          ],
+          [
+            115,
+            117,
+            111,
+            112
+          ],
+          [
+            112,
+            115,
+            109,
+            114
+          ],
+          [
+            114,
+            116,
+            108,
+            109
+          ],
+          [
+            109,
+            111,
+            103,
+            104
+          ],
+          [
+            104,
+            107,
+            101,
+            106
+          ],
+          [
+            106,
+            112,
+            105,
+            111
+          ],
+          [
+            111,
+            116,
+            110,
+            115
+          ],
+          [
+            115,
+            121,
+            114,
+            120
+          ]
+        ],
+        "badge": "HISTORICAL REGIME · BREAKOUTS VS FAKEOUTS (WHY B"
+      },
+      "prompt": "A stock breaks cleanly above a 1-month Resistance at ₹500 on good volume, yet a massive 2-year Resistance wall sits just 2% higher",
+      "prompt_gl": "A stock breaks cleanly above a 1-month Resistance at ₹500 on good volume, yet a massive 2-year Resistance wall sits just 2% higher",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Buy immediately because 1-month charts override 2-year walls",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Always check open space on a 1-to-2 year chart: jumping into a breakout 2% below a giant ceiling gives terrible reward for your risk."
+        },
+        {
+          "id": "o2",
+          "label": "Skip the trade — there is almost no open runway before price smacks into the major ₹510 ceiling",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Always check open space on a 1-to-2 year chart: jumping into a breakout 2% below a giant ceiling gives terrible reward for your risk."
+        },
+        {
+          "id": "o3",
+          "label": "Double your share count to force it past ₹510",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Always check open space on a 1-to-2 year chart: jumping into a breakout 2% below a giant ceiling gives terrible reward for your risk."
+        },
+        {
+          "id": "o4",
+          "label": "Ignore the 2-year chart completely",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Always check open space on a 1-to-2 year chart: jumping into a breakout 2% below a giant ceiling gives terrible reward for your risk."
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "label": "Final Decision",
+      "aira_caption": "Final check: Apply Breakouts vs Fakeouts (Why Beginners Buy Traps) with discipline and clear rules.",
+      "aira_caption_gl": "Final check: Apply Breakouts vs Fakeouts (Why Beginners Buy Traps) with discipline and clear rules.",
+      "audio_script_in": "Ab ek final real-life decision check! Yaad rakho, Apply Breakouts vs Fakeouts (Why Beginners Buy Traps) with discipline and clear rules. Neeche Answer tap karke apna score lock karo.",
+      "audio_script_gl": "Time for a final real-life decision check! Remember, Apply Breakouts vs Fakeouts (Why Beginners Buy Traps) with discipline and clear rules. Tap Answer below to lock your score.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: sleek emerald glass shield protecting golden coins and clean geometric balance scale representing disciplined investing in The 5-Point Breakout Safety Checklist",
+      "audio_url_in": "audio/m2_11_b3_in.mp3",
+      "audio_url_gl": "audio/m2_11_b3_gl.mp3",
+      "visual_url": "img/m2_11_b3.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "FINAL DISCIPLINE CHECK",
+        "headline_in": "The 5-Point Breakout Safety Checklist",
+        "headline_gl": "The 5-Point Breakout Safety Checklist",
+        "cards": [
+          {
+            "k": "Rule",
+            "v": "Process First"
+          },
+          {
+            "k": "Risk",
+            "v": "Controlled"
+          },
+          {
+            "k": "Next",
+            "v": "Deep Read"
+          }
+        ]
+      },
+      "prompt": "Which combination describes the HIGHEST-quality breakout setup?",
+      "prompt_gl": "Which combination describes the HIGHEST-quality breakout setup?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Wild choppy swings + intraday wick poke + tiny sleepy volume",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! A coiled quiet base, decisive Daily close, surging volume, and open runway check every single box of a real institutional breakout."
+        },
+        {
+          "id": "o2",
+          "label": "Chasing +12% above the line with no planned exit",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! A coiled quiet base, decisive Daily close, surging volume, and open runway check every single box of a real institutional breakout."
+        },
+        {
+          "id": "o3",
+          "label": "A tight quiet base under Resistance + full Daily close above + tall 2x volume bar + clear open ",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "A coiled quiet base, decisive Daily close, surging volume, and open runway check every single box of a real institutional breakout."
+        },
+        {
+          "id": "o4",
+          "label": "A red candle closing back underneath the Resistance line",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! A coiled quiet base, decisive Daily close, surging volume, and open runway check every single box of a real institutional breakout."
+        }
+      ]
+    }
+  ]
+}

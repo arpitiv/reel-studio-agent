@@ -1,0 +1,56 @@
+name: Butterfly Lab 136-Chapter Renderer (AIRA)
+
+on:
+  schedule:
+    # Runs daily at 08:00 AM IST (02:30 UTC) — renders 5 chapters/day (~27 days for all 136!)
+    - cron: "30 2 * * *"
+  workflow_dispatch:
+    inputs:
+      chapter_id:
+        description: "Optional specific chapter ID (e.g. m01_2). Leave blank for next queued."
+        required: false
+        default: ""
+      count:
+        description: "Chapters to render this run (1 to 8)"
+        required: false
+        default: "5"
+
+permissions:
+  contents: write
+
+jobs:
+  render-butterfly-labs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout reel-studio-agent
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install --quiet requests pillow edge-tts
+
+      - name: Render 3D Flux WebPs + Dual Female AIRA MP3s (IN + GL)
+        env:
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+        run: |
+          python3 butterfly_lab_renderer.py \
+            --chapter "${{ github.event.inputs.chapter_id }}" \
+            --count "${{ github.event.inputs.count || '5' }}"
+
+      - name: Commit & Publish to Live Butterfly Feed
+        run: |
+          git config user.name "AIRA Lab Renderer"
+          git config user.email "aira-bot@users.noreply.github.com"
+          git add lab_feed/
+          if git diff --cached --quiet; then
+            echo "No new lab files to commit."
+          else
+            git commit -m "feat(butterfly-lab): render 3D visuals + female AIRA audio"
+            git push
+          fi

@@ -1,0 +1,217 @@
+{
+  "chapter_id": "m12_4",
+  "mod_id": "m12",
+  "title": "ITR-2 vs ITR-3 Step-by-Step: Choosing the Right Form Before July 31",
+  "title_hi": "ITR-2 बनाम ITR-3 स्टेप-बाई-स्टेप: 31 जुलाई से पहले सही फ़ॉर्म कैसे चुनें",
+  "engine": "statement_xray",
+  "last_verified": "2026-12",
+  "country_pack": true,
+  "disclaimer": "Educational simulation only — not investment advice.",
+  "beats": [
+    {
+      "id": "b1",
+      "label": "ITR-1 vs ITR-2 vs ITR-3 vs",
+      "aira_caption": "Picked ITR-1 when you sold ₹5,000 of Nifty ETF? Or ITR-2 when you tried ONE Nifty Option trade? One wrong form triggers a Defect",
+      "aira_caption_gl": "Picked ITR-1 when you sold ₹5,000 of Nifty ETF? Or ITR-2 when you tried ONE Nifty Option trade? One wrong form triggers a Defect",
+      "audio_script_in": "Hi, main AIRA hoon! Aaj hum seekhenge ITR-2 vs ITR-3 Step-by-Step: Choosing the Right Form Before July 31. Picked ITR-1 when you sold ₹5,000 of Nifty ETF? Or ITR-2 when you tried ONE Nifty Option trade? One wrong form triggers a Defective Return N Neeche Answer tap karke apna instinct check karo.",
+      "audio_script_gl": "Hi, I am AIRA! Today we explore ITR-2 vs ITR-3 Step-by-Step: Choosing the Right Form Before July 31. Picked ITR-1 when you sold ₹5,000 of Nifty ETF? Or ITR-2 when you tried ONE Nifty Option trade? One wrong form triggers a Defective Return N Tap Answer below to test your instinct.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean visual metaphor representing ITR-1 vs ITR-2 vs ITR-3 vs ITR-4: Which Exact Form Fits YOUR Portfolio? in personal finance and markets, sleek glass and matte-slate 3D objects",
+      "audio_url_in": "audio/m12_4_b1_in.mp3",
+      "audio_url_gl": "audio/m12_4_b1_gl.mp3",
+      "visual_url": "img/m12_4_b1.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "M12 · INSTINCT HOOK",
+        "headline_in": "ITR-1 vs ITR-2 vs ITR-3 vs ITR-4: Which Exact Form Fits YOUR Por",
+        "headline_gl": "ITR-1 vs ITR-2 vs ITR-3 vs ITR-4: Which Exact Form Fits YOUR Por",
+        "cards": [
+          {
+            "k": "Topic",
+            "v": "Beat 1/3"
+          },
+          {
+            "k": "Mode",
+            "v": "Easy"
+          },
+          {
+            "k": "Focus",
+            "v": "Intuition"
+          }
+        ]
+      },
+      "prompt": "Why should you NEVER lazily dump all your March equity capital gains into Quarter 1 (April–June) of the Q1–Q5 breakup table inside",
+      "prompt_gl": "Why should you NEVER lazily dump all your March equity capital gains into Quarter 1 (April–June) of the Q1–Q5 breakup table inside",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Because Quarter 1 gains are taxed at 30% while March gains are taxed at 5%",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Advance Tax liability on capital gains only arises in the installment AFTER the gain is actually realized — entering March gains in Q1 "
+        },
+        {
+          "id": "o2",
+          "label": "Because Schedule CG deletes any number entered in Quarter 1",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Advance Tax liability on capital gains only arises in the installment AFTER the gain is actually realized — entering March gains in Q1 "
+        },
+        {
+          "id": "o3",
+          "label": "Because putting March gains in Quarter 1 makes the portal assume you owed Advance Tax 9 months ",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Advance Tax liability on capital gains only arises in the installment AFTER the gain is actually realized — entering March gains in Q1 triggers unwarranted"
+        },
+        {
+          "id": "o4",
+          "label": "Because Quarter 1 is reserved strictly for crypto profits",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Advance Tax liability on capital gains only arises in the installment AFTER the gain is actually realized — entering March gains in Q1 "
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "label": "Your 6-Document Pre-Filing",
+      "aira_caption": "Ab khud interactive board par try karo: Your 6-Document Pre-Filing Kit: Prepare Once, File ITR-2 / ITR-3 in 20 Minutes!",
+      "aira_caption_gl": "Now try the interactive board yourself: Your 6-Document Pre-Filing Kit: Prepare Once, File ITR-2 / ITR-3 in 20 Minutes!",
+      "audio_script_in": "Ab khud try karo! Is interactive board par Your 6-Document Pre-Filing Kit: Prepare Once, File ITR-2 / ITR-3 in 20 Minutes! ka concept haath se test karo, aur phir neeche Answer tap karo.",
+      "audio_script_gl": "Now try it yourself! Interact with the live board for Your 6-Document Pre-Filing Kit: Prepare Once, File ITR-2 / ITR-3 in 20 Minutes!, then tap Answer below to check your understanding.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean 3D glowing translucent charts and geometric financial blocks representing Your 6-Document Pre-Filing Kit: Prepare Once, File ITR-2 / ITR-3 in 20 Minutes!",
+      "audio_url_in": "audio/m12_4_b2_in.mp3",
+      "audio_url_gl": "audio/m12_4_b2_gl.mp3",
+      "visual_url": "img/m12_4_b2.webp",
+      "engine": "statement_xray",
+      "diagram": {
+        "badge": "TAP ROWS TO SPOT RED FLAGS · ITR-2 VS ITR-3 STEP-BY-S",
+        "rows": [
+          {
+            "k": "Core Metric Check",
+            "v": "Verified Healthy",
+            "flag": false
+          },
+          {
+            "k": "Hidden Leak / Trap",
+            "v": "Red Flag Detected",
+            "flag": true
+          },
+          {
+            "k": "Long-Term Sustainability",
+            "v": "Inspect Cash & Risk",
+            "flag": false
+          }
+        ]
+      },
+      "prompt": "What happens if you submit your ITR-2 or ITR-3 on July 20 on incometax.gov.in, but forget to complete E-Verification (Aadhaar OTP)",
+      "prompt_gl": "What happens if you submit your ITR-2 or ITR-3 on July 20 on incometax.gov.in, but forget to complete E-Verification (Aadhaar OTP)",
+      "options": [
+        {
+          "id": "o1",
+          "label": "The Income Tax Department automatically verifies it on Day 31",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Under CBDT rules, an ITR must be E-Verified within 30 days of submission (takes 20 seconds via Aadhaar OTP) — otherwise it becomes inva"
+        },
+        {
+          "id": "o2",
+          "label": "Nothing happens — clicking Submit is 100% sufficient",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Under CBDT rules, an ITR must be E-Verified within 30 days of submission (takes 20 seconds via Aadhaar OTP) — otherwise it becomes inva"
+        },
+        {
+          "id": "o3",
+          "label": "Only a tiny ₹100 convenience fee is deducted from your refund",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Under CBDT rules, an ITR must be E-Verified within 30 days of submission (takes 20 seconds via Aadhaar OTP) — otherwise it becomes inva"
+        },
+        {
+          "id": "o4",
+          "label": "Your ITR is legally treated as INVALID (never filed) — which can cost you late fees AND permane",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Under CBDT rules, an ITR must be E-Verified within 30 days of submission (takes 20 seconds via Aadhaar OTP) — otherwise it becomes invalid as if never file"
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "label": "Final Decision",
+      "aira_caption": "Final check: Apply ITR-2 vs ITR-3 Step-by-Step: Choosing the Right Form Before July 31 with discipline and clear rules.",
+      "aira_caption_gl": "Final check: Apply ITR-2 vs ITR-3 Step-by-Step: Choosing the Right Form Before July 31 with discipline and clear rules.",
+      "audio_script_in": "Ab ek final real-life decision check! Yaad rakho, Apply ITR-2 vs ITR-3 Step-by-Step: Choosing the Right Form Before July 31 with discipline and clear rules. Neeche Answer tap karke apna score lock karo.",
+      "audio_script_gl": "Time for a final real-life decision check! Remember, Apply ITR-2 vs ITR-3 Step-by-Step: Choosing the Right Form Before July 31 with discipline and clear rules. Tap Answer below to lock your score.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: sleek emerald glass shield protecting golden coins and clean geometric balance scale representing disciplined investing in Your 4-Rule Stress-Free ITR-2 & ITR-3 Filing Playbook",
+      "audio_url_in": "audio/m12_4_b3_in.mp3",
+      "audio_url_gl": "audio/m12_4_b3_gl.mp3",
+      "visual_url": "img/m12_4_b3.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "FINAL DISCIPLINE CHECK",
+        "headline_in": "Your 4-Rule Stress-Free ITR-2 & ITR-3 Filing Playbook",
+        "headline_gl": "Your 4-Rule Stress-Free ITR-2 & ITR-3 Filing Playbook",
+        "cards": [
+          {
+            "k": "Rule",
+            "v": "Process First"
+          },
+          {
+            "k": "Risk",
+            "v": "Controlled"
+          },
+          {
+            "k": "Next",
+            "v": "Deep Read"
+          }
+        ]
+      },
+      "prompt": "Karan filed ITR-1 on July 12 by mistake and realized on August 10 that he had ₹18,000 of Equity STCG requiring ITR-2. What is his ",
+      "prompt_gl": "Karan filed ITR-1 on July 12 by mistake and realized on August 10 that he had ₹18,000 of Equity STCG requiring ITR-2. What is his ",
+      "options": [
+        {
+          "id": "o1",
+          "label": "File a Revised Return under Section 139(5) switching to ITR-2 on or before December 31 at ₹0 la",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Because Karan filed his original return before July 31, Section 139(5) lets him file a free Revised Return switching cleanly from ITR-1 to ITR-2 up to Dece"
+        },
+        {
+          "id": "o2",
+          "label": "Wait 4 years and file ITR-U with a 70% penalty",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Because Karan filed his original return before July 31, Section 139(5) lets him file a free Revised Return switching cleanly from ITR-1"
+        },
+        {
+          "id": "o3",
+          "label": "Delete his PAN card and open a new one",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Because Karan filed his original return before July 31, Section 139(5) lets him file a free Revised Return switching cleanly from ITR-1"
+        },
+        {
+          "id": "o4",
+          "label": "Do nothing — Revised Returns cannot change the ITR form number",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Because Karan filed his original return before July 31, Section 139(5) lets him file a free Revised Return switching cleanly from ITR-1"
+        }
+      ]
+    }
+  ]
+}

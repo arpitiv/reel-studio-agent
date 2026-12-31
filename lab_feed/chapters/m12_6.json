@@ -1,0 +1,217 @@
+{
+  "chapter_id": "m12_6",
+  "mod_id": "m12",
+  "title": "Schedule FA (Foreign Assets) & Crypto/VDA 30% + 1% TDS Filing",
+  "title_hi": "Schedule FA (विदेशी संपत्ति) और क्रिप्टो/VDA 30% + 1% TDS फ़ाइलिंग",
+  "engine": "statement_xray",
+  "last_verified": "2026-12",
+  "country_pack": true,
+  "disclaimer": "Educational simulation only — not investment advice.",
+  "beats": [
+    {
+      "id": "b1",
+      "label": "Why Foreign Assets & Crypt",
+      "aira_caption": "Owning even 1 single foreign share (or ₹5,000 of employer RSUs) without reporting it in Schedule FA can trigger a ₹10 lakh Black",
+      "aira_caption_gl": "Owning even 1 single foreign share (or ₹5,000 of employer RSUs) without reporting it in Schedule FA can trigger a ₹10 lakh Black",
+      "audio_script_in": "Hi, main AIRA hoon! Aaj hum seekhenge Schedule FA (Foreign Assets) & Crypto/VDA 30% + 1% TDS Filing. Owning even 1 single foreign share (or ₹5,000 of employer RSUs) without reporting it in Schedule FA can trigger a ₹10 lakh Black Money Act n Neeche Answer tap karke apna instinct check karo.",
+      "audio_script_gl": "Hi, I am AIRA! Today we explore Schedule FA (Foreign Assets) & Crypto/VDA 30% + 1% TDS Filing. Owning even 1 single foreign share (or ₹5,000 of employer RSUs) without reporting it in Schedule FA can trigger a ₹10 lakh Black Money Act n Tap Answer below to test your instinct.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean visual metaphor representing Why Foreign Assets & Crypto Have the Strictest Rules in Modern Taxation in personal finance and markets, sleek glass and matte-slate 3D objects",
+      "audio_url_in": "audio/m12_6_b1_in.mp3",
+      "audio_url_gl": "audio/m12_6_b1_gl.mp3",
+      "visual_url": "img/m12_6_b1.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "M12 · INSTINCT HOOK",
+        "headline_in": "Why Foreign Assets & Crypto Have the Strictest Rules in Modern T",
+        "headline_gl": "Why Foreign Assets & Crypto Have the Strictest Rules in Modern T",
+        "cards": [
+          {
+            "k": "Topic",
+            "v": "Beat 1/3"
+          },
+          {
+            "k": "Mode",
+            "v": "Easy"
+          },
+          {
+            "k": "Focus",
+            "v": "Intuition"
+          }
+        ]
+      },
+      "prompt": "In FY 2025-26, Kabir makes +₹80,000 profit selling Bitcoin and suffers a -₹1,00,000 loss selling an altcoin on an FIU-IND exchange",
+      "prompt_gl": "In FY 2025-26, Kabir makes +₹80,000 profit selling Bitcoin and suffers a -₹1,00,000 loss selling an altcoin on an FIU-IND exchange",
+      "options": [
+        {
+          "id": "o1",
+          "label": "₹0 — because his net crypto P&L for the year is a -₹20,000 loss",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Under Section 115BBH, VDA losses CANNOT be set off against any other VDA gain (even in the same year!). Kabir's -₹1,00,000 altcoin loss"
+        },
+        {
+          "id": "o2",
+          "label": "₹24,000 (30% on ₹80,000) — VDA losses CANNOT offset other VDA gains under Sec 115BBH!",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Under Section 115BBH, VDA losses CANNOT be set off against any other VDA gain (even in the same year!). Kabir's -₹1,00,000 altcoin loss is ignored, and he "
+        },
+        {
+          "id": "o3",
+          "label": "₹6,000 — taxed at 30% on the ₹20,000 difference",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Under Section 115BBH, VDA losses CANNOT be set off against any other VDA gain (even in the same year!). Kabir's -₹1,00,000 altcoin loss"
+        },
+        {
+          "id": "o4",
+          "label": "₹10,000 — taxed at 12.5% LTCG",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Under Section 115BBH, VDA losses CANNOT be set off against any other VDA gain (even in the same year!). Kabir's -₹1,00,000 altcoin loss"
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "label": "Filling Table A3 + Claimin",
+      "aira_caption": "Ab khud interactive board par try karo: Filling Table A3 + Claiming Foreign Tax Credit via Form 67 (Zero Double Tax!)",
+      "aira_caption_gl": "Now try the interactive board yourself: Filling Table A3 + Claiming Foreign Tax Credit via Form 67 (Zero Double Tax!)",
+      "audio_script_in": "Ab khud try karo! Is interactive board par Filling Table A3 + Claiming Foreign Tax Credit via Form 67 (Zero Double Tax!) ka concept haath se test karo, aur phir neeche Answer tap karo.",
+      "audio_script_gl": "Now try it yourself! Interact with the live board for Filling Table A3 + Claiming Foreign Tax Credit via Form 67 (Zero Double Tax!), then tap Answer below to check your understanding.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean 3D glowing translucent charts and geometric financial blocks representing Filling Table A3 + Claiming Foreign Tax Credit via Form 67 (Zero Double Tax!)",
+      "audio_url_in": "audio/m12_6_b2_in.mp3",
+      "audio_url_gl": "audio/m12_6_b2_gl.mp3",
+      "visual_url": "img/m12_6_b2.webp",
+      "engine": "statement_xray",
+      "diagram": {
+        "badge": "TAP ROWS TO SPOT RED FLAGS · SCHEDULE FA (FOREIGN ASS",
+        "rows": [
+          {
+            "k": "Core Metric Check",
+            "v": "Verified Healthy",
+            "flag": false
+          },
+          {
+            "k": "Hidden Leak / Trap",
+            "v": "Red Flag Detected",
+            "flag": true
+          },
+          {
+            "k": "Long-Term Sustainability",
+            "v": "Inspect Cash & Risk",
+            "flag": false
+          }
+        ]
+      },
+      "prompt": "Sneha earned ₹10,000 gross dividend from her overseas shares, and 25% (₹2,500) was withheld abroad. She is in the 30% Indian tax s",
+      "prompt_gl": "Sneha earned ₹10,000 gross dividend from her overseas shares, and 25% (₹2,500) was withheld abroad. She is in the 30% Indian tax s",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Form 16A",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Filing Form 67 before or along with your ITR-2/ITR-3 lets you claim the ₹2,500 overseas withholding tax as a Foreign Tax Credit under D"
+        },
+        {
+          "id": "o2",
+          "label": "Form 26QE",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Filing Form 67 before or along with your ITR-2/ITR-3 lets you claim the ₹2,500 overseas withholding tax as a Foreign Tax Credit under D"
+        },
+        {
+          "id": "o3",
+          "label": "Form 67 (Foreign Tax Credit) — crediting ₹2,500 so she pays only the ₹500 difference in India!",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Filing Form 67 before or along with your ITR-2/ITR-3 lets you claim the ₹2,500 overseas withholding tax as a Foreign Tax Credit under DTAA — reducing your "
+        },
+        {
+          "id": "o4",
+          "label": "No form needed — just skip reporting the dividend in India",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Filing Form 67 before or along with your ITR-2/ITR-3 lets you claim the ₹2,500 overseas withholding tax as a Foreign Tax Credit under D"
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "label": "Final Decision",
+      "aira_caption": "Final check: Apply Schedule FA (Foreign Assets) & Crypto/VDA 30% + 1% TDS Filing with discipline and clear rules.",
+      "aira_caption_gl": "Final check: Apply Schedule FA (Foreign Assets) & Crypto/VDA 30% + 1% TDS Filing with discipline and clear rules.",
+      "audio_script_in": "Ab ek final real-life decision check! Yaad rakho, Apply Schedule FA (Foreign Assets) & Crypto/VDA 30% + 1% TDS Filing with discipline and clear rules. Neeche Answer tap karke apna score lock karo.",
+      "audio_script_gl": "Time for a final real-life decision check! Remember, Apply Schedule FA (Foreign Assets) & Crypto/VDA 30% + 1% TDS Filing with discipline and clear rules. Tap Answer below to lock your score.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: sleek emerald glass shield protecting golden coins and clean geometric balance scale representing disciplined investing in Your 5-Step Foreign Asset & Crypto Tax Compliance Ritual (Module 15 Complete!)",
+      "audio_url_in": "audio/m12_6_b3_in.mp3",
+      "audio_url_gl": "audio/m12_6_b3_gl.mp3",
+      "visual_url": "img/m12_6_b3.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "FINAL DISCIPLINE CHECK",
+        "headline_in": "Your 5-Step Foreign Asset & Crypto Tax Compliance Ritual (Module",
+        "headline_gl": "Your 5-Step Foreign Asset & Crypto Tax Compliance Ritual (Module",
+        "cards": [
+          {
+            "k": "Rule",
+            "v": "Process First"
+          },
+          {
+            "k": "Risk",
+            "v": "Controlled"
+          },
+          {
+            "k": "Next",
+            "v": "Deep Read"
+          }
+        ]
+      },
+      "prompt": "Vikram bought ₹1,00,000 of crypto on an FIU-IND Indian exchange and sold it later that year for ₹85,000 (a ₹15,000 loss). The exch",
+      "prompt_gl": "Vikram bought ₹1,00,000 of crypto on an FIU-IND Indian exchange and sold it later that year for ₹85,000 (a ₹15,000 loss). The exch",
+      "options": [
+        {
+          "id": "o1",
+          "label": "It is permanently forfeited to the government as a crypto fee",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! 1% Crypto TDS under Section 194S is an advance tax credit linked to your PAN in Form 26AS, NOT an extra tax. Because Vikram had ₹0 cryp"
+        },
+        {
+          "id": "o2",
+          "label": "The exchange automatically refunds it in 7 days without filing an ITR",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! 1% Crypto TDS under Section 194S is an advance tax credit linked to your PAN in Form 26AS, NOT an extra tax. Because Vikram had ₹0 cryp"
+        },
+        {
+          "id": "o3",
+          "label": "It converts into an 8-year carry-forward loss in Schedule CFL",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! 1% Crypto TDS under Section 194S is an advance tax credit linked to your PAN in Form 26AS, NOT an extra tax. Because Vikram had ₹0 cryp"
+        },
+        {
+          "id": "o4",
+          "label": "It sits as a ₹850 tax credit in Form 26AS — filing ITR-2/3 with Schedule VDA refunds the full ₹",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "1% Crypto TDS under Section 194S is an advance tax credit linked to your PAN in Form 26AS, NOT an extra tax. Because Vikram had ₹0 crypto profit, his Secti"
+        }
+      ]
+    }
+  ]
+}

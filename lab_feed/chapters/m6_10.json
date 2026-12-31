@@ -1,0 +1,217 @@
+{
+  "chapter_id": "m6_10",
+  "mod_id": "m6",
+  "title": "Economic Moat: Why Some Companies Stay #1 for 30 Years",
+  "title_hi": "आर्थिक खाई: कुछ कंपनियाँ 30 साल तक #1 क्यों बनी रहती हैं?",
+  "engine": "statement_xray",
+  "last_verified": "2026-12",
+  "country_pack": false,
+  "disclaimer": "Educational simulation only — not investment advice.",
+  "beats": [
+    {
+      "id": "b1",
+      "label": "Why Most High-Profit Busin",
+      "aira_caption": "High profits attract copycats like bees to honey — learn the 5 real Economic Moats that let rare businesses stay #1 for 30 years",
+      "aira_caption_gl": "High profits attract copycats like bees to honey — learn the 5 real Economic Moats that let rare businesses stay #1 for 30 years",
+      "audio_script_in": "Hi, main AIRA hoon! Aaj hum seekhenge Economic Moat: Why Some Companies Stay #1 for 30 Years. High profits attract copycats like bees to honey — learn the 5 real Economic Moats that let rare businesses stay #1 for 30 years. Neeche Answer tap karke apna instinct check karo.",
+      "audio_script_gl": "Hi, I am AIRA! Today we explore Economic Moat: Why Some Companies Stay #1 for 30 Years. High profits attract copycats like bees to honey — learn the 5 real Economic Moats that let rare businesses stay #1 for 30 years. Tap Answer below to test your instinct.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean visual metaphor representing Why Most High-Profit Businesses Get Crushed — And a Few Stay #1 for 30 Years in personal finance and markets, sleek glass and matte-slate 3D objects",
+      "audio_url_in": "audio/m6_10_b1_in.mp3",
+      "audio_url_gl": "audio/m6_10_b1_gl.mp3",
+      "visual_url": "img/m6_10_b1.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "M6 · INSTINCT HOOK",
+        "headline_in": "Why Most High-Profit Businesses Get Crushed — And a Few Stay #1 ",
+        "headline_gl": "Why Most High-Profit Businesses Get Crushed — And a Few Stay #1 ",
+        "cards": [
+          {
+            "k": "Topic",
+            "v": "Beat 1/3"
+          },
+          {
+            "k": "Mode",
+            "v": "Easy"
+          },
+          {
+            "k": "Focus",
+            "v": "Intuition"
+          }
+        ]
+      },
+      "prompt": "Which financial proof best confirms that a company truly possesses a Wide Economic Moat rather than just a good marketing story?",
+      "prompt_gl": "Which financial proof best confirms that a company truly possesses a Wide Economic Moat rather than just a good marketing story?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "A high stock price above ₹5,000 per share",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Without a moat, competition erodes high returns quickly; sustaining 15%+ ROCE and resilient margins across 10 years is the clearest mat"
+        },
+        {
+          "id": "o2",
+          "label": "Frequent TV interviews by a charismatic CEO",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Without a moat, competition erodes high returns quickly; sustaining 15%+ ROCE and resilient margins across 10 years is the clearest mat"
+        },
+        {
+          "id": "o3",
+          "label": "One single quarter of 40% sales jump after a festival discount",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Without a moat, competition erodes high returns quickly; sustaining 15%+ ROCE and resilient margins across 10 years is the clearest mat"
+        },
+        {
+          "id": "o4",
+          "label": "10-year average ROCE consistently above 15% with resilient margins and steady market share",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Without a moat, competition erodes high returns quickly; sustaining 15%+ ROCE and resilient margins across 10 years is the clearest mathematical proof of a"
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "label": "Brand Moat: Only Real If C",
+      "aira_caption": "Ab khud interactive board par try karo: Brand Moat: Only Real If Customers Happily Pay Extra",
+      "aira_caption_gl": "Now try the interactive board yourself: Brand Moat: Only Real If Customers Happily Pay Extra",
+      "audio_script_in": "Ab khud try karo! Is interactive board par Brand Moat: Only Real If Customers Happily Pay Extra ka concept haath se test karo, aur phir neeche Answer tap karo.",
+      "audio_script_gl": "Now try it yourself! Interact with the live board for Brand Moat: Only Real If Customers Happily Pay Extra, then tap Answer below to check your understanding.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean 3D glowing translucent charts and geometric financial blocks representing Brand Moat: Only Real If Customers Happily Pay Extra",
+      "audio_url_in": "audio/m6_10_b2_in.mp3",
+      "audio_url_gl": "audio/m6_10_b2_gl.mp3",
+      "visual_url": "img/m6_10_b2.webp",
+      "engine": "statement_xray",
+      "diagram": {
+        "badge": "TAP ROWS TO SPOT RED FLAGS · ECONOMIC MOAT: WHY SOME ",
+        "rows": [
+          {
+            "k": "Core Metric Check",
+            "v": "Verified Healthy",
+            "flag": false
+          },
+          {
+            "k": "Hidden Leak / Trap",
+            "v": "Red Flag Detected",
+            "flag": true
+          },
+          {
+            "k": "Long-Term Sustainability",
+            "v": "Inspect Cash & Risk",
+            "flag": false
+          }
+        ]
+      },
+      "prompt": "A stock exchange becomes more useful to every trader as more buyers and sellers join, making it nearly impossible for a new exchan",
+      "prompt_gl": "A stock exchange becomes more useful to every trader as more buyers and sellers join, making it nearly impossible for a new exchan",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Network Effect",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "A Network Effect means each new user increases the platform's value for everyone else, creating a winner-takes-most liquidity flywheel."
+        },
+        {
+          "id": "o2",
+          "label": "Commodity Cyclicality",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! A Network Effect means each new user increases the platform's value for everyone else, creating a winner-takes-most liquidity flywheel."
+        },
+        {
+          "id": "o3",
+          "label": "Share Pledging",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! A Network Effect means each new user increases the platform's value for everyone else, creating a winner-takes-most liquidity flywheel."
+        },
+        {
+          "id": "o4",
+          "label": "Diworsification",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! A Network Effect means each new user increases the platform's value for everyone else, creating a winner-takes-most liquidity flywheel."
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "label": "Final Decision",
+      "aira_caption": "Final check: Apply Economic Moat: Why Some Companies Stay #1 for 30 Years with discipline and clear rules.",
+      "aira_caption_gl": "Final check: Apply Economic Moat: Why Some Companies Stay #1 for 30 Years with discipline and clear rules.",
+      "audio_script_in": "Ab ek final real-life decision check! Yaad rakho, Apply Economic Moat: Why Some Companies Stay #1 for 30 Years with discipline and clear rules. Neeche Answer tap karke apna score lock karo.",
+      "audio_script_gl": "Time for a final real-life decision check! Remember, Apply Economic Moat: Why Some Companies Stay #1 for 30 Years with discipline and clear rules. Tap Answer below to lock your score.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: sleek emerald glass shield protecting golden coins and clean geometric balance scale representing disciplined investing in Your Complete 5-Pillar Fundamental Filter (Module 9 Unlocked!)",
+      "audio_url_in": "audio/m6_10_b3_in.mp3",
+      "audio_url_gl": "audio/m6_10_b3_gl.mp3",
+      "visual_url": "img/m6_10_b3.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "FINAL DISCIPLINE CHECK",
+        "headline_in": "Your Complete 5-Pillar Fundamental Filter (Module 9 Unlocked!)",
+        "headline_gl": "Your Complete 5-Pillar Fundamental Filter (Module 9 Unlocked!)",
+        "cards": [
+          {
+            "k": "Rule",
+            "v": "Process First"
+          },
+          {
+            "k": "Risk",
+            "v": "Controlled"
+          },
+          {
+            "k": "Next",
+            "v": "Deep Read"
+          }
+        ]
+      },
+      "prompt": "Two companies make the exact same household product for ₹90. Company A sells it for ₹100, while Company B's trusted brand sells it",
+      "prompt_gl": "Two companies make the exact same household product for ₹90. Company A sells it for ₹100, while Company B's trusted brand sells it",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Higher debt-to-equity leverage",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! True Pricing Power lets a trusted brand charge a premium over identical production costs, dropping the extra ₹20 straight into profit ("
+        },
+        {
+          "id": "o2",
+          "label": "Brand Moat and true Pricing Power",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "True Pricing Power lets a trusted brand charge a premium over identical production costs, dropping the extra ₹20 straight into profit (₹30 vs ₹10)."
+        },
+        {
+          "id": "o3",
+          "label": "Cutting product safety standards",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! True Pricing Power lets a trusted brand charge a premium over identical production costs, dropping the extra ₹20 straight into profit ("
+        },
+        {
+          "id": "o4",
+          "label": "Higher auditor turnover",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! True Pricing Power lets a trusted brand charge a premium over identical production costs, dropping the extra ₹20 straight into profit ("
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,200 @@
+{
+  "chapter_id": "m10_3",
+  "mod_id": "m10",
+  "title": "Market-Cap & Factor Investing: Large, Mid, Small-Cap & Quality/Momentum Tilts",
+  "title_hi": "मार्केट-कैप और फ़ैक्टर इन्वेस्टिंग: लार्ज, मिड, स्मॉल-कैप और क्वालिटी/मोमेंटम झुकाव",
+  "engine": "allocation_buckets",
+  "last_verified": "2026-12",
+  "country_pack": false,
+  "disclaimer": "Educational simulation only — not investment advice.",
+  "beats": [
+    {
+      "id": "b1",
+      "label": "What Is Market Capitalizat",
+      "aira_caption": "Not all stocks behave the same! A giant bank moves like a cruise ship, while a tiny factory stock moves like a speedboat in a st",
+      "aira_caption_gl": "Not all stocks behave the same! A giant bank moves like a cruise ship, while a tiny factory stock moves like a speedboat in a st",
+      "audio_script_in": "Hi, main AIRA hoon! Aaj hum seekhenge Market-Cap & Factor Investing: Large, Mid, Small-Cap & Quality/Momentum Tilts. Not all stocks behave the same! A giant bank moves like a cruise ship, while a tiny factory stock moves like a speedboat in a storm. Master  Neeche Answer tap karke apna instinct check karo.",
+      "audio_script_gl": "Hi, I am AIRA! Today we explore Market-Cap & Factor Investing: Large, Mid, Small-Cap & Quality/Momentum Tilts. Not all stocks behave the same! A giant bank moves like a cruise ship, while a tiny factory stock moves like a speedboat in a storm. Master  Tap Answer below to test your instinct.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean visual metaphor representing What Is Market Capitalization — And Why Share Price Lies to Beginners in personal finance and markets, sleek glass and matte-slate 3D objects",
+      "audio_url_in": "audio/m10_3_b1_in.mp3",
+      "audio_url_gl": "audio/m10_3_b1_gl.mp3",
+      "visual_url": "img/m10_3_b1.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "M10 · INSTINCT HOOK",
+        "headline_in": "What Is Market Capitalization — And Why Share Price Lies to Begi",
+        "headline_gl": "What Is Market Capitalization — And Why Share Price Lies to Begi",
+        "cards": [
+          {
+            "k": "Topic",
+            "v": "Beat 1/3"
+          },
+          {
+            "k": "Mode",
+            "v": "Easy"
+          },
+          {
+            "k": "Focus",
+            "v": "Intuition"
+          }
+        ]
+      },
+      "prompt": "Why does pairing Momentum with Quality (or Low Volatility) work better for most long-term investors than holding Momentum alone?",
+      "prompt_gl": "Why does pairing Momentum with Quality (or Low Volatility) work better for most long-term investors than holding Momentum alone?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Because Momentum is illegal to hold by itself",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Every factor experiences 2-to-4-year cold streaks. Momentum thrives in strong bull runs yet drops sharply on reversals, while Quality/L"
+        },
+        {
+          "id": "o2",
+          "label": "Because Quality guarantees +30% returns every single month",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Every factor experiences 2-to-4-year cold streaks. Momentum thrives in strong bull runs yet drops sharply on reversals, while Quality/L"
+        },
+        {
+          "id": "o3",
+          "label": "Because pairing them eliminates all stock market risk completely",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Every factor experiences 2-to-4-year cold streaks. Momentum thrives in strong bull runs yet drops sharply on reversals, while Quality/L"
+        },
+        {
+          "id": "o4",
+          "label": "Because Factors are cyclical — Momentum leads in bull runs while Quality/Low Vol cushions sudde",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Every factor experiences 2-to-4-year cold streaks. Momentum thrives in strong bull runs yet drops sharply on reversals, while Quality/Low Volatility protec"
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "label": "The 70-20-10 Equity Engine",
+      "aira_caption": "Ab khud interactive board par try karo: The 70-20-10 Equity Engine: Building a Calm Core With Smart Growth Boosters",
+      "aira_caption_gl": "Now try the interactive board yourself: The 70-20-10 Equity Engine: Building a Calm Core With Smart Growth Boosters",
+      "audio_script_in": "Ab khud try karo! Is interactive board par The 70-20-10 Equity Engine: Building a Calm Core With Smart Growth Boosters ka concept haath se test karo, aur phir neeche Answer tap karo.",
+      "audio_script_gl": "Now try it yourself! Interact with the live board for The 70-20-10 Equity Engine: Building a Calm Core With Smart Growth Boosters, then tap Answer below to check your understanding.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean 3D glowing translucent charts and geometric financial blocks representing The 70-20-10 Equity Engine: Building a Calm Core With Smart Growth Boosters",
+      "audio_url_in": "audio/m10_3_b2_in.mp3",
+      "audio_url_gl": "audio/m10_3_b2_gl.mp3",
+      "visual_url": "img/m10_3_b2.webp",
+      "engine": "allocation_buckets",
+      "diagram": {
+        "default_eq": 60
+      },
+      "prompt": "Under SEBI's official Indian classification, which companies belong to the Mid-Cap category?",
+      "prompt_gl": "Under SEBI's official Indian classification, which companies belong to the Mid-Cap category?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Companies ranked 101 to 250 by full Market Capitalization",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "SEBI classifies Top 1–100 as Large-Cap, 101–250 as Mid-Cap, and 251 onward as Small-Cap — always based on full Market Capitalization, never on share price."
+        },
+        {
+          "id": "o2",
+          "label": "Companies ranked 1 to 100 by Market Capitalization",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! SEBI classifies Top 1–100 as Large-Cap, 101–250 as Mid-Cap, and 251 onward as Small-Cap — always based on full Market Capitalization, n"
+        },
+        {
+          "id": "o3",
+          "label": "Any stock priced between ₹100 and ₹500 per share",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! SEBI classifies Top 1–100 as Large-Cap, 101–250 as Mid-Cap, and 251 onward as Small-Cap — always based on full Market Capitalization, n"
+        },
+        {
+          "id": "o4",
+          "label": "Companies ranked 501 and below by Market Capitalization",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! SEBI classifies Top 1–100 as Large-Cap, 101–250 as Mid-Cap, and 251 onward as Small-Cap — always based on full Market Capitalization, n"
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "label": "Final Decision",
+      "aira_caption": "Final check: Apply Market-Cap & Factor Investing: Large, Mid, Small-Cap & Quality/Momentum Tilts with discipline and clear rules.",
+      "aira_caption_gl": "Final check: Apply Market-Cap & Factor Investing: Large, Mid, Small-Cap & Quality/Momentum Tilts with discipline and clear rules.",
+      "audio_script_in": "Ab ek final real-life decision check! Yaad rakho, Apply Market-Cap & Factor Investing: Large, Mid, Small-Cap & Quality/Momentum Tilts with discipline and clear rules. Neeche Answer tap karke apna score lock karo.",
+      "audio_script_gl": "Time for a final real-life decision check! Remember, Apply Market-Cap & Factor Investing: Large, Mid, Small-Cap & Quality/Momentum Tilts with discipline and clear rules. Tap Answer below to lock your score.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: sleek emerald glass shield protecting golden coins and clean geometric balance scale representing disciplined investing in 4 Permanent Rules for Market-Cap & Factor Mastery",
+      "audio_url_in": "audio/m10_3_b3_in.mp3",
+      "audio_url_gl": "audio/m10_3_b3_gl.mp3",
+      "visual_url": "img/m10_3_b3.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "FINAL DISCIPLINE CHECK",
+        "headline_in": "4 Permanent Rules for Market-Cap & Factor Mastery",
+        "headline_gl": "4 Permanent Rules for Market-Cap & Factor Mastery",
+        "cards": [
+          {
+            "k": "Rule",
+            "v": "Process First"
+          },
+          {
+            "k": "Risk",
+            "v": "Controlled"
+          },
+          {
+            "k": "Next",
+            "v": "Deep Read"
+          }
+        ]
+      },
+      "prompt": "Why do evidence-based Core & Satellite blueprints keep 70%–80% of Equity in Large-Cap/Broad Index Core and cap Small-Caps at 10%–1",
+      "prompt_gl": "Why do evidence-based Core & Satellite blueprints keep 70%–80% of Equity in Large-Cap/Broad Index Core and cap Small-Caps at 10%–1",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Because Small-Caps never go up during bull markets",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! With Small-Caps capped at 10% of Equity, even a terrifying -50% Small-Cap bear market only impacts your total Equity by -5%, letting yo"
+        },
+        {
+          "id": "o2",
+          "label": "So a brutal -55% Small-Cap crash cannot wreck your total portfolio or trigger panic selling",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "With Small-Caps capped at 10% of Equity, even a terrifying -50% Small-Cap bear market only impacts your total Equity by -5%, letting you stay calm and capt"
+        },
+        {
+          "id": "o3",
+          "label": "Because SEBI bans holding more than 15% in Small-Cap funds",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! With Small-Caps capped at 10% of Equity, even a terrifying -50% Small-Cap bear market only impacts your total Equity by -5%, letting yo"
+        },
+        {
+          "id": "o4",
+          "label": "Because Large-Cap funds have 5% expense ratios",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! With Small-Caps capped at 10% of Equity, even a terrifying -50% Small-Cap bear market only impacts your total Equity by -5%, letting yo"
+        }
+      ]
+    }
+  ]
+}

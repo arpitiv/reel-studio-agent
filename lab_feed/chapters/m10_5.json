@@ -1,0 +1,200 @@
+{
+  "chapter_id": "m10_5",
+  "mod_id": "m10",
+  "title": "Crash-Proofing Your Portfolio: Bear Markets, Sequence of Returns Risk & Dry Powder",
+  "title_hi": "अपने पोर्टफ़ोलियो को क्रैश-प्रूफ़ बनाना: बेयर मार्केट, सीक्वेंस ऑफ़ रिटर्न्स रिस्क और ड्राई पाउडर",
+  "engine": "allocation_buckets",
+  "last_verified": "2026-12",
+  "country_pack": false,
+  "disclaimer": "Educational simulation only — not investment advice.",
+  "beats": [
+    {
+      "id": "b1",
+      "label": "Why You Must Build Your Cr",
+      "aira_caption": "Two investors earn the exact same 10% average return over 20 years — yet one retires rich while the other runs completely out of",
+      "aira_caption_gl": "Two investors earn the exact same 10% average return over 20 years — yet one retires rich while the other runs completely out of",
+      "audio_script_in": "Hi, main AIRA hoon! Aaj hum seekhenge Crash-Proofing Your Portfolio: Bear Markets, Sequence of Returns Risk & Dry Powder. Two investors earn the exact same 10% average return over 20 years — yet one retires rich while the other runs completely out of money! Meet Neeche Answer tap karke apna instinct check karo.",
+      "audio_script_gl": "Hi, I am AIRA! Today we explore Crash-Proofing Your Portfolio: Bear Markets, Sequence of Returns Risk & Dry Powder. Two investors earn the exact same 10% average return over 20 years — yet one retires rich while the other runs completely out of money! Meet Tap Answer below to test your instinct.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean visual metaphor representing Why You Must Build Your Crash Shield While the Sky Is Still Sunny in personal finance and markets, sleek glass and matte-slate 3D objects",
+      "audio_url_in": "audio/m10_5_b1_in.mp3",
+      "audio_url_gl": "audio/m10_5_b1_gl.mp3",
+      "visual_url": "img/m10_5_b1.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "M10 · INSTINCT HOOK",
+        "headline_in": "Why You Must Build Your Crash Shield While the Sky Is Still Sunn",
+        "headline_gl": "Why You Must Build Your Crash Shield While the Sky Is Still Sunn",
+        "cards": [
+          {
+            "k": "Topic",
+            "v": "Beat 1/3"
+          },
+          {
+            "k": "Mode",
+            "v": "Easy"
+          },
+          {
+            "k": "Focus",
+            "v": "Intuition"
+          }
+        ]
+      },
+      "prompt": "Why did legendary investor Peter Lynch warn against hoarding 50% idle cash for years while waiting for a stock market crash?",
+      "prompt_gl": "Why did legendary investor Peter Lynch warn against hoarding 50% idle cash for years while waiting for a stock market crash?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Because banks charge 20% interest to hold cash",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Markets rise far more often than they crash. Instead of sitting in huge idle cash trying to time crashes, let your yield-earning 20%–30"
+        },
+        {
+          "id": "o2",
+          "label": "Because far more wealth is lost missing bull rallies while waiting for crashes than is lost ins",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Markets rise far more often than they crash. Instead of sitting in huge idle cash trying to time crashes, let your yield-earning 20%–30% Debt/Gold allocati"
+        },
+        {
+          "id": "o3",
+          "label": "Because stock markets never drop more than 5%",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Markets rise far more often than they crash. Instead of sitting in huge idle cash trying to time crashes, let your yield-earning 20%–30"
+        },
+        {
+          "id": "o4",
+          "label": "Because regulators forbid holding cash in bank accounts",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Markets rise far more often than they crash. Instead of sitting in huge idle cash trying to time crashes, let your yield-earning 20%–30"
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "label": "Sequence of Returns Risk: ",
+      "aira_caption": "Ab khud interactive board par try karo: Sequence of Returns Risk: Why the ORDER of Returns Can Make or Break You",
+      "aira_caption_gl": "Now try the interactive board yourself: Sequence of Returns Risk: Why the ORDER of Returns Can Make or Break You",
+      "audio_script_in": "Ab khud try karo! Is interactive board par Sequence of Returns Risk: Why the ORDER of Returns Can Make or Break You ka concept haath se test karo, aur phir neeche Answer tap karo.",
+      "audio_script_gl": "Now try it yourself! Interact with the live board for Sequence of Returns Risk: Why the ORDER of Returns Can Make or Break You, then tap Answer below to check your understanding.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean 3D glowing translucent charts and geometric financial blocks representing Sequence of Returns Risk: Why the ORDER of Returns Can Make or Break You",
+      "audio_url_in": "audio/m10_5_b2_in.mp3",
+      "audio_url_gl": "audio/m10_5_b2_gl.mp3",
+      "visual_url": "img/m10_5_b2.webp",
+      "engine": "allocation_buckets",
+      "diagram": {
+        "default_eq": 60
+      },
+      "prompt": "During a scary -30% bear market, which action is the WORST permanent mistake a young 22-year-old SIP investor can make?",
+      "prompt_gl": "During a scary -30% bear market, which action is the WORST permanent mistake a young 22-year-old SIP investor can make?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Keeping their 6-month Emergency Fund untouched in a safe bank account",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Pausing SIPs or selling at -30% guarantees you miss buying the cheapest units of the decade and locks in permanent losses right before "
+        },
+        {
+          "id": "o2",
+          "label": "Checking their portfolio only once per quarter instead of every morning",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Pausing SIPs or selling at -30% guarantees you miss buying the cheapest units of the decade and locks in permanent losses right before "
+        },
+        {
+          "id": "o3",
+          "label": "Pausing their monthly SIP or panic-selling discounted units until markets feel 'safe' again",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Pausing SIPs or selling at -30% guarantees you miss buying the cheapest units of the decade and locks in permanent losses right before recovery."
+        },
+        {
+          "id": "o4",
+          "label": "Using a small rebalancing tranche from Debt to buy discounted broad index units",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Pausing SIPs or selling at -30% guarantees you miss buying the cheapest units of the decade and locks in permanent losses right before "
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "label": "Final Decision",
+      "aira_caption": "Final check: Apply Crash-Proofing Your Portfolio: Bear Markets, Sequence of Returns Risk & Dry Powder with discipline and clear rules",
+      "aira_caption_gl": "Final check: Apply Crash-Proofing Your Portfolio: Bear Markets, Sequence of Returns Risk & Dry Powder with discipline and clear rules",
+      "audio_script_in": "Ab ek final real-life decision check! Yaad rakho, Apply Crash-Proofing Your Portfolio: Bear Markets, Sequence of Returns Risk & Dry Powder with discipline and clear rules. Neeche Answer tap karke apna score lock karo.",
+      "audio_script_gl": "Time for a final real-life decision check! Remember, Apply Crash-Proofing Your Portfolio: Bear Markets, Sequence of Returns Risk & Dry Powder with discipline and clear rules. Tap Answer below to lock your score.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: sleek emerald glass shield protecting golden coins and clean geometric balance scale representing disciplined investing in Your Complete Bear-Market Survival Architecture",
+      "audio_url_in": "audio/m10_5_b3_in.mp3",
+      "audio_url_gl": "audio/m10_5_b3_gl.mp3",
+      "visual_url": "img/m10_5_b3.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "FINAL DISCIPLINE CHECK",
+        "headline_in": "Your Complete Bear-Market Survival Architecture",
+        "headline_gl": "Your Complete Bear-Market Survival Architecture",
+        "cards": [
+          {
+            "k": "Rule",
+            "v": "Process First"
+          },
+          {
+            "k": "Risk",
+            "v": "Controlled"
+          },
+          {
+            "k": "Next",
+            "v": "Deep Read"
+          }
+        ]
+      },
+      "prompt": "Why should you NEVER dip into your 6-month Emergency Fund to buy cheap stocks during a -35% market crash?",
+      "prompt_gl": "Why should you NEVER dip into your 6-month Emergency Fund to buy cheap stocks during a -35% market crash?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Because Emergency Fund cash earns 25% interest",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Your Emergency Fund is your survival firewall. Keeping it intact during recessions ensures a job loss or medical bill NEVER forces you "
+        },
+        {
+          "id": "o2",
+          "label": "Because you are not legally allowed to invest bank savings",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Your Emergency Fund is your survival firewall. Keeping it intact during recessions ensures a job loss or medical bill NEVER forces you "
+        },
+        {
+          "id": "o3",
+          "label": "Because stocks always bounce back within 48 hours",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Your Emergency Fund is your survival firewall. Keeping it intact during recessions ensures a job loss or medical bill NEVER forces you "
+        },
+        {
+          "id": "o4",
+          "label": "Because recessions and crashes often trigger layoffs — without Emergency Cash, you could be for",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Your Emergency Fund is your survival firewall. Keeping it intact during recessions ensures a job loss or medical bill NEVER forces you to liquidate your eq"
+        }
+      ]
+    }
+  ]
+}

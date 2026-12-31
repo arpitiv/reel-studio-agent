@@ -1,0 +1,217 @@
+{
+  "chapter_id": "m7_6",
+  "mod_id": "m7",
+  "title": "Banking & NBFC Sector: NIM, CASA, GNPA & Credit Cost Explained",
+  "title_hi": "बैंकिंग और एनबीएफ़सी सेक्टर: एनआईएम, कासा, जीएनपीए और क्रेडिट कॉस्ट को समझें",
+  "engine": "statement_xray",
+  "last_verified": "2026-12",
+  "country_pack": false,
+  "disclaimer": "Educational simulation only — not investment advice.",
+  "beats": [
+    {
+      "id": "b1",
+      "label": "Why Normal Financial Ratio",
+      "aira_caption": "Banking makes up over one-third of the entire Nifty 50 — yet normal ratios like Debt-to-Equity completely fail on banks! Let us ",
+      "aira_caption_gl": "Banking makes up over one-third of the entire Nifty 50 — yet normal ratios like Debt-to-Equity completely fail on banks! Let us ",
+      "audio_script_in": "Hi, main AIRA hoon! Aaj hum seekhenge Banking & NBFC Sector: NIM, CASA, GNPA & Credit Cost Explained. Banking makes up over one-third of the entire Nifty 50 — yet normal ratios like Debt-to-Equity completely fail on banks! Let us decode NIM,  Neeche Answer tap karke apna instinct check karo.",
+      "audio_script_gl": "Hi, I am AIRA! Today we explore Banking & NBFC Sector: NIM, CASA, GNPA & Credit Cost Explained. Banking makes up over one-third of the entire Nifty 50 — yet normal ratios like Debt-to-Equity completely fail on banks! Let us decode NIM,  Tap Answer below to test your instinct.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean visual metaphor representing Why Normal Financial Ratios Fail on Banks & NBFCs in personal finance and markets, sleek glass and matte-slate 3D objects",
+      "audio_url_in": "audio/m7_6_b1_in.mp3",
+      "audio_url_gl": "audio/m7_6_b1_gl.mp3",
+      "visual_url": "img/m7_6_b1.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "M7 · INSTINCT HOOK",
+        "headline_in": "Why Normal Financial Ratios Fail on Banks & NBFCs",
+        "headline_gl": "Why Normal Financial Ratios Fail on Banks & NBFCs",
+        "cards": [
+          {
+            "k": "Topic",
+            "v": "Beat 1/3"
+          },
+          {
+            "k": "Mode",
+            "v": "Easy"
+          },
+          {
+            "k": "Focus",
+            "v": "Intuition"
+          }
+        ]
+      },
+      "prompt": "Why does a high CASA Ratio (above 40%) give an Indian bank a powerful long-term competitive advantage?",
+      "prompt_gl": "Why does a high CASA Ratio (above 40%) give an Indian bank a powerful long-term competitive advantage?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Because CASA accounts force customers to buy the bank's shares",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Cheaper raw-material funding (CASA) widens the bank's interest spread safely, letting it lend to reliable prime borrowers at competitiv"
+        },
+        {
+          "id": "o2",
+          "label": "Because CASA eliminates all bad loans automatically",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Cheaper raw-material funding (CASA) widens the bank's interest spread safely, letting it lend to reliable prime borrowers at competitiv"
+        },
+        {
+          "id": "o3",
+          "label": "Because Current (0%) and Savings (~3%) deposits are the cheapest funding source, helping the ba",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Cheaper raw-material funding (CASA) widens the bank's interest spread safely, letting it lend to reliable prime borrowers at competitive rates."
+        },
+        {
+          "id": "o4",
+          "label": "Because CASA accounts are exempt from RBI oversight",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Cheaper raw-material funding (CASA) widens the bank's interest spread safely, letting it lend to reliable prime borrowers at competitiv"
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "label": "CASA Ratio: Why Savings & ",
+      "aira_caption": "Ab khud interactive board par try karo: CASA Ratio: Why Savings & Current Accounts Are a Bank's Secret Weapon",
+      "aira_caption_gl": "Now try the interactive board yourself: CASA Ratio: Why Savings & Current Accounts Are a Bank's Secret Weapon",
+      "audio_script_in": "Ab khud try karo! Is interactive board par CASA Ratio: Why Savings & Current Accounts Are a Bank's Secret Weapon ka concept haath se test karo, aur phir neeche Answer tap karo.",
+      "audio_script_gl": "Now try it yourself! Interact with the live board for CASA Ratio: Why Savings & Current Accounts Are a Bank's Secret Weapon, then tap Answer below to check your understanding.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean 3D glowing translucent charts and geometric financial blocks representing CASA Ratio: Why Savings & Current Accounts Are a Bank's Secret Weapon",
+      "audio_url_in": "audio/m7_6_b2_in.mp3",
+      "audio_url_gl": "audio/m7_6_b2_gl.mp3",
+      "visual_url": "img/m7_6_b2.webp",
+      "engine": "statement_xray",
+      "diagram": {
+        "badge": "TAP ROWS TO SPOT RED FLAGS · BANKING & NBFC SECTOR: N",
+        "rows": [
+          {
+            "k": "Core Metric Check",
+            "v": "Verified Healthy",
+            "flag": false
+          },
+          {
+            "k": "Hidden Leak / Trap",
+            "v": "Red Flag Detected",
+            "flag": true
+          },
+          {
+            "k": "Long-Term Sustainability",
+            "v": "Inspect Cash & Risk",
+            "flag": false
+          }
+        ]
+      },
+      "prompt": "A bank reports an impressive 1.8% ROA (Return on Assets). Why do banking analysts consider 1.8% ROA elite rather than low?",
+      "prompt_gl": "A bank reports an impressive 1.8% ROA (Return on Assets). Why do banking analysts consider 1.8% ROA elite rather than low?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Because banks are legally capped at 2% total revenue",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Banks hold ~10x assets per unit of equity, so 1.8% ROA translates into ~18% ROE without needing reckless leverage."
+        },
+        {
+          "id": "o2",
+          "label": "Because ROA ignores all interest income",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Banks hold ~10x assets per unit of equity, so 1.8% ROA translates into ~18% ROE without needing reckless leverage."
+        },
+        {
+          "id": "o3",
+          "label": "Because banks have zero employees or branch expenses",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Banks hold ~10x assets per unit of equity, so 1.8% ROA translates into ~18% ROE without needing reckless leverage."
+        },
+        {
+          "id": "o4",
+          "label": "Because banks normally operate at ~10x asset-to-equity leverage, turning 1.8% ROA into a stella",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Banks hold ~10x assets per unit of equity, so 1.8% ROA translates into ~18% ROE without needing reckless leverage."
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "label": "Final Decision",
+      "aira_caption": "Final check: Apply Banking & NBFC Sector: NIM, CASA, GNPA & Credit Cost Explained with discipline and clear rules.",
+      "aira_caption_gl": "Final check: Apply Banking & NBFC Sector: NIM, CASA, GNPA & Credit Cost Explained with discipline and clear rules.",
+      "audio_script_in": "Ab ek final real-life decision check! Yaad rakho, Apply Banking & NBFC Sector: NIM, CASA, GNPA & Credit Cost Explained with discipline and clear rules. Neeche Answer tap karke apna score lock karo.",
+      "audio_script_gl": "Time for a final real-life decision check! Remember, Apply Banking & NBFC Sector: NIM, CASA, GNPA & Credit Cost Explained with discipline and clear rules. Tap Answer below to lock your score.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: sleek emerald glass shield protecting golden coins and clean geometric balance scale representing disciplined investing in Your 5-Minute Bank & NBFC Analysis Scorecard",
+      "audio_url_in": "audio/m7_6_b3_in.mp3",
+      "audio_url_gl": "audio/m7_6_b3_gl.mp3",
+      "visual_url": "img/m7_6_b3.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "FINAL DISCIPLINE CHECK",
+        "headline_in": "Your 5-Minute Bank & NBFC Analysis Scorecard",
+        "headline_gl": "Your 5-Minute Bank & NBFC Analysis Scorecard",
+        "cards": [
+          {
+            "k": "Rule",
+            "v": "Process First"
+          },
+          {
+            "k": "Risk",
+            "v": "Controlled"
+          },
+          {
+            "k": "Next",
+            "v": "Deep Read"
+          }
+        ]
+      },
+      "prompt": "What is the biggest warning sign when a small bank suddenly grows its loan book by 40% every year while peers grow at 15%?",
+      "prompt_gl": "What is the biggest warning sign when a small bank suddenly grows its loan book by 40% every year while peers grow at 15%?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "It may be loosening credit checks and lending to risky borrowers whose defaults will erupt into",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Fresh loans rarely default immediately, so reckless underwriting masks hidden bad loans for 12–24 months before Credit Cost and GNPA spike."
+        },
+        {
+          "id": "o2",
+          "label": "It means the bank has eliminated all Credit Cost permanently",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Fresh loans rarely default immediately, so reckless underwriting masks hidden bad loans for 12–24 months before Credit Cost and GNPA sp"
+        },
+        {
+          "id": "o3",
+          "label": "It guarantees the bank's P/B ratio will stay below 1.0x forever",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Fresh loans rarely default immediately, so reckless underwriting masks hidden bad loans for 12–24 months before Credit Cost and GNPA sp"
+        },
+        {
+          "id": "o4",
+          "label": "It means the bank no longer needs Capital Adequacy (CAR)",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Fresh loans rarely default immediately, so reckless underwriting masks hidden bad loans for 12–24 months before Credit Cost and GNPA sp"
+        }
+      ]
+    }
+  ]
+}

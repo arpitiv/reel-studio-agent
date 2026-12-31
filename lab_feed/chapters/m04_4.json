@@ -1,0 +1,200 @@
+{
+  "chapter_id": "m04_4",
+  "mod_id": "m04",
+  "title": "Core-Satellite Portfolios, Retirement Planning, Rebalancing & SWP",
+  "title_hi": "कोर-सैटेलाइट पोर्टफोलियो, रिटायरमेंट प्लानिंग, रीबैलेंसिंग और SWP",
+  "engine": "allocation_buckets",
+  "last_verified": "2026-12",
+  "country_pack": true,
+  "disclaimer": "Educational simulation only — not investment advice.",
+  "beats": [
+    {
+      "id": "b1",
+      "label": "The 80/20 Core-Satellite B",
+      "aira_caption": "Buying random good funds does not build a portfolio — Asset Allocation, annual Rebalancing, and a 3-year Glide Path decide 90% o",
+      "aira_caption_gl": "Buying random good funds does not build a portfolio — Asset Allocation, annual Rebalancing, and a 3-year Glide Path decide 90% o",
+      "audio_script_in": "Hi, main AIRA hoon! Aaj hum seekhenge Core-Satellite Portfolios, Retirement Planning, Rebalancing & SWP. Buying random good funds does not build a portfolio — Asset Allocation, annual Rebalancing, and a 3-year Glide Path decide 90% of your real- Neeche Answer tap karke apna instinct check karo.",
+      "audio_script_gl": "Hi, I am AIRA! Today we explore Core-Satellite Portfolios, Retirement Planning, Rebalancing & SWP. Buying random good funds does not build a portfolio — Asset Allocation, annual Rebalancing, and a 3-year Glide Path decide 90% of your real- Tap Answer below to test your instinct.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean visual metaphor representing The 80/20 Core-Satellite Blueprint Used by Pros in personal finance and markets, sleek glass and matte-slate 3D objects",
+      "audio_url_in": "audio/m04_4_b1_in.mp3",
+      "audio_url_gl": "audio/m04_4_b1_gl.mp3",
+      "visual_url": "img/m04_4_b1.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "M04 · INSTINCT HOOK",
+        "headline_in": "The 80/20 Core-Satellite Blueprint Used by Pros",
+        "headline_gl": "The 80/20 Core-Satellite Blueprint Used by Pros",
+        "cards": [
+          {
+            "k": "Topic",
+            "v": "Beat 1/3"
+          },
+          {
+            "k": "Mode",
+            "v": "Easy"
+          },
+          {
+            "k": "Focus",
+            "v": "Intuition"
+          }
+        ]
+      },
+      "prompt": "Your daughter's university fee of ₹25 lakh is due in 2.5 years, and the corpus is currently 100% in an Equity Index Fund. What cri",
+      "prompt_gl": "Your daughter's university fee of ₹25 lakh is due in 2.5 years, and the corpus is currently 100% in an Equity Index Fund. What cri",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Inflation risk — shift into 100% small-cap stocks to double it quickly",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! A sudden 30% market crash right before a 2.5-year deadline can destroy your goal; shifting to safe debt/cash protects the finish line."
+        },
+        {
+          "id": "o2",
+          "label": "Currency risk — move 100% into physical gold coins immediately",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! A sudden 30% market crash right before a 2.5-year deadline can destroy your goal; shifting to safe debt/cash protects the finish line."
+        },
+        {
+          "id": "o3",
+          "label": "Sequence Risk — activate the 3-Year Glide Path now and shift the corpus into safe Liquid/Debt f",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "A sudden 30% market crash right before a 2.5-year deadline can destroy your goal; shifting to safe debt/cash protects the finish line."
+        },
+        {
+          "id": "o4",
+          "label": "Zero risk — equity funds are guaranteed to rise over any 2.5-year period",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! A sudden 30% market crash right before a 2.5-year deadline can destroy your goal; shifting to safe debt/cash protects the finish line."
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "label": "Goal Bucketing: Give Every",
+      "aira_caption": "Ab khud interactive board par try karo: Goal Bucketing: Give Every Rupee a Job and a Deadline",
+      "aira_caption_gl": "Now try the interactive board yourself: Goal Bucketing: Give Every Rupee a Job and a Deadline",
+      "audio_script_in": "Ab khud try karo! Is interactive board par Goal Bucketing: Give Every Rupee a Job and a Deadline ka concept haath se test karo, aur phir neeche Answer tap karo.",
+      "audio_script_gl": "Now try it yourself! Interact with the live board for Goal Bucketing: Give Every Rupee a Job and a Deadline, then tap Answer below to check your understanding.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean 3D glowing translucent charts and geometric financial blocks representing Goal Bucketing: Give Every Rupee a Job and a Deadline",
+      "audio_url_in": "audio/m04_4_b2_in.mp3",
+      "audio_url_gl": "audio/m04_4_b2_gl.mp3",
+      "visual_url": "img/m04_4_b2.webp",
+      "engine": "allocation_buckets",
+      "diagram": {
+        "default_eq": 60
+      },
+      "prompt": "Why is a ₹50,000/month SWP from an equity-oriented fund typically far more tax-efficient than earning ₹50,000/month in Bank FD int",
+      "prompt_gl": "Why is a ₹50,000/month SWP from an equity-oriented fund typically far more tax-efficient than earning ₹50,000/month in Bank FD int",
+      "options": [
+        {
+          "id": "o1",
+          "label": "SWP withdrawals are completely illegal to tax under Indian law",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! FD interest is 100% taxed at your slab rate every year, whereas SWP taxes only the capital gain portion of each redemption."
+        },
+        {
+          "id": "o2",
+          "label": "In an SWP, your original principal portion is tax-free and only the smaller capital gain slice ",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "FD interest is 100% taxed at your slab rate every year, whereas SWP taxes only the capital gain portion of each redemption."
+        },
+        {
+          "id": "o3",
+          "label": "Bank FDs charge a 50% flat tax on every senior citizen",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! FD interest is 100% taxed at your slab rate every year, whereas SWP taxes only the capital gain portion of each redemption."
+        },
+        {
+          "id": "o4",
+          "label": "SWP payouts never reduce the number of mutual fund units you own",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! FD interest is 100% taxed at your slab rate every year, whereas SWP taxes only the capital gain portion of each redemption."
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "label": "Final Decision",
+      "aira_caption": "Final check: ['Build an 80/20 Core-Satellite portfolio using Equity (growth), Debt (brakes), and 5%–10% Gold (crisis hedge), separate",
+      "aira_caption_gl": "Final check: ['Build an 80/20 Core-Satellite portfolio using Equity (growth), Debt (brakes), and 5%–10% Gold (crisis hedge), separate",
+      "audio_script_in": "Ab ek final real-life decision check! Yaad rakho, ['Build an 80/20 Core-Satellite portfolio using Equity (growth), Debt (brakes), and 5%–10% Gold (crisis hedge), separated strictly Neeche Answer tap karke apna score lock karo.",
+      "audio_script_gl": "Time for a final real-life decision check! Remember, ['Build an 80/20 Core-Satellite portfolio using Equity (growth), Debt (brakes), and 5%–10% Gold (crisis hedge), separated strictly Tap Answer below to lock your score.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: sleek emerald glass shield protecting golden coins and clean geometric balance scale representing disciplined investing in Your 1-Page Investment Policy Statement (IPS)",
+      "audio_url_in": "audio/m04_4_b3_in.mp3",
+      "audio_url_gl": "audio/m04_4_b3_gl.mp3",
+      "visual_url": "img/m04_4_b3.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "FINAL DISCIPLINE CHECK",
+        "headline_in": "Your 1-Page Investment Policy Statement (IPS)",
+        "headline_gl": "Your 1-Page Investment Policy Statement (IPS)",
+        "cards": [
+          {
+            "k": "Rule",
+            "v": "Process First"
+          },
+          {
+            "k": "Risk",
+            "v": "Controlled"
+          },
+          {
+            "k": "Next",
+            "v": "Deep Read"
+          }
+        ]
+      },
+      "prompt": "In March, you hold ₹12 lakh in a Nifty 50 Index Fund bought 3 years ago with ₹2.5 lakh in unrealized profit. How does Legal LTCG T",
+      "prompt_gl": "In March, you hold ₹12 lakh in a Nifty 50 Index Fund bought 3 years ago with ₹2.5 lakh in unrealized profit. How does Legal LTCG T",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Sell just enough units to book ~₹1.20 lakh tax-free LTCG (under the ₹1.25L annual limit) and bu",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Booking up to ₹1.25L of tax-free equity LTCG each year permanently raises your purchase cost basis, saving ~₹15,000/year in future tax."
+        },
+        {
+          "id": "o2",
+          "label": "Sell everything and hide the cash at home so no capital gain is ever reported",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Booking up to ₹1.25L of tax-free equity LTCG each year permanently raises your purchase cost basis, saving ~₹15,000/year in future tax."
+        },
+        {
+          "id": "o3",
+          "label": "Switch into a Regular Plan so the broker pays your income tax for you",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Booking up to ₹1.25L of tax-free equity LTCG each year permanently raises your purchase cost basis, saving ~₹15,000/year in future tax."
+        },
+        {
+          "id": "o4",
+          "label": "Never sell a single unit until you reach ₹5 crore so all gains become tax-free",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Booking up to ₹1.25L of tax-free equity LTCG each year permanently raises your purchase cost basis, saving ~₹15,000/year in future tax."
+        }
+      ]
+    }
+  ]
+}

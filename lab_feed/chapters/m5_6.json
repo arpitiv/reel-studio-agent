@@ -1,0 +1,216 @@
+{
+  "chapter_id": "m5_6",
+  "mod_id": "m5",
+  "title": "Confirmation Bias & Echo Chambers: Surviving Finfluencer Noise",
+  "title_hi": "कन्फर्मेशन बायस और इको चैंबर: फिनफ्लुएंसर शोर से कैसे बचें",
+  "engine": "scenario_visual_card",
+  "last_verified": "2026-12",
+  "country_pack": false,
+  "disclaimer": "Educational simulation only — not investment advice.",
+  "beats": [
+    {
+      "id": "b1",
+      "label": "Why Your Own Brain Hides R",
+      "aira_caption": "Imagine Priya, a college student who falls in love with a hyped electric-vehicle stock after watching two excited reels.",
+      "aira_caption_gl": "Imagine Priya, a college student who falls in love with a hyped electric-vehicle stock after watching two excited reels.",
+      "audio_script_in": "Hi, main AIRA hoon! Aaj hum seekhenge Confirmation Bias & Echo Chambers: Surviving Finfluencer Noise. Imagine Priya, a college student who falls in love with a hyped electric-vehicle stock after watching two excited reels. Neeche Answer tap karke apna instinct check karo.",
+      "audio_script_gl": "Hi, I am AIRA! Today we explore Confirmation Bias & Echo Chambers: Surviving Finfluencer Noise. Imagine Priya, a college student who falls in love with a hyped electric-vehicle stock after watching two excited reels. Tap Answer below to test your instinct.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean visual metaphor representing Why Your Own Brain Hides Red Warning Signs From You in personal finance and markets, sleek glass and matte-slate 3D objects",
+      "audio_url_in": "audio/m5_6_b1_in.mp3",
+      "audio_url_gl": "audio/m5_6_b1_gl.mp3",
+      "visual_url": "img/m5_6_b1.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "M5 · INSTINCT HOOK",
+        "headline_in": "Why Your Own Brain Hides Red Warning Signs From You",
+        "headline_gl": "Why Your Own Brain Hides Red Warning Signs From You",
+        "cards": [
+          {
+            "k": "Topic",
+            "v": "Beat 1/3"
+          },
+          {
+            "k": "Mode",
+            "v": "Easy"
+          },
+          {
+            "k": "Focus",
+            "v": "Intuition"
+          }
+        ]
+      },
+      "prompt": "How does a 'Pre-Mortem' help defeat Confirmation Bias before you buy a stock?",
+      "prompt_gl": "How does a 'Pre-Mortem' help defeat Confirmation Bias before you buy a stock?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "It predicts the exact closing price six months from today",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Spot on! Assuming failure has already happened lowers your ego's guard and boosts risk detection by over 30% before cash is risked."
+        },
+        {
+          "id": "o2",
+          "label": "It guarantees the stock will never hit your Stop-Loss",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Spot on! Assuming failure has already happened lowers your ego's guard and boosts risk detection by over 30% before cash is risked."
+        },
+        {
+          "id": "o3",
+          "label": "It tells you which Telegram tip group has the most members",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Spot on! Assuming failure has already happened lowers your ego's guard and boosts risk detection by over 30% before cash is risked."
+        },
+        {
+          "id": "o4",
+          "label": "It assumes the stock already crashed -40% six months ahead, turning off ego defense so you spot",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Spot on! Assuming failure has already happened lowers your ego's guard and boosts risk detection by over 30% before cash is risked."
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "label": "How Algorithms Turn One Op",
+      "aira_caption": "Ab khud interactive board par try karo: How Algorithms Turn One Opinion Into Fifty Echoes",
+      "aira_caption_gl": "Now try the interactive board yourself: How Algorithms Turn One Opinion Into Fifty Echoes",
+      "audio_script_in": "Ab khud try karo! Is interactive board par How Algorithms Turn One Opinion Into Fifty Echoes ka concept haath se test karo, aur phir neeche Answer tap karo.",
+      "audio_script_gl": "Now try it yourself! Interact with the live board for How Algorithms Turn One Opinion Into Fifty Echoes, then tap Answer below to check your understanding.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean 3D glowing translucent charts and geometric financial blocks representing How Algorithms Turn One Opinion Into Fifty Echoes",
+      "audio_url_in": "audio/m5_6_b2_in.mp3",
+      "audio_url_gl": "audio/m5_6_b2_gl.mp3",
+      "visual_url": "img/m5_6_b2.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "CONFIRMATION BIAS & ECHO CHAMBERS: S",
+        "headline_in": "How Algorithms Turn One Opinion Into Fifty Echoes",
+        "headline_gl": "How Algorithms Turn One Opinion Into Fifty Echoes",
+        "cards": [
+          {
+            "k": "Focus",
+            "v": "Easy Mode"
+          },
+          {
+            "k": "Step",
+            "v": "Beat 2/3"
+          },
+          {
+            "k": "Goal",
+            "v": "Clarity"
+          }
+        ]
+      },
+      "prompt": "What is the key difference between a 'Scientist Brain' and a 'Defense Lawyer Brain' when a stock you own drops?",
+      "prompt_gl": "What is the key difference between a 'Scientist Brain' and a 'Defense Lawyer Brain' when a stock you own drops?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "A Scientist tests a hypothesis, checks live data, and exits cleanly if disproved; a Lawyer hide",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Correct! Trading like a scientist separates your self-worth from any single trade so you can obey your rules calmly."
+        },
+        {
+          "id": "o2",
+          "label": "A Scientist never uses a Stop-Loss, while a Lawyer always uses one",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Correct! Trading like a scientist separates your self-worth from any single trade so you can obey your rules calmly."
+        },
+        {
+          "id": "o3",
+          "label": "A Scientist only buys penny stocks, while a Lawyer buys blue chips",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Correct! Trading like a scientist separates your self-worth from any single trade so you can obey your rules calmly."
+        },
+        {
+          "id": "o4",
+          "label": "There is no difference — both hold losing stocks forever",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Correct! Trading like a scientist separates your self-worth from any single trade so you can obey your rules calmly."
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "label": "Final Decision",
+      "aira_caption": "Final check: Apply Confirmation Bias & Echo Chambers: Surviving Finfluencer Noise with discipline and clear rules.",
+      "aira_caption_gl": "Final check: Apply Confirmation Bias & Echo Chambers: Surviving Finfluencer Noise with discipline and clear rules.",
+      "audio_script_in": "Ab ek final real-life decision check! Yaad rakho, Apply Confirmation Bias & Echo Chambers: Surviving Finfluencer Noise with discipline and clear rules. Neeche Answer tap karke apna score lock karo.",
+      "audio_script_gl": "Time for a final real-life decision check! Remember, Apply Confirmation Bias & Echo Chambers: Surviving Finfluencer Noise with discipline and clear rules. Tap Answer below to lock your score.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: sleek emerald glass shield protecting golden coins and clean geometric balance scale representing disciplined investing in Your 4-Rule Truth Shield Against Confirmation Bias",
+      "audio_url_in": "audio/m5_6_b3_in.mp3",
+      "audio_url_gl": "audio/m5_6_b3_gl.mp3",
+      "visual_url": "img/m5_6_b3.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "FINAL DISCIPLINE CHECK",
+        "headline_in": "Your 4-Rule Truth Shield Against Confirmation Bias",
+        "headline_gl": "Your 4-Rule Truth Shield Against Confirmation Bias",
+        "cards": [
+          {
+            "k": "Rule",
+            "v": "Process First"
+          },
+          {
+            "k": "Risk",
+            "v": "Controlled"
+          },
+          {
+            "k": "Next",
+            "v": "Deep Read"
+          }
+        ]
+      },
+      "prompt": "Every popular creator on your feed is calling Stock Y a 'Strong Buy,' yet its daily chart just sliced cleanly below your written R",
+      "prompt_gl": "Every popular creator on your feed is calling Stock Y a 'Strong Buy,' yet its daily chart just sliced cleanly below your written R",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Watch ten more bullish videos to calm your nerves and cancel the Stop-Loss",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Exact! Price is the ultimate lie detector. Commentators lose nothing if they are wrong; your Stop-Loss protects your real capital."
+        },
+        {
+          "id": "o2",
+          "label": "Trust Price Action and obey your written Red Stop-Loss — opinions are free, while price reflect",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Exact! Price is the ultimate lie detector. Commentators lose nothing if they are wrong; your Stop-Loss protects your real capital."
+        },
+        {
+          "id": "o3",
+          "label": "Double your position size to prove the market wrong",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Exact! Price is the ultimate lie detector. Commentators lose nothing if they are wrong; your Stop-Loss protects your real capital."
+        },
+        {
+          "id": "o4",
+          "label": "Post an angry comment asking the creator what to do next",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Exact! Price is the ultimate lie detector. Commentators lose nothing if they are wrong; your Stop-Loss protects your real capital."
+        }
+      ]
+    }
+  ]
+}

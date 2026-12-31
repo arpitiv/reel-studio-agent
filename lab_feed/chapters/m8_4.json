@@ -1,0 +1,201 @@
+{
+  "chapter_id": "m8_4",
+  "mod_id": "m8",
+  "title": "Call Options Explained Like a House Booking Token (Buyer vs Seller)",
+  "title_hi": "कॉल ऑप्शंस की आसान समझ: मकान के बुकिंग टोकन जैसा गणित (खरीदार बनाम विक्रेता)",
+  "engine": "options_payoff_lab",
+  "last_verified": "2026-12",
+  "country_pack": true,
+  "disclaimer": "Educational simulation only — not investment advice.",
+  "beats": [
+    {
+      "id": "b1",
+      "label": "How a ₹2 Lakh House Bookin",
+      "aira_caption": "Forget scary option chains! Understand Call Options permanently in 5 minutes using a simple ₹2 lakh House Booking Token — includ",
+      "aira_caption_gl": "Forget scary option chains! Understand Call Options permanently in 5 minutes using a simple ₹2 lakh House Booking Token — includ",
+      "audio_script_in": "Hi, main AIRA hoon! Aaj hum seekhenge Call Options Explained Like a House Booking Token (Buyer vs Seller). Forget scary option chains! Understand Call Options permanently in 5 minutes using a simple ₹2 lakh House Booking Token — including Breakeve Neeche Answer tap karke apna instinct check karo.",
+      "audio_script_gl": "Hi, I am AIRA! Today we explore Call Options Explained Like a House Booking Token (Buyer vs Seller). Forget scary option chains! Understand Call Options permanently in 5 minutes using a simple ₹2 lakh House Booking Token — including Breakeve Tap Answer below to test your instinct.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean visual metaphor representing How a ₹2 Lakh House Booking Token Explains Call Options Forever! in personal finance and markets, sleek glass and matte-slate 3D objects",
+      "audio_url_in": "audio/m8_4_b1_in.mp3",
+      "audio_url_gl": "audio/m8_4_b1_gl.mp3",
+      "visual_url": "img/m8_4_b1.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "M8 · INSTINCT HOOK",
+        "headline_in": "How a ₹2 Lakh House Booking Token Explains Call Options Forever!",
+        "headline_gl": "How a ₹2 Lakh House Booking Token Explains Call Options Forever!",
+        "cards": [
+          {
+            "k": "Topic",
+            "v": "Beat 1/3"
+          },
+          {
+            "k": "Mode",
+            "v": "Easy"
+          },
+          {
+            "k": "Focus",
+            "v": "Intuition"
+          }
+        ]
+      },
+      "prompt": "You buy 1 lot (500 shares) of a ₹2,000 Call Option for ₹40 premium (total ₹20,000 paid). On Expiry Day, the stock crashes to ₹1,40",
+      "prompt_gl": "You buy 1 lot (500 shares) of a ₹2,000 Call Option for ₹40 premium (total ₹20,000 paid). On Expiry Day, the stock crashes to ₹1,40",
+      "options": [
+        {
+          "id": "o1",
+          "label": "₹20,000 (strictly capped at the upfront Option Premium paid)",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "A Call Option grants the Right, not Obligation, to buy. When the stock crashes below Strike, you simply let it expire and lose ONLY the ₹20,000 premium pai"
+        },
+        {
+          "id": "o2",
+          "label": "₹3,00,000 (because the stock fell ₹600 per share)",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! A Call Option grants the Right, not Obligation, to buy. When the stock crashes below Strike, you simply let it expire and lose ONLY the"
+        },
+        {
+          "id": "o3",
+          "label": "₹3,20,000 (stock drop plus premium)",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! A Call Option grants the Right, not Obligation, to buy. When the stock crashes below Strike, you simply let it expire and lose ONLY the"
+        },
+        {
+          "id": "o4",
+          "label": "₹0 (the exchange refunds your premium when a stock crashes)",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! A Call Option grants the Right, not Obligation, to buy. When the stock crashes below Strike, you simply let it expire and lose ONLY the"
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "label": "When Price Rockets Higher:",
+      "aira_caption": "Ab khud interactive board par try karo: When Price Rockets Higher: How a Small Token Multiplies!",
+      "aira_caption_gl": "Now try the interactive board yourself: When Price Rockets Higher: How a Small Token Multiplies!",
+      "audio_script_in": "Ab khud try karo! Is interactive board par When Price Rockets Higher: How a Small Token Multiplies! ka concept haath se test karo, aur phir neeche Answer tap karo.",
+      "audio_script_gl": "Now try it yourself! Interact with the live board for When Price Rockets Higher: How a Small Token Multiplies!, then tap Answer below to check your understanding.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean 3D glowing translucent charts and geometric financial blocks representing When Price Rockets Higher: How a Small Token Multiplies!",
+      "audio_url_in": "audio/m8_4_b2_in.mp3",
+      "audio_url_gl": "audio/m8_4_b2_gl.mp3",
+      "visual_url": "img/m8_4_b2.webp",
+      "engine": "options_payoff_lab",
+      "diagram": {
+        "strike": 100,
+        "premium": 5
+      },
+      "prompt": "Why does NSE require a naked Call Option Seller to deposit roughly ₹1,50,000 margin, while the Call Buyer only pays the ₹25,000 pr",
+      "prompt_gl": "Why does NSE require a naked Call Option Seller to deposit roughly ₹1,50,000 margin, while the Call Buyer only pays the ₹25,000 pr",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Because Call Sellers are never allowed to make a profit",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! A Call Buyer's maximum loss is already paid upfront, whereas a naked Call Seller faces unlimited losses if the stock rallies sharply — "
+        },
+        {
+          "id": "o2",
+          "label": "Because the Call Seller has a binding obligation with unlimited upside loss risk if the stock s",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "A Call Buyer's maximum loss is already paid upfront, whereas a naked Call Seller faces unlimited losses if the stock rallies sharply — requiring full margi"
+        },
+        {
+          "id": "o3",
+          "label": "Because Call Buyers own 100% of the underlying company",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! A Call Buyer's maximum loss is already paid upfront, whereas a naked Call Seller faces unlimited losses if the stock rallies sharply — "
+        },
+        {
+          "id": "o4",
+          "label": "Because Call Sellers receive quarterly dividends from the exchange",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! A Call Buyer's maximum loss is already paid upfront, whereas a naked Call Seller faces unlimited losses if the stock rallies sharply — "
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "label": "Final Decision",
+      "aira_caption": "Final check: Apply Call Options Explained Like a House Booking Token (Buyer vs Seller) with discipline and clear rules.",
+      "aira_caption_gl": "Final check: Apply Call Options Explained Like a House Booking Token (Buyer vs Seller) with discipline and clear rules.",
+      "audio_script_in": "Ab ek final real-life decision check! Yaad rakho, Apply Call Options Explained Like a House Booking Token (Buyer vs Seller) with discipline and clear rules. Neeche Answer tap karke apna score lock karo.",
+      "audio_script_gl": "Time for a final real-life decision check! Remember, Apply Call Options Explained Like a House Booking Token (Buyer vs Seller) with discipline and clear rules. Tap Answer below to lock your score.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: sleek emerald glass shield protecting golden coins and clean geometric balance scale representing disciplined investing in Your 10-Second Call Option Cheat Sheet (Buyer vs. Seller)",
+      "audio_url_in": "audio/m8_4_b3_in.mp3",
+      "audio_url_gl": "audio/m8_4_b3_gl.mp3",
+      "visual_url": "img/m8_4_b3.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "FINAL DISCIPLINE CHECK",
+        "headline_in": "Your 10-Second Call Option Cheat Sheet (Buyer vs. Seller)",
+        "headline_gl": "Your 10-Second Call Option Cheat Sheet (Buyer vs. Seller)",
+        "cards": [
+          {
+            "k": "Rule",
+            "v": "Process First"
+          },
+          {
+            "k": "Risk",
+            "v": "Controlled"
+          },
+          {
+            "k": "Next",
+            "v": "Deep Read"
+          }
+        ]
+      },
+      "prompt": "In which market scenarios does a Call Option Seller (Writer) finish in profit at Expiry?",
+      "prompt_gl": "In which market scenarios does a Call Option Seller (Writer) finish in profit at Expiry?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Only if the stock doubles in price before expiry",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! A Call Seller keeps the full premium if the stock closes at or below Strike, and still keeps a partial profit anywhere below Strike + P"
+        },
+        {
+          "id": "o2",
+          "label": "Only if the stock crashes by more than 50%",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! A Call Seller keeps the full premium if the stock closes at or below Strike, and still keeps a partial profit anywhere below Strike + P"
+        },
+        {
+          "id": "o3",
+          "label": "If the stock falls, stays completely flat, OR rises modestly without crossing the Breakeven pri",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "A Call Seller keeps the full premium if the stock closes at or below Strike, and still keeps a partial profit anywhere below Strike + Premium (Breakeven)."
+        },
+        {
+          "id": "o4",
+          "label": "Never — Call Sellers lose money in every market condition",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! A Call Seller keeps the full premium if the stock closes at or below Strike, and still keeps a partial profit anywhere below Strike + P"
+        }
+      ]
+    }
+  ]
+}

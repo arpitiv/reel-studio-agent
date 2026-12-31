@@ -1,0 +1,217 @@
+{
+  "chapter_id": "m12_5",
+  "mod_id": "m12",
+  "title": "Tax-Loss Harvesting, Set-Off Rules & Carry-Forward (Before March 31)",
+  "title_hi": "टैक्स-लॉस हार्वेस्टिंग, सेट-ऑफ़ नियम और कैरी-फ़ॉरवर्ड (31 मार्च से पहले)",
+  "engine": "statement_xray",
+  "last_verified": "2026-12",
+  "country_pack": true,
+  "disclaimer": "Educational simulation only — not investment advice.",
+  "beats": [
+    {
+      "id": "b1",
+      "label": "Turning Red Portfolio Posi",
+      "aira_caption": "You made ₹1,00,000 profit in Stock A and hold a ₹60,000 unrealized loss in Stock B. If you do nothing before March 31, you pay 2",
+      "aira_caption_gl": "You made ₹1,00,000 profit in Stock A and hold a ₹60,000 unrealized loss in Stock B. If you do nothing before March 31, you pay 2",
+      "audio_script_in": "Hi, main AIRA hoon! Aaj hum seekhenge Tax-Loss Harvesting, Set-Off Rules & Carry-Forward (Before March 31). You made ₹1,00,000 profit in Stock A and hold a ₹60,000 unrealized loss in Stock B. If you do nothing before March 31, you pay 20% tax on ₹1 Neeche Answer tap karke apna instinct check karo.",
+      "audio_script_gl": "Hi, I am AIRA! Today we explore Tax-Loss Harvesting, Set-Off Rules & Carry-Forward (Before March 31). You made ₹1,00,000 profit in Stock A and hold a ₹60,000 unrealized loss in Stock B. If you do nothing before March 31, you pay 20% tax on ₹1 Tap Answer below to test your instinct.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean visual metaphor representing Turning Red Portfolio Positions Into Legal Tax Savings in personal finance and markets, sleek glass and matte-slate 3D objects",
+      "audio_url_in": "audio/m12_5_b1_in.mp3",
+      "audio_url_gl": "audio/m12_5_b1_gl.mp3",
+      "visual_url": "img/m12_5_b1.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "M12 · INSTINCT HOOK",
+        "headline_in": "Turning Red Portfolio Positions Into Legal Tax Savings",
+        "headline_gl": "Turning Red Portfolio Positions Into Legal Tax Savings",
+        "cards": [
+          {
+            "k": "Topic",
+            "v": "Beat 1/3"
+          },
+          {
+            "k": "Mode",
+            "v": "Easy"
+          },
+          {
+            "k": "Focus",
+            "v": "Intuition"
+          }
+        ]
+      },
+      "prompt": "Dev booked a ₹1,20,000 Short-Term Capital Loss (STCL) in FY 2025-26 with ₹0 capital gains. Because he was busy with exams, he file",
+      "prompt_gl": "Dev booked a ₹1,20,000 Short-Term Capital Loss (STCL) in FY 2025-26 with ₹0 capital gains. Because he was busy with exams, he file",
+      "options": [
+        {
+          "id": "o1",
+          "label": "It carries forward for 8 years after paying a ₹1,000 late fee",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Under Section 139(3) read with Section 80 of the Income Tax Act, missing the original July 31 due date (even by 1 day!) permanently for"
+        },
+        {
+          "id": "o2",
+          "label": "It carries forward for 4 years instead of 8 years",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Under Section 139(3) read with Section 80 of the Income Tax Act, missing the original July 31 due date (even by 1 day!) permanently for"
+        },
+        {
+          "id": "o3",
+          "label": "It automatically adjusts against his parents' capital gains",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Under Section 139(3) read with Section 80 of the Income Tax Act, missing the original July 31 due date (even by 1 day!) permanently for"
+        },
+        {
+          "id": "o4",
+          "label": "Carry-forward is PERMANENTLY FORFEITED under Section 139(3) because he missed July 31!",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Under Section 139(3) read with Section 80 of the Income Tax Act, missing the original July 31 due date (even by 1 day!) permanently forfeits the right to c"
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "label": "Delivery, Intraday, F&O & ",
+      "aira_caption": "Ab khud interactive board par try karo: Delivery, Intraday, F&O & Crypto: The Complete Set-Off Table",
+      "aira_caption_gl": "Now try the interactive board yourself: Delivery, Intraday, F&O & Crypto: The Complete Set-Off Table",
+      "audio_script_in": "Ab khud try karo! Is interactive board par Delivery, Intraday, F&O & Crypto: The Complete Set-Off Table ka concept haath se test karo, aur phir neeche Answer tap karo.",
+      "audio_script_gl": "Now try it yourself! Interact with the live board for Delivery, Intraday, F&O & Crypto: The Complete Set-Off Table, then tap Answer below to check your understanding.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean 3D glowing translucent charts and geometric financial blocks representing Delivery, Intraday, F&O & Crypto: The Complete Set-Off Table",
+      "audio_url_in": "audio/m12_5_b2_in.mp3",
+      "audio_url_gl": "audio/m12_5_b2_gl.mp3",
+      "visual_url": "img/m12_5_b2.webp",
+      "engine": "statement_xray",
+      "diagram": {
+        "badge": "TAP ROWS TO SPOT RED FLAGS · TAX-LOSS HARVESTING, SET",
+        "rows": [
+          {
+            "k": "Core Metric Check",
+            "v": "Verified Healthy",
+            "flag": false
+          },
+          {
+            "k": "Hidden Leak / Trap",
+            "v": "Red Flag Detected",
+            "flag": true
+          },
+          {
+            "k": "Long-Term Sustainability",
+            "v": "Inspect Cash & Risk",
+            "flag": false
+          }
+        ]
+      },
+      "prompt": "Neha wants to harvest a ₹40,000 short-term loss on delivery shares on March 25 and stay invested in the same company. What happens",
+      "prompt_gl": "Neha wants to harvest a ₹40,000 short-term loss on delivery shares on March 25 and stay invested in the same company. What happens",
+      "options": [
+        {
+          "id": "o1",
+          "label": "The exchange nets it as a same-day Intraday trade — her delivery shares never leave Demat, so h",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Even though India has no Wash-Sale law, selling and buying back the exact same stock on the SAME trading day nets out as an Intraday (Speculative) trade — "
+        },
+        {
+          "id": "o2",
+          "label": "She cleanly harvests ₹40,000 STCL because India has no Wash-Sale law",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Even though India has no Wash-Sale law, selling and buying back the exact same stock on the SAME trading day nets out as an Intraday (S"
+        },
+        {
+          "id": "o3",
+          "label": "Her loss doubles to ₹80,000 automatically",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Even though India has no Wash-Sale law, selling and buying back the exact same stock on the SAME trading day nets out as an Intraday (S"
+        },
+        {
+          "id": "o4",
+          "label": "Her shares convert into Long-Term holdings immediately",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Even though India has no Wash-Sale law, selling and buying back the exact same stock on the SAME trading day nets out as an Intraday (S"
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "label": "Final Decision",
+      "aira_caption": "Final check: Apply Tax-Loss Harvesting, Set-Off Rules & Carry-Forward (Before March 31) with discipline and clear rules.",
+      "aira_caption_gl": "Final check: Apply Tax-Loss Harvesting, Set-Off Rules & Carry-Forward (Before March 31) with discipline and clear rules.",
+      "audio_script_in": "Ab ek final real-life decision check! Yaad rakho, Apply Tax-Loss Harvesting, Set-Off Rules & Carry-Forward (Before March 31) with discipline and clear rules. Neeche Answer tap karke apna score lock karo.",
+      "audio_script_gl": "Time for a final real-life decision check! Remember, Apply Tax-Loss Harvesting, Set-Off Rules & Carry-Forward (Before March 31) with discipline and clear rules. Tap Answer below to lock your score.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: sleek emerald glass shield protecting golden coins and clean geometric balance scale representing disciplined investing in The 5-Step Annual Tax-Loss Harvesting Ritual",
+      "audio_url_in": "audio/m12_5_b3_in.mp3",
+      "audio_url_gl": "audio/m12_5_b3_gl.mp3",
+      "visual_url": "img/m12_5_b3.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "FINAL DISCIPLINE CHECK",
+        "headline_in": "The 5-Step Annual Tax-Loss Harvesting Ritual",
+        "headline_gl": "The 5-Step Annual Tax-Loss Harvesting Ritual",
+        "cards": [
+          {
+            "k": "Rule",
+            "v": "Process First"
+          },
+          {
+            "k": "Risk",
+            "v": "Controlled"
+          },
+          {
+            "k": "Next",
+            "v": "Deep Read"
+          }
+        ]
+      },
+      "prompt": "In FY 2025-26, Arjun has ₹0 STCG, ₹1,10,000 of realized LTCG, and a 2-year-old stock sitting at ₹45,000 unrealized LTCL. What is t",
+      "prompt_gl": "In FY 2025-26, Arjun has ₹0 STCG, ₹1,10,000 of realized LTCG, and a 2-year-old stock sitting at ₹45,000 unrealized LTCL. What is t",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Sell the losing stock on March 25 so ₹45,000 cancels part of his ₹1,10,000 LTCG",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Arjun's ₹1,10,000 LTCG is already below the ₹1,25,000 annual tax-free exemption (₹0 tax). Booking ₹45,000 LTCL in the same year wastes "
+        },
+        {
+          "id": "o2",
+          "label": "WAIT until April 2 (next FY) to sell the loser — because ₹1,10,000 LTCG is ALREADY 100% tax-fre",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Arjun's ₹1,10,000 LTCG is already below the ₹1,25,000 annual tax-free exemption (₹0 tax). Booking ₹45,000 LTCL in the same year wastes that loss against al"
+        },
+        {
+          "id": "o3",
+          "label": "Convert the LTCL into a salary deduction on ITR-1",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Arjun's ₹1,10,000 LTCG is already below the ₹1,25,000 annual tax-free exemption (₹0 tax). Booking ₹45,000 LTCL in the same year wastes "
+        },
+        {
+          "id": "o4",
+          "label": "Carry the unrealized paper loss into Schedule CFL without selling",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Arjun's ₹1,10,000 LTCG is already below the ₹1,25,000 annual tax-free exemption (₹0 tax). Booking ₹45,000 LTCL in the same year wastes "
+        }
+      ]
+    }
+  ]
+}

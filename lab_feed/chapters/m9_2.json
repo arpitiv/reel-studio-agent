@@ -1,0 +1,201 @@
+{
+  "chapter_id": "m9_2",
+  "mod_id": "m9",
+  "title": "Bull Call Spread & Bear Put Spread: Capping Your Risk Like a Pro",
+  "title_hi": "बुल कॉल स्प्रेड और बियर पुट स्प्रेड: प्रो की तरह जोखिम और लागत घटाना",
+  "engine": "options_payoff_lab",
+  "last_verified": "2026-12",
+  "country_pack": true,
+  "disclaimer": "Educational simulation only — not investment advice.",
+  "beats": [
+    {
+      "id": "b1",
+      "label": "The Movie-Coupon Analogy: ",
+      "aira_caption": "What if you could buy a directional Call or Put at a 45% discount, cut your daily Theta bleed in half, and lower your breakeven ",
+      "aira_caption_gl": "What if you could buy a directional Call or Put at a 45% discount, cut your daily Theta bleed in half, and lower your breakeven ",
+      "audio_script_in": "Hi, main AIRA hoon! Aaj hum seekhenge Bull Call Spread & Bear Put Spread: Capping Your Risk Like a Pro. What if you could buy a directional Call or Put at a 45% discount, cut your daily Theta bleed in half, and lower your breakeven — simply by  Neeche Answer tap karke apna instinct check karo.",
+      "audio_script_gl": "Hi, I am AIRA! Today we explore Bull Call Spread & Bear Put Spread: Capping Your Risk Like a Pro. What if you could buy a directional Call or Put at a 45% discount, cut your daily Theta bleed in half, and lower your breakeven — simply by  Tap Answer below to test your instinct.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean visual metaphor representing The Movie-Coupon Analogy: Why Pay Full Price? in personal finance and markets, sleek glass and matte-slate 3D objects",
+      "audio_url_in": "audio/m9_2_b1_in.mp3",
+      "audio_url_gl": "audio/m9_2_b1_gl.mp3",
+      "visual_url": "img/m9_2_b1.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "M9 · INSTINCT HOOK",
+        "headline_in": "The Movie-Coupon Analogy: Why Pay Full Price?",
+        "headline_gl": "The Movie-Coupon Analogy: Why Pay Full Price?",
+        "cards": [
+          {
+            "k": "Topic",
+            "v": "Beat 1/3"
+          },
+          {
+            "k": "Mode",
+            "v": "Easy"
+          },
+          {
+            "k": "Focus",
+            "v": "Intuition"
+          }
+        ]
+      },
+      "prompt": "In a Nifty Bull Call Spread (Buy 24,000 CE at ₹200, Sell 24,300 CE at ₹90), what is your Breakeven Price at expiry?",
+      "prompt_gl": "In a Nifty Bull Call Spread (Buy 24,000 CE at ₹200, Sell 24,300 CE at ₹90), what is your Breakeven Price at expiry?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "24,200 (Long Strike + Long Premium)",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Net Debit = ₹200 - ₹90 = ₹110. Bull Call Spread Breakeven = Lower Strike + Net Debit = 24,000 + 110 = 24,110 — 90 points easier than a "
+        },
+        {
+          "id": "o2",
+          "label": "24,300 (Short Strike)",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Net Debit = ₹200 - ₹90 = ₹110. Bull Call Spread Breakeven = Lower Strike + Net Debit = 24,000 + 110 = 24,110 — 90 points easier than a "
+        },
+        {
+          "id": "o3",
+          "label": "24,110 (Long Strike 24,000 + Net Debit ₹110)",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Net Debit = ₹200 - ₹90 = ₹110. Bull Call Spread Breakeven = Lower Strike + Net Debit = 24,000 + 110 = 24,110 — 90 points easier than a lone Call."
+        },
+        {
+          "id": "o4",
+          "label": "24,090 (Long Strike + Short Premium)",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Net Debit = ₹200 - ₹90 = ₹110. Bull Call Spread Breakeven = Lower Strike + Net Debit = 24,000 + 110 = 24,110 — 90 points easier than a "
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "label": "Why the Spread Beats the L",
+      "aira_caption": "Ab khud interactive board par try karo: Why the Spread Beats the Lone Call in Almost Every Realistic Outcome",
+      "aira_caption_gl": "Now try the interactive board yourself: Why the Spread Beats the Lone Call in Almost Every Realistic Outcome",
+      "audio_script_in": "Ab khud try karo! Is interactive board par Why the Spread Beats the Lone Call in Almost Every Realistic Outcome ka concept haath se test karo, aur phir neeche Answer tap karo.",
+      "audio_script_gl": "Now try it yourself! Interact with the live board for Why the Spread Beats the Lone Call in Almost Every Realistic Outcome, then tap Answer below to check your understanding.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean 3D glowing translucent charts and geometric financial blocks representing Why the Spread Beats the Lone Call in Almost Every Realistic Outcome",
+      "audio_url_in": "audio/m9_2_b2_in.mp3",
+      "audio_url_gl": "audio/m9_2_b2_gl.mp3",
+      "visual_url": "img/m9_2_b2.webp",
+      "engine": "options_payoff_lab",
+      "diagram": {
+        "strike": 100,
+        "premium": 5
+      },
+      "prompt": "Why does a Debit Spread suffer dramatically less from daily Theta Decay and IV Crush than buying a standalone Call or Put?",
+      "prompt_gl": "Why does a Debit Spread suffer dramatically less from daily Theta Decay and IV Crush than buying a standalone Call or Put?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Because exchanges freeze Theta on spread orders",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! In any vertical spread, the Long and Short options have opposite Theta and Vega signs, so the Short leg cushions 60%–70% of both time d"
+        },
+        {
+          "id": "o2",
+          "label": "Because Debit Spreads have no expiration date",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! In any vertical spread, the Long and Short options have opposite Theta and Vega signs, so the Short leg cushions 60%–70% of both time d"
+        },
+        {
+          "id": "o3",
+          "label": "Because you only pay brokerage on one leg",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! In any vertical spread, the Long and Short options have opposite Theta and Vega signs, so the Short leg cushions 60%–70% of both time d"
+        },
+        {
+          "id": "o4",
+          "label": "Because the Short option leg earns positive Theta and offsets Vega, partially canceling the Lon",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "In any vertical spread, the Long and Short options have opposite Theta and Vega signs, so the Short leg cushions 60%–70% of both time decay and volatility "
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "label": "Final Decision",
+      "aira_caption": "Final check: Apply Bull Call Spread & Bear Put Spread: Capping Your Risk Like a Pro with discipline and clear rules.",
+      "aira_caption_gl": "Final check: Apply Bull Call Spread & Bear Put Spread: Capping Your Risk Like a Pro with discipline and clear rules.",
+      "audio_script_in": "Ab ek final real-life decision check! Yaad rakho, Apply Bull Call Spread & Bear Put Spread: Capping Your Risk Like a Pro with discipline and clear rules. Neeche Answer tap karke apna score lock karo.",
+      "audio_script_gl": "Time for a final real-life decision check! Remember, Apply Bull Call Spread & Bear Put Spread: Capping Your Risk Like a Pro with discipline and clear rules. Tap Answer below to lock your score.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: sleek emerald glass shield protecting golden coins and clean geometric balance scale representing disciplined investing in Trade Realistic Targets, Not Lottery Jackpots",
+      "audio_url_in": "audio/m9_2_b3_in.mp3",
+      "audio_url_gl": "audio/m9_2_b3_gl.mp3",
+      "visual_url": "img/m9_2_b3.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "FINAL DISCIPLINE CHECK",
+        "headline_in": "Trade Realistic Targets, Not Lottery Jackpots",
+        "headline_gl": "Trade Realistic Targets, Not Lottery Jackpots",
+        "cards": [
+          {
+            "k": "Rule",
+            "v": "Process First"
+          },
+          {
+            "k": "Risk",
+            "v": "Controlled"
+          },
+          {
+            "k": "Next",
+            "v": "Deep Read"
+          }
+        ]
+      },
+      "prompt": "When placing a two-leg Debit Spread on an Indian broker using a Basket Order, what is the safest execution sequence?",
+      "prompt_gl": "When placing a two-leg Debit Spread on an Indian broker using a Basket Order, what is the safest execution sequence?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Enter the BUY leg first (and exit the SELL leg first) so you get instant hedged margin and neve",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Entering the Buy leg first (and exiting the Sell leg first) unlocks hedged SPAN Margin immediately and prevents even a 2-second naked short exposure."
+        },
+        {
+          "id": "o2",
+          "label": "Enter the SELL leg first and wait 30 minutes before buying the Long leg",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Entering the Buy leg first (and exiting the Sell leg first) unlocks hedged SPAN Margin immediately and prevents even a 2-second naked s"
+        },
+        {
+          "id": "o3",
+          "label": "Always hold both legs until 3:29 PM on Expiry Day to capture the final rupee",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Entering the Buy leg first (and exiting the Sell leg first) unlocks hedged SPAN Margin immediately and prevents even a 2-second naked s"
+        },
+        {
+          "id": "o4",
+          "label": "Pick far-OTM weekly strikes with 2 days left so the ticket costs under ₹10",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Entering the Buy leg first (and exiting the Sell leg first) unlocks hedged SPAN Margin immediately and prevents even a 2-second naked s"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,208 @@
+{
+  "chapter_id": "m01_3",
+  "mod_id": "m01",
+  "title": "Good Debt vs Bad Debt, Credit Cards & Credit Score (CIBIL / FICO)",
+  "title_hi": "अच्छा कर्ज बनाम बुरा कर्ज, क्रेडिट कार्ड और क्रेडिट स्कोर (CIBIL / FICO)",
+  "engine": "curve_slider_lab",
+  "last_verified": "2026-12",
+  "country_pack": false,
+  "disclaimer": "Educational simulation only — not investment advice.",
+  "beats": [
+    {
+      "id": "b1",
+      "label": "How ₹2,500 'Minimum Due' T",
+      "aira_caption": "A credit card is like fire — used properly it builds a 780+ score and saves ₹13 lakh on a home loan; used carelessly it burns at",
+      "aira_caption_gl": "A credit card is like fire — used properly it builds a 780+ score and saves ₹13 lakh on a home loan; used carelessly it burns at",
+      "audio_script_in": "Hi, main AIRA hoon! Aaj hum seekhenge Good Debt vs Bad Debt, Credit Cards & Credit Score (CIBIL / FICO). A credit card is like fire — used properly it builds a 780+ score and saves ₹13 lakh on a home loan; used carelessly it burns at 42% a year. Neeche Answer tap karke apna instinct check karo.",
+      "audio_script_gl": "Hi, I am AIRA! Today we explore Good Debt vs Bad Debt, Credit Cards & Credit Score (CIBIL / FICO). A credit card is like fire — used properly it builds a 780+ score and saves ₹13 lakh on a home loan; used carelessly it burns at 42% a year. Tap Answer below to test your instinct.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean visual metaphor representing How ₹2,500 'Minimum Due' Triggers a 42% Debt Spiral in personal finance and markets, sleek glass and matte-slate 3D objects",
+      "audio_url_in": "audio/m01_3_b1_in.mp3",
+      "audio_url_gl": "audio/m01_3_b1_gl.mp3",
+      "visual_url": "img/m01_3_b1.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "M01 · INSTINCT HOOK",
+        "headline_in": "How ₹2,500 'Minimum Due' Triggers a 42% Debt Spiral",
+        "headline_gl": "How ₹2,500 'Minimum Due' Triggers a 42% Debt Spiral",
+        "cards": [
+          {
+            "k": "Topic",
+            "v": "Beat 1/3"
+          },
+          {
+            "k": "Mode",
+            "v": "Easy"
+          },
+          {
+            "k": "Focus",
+            "v": "Intuition"
+          }
+        ]
+      },
+      "prompt": "Your credit card limit is ₹1,00,000 and you bought a ₹80,000 laptop today. How do you stop your Credit Utilization from hurting yo",
+      "prompt_gl": "Your credit card limit is ₹1,00,000 and you bought a ₹80,000 laptop today. How do you stop your Credit Utilization from hurting yo",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Pay only Minimum Due",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Banks report your balance on the Statement Date; pre-paying before that date keeps reported utilization safely under 30%."
+        },
+        {
+          "id": "o2",
+          "label": "Pre-pay ₹60,000 before your Statement Generation Date so the bill reports ₹20,000 (20%)",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Banks report your balance on the Statement Date; pre-paying before that date keeps reported utilization safely under 30%."
+        },
+        {
+          "id": "o3",
+          "label": "Cancel the card immediately",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Banks report your balance on the Statement Date; pre-paying before that date keeps reported utilization safely under 30%."
+        },
+        {
+          "id": "o4",
+          "label": "Wait until after the Due Date",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Banks report your balance on the Statement Date; pre-paying before that date keeps reported utilization safely under 30%."
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "label": "The Two-Question Test: Doe",
+      "aira_caption": "Ab khud interactive board par try karo: The Two-Question Test: Does It Grow Your Income or Shrink It?",
+      "aira_caption_gl": "Now try the interactive board yourself: The Two-Question Test: Does It Grow Your Income or Shrink It?",
+      "audio_script_in": "Ab khud try karo! Is interactive board par The Two-Question Test: Does It Grow Your Income or Shrink It? ka concept haath se test karo, aur phir neeche Answer tap karo.",
+      "audio_script_gl": "Now try it yourself! Interact with the live board for The Two-Question Test: Does It Grow Your Income or Shrink It?, then tap Answer below to check your understanding.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean 3D glowing translucent charts and geometric financial blocks representing The Two-Question Test: Does It Grow Your Income or Shrink It?",
+      "audio_url_in": "audio/m01_3_b2_in.mp3",
+      "audio_url_gl": "audio/m01_3_b2_gl.mp3",
+      "visual_url": "img/m01_3_b2.webp",
+      "engine": "curve_slider_lab",
+      "diagram": {
+        "mode": "interactive_4bucket",
+        "base_in": 100000,
+        "base_gl": 1000,
+        "inflation": 6,
+        "years": 15,
+        "fd_rate_in": 7.0,
+        "fd_rate_gl": 4.5,
+        "tax": 20,
+        "show_sliders": true
+      },
+      "prompt": "You have ₹20,000 extra cash AND a ₹50,000 credit card balance charging 42% APR. What gives the highest guaranteed financial return",
+      "prompt_gl": "You have ₹20,000 extra cash AND a ₹50,000 credit card balance charging 42% APR. What gives the highest guaranteed financial return",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Put ₹20,000 in a 7% FD",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! No safe investment beats 42% tax-free; paying off high-APR debt immediately locks in a guaranteed 42% return."
+        },
+        {
+          "id": "o2",
+          "label": "Put ₹20,000 in an Index Fund expecting 12%",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! No safe investment beats 42% tax-free; paying off high-APR debt immediately locks in a guaranteed 42% return."
+        },
+        {
+          "id": "o3",
+          "label": "Pay down the 42% credit card immediately (guaranteed 42% tax-free return)",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "No safe investment beats 42% tax-free; paying off high-APR debt immediately locks in a guaranteed 42% return."
+        },
+        {
+          "id": "o4",
+          "label": "Keep it in a 3% savings account",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! No safe investment beats 42% tax-free; paying off high-APR debt immediately locks in a guaranteed 42% return."
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "label": "Final Decision",
+      "aira_caption": "Final check: Never pay only Minimum Due (42% APR trap). Pay 100% Total Due before Due Date, keep Credit Utilization under 30% before ",
+      "aira_caption_gl": "Final check: Never pay only Minimum Due (42% APR trap). Pay 100% Total Due before Due Date, keep Credit Utilization under 30% before ",
+      "audio_script_in": "Ab ek final real-life decision check! Yaad rakho, Never pay only Minimum Due (42% APR trap). Pay 100% Total Due before Due Date, keep Credit Utilization under 30% before Statement  Neeche Answer tap karke apna score lock karo.",
+      "audio_script_gl": "Time for a final real-life decision check! Remember, Never pay only Minimum Due (42% APR trap). Pay 100% Total Due before Due Date, keep Credit Utilization under 30% before Statement  Tap Answer below to lock your score.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: sleek emerald glass shield protecting golden coins and clean geometric balance scale representing disciplined investing in 3 Ironclad Credit Rules That Protect Your Wealth for Life",
+      "audio_url_in": "audio/m01_3_b3_in.mp3",
+      "audio_url_gl": "audio/m01_3_b3_gl.mp3",
+      "visual_url": "img/m01_3_b3.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "FINAL DISCIPLINE CHECK",
+        "headline_in": "3 Ironclad Credit Rules That Protect Your Wealth for Life",
+        "headline_gl": "3 Ironclad Credit Rules That Protect Your Wealth for Life",
+        "cards": [
+          {
+            "k": "Rule",
+            "v": "Process First"
+          },
+          {
+            "k": "Risk",
+            "v": "Controlled"
+          },
+          {
+            "k": "Next",
+            "v": "Deep Read"
+          }
+        ]
+      },
+      "prompt": "When making an annual extra Prepayment on a floating-rate home loan, which option saves the most total interest?",
+      "prompt_gl": "When making an annual extra Prepayment on a floating-rate home loan, which option saves the most total interest?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Reduce monthly EMI and keep tenure at 20 years",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Reducing tenure wipes years off the tail of the loan, saving dramatically more compounded interest than lowering monthly EMI."
+        },
+        {
+          "id": "o2",
+          "label": "Ask the bank to pause your next EMI",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Reducing tenure wipes years off the tail of the loan, saving dramatically more compounded interest than lowering monthly EMI."
+        },
+        {
+          "id": "o3",
+          "label": "Switch to a credit card EMI",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Reducing tenure wipes years off the tail of the loan, saving dramatically more compounded interest than lowering monthly EMI."
+        },
+        {
+          "id": "o4",
+          "label": "Keep EMI the same and Reduce Tenure",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Reducing tenure wipes years off the tail of the loan, saving dramatically more compounded interest than lowering monthly EMI."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,262 @@
+{
+  "chapter_id": "m3_6",
+  "mod_id": "m3",
+  "title": "MACD Made Simple: Trend Waves, Signal Line & Fakeout Traps",
+  "title_hi": "एमएसीडी आसान भाषा में: ट्रेंड वेव, सिग्नल लाइन और नकली जाल",
+  "engine": "candle_trade_sim",
+  "last_verified": "2026-12",
+  "country_pack": false,
+  "disclaimer": "Educational simulation only — not investment advice.",
+  "beats": [
+    {
+      "id": "b1",
+      "label": "Two Cars Racing on a Highw",
+      "aira_caption": "Strip away the scary acronym — MACD simply measures the distance between two moving averages so you can see trend momentum speed",
+      "aira_caption_gl": "Strip away the scary acronym — MACD simply measures the distance between two moving averages so you can see trend momentum speed",
+      "audio_script_in": "Hi, main AIRA hoon! Aaj hum seekhenge MACD Made Simple: Trend Waves, Signal Line & Fakeout Traps. Strip away the scary acronym — MACD simply measures the distance between two moving averages so you can see trend momentum speeding up or dy Neeche Answer tap karke apna instinct check karo.",
+      "audio_script_gl": "Hi, I am AIRA! Today we explore MACD Made Simple: Trend Waves, Signal Line & Fakeout Traps. Strip away the scary acronym — MACD simply measures the distance between two moving averages so you can see trend momentum speeding up or dy Tap Answer below to test your instinct.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean visual metaphor representing Two Cars Racing on a Highway: What MACD Actually Measures in personal finance and markets, sleek glass and matte-slate 3D objects",
+      "audio_url_in": "audio/m3_6_b1_in.mp3",
+      "audio_url_gl": "audio/m3_6_b1_gl.mp3",
+      "visual_url": "img/m3_6_b1.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "M3 · INSTINCT HOOK",
+        "headline_in": "Two Cars Racing on a Highway: What MACD Actually Measures",
+        "headline_gl": "Two Cars Racing on a Highway: What MACD Actually Measures",
+        "cards": [
+          {
+            "k": "Topic",
+            "v": "Beat 1/3"
+          },
+          {
+            "k": "Mode",
+            "v": "Easy"
+          },
+          {
+            "k": "Focus",
+            "v": "Intuition"
+          }
+        ]
+      },
+      "prompt": "What does the standard MACD Line (12, 26, 9) mathematically measure?",
+      "prompt_gl": "What does the standard MACD Line (12, 26, 9) mathematically measure?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "The distance between the fast 12-period EMA and the slow 26-period EMA",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "MACD Line = 12 EMA minus 26 EMA — measuring how fast short-term momentum is pulling ahead of or lagging behind the slower trend."
+        },
+        {
+          "id": "o2",
+          "label": "The exact fair-value earnings multiple of a company",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! MACD Line = 12 EMA minus 26 EMA — measuring how fast short-term momentum is pulling ahead of or lagging behind the slower trend."
+        },
+        {
+          "id": "o3",
+          "label": "The total volume of shares traded during the morning session",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! MACD Line = 12 EMA minus 26 EMA — measuring how fast short-term momentum is pulling ahead of or lagging behind the slower trend."
+        },
+        {
+          "id": "o4",
+          "label": "The fixed 2% stop-loss level for every stock",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! MACD Line = 12 EMA minus 26 EMA — measuring how fast short-term momentum is pulling ahead of or lagging behind the slower trend."
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "label": "The Zero Line: Separating ",
+      "aira_caption": "Ab khud interactive board par try karo: The Zero Line: Separating Bull Territory From Bear Territory",
+      "aira_caption_gl": "Now try the interactive board yourself: The Zero Line: Separating Bull Territory From Bear Territory",
+      "audio_script_in": "Ab khud try karo! Is interactive board par The Zero Line: Separating Bull Territory From Bear Territory ka concept haath se test karo, aur phir neeche Answer tap karo.",
+      "audio_script_gl": "Now try it yourself! Interact with the live board for The Zero Line: Separating Bull Territory From Bear Territory, then tap Answer below to check your understanding.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean 3D glowing translucent charts and geometric financial blocks representing The Zero Line: Separating Bull Territory From Bear Territory",
+      "audio_url_in": "audio/m3_6_b2_in.mp3",
+      "audio_url_gl": "audio/m3_6_b2_gl.mp3",
+      "visual_url": "img/m3_6_b2.webp",
+      "engine": "candle_trade_sim",
+      "diagram": {
+        "candles": [
+          [
+            100,
+            103,
+            99,
+            102
+          ],
+          [
+            102,
+            105,
+            101,
+            104
+          ],
+          [
+            104,
+            106,
+            102,
+            103
+          ],
+          [
+            103,
+            107,
+            102,
+            106
+          ],
+          [
+            106,
+            110,
+            105,
+            109
+          ],
+          [
+            109,
+            112,
+            107,
+            108
+          ],
+          [
+            108,
+            114,
+            107,
+            113
+          ],
+          [
+            113,
+            117,
+            111,
+            116
+          ],
+          [
+            116,
+            119,
+            114,
+            115
+          ],
+          [
+            115,
+            122,
+            114,
+            121
+          ]
+        ],
+        "badge": "HISTORICAL REGIME · MACD MADE SIMPLE: TREND WAVE"
+      },
+      "prompt": "When should you IGNORE MACD crossovers completely and keep your cash safe?",
+      "prompt_gl": "When should you IGNORE MACD crossovers completely and keep your cash safe?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "When price is trending cleanly above a rising 200 EMA with strong volume",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! MACD is a trend-following engine; inside flat sideways ranges along the Zero Line, crossovers produce endless whipsaw losses."
+        },
+        {
+          "id": "o2",
+          "label": "When the Histogram flips from red to tall expanding green bars above Zero",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! MACD is a trend-following engine; inside flat sideways ranges along the Zero Line, crossovers produce endless whipsaw losses."
+        },
+        {
+          "id": "o3",
+          "label": "When both MACD and Signal lines lie flat and tangled along the Zero Line in sideways chop",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "MACD is a trend-following engine; inside flat sideways ranges along the Zero Line, crossovers produce endless whipsaw losses."
+        },
+        {
+          "id": "o4",
+          "label": "When MACD breaks cleanly above the Zero Line after a high-volume base breakout",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! MACD is a trend-following engine; inside flat sideways ranges along the Zero Line, crossovers produce endless whipsaw losses."
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "label": "Final Decision",
+      "aira_caption": "Final check: Apply MACD Made Simple: Trend Waves, Signal Line & Fakeout Traps with discipline and clear rules.",
+      "aira_caption_gl": "Final check: Apply MACD Made Simple: Trend Waves, Signal Line & Fakeout Traps with discipline and clear rules.",
+      "audio_script_in": "Ab ek final real-life decision check! Yaad rakho, Apply MACD Made Simple: Trend Waves, Signal Line & Fakeout Traps with discipline and clear rules. Neeche Answer tap karke apna score lock karo.",
+      "audio_script_gl": "Time for a final real-life decision check! Remember, Apply MACD Made Simple: Trend Waves, Signal Line & Fakeout Traps with discipline and clear rules. Tap Answer below to lock your score.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: sleek emerald glass shield protecting golden coins and clean geometric balance scale representing disciplined investing in Your 3-Step Clean MACD Playbook Before Clicking Buy",
+      "audio_url_in": "audio/m3_6_b3_in.mp3",
+      "audio_url_gl": "audio/m3_6_b3_gl.mp3",
+      "visual_url": "img/m3_6_b3.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "FINAL DISCIPLINE CHECK",
+        "headline_in": "Your 3-Step Clean MACD Playbook Before Clicking Buy",
+        "headline_gl": "Your 3-Step Clean MACD Playbook Before Clicking Buy",
+        "cards": [
+          {
+            "k": "Rule",
+            "v": "Process First"
+          },
+          {
+            "k": "Risk",
+            "v": "Controlled"
+          },
+          {
+            "k": "Next",
+            "v": "Deep Read"
+          }
+        ]
+      },
+      "prompt": "What early warning do shrinking green MACD Histogram bars give while price is still rising?",
+      "prompt_gl": "What early warning do shrinking green MACD Histogram bars give while price is still rising?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "The stock is guaranteed to double in the next 48 hours",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Shrinking green histogram bars show the gap between MACD and Signal narrowing — warning 2–4 bars early that upward thrust is fading."
+        },
+        {
+          "id": "o2",
+          "label": "Volume has dropped to zero on the exchange",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Shrinking green histogram bars show the gap between MACD and Signal narrowing — warning 2–4 bars early that upward thrust is fading."
+        },
+        {
+          "id": "o3",
+          "label": "You should immediately double your position size at the peak",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Shrinking green histogram bars show the gap between MACD and Signal narrowing — warning 2–4 bars early that upward thrust is fading."
+        },
+        {
+          "id": "o4",
+          "label": "Upward momentum is cooling down early — avoid chasing and tighten your trailing stop",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Shrinking green histogram bars show the gap between MACD and Signal narrowing — warning 2–4 bars early that upward thrust is fading."
+        }
+      ]
+    }
+  ]
+}

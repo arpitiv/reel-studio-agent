@@ -1,0 +1,201 @@
+{
+  "chapter_id": "m8_9",
+  "mod_id": "m8",
+  "title": "Option Greeks Part 2 — Theta (Time Decay) & Vega (Volatility Shock)",
+  "title_hi": "ऑप्शन ग्रीक्स भाग 2: थीटा (टाइम डिके) और वेगा (अस्थिरता का झटका)",
+  "engine": "options_payoff_lab",
+  "last_verified": "2026-12",
+  "country_pack": true,
+  "disclaimer": "Educational simulation only — not investment advice.",
+  "beats": [
+    {
+      "id": "b1",
+      "label": "Meet the Two Invisible For",
+      "aira_caption": "Why your Call option can LOSE money even when the stock goes UP — meet Theta (the ticking clock) and Vega (the storm radar)!",
+      "aira_caption_gl": "Why your Call option can LOSE money even when the stock goes UP — meet Theta (the ticking clock) and Vega (the storm radar)!",
+      "audio_script_in": "Hi, main AIRA hoon! Aaj hum seekhenge Option Greeks Part 2 — Theta (Time Decay) & Vega (Volatility Shock). Why your Call option can LOSE money even when the stock goes UP — meet Theta (the ticking clock) and Vega (the storm radar)! Neeche Answer tap karke apna instinct check karo.",
+      "audio_script_gl": "Hi, I am AIRA! Today we explore Option Greeks Part 2 — Theta (Time Decay) & Vega (Volatility Shock). Why your Call option can LOSE money even when the stock goes UP — meet Theta (the ticking clock) and Vega (the storm radar)! Tap Answer below to test your instinct.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean visual metaphor representing Meet the Two Invisible Forces: Theta (The Clock) & Vega (The Storm)! in personal finance and markets, sleek glass and matte-slate 3D objects",
+      "audio_url_in": "audio/m8_9_b1_in.mp3",
+      "audio_url_gl": "audio/m8_9_b1_gl.mp3",
+      "visual_url": "img/m8_9_b1.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "M8 · INSTINCT HOOK",
+        "headline_in": "Meet the Two Invisible Forces: Theta (The Clock) & Vega (The Sto",
+        "headline_gl": "Meet the Two Invisible Forces: Theta (The Clock) & Vega (The Sto",
+        "cards": [
+          {
+            "k": "Topic",
+            "v": "Beat 1/3"
+          },
+          {
+            "k": "Mode",
+            "v": "Easy"
+          },
+          {
+            "k": "Focus",
+            "v": "Intuition"
+          }
+        ]
+      },
+      "prompt": "If Implied Volatility (IV) suddenly jumps +4% across the market while Nifty stays flat, what happens to BOTH Long Call and Long Pu",
+      "prompt_gl": "If Implied Volatility (IV) suddenly jumps +4% across the market while Nifty stays flat, what happens to BOTH Long Call and Long Pu",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Calls rise and Puts fall by the same amount",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Volatility is direction-blind — higher IV widens potential moves in both directions, lifting both Calls and Puts via Positive Vega!"
+        },
+        {
+          "id": "o2",
+          "label": "BOTH Calls and Puts rise together because every Option Buyer has Positive Vega",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Volatility is direction-blind — higher IV widens potential moves in both directions, lifting both Calls and Puts via Positive Vega!"
+        },
+        {
+          "id": "o3",
+          "label": "BOTH Calls and Puts crash toward zero",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Volatility is direction-blind — higher IV widens potential moves in both directions, lifting both Calls and Puts via Positive Vega!"
+        },
+        {
+          "id": "o4",
+          "label": "Neither changes because Delta is unchanged",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Volatility is direction-blind — higher IV widens potential moves in both directions, lifting both Calls and Puts via Positive Vega!"
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "label": "ATM Bleeds the Most Rupees",
+      "aira_caption": "Ab khud interactive board par try karo: ATM Bleeds the Most Rupees — Far-OTM Bleeds the Worst Percentage!",
+      "aira_caption_gl": "Now try the interactive board yourself: ATM Bleeds the Most Rupees — Far-OTM Bleeds the Worst Percentage!",
+      "audio_script_in": "Ab khud try karo! Is interactive board par ATM Bleeds the Most Rupees — Far-OTM Bleeds the Worst Percentage! ka concept haath se test karo, aur phir neeche Answer tap karo.",
+      "audio_script_gl": "Now try it yourself! Interact with the live board for ATM Bleeds the Most Rupees — Far-OTM Bleeds the Worst Percentage!, then tap Answer below to check your understanding.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean 3D glowing translucent charts and geometric financial blocks representing ATM Bleeds the Most Rupees — Far-OTM Bleeds the Worst Percentage!",
+      "audio_url_in": "audio/m8_9_b2_in.mp3",
+      "audio_url_gl": "audio/m8_9_b2_gl.mp3",
+      "visual_url": "img/m8_9_b2.webp",
+      "engine": "options_payoff_lab",
+      "diagram": {
+        "strike": 100,
+        "premium": 5
+      },
+      "prompt": "Which option carries the HIGHEST Vega (biggest rupee/dollar jump per 1% rise in Implied Volatility)?",
+      "prompt_gl": "Which option carries the HIGHEST Vega (biggest rupee/dollar jump per 1% rise in Implied Volatility)?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "A Far-OTM Call expiring in 2 days",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Vega peaks right at the ATM strike AND increases with more time to expiry — so longer-dated ATM options react hardest to IV shifts!"
+        },
+        {
+          "id": "o2",
+          "label": "A Deep-ITM Put expiring tomorrow afternoon",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Vega peaks right at the ATM strike AND increases with more time to expiry — so longer-dated ATM options react hardest to IV shifts!"
+        },
+        {
+          "id": "o3",
+          "label": "An At-The-Money (ATM) option with 60–90 days remaining to expiry",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Vega peaks right at the ATM strike AND increases with more time to expiry — so longer-dated ATM options react hardest to IV shifts!"
+        },
+        {
+          "id": "o4",
+          "label": "An already-expired option",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Vega peaks right at the ATM strike AND increases with more time to expiry — so longer-dated ATM options react hardest to IV shifts!"
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "label": "Final Decision",
+      "aira_caption": "Final check: Apply Option Greeks Part 2 — Theta (Time Decay) & Vega (Volatility Shock) with discipline and clear rules.",
+      "aira_caption_gl": "Final check: Apply Option Greeks Part 2 — Theta (Time Decay) & Vega (Volatility Shock) with discipline and clear rules.",
+      "audio_script_in": "Ab ek final real-life decision check! Yaad rakho, Apply Option Greeks Part 2 — Theta (Time Decay) & Vega (Volatility Shock) with discipline and clear rules. Neeche Answer tap karke apna score lock karo.",
+      "audio_script_gl": "Time for a final real-life decision check! Remember, Apply Option Greeks Part 2 — Theta (Time Decay) & Vega (Volatility Shock) with discipline and clear rules. Tap Answer below to lock your score.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: sleek emerald glass shield protecting golden coins and clean geometric balance scale representing disciplined investing in Your 4-Gauge Options Cockpit Is Complete — Ready for the M11 Finale!",
+      "audio_url_in": "audio/m8_9_b3_in.mp3",
+      "audio_url_gl": "audio/m8_9_b3_gl.mp3",
+      "visual_url": "img/m8_9_b3.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "FINAL DISCIPLINE CHECK",
+        "headline_in": "Your 4-Gauge Options Cockpit Is Complete — Ready for the M11 Fin",
+        "headline_gl": "Your 4-Gauge Options Cockpit Is Complete — Ready for the M11 Fin",
+        "cards": [
+          {
+            "k": "Rule",
+            "v": "Process First"
+          },
+          {
+            "k": "Risk",
+            "v": "Controlled"
+          },
+          {
+            "k": "Next",
+            "v": "Deep Read"
+          }
+        ]
+      },
+      "prompt": "A stock rises +₹40 after earnings (+₹20 Delta gain), 1 day passes (-₹10 Theta), and IV drops sharply (-₹30 Vega). What is the Call",
+      "prompt_gl": "A stock rises +₹40 after earnings (+₹20 Delta gain), 1 day passes (-₹10 Theta), and IV drops sharply (-₹30 Vega). What is the Call",
+      "options": [
+        {
+          "id": "o1",
+          "label": "+₹60 profit",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Combine all forces: +₹20 (Delta) - ₹10 (Theta) - ₹30 (Vega) = -₹20 net loss! That is why buying options blindly before earnings is so d"
+        },
+        {
+          "id": "o2",
+          "label": "+₹20 profit",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Combine all forces: +₹20 (Delta) - ₹10 (Theta) - ₹30 (Vega) = -₹20 net loss! That is why buying options blindly before earnings is so d"
+        },
+        {
+          "id": "o3",
+          "label": "₹0 breakeven",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Combine all forces: +₹20 (Delta) - ₹10 (Theta) - ₹30 (Vega) = -₹20 net loss! That is why buying options blindly before earnings is so d"
+        },
+        {
+          "id": "o4",
+          "label": "-₹20 net loss — because Vega crush + Theta overpowered the Delta gain",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Combine all forces: +₹20 (Delta) - ₹10 (Theta) - ₹30 (Vega) = -₹20 net loss! That is why buying options blindly before earnings is so dangerous."
+        }
+      ]
+    }
+  ]
+}

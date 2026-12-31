@@ -1,0 +1,208 @@
+{
+  "chapter_id": "m02_2",
+  "mod_id": "m02",
+  "title": "Tax-Advantaged Wealth Accounts: PPF, EPF & NPS",
+  "title_hi": "टैक्स-फ्री वेल्थ अकाउंट्स: PPF, EPF और NPS",
+  "engine": "curve_slider_lab",
+  "last_verified": "2026-12",
+  "country_pack": true,
+  "disclaimer": "Educational simulation only — not investment advice.",
+  "beats": [
+    {
+      "id": "b1",
+      "label": "How Taxes Quietly Steal 30",
+      "aira_caption": "Paying 30% tax every year does not just shrink your return by 30% — over 25 years, it quietly destroys nearly HALF of your final",
+      "aira_caption_gl": "Paying 30% tax every year does not just shrink your return by 30% — over 25 years, it quietly destroys nearly HALF of your final",
+      "audio_script_in": "Hi, main AIRA hoon! Aaj hum seekhenge Tax-Advantaged Wealth Accounts: PPF, EPF & NPS. Paying 30% tax every year does not just shrink your return by 30% — over 25 years, it quietly destroys nearly HALF of your final compounding Neeche Answer tap karke apna instinct check karo.",
+      "audio_script_gl": "Hi, I am AIRA! Today we explore Tax-Advantaged Wealth Accounts: PPF, EPF & NPS. Paying 30% tax every year does not just shrink your return by 30% — over 25 years, it quietly destroys nearly HALF of your final compounding Tap Answer below to test your instinct.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean visual metaphor representing How Taxes Quietly Steal 30% of Your Compounding Engine in personal finance and markets, sleek glass and matte-slate 3D objects",
+      "audio_url_in": "audio/m02_2_b1_in.mp3",
+      "audio_url_gl": "audio/m02_2_b1_gl.mp3",
+      "visual_url": "img/m02_2_b1.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "M02 · INSTINCT HOOK",
+        "headline_in": "How Taxes Quietly Steal 30% of Your Compounding Engine",
+        "headline_gl": "How Taxes Quietly Steal 30% of Your Compounding Engine",
+        "cards": [
+          {
+            "k": "Topic",
+            "v": "Beat 1/3"
+          },
+          {
+            "k": "Mode",
+            "v": "Easy"
+          },
+          {
+            "k": "Focus",
+            "v": "Intuition"
+          }
+        ]
+      },
+      "prompt": "You deposit ₹12,500 into your PPF account on the 8th of May. How much interest does that ₹12,500 earn for the month of May?",
+      "prompt_gl": "You deposit ₹12,500 into your PPF account on the 8th of May. How much interest does that ₹12,500 earn for the month of May?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Full month's interest at 7.1%",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! PPF checks the lowest balance between the 5th and the last day of the month — always deposit on or before the 5th!"
+        },
+        {
+          "id": "o2",
+          "label": "Pro-rata interest for 23 days",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! PPF checks the lowest balance between the 5th and the last day of the month — always deposit on or before the 5th!"
+        },
+        {
+          "id": "o3",
+          "label": "₹0 — PPF calculates interest on the lowest balance between the 5th and month-end",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "PPF checks the lowest balance between the 5th and the last day of the month — always deposit on or before the 5th!"
+        },
+        {
+          "id": "o4",
+          "label": "Double interest for depositing in the first half of the month",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! PPF checks the lowest balance between the 5th and the last day of the month — always deposit on or before the 5th!"
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "label": "PPF Rules, ₹1.5L Cap & The",
+      "aira_caption": "Ab khud interactive board par try karo: PPF Rules, ₹1.5L Cap & The 'Before the 5th of Every Month' Trick",
+      "aira_caption_gl": "Now try the interactive board yourself: PPF Rules, ₹1.5L Cap & The 'Before the 5th of Every Month' Trick",
+      "audio_script_in": "Ab khud try karo! Is interactive board par PPF Rules, ₹1.5L Cap & The 'Before the 5th of Every Month' Trick ka concept haath se test karo, aur phir neeche Answer tap karo.",
+      "audio_script_gl": "Now try it yourself! Interact with the live board for PPF Rules, ₹1.5L Cap & The 'Before the 5th of Every Month' Trick, then tap Answer below to check your understanding.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean 3D glowing translucent charts and geometric financial blocks representing PPF Rules, ₹1.5L Cap & The 'Before the 5th of Every Month' Trick",
+      "audio_url_in": "audio/m02_2_b2_in.mp3",
+      "audio_url_gl": "audio/m02_2_b2_gl.mp3",
+      "visual_url": "img/m02_2_b2.webp",
+      "engine": "curve_slider_lab",
+      "diagram": {
+        "mode": "interactive_4bucket",
+        "base_in": 100000,
+        "base_gl": 1000,
+        "inflation": 6,
+        "years": 15,
+        "fd_rate_in": 7.0,
+        "fd_rate_gl": 4.5,
+        "tax": 20,
+        "show_sliders": true
+      },
+      "prompt": "You switch jobs after 3 years with ₹2,40,000 in your EPF. What is the smartest move?",
+      "prompt_gl": "You switch jobs after 3 years with ₹2,40,000 in your EPF. What is the smartest move?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Transfer your EPF online via UAN so 8.25% tax-free compounding stays unbroken",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Withdrawing EPF before 5 continuous years triggers tax AND destroys decades of 8.25% sovereign tax-free compounding."
+        },
+        {
+          "id": "o2",
+          "label": "Withdraw it immediately to buy a new bike",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Withdrawing EPF before 5 continuous years triggers tax AND destroys decades of 8.25% sovereign tax-free compounding."
+        },
+        {
+          "id": "o3",
+          "label": "Leave it forgotten forever without linking your UAN",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Withdrawing EPF before 5 continuous years triggers tax AND destroys decades of 8.25% sovereign tax-free compounding."
+        },
+        {
+          "id": "o4",
+          "label": "Convert the entire EPF balance into a credit card limit",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Withdrawing EPF before 5 continuous years triggers tax AND destroys decades of 8.25% sovereign tax-free compounding."
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "label": "Final Decision",
+      "aira_caption": "Final check: Eliminate annual tax drag: use PPF (deposit before the 5th, extend in 5-year blocks), never cash out EPF on job switches",
+      "aira_caption_gl": "Final check: Eliminate annual tax drag: use PPF (deposit before the 5th, extend in 5-year blocks), never cash out EPF on job switches",
+      "audio_script_in": "Ab ek final real-life decision check! Yaad rakho, Eliminate annual tax drag: use PPF (deposit before the 5th, extend in 5-year blocks), never cash out EPF on job switches, use Corp Neeche Answer tap karke apna score lock karo.",
+      "audio_script_gl": "Time for a final real-life decision check! Remember, Eliminate annual tax drag: use PPF (deposit before the 5th, extend in 5-year blocks), never cash out EPF on job switches, use Corp Tap Answer below to lock your score.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: sleek emerald glass shield protecting golden coins and clean geometric balance scale representing disciplined investing in 3 Rules to Compound Legally Without Tax Drag",
+      "audio_url_in": "audio/m02_2_b3_in.mp3",
+      "audio_url_gl": "audio/m02_2_b3_gl.mp3",
+      "visual_url": "img/m02_2_b3.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "FINAL DISCIPLINE CHECK",
+        "headline_in": "3 Rules to Compound Legally Without Tax Drag",
+        "headline_gl": "3 Rules to Compound Legally Without Tax Drag",
+        "cards": [
+          {
+            "k": "Rule",
+            "v": "Process First"
+          },
+          {
+            "k": "Risk",
+            "v": "Controlled"
+          },
+          {
+            "k": "Next",
+            "v": "Deep Read"
+          }
+        ]
+      },
+      "prompt": "Why does opening a PPF account at age 18 with just ₹500/year give you a massive edge?",
+      "prompt_gl": "Why does opening a PPF account at age 18 with just ₹500/year give you a massive edge?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "It doubles your ₹500 to ₹5,00,000 in 2 years",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Starting the 15-year PPF clock at age 18 clears the lock-in by age 33 so you can extend in flexible 5-year blocks."
+        },
+        {
+          "id": "o2",
+          "label": "It automatically converts into a home loan at 2% interest",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Starting the 15-year PPF clock at age 18 clears the lock-in by age 33 so you can extend in flexible 5-year blocks."
+        },
+        {
+          "id": "o3",
+          "label": "It lets you skip paying income tax on your salary",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Starting the 15-year PPF clock at age 18 clears the lock-in by age 33 so you can extend in flexible 5-year blocks."
+        },
+        {
+          "id": "o4",
+          "label": "It finishes the 15-year lock-in by age 33, giving you a mature tax-free vault right when your s",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Starting the 15-year PPF clock at age 18 clears the lock-in by age 33 so you can extend in flexible 5-year blocks."
+        }
+      ]
+    }
+  ]
+}

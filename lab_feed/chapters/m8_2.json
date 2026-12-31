@@ -1,0 +1,201 @@
+{
+  "chapter_id": "m8_2",
+  "mod_id": "m8",
+  "title": "Futures Contracts: Lot Size, Expiry, MTM & Margin Mechanics",
+  "title_hi": "फ़्यूचर्स कॉन्ट्रैक्ट: लॉट साइज़, एक्सपायरी, MTM और मार्जिन का पूरा गणित",
+  "engine": "options_payoff_lab",
+  "last_verified": "2026-12",
+  "country_pack": true,
+  "disclaimer": "Educational simulation only — not investment advice.",
+  "beats": [
+    {
+      "id": "b1",
+      "label": "Booking ₹10 Lakh of Gold W",
+      "aira_caption": "How can a 10% move in a stock create a +50% win — or wipe out 50% of your money — in a single week? Open the hood of a Futures c",
+      "aira_caption_gl": "How can a 10% move in a stock create a +50% win — or wipe out 50% of your money — in a single week? Open the hood of a Futures c",
+      "audio_script_in": "Hi, main AIRA hoon! Aaj hum seekhenge Futures Contracts: Lot Size, Expiry, MTM & Margin Mechanics. How can a 10% move in a stock create a +50% win — or wipe out 50% of your money — in a single week? Open the hood of a Futures contract to m Neeche Answer tap karke apna instinct check karo.",
+      "audio_script_gl": "Hi, I am AIRA! Today we explore Futures Contracts: Lot Size, Expiry, MTM & Margin Mechanics. How can a 10% move in a stock create a +50% win — or wipe out 50% of your money — in a single week? Open the hood of a Futures contract to m Tap Answer below to test your instinct.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean visual metaphor representing Booking ₹10 Lakh of Gold With a ₹2 Lakh Deposit in personal finance and markets, sleek glass and matte-slate 3D objects",
+      "audio_url_in": "audio/m8_2_b1_in.mp3",
+      "audio_url_gl": "audio/m8_2_b1_gl.mp3",
+      "visual_url": "img/m8_2_b1.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "M8 · INSTINCT HOOK",
+        "headline_in": "Booking ₹10 Lakh of Gold With a ₹2 Lakh Deposit",
+        "headline_gl": "Booking ₹10 Lakh of Gold With a ₹2 Lakh Deposit",
+        "cards": [
+          {
+            "k": "Topic",
+            "v": "Beat 1/3"
+          },
+          {
+            "k": "Mode",
+            "v": "Easy"
+          },
+          {
+            "k": "Focus",
+            "v": "Intuition"
+          }
+        ]
+      },
+      "prompt": "You deposit ₹1,50,000 (20% margin) to buy 1 Futures lot with a Total Contract Value of ₹7,50,000. If the stock falls 10% (₹75,000 ",
+      "prompt_gl": "You deposit ₹1,50,000 (20% margin) to buy 1 Futures lot with a Total Contract Value of ₹7,50,000. If the stock falls 10% (₹75,000 ",
+      "options": [
+        {
+          "id": "o1",
+          "label": "10% loss",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! ₹75,000 divided by your ₹1,50,000 margin equals a 50% loss! That is why 5x leverage requires sizing by full Contract Value, never just "
+        },
+        {
+          "id": "o2",
+          "label": "20% loss",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! ₹75,000 divided by your ₹1,50,000 margin equals a 50% loss! That is why 5x leverage requires sizing by full Contract Value, never just "
+        },
+        {
+          "id": "o3",
+          "label": "50% loss (because 5x leverage magnifies a 10% move fivefold!)",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "₹75,000 divided by your ₹1,50,000 margin equals a 50% loss! That is why 5x leverage requires sizing by full Contract Value, never just margin."
+        },
+        {
+          "id": "o4",
+          "label": "2% loss",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! ₹75,000 divided by your ₹1,50,000 margin equals a 50% loss! That is why 5x leverage requires sizing by full Contract Value, never just "
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "label": "Near, Next & Far Month Con",
+      "aira_caption": "Ab khud interactive board par try karo: Near, Next & Far Month Contracts: Why Liquidity Lives in Near Month",
+      "aira_caption_gl": "Now try the interactive board yourself: Near, Next & Far Month Contracts: Why Liquidity Lives in Near Month",
+      "audio_script_in": "Ab khud try karo! Is interactive board par Near, Next & Far Month Contracts: Why Liquidity Lives in Near Month ka concept haath se test karo, aur phir neeche Answer tap karo.",
+      "audio_script_gl": "Now try it yourself! Interact with the live board for Near, Next & Far Month Contracts: Why Liquidity Lives in Near Month, then tap Answer below to check your understanding.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean 3D glowing translucent charts and geometric financial blocks representing Near, Next & Far Month Contracts: Why Liquidity Lives in Near Month",
+      "audio_url_in": "audio/m8_2_b2_in.mp3",
+      "audio_url_gl": "audio/m8_2_b2_gl.mp3",
+      "visual_url": "img/m8_2_b2.webp",
+      "engine": "options_payoff_lab",
+      "diagram": {
+        "strike": 100,
+        "premium": 5
+      },
+      "prompt": "What major risk hits an Indian trader who forgets to close a Long Stock Futures contract (worth ₹8 lakh) and holds it past 3:30 PM",
+      "prompt_gl": "What major risk hits an Indian trader who forgets to close a Long Stock Futures contract (worth ₹8 lakh) and holds it past 3:30 PM",
+      "options": [
+        {
+          "id": "o1",
+          "label": "The exchange automatically extends the contract for free by 6 months",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Under SEBI rules, all Indian Stock Futures are physically settled — holding through expiry forces 100% full-value delivery, so exit or "
+        },
+        {
+          "id": "o2",
+          "label": "Nothing happens because all stock futures are cash-settled",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Under SEBI rules, all Indian Stock Futures are physically settled — holding through expiry forces 100% full-value delivery, so exit or "
+        },
+        {
+          "id": "o3",
+          "label": "The broker refunds 100% of brokerage fees",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Under SEBI rules, all Indian Stock Futures are physically settled — holding through expiry forces 100% full-value delivery, so exit or "
+        },
+        {
+          "id": "o4",
+          "label": "Mandatory Physical Delivery: the trader must bring the full ₹8 lakh cash to take delivery of th",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Under SEBI rules, all Indian Stock Futures are physically settled — holding through expiry forces 100% full-value delivery, so exit or roll 4–5 days early."
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "label": "Final Decision",
+      "aira_caption": "Final check: Apply Futures Contracts: Lot Size, Expiry, MTM & Margin Mechanics with discipline and clear rules.",
+      "aira_caption_gl": "Final check: Apply Futures Contracts: Lot Size, Expiry, MTM & Margin Mechanics with discipline and clear rules.",
+      "audio_script_in": "Ab ek final real-life decision check! Yaad rakho, Apply Futures Contracts: Lot Size, Expiry, MTM & Margin Mechanics with discipline and clear rules. Neeche Answer tap karke apna score lock karo.",
+      "audio_script_gl": "Time for a final real-life decision check! Remember, Apply Futures Contracts: Lot Size, Expiry, MTM & Margin Mechanics with discipline and clear rules. Tap Answer below to lock your score.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: sleek emerald glass shield protecting golden coins and clean geometric balance scale representing disciplined investing in 5 Ironclad Rules to Respect Futures Leverage Safely",
+      "audio_url_in": "audio/m8_2_b3_in.mp3",
+      "audio_url_gl": "audio/m8_2_b3_gl.mp3",
+      "visual_url": "img/m8_2_b3.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "FINAL DISCIPLINE CHECK",
+        "headline_in": "5 Ironclad Rules to Respect Futures Leverage Safely",
+        "headline_gl": "5 Ironclad Rules to Respect Futures Leverage Safely",
+        "cards": [
+          {
+            "k": "Rule",
+            "v": "Process First"
+          },
+          {
+            "k": "Risk",
+            "v": "Controlled"
+          },
+          {
+            "k": "Next",
+            "v": "Deep Read"
+          }
+        ]
+      },
+      "prompt": "Why should a Futures trader keep 40%–50% extra free cash in their account above the minimum Initial Margin?",
+      "prompt_gl": "Why should a Futures trader keep 40%–50% extra free cash in their account above the minimum Initial Margin?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "To absorb routine daily MTM losses without triggering a Margin Call and forced broker square-of",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Running at 100% margin utilization means even a tiny 2%–3% daily MTM dip triggers a Margin Call and forced liquidation right before a potential bounce."
+        },
+        {
+          "id": "o2",
+          "label": "Because exchanges ban trading unless you pay 100% cash",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Running at 100% margin utilization means even a tiny 2%–3% daily MTM dip triggers a Margin Call and forced liquidation right before a p"
+        },
+        {
+          "id": "o3",
+          "label": "To earn 25% guaranteed monthly interest from the broker",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Running at 100% margin utilization means even a tiny 2%–3% daily MTM dip triggers a Margin Call and forced liquidation right before a p"
+        },
+        {
+          "id": "o4",
+          "label": "Because Near Month contracts double in Lot Size every Tuesday",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Running at 100% margin utilization means even a tiny 2%–3% daily MTM dip triggers a Margin Call and forced liquidation right before a p"
+        }
+      ]
+    }
+  ]
+}

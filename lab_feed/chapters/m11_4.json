@@ -1,0 +1,200 @@
+{
+  "chapter_id": "m11_4",
+  "mod_id": "m11",
+  "title": "RBI Repo Rate, Inflation & Bonds: The Bond Seesaw Explained",
+  "title_hi": "RBI रेपो रेट, महँगाई और बॉन्ड: ब्याज दरों का सीसॉ नियम सरल भाषा में",
+  "engine": "allocation_buckets",
+  "last_verified": "2026-12",
+  "country_pack": false,
+  "disclaimer": "Educational simulation only — not investment advice.",
+  "beats": [
+    {
+      "id": "b1",
+      "label": "What Is the RBI Repo Rate ",
+      "aira_caption": "Why did safe 10-year bond funds suddenly LOSE money when central banks raised interest rates — and jump +10% when rates fell? Ma",
+      "aira_caption_gl": "Why did safe 10-year bond funds suddenly LOSE money when central banks raised interest rates — and jump +10% when rates fell? Ma",
+      "audio_script_in": "Hi, main AIRA hoon! Aaj hum seekhenge RBI Repo Rate, Inflation & Bonds: The Bond Seesaw Explained. Why did safe 10-year bond funds suddenly LOSE money when central banks raised interest rates — and jump +10% when rates fell? Master the Bon Neeche Answer tap karke apna instinct check karo.",
+      "audio_script_gl": "Hi, I am AIRA! Today we explore RBI Repo Rate, Inflation & Bonds: The Bond Seesaw Explained. Why did safe 10-year bond funds suddenly LOSE money when central banks raised interest rates — and jump +10% when rates fell? Master the Bon Tap Answer below to test your instinct.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean visual metaphor representing What Is the RBI Repo Rate — And Why Every Loan, FD & Bond Listens to It in personal finance and markets, sleek glass and matte-slate 3D objects",
+      "audio_url_in": "audio/m11_4_b1_in.mp3",
+      "audio_url_gl": "audio/m11_4_b1_gl.mp3",
+      "visual_url": "img/m11_4_b1.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "M11 · INSTINCT HOOK",
+        "headline_in": "What Is the RBI Repo Rate — And Why Every Loan, FD & Bond Listen",
+        "headline_gl": "What Is the RBI Repo Rate — And Why Every Loan, FD & Bond Listen",
+        "cards": [
+          {
+            "k": "Topic",
+            "v": "Beat 1/3"
+          },
+          {
+            "k": "Mode",
+            "v": "Easy"
+          },
+          {
+            "k": "Focus",
+            "v": "Intuition"
+          }
+        ]
+      },
+      "prompt": "An older corporate bond with a ₹1,000 face value pays a high 9.5% Coupon, yet trades today at a premium price of ₹1,060 with 3 yea",
+      "prompt_gl": "An older corporate bond with a ₹1,000 face value pays a high 9.5% Coupon, yet trades today at a premium price of ₹1,060 with 3 yea",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Because coupon payments automatically stop whenever a bond trades above face value",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! YTM accounts for BOTH annual coupons AND the capital loss/gain between your purchase price (₹1,060) and maturity payout (₹1,000)."
+        },
+        {
+          "id": "o2",
+          "label": "Because at maturity the issuer repays only ₹1,000 face value — deducting that ₹60 premium loss ",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "YTM accounts for BOTH annual coupons AND the capital loss/gain between your purchase price (₹1,060) and maturity payout (₹1,000)."
+        },
+        {
+          "id": "o3",
+          "label": "Because RBI takes half of every bond coupon above 8%",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! YTM accounts for BOTH annual coupons AND the capital loss/gain between your purchase price (₹1,060) and maturity payout (₹1,000)."
+        },
+        {
+          "id": "o4",
+          "label": "Because YTM only measures stock dividends, not bonds",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! YTM accounts for BOTH annual coupons AND the capital loss/gain between your purchase price (₹1,060) and maturity payout (₹1,000)."
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "label": "Modified Duration: The 1-S",
+      "aira_caption": "Ab khud interactive board par try karo: Modified Duration: The 1-Second Formula Predicting Any Bond Move",
+      "aira_caption_gl": "Now try the interactive board yourself: Modified Duration: The 1-Second Formula Predicting Any Bond Move",
+      "audio_script_in": "Ab khud try karo! Is interactive board par Modified Duration: The 1-Second Formula Predicting Any Bond Move ka concept haath se test karo, aur phir neeche Answer tap karo.",
+      "audio_script_gl": "Now try it yourself! Interact with the live board for Modified Duration: The 1-Second Formula Predicting Any Bond Move, then tap Answer below to check your understanding.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean 3D glowing translucent charts and geometric financial blocks representing Modified Duration: The 1-Second Formula Predicting Any Bond Move",
+      "audio_url_in": "audio/m11_4_b2_in.mp3",
+      "audio_url_gl": "audio/m11_4_b2_gl.mp3",
+      "visual_url": "img/m11_4_b2.webp",
+      "engine": "allocation_buckets",
+      "diagram": {
+        "default_eq": 60
+      },
+      "prompt": "You need ₹2,00,000 safely in exactly 10 months to pay college hostel and exam fees. Which Debt Fund choice follows the Horizon-Mat",
+      "prompt_gl": "You need ₹2,00,000 safely in exactly 10 months to pay college hostel and exam fees. Which Debt Fund choice follows the Horizon-Mat",
+      "options": [
+        {
+          "id": "o1",
+          "label": "A 15-Year Long-Duration Gilt Fund chasing maximum RBI rate-cut profits",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Keeping Modified Duration <= your 10-month horizon protects your tuition money completely from surprise interest-rate hikes."
+        },
+        {
+          "id": "o2",
+          "label": "A high-risk Small-Cap Equity Fund for quick 10-month doubling",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Keeping Modified Duration <= your 10-month horizon protects your tuition money completely from surprise interest-rate hikes."
+        },
+        {
+          "id": "o3",
+          "label": "A Liquid Fund or Money Market Fund with Modified Duration under 0.5–1 year",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Keeping Modified Duration <= your 10-month horizon protects your tuition money completely from surprise interest-rate hikes."
+        },
+        {
+          "id": "o4",
+          "label": "A 30-year fixed bond with heavy early-exit penalty",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Keeping Modified Duration <= your 10-month horizon protects your tuition money completely from surprise interest-rate hikes."
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "label": "Final Decision",
+      "aira_caption": "Final check: Apply RBI Repo Rate, Inflation & Bonds: The Bond Seesaw Explained with discipline and clear rules.",
+      "aira_caption_gl": "Final check: Apply RBI Repo Rate, Inflation & Bonds: The Bond Seesaw Explained with discipline and clear rules.",
+      "audio_script_in": "Ab ek final real-life decision check! Yaad rakho, Apply RBI Repo Rate, Inflation & Bonds: The Bond Seesaw Explained with discipline and clear rules. Neeche Answer tap karke apna score lock karo.",
+      "audio_script_gl": "Time for a final real-life decision check! Remember, Apply RBI Repo Rate, Inflation & Bonds: The Bond Seesaw Explained with discipline and clear rules. Tap Answer below to lock your score.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: sleek emerald glass shield protecting golden coins and clean geometric balance scale representing disciplined investing in Your 4-Rule Bond Seesaw & Rate-Cycle Playbook",
+      "audio_url_in": "audio/m11_4_b3_in.mp3",
+      "audio_url_gl": "audio/m11_4_b3_gl.mp3",
+      "visual_url": "img/m11_4_b3.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "FINAL DISCIPLINE CHECK",
+        "headline_in": "Your 4-Rule Bond Seesaw & Rate-Cycle Playbook",
+        "headline_gl": "Your 4-Rule Bond Seesaw & Rate-Cycle Playbook",
+        "cards": [
+          {
+            "k": "Rule",
+            "v": "Process First"
+          },
+          {
+            "k": "Risk",
+            "v": "Controlled"
+          },
+          {
+            "k": "Next",
+            "v": "Deep Read"
+          }
+        ]
+      },
+      "prompt": "Why does waiting until the morning RBI announces a Repo Rate cut to buy Long-Duration Gilt Funds often disappoint beginners?",
+      "prompt_gl": "Why does waiting until the morning RBI announces a Repo Rate cut to buy Long-Duration Gilt Funds often disappoint beginners?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Because RBI bans retail investors from buying Gilt Funds on policy days",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Bond yields react to future inflation and growth expectations months early — buying on the TV headline usually arrives after the big pr"
+        },
+        {
+          "id": "o2",
+          "label": "Because Gilt Funds legally fall whenever Repo Rates drop",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Bond yields react to future inflation and growth expectations months early — buying on the TV headline usually arrives after the big pr"
+        },
+        {
+          "id": "o3",
+          "label": "Because bank FDs automatically convert into Gilt Funds",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Bond yields react to future inflation and growth expectations months early — buying on the TV headline usually arrives after the big pr"
+        },
+        {
+          "id": "o4",
+          "label": "Because institutional bond markets price expected rate cuts 3 to 6 months BEFORE the official p",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Bond yields react to future inflation and growth expectations months early — buying on the TV headline usually arrives after the big price jump."
+        }
+      ]
+    }
+  ]
+}

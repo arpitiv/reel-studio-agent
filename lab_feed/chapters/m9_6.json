@@ -1,0 +1,201 @@
+{
+  "chapter_id": "m9_6",
+  "mod_id": "m9",
+  "title": "Iron Condor: Profiting From Sideways Markets With Defined Max Loss",
+  "title_hi": "आयरन कॉन्डोर: शांत साइडवेज़ बाज़ार में सीमित जोखिम के साथ मुनाफा",
+  "engine": "options_payoff_lab",
+  "last_verified": "2026-12",
+  "country_pack": true,
+  "disclaimer": "Educational simulation only — not investment advice.",
+  "beats": [
+    {
+      "id": "b1",
+      "label": "The Football-Goalpost Anal",
+      "aira_caption": "Stock markets spend nearly 70% of the year moving sideways inside a boring range — how do institutional desks turn those 'boring",
+      "aira_caption_gl": "Stock markets spend nearly 70% of the year moving sideways inside a boring range — how do institutional desks turn those 'boring",
+      "audio_script_in": "Hi, main AIRA hoon! Aaj hum seekhenge Iron Condor: Profiting From Sideways Markets With Defined Max Loss. Stock markets spend nearly 70% of the year moving sideways inside a boring range — how do institutional desks turn those 'boring' weeks into Neeche Answer tap karke apna instinct check karo.",
+      "audio_script_gl": "Hi, I am AIRA! Today we explore Iron Condor: Profiting From Sideways Markets With Defined Max Loss. Stock markets spend nearly 70% of the year moving sideways inside a boring range — how do institutional desks turn those 'boring' weeks into Tap Answer below to test your instinct.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean visual metaphor representing The Football-Goalpost Analogy: Just Stay Between the Posts! in personal finance and markets, sleek glass and matte-slate 3D objects",
+      "audio_url_in": "audio/m9_6_b1_in.mp3",
+      "audio_url_gl": "audio/m9_6_b1_gl.mp3",
+      "visual_url": "img/m9_6_b1.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "M9 · INSTINCT HOOK",
+        "headline_in": "The Football-Goalpost Analogy: Just Stay Between the Posts!",
+        "headline_gl": "The Football-Goalpost Analogy: Just Stay Between the Posts!",
+        "cards": [
+          {
+            "k": "Topic",
+            "v": "Beat 1/3"
+          },
+          {
+            "k": "Mode",
+            "v": "Easy"
+          },
+          {
+            "k": "Focus",
+            "v": "Intuition"
+          }
+        ]
+      },
+      "prompt": "Which two credit spreads are combined on the exact same expiry to build an Iron Condor?",
+      "prompt_gl": "Which two credit spreads are combined on the exact same expiry to build an Iron Condor?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Two Bull Call Spreads stacked together",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! An Iron Condor stitches an OTM Bull Put Spread (lower floor) and an OTM Bear Call Spread (upper ceiling) on the same expiry to profit f"
+        },
+        {
+          "id": "o2",
+          "label": "A Covered Call plus a Protective Put",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! An Iron Condor stitches an OTM Bull Put Spread (lower floor) and an OTM Bear Call Spread (upper ceiling) on the same expiry to profit f"
+        },
+        {
+          "id": "o3",
+          "label": "1 OTM Bull Put Spread below Spot + 1 OTM Bear Call Spread above Spot (4 legs total)",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "An Iron Condor stitches an OTM Bull Put Spread (lower floor) and an OTM Bear Call Spread (upper ceiling) on the same expiry to profit from sideways markets"
+        },
+        {
+          "id": "o4",
+          "label": "A Long Straddle plus a Long Strangle",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! An Iron Condor stitches an OTM Bull Put Spread (lower floor) and an OTM Bear Call Spread (upper ceiling) on the same expiry to profit f"
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "label": "Wide Safe Plateau (Iron Co",
+      "aira_caption": "Ab khud interactive board par try karo: Wide Safe Plateau (Iron Condor) vs High Peak Credit (Iron Butterfly)",
+      "aira_caption_gl": "Now try the interactive board yourself: Wide Safe Plateau (Iron Condor) vs High Peak Credit (Iron Butterfly)",
+      "audio_script_in": "Ab khud try karo! Is interactive board par Wide Safe Plateau (Iron Condor) vs High Peak Credit (Iron Butterfly) ka concept haath se test karo, aur phir neeche Answer tap karo.",
+      "audio_script_gl": "Now try it yourself! Interact with the live board for Wide Safe Plateau (Iron Condor) vs High Peak Credit (Iron Butterfly), then tap Answer below to check your understanding.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean 3D glowing translucent charts and geometric financial blocks representing Wide Safe Plateau (Iron Condor) vs High Peak Credit (Iron Butterfly)",
+      "audio_url_in": "audio/m9_6_b2_in.mp3",
+      "audio_url_gl": "audio/m9_6_b2_gl.mp3",
+      "visual_url": "img/m9_6_b2.webp",
+      "engine": "options_payoff_lab",
+      "diagram": {
+        "strike": 100,
+        "premium": 5
+      },
+      "prompt": "Why does an Iron Condor require margin for only ONE wing's max loss instead of both wings combined?",
+      "prompt_gl": "Why does an Iron Condor require margin for only ONE wing's max loss instead of both wings combined?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Because exchanges waive margin on 4-leg orders",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Price can only be in one place at expiry, so at least one of the two wings is 100% guaranteed to expire worthless — capping risk to a s"
+        },
+        {
+          "id": "o2",
+          "label": "Because Call wings cannot lose money on indices",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Price can only be in one place at expiry, so at least one of the two wings is 100% guaranteed to expire worthless — capping risk to a s"
+        },
+        {
+          "id": "o3",
+          "label": "Because Put wings automatically cancel out brokerage fees",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Price can only be in one place at expiry, so at least one of the two wings is 100% guaranteed to expire worthless — capping risk to a s"
+        },
+        {
+          "id": "o4",
+          "label": "Because at expiry the underlying price can only finish outside ONE side — never below the Put w",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Price can only be in one place at expiry, so at least one of the two wings is 100% guaranteed to expire worthless — capping risk to a single wing minus tot"
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "label": "Final Decision",
+      "aira_caption": "Final check: Apply Iron Condor: Profiting From Sideways Markets With Defined Max Loss with discipline and clear rules.",
+      "aira_caption_gl": "Final check: Apply Iron Condor: Profiting From Sideways Markets With Defined Max Loss with discipline and clear rules.",
+      "audio_script_in": "Ab ek final real-life decision check! Yaad rakho, Apply Iron Condor: Profiting From Sideways Markets With Defined Max Loss with discipline and clear rules. Neeche Answer tap karke apna score lock karo.",
+      "audio_script_gl": "Time for a final real-life decision check! Remember, Apply Iron Condor: Profiting From Sideways Markets With Defined Max Loss with discipline and clear rules. Tap Answer below to lock your score.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: sleek emerald glass shield protecting golden coins and clean geometric balance scale representing disciplined investing in Harvest Boring Sideways Markets With Iron Wings — Never Bare Hands",
+      "audio_url_in": "audio/m9_6_b3_in.mp3",
+      "audio_url_gl": "audio/m9_6_b3_gl.mp3",
+      "visual_url": "img/m9_6_b3.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "FINAL DISCIPLINE CHECK",
+        "headline_in": "Harvest Boring Sideways Markets With Iron Wings — Never Bare Han",
+        "headline_gl": "Harvest Boring Sideways Markets With Iron Wings — Never Bare Han",
+        "cards": [
+          {
+            "k": "Rule",
+            "v": "Process First"
+          },
+          {
+            "k": "Risk",
+            "v": "Controlled"
+          },
+          {
+            "k": "Next",
+            "v": "Deep Read"
+          }
+        ]
+      },
+      "prompt": "Which market environment is the WORST time to open a fresh Iron Condor?",
+      "prompt_gl": "Which market environment is the WORST time to open a fresh Iron Condor?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Right before a binary macro shock (like Union Budget or Election results) or during a violent o",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Iron Condors are sideways-market specialists; binary macro shocks or runaway one-way trends blow straight through one goalpost toward Max Loss."
+        },
+        {
+          "id": "o2",
+          "label": "During a calm, range-bound consolidation month with elevated IV Percentile (45%–65%)",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Iron Condors are sideways-market specialists; binary macro shocks or runaway one-way trends blow straight through one goalpost toward M"
+        },
+        {
+          "id": "o3",
+          "label": "On an ultra-liquid cash-settled index like Nifty 50",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Iron Condors are sideways-market specialists; binary macro shocks or runaway one-way trends blow straight through one goalpost toward M"
+        },
+        {
+          "id": "o4",
+          "label": "With 30–45 days to expiry and a 50% profit-taking target",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Iron Condors are sideways-market specialists; binary macro shocks or runaway one-way trends blow straight through one goalpost toward M"
+        }
+      ]
+    }
+  ]
+}

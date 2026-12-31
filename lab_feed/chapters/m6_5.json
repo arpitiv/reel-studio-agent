@@ -1,0 +1,217 @@
+{
+  "chapter_id": "m6_5",
+  "mod_id": "m6",
+  "title": "Balance Sheet Decoded: Assets, Liabilities & Net Worth",
+  "title_hi": "बैलेंस शीट को समझें: संपत्ति, देनदारी और असली नेट वर्थ",
+  "engine": "statement_xray",
+  "last_verified": "2026-12",
+  "country_pack": false,
+  "disclaimer": "Educational simulation only — not investment advice.",
+  "beats": [
+    {
+      "id": "b1",
+      "label": "Why a Profitable Company C",
+      "aira_caption": "A company can show glowing profits on its P&L and still go bankrupt overnight — the Balance Sheet is the one-day X-ray that reve",
+      "aira_caption_gl": "A company can show glowing profits on its P&L and still go bankrupt overnight — the Balance Sheet is the one-day X-ray that reve",
+      "audio_script_in": "Hi, main AIRA hoon! Aaj hum seekhenge Balance Sheet Decoded: Assets, Liabilities & Net Worth. A company can show glowing profits on its P&L and still go bankrupt overnight — the Balance Sheet is the one-day X-ray that reveals whether  Neeche Answer tap karke apna instinct check karo.",
+      "audio_script_gl": "Hi, I am AIRA! Today we explore Balance Sheet Decoded: Assets, Liabilities & Net Worth. A company can show glowing profits on its P&L and still go bankrupt overnight — the Balance Sheet is the one-day X-ray that reveals whether  Tap Answer below to test your instinct.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean visual metaphor representing Why a Profitable Company Can Still Go Bankrupt in personal finance and markets, sleek glass and matte-slate 3D objects",
+      "audio_url_in": "audio/m6_5_b1_in.mp3",
+      "audio_url_gl": "audio/m6_5_b1_gl.mp3",
+      "visual_url": "img/m6_5_b1.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "M6 · INSTINCT HOOK",
+        "headline_in": "Why a Profitable Company Can Still Go Bankrupt",
+        "headline_gl": "Why a Profitable Company Can Still Go Bankrupt",
+        "cards": [
+          {
+            "k": "Topic",
+            "v": "Beat 1/3"
+          },
+          {
+            "k": "Mode",
+            "v": "Easy"
+          },
+          {
+            "k": "Focus",
+            "v": "Intuition"
+          }
+        ]
+      },
+      "prompt": "What is the fundamental accounting equation that every Balance Sheet obeys?",
+      "prompt_gl": "What is the fundamental accounting equation that every Balance Sheet obeys?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Assets = Liabilities + Shareholder Equity (so Net Worth = Assets minus Liabilities)",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Correct! Everything a company owns (Assets) is funded either by borrowed money (Liabilities) or owner money (Shareholder Equity / Net Worth)."
+        },
+        {
+          "id": "o2",
+          "label": "Revenue = Profit + Bank Loans",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Correct! Everything a company owns (Assets) is funded either by borrowed money (Liabilities) or owner money (Shareholder Equity / Net W"
+        },
+        {
+          "id": "o3",
+          "label": "Cash = Inventory + Goodwill",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Correct! Everything a company owns (Assets) is funded either by borrowed money (Liabilities) or owner money (Shareholder Equity / Net W"
+        },
+        {
+          "id": "o4",
+          "label": "Assets = Sales minus Taxes",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Correct! Everything a company owns (Assets) is funded either by borrowed money (Liabilities) or owner money (Shareholder Equity / Net W"
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "label": "Current Assets vs Non-Curr",
+      "aira_caption": "Ab khud interactive board par try karo: Current Assets vs Non-Current Assets",
+      "aira_caption_gl": "Now try the interactive board yourself: Current Assets vs Non-Current Assets",
+      "audio_script_in": "Ab khud try karo! Is interactive board par Current Assets vs Non-Current Assets ka concept haath se test karo, aur phir neeche Answer tap karo.",
+      "audio_script_gl": "Now try it yourself! Interact with the live board for Current Assets vs Non-Current Assets, then tap Answer below to check your understanding.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean 3D glowing translucent charts and geometric financial blocks representing Current Assets vs Non-Current Assets",
+      "audio_url_in": "audio/m6_5_b2_in.mp3",
+      "audio_url_gl": "audio/m6_5_b2_gl.mp3",
+      "visual_url": "img/m6_5_b2.webp",
+      "engine": "statement_xray",
+      "diagram": {
+        "badge": "TAP ROWS TO SPOT RED FLAGS · BALANCE SHEET DECODED: A",
+        "rows": [
+          {
+            "k": "Core Metric Check",
+            "v": "Verified Healthy",
+            "flag": false
+          },
+          {
+            "k": "Hidden Leak / Trap",
+            "v": "Red Flag Detected",
+            "flag": true
+          },
+          {
+            "k": "Long-Term Sustainability",
+            "v": "Inspect Cash & Risk",
+            "flag": false
+          }
+        ]
+      },
+      "prompt": "A company has ₹120 Cr in Current Assets and ₹200 Cr in Current Liabilities (Current Ratio = 0.6x). What does this signal?",
+      "prompt_gl": "A company has ₹120 Cr in Current Assets and ₹200 Cr in Current Liabilities (Current Ratio = 0.6x). What does this signal?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "The company has double the cash needed for the next five years",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Spot on! A Current Ratio below 1.0x warns that upcoming 12-month obligations outstrip liquid Current Assets unless the business runs a "
+        },
+        {
+          "id": "o2",
+          "label": "Near-term bills due within 12 months exceed its liquid Current Assets — a short-term liquidity ",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Spot on! A Current Ratio below 1.0x warns that upcoming 12-month obligations outstrip liquid Current Assets unless the business runs a special cash-upfront"
+        },
+        {
+          "id": "o3",
+          "label": "The company has zero long-term debt",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Spot on! A Current Ratio below 1.0x warns that upcoming 12-month obligations outstrip liquid Current Assets unless the business runs a "
+        },
+        {
+          "id": "o4",
+          "label": "Its operating profit margin just hit 60%",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Spot on! A Current Ratio below 1.0x warns that upcoming 12-month obligations outstrip liquid Current Assets unless the business runs a "
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "label": "Final Decision",
+      "aira_caption": "Final check: Apply Balance Sheet Decoded: Assets, Liabilities & Net Worth with discipline and clear rules.",
+      "aira_caption_gl": "Final check: Apply Balance Sheet Decoded: Assets, Liabilities & Net Worth with discipline and clear rules.",
+      "audio_script_in": "Ab ek final real-life decision check! Yaad rakho, Apply Balance Sheet Decoded: Assets, Liabilities & Net Worth with discipline and clear rules. Neeche Answer tap karke apna score lock karo.",
+      "audio_script_gl": "Time for a final real-life decision check! Remember, Apply Balance Sheet Decoded: Assets, Liabilities & Net Worth with discipline and clear rules. Tap Answer below to lock your score.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: sleek emerald glass shield protecting golden coins and clean geometric balance scale representing disciplined investing in Your 4-Point Balance Sheet Safety Checklist",
+      "audio_url_in": "audio/m6_5_b3_in.mp3",
+      "audio_url_gl": "audio/m6_5_b3_gl.mp3",
+      "visual_url": "img/m6_5_b3.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "FINAL DISCIPLINE CHECK",
+        "headline_in": "Your 4-Point Balance Sheet Safety Checklist",
+        "headline_gl": "Your 4-Point Balance Sheet Safety Checklist",
+        "cards": [
+          {
+            "k": "Rule",
+            "v": "Process First"
+          },
+          {
+            "k": "Risk",
+            "v": "Controlled"
+          },
+          {
+            "k": "Next",
+            "v": "Deep Read"
+          }
+        ]
+      },
+      "prompt": "Why should investors be cautious when Goodwill makes up more than 40% of a company's Shareholder Equity?",
+      "prompt_gl": "Why should investors be cautious when Goodwill makes up more than 40% of a company's Shareholder Equity?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Because Goodwill is physical cash locked in a government vault",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Exactly right! Goodwill is an intangible acquisition premium, not hard cash — if past buyouts fail, huge write-offs can shrink Equity o"
+        },
+        {
+          "id": "o2",
+          "label": "Because Goodwill automatically guarantees 25% yearly dividend growth",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Exactly right! Goodwill is an intangible acquisition premium, not hard cash — if past buyouts fail, huge write-offs can shrink Equity o"
+        },
+        {
+          "id": "o3",
+          "label": "Because Goodwill reflects extra premiums paid in past buyouts and can be wiped out in painful w",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Exactly right! Goodwill is an intangible acquisition premium, not hard cash — if past buyouts fail, huge write-offs can shrink Equity overnight."
+        },
+        {
+          "id": "o4",
+          "label": "Because Goodwill reduces the company's tax rate to zero",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Exactly right! Goodwill is an intangible acquisition premium, not hard cash — if past buyouts fail, huge write-offs can shrink Equity o"
+        }
+      ]
+    }
+  ]
+}

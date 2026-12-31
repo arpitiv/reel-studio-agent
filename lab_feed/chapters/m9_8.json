@@ -1,0 +1,201 @@
+{
+  "chapter_id": "m9_8",
+  "mod_id": "m9",
+  "title": "India 2026 F&O Survival Rulebook (STT 0.15% & When NOT to Touch F&O)",
+  "title_hi": "भारत 2026 F&O सर्वाइवल रूलबुक (0.15% STT और कब F&O को न छुएँ)",
+  "engine": "options_payoff_lab",
+  "last_verified": "2026-12",
+  "country_pack": true,
+  "disclaimer": "Educational simulation only — not investment advice.",
+  "beats": [
+    {
+      "id": "b1",
+      "label": "Why ~9 in 10 Retail F&O Tr",
+      "aira_caption": "SEBI's own data proved that roughly 9 out of 10 individual F&O traders in India lose money — and from April 2026, Options STT ju",
+      "aira_caption_gl": "SEBI's own data proved that roughly 9 out of 10 individual F&O traders in India lose money — and from April 2026, Options STT ju",
+      "audio_script_in": "Hi, main AIRA hoon! Aaj hum seekhenge India 2026 F&O Survival Rulebook (STT 0.15% & When NOT to Touch F&O). SEBI's own data proved that roughly 9 out of 10 individual F&O traders in India lose money — and from April 2026, Options STT jumped 50% to  Neeche Answer tap karke apna instinct check karo.",
+      "audio_script_gl": "Hi, I am AIRA! Today we explore India 2026 F&O Survival Rulebook (STT 0.15% & When NOT to Touch F&O). SEBI's own data proved that roughly 9 out of 10 individual F&O traders in India lose money — and from April 2026, Options STT jumped 50% to  Tap Answer below to test your instinct.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean visual metaphor representing Why ~9 in 10 Retail F&O Traders Lose Money (SEBI's Official Data) in personal finance and markets, sleek glass and matte-slate 3D objects",
+      "audio_url_in": "audio/m9_8_b1_in.mp3",
+      "audio_url_gl": "audio/m9_8_b1_gl.mp3",
+      "visual_url": "img/m9_8_b1.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "M9 · INSTINCT HOOK",
+        "headline_in": "Why ~9 in 10 Retail F&O Traders Lose Money (SEBI's Official Data",
+        "headline_gl": "Why ~9 in 10 Retail F&O Traders Lose Money (SEBI's Official Data",
+        "cards": [
+          {
+            "k": "Topic",
+            "v": "Beat 1/3"
+          },
+          {
+            "k": "Mode",
+            "v": "Easy"
+          },
+          {
+            "k": "Focus",
+            "v": "Intuition"
+          }
+        ]
+      },
+      "prompt": "If an aggressive trader loses 50% of their ₹2,00,000 trading capital (dropping to ₹1,00,000), what percentage return do they need ",
+      "prompt_gl": "If an aggressive trader loses 50% of their ₹2,00,000 trading capital (dropping to ₹1,00,000), what percentage return do they need ",
+      "options": [
+        {
+          "id": "o1",
+          "label": "+100% (they must double their remaining money just to reach break-even!)",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Growing ₹1,00,000 back to ₹2,00,000 requires earning +₹1,00,000 on a ₹1,00,000 base = +100%! That drawdown asymmetry is why pros cap risk at 1%–2% per trad"
+        },
+        {
+          "id": "o2",
+          "label": "+50% (the exact same percentage they lost)",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Growing ₹1,00,000 back to ₹2,00,000 requires earning +₹1,00,000 on a ₹1,00,000 base = +100%! That drawdown asymmetry is why pros cap ri"
+        },
+        {
+          "id": "o3",
+          "label": "+25% because of compounding",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Growing ₹1,00,000 back to ₹2,00,000 requires earning +₹1,00,000 on a ₹1,00,000 base = +100%! That drawdown asymmetry is why pros cap ri"
+        },
+        {
+          "id": "o4",
+          "label": "+75% after deducting STT",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Growing ₹1,00,000 back to ₹2,00,000 requires earning +₹1,00,000 on a ₹1,00,000 base = +100%! That drawdown asymmetry is why pros cap ri"
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "label": "Why a Hyper-Active Scalper",
+      "aira_caption": "Ab khud interactive board par try karo: Why a Hyper-Active Scalper Needs +40% Gross Profit Just to Break Even!",
+      "aira_caption_gl": "Now try the interactive board yourself: Why a Hyper-Active Scalper Needs +40% Gross Profit Just to Break Even!",
+      "audio_script_in": "Ab khud try karo! Is interactive board par Why a Hyper-Active Scalper Needs +40% Gross Profit Just to Break Even! ka concept haath se test karo, aur phir neeche Answer tap karo.",
+      "audio_script_gl": "Now try it yourself! Interact with the live board for Why a Hyper-Active Scalper Needs +40% Gross Profit Just to Break Even!, then tap Answer below to check your understanding.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean 3D glowing translucent charts and geometric financial blocks representing Why a Hyper-Active Scalper Needs +40% Gross Profit Just to Break Even!",
+      "audio_url_in": "audio/m9_8_b2_in.mp3",
+      "audio_url_gl": "audio/m9_8_b2_gl.mp3",
+      "visual_url": "img/m9_8_b2.webp",
+      "engine": "options_payoff_lab",
+      "diagram": {
+        "strike": 100,
+        "premium": 5
+      },
+      "prompt": "A 19-year-old student has ₹25,000 saved from internships, no emergency fund yet, and wants to 'try Nifty options' after watching a",
+      "prompt_gl": "A 19-year-old student has ₹25,000 saved from internships, no emergency fund yet, and wants to 'try Nifty options' after watching a",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Put all ₹25,000 into a Tuesday Zero-Hero Call to double it quickly",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Without an emergency fund, surplus capital (₹2–₹3L+), or 50 logged paper-trades, live F&O triggers multiple red lights — build core wea"
+        },
+        {
+          "id": "o2",
+          "label": "Stay 100% out of live F&O: build an Emergency Fund + long-term Index SIPs first, and practice 5",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Without an emergency fund, surplus capital (₹2–₹3L+), or 50 logged paper-trades, live F&O triggers multiple red lights — build core wealth and practice at "
+        },
+        {
+          "id": "o3",
+          "label": "Borrow ₹1,00,000 from friends to meet Nifty margin requirements",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Without an emergency fund, surplus capital (₹2–₹3L+), or 50 logged paper-trades, live F&O triggers multiple red lights — build core wea"
+        },
+        {
+          "id": "o4",
+          "label": "Trade 10 times a day to beat the 0.15% STT cost",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Without an emergency fund, surplus capital (₹2–₹3L+), or 50 logged paper-trades, live F&O triggers multiple red lights — build core wea"
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "label": "Final Decision",
+      "aira_caption": "Final check: Apply India 2026 F&O Survival Rulebook (STT 0.15% & When NOT to Touch F&O) with discipline and clear rules.",
+      "aira_caption_gl": "Final check: Apply India 2026 F&O Survival Rulebook (STT 0.15% & When NOT to Touch F&O) with discipline and clear rules.",
+      "audio_script_in": "Ab ek final real-life decision check! Yaad rakho, Apply India 2026 F&O Survival Rulebook (STT 0.15% & When NOT to Touch F&O) with discipline and clear rules. Neeche Answer tap karke apna score lock karo.",
+      "audio_script_gl": "Time for a final real-life decision check! Remember, Apply India 2026 F&O Survival Rulebook (STT 0.15% & When NOT to Touch F&O) with discipline and clear rules. Tap Answer below to lock your score.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: sleek emerald glass shield protecting golden coins and clean geometric balance scale representing disciplined investing in Master Options to Protect Wealth — Never Gamble Your Future on Leverage",
+      "audio_url_in": "audio/m9_8_b3_in.mp3",
+      "audio_url_gl": "audio/m9_8_b3_gl.mp3",
+      "visual_url": "img/m9_8_b3.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "FINAL DISCIPLINE CHECK",
+        "headline_in": "Master Options to Protect Wealth — Never Gamble Your Future on L",
+        "headline_gl": "Master Options to Protect Wealth — Never Gamble Your Future on L",
+        "cards": [
+          {
+            "k": "Rule",
+            "v": "Process First"
+          },
+          {
+            "k": "Risk",
+            "v": "Controlled"
+          },
+          {
+            "k": "Next",
+            "v": "Deep Read"
+          }
+        ]
+      },
+      "prompt": "How do elite Core-Satellite wealth builders allocate their total net worth between long-term investing and optional defined-risk F",
+      "prompt_gl": "How do elite Core-Satellite wealth builders allocate their total net worth between long-term investing and optional defined-risk F",
+      "options": [
+        {
+          "id": "o1",
+          "label": "100% in weekly naked option selling for maximum adrenaline",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Keeping 85%–90% in long-term compounding Core Wealth ensures that optional satellite hedging or spreads can NEVER endanger your life go"
+        },
+        {
+          "id": "o2",
+          "label": "50% in Zero-Hero expiry trades and 50% in Futures",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Keeping 85%–90% in long-term compounding Core Wealth ensures that optional satellite hedging or spreads can NEVER endanger your life go"
+        },
+        {
+          "id": "o3",
+          "label": "85%–90% in long-term Core Wealth (Index SIPs & quality equities) and at most 5%–10% (or 0%) in ",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Keeping 85%–90% in long-term compounding Core Wealth ensures that optional satellite hedging or spreads can NEVER endanger your life goals."
+        },
+        {
+          "id": "o4",
+          "label": "100% in intraday scalping because long-term investing is too slow",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Keeping 85%–90% in long-term compounding Core Wealth ensures that optional satellite hedging or spreads can NEVER endanger your life go"
+        }
+      ]
+    }
+  ]
+}

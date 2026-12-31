@@ -1,0 +1,200 @@
+{
+  "chapter_id": "m11_2",
+  "mod_id": "m11",
+  "title": "Silver & Crude Oil Cycles: How Global Energy Moves Indian Stocks",
+  "title_hi": "चाँदी और कच्चा तेल चक्र: वैश्विक ऊर्जा भारतीय शेयरों को कैसे चलाती है?",
+  "engine": "allocation_buckets",
+  "last_verified": "2026-12",
+  "country_pack": false,
+  "disclaimer": "Educational simulation only — not investment advice.",
+  "beats": [
+    {
+      "id": "b1",
+      "label": "Why You Already Live Insid",
+      "aira_caption": "Every time global crude oil jumps +25%, airline tickets rise, paint makers see margins shrink, and Indian inflation creeps highe",
+      "aira_caption_gl": "Every time global crude oil jumps +25%, airline tickets rise, paint makers see margins shrink, and Indian inflation creeps highe",
+      "audio_script_in": "Hi, main AIRA hoon! Aaj hum seekhenge Silver & Crude Oil Cycles: How Global Energy Moves Indian Stocks. Every time global crude oil jumps +25%, airline tickets rise, paint makers see margins shrink, and Indian inflation creeps higher — even if  Neeche Answer tap karke apna instinct check karo.",
+      "audio_script_gl": "Hi, I am AIRA! Today we explore Silver & Crude Oil Cycles: How Global Energy Moves Indian Stocks. Every time global crude oil jumps +25%, airline tickets rise, paint makers see margins shrink, and Indian inflation creeps higher — even if  Tap Answer below to test your instinct.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean visual metaphor representing Why You Already Live Inside Silver & Crude Oil Cycles in personal finance and markets, sleek glass and matte-slate 3D objects",
+      "audio_url_in": "audio/m11_2_b1_in.mp3",
+      "audio_url_gl": "audio/m11_2_b1_gl.mp3",
+      "visual_url": "img/m11_2_b1.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "M11 · INSTINCT HOOK",
+        "headline_in": "Why You Already Live Inside Silver & Crude Oil Cycles",
+        "headline_gl": "Why You Already Live Inside Silver & Crude Oil Cycles",
+        "cards": [
+          {
+            "k": "Topic",
+            "v": "Beat 1/3"
+          },
+          {
+            "k": "Mode",
+            "v": "Easy"
+          },
+          {
+            "k": "Focus",
+            "v": "Intuition"
+          }
+        ]
+      },
+      "prompt": "When global Brent Crude jumps +25% and stays high, which group of Indian stock sectors typically suffers margin pressure FIRST bec",
+      "prompt_gl": "When global Brent Crude jumps +25% and stays high, which group of Indian stock sectors typically suffers margin pressure FIRST bec",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Upstream oil-drilling producers selling barrels globally",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Airlines (ATF ~35%–40% of costs), paints (crude solvents 30%–50%), and tyres (synthetic rubber/carbon black) absorb immediate raw-mater"
+        },
+        {
+          "id": "o2",
+          "label": "Software exporters earning fees in foreign currency",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Airlines (ATF ~35%–40% of costs), paints (crude solvents 30%–50%), and tyres (synthetic rubber/carbon black) absorb immediate raw-mater"
+        },
+        {
+          "id": "o3",
+          "label": "Airlines, paint makers, and tyre manufacturers",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Airlines (ATF ~35%–40% of costs), paints (crude solvents 30%–50%), and tyres (synthetic rubber/carbon black) absorb immediate raw-material cost shocks."
+        },
+        {
+          "id": "o4",
+          "label": "Gold bullion vaults with zero fuel consumption",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Airlines (ATF ~35%–40% of costs), paints (crude solvents 30%–50%), and tyres (synthetic rubber/carbon black) absorb immediate raw-mater"
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "label": "Reading the Gold-to-Silver",
+      "aira_caption": "Ab khud interactive board par try karo: Reading the Gold-to-Silver Ratio Like a Calm Pro",
+      "aira_caption_gl": "Now try the interactive board yourself: Reading the Gold-to-Silver Ratio Like a Calm Pro",
+      "audio_script_in": "Ab khud try karo! Is interactive board par Reading the Gold-to-Silver Ratio Like a Calm Pro ka concept haath se test karo, aur phir neeche Answer tap karo.",
+      "audio_script_gl": "Now try it yourself! Interact with the live board for Reading the Gold-to-Silver Ratio Like a Calm Pro, then tap Answer below to check your understanding.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean 3D glowing translucent charts and geometric financial blocks representing Reading the Gold-to-Silver Ratio Like a Calm Pro",
+      "audio_url_in": "audio/m11_2_b2_in.mp3",
+      "audio_url_gl": "audio/m11_2_b2_gl.mp3",
+      "visual_url": "img/m11_2_b2.webp",
+      "engine": "allocation_buckets",
+      "diagram": {
+        "default_eq": 60
+      },
+      "prompt": "Why can buying a crude oil or metal producer purely because it shows a 'cheap' 5x P/E ratio after a massive rally backfire painful",
+      "prompt_gl": "Why can buying a crude oil or metal producer purely because it shows a 'cheap' 5x P/E ratio after a massive rally backfire painful",
+      "options": [
+        {
+          "id": "o1",
+          "label": "A 5x P/E ratio legally forces a company to delist",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! That is the Cyclical P/E Trap: 'high prices cure high prices' as fresh supply floods in and shrinks boom earnings sharply."
+        },
+        {
+          "id": "o2",
+          "label": "Low P/E ratios always indicate guaranteed fraud",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! That is the Cyclical P/E Trap: 'high prices cure high prices' as fresh supply floods in and shrinks boom earnings sharply."
+        },
+        {
+          "id": "o3",
+          "label": "High profits cannot legally be paid as dividends",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! That is the Cyclical P/E Trap: 'high prices cure high prices' as fresh supply floods in and shrinks boom earnings sharply."
+        },
+        {
+          "id": "o4",
+          "label": "At peak commodity cycles, profits are temporarily inflated right before new supply crashes pric",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "That is the Cyclical P/E Trap: 'high prices cure high prices' as fresh supply floods in and shrinks boom earnings sharply."
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "label": "Final Decision",
+      "aira_caption": "Final check: Apply Silver & Crude Oil Cycles: How Global Energy Moves Indian Stocks with discipline and clear rules.",
+      "aira_caption_gl": "Final check: Apply Silver & Crude Oil Cycles: How Global Energy Moves Indian Stocks with discipline and clear rules.",
+      "audio_script_in": "Ab ek final real-life decision check! Yaad rakho, Apply Silver & Crude Oil Cycles: How Global Energy Moves Indian Stocks with discipline and clear rules. Neeche Answer tap karke apna score lock karo.",
+      "audio_script_gl": "Time for a final real-life decision check! Remember, Apply Silver & Crude Oil Cycles: How Global Energy Moves Indian Stocks with discipline and clear rules. Tap Answer below to lock your score.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: sleek emerald glass shield protecting golden coins and clean geometric balance scale representing disciplined investing in Your 4-Rule Silver & Crude Oil Mastery Sheet",
+      "audio_url_in": "audio/m11_2_b3_in.mp3",
+      "audio_url_gl": "audio/m11_2_b3_gl.mp3",
+      "visual_url": "img/m11_2_b3.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "FINAL DISCIPLINE CHECK",
+        "headline_in": "Your 4-Rule Silver & Crude Oil Mastery Sheet",
+        "headline_gl": "Your 4-Rule Silver & Crude Oil Mastery Sheet",
+        "cards": [
+          {
+            "k": "Rule",
+            "v": "Process First"
+          },
+          {
+            "k": "Risk",
+            "v": "Controlled"
+          },
+          {
+            "k": "Next",
+            "v": "Deep Read"
+          }
+        ]
+      },
+      "prompt": "What does a Gold-to-Silver Ratio climbing above 85 to 90 historically signal to a calm investor?",
+      "prompt_gl": "What does a Gold-to-Silver Ratio climbing above 85 to 90 historically signal to a calm investor?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Silver is historically inexpensive relative to gold — inviting a modest rebalancing tilt, not a",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "A high ratio means more units of silver are needed per unit of gold — hinting relative value without guaranteeing immediate timing."
+        },
+        {
+          "id": "o2",
+          "label": "Silver has become dangerously expensive and must be shorted with 10x leverage",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! A high ratio means more units of silver are needed per unit of gold — hinting relative value without guaranteeing immediate timing."
+        },
+        {
+          "id": "o3",
+          "label": "Gold is about to become worthless overnight",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! A high ratio means more units of silver are needed per unit of gold — hinting relative value without guaranteeing immediate timing."
+        },
+        {
+          "id": "o4",
+          "label": "Central banks are canceling all silver ETFs permanently",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! A high ratio means more units of silver are needed per unit of gold — hinting relative value without guaranteeing immediate timing."
+        }
+      ]
+    }
+  ]
+}

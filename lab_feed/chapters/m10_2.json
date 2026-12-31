@@ -1,0 +1,200 @@
+{
+  "chapter_id": "m10_2",
+  "mod_id": "m10",
+  "title": "Portfolio Rebalancing: The Automated \"Buy Low, Sell High\" Machine",
+  "title_hi": "पोर्टफ़ोलियो रीबैलेंसिंग: स्वचालित \"सस्ते में खरीदो, महंगे में बेचो\" मशीन",
+  "engine": "allocation_buckets",
+  "last_verified": "2026-12",
+  "country_pack": false,
+  "disclaimer": "Educational simulation only — not investment advice.",
+  "beats": [
+    {
+      "id": "b1",
+      "label": "Why Every Winning Portfoli",
+      "aira_caption": "Everyone says 'buy low, sell high' — yet human fear makes us do the exact opposite. What if a boring 10-minute annual rule force",
+      "aira_caption_gl": "Everyone says 'buy low, sell high' — yet human fear makes us do the exact opposite. What if a boring 10-minute annual rule force",
+      "audio_script_in": "Hi, main AIRA hoon! Aaj hum seekhenge Portfolio Rebalancing: The Automated \"Buy Low, Sell High\" Machine. Everyone says 'buy low, sell high' — yet human fear makes us do the exact opposite. What if a boring 10-minute annual rule forced you to aut Neeche Answer tap karke apna instinct check karo.",
+      "audio_script_gl": "Hi, I am AIRA! Today we explore Portfolio Rebalancing: The Automated \"Buy Low, Sell High\" Machine. Everyone says 'buy low, sell high' — yet human fear makes us do the exact opposite. What if a boring 10-minute annual rule forced you to aut Tap Answer below to test your instinct.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean visual metaphor representing Why Every Winning Portfolio Secretly Drifts Into Danger in personal finance and markets, sleek glass and matte-slate 3D objects",
+      "audio_url_in": "audio/m10_2_b1_in.mp3",
+      "audio_url_gl": "audio/m10_2_b1_gl.mp3",
+      "visual_url": "img/m10_2_b1.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "M10 · INSTINCT HOOK",
+        "headline_in": "Why Every Winning Portfolio Secretly Drifts Into Danger",
+        "headline_gl": "Why Every Winning Portfolio Secretly Drifts Into Danger",
+        "cards": [
+          {
+            "k": "Topic",
+            "v": "Beat 1/3"
+          },
+          {
+            "k": "Mode",
+            "v": "Easy"
+          },
+          {
+            "k": "Focus",
+            "v": "Intuition"
+          }
+        ]
+      },
+      "prompt": "Which rebalancing method lets a young earner fix portfolio drift with ₹0 capital gains tax and ₹0 exit load?",
+      "prompt_gl": "Which rebalancing method lets a young earner fix portfolio drift with ₹0 capital gains tax and ₹0 exit load?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Weekly intraday switching between stocks and bonds",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Cash-Flow Rebalancing restores your target allocation purely by routing new incoming savings into the lagging asset — requiring zero sa"
+        },
+        {
+          "id": "o2",
+          "label": "Selling 100% of Equity every quarter and buying it back next week",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Cash-Flow Rebalancing restores your target allocation purely by routing new incoming savings into the lagging asset — requiring zero sa"
+        },
+        {
+          "id": "o3",
+          "label": "Cash-Flow Rebalancing — directing new monthly SIPs/bonuses into the underweight asset",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Cash-Flow Rebalancing restores your target allocation purely by routing new incoming savings into the lagging asset — requiring zero sales, zero exit loads"
+        },
+        {
+          "id": "o4",
+          "label": "Waiting 20 years and never checking percentages",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Cash-Flow Rebalancing restores your target allocation purely by routing new incoming savings into the lagging asset — requiring zero sa"
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "label": "Step-by-Step: How Rebalanc",
+      "aira_caption": "Ab khud interactive board par try karo: Step-by-Step: How Rebalancing Automatically 'Buys Low'",
+      "aira_caption_gl": "Now try the interactive board yourself: Step-by-Step: How Rebalancing Automatically 'Buys Low'",
+      "audio_script_in": "Ab khud try karo! Is interactive board par Step-by-Step: How Rebalancing Automatically 'Buys Low' ka concept haath se test karo, aur phir neeche Answer tap karo.",
+      "audio_script_gl": "Now try it yourself! Interact with the live board for Step-by-Step: How Rebalancing Automatically 'Buys Low', then tap Answer below to check your understanding.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean 3D glowing translucent charts and geometric financial blocks representing Step-by-Step: How Rebalancing Automatically 'Buys Low'",
+      "audio_url_in": "audio/m10_2_b2_in.mp3",
+      "audio_url_gl": "audio/m10_2_b2_gl.mp3",
+      "visual_url": "img/m10_2_b2.webp",
+      "engine": "allocation_buckets",
+      "diagram": {
+        "default_eq": 60
+      },
+      "prompt": "Why should mechanical rebalancing be applied across broad Asset Classes (like Nifty 50, Debt, Gold) rather than blindly between tw",
+      "prompt_gl": "Why should mechanical rebalancing be applied across broad Asset Classes (like Nifty 50, Debt, Gold) rather than blindly between tw",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Because individual stocks never move up or down",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Selling a thriving company to average down into a fundamentally dying stock is 'cutting flowers and watering weeds.' Broad indexes auto"
+        },
+        {
+          "id": "o2",
+          "label": "Because broad indexes always earn 0% return",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Selling a thriving company to average down into a fundamentally dying stock is 'cutting flowers and watering weeds.' Broad indexes auto"
+        },
+        {
+          "id": "o3",
+          "label": "Because brokers forbid selling individual stocks",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Selling a thriving company to average down into a fundamentally dying stock is 'cutting flowers and watering weeds.' Broad indexes auto"
+        },
+        {
+          "id": "o4",
+          "label": "Because a single broken company can go permanently to zero ('watering the weeds'), whereas broa",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Selling a thriving company to average down into a fundamentally dying stock is 'cutting flowers and watering weeds.' Broad indexes automatically kick out f"
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "label": "Final Decision",
+      "aira_caption": "Final check: Apply Portfolio Rebalancing: The Automated \"Buy Low, Sell High\" Machine with discipline and clear rules.",
+      "aira_caption_gl": "Final check: Apply Portfolio Rebalancing: The Automated \"Buy Low, Sell High\" Machine with discipline and clear rules.",
+      "audio_script_in": "Ab ek final real-life decision check! Yaad rakho, Apply Portfolio Rebalancing: The Automated \"Buy Low, Sell High\" Machine with discipline and clear rules. Neeche Answer tap karke apna score lock karo.",
+      "audio_script_gl": "Time for a final real-life decision check! Remember, Apply Portfolio Rebalancing: The Automated \"Buy Low, Sell High\" Machine with discipline and clear rules. Tap Answer below to lock your score.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: sleek emerald glass shield protecting golden coins and clean geometric balance scale representing disciplined investing in The 4-Step Rebalancing Checklist You Will Use for Life",
+      "audio_url_in": "audio/m10_2_b3_in.mp3",
+      "audio_url_gl": "audio/m10_2_b3_gl.mp3",
+      "visual_url": "img/m10_2_b3.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "FINAL DISCIPLINE CHECK",
+        "headline_in": "The 4-Step Rebalancing Checklist You Will Use for Life",
+        "headline_gl": "The 4-Step Rebalancing Checklist You Will Use for Life",
+        "cards": [
+          {
+            "k": "Rule",
+            "v": "Process First"
+          },
+          {
+            "k": "Risk",
+            "v": "Controlled"
+          },
+          {
+            "k": "Next",
+            "v": "Deep Read"
+          }
+        ]
+      },
+      "prompt": "In a 5% Threshold Rebalancing rule for a 65% Equity / 25% Debt / 10% Gold portfolio, which Equity percentage triggers a rebalance?",
+      "prompt_gl": "In a 5% Threshold Rebalancing rule for a 65% Equity / 25% Debt / 10% Gold portfolio, which Equity percentage triggers a rebalance?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "71% Equity (crossed the 70% upper band, i.e., +6% above target)",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "With a 65% target and a +/- 5% band, your tolerance zone is 60% to 70%. Reaching 71% breaks the upper threshold, signaling you to trim Equity back to 65%."
+        },
+        {
+          "id": "o2",
+          "label": "67% Equity (+2% above target)",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! With a 65% target and a +/- 5% band, your tolerance zone is 60% to 70%. Reaching 71% breaks the upper threshold, signaling you to trim "
+        },
+        {
+          "id": "o3",
+          "label": "64% Equity (-1% below target)",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! With a 65% target and a +/- 5% band, your tolerance zone is 60% to 70%. Reaching 71% breaks the upper threshold, signaling you to trim "
+        },
+        {
+          "id": "o4",
+          "label": "66% Equity (+1% above target)",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! With a 65% target and a +/- 5% band, your tolerance zone is 60% to 70%. Reaching 71% breaks the upper threshold, signaling you to trim "
+        }
+      ]
+    }
+  ]
+}

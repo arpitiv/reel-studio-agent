@@ -1,0 +1,217 @@
+{
+  "chapter_id": "m6_1",
+  "mod_id": "m6",
+  "title": "What Is Fundamental Analysis? Buying a Business, Not a Ticker",
+  "title_hi": "फंडामेंटल एनालिसिस क्या है? टिकर नहीं, असली बिज़नेस खरीदें",
+  "engine": "statement_xray",
+  "last_verified": "2026-12",
+  "country_pack": false,
+  "disclaimer": "Educational simulation only — not investment advice.",
+  "beats": [
+    {
+      "id": "b1",
+      "label": "Behind Every Blinking Tick",
+      "aira_caption": "When Aarav, a nineteen-year-old college student in Pune, opened his first NSE brokerage app, the screen looked like a fast video",
+      "aira_caption_gl": "When Aarav, a nineteen-year-old college student in Pune, opened his first NSE brokerage app, the screen looked like a fast video",
+      "audio_script_in": "Hi, main AIRA hoon! Aaj hum seekhenge What Is Fundamental Analysis? Buying a Business, Not a Ticker. When Aarav, a nineteen-year-old college student in Pune, opened his first NSE brokerage app, the screen looked like a fast video game. Neeche Answer tap karke apna instinct check karo.",
+      "audio_script_gl": "Hi, I am AIRA! Today we explore What Is Fundamental Analysis? Buying a Business, Not a Ticker. When Aarav, a nineteen-year-old college student in Pune, opened his first NSE brokerage app, the screen looked like a fast video game. Tap Answer below to test your instinct.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean visual metaphor representing Behind Every Blinking Ticker Lives a Real Business in personal finance and markets, sleek glass and matte-slate 3D objects",
+      "audio_url_in": "audio/m6_1_b1_in.mp3",
+      "audio_url_gl": "audio/m6_1_b1_gl.mp3",
+      "visual_url": "img/m6_1_b1.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "M6 · INSTINCT HOOK",
+        "headline_in": "Behind Every Blinking Ticker Lives a Real Business",
+        "headline_gl": "Behind Every Blinking Ticker Lives a Real Business",
+        "cards": [
+          {
+            "k": "Topic",
+            "v": "Beat 1/3"
+          },
+          {
+            "k": "Mode",
+            "v": "Easy"
+          },
+          {
+            "k": "Focus",
+            "v": "Intuition"
+          }
+        ]
+      },
+      "prompt": "What is the best real-world definition of Intrinsic Value?",
+      "prompt_gl": "What is the best real-world definition of Intrinsic Value?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "The true underlying worth of a business based on the cash profits it can generate over time",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Correct! Market price fluctuates daily with mood, while Intrinsic Value represents the true economic worth of the business's long-term cash generation."
+        },
+        {
+          "id": "o2",
+          "label": "The highest price a stock touched during the previous 52 weeks",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Correct! Market price fluctuates daily with mood, while Intrinsic Value represents the true economic worth of the business's long-term "
+        },
+        {
+          "id": "o3",
+          "label": "The exact closing price displayed on the exchange at 3:30 PM",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Correct! Market price fluctuates daily with mood, while Intrinsic Value represents the true economic worth of the business's long-term "
+        },
+        {
+          "id": "o4",
+          "label": "The price target shouted by a viral social media account",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Correct! Market price fluctuates daily with mood, while Intrinsic Value represents the true economic worth of the business's long-term "
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "label": "How You Would Naturally Va",
+      "aira_caption": "Ab khud interactive board par try karo: How You Would Naturally Value Your Uncle's Bakery",
+      "aira_caption_gl": "Now try the interactive board yourself: How You Would Naturally Value Your Uncle's Bakery",
+      "audio_script_in": "Ab khud try karo! Is interactive board par How You Would Naturally Value Your Uncle's Bakery ka concept haath se test karo, aur phir neeche Answer tap karo.",
+      "audio_script_gl": "Now try it yourself! Interact with the live board for How You Would Naturally Value Your Uncle's Bakery, then tap Answer below to check your understanding.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean 3D glowing translucent charts and geometric financial blocks representing How You Would Naturally Value Your Uncle's Bakery",
+      "audio_url_in": "audio/m6_1_b2_in.mp3",
+      "audio_url_gl": "audio/m6_1_b2_gl.mp3",
+      "visual_url": "img/m6_1_b2.webp",
+      "engine": "statement_xray",
+      "diagram": {
+        "badge": "TAP ROWS TO SPOT RED FLAGS · WHAT IS FUNDAMENTAL ANAL",
+        "rows": [
+          {
+            "k": "Core Metric Check",
+            "v": "Verified Healthy",
+            "flag": false
+          },
+          {
+            "k": "Hidden Leak / Trap",
+            "v": "Red Flag Detected",
+            "flag": true
+          },
+          {
+            "k": "Long-Term Sustainability",
+            "v": "Inspect Cash & Risk",
+            "flag": false
+          }
+        ]
+      },
+      "prompt": "According to Benjamin Graham's famous metaphor, how does the stock market behave in the short run vs the long run?",
+      "prompt_gl": "According to Benjamin Graham's famous metaphor, how does the stock market behave in the short run vs the long run?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Weighing machine in the short run, voting machine in the long run",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Spot on! Short-term prices chase popularity votes and emotions, while long-term prices inevitably weigh real earnings and cash growth."
+        },
+        {
+          "id": "o2",
+          "label": "Voting machine (popularity & mood) in the short run, weighing machine (real profits & cash) in ",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Spot on! Short-term prices chase popularity votes and emotions, while long-term prices inevitably weigh real earnings and cash growth."
+        },
+        {
+          "id": "o3",
+          "label": "Pure random coin flip in both short run and long run",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Spot on! Short-term prices chase popularity votes and emotions, while long-term prices inevitably weigh real earnings and cash growth."
+        },
+        {
+          "id": "o4",
+          "label": "Guaranteed fixed deposit in the short run, lottery in the long run",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Spot on! Short-term prices chase popularity votes and emotions, while long-term prices inevitably weigh real earnings and cash growth."
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "label": "Final Decision",
+      "aira_caption": "Final check: Apply What Is Fundamental Analysis? Buying a Business, Not a Ticker with discipline and clear rules.",
+      "aira_caption_gl": "Final check: Apply What Is Fundamental Analysis? Buying a Business, Not a Ticker with discipline and clear rules.",
+      "audio_script_in": "Ab ek final real-life decision check! Yaad rakho, Apply What Is Fundamental Analysis? Buying a Business, Not a Ticker with discipline and clear rules. Neeche Answer tap karke apna score lock karo.",
+      "audio_script_gl": "Time for a final real-life decision check! Remember, Apply What Is Fundamental Analysis? Buying a Business, Not a Ticker with discipline and clear rules. Tap Answer below to lock your score.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: sleek emerald glass shield protecting golden coins and clean geometric balance scale representing disciplined investing in The 3-Minute Owner Filter Before You Dig Deeper",
+      "audio_url_in": "audio/m6_1_b3_in.mp3",
+      "audio_url_gl": "audio/m6_1_b3_gl.mp3",
+      "visual_url": "img/m6_1_b3.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "FINAL DISCIPLINE CHECK",
+        "headline_in": "The 3-Minute Owner Filter Before You Dig Deeper",
+        "headline_gl": "The 3-Minute Owner Filter Before You Dig Deeper",
+        "cards": [
+          {
+            "k": "Rule",
+            "v": "Process First"
+          },
+          {
+            "k": "Risk",
+            "v": "Controlled"
+          },
+          {
+            "k": "Next",
+            "v": "Deep Read"
+          }
+        ]
+      },
+      "prompt": "How do Fundamental Analysis and Technical Analysis best work together for a disciplined investor?",
+      "prompt_gl": "How do Fundamental Analysis and Technical Analysis best work together for a disciplined investor?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Technicals pick the business quality, while Fundamentals set the 5-minute chart stop-loss",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Exactly right! Fundamentals act as your quality filter (WHAT to own), and Technicals help you avoid chasing overheated spikes (WHEN to "
+        },
+        {
+          "id": "o2",
+          "label": "You must permanently delete charts the moment you learn to read financial statements",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Exactly right! Fundamentals act as your quality filter (WHAT to own), and Technicals help you avoid chasing overheated spikes (WHEN to "
+        },
+        {
+          "id": "o3",
+          "label": "Fundamentals identify WHAT quality business to buy, while Technicals help judge WHEN to enter c",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Exactly right! Fundamentals act as your quality filter (WHAT to own), and Technicals help you avoid chasing overheated spikes (WHEN to enter)."
+        },
+        {
+          "id": "o4",
+          "label": "Both tools only work for intraday options trading",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Exactly right! Fundamentals act as your quality filter (WHAT to own), and Technicals help you avoid chasing overheated spikes (WHEN to "
+        }
+      ]
+    }
+  ]
+}

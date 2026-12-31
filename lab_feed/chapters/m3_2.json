@@ -1,0 +1,262 @@
+{
+  "chapter_id": "m3_2",
+  "mod_id": "m3",
+  "title": "Moving Averages (20 / 50 / 200 EMA): Dynamic Trends — Part A",
+  "title_hi": "मूविंग एवरेज (20 / 50 / 200 EMA): डायनामिक ट्रेंड — भाग A",
+  "engine": "candle_trade_sim",
+  "last_verified": "2026-12",
+  "country_pack": false,
+  "disclaimer": "Educational simulation only — not investment advice.",
+  "beats": [
+    {
+      "id": "b1",
+      "label": "The Calm River Analogy: Se",
+      "aira_caption": "Jagged daily candles confuse your eyes into panic. One smooth moving average ribbon cuts right through the noise so you instantl",
+      "aira_caption_gl": "Jagged daily candles confuse your eyes into panic. One smooth moving average ribbon cuts right through the noise so you instantl",
+      "audio_script_in": "Hi, main AIRA hoon! Aaj hum seekhenge Moving Averages (20 / 50 / 200 EMA): Dynamic Trends — Part A. Jagged daily candles confuse your eyes into panic. One smooth moving average ribbon cuts right through the noise so you instantly see whethe Neeche Answer tap karke apna instinct check karo.",
+      "audio_script_gl": "Hi, I am AIRA! Today we explore Moving Averages (20 / 50 / 200 EMA): Dynamic Trends — Part A. Jagged daily candles confuse your eyes into panic. One smooth moving average ribbon cuts right through the noise so you instantly see whethe Tap Answer below to test your instinct.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean visual metaphor representing The Calm River Analogy: Separating Tide From Ripples in personal finance and markets, sleek glass and matte-slate 3D objects",
+      "audio_url_in": "audio/m3_2_b1_in.mp3",
+      "audio_url_gl": "audio/m3_2_b1_gl.mp3",
+      "visual_url": "img/m3_2_b1.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "M3 · INSTINCT HOOK",
+        "headline_in": "The Calm River Analogy: Separating Tide From Ripples",
+        "headline_gl": "The Calm River Analogy: Separating Tide From Ripples",
+        "cards": [
+          {
+            "k": "Topic",
+            "v": "Beat 1/3"
+          },
+          {
+            "k": "Mode",
+            "v": "Easy"
+          },
+          {
+            "k": "Focus",
+            "v": "Intuition"
+          }
+        ]
+      },
+      "prompt": "Why does a 20 EMA react faster to a sudden breakout than a 20 SMA?",
+      "prompt_gl": "Why does a 20 EMA react faster to a sudden breakout than a 20 SMA?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "EMA completely ignores yesterday's closing price",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! With k = 2/(N+1), a 20 EMA weights the newest bar at 9.5% vs 5.0% in an equal-weighted 20 SMA."
+        },
+        {
+          "id": "o2",
+          "label": "EMA gives nearly double the weight to the most recent closing price (9.5% vs 5.0%)",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "With k = 2/(N+1), a 20 EMA weights the newest bar at 9.5% vs 5.0% in an equal-weighted 20 SMA."
+        },
+        {
+          "id": "o3",
+          "label": "SMA only looks at the lowest price of the day",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! With k = 2/(N+1), a 20 EMA weights the newest bar at 9.5% vs 5.0% in an equal-weighted 20 SMA."
+        },
+        {
+          "id": "o4",
+          "label": "EMA updates using future pre-market analyst ratings",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! With k = 2/(N+1), a 20 EMA weights the newest bar at 9.5% vs 5.0% in an equal-weighted 20 SMA."
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "label": "Bullish Fan Alignment: 20 ",
+      "aira_caption": "Ab khud interactive board par try karo: Bullish Fan Alignment: 20 Above 50 Above 200",
+      "aira_caption_gl": "Now try the interactive board yourself: Bullish Fan Alignment: 20 Above 50 Above 200",
+      "audio_script_in": "Ab khud try karo! Is interactive board par Bullish Fan Alignment: 20 Above 50 Above 200 ka concept haath se test karo, aur phir neeche Answer tap karo.",
+      "audio_script_gl": "Now try it yourself! Interact with the live board for Bullish Fan Alignment: 20 Above 50 Above 200, then tap Answer below to check your understanding.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean 3D glowing translucent charts and geometric financial blocks representing Bullish Fan Alignment: 20 Above 50 Above 200",
+      "audio_url_in": "audio/m3_2_b2_in.mp3",
+      "audio_url_gl": "audio/m3_2_b2_gl.mp3",
+      "visual_url": "img/m3_2_b2.webp",
+      "engine": "candle_trade_sim",
+      "diagram": {
+        "candles": [
+          [
+            100,
+            105,
+            99,
+            104
+          ],
+          [
+            104,
+            109,
+            103,
+            108
+          ],
+          [
+            108,
+            112,
+            107,
+            109
+          ],
+          [
+            109,
+            115,
+            108,
+            110
+          ],
+          [
+            110,
+            111,
+            104,
+            105
+          ],
+          [
+            105,
+            107,
+            100,
+            101
+          ],
+          [
+            101,
+            104,
+            98,
+            103
+          ],
+          [
+            103,
+            108,
+            102,
+            107
+          ],
+          [
+            107,
+            113,
+            106,
+            112
+          ],
+          [
+            112,
+            118,
+            111,
+            117
+          ]
+        ],
+        "badge": "HISTORICAL REGIME · MOVING AVERAGES (20 / 50 / 2"
+      },
+      "prompt": "A winning stock has sprinted 14% straight above its rising 20 EMA. What is the main danger of chasing it right there?",
+      "prompt_gl": "A winning stock has sprinted 14% straight above its rising 20 EMA. What is the main danger of chasing it right there?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Stocks stretched 14% past the 20 EMA are automatically delisted",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Stretched prices act like pulled rubber bands — waiting for a pullback within 0%–3% of the 20 EMA dramatically improves R:R."
+        },
+        {
+          "id": "o2",
+          "label": "Brokerage fees double whenever price rises above a moving average",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Stretched prices act like pulled rubber bands — waiting for a pullback within 0%–3% of the 20 EMA dramatically improves R:R."
+        },
+        {
+          "id": "o3",
+          "label": "Mean-reversion snap-back risk: even a healthy pullback back to the 20 EMA can stop you out pain",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Stretched prices act like pulled rubber bands — waiting for a pullback within 0%–3% of the 20 EMA dramatically improves R:R."
+        },
+        {
+          "id": "o4",
+          "label": "The 200 EMA instantly drops to zero",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Stretched prices act like pulled rubber bands — waiting for a pullback within 0%–3% of the 20 EMA dramatically improves R:R."
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "label": "Final Decision",
+      "aira_caption": "Final check: Apply Moving Averages (20 / 50 / 200 EMA): Dynamic Trends — Part A with discipline and clear rules.",
+      "aira_caption_gl": "Final check: Apply Moving Averages (20 / 50 / 200 EMA): Dynamic Trends — Part A with discipline and clear rules.",
+      "audio_script_in": "Ab ek final real-life decision check! Yaad rakho, Apply Moving Averages (20 / 50 / 200 EMA): Dynamic Trends — Part A with discipline and clear rules. Neeche Answer tap karke apna score lock karo.",
+      "audio_script_gl": "Time for a final real-life decision check! Remember, Apply Moving Averages (20 / 50 / 200 EMA): Dynamic Trends — Part A with discipline and clear rules. Tap Answer below to lock your score.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: sleek emerald glass shield protecting golden coins and clean geometric balance scale representing disciplined investing in One-Glance EMA Roles: Swing, Position, and Macro Cycle",
+      "audio_url_in": "audio/m3_2_b3_in.mp3",
+      "audio_url_gl": "audio/m3_2_b3_gl.mp3",
+      "visual_url": "img/m3_2_b3.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "FINAL DISCIPLINE CHECK",
+        "headline_in": "One-Glance EMA Roles: Swing, Position, and Macro Cycle",
+        "headline_gl": "One-Glance EMA Roles: Swing, Position, and Macro Cycle",
+        "cards": [
+          {
+            "k": "Rule",
+            "v": "Process First"
+          },
+          {
+            "k": "Risk",
+            "v": "Controlled"
+          },
+          {
+            "k": "Next",
+            "v": "Deep Read"
+          }
+        ]
+      },
+      "prompt": "What is the biggest weakness of relying solely on the 50/200 Golden Cross to enter trades?",
+      "prompt_gl": "What is the biggest weakness of relying solely on the 50/200 Golden Cross to enter trades?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "It triggers too early during every single intraday dip",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Golden Cross confirms macro regime shifts reliably, but lags far behind early price-structure entries."
+        },
+        {
+          "id": "o2",
+          "label": "It ignores closing prices completely",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Golden Cross confirms macro regime shifts reliably, but lags far behind early price-structure entries."
+        },
+        {
+          "id": "o3",
+          "label": "It works exclusively on Saturday and Sunday",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Golden Cross confirms macro regime shifts reliably, but lags far behind early price-structure entries."
+        },
+        {
+          "id": "o4",
+          "label": "Heavy mathematical lag — 35% to 45% of the initial recovery move is often already gone before i",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Golden Cross confirms macro regime shifts reliably, but lags far behind early price-structure entries."
+        }
+      ]
+    }
+  ]
+}

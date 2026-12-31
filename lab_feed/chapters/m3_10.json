@@ -1,0 +1,262 @@
+{
+  "chapter_id": "m3_10",
+  "mod_id": "m3",
+  "title": "When Indicators FAIL: Whipsaws, Wipeout Autopsy & Replay Drill",
+  "title_hi": "जब इंडिकेटर फेल होते हैं: व्हिपसॉ, नुकसान की जांच और रीप्ले अभ्यास",
+  "engine": "candle_trade_sim",
+  "last_verified": "2026-12",
+  "country_pack": false,
+  "disclaimer": "Educational simulation only — not investment advice.",
+  "beats": [
+    {
+      "id": "b1",
+      "label": "Sideways Chop: The #1 Grav",
+      "aira_caption": "Every textbook proudly showcases clean cherry-picked wins. Part C teaches what textbooks hide: the exact market regimes, sudden ",
+      "aira_caption_gl": "Every textbook proudly showcases clean cherry-picked wins. Part C teaches what textbooks hide: the exact market regimes, sudden ",
+      "audio_script_in": "Hi, main AIRA hoon! Aaj hum seekhenge When Indicators FAIL: Whipsaws, Wipeout Autopsy & Replay Drill. Every textbook proudly showcases clean cherry-picked wins. Part C teaches what textbooks hide: the exact market regimes, sudden news shocks, Neeche Answer tap karke apna instinct check karo.",
+      "audio_script_gl": "Hi, I am AIRA! Today we explore When Indicators FAIL: Whipsaws, Wipeout Autopsy & Replay Drill. Every textbook proudly showcases clean cherry-picked wins. Part C teaches what textbooks hide: the exact market regimes, sudden news shocks, Tap Answer below to test your instinct.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean visual metaphor representing Sideways Chop: The #1 Graveyard of Trend Indicators in personal finance and markets, sleek glass and matte-slate 3D objects",
+      "audio_url_in": "audio/m3_10_b1_in.mp3",
+      "audio_url_gl": "audio/m3_10_b1_gl.mp3",
+      "visual_url": "img/m3_10_b1.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "M3 · INSTINCT HOOK",
+        "headline_in": "Sideways Chop: The #1 Graveyard of Trend Indicators",
+        "headline_gl": "Sideways Chop: The #1 Graveyard of Trend Indicators",
+        "cards": [
+          {
+            "k": "Topic",
+            "v": "Beat 1/3"
+          },
+          {
+            "k": "Mode",
+            "v": "Easy"
+          },
+          {
+            "k": "Focus",
+            "v": "Intuition"
+          }
+        ]
+      },
+      "prompt": "Why do trend indicators like Moving Averages and Supertrend suddenly drop from ~60% wins down to ~25%–30% wins?",
+      "prompt_gl": "Why do trend indicators like Moving Averages and Supertrend suddenly drop from ~60% wins down to ~25%–30% wins?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Because exchanges secretly scramble indicator math every Tuesday",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Trend tools require directional movement; applying them inside low-ADX chop creates repeated whipsaw losses."
+        },
+        {
+          "id": "o2",
+          "label": "Because they are forced to operate inside a flat, sideways choppy market (ADX < 20) where every",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Trend tools require directional movement; applying them inside low-ADX chop creates repeated whipsaw losses."
+        },
+        {
+          "id": "o3",
+          "label": "Because green candles disappear permanently in bear markets",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Trend tools require directional movement; applying them inside low-ADX chop creates repeated whipsaw losses."
+        },
+        {
+          "id": "o4",
+          "label": "Because volume always hits zero after 200 days",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Trend tools require directional movement; applying them inside low-ADX chop creates repeated whipsaw losses."
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "label": "Edge Case #1: V-Shaped Rev",
+      "aira_caption": "Ab khud interactive board par try karo: Edge Case #1: V-Shaped Reversals Wreck Slow Crossovers",
+      "aira_caption_gl": "Now try the interactive board yourself: Edge Case #1: V-Shaped Reversals Wreck Slow Crossovers",
+      "audio_script_in": "Ab khud try karo! Is interactive board par Edge Case #1: V-Shaped Reversals Wreck Slow Crossovers ka concept haath se test karo, aur phir neeche Answer tap karo.",
+      "audio_script_gl": "Now try it yourself! Interact with the live board for Edge Case #1: V-Shaped Reversals Wreck Slow Crossovers, then tap Answer below to check your understanding.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean 3D glowing translucent charts and geometric financial blocks representing Edge Case #1: V-Shaped Reversals Wreck Slow Crossovers",
+      "audio_url_in": "audio/m3_10_b2_in.mp3",
+      "audio_url_gl": "audio/m3_10_b2_gl.mp3",
+      "visual_url": "img/m3_10_b2.webp",
+      "engine": "candle_trade_sim",
+      "diagram": {
+        "candles": [
+          [
+            120,
+            122,
+            117,
+            118
+          ],
+          [
+            118,
+            120,
+            114,
+            115
+          ],
+          [
+            115,
+            117,
+            111,
+            112
+          ],
+          [
+            112,
+            115,
+            109,
+            114
+          ],
+          [
+            114,
+            116,
+            108,
+            109
+          ],
+          [
+            109,
+            111,
+            103,
+            104
+          ],
+          [
+            104,
+            107,
+            101,
+            106
+          ],
+          [
+            106,
+            112,
+            105,
+            111
+          ],
+          [
+            111,
+            116,
+            110,
+            115
+          ],
+          [
+            115,
+            121,
+            114,
+            120
+          ]
+        ],
+        "badge": "HISTORICAL REGIME · WHEN INDICATORS FAIL: WHIPSA"
+      },
+      "prompt": "How does a shady '95% accurate' repainting indicator fool beginners on social media charts?",
+      "prompt_gl": "How does a shady '95% accurate' repainting indicator fool beginners on social media charts?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "It buys real shares using your phone camera",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Always evaluate indicators on live closed bars — any tool that alters historical arrows is mathematically dishonest."
+        },
+        {
+          "id": "o2",
+          "label": "It locks your brokerage account automatically",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Always evaluate indicators on live closed bars — any tool that alters historical arrows is mathematically dishonest."
+        },
+        {
+          "id": "o3",
+          "label": "It silently erases or shifts losing arrows after candles close, leaving only winning calls visi",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Always evaluate indicators on live closed bars — any tool that alters historical arrows is mathematically dishonest."
+        },
+        {
+          "id": "o4",
+          "label": "It uses official exchange future-price previews",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Always evaluate indicators on live closed bars — any tool that alters historical arrows is mathematically dishonest."
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "label": "Final Decision",
+      "aira_caption": "Final check: Apply When Indicators FAIL: Whipsaws, Wipeout Autopsy & Replay Drill with discipline and clear rules.",
+      "aira_caption_gl": "Final check: Apply When Indicators FAIL: Whipsaws, Wipeout Autopsy & Replay Drill with discipline and clear rules.",
+      "audio_script_in": "Ab ek final real-life decision check! Yaad rakho, Apply When Indicators FAIL: Whipsaws, Wipeout Autopsy & Replay Drill with discipline and clear rules. Neeche Answer tap karke apna score lock karo.",
+      "audio_script_gl": "Time for a final real-life decision check! Remember, Apply When Indicators FAIL: Whipsaws, Wipeout Autopsy & Replay Drill with discipline and clear rules. Tap Answer below to lock your score.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: sleek emerald glass shield protecting golden coins and clean geometric balance scale representing disciplined investing in Module 6 Finale: Your Hands-On Butterfly Replay Drill",
+      "audio_url_in": "audio/m3_10_b3_in.mp3",
+      "audio_url_gl": "audio/m3_10_b3_gl.mp3",
+      "visual_url": "img/m3_10_b3.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "FINAL DISCIPLINE CHECK",
+        "headline_in": "Module 6 Finale: Your Hands-On Butterfly Replay Drill",
+        "headline_gl": "Module 6 Finale: Your Hands-On Butterfly Replay Drill",
+        "cards": [
+          {
+            "k": "Rule",
+            "v": "Process First"
+          },
+          {
+            "k": "Risk",
+            "v": "Controlled"
+          },
+          {
+            "k": "Next",
+            "v": "Deep Read"
+          }
+        ]
+      },
+      "prompt": "What is the safest way to verify your Module 6 indicator rules BEFORE risking real money?",
+      "prompt_gl": "What is the safest way to verify your Module 6 indicator rules BEFORE risking real money?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Borrow money from friends and trade 50x leverage on Day 1",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Deliberate Replay practice builds real pattern recognition, patience, and stop-loss discipline with zero financial risk."
+        },
+        {
+          "id": "o2",
+          "label": "Use bizarre curve-fitted settings like '13/47 EMA + RSI 63.4'",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Deliberate Replay practice builds real pattern recognition, patience, and stop-loss discipline with zero financial risk."
+        },
+        {
+          "id": "o3",
+          "label": "Skip Stop-Losses completely for your first 100 trades",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Deliberate Replay practice builds real pattern recognition, patience, and stop-loss discipline with zero financial risk."
+        },
+        {
+          "id": "o4",
+          "label": "Complete 20 deliberate bar-by-bar trades inside Butterfly's Practice/Replay tab using EMA + RVO",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Deliberate Replay practice builds real pattern recognition, patience, and stop-loss discipline with zero financial risk."
+        }
+      ]
+    }
+  ]
+}

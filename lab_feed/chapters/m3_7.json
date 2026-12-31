@@ -1,0 +1,262 @@
+{
+  "chapter_id": "m3_7",
+  "mod_id": "m3",
+  "title": "Bollinger Bands & Supertrend: Squeeze Breakouts & Trailing Stops",
+  "title_hi": "बोलिंजर बैंड और सुपरट्रेंड: स्क्वीज़ ब्रेकआउट और ट्रेलिंग स्टॉप",
+  "engine": "candle_trade_sim",
+  "last_verified": "2026-12",
+  "country_pack": false,
+  "disclaimer": "Educational simulation only — not investment advice.",
+  "beats": [
+    {
+      "id": "b1",
+      "label": "The Elastic Highway Guardr",
+      "aira_caption": "Learn how elastic volatility bands warn you before explosive breakouts — and how Supertrend turns ATR into a single green floor ",
+      "aira_caption_gl": "Learn how elastic volatility bands warn you before explosive breakouts — and how Supertrend turns ATR into a single green floor ",
+      "audio_script_in": "Hi, main AIRA hoon! Aaj hum seekhenge Bollinger Bands & Supertrend: Squeeze Breakouts & Trailing Stops. Learn how elastic volatility bands warn you before explosive breakouts — and how Supertrend turns ATR into a single green floor that locks i Neeche Answer tap karke apna instinct check karo.",
+      "audio_script_gl": "Hi, I am AIRA! Today we explore Bollinger Bands & Supertrend: Squeeze Breakouts & Trailing Stops. Learn how elastic volatility bands warn you before explosive breakouts — and how Supertrend turns ATR into a single green floor that locks i Tap Answer below to test your instinct.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean visual metaphor representing The Elastic Highway Guardrails: What Bollinger Bands Actually Are in personal finance and markets, sleek glass and matte-slate 3D objects",
+      "audio_url_in": "audio/m3_7_b1_in.mp3",
+      "audio_url_gl": "audio/m3_7_b1_gl.mp3",
+      "visual_url": "img/m3_7_b1.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "M3 · INSTINCT HOOK",
+        "headline_in": "The Elastic Highway Guardrails: What Bollinger Bands Actually Ar",
+        "headline_gl": "The Elastic Highway Guardrails: What Bollinger Bands Actually Ar",
+        "cards": [
+          {
+            "k": "Topic",
+            "v": "Beat 1/3"
+          },
+          {
+            "k": "Mode",
+            "v": "Easy"
+          },
+          {
+            "k": "Focus",
+            "v": "Intuition"
+          }
+        ]
+      },
+      "prompt": "What is the biggest danger of blindly shorting a stock simply because price touched the Upper Bollinger Band?",
+      "prompt_gl": "What is the biggest danger of blindly shorting a stock simply because price touched the Upper Bollinger Band?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "The Upper Band disappears automatically after 2:00 PM",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Touching the Upper Band signals momentum strength, not an automatic ceiling — strong leaders often walk straight up the Upper Band for "
+        },
+        {
+          "id": "o2",
+          "label": "Strong trending leaders routinely 'Walk the Upper Band' for weeks, crushing short-sellers",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Touching the Upper Band signals momentum strength, not an automatic ceiling — strong leaders often walk straight up the Upper Band for weeks."
+        },
+        {
+          "id": "o3",
+          "label": "Bollinger Bands only measure share volume and ignore price completely",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Touching the Upper Band signals momentum strength, not an automatic ceiling — strong leaders often walk straight up the Upper Band for "
+        },
+        {
+          "id": "o4",
+          "label": "Shorting at the Upper Band guarantees zero volatility",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Touching the Upper Band signals momentum strength, not an automatic ceiling — strong leaders often walk straight up the Upper Band for "
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "label": "The Bollinger Squeeze: Coi",
+      "aira_caption": "Ab khud interactive board par try karo: The Bollinger Squeeze: Coiled Spring Before Explosive Moves",
+      "aira_caption_gl": "Now try the interactive board yourself: The Bollinger Squeeze: Coiled Spring Before Explosive Moves",
+      "audio_script_in": "Ab khud try karo! Is interactive board par The Bollinger Squeeze: Coiled Spring Before Explosive Moves ka concept haath se test karo, aur phir neeche Answer tap karo.",
+      "audio_script_gl": "Now try it yourself! Interact with the live board for The Bollinger Squeeze: Coiled Spring Before Explosive Moves, then tap Answer below to check your understanding.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean 3D glowing translucent charts and geometric financial blocks representing The Bollinger Squeeze: Coiled Spring Before Explosive Moves",
+      "audio_url_in": "audio/m3_7_b2_in.mp3",
+      "audio_url_gl": "audio/m3_7_b2_gl.mp3",
+      "visual_url": "img/m3_7_b2.webp",
+      "engine": "candle_trade_sim",
+      "diagram": {
+        "candles": [
+          [
+            120,
+            122,
+            117,
+            118
+          ],
+          [
+            118,
+            120,
+            114,
+            115
+          ],
+          [
+            115,
+            117,
+            111,
+            112
+          ],
+          [
+            112,
+            115,
+            109,
+            114
+          ],
+          [
+            114,
+            116,
+            108,
+            109
+          ],
+          [
+            109,
+            111,
+            103,
+            104
+          ],
+          [
+            104,
+            107,
+            101,
+            106
+          ],
+          [
+            106,
+            112,
+            105,
+            111
+          ],
+          [
+            111,
+            116,
+            110,
+            115
+          ],
+          [
+            115,
+            121,
+            114,
+            120
+          ]
+        ],
+        "badge": "HISTORICAL REGIME · BOLLINGER BANDS & SUPERTREND"
+      },
+      "prompt": "What core volatility engine powers the Supertrend (10, 3) green floor and red ceiling?",
+      "prompt_gl": "What core volatility engine powers the Supertrend (10, 3) green floor and red ceiling?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "A 10-period ATR (Average True Range) multiplied by 3",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Supertrend (10, 3) calculates a 3× multiple of 10-period ATR to plot an adaptive trailing floor below bullish trends or ceiling above bearish trends."
+        },
+        {
+          "id": "o2",
+          "label": "A fixed 2% stop-loss identical across every stock",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Supertrend (10, 3) calculates a 3× multiple of 10-period ATR to plot an adaptive trailing floor below bullish trends or ceiling above b"
+        },
+        {
+          "id": "o3",
+          "label": "The daily closing volume of the Nifty 50 index",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Supertrend (10, 3) calculates a 3× multiple of 10-period ATR to plot an adaptive trailing floor below bullish trends or ceiling above b"
+        },
+        {
+          "id": "o4",
+          "label": "A company's quarterly dividend payout ratio",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Supertrend (10, 3) calculates a 3× multiple of 10-period ATR to plot an adaptive trailing floor below bullish trends or ceiling above b"
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "label": "Final Decision",
+      "aira_caption": "Final check: Apply Bollinger Bands & Supertrend: Squeeze Breakouts & Trailing Stops with discipline and clear rules.",
+      "aira_caption_gl": "Final check: Apply Bollinger Bands & Supertrend: Squeeze Breakouts & Trailing Stops with discipline and clear rules.",
+      "audio_script_in": "Ab ek final real-life decision check! Yaad rakho, Apply Bollinger Bands & Supertrend: Squeeze Breakouts & Trailing Stops with discipline and clear rules. Neeche Answer tap karke apna score lock karo.",
+      "audio_script_gl": "Time for a final real-life decision check! Remember, Apply Bollinger Bands & Supertrend: Squeeze Breakouts & Trailing Stops with discipline and clear rules. Tap Answer below to lock your score.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: sleek emerald glass shield protecting golden coins and clean geometric balance scale representing disciplined investing in Your 3-Step Volatility & Trailing Stop Routine",
+      "audio_url_in": "audio/m3_7_b3_in.mp3",
+      "audio_url_gl": "audio/m3_7_b3_gl.mp3",
+      "visual_url": "img/m3_7_b3.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "FINAL DISCIPLINE CHECK",
+        "headline_in": "Your 3-Step Volatility & Trailing Stop Routine",
+        "headline_gl": "Your 3-Step Volatility & Trailing Stop Routine",
+        "cards": [
+          {
+            "k": "Rule",
+            "v": "Process First"
+          },
+          {
+            "k": "Risk",
+            "v": "Controlled"
+          },
+          {
+            "k": "Next",
+            "v": "Deep Read"
+          }
+        ]
+      },
+      "prompt": "Why does Supertrend (10, 3) perform poorly inside a flat, wide sideways trading box?",
+      "prompt_gl": "Why does Supertrend (10, 3) perform poorly inside a flat, wide sideways trading box?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Because Supertrend stops plotting lines whenever price moves sideways",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Supertrend is a trend-following trailing tool; inside flat ranges, repeated up-and-down swings cause costly whipsaw flips."
+        },
+        {
+          "id": "o2",
+          "label": "Because ATR becomes negative inside sideways markets",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Supertrend is a trend-following trailing tool; inside flat ranges, repeated up-and-down swings cause costly whipsaw flips."
+        },
+        {
+          "id": "o3",
+          "label": "Because alternating rallies and drops trigger repeated false green/red whipsaw flips",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Supertrend is a trend-following trailing tool; inside flat ranges, repeated up-and-down swings cause costly whipsaw flips."
+        },
+        {
+          "id": "o4",
+          "label": "Because institutions forbid trading inside horizontal ranges",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Supertrend is a trend-following trailing tool; inside flat ranges, repeated up-and-down swings cause costly whipsaw flips."
+        }
+      ]
+    }
+  ]
+}

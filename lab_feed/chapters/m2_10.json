@@ -1,0 +1,262 @@
+{
+  "chapter_id": "m2_10",
+  "mod_id": "m2",
+  "title": "Trendlines & Channels (Draw Cleanly Without Forcing Lines)",
+  "title_hi": "ट्रेंडलाइंस और चैनल्स (बिना ज़बरदस्ती किए साफ लकीरें कैसे खींचें)",
+  "engine": "candle_trade_sim",
+  "last_verified": "2026-12",
+  "country_pack": false,
+  "disclaimer": "Educational simulation only — not investment advice.",
+  "beats": [
+    {
+      "id": "b1",
+      "label": "The Escalator Rail: What I",
+      "aira_caption": "Think of a trendline as a slanted escalator handrail — learn the 3-Touch Rule and Channel Highway so you never draw fake lines.",
+      "aira_caption_gl": "Think of a trendline as a slanted escalator handrail — learn the 3-Touch Rule and Channel Highway so you never draw fake lines.",
+      "audio_script_in": "Hi, main AIRA hoon! Aaj hum seekhenge Trendlines & Channels (Draw Cleanly Without Forcing Lines). Think of a trendline as a slanted escalator handrail — learn the 3-Touch Rule and Channel Highway so you never draw fake lines. Neeche Answer tap karke apna instinct check karo.",
+      "audio_script_gl": "Hi, I am AIRA! Today we explore Trendlines & Channels (Draw Cleanly Without Forcing Lines). Think of a trendline as a slanted escalator handrail — learn the 3-Touch Rule and Channel Highway so you never draw fake lines. Tap Answer below to test your instinct.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean visual metaphor representing The Escalator Rail: What Is a Trendline? in personal finance and markets, sleek glass and matte-slate 3D objects",
+      "audio_url_in": "audio/m2_10_b1_in.mp3",
+      "audio_url_gl": "audio/m2_10_b1_gl.mp3",
+      "visual_url": "img/m2_10_b1.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "M2 · INSTINCT HOOK",
+        "headline_in": "The Escalator Rail: What Is a Trendline?",
+        "headline_gl": "The Escalator Rail: What Is a Trendline?",
+        "cards": [
+          {
+            "k": "Topic",
+            "v": "Beat 1/3"
+          },
+          {
+            "k": "Mode",
+            "v": "Easy"
+          },
+          {
+            "k": "Focus",
+            "v": "Intuition"
+          }
+        ]
+      },
+      "prompt": "Why is a super-steep 85-degree Uptrend Line far riskier than a calm 45-degree Uptrend Line?",
+      "prompt_gl": "Why is a super-steep 85-degree Uptrend Line far riskier than a calm 45-degree Uptrend Line?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Because 85-degree lines cannot be drawn on mobile apps",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Parabolic vertical slopes cannot sustain mathematically; steady ~45-degree trends with healthy pullbacks last far longer."
+        },
+        {
+          "id": "o2",
+          "label": "Because vertical hype moves exhaust buyers quickly and snap back violently once early winners b",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Parabolic vertical slopes cannot sustain mathematically; steady ~45-degree trends with healthy pullbacks last far longer."
+        },
+        {
+          "id": "o3",
+          "label": "Because 45-degree rallies never have any red candles",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Parabolic vertical slopes cannot sustain mathematically; steady ~45-degree trends with healthy pullbacks last far longer."
+        },
+        {
+          "id": "o4",
+          "label": "Because 85-degree rallies always last for 10 years straight",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Parabolic vertical slopes cannot sustain mathematically; steady ~45-degree trends with healthy pullbacks last far longer."
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "label": "Wicks vs Bodies: Never For",
+      "aira_caption": "Ab khud interactive board par try karo: Wicks vs Bodies: Never Force a Line",
+      "aira_caption_gl": "Now try the interactive board yourself: Wicks vs Bodies: Never Force a Line",
+      "audio_script_in": "Ab khud try karo! Is interactive board par Wicks vs Bodies: Never Force a Line ka concept haath se test karo, aur phir neeche Answer tap karo.",
+      "audio_script_gl": "Now try it yourself! Interact with the live board for Wicks vs Bodies: Never Force a Line, then tap Answer below to check your understanding.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean 3D glowing translucent charts and geometric financial blocks representing Wicks vs Bodies: Never Force a Line",
+      "audio_url_in": "audio/m2_10_b2_in.mp3",
+      "audio_url_gl": "audio/m2_10_b2_gl.mp3",
+      "visual_url": "img/m2_10_b2.webp",
+      "engine": "candle_trade_sim",
+      "diagram": {
+        "candles": [
+          [
+            100,
+            103,
+            99,
+            102
+          ],
+          [
+            102,
+            105,
+            101,
+            104
+          ],
+          [
+            104,
+            106,
+            102,
+            103
+          ],
+          [
+            103,
+            107,
+            102,
+            106
+          ],
+          [
+            106,
+            110,
+            105,
+            109
+          ],
+          [
+            109,
+            112,
+            107,
+            108
+          ],
+          [
+            108,
+            114,
+            107,
+            113
+          ],
+          [
+            113,
+            117,
+            111,
+            116
+          ],
+          [
+            116,
+            119,
+            114,
+            115
+          ],
+          [
+            115,
+            122,
+            114,
+            121
+          ]
+        ],
+        "badge": "HISTORICAL REGIME · TRENDLINES & CHANNELS (DRAW "
+      },
+      "prompt": "A stock is climbing inside a clean Ascending Channel. What is the smartest role of the UPPER parallel rail?",
+      "prompt_gl": "A stock is climbing inside a clean Ascending Channel. What is the smartest role of the UPPER parallel rail?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "It is the best place to buy aggressively with fresh cash",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! In an Ascending Channel, the upper rail warns against chasing stretched prices and offers a logical profit-taking zone — without fighti"
+        },
+        {
+          "id": "o2",
+          "label": "It is a guaranteed place to short-sell against the trend",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! In an Ascending Channel, the upper rail warns against chasing stretched prices and offers a logical profit-taking zone — without fighti"
+        },
+        {
+          "id": "o3",
+          "label": "It warns you not to chase stretched highs and marks a natural zone to protect or book partial p",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "In an Ascending Channel, the upper rail warns against chasing stretched prices and offers a logical profit-taking zone — without fighting the upward slope "
+        },
+        {
+          "id": "o4",
+          "label": "It has zero meaning and should be erased",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! In an Ascending Channel, the upper rail warns against chasing stretched prices and offers a logical profit-taking zone — without fighti"
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "label": "Final Decision",
+      "aira_caption": "Final check: Apply Trendlines & Channels (Draw Cleanly Without Forcing Lines) with discipline and clear rules.",
+      "aira_caption_gl": "Final check: Apply Trendlines & Channels (Draw Cleanly Without Forcing Lines) with discipline and clear rules.",
+      "audio_script_in": "Ab ek final real-life decision check! Yaad rakho, Apply Trendlines & Channels (Draw Cleanly Without Forcing Lines) with discipline and clear rules. Neeche Answer tap karke apna score lock karo.",
+      "audio_script_gl": "Time for a final real-life decision check! Remember, Apply Trendlines & Channels (Draw Cleanly Without Forcing Lines) with discipline and clear rules. Tap Answer below to lock your score.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: sleek emerald glass shield protecting golden coins and clean geometric balance scale representing disciplined investing in The 3-Rule Clean Trendline Habit",
+      "audio_url_in": "audio/m2_10_b3_in.mp3",
+      "audio_url_gl": "audio/m2_10_b3_gl.mp3",
+      "visual_url": "img/m2_10_b3.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "FINAL DISCIPLINE CHECK",
+        "headline_in": "The 3-Rule Clean Trendline Habit",
+        "headline_gl": "The 3-Rule Clean Trendline Habit",
+        "cards": [
+          {
+            "k": "Rule",
+            "v": "Process First"
+          },
+          {
+            "k": "Risk",
+            "v": "Controlled"
+          },
+          {
+            "k": "Next",
+            "v": "Deep Read"
+          }
+        ]
+      },
+      "prompt": "A daily candle closes slightly below a Rising Trendline, yet remains well ABOVE the last horizontal Higher Low. How should you rea",
+      "prompt_gl": "A daily candle closes slightly below a Rising Trendline, yet remains well ABOVE the last horizontal Higher Low. How should you rea",
+      "options": [
+        {
+          "id": "o1",
+          "label": "As a yellow caution light that momentum is slowing (possible Sideways pause) — not yet a confir",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "A trendline break alone often signals deceleration into a sideways pause; waiting for the last horizontal Higher Low to crack confirms a true trend reversa"
+        },
+        {
+          "id": "o2",
+          "label": "As an instant guarantee that the company is going bankrupt",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! A trendline break alone often signals deceleration into a sideways pause; waiting for the last horizontal Higher Low to crack confirms "
+        },
+        {
+          "id": "o3",
+          "label": "As a signal to double your shares blindly right away",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! A trendline break alone often signals deceleration into a sideways pause; waiting for the last horizontal Higher Low to crack confirms "
+        },
+        {
+          "id": "o4",
+          "label": "As proof that trendlines never work on any stock",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! A trendline break alone often signals deceleration into a sideways pause; waiting for the last horizontal Higher Low to crack confirms "
+        }
+      ]
+    }
+  ]
+}

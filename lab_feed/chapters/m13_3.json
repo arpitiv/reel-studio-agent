@@ -1,0 +1,262 @@
+{
+  "chapter_id": "m13_3",
+  "mod_id": "m13",
+  "title": "Crypto (VDA) Reality Check: Custody, Perpetual Futures Traps & FIU-IND",
+  "title_hi": "क्रिप्टो (VDA) रियलिटी चेक: कस्टडी, परपेचुअल फ़्यूचर्स जाल और FIU-IND",
+  "engine": "candle_trade_sim",
+  "last_verified": "2026-12",
+  "country_pack": false,
+  "disclaimer": "Educational simulation only — not investment advice.",
+  "beats": [
+    {
+      "id": "b1",
+      "label": "Why Crypto Is NOT 'Get Ric",
+      "aira_caption": "More money has been lost in crypto to exchange collapses, 20x perpetual-futures liquidations, and P2P bank freezes than to bad c",
+      "aira_caption_gl": "More money has been lost in crypto to exchange collapses, 20x perpetual-futures liquidations, and P2P bank freezes than to bad c",
+      "audio_script_in": "Hi, main AIRA hoon! Aaj hum seekhenge Crypto (VDA) Reality Check: Custody, Perpetual Futures Traps & FIU-IND. More money has been lost in crypto to exchange collapses, 20x perpetual-futures liquidations, and P2P bank freezes than to bad coin picks! L Neeche Answer tap karke apna instinct check karo.",
+      "audio_script_gl": "Hi, I am AIRA! Today we explore Crypto (VDA) Reality Check: Custody, Perpetual Futures Traps & FIU-IND. More money has been lost in crypto to exchange collapses, 20x perpetual-futures liquidations, and P2P bank freezes than to bad coin picks! L Tap Answer below to test your instinct.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean visual metaphor representing Why Crypto Is NOT 'Get Rich Quick' — It Is the Highest-Risk Asset Class on Earth in personal finance and markets, sleek glass and matte-slate 3D objects",
+      "audio_url_in": "audio/m13_3_b1_in.mp3",
+      "audio_url_gl": "audio/m13_3_b1_gl.mp3",
+      "visual_url": "img/m13_3_b1.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "M13 · INSTINCT HOOK",
+        "headline_in": "Why Crypto Is NOT 'Get Rich Quick' — It Is the Highest-Risk Asse",
+        "headline_gl": "Why Crypto Is NOT 'Get Rich Quick' — It Is the Highest-Risk Asse",
+        "cards": [
+          {
+            "k": "Topic",
+            "v": "Beat 1/3"
+          },
+          {
+            "k": "Mode",
+            "v": "Easy"
+          },
+          {
+            "k": "Focus",
+            "v": "Intuition"
+          }
+        ]
+      },
+      "prompt": "What is the ONLY safe way to store the 12- or 24-word Secret Recovery Phrase (Seed Phrase) of a self-custody crypto wallet?",
+      "prompt_gl": "What is the ONLY safe way to store the 12- or 24-word Secret Recovery Phrase (Seed Phrase) of a self-custody crypto wallet?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Written strictly offline on physical paper or a fireproof steel plate — NEVER screenshotted, cl",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Anyone who obtains your 12/24-word Seed Phrase controls 100% of your funds permanently. Cloud photos, emails, and fake 'support' websites are the #1 way ha"
+        },
+        {
+          "id": "o2",
+          "label": "Saved as a screenshot inside Google Photos or WhatsApp 'Message Yourself'",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Anyone who obtains your 12/24-word Seed Phrase controls 100% of your funds permanently. Cloud photos, emails, and fake 'support' websit"
+        },
+        {
+          "id": "o3",
+          "label": "Emailed to yourself in Gmail with the subject 'Crypto Backup'",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Anyone who obtains your 12/24-word Seed Phrase controls 100% of your funds permanently. Cloud photos, emails, and fake 'support' websit"
+        },
+        {
+          "id": "o4",
+          "label": "Shared with an exchange's Telegram customer-support chat for safekeeping",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Anyone who obtains your 12/24-word Seed Phrase controls 100% of your funds permanently. Cloud photos, emails, and fake 'support' websit"
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "label": "The 20x Leverage Death Mat",
+      "aira_caption": "Ab khud interactive board par try karo: The 20x Leverage Death Math: How a Tiny -4.8% Wiggle Wipes Out 100% of Your Money!",
+      "aira_caption_gl": "Now try the interactive board yourself: The 20x Leverage Death Math: How a Tiny -4.8% Wiggle Wipes Out 100% of Your Money!",
+      "audio_script_in": "Ab khud try karo! Is interactive board par The 20x Leverage Death Math: How a Tiny -4.8% Wiggle Wipes Out 100% of Your Money! ka concept haath se test karo, aur phir neeche Answer tap karo.",
+      "audio_script_gl": "Now try it yourself! Interact with the live board for The 20x Leverage Death Math: How a Tiny -4.8% Wiggle Wipes Out 100% of Your Money!, then tap Answer below to check your understanding.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean 3D glowing translucent charts and geometric financial blocks representing The 20x Leverage Death Math: How a Tiny -4.8% Wiggle Wipes Out 100% of Your Money!",
+      "audio_url_in": "audio/m13_3_b2_in.mp3",
+      "audio_url_gl": "audio/m13_3_b2_gl.mp3",
+      "visual_url": "img/m13_3_b2.webp",
+      "engine": "candle_trade_sim",
+      "diagram": {
+        "candles": [
+          [
+            120,
+            122,
+            117,
+            118
+          ],
+          [
+            118,
+            120,
+            114,
+            115
+          ],
+          [
+            115,
+            117,
+            111,
+            112
+          ],
+          [
+            112,
+            115,
+            109,
+            114
+          ],
+          [
+            114,
+            116,
+            108,
+            109
+          ],
+          [
+            109,
+            111,
+            103,
+            104
+          ],
+          [
+            104,
+            107,
+            101,
+            106
+          ],
+          [
+            106,
+            112,
+            105,
+            111
+          ],
+          [
+            111,
+            116,
+            110,
+            115
+          ],
+          [
+            115,
+            121,
+            114,
+            120
+          ]
+        ],
+        "badge": "HISTORICAL REGIME · CRYPTO (VDA) REALITY CHECK: "
+      },
+      "prompt": "What is the hidden 'Token-Unlock Trap' that causes many hyped new Altcoins to drop -80% to -95% over 2–3 years?",
+      "prompt_gl": "What is the hidden 'Token-Unlock Trap' that causes many hyped new Altcoins to drop -80% to -95% over 2–3 years?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Because exchanges delete altcoins after 1 year automatically",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Low-float, high-FDV altcoins flood the market with massive insider and venture-capital token unlocks over 2–3 years — overwhelming reta"
+        },
+        {
+          "id": "o2",
+          "label": "They launch with only ~10%–20% circulating supply (huge FDV), then founders and VCs unlock and ",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Low-float, high-FDV altcoins flood the market with massive insider and venture-capital token unlocks over 2–3 years — overwhelming retail demand and crushi"
+        },
+        {
+          "id": "o3",
+          "label": "Because altcoins have a fixed 21 million cap just like Bitcoin",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Low-float, high-FDV altcoins flood the market with massive insider and venture-capital token unlocks over 2–3 years — overwhelming reta"
+        },
+        {
+          "id": "o4",
+          "label": "Because 1% TDS applies only to altcoins and not Bitcoin",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Low-float, high-FDV altcoins flood the market with massive insider and venture-capital token unlocks over 2–3 years — overwhelming reta"
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "label": "Final Decision",
+      "aira_caption": "Final check: Apply Crypto (VDA) Reality Check: Custody, Perpetual Futures Traps & FIU-IND with discipline and clear rules.",
+      "aira_caption_gl": "Final check: Apply Crypto (VDA) Reality Check: Custody, Perpetual Futures Traps & FIU-IND with discipline and clear rules.",
+      "audio_script_in": "Ab ek final real-life decision check! Yaad rakho, Apply Crypto (VDA) Reality Check: Custody, Perpetual Futures Traps & FIU-IND with discipline and clear rules. Neeche Answer tap karke apna score lock karo.",
+      "audio_script_gl": "Time for a final real-life decision check! Remember, Apply Crypto (VDA) Reality Check: Custody, Perpetual Futures Traps & FIU-IND with discipline and clear rules. Tap Answer below to lock your score.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: sleek emerald glass shield protecting golden coins and clean geometric balance scale representing disciplined investing in Your 5-Rule Ironclad Crypto (VDA) Safety Playbook",
+      "audio_url_in": "audio/m13_3_b3_in.mp3",
+      "audio_url_gl": "audio/m13_3_b3_gl.mp3",
+      "visual_url": "img/m13_3_b3.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "FINAL DISCIPLINE CHECK",
+        "headline_in": "Your 5-Rule Ironclad Crypto (VDA) Safety Playbook",
+        "headline_gl": "Your 5-Rule Ironclad Crypto (VDA) Safety Playbook",
+        "cards": [
+          {
+            "k": "Rule",
+            "v": "Process First"
+          },
+          {
+            "k": "Risk",
+            "v": "Controlled"
+          },
+          {
+            "k": "Next",
+            "v": "Deep Read"
+          }
+        ]
+      },
+      "prompt": "If you cap your crypto allocation at 5% of your total portfolio (1x Spot Bitcoin) and crypto suffers a brutal -80% bear market, ho",
+      "prompt_gl": "If you cap your crypto allocation at 5% of your total portfolio (1x Spot Bitcoin) and crypto suffers a brutal -80% bear market, ho",
+      "options": [
+        {
+          "id": "o1",
+          "label": "-80% of your entire net worth",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Position sizing is your ultimate shield: 5% × (-80%) = just -4.0% impact on your total net worth — turning extreme crypto volatility in"
+        },
+        {
+          "id": "o2",
+          "label": "-40% of your entire net worth",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Position sizing is your ultimate shield: 5% × (-80%) = just -4.0% impact on your total net worth — turning extreme crypto volatility in"
+        },
+        {
+          "id": "o3",
+          "label": "Only -4.0% (5% × 80%) — letting you survive calmly without panic-selling!",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Position sizing is your ultimate shield: 5% × (-80%) = just -4.0% impact on your total net worth — turning extreme crypto volatility into a calm, survivabl"
+        },
+        {
+          "id": "o4",
+          "label": "0% — because Bitcoin is insured by DICGC",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Position sizing is your ultimate shield: 5% × (-80%) = just -4.0% impact on your total net worth — turning extreme crypto volatility in"
+        }
+      ]
+    }
+  ]
+}

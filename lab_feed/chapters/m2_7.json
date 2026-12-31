@@ -1,0 +1,262 @@
+{
+  "chapter_id": "m2_7",
+  "mod_id": "m2",
+  "title": "Multi-Candle Patterns Part 2 (Morning Star, Evening Star, Piercing & Dark Cloud)",
+  "title_hi": "मल्टी-कैंडल पैटर्न भाग 2 (मॉर्निंग स्टार, ईवनिंग स्टार, पियर्सिंग और डार्क क्लाउड)",
+  "engine": "candle_trade_sim",
+  "last_verified": "2026-12",
+  "country_pack": false,
+  "disclaimer": "Educational simulation only — not investment advice.",
+  "beats": [
+    {
+      "id": "b1",
+      "label": "Morning Star: Sunrise Endi",
+      "aira_caption": "Watch how 3-candle stories capture fear, hesitation, and a fresh takeover in slow motion — plus the 2-second 50% midpoint rule.",
+      "aira_caption_gl": "Watch how 3-candle stories capture fear, hesitation, and a fresh takeover in slow motion — plus the 2-second 50% midpoint rule.",
+      "audio_script_in": "Hi, main AIRA hoon! Aaj hum seekhenge Multi-Candle Patterns Part 2 (Morning Star, Evening Star, Piercing & Dark Cloud). Watch how 3-candle stories capture fear, hesitation, and a fresh takeover in slow motion — plus the 2-second 50% midpoint rule. Neeche Answer tap karke apna instinct check karo.",
+      "audio_script_gl": "Hi, I am AIRA! Today we explore Multi-Candle Patterns Part 2 (Morning Star, Evening Star, Piercing & Dark Cloud). Watch how 3-candle stories capture fear, hesitation, and a fresh takeover in slow motion — plus the 2-second 50% midpoint rule. Tap Answer below to test your instinct.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean visual metaphor representing Morning Star: Sunrise Ending a Falling Streak in personal finance and markets, sleek glass and matte-slate 3D objects",
+      "audio_url_in": "audio/m2_7_b1_in.mp3",
+      "audio_url_gl": "audio/m2_7_b1_gl.mp3",
+      "visual_url": "img/m2_7_b1.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "M2 · INSTINCT HOOK",
+        "headline_in": "Morning Star: Sunrise Ending a Falling Streak",
+        "headline_gl": "Morning Star: Sunrise Ending a Falling Streak",
+        "cards": [
+          {
+            "k": "Topic",
+            "v": "Beat 1/3"
+          },
+          {
+            "k": "Mode",
+            "v": "Easy"
+          },
+          {
+            "k": "Focus",
+            "v": "Intuition"
+          }
+        ]
+      },
+      "prompt": "After a rally, Day 1 prints a green candle (Open ₹800, Close ₹840). Day 2 opens at ₹846. What minimum close creates a valid Dark C",
+      "prompt_gl": "After a rally, Day 1 prints a green candle (Open ₹800, Close ₹840). Day 2 opens at ₹846. What minimum close creates a valid Dark C",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Anywhere below ₹840, such as ₹836",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Dark Cloud Cover requires Day 2 to open above Day 1's close and slice below the 50% midpoint of Day 1's green body — (800+840)/2 = 820."
+        },
+        {
+          "id": "o2",
+          "label": "Clearly below the ₹820 midpoint (for example ₹814), showing sellers erased over 50% of Day 1",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Dark Cloud Cover requires Day 2 to open above Day 1's close and slice below the 50% midpoint of Day 1's green body — (800+840)/2 = 820."
+        },
+        {
+          "id": "o3",
+          "label": "Above ₹850 so the candle stays green",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Dark Cloud Cover requires Day 2 to open above Day 1's close and slice below the 50% midpoint of Day 1's green body — (800+840)/2 = 820."
+        },
+        {
+          "id": "o4",
+          "label": "Exactly at ₹846 to form a flat Doji",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Dark Cloud Cover requires Day 2 to open above Day 1's close and slice below the 50% midpoint of Day 1's green body — (800+840)/2 = 820."
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "label": "Piercing Pattern: Almost a",
+      "aira_caption": "Ab khud interactive board par try karo: Piercing Pattern: Almost a Full Engulfing (Over 50%!)",
+      "aira_caption_gl": "Now try the interactive board yourself: Piercing Pattern: Almost a Full Engulfing (Over 50%!)",
+      "audio_script_in": "Ab khud try karo! Is interactive board par Piercing Pattern: Almost a Full Engulfing (Over 50%!) ka concept haath se test karo, aur phir neeche Answer tap karo.",
+      "audio_script_gl": "Now try it yourself! Interact with the live board for Piercing Pattern: Almost a Full Engulfing (Over 50%!), then tap Answer below to check your understanding.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean 3D glowing translucent charts and geometric financial blocks representing Piercing Pattern: Almost a Full Engulfing (Over 50%!)",
+      "audio_url_in": "audio/m2_7_b2_in.mp3",
+      "audio_url_gl": "audio/m2_7_b2_gl.mp3",
+      "visual_url": "img/m2_7_b2.webp",
+      "engine": "candle_trade_sim",
+      "diagram": {
+        "candles": [
+          [
+            100,
+            103,
+            99,
+            102
+          ],
+          [
+            102,
+            105,
+            101,
+            104
+          ],
+          [
+            104,
+            106,
+            102,
+            103
+          ],
+          [
+            103,
+            107,
+            102,
+            106
+          ],
+          [
+            106,
+            110,
+            105,
+            109
+          ],
+          [
+            109,
+            112,
+            107,
+            108
+          ],
+          [
+            108,
+            114,
+            107,
+            113
+          ],
+          [
+            113,
+            117,
+            111,
+            116
+          ],
+          [
+            116,
+            119,
+            114,
+            115
+          ],
+          [
+            115,
+            122,
+            114,
+            121
+          ]
+        ],
+        "badge": "HISTORICAL REGIME · MULTI-CANDLE PATTERNS PART 2"
+      },
+      "prompt": "Which of these is the exact 3-candle sequence of an Evening Star at the top of a climb?",
+      "prompt_gl": "Which of these is the exact 3-candle sequence of an Evening Star at the top of a climb?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Three consecutive tiny Dojis in a row",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Evening Star tells a 3-act top story: strong green optimism (Day 1), sudden hesitation at the top (Day 2 star), and heavy red takeover "
+        },
+        {
+          "id": "o2",
+          "label": "Big Red -> Small Star -> Big Green",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Evening Star tells a 3-act top story: strong green optimism (Day 1), sudden hesitation at the top (Day 2 star), and heavy red takeover "
+        },
+        {
+          "id": "o3",
+          "label": "Big Green -> Small Indecisive Star -> Big Red closing deep into Day 1",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Evening Star tells a 3-act top story: strong green optimism (Day 1), sudden hesitation at the top (Day 2 star), and heavy red takeover (Day 3)."
+        },
+        {
+          "id": "o4",
+          "label": "Three consecutive tall green candles climbing steadily",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Evening Star tells a 3-act top story: strong green optimism (Day 1), sudden hesitation at the top (Day 2 star), and heavy red takeover "
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "label": "Final Decision",
+      "aira_caption": "Final check: Apply Multi-Candle Patterns Part 2 (Morning Star, Evening Star, Piercing & Dark Cloud) with discipline and clear rules.",
+      "aira_caption_gl": "Final check: Apply Multi-Candle Patterns Part 2 (Morning Star, Evening Star, Piercing & Dark Cloud) with discipline and clear rules.",
+      "audio_script_in": "Ab ek final real-life decision check! Yaad rakho, Apply Multi-Candle Patterns Part 2 (Morning Star, Evening Star, Piercing & Dark Cloud) with discipline and clear rules. Neeche Answer tap karke apna score lock karo.",
+      "audio_script_gl": "Time for a final real-life decision check! Remember, Apply Multi-Candle Patterns Part 2 (Morning Star, Evening Star, Piercing & Dark Cloud) with discipline and clear rules. Tap Answer below to lock your score.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: sleek emerald glass shield protecting golden coins and clean geometric balance scale representing disciplined investing in Candlesticks 100% Complete — Next: Market Trends!",
+      "audio_url_in": "audio/m2_7_b3_in.mp3",
+      "audio_url_gl": "audio/m2_7_b3_gl.mp3",
+      "visual_url": "img/m2_7_b3.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "FINAL DISCIPLINE CHECK",
+        "headline_in": "Candlesticks 100% Complete — Next: Market Trends!",
+        "headline_gl": "Candlesticks 100% Complete — Next: Market Trends!",
+        "cards": [
+          {
+            "k": "Rule",
+            "v": "Process First"
+          },
+          {
+            "k": "Risk",
+            "v": "Controlled"
+          },
+          {
+            "k": "Next",
+            "v": "Deep Read"
+          }
+        ]
+      },
+      "prompt": "You buy after a textbook Morning Star, and two days later bad news pushes the stock below the Morning Star's lowest wick tip. What",
+      "prompt_gl": "You buy after a textbook Morning Star, and two days later bad news pushes the stock below the Morning Star's lowest wick tip. What",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Double your shares because Morning Stars can never fail",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Every candlestick setup is a probability, not a guarantee; exiting when the lowest tip breaks protects you from small losses turning in"
+        },
+        {
+          "id": "o2",
+          "label": "Delete your brokerage app and stop checking prices for a year",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Every candlestick setup is a probability, not a guarantee; exiting when the lowest tip breaks protects you from small losses turning in"
+        },
+        {
+          "id": "o3",
+          "label": "Hold forever and hope the news disappears",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Every candlestick setup is a probability, not a guarantee; exiting when the lowest tip breaks protects you from small losses turning in"
+        },
+        {
+          "id": "o4",
+          "label": "Exit cleanly right there — breaking the pattern's lowest tip disproves the setup and caps your ",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Every candlestick setup is a probability, not a guarantee; exiting when the lowest tip breaks protects you from small losses turning into account disasters"
+        }
+      ]
+    }
+  ]
+}

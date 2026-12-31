@@ -1,0 +1,200 @@
+{
+  "chapter_id": "m11_3",
+  "mod_id": "m11",
+  "title": "Forex & Dollar-Rupee Basics: Why Exchange Rates Move IT, Imports & Global Stocks",
+  "title_hi": "फ़ॉरेक्स और डॉलर-रुपया मूल बातें: विनिमय दर बदलने से IT, आयात और वैश्विक शेयरों पर असर",
+  "engine": "allocation_buckets",
+  "last_verified": "2026-12",
+  "country_pack": false,
+  "disclaimer": "Educational simulation only — not investment advice.",
+  "beats": [
+    {
+      "id": "b1",
+      "label": "What Forex Actually Is — W",
+      "aira_caption": "Even if you never visit an airport currency counter, a 4% annual currency slide quietly lifts your iPhone price, foreign college",
+      "aira_caption_gl": "Even if you never visit an airport currency counter, a 4% annual currency slide quietly lifts your iPhone price, foreign college",
+      "audio_script_in": "Hi, main AIRA hoon! Aaj hum seekhenge Forex & Dollar-Rupee Basics: Why Exchange Rates Move IT, Imports & Global Stocks. Even if you never visit an airport currency counter, a 4% annual currency slide quietly lifts your iPhone price, foreign college tuition, an Neeche Answer tap karke apna instinct check karo.",
+      "audio_script_gl": "Hi, I am AIRA! Today we explore Forex & Dollar-Rupee Basics: Why Exchange Rates Move IT, Imports & Global Stocks. Even if you never visit an airport currency counter, a 4% annual currency slide quietly lifts your iPhone price, foreign college tuition, an Tap Answer below to test your instinct.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean visual metaphor representing What Forex Actually Is — Without the Scary Trading Myths in personal finance and markets, sleek glass and matte-slate 3D objects",
+      "audio_url_in": "audio/m11_3_b1_in.mp3",
+      "audio_url_gl": "audio/m11_3_b1_gl.mp3",
+      "visual_url": "img/m11_3_b1.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "M11 · INSTINCT HOOK",
+        "headline_in": "What Forex Actually Is — Without the Scary Trading Myths",
+        "headline_gl": "What Forex Actually Is — Without the Scary Trading Myths",
+        "cards": [
+          {
+            "k": "Topic",
+            "v": "Beat 1/3"
+          },
+          {
+            "k": "Mode",
+            "v": "Easy"
+          },
+          {
+            "k": "Focus",
+            "v": "Intuition"
+          }
+        ]
+      },
+      "prompt": "If India averages ~5.5%–6% annual inflation while the US averages ~2%–2.5%, what long-term effect does Purchasing Power Parity (PP",
+      "prompt_gl": "If India averages ~5.5%–6% annual inflation while the US averages ~2%–2.5%, what long-term effect does Purchasing Power Parity (PP",
+      "options": [
+        {
+          "id": "o1",
+          "label": "The rupee must stay permanently frozen at one exact rate forever",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! PPP links gradual exchange-rate drift to inflation gaps: higher local inflation slowly erodes purchasing power relative to lower-inflat"
+        },
+        {
+          "id": "o2",
+          "label": "The rupee automatically doubles in strength every 5 years",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! PPP links gradual exchange-rate drift to inflation gaps: higher local inflation slowly erodes purchasing power relative to lower-inflat"
+        },
+        {
+          "id": "o3",
+          "label": "All international trade stops completely",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! PPP links gradual exchange-rate drift to inflation gaps: higher local inflation slowly erodes purchasing power relative to lower-inflat"
+        },
+        {
+          "id": "o4",
+          "label": "A gradual ~3%–4% per year depreciation matching the inflation gap — normal economic math, not a",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "PPP links gradual exchange-rate drift to inflation gaps: higher local inflation slowly erodes purchasing power relative to lower-inflation economies."
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "label": "Weak Rupee Scorecard: Expo",
+      "aira_caption": "Ab khud interactive board par try karo: Weak Rupee Scorecard: Exporters Cheer, Importers & Students Pay More",
+      "aira_caption_gl": "Now try the interactive board yourself: Weak Rupee Scorecard: Exporters Cheer, Importers & Students Pay More",
+      "audio_script_in": "Ab khud try karo! Is interactive board par Weak Rupee Scorecard: Exporters Cheer, Importers & Students Pay More ka concept haath se test karo, aur phir neeche Answer tap karo.",
+      "audio_script_gl": "Now try it yourself! Interact with the live board for Weak Rupee Scorecard: Exporters Cheer, Importers & Students Pay More, then tap Answer below to check your understanding.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean 3D glowing translucent charts and geometric financial blocks representing Weak Rupee Scorecard: Exporters Cheer, Importers & Students Pay More",
+      "audio_url_in": "audio/m11_3_b2_in.mp3",
+      "audio_url_gl": "audio/m11_3_b2_gl.mp3",
+      "visual_url": "img/m11_3_b2.webp",
+      "engine": "allocation_buckets",
+      "diagram": {
+        "default_eq": 60
+      },
+      "prompt": "When swiping your card or using an ATM overseas and the screen asks 'Charge in Rupees or Local Currency?', which option saves you ",
+      "prompt_gl": "When swiping your card or using an ATM overseas and the screen asks 'Charge in Rupees or Local Currency?', which option saves you ",
+      "options": [
+        {
+          "id": "o1",
+          "label": "ALWAYS choose Local Currency — declining Dynamic Currency Conversion (DCC)",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Selecting home currency activates DCC, letting the foreign merchant invent an awful exchange rate carrying +4%–7% hidden markups."
+        },
+        {
+          "id": "o2",
+          "label": "ALWAYS choose Rupees so the merchant sets your exchange rate",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Selecting home currency activates DCC, letting the foreign merchant invent an awful exchange rate carrying +4%–7% hidden markups."
+        },
+        {
+          "id": "o3",
+          "label": "Withdraw cash only from airport currency exchange booths",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Selecting home currency activates DCC, letting the foreign merchant invent an awful exchange rate carrying +4%–7% hidden markups."
+        },
+        {
+          "id": "o4",
+          "label": "Pay with an unregulated offshore Forex trading app",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Selecting home currency activates DCC, letting the foreign merchant invent an awful exchange rate carrying +4%–7% hidden markups."
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "label": "Final Decision",
+      "aira_caption": "Final check: Apply Forex & Dollar-Rupee Basics: Why Exchange Rates Move IT, Imports & Global Stocks with discipline and clear rules.",
+      "aira_caption_gl": "Final check: Apply Forex & Dollar-Rupee Basics: Why Exchange Rates Move IT, Imports & Global Stocks with discipline and clear rules.",
+      "audio_script_in": "Ab ek final real-life decision check! Yaad rakho, Apply Forex & Dollar-Rupee Basics: Why Exchange Rates Move IT, Imports & Global Stocks with discipline and clear rules. Neeche Answer tap karke apna score lock karo.",
+      "audio_script_gl": "Time for a final real-life decision check! Remember, Apply Forex & Dollar-Rupee Basics: Why Exchange Rates Move IT, Imports & Global Stocks with discipline and clear rules. Tap Answer below to lock your score.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: sleek emerald glass shield protecting golden coins and clean geometric balance scale representing disciplined investing in Your 4-Rule Currency & Forex Mastery Blueprint",
+      "audio_url_in": "audio/m11_3_b3_in.mp3",
+      "audio_url_gl": "audio/m11_3_b3_gl.mp3",
+      "visual_url": "img/m11_3_b3.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "FINAL DISCIPLINE CHECK",
+        "headline_in": "Your 4-Rule Currency & Forex Mastery Blueprint",
+        "headline_gl": "Your 4-Rule Currency & Forex Mastery Blueprint",
+        "cards": [
+          {
+            "k": "Rule",
+            "v": "Process First"
+          },
+          {
+            "k": "Risk",
+            "v": "Controlled"
+          },
+          {
+            "k": "Next",
+            "v": "Deep Read"
+          }
+        ]
+      },
+      "prompt": "An Indian student buys an unhedged global equity fund that returns +9% in foreign currency during a year when the rupee weakens by",
+      "prompt_gl": "An Indian student buys an unhedged global equity fund that returns +9% in foreign currency during a year when the rupee weakens by",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Only +5.5% because rupee drift subtracts from foreign gains",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Unhedged foreign assets compound BOTH equity returns and exchange-rate moves: (1.09 x 1.035) - 1 = ~12.8% in rupees!"
+        },
+        {
+          "id": "o2",
+          "label": "Approximately +12.8% — because (1.09 x 1.035) - 1 compounds both equity growth and FX tailwind",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Unhedged foreign assets compound BOTH equity returns and exchange-rate moves: (1.09 x 1.035) - 1 = ~12.8% in rupees!"
+        },
+        {
+          "id": "o3",
+          "label": "Exactly 0% because currencies cancel out stocks",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Unhedged foreign assets compound BOTH equity returns and exchange-rate moves: (1.09 x 1.035) - 1 = ~12.8% in rupees!"
+        },
+        {
+          "id": "o4",
+          "label": "Exactly +3.5% — stock gains are ignored internationally",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Unhedged foreign assets compound BOTH equity returns and exchange-rate moves: (1.09 x 1.035) - 1 = ~12.8% in rupees!"
+        }
+      ]
+    }
+  ]
+}

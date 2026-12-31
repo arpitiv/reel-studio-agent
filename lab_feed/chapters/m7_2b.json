@@ -1,0 +1,217 @@
+{
+  "chapter_id": "m7_2b",
+  "mod_id": "m7",
+  "title": "P/B & PEG Ratios: Valuing Banks & High-Growth Stocks",
+  "title_hi": "पी/बी और पीईजी अनुपात: बैंकों और तेज़ ग्रोथ शेयरों का सही मूल्यांकन",
+  "engine": "statement_xray",
+  "last_verified": "2026-12",
+  "country_pack": false,
+  "disclaimer": "Educational simulation only — not investment advice.",
+  "beats": [
+    {
+      "id": "b1",
+      "label": "Two Businesses Where P/E A",
+      "aira_caption": "Why do pros judge Banks by their Book Value instead of P/E, and how do you know if a 40x P/E fast grower is actually cheaper tha",
+      "aira_caption_gl": "Why do pros judge Banks by their Book Value instead of P/E, and how do you know if a 40x P/E fast grower is actually cheaper tha",
+      "audio_script_in": "Hi, main AIRA hoon! Aaj hum seekhenge P/B & PEG Ratios: Valuing Banks & High-Growth Stocks. Why do pros judge Banks by their Book Value instead of P/E, and how do you know if a 40x P/E fast grower is actually cheaper than a 15x slow Neeche Answer tap karke apna instinct check karo.",
+      "audio_script_gl": "Hi, I am AIRA! Today we explore P/B & PEG Ratios: Valuing Banks & High-Growth Stocks. Why do pros judge Banks by their Book Value instead of P/E, and how do you know if a 40x P/E fast grower is actually cheaper than a 15x slow Tap Answer below to test your instinct.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean visual metaphor representing Two Businesses Where P/E Alone Leaves You Blindfolded in personal finance and markets, sleek glass and matte-slate 3D objects",
+      "audio_url_in": "audio/m7_2b_b1_in.mp3",
+      "audio_url_gl": "audio/m7_2b_b1_gl.mp3",
+      "visual_url": "img/m7_2b_b1.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "M7 · INSTINCT HOOK",
+        "headline_in": "Two Businesses Where P/E Alone Leaves You Blindfolded",
+        "headline_gl": "Two Businesses Where P/E Alone Leaves You Blindfolded",
+        "cards": [
+          {
+            "k": "Topic",
+            "v": "Beat 1/3"
+          },
+          {
+            "k": "Mode",
+            "v": "Easy"
+          },
+          {
+            "k": "Focus",
+            "v": "Intuition"
+          }
+        ]
+      },
+      "prompt": "Why do professional analysts rely primarily on P/B Ratio (paired with ROE) rather than P/E alone when valuing Banks and NBFCs?",
+      "prompt_gl": "Why do professional analysts rely primarily on P/B Ratio (paired with ROE) rather than P/E alone when valuing Banks and NBFCs?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Because banks are not allowed to report EPS in India",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! A bank's raw material is money itself, so its Book Value closely reflects real equity capital, whereas single-year profit can fluctuate"
+        },
+        {
+          "id": "o2",
+          "label": "Because every bank in the country must trade below 1.0x P/B",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! A bank's raw material is money itself, so its Book Value closely reflects real equity capital, whereas single-year profit can fluctuate"
+        },
+        {
+          "id": "o3",
+          "label": "Because a bank's assets are financial (loans and bonds) closely tied to net worth, while annual",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "A bank's raw material is money itself, so its Book Value closely reflects real equity capital, whereas single-year profit can fluctuate sharply with loan-l"
+        },
+        {
+          "id": "o4",
+          "label": "Because banks have zero liabilities on their balance sheets",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! A bank's raw material is money itself, so its Book Value closely reflects real equity capital, whereas single-year profit can fluctuate"
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "label": "Price-to-Book (P/B) Ratio:",
+      "aira_caption": "Ab khud interactive board par try karo: Price-to-Book (P/B) Ratio: Paying Above or Below Net Worth",
+      "aira_caption_gl": "Now try the interactive board yourself: Price-to-Book (P/B) Ratio: Paying Above or Below Net Worth",
+      "audio_script_in": "Ab khud try karo! Is interactive board par Price-to-Book (P/B) Ratio: Paying Above or Below Net Worth ka concept haath se test karo, aur phir neeche Answer tap karo.",
+      "audio_script_gl": "Now try it yourself! Interact with the live board for Price-to-Book (P/B) Ratio: Paying Above or Below Net Worth, then tap Answer below to check your understanding.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean 3D glowing translucent charts and geometric financial blocks representing Price-to-Book (P/B) Ratio: Paying Above or Below Net Worth",
+      "audio_url_in": "audio/m7_2b_b2_in.mp3",
+      "audio_url_gl": "audio/m7_2b_b2_gl.mp3",
+      "visual_url": "img/m7_2b_b2.webp",
+      "engine": "statement_xray",
+      "diagram": {
+        "badge": "TAP ROWS TO SPOT RED FLAGS · P/B & PEG RATIOS: VALUIN",
+        "rows": [
+          {
+            "k": "Core Metric Check",
+            "v": "Verified Healthy",
+            "flag": false
+          },
+          {
+            "k": "Hidden Leak / Trap",
+            "v": "Red Flag Detected",
+            "flag": true
+          },
+          {
+            "k": "Long-Term Sustainability",
+            "v": "Inspect Cash & Risk",
+            "flag": false
+          }
+        ]
+      },
+      "prompt": "Stock X trades at 16x P/E with 4% expected annual EPS growth. Stock Y trades at 32x P/E with 32% sustainable EPS growth. Which sto",
+      "prompt_gl": "Stock X trades at 16x P/E with 4% expected annual EPS growth. Stock Y trades at 32x P/E with 32% sustainable EPS growth. Which sto",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Stock X, because 16x P/E is half of 32x P/E",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! PEG = P/E ÷ Growth %. Stock Y has a PEG of 32 ÷ 32 = 1.0 (fairly priced growth), whereas Stock X has a PEG of 16 ÷ 4 = 4.0 (very expens"
+        },
+        {
+          "id": "o2",
+          "label": "Both have the exact same PEG ratio of 2.0",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! PEG = P/E ÷ Growth %. Stock Y has a PEG of 32 ÷ 32 = 1.0 (fairly priced growth), whereas Stock X has a PEG of 16 ÷ 4 = 4.0 (very expens"
+        },
+        {
+          "id": "o3",
+          "label": "Neither can be measured because both have positive EPS",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! PEG = P/E ÷ Growth %. Stock Y has a PEG of 32 ÷ 32 = 1.0 (fairly priced growth), whereas Stock X has a PEG of 16 ÷ 4 = 4.0 (very expens"
+        },
+        {
+          "id": "o4",
+          "label": "Stock Y, because its PEG is 1.0 (32 ÷ 32) compared to Stock X's expensive PEG of 4.0 (16 ÷ 4)",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "PEG = P/E ÷ Growth %. Stock Y has a PEG of 32 ÷ 32 = 1.0 (fairly priced growth), whereas Stock X has a PEG of 16 ÷ 4 = 4.0 (very expensive relative to slow"
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "label": "Final Decision",
+      "aira_caption": "Final check: Apply P/B & PEG Ratios: Valuing Banks & High-Growth Stocks with discipline and clear rules.",
+      "aira_caption_gl": "Final check: Apply P/B & PEG Ratios: Valuing Banks & High-Growth Stocks with discipline and clear rules.",
+      "audio_script_in": "Ab ek final real-life decision check! Yaad rakho, Apply P/B & PEG Ratios: Valuing Banks & High-Growth Stocks with discipline and clear rules. Neeche Answer tap karke apna score lock karo.",
+      "audio_script_gl": "Time for a final real-life decision check! Remember, Apply P/B & PEG Ratios: Valuing Banks & High-Growth Stocks with discipline and clear rules. Tap Answer below to lock your score.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: sleek emerald glass shield protecting golden coins and clean geometric balance scale representing disciplined investing in Choosing the Right Ruler: P/E vs. P/B vs. PEG",
+      "audio_url_in": "audio/m7_2b_b3_in.mp3",
+      "audio_url_gl": "audio/m7_2b_b3_gl.mp3",
+      "visual_url": "img/m7_2b_b3.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "FINAL DISCIPLINE CHECK",
+        "headline_in": "Choosing the Right Ruler: P/E vs. P/B vs. PEG",
+        "headline_gl": "Choosing the Right Ruler: P/E vs. P/B vs. PEG",
+        "cards": [
+          {
+            "k": "Rule",
+            "v": "Process First"
+          },
+          {
+            "k": "Risk",
+            "v": "Controlled"
+          },
+          {
+            "k": "Next",
+            "v": "Deep Read"
+          }
+        ]
+      },
+      "prompt": "Why does the P/B ratio usually look very high (10x–25x) and unhelpful for asset-light IT software and FMCG consumer brand companie",
+      "prompt_gl": "Why does the P/B ratio usually look very high (10x–25x) and unhelpful for asset-light IT software and FMCG consumer brand companie",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Because their biggest wealth drivers — brand trust, software code, and talent — are not recorde",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Accounting Book Value counts tangible items like buildings and cash, leaving out intangible moats like brand loyalty and software IP — making P/B misleadin"
+        },
+        {
+          "id": "o2",
+          "label": "Because software and consumer companies are not allowed to hold cash",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Accounting Book Value counts tangible items like buildings and cash, leaving out intangible moats like brand loyalty and software IP — "
+        },
+        {
+          "id": "o3",
+          "label": "Because their share prices are always manipulated by speculators",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Accounting Book Value counts tangible items like buildings and cash, leaving out intangible moats like brand loyalty and software IP — "
+        },
+        {
+          "id": "o4",
+          "label": "Because P/B ratio only works on loss-making startups",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Accounting Book Value counts tangible items like buildings and cash, leaving out intangible moats like brand loyalty and software IP — "
+        }
+      ]
+    }
+  ]
+}

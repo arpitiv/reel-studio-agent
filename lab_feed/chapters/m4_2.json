@@ -1,0 +1,262 @@
+{
+  "chapter_id": "m4_2",
+  "mod_id": "m4",
+  "title": "Position Sizing Formula Made Easy (Exact ₹ Share-Count Math)",
+  "title_hi": "पोजीशन साइज़िंग सूत्र: सटीक ₹ शेयर-संख्या का आसान गणित",
+  "engine": "candle_trade_sim",
+  "last_verified": "2026-12",
+  "country_pack": false,
+  "disclaimer": "Educational simulation only — not investment advice.",
+  "beats": [
+    {
+      "id": "b1",
+      "label": "Why Guessing Share Counts ",
+      "aira_caption": "Think of a shopkeeper buying mangoes in summer. If a box spoils easily, he buys fewer boxes; if it lasts longer, he buys more. S",
+      "aira_caption_gl": "Think of a shopkeeper buying mangoes in summer. If a box spoils easily, he buys fewer boxes; if it lasts longer, he buys more. S",
+      "audio_script_in": "Hi, main AIRA hoon! Aaj hum seekhenge Position Sizing Formula Made Easy (Exact ₹ Share-Count Math). Think of a shopkeeper buying mangoes in summer. If a box spoils easily, he buys fewer boxes; if it lasts longer, he buys more. Smart traders Neeche Answer tap karke apna instinct check karo.",
+      "audio_script_gl": "Hi, I am AIRA! Today we explore Position Sizing Formula Made Easy (Exact ₹ Share-Count Math). Think of a shopkeeper buying mangoes in summer. If a box spoils easily, he buys fewer boxes; if it lasts longer, he buys more. Smart traders Tap Answer below to test your instinct.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean visual metaphor representing Why Guessing Share Counts Quietly Ruins Good Setups in personal finance and markets, sleek glass and matte-slate 3D objects",
+      "audio_url_in": "audio/m4_2_b1_in.mp3",
+      "audio_url_gl": "audio/m4_2_b1_gl.mp3",
+      "visual_url": "img/m4_2_b1.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "M4 · INSTINCT HOOK",
+        "headline_in": "Why Guessing Share Counts Quietly Ruins Good Setups",
+        "headline_gl": "Why Guessing Share Counts Quietly Ruins Good Setups",
+        "cards": [
+          {
+            "k": "Topic",
+            "v": "Beat 1/3"
+          },
+          {
+            "k": "Mode",
+            "v": "Easy"
+          },
+          {
+            "k": "Focus",
+            "v": "Intuition"
+          }
+        ]
+      },
+      "prompt": "Your account is ₹1,00,000 (1R = ₹1,000). A ₹600 stock has a 1.5x ATR Stop-Loss distance of ₹24 (SL at ₹576). Dividing ₹1,000 ÷ ₹24",
+      "prompt_gl": "Your account is ₹1,00,000 (1R = ₹1,000). A ₹600 stock has a 1.5x ATR Stop-Loss distance of ₹24 (SL at ₹576). Dividing ₹1,000 ÷ ₹24",
+      "options": [
+        {
+          "id": "o1",
+          "label": "50 shares because round numbers are easier",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Always floor-round DOWN (41 shares = ₹984 risk) so you never breach your 1% limit and leave room for slippage and charges."
+        },
+        {
+          "id": "o2",
+          "label": "42 shares by rounding up",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Always floor-round DOWN (41 shares = ₹984 risk) so you never breach your 1% limit and leave room for slippage and charges."
+        },
+        {
+          "id": "o3",
+          "label": "100 shares to make more profit",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Always floor-round DOWN (41 shares = ₹984 risk) so you never breach your 1% limit and leave room for slippage and charges."
+        },
+        {
+          "id": "o4",
+          "label": "41 shares by rounding DOWN to keep a cushion for slippage and fees",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Always floor-round DOWN (41 shares = ₹984 risk) so you never breach your 1% limit and leave room for slippage and charges."
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "label": "Wider Stop = Fewer Shares;",
+      "aira_caption": "Ab khud interactive board par try karo: Wider Stop = Fewer Shares; Tighter Stop = More Shares",
+      "aira_caption_gl": "Now try the interactive board yourself: Wider Stop = Fewer Shares; Tighter Stop = More Shares",
+      "audio_script_in": "Ab khud try karo! Is interactive board par Wider Stop = Fewer Shares; Tighter Stop = More Shares ka concept haath se test karo, aur phir neeche Answer tap karo.",
+      "audio_script_gl": "Now try it yourself! Interact with the live board for Wider Stop = Fewer Shares; Tighter Stop = More Shares, then tap Answer below to check your understanding.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean 3D glowing translucent charts and geometric financial blocks representing Wider Stop = Fewer Shares; Tighter Stop = More Shares",
+      "audio_url_in": "audio/m4_2_b2_in.mp3",
+      "audio_url_gl": "audio/m4_2_b2_gl.mp3",
+      "visual_url": "img/m4_2_b2.webp",
+      "engine": "candle_trade_sim",
+      "diagram": {
+        "candles": [
+          [
+            120,
+            122,
+            117,
+            118
+          ],
+          [
+            118,
+            120,
+            114,
+            115
+          ],
+          [
+            115,
+            117,
+            111,
+            112
+          ],
+          [
+            112,
+            115,
+            109,
+            114
+          ],
+          [
+            114,
+            116,
+            108,
+            109
+          ],
+          [
+            109,
+            111,
+            103,
+            104
+          ],
+          [
+            104,
+            107,
+            101,
+            106
+          ],
+          [
+            106,
+            112,
+            105,
+            111
+          ],
+          [
+            111,
+            116,
+            110,
+            115
+          ],
+          [
+            115,
+            121,
+            114,
+            120
+          ]
+        ],
+        "badge": "HISTORICAL REGIME · POSITION SIZING FORMULA MADE"
+      },
+      "prompt": "On a ₹1,00,000 account (1R = ₹1,000), a ₹2,500 stock has a tight ₹25 Stop-Loss. The formula gives 40 shares (₹1,00,000 total cash!",
+      "prompt_gl": "On a ₹1,00,000 account (1R = ₹1,000), a ₹2,500 stock has a tight ₹25 Stop-Loss. The formula gives 40 shares (₹1,00,000 total cash!",
+      "options": [
+        {
+          "id": "o1",
+          "label": "40 shares — put 100% of your cash in one stock",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! 25% of ₹1,00,000 is ₹25,000, and ₹25,000 ÷ ₹2,500 = 10 shares. Always pick the smaller of Formula Shares (40) or Cash-Cap Shares (10)."
+        },
+        {
+          "id": "o2",
+          "label": "10 shares (₹25,000 cash cap, keeping overnight gap risk safe)",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "25% of ₹1,00,000 is ₹25,000, and ₹25,000 ÷ ₹2,500 = 10 shares. Always pick the smaller of Formula Shares (40) or Cash-Cap Shares (10)."
+        },
+        {
+          "id": "o3",
+          "label": "80 shares using margin",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! 25% of ₹1,00,000 is ₹25,000, and ₹25,000 ÷ ₹2,500 = 10 shares. Always pick the smaller of Formula Shares (40) or Cash-Cap Shares (10)."
+        },
+        {
+          "id": "o4",
+          "label": "0 shares — never trade stocks above ₹1,000",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! 25% of ₹1,00,000 is ₹25,000, and ₹25,000 ÷ ₹2,500 = 10 shares. Always pick the smaller of Formula Shares (40) or Cash-Cap Shares (10)."
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "label": "Final Decision",
+      "aira_caption": "Final check: Apply Position Sizing Formula Made Easy (Exact ₹ Share-Count Math) with discipline and clear rules.",
+      "aira_caption_gl": "Final check: Apply Position Sizing Formula Made Easy (Exact ₹ Share-Count Math) with discipline and clear rules.",
+      "audio_script_in": "Ab ek final real-life decision check! Yaad rakho, Apply Position Sizing Formula Made Easy (Exact ₹ Share-Count Math) with discipline and clear rules. Neeche Answer tap karke apna score lock karo.",
+      "audio_script_gl": "Time for a final real-life decision check! Remember, Apply Position Sizing Formula Made Easy (Exact ₹ Share-Count Math) with discipline and clear rules. Tap Answer below to lock your score.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: sleek emerald glass shield protecting golden coins and clean geometric balance scale representing disciplined investing in The Complete 4-Step Share-Count Routine",
+      "audio_url_in": "audio/m4_2_b3_in.mp3",
+      "audio_url_gl": "audio/m4_2_b3_gl.mp3",
+      "visual_url": "img/m4_2_b3.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "FINAL DISCIPLINE CHECK",
+        "headline_in": "The Complete 4-Step Share-Count Routine",
+        "headline_gl": "The Complete 4-Step Share-Count Routine",
+        "cards": [
+          {
+            "k": "Rule",
+            "v": "Process First"
+          },
+          {
+            "k": "Risk",
+            "v": "Controlled"
+          },
+          {
+            "k": "Next",
+            "v": "Deep Read"
+          }
+        ]
+      },
+      "prompt": "When Stock B has a 5x wider Stop-Loss distance than Stock A (with the same 1R risk budget), what does the Position Sizing Formula ",
+      "prompt_gl": "When Stock B has a 5x wider Stop-Loss distance than Stock A (with the same 1R risk budget), what does the Position Sizing Formula ",
+      "options": [
+        {
+          "id": "o1",
+          "label": "It reduces your share count to 1/5th so both trades carry the exact same 1R risk",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Because Stop-Loss Distance sits in the denominator, a 5x wider stop automatically cuts share count by 5x — keeping rupee risk locked at 1R."
+        },
+        {
+          "id": "o2",
+          "label": "It multiplies your share count by 5 to compensate",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Because Stop-Loss Distance sits in the denominator, a 5x wider stop automatically cuts share count by 5x — keeping rupee risk locked at"
+        },
+        {
+          "id": "o3",
+          "label": "It forces you to move the Stop-Loss closer than chart support",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Because Stop-Loss Distance sits in the denominator, a 5x wider stop automatically cuts share count by 5x — keeping rupee risk locked at"
+        },
+        {
+          "id": "o4",
+          "label": "It tells you to risk 5% instead of 1%",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Because Stop-Loss Distance sits in the denominator, a 5x wider stop automatically cuts share count by 5x — keeping rupee risk locked at"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,262 @@
+{
+  "chapter_id": "m4_3",
+  "mod_id": "m4",
+  "title": "Asymmetric Drawdown Math: Why a 50% Loss Needs a 100% Gain",
+  "title_hi": "असमान ड्रॉडाउन गणित: 50% घाटे के लिए 100% मुनाफा क्यों चाहिए",
+  "engine": "candle_trade_sim",
+  "last_verified": "2026-12",
+  "country_pack": false,
+  "disclaimer": "Educational simulation only — not investment advice.",
+  "beats": [
+    {
+      "id": "b1",
+      "label": "Why Losses Hurt Faster Tha",
+      "aira_caption": "Drop your phone from 1 foot and it gets a scratch. Drop it from the 5th floor and you need a brand-new phone. Losses in the stoc",
+      "aira_caption_gl": "Drop your phone from 1 foot and it gets a scratch. Drop it from the 5th floor and you need a brand-new phone. Losses in the stoc",
+      "audio_script_in": "Hi, main AIRA hoon! Aaj hum seekhenge Asymmetric Drawdown Math: Why a 50% Loss Needs a 100% Gain. Drop your phone from 1 foot and it gets a scratch. Drop it from the 5th floor and you need a brand-new phone. Losses in the stock market wor Neeche Answer tap karke apna instinct check karo.",
+      "audio_script_gl": "Hi, I am AIRA! Today we explore Asymmetric Drawdown Math: Why a 50% Loss Needs a 100% Gain. Drop your phone from 1 foot and it gets a scratch. Drop it from the 5th floor and you need a brand-new phone. Losses in the stock market wor Tap Answer below to test your instinct.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean visual metaphor representing Why Losses Hurt Faster Than Gains Can Ever Heal in personal finance and markets, sleek glass and matte-slate 3D objects",
+      "audio_url_in": "audio/m4_3_b1_in.mp3",
+      "audio_url_gl": "audio/m4_3_b1_gl.mp3",
+      "visual_url": "img/m4_3_b1.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "M4 · INSTINCT HOOK",
+        "headline_in": "Why Losses Hurt Faster Than Gains Can Ever Heal",
+        "headline_gl": "Why Losses Hurt Faster Than Gains Can Ever Heal",
+        "cards": [
+          {
+            "k": "Topic",
+            "v": "Beat 1/3"
+          },
+          {
+            "k": "Mode",
+            "v": "Easy"
+          },
+          {
+            "k": "Focus",
+            "v": "Intuition"
+          }
+        ]
+      },
+      "prompt": "If a reckless trader loses 75% of their ₹1,00,000 account (leaving ₹25,000), what percentage gain is required just to get back to ",
+      "prompt_gl": "If a reckless trader loses 75% of their ₹1,00,000 account (leaving ₹25,000), what percentage gain is required just to get back to ",
+      "options": [
+        {
+          "id": "o1",
+          "label": "+75%",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Recovery % = 0.75 ÷ (1 − 0.75) = 0.75 ÷ 0.25 = 3.00 (+300%). Climbing from ₹25,000 to ₹1,00,000 requires adding ₹75,000 — 3x your base!"
+        },
+        {
+          "id": "o2",
+          "label": "+150%",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Recovery % = 0.75 ÷ (1 − 0.75) = 0.75 ÷ 0.25 = 3.00 (+300%). Climbing from ₹25,000 to ₹1,00,000 requires adding ₹75,000 — 3x your base!"
+        },
+        {
+          "id": "o3",
+          "label": "+300% (quadrupling the remaining capital)",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Recovery % = 0.75 ÷ (1 − 0.75) = 0.75 ÷ 0.25 = 3.00 (+300%). Climbing from ₹25,000 to ₹1,00,000 requires adding ₹75,000 — 3x your base!"
+        },
+        {
+          "id": "o4",
+          "label": "+100%",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Recovery % = 0.75 ÷ (1 − 0.75) = 0.75 ÷ 0.25 = 3.00 (+300%). Climbing from ₹25,000 to ₹1,00,000 requires adding ₹75,000 — 3x your base!"
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "label": "One -50% Crash Steals 5 Fu",
+      "aira_caption": "Ab khud interactive board par try karo: One -50% Crash Steals 5 Full Years of Your Life",
+      "aira_caption_gl": "Now try the interactive board yourself: One -50% Crash Steals 5 Full Years of Your Life",
+      "audio_script_in": "Ab khud try karo! Is interactive board par One -50% Crash Steals 5 Full Years of Your Life ka concept haath se test karo, aur phir neeche Answer tap karo.",
+      "audio_script_gl": "Now try it yourself! Interact with the live board for One -50% Crash Steals 5 Full Years of Your Life, then tap Answer below to check your understanding.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean 3D glowing translucent charts and geometric financial blocks representing One -50% Crash Steals 5 Full Years of Your Life",
+      "audio_url_in": "audio/m4_3_b2_in.mp3",
+      "audio_url_gl": "audio/m4_3_b2_gl.mp3",
+      "visual_url": "img/m4_3_b2.webp",
+      "engine": "candle_trade_sim",
+      "diagram": {
+        "candles": [
+          [
+            100,
+            105,
+            99,
+            104
+          ],
+          [
+            104,
+            109,
+            103,
+            108
+          ],
+          [
+            108,
+            112,
+            107,
+            109
+          ],
+          [
+            109,
+            115,
+            108,
+            110
+          ],
+          [
+            110,
+            111,
+            104,
+            105
+          ],
+          [
+            105,
+            107,
+            100,
+            101
+          ],
+          [
+            101,
+            104,
+            98,
+            103
+          ],
+          [
+            103,
+            108,
+            102,
+            107
+          ],
+          [
+            107,
+            113,
+            106,
+            112
+          ],
+          [
+            112,
+            118,
+            111,
+            117
+          ]
+        ],
+        "badge": "HISTORICAL REGIME · ASYMMETRIC DRAWDOWN MATH: WH"
+      },
+      "prompt": "Aarav starts with ₹1,00,000, grows it to a peak of ₹1,40,000, and then slips down to ₹1,12,000. What is his true Peak-to-Trough Dr",
+      "prompt_gl": "Aarav starts with ₹1,00,000, grows it to a peak of ₹1,40,000, and then slips down to ₹1,12,000. What is his true Peak-to-Trough Dr",
+      "options": [
+        {
+          "id": "o1",
+          "label": "0% because he is still above his starting ₹1,00,000",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Drawdown is always measured from your highest equity peak: ₹28,000 ÷ ₹1,40,000 = -20%. There is no such thing as 'house money.'"
+        },
+        {
+          "id": "o2",
+          "label": "-12% because he is ₹12,000 above start",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Drawdown is always measured from your highest equity peak: ₹28,000 ÷ ₹1,40,000 = -20%. There is no such thing as 'house money.'"
+        },
+        {
+          "id": "o3",
+          "label": "-28% because he lost ₹28,000",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Drawdown is always measured from your highest equity peak: ₹28,000 ÷ ₹1,40,000 = -20%. There is no such thing as 'house money.'"
+        },
+        {
+          "id": "o4",
+          "label": "-20% because (₹1,40,000 − ₹1,12,000) ÷ ₹1,40,000 = 20%",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Drawdown is always measured from your highest equity peak: ₹28,000 ÷ ₹1,40,000 = -20%. There is no such thing as 'house money.'"
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "label": "Final Decision",
+      "aira_caption": "Final check: Apply Asymmetric Drawdown Math: Why a 50% Loss Needs a 100% Gain with discipline and clear rules.",
+      "aira_caption_gl": "Final check: Apply Asymmetric Drawdown Math: Why a 50% Loss Needs a 100% Gain with discipline and clear rules.",
+      "audio_script_in": "Ab ek final real-life decision check! Yaad rakho, Apply Asymmetric Drawdown Math: Why a 50% Loss Needs a 100% Gain with discipline and clear rules. Neeche Answer tap karke apna score lock karo.",
+      "audio_script_gl": "Time for a final real-life decision check! Remember, Apply Asymmetric Drawdown Math: Why a 50% Loss Needs a 100% Gain with discipline and clear rules. Tap Answer below to lock your score.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: sleek emerald glass shield protecting golden coins and clean geometric balance scale representing disciplined investing in Your 4-Rule Wall Against the Asymmetric Cliff",
+      "audio_url_in": "audio/m4_3_b3_in.mp3",
+      "audio_url_gl": "audio/m4_3_b3_gl.mp3",
+      "visual_url": "img/m4_3_b3.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "FINAL DISCIPLINE CHECK",
+        "headline_in": "Your 4-Rule Wall Against the Asymmetric Cliff",
+        "headline_gl": "Your 4-Rule Wall Against the Asymmetric Cliff",
+        "cards": [
+          {
+            "k": "Rule",
+            "v": "Process First"
+          },
+          {
+            "k": "Risk",
+            "v": "Controlled"
+          },
+          {
+            "k": "Next",
+            "v": "Deep Read"
+          }
+        ]
+      },
+      "prompt": "Under Dr. Elder's 6% Monthly Rule and the Half-Size Slump Rule, what should you do when your account hits -6% loss for the month?",
+      "prompt_gl": "Under Dr. Elder's 6% Monthly Rule and the Half-Size Slump Rule, what should you do when your account hits -6% loss for the month?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Pause all new live trades until the 1st of next month and review your journal",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Pausing at -6% caps your worst month to a tiny +6.4% recovery climb and prevents emotional tilt from turning a bad month into a -50% crash."
+        },
+        {
+          "id": "o2",
+          "label": "Double your position size to recover the -6% in one trade",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Pausing at -6% caps your worst month to a tiny +6.4% recovery climb and prevents emotional tilt from turning a bad month into a -50% cr"
+        },
+        {
+          "id": "o3",
+          "label": "Remove all Stop-Losses so you stop getting stopped out",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Pausing at -6% caps your worst month to a tiny +6.4% recovery climb and prevents emotional tilt from turning a bad month into a -50% cr"
+        },
+        {
+          "id": "o4",
+          "label": "Switch immediately to higher-risk trades to catch up",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Pausing at -6% caps your worst month to a tiny +6.4% recovery climb and prevents emotional tilt from turning a bad month into a -50% cr"
+        }
+      ]
+    }
+  ]
+}

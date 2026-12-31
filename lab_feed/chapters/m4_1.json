@@ -1,0 +1,262 @@
+{
+  "chapter_id": "m4_1",
+  "mod_id": "m4",
+  "title": "The 1%–2% Survival Shield: Why Position Size Beats Prediction",
+  "title_hi": "1%–2% सुरक्षा कवच: पोजीशन साइज़ भविष्यवाणी से बड़ा क्यों है",
+  "engine": "candle_trade_sim",
+  "last_verified": "2026-12",
+  "country_pack": false,
+  "disclaimer": "Educational simulation only — not investment advice.",
+  "beats": [
+    {
+      "id": "b1",
+      "label": "Two Batsmen, Same Fast Bow",
+      "aira_caption": "Two cricket batsmen face the exact same fast bowler. One wears pads and a helmet; the other relies on confidence. One surprise b",
+      "aira_caption_gl": "Two cricket batsmen face the exact same fast bowler. One wears pads and a helmet; the other relies on confidence. One surprise b",
+      "audio_script_in": "Hi, main AIRA hoon! Aaj hum seekhenge The 1%–2% Survival Shield: Why Position Size Beats Prediction. Two cricket batsmen face the exact same fast bowler. One wears pads and a helmet; the other relies on confidence. One surprise bounce ends t Neeche Answer tap karke apna instinct check karo.",
+      "audio_script_gl": "Hi, I am AIRA! Today we explore The 1%–2% Survival Shield: Why Position Size Beats Prediction. Two cricket batsmen face the exact same fast bowler. One wears pads and a helmet; the other relies on confidence. One surprise bounce ends t Tap Answer below to test your instinct.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean visual metaphor representing Two Batsmen, Same Fast Bowler, Opposite Careers in personal finance and markets, sleek glass and matte-slate 3D objects",
+      "audio_url_in": "audio/m4_1_b1_in.mp3",
+      "audio_url_gl": "audio/m4_1_b1_gl.mp3",
+      "visual_url": "img/m4_1_b1.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "M4 · INSTINCT HOOK",
+        "headline_in": "Two Batsmen, Same Fast Bowler, Opposite Careers",
+        "headline_gl": "Two Batsmen, Same Fast Bowler, Opposite Careers",
+        "cards": [
+          {
+            "k": "Topic",
+            "v": "Beat 1/3"
+          },
+          {
+            "k": "Mode",
+            "v": "Easy"
+          },
+          {
+            "k": "Focus",
+            "v": "Intuition"
+          }
+        ]
+      },
+      "prompt": "Two traders start with ₹1,00,000 and hit 5 losing trades in a row. Trader A risks 1% per trade; Trader B risks 20% per trade. Roug",
+      "prompt_gl": "Two traders start with ₹1,00,000 and hit 5 losing trades in a row. Trader A risks 1% per trade; Trader B risks 20% per trade. Roug",
+      "options": [
+        {
+          "id": "o1",
+          "label": "About ₹95,099 (over 95% of capital still intact)",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "At 1% risk per trade, ₹1,00,000 × (0.99)^5 = ₹95,099 — over 95% survives. The 20% risk trader crashes to ₹32,768."
+        },
+        {
+          "id": "o2",
+          "label": "About ₹80,000 (20% lost)",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! At 1% risk per trade, ₹1,00,000 × (0.99)^5 = ₹95,099 — over 95% survives. The 20% risk trader crashes to ₹32,768."
+        },
+        {
+          "id": "o3",
+          "label": "About ₹50,000 (half the account)",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! At 1% risk per trade, ₹1,00,000 × (0.99)^5 = ₹95,099 — over 95% survives. The 20% risk trader crashes to ₹32,768."
+        },
+        {
+          "id": "o4",
+          "label": "About ₹32,768 (over 67% wiped out)",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! At 1% risk per trade, ₹1,00,000 × (0.99)^5 = ₹95,099 — over 95% survives. The 20% risk trader crashes to ₹32,768."
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "label": "Why Even a 50% Winner Hits",
+      "aira_caption": "Ab khud interactive board par try karo: Why Even a 50% Winner Hits 6 Losses in a Row",
+      "aira_caption_gl": "Now try the interactive board yourself: Why Even a 50% Winner Hits 6 Losses in a Row",
+      "audio_script_in": "Ab khud try karo! Is interactive board par Why Even a 50% Winner Hits 6 Losses in a Row ka concept haath se test karo, aur phir neeche Answer tap karo.",
+      "audio_script_gl": "Now try it yourself! Interact with the live board for Why Even a 50% Winner Hits 6 Losses in a Row, then tap Answer below to check your understanding.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean 3D glowing translucent charts and geometric financial blocks representing Why Even a 50% Winner Hits 6 Losses in a Row",
+      "audio_url_in": "audio/m4_1_b2_in.mp3",
+      "audio_url_gl": "audio/m4_1_b2_gl.mp3",
+      "visual_url": "img/m4_1_b2.webp",
+      "engine": "candle_trade_sim",
+      "diagram": {
+        "candles": [
+          [
+            100,
+            103,
+            99,
+            102
+          ],
+          [
+            102,
+            105,
+            101,
+            104
+          ],
+          [
+            104,
+            106,
+            102,
+            103
+          ],
+          [
+            103,
+            107,
+            102,
+            106
+          ],
+          [
+            106,
+            110,
+            105,
+            109
+          ],
+          [
+            109,
+            112,
+            107,
+            108
+          ],
+          [
+            108,
+            114,
+            107,
+            113
+          ],
+          [
+            113,
+            117,
+            111,
+            116
+          ],
+          [
+            116,
+            119,
+            114,
+            115
+          ],
+          [
+            115,
+            122,
+            114,
+            121
+          ]
+        ],
+        "badge": "HISTORICAL REGIME · THE 1%–2% SURVIVAL SHIELD: W"
+      },
+      "prompt": "In a 100-trade sample using a completely healthy 50% win-rate strategy, what does probability say about hitting 6 losses in a row?",
+      "prompt_gl": "In a 100-trade sample using a completely healthy 50% win-rate strategy, what does probability say about hitting 6 losses in a row?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "It is almost impossible (under 1% chance)",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! In 100 fair 50/50 trials, a 6-loss streak occurs roughly 81% of the time. That is why every trader sizes for streaks, not just single t"
+        },
+        {
+          "id": "o2",
+          "label": "It proves the strategy is completely broken",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! In 100 fair 50/50 trials, a 6-loss streak occurs roughly 81% of the time. That is why every trader sizes for streaks, not just single t"
+        },
+        {
+          "id": "o3",
+          "label": "It has roughly an 81% chance — streaks are normal math",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "In 100 fair 50/50 trials, a 6-loss streak occurs roughly 81% of the time. That is why every trader sizes for streaks, not just single trades."
+        },
+        {
+          "id": "o4",
+          "label": "It only happens if you forget to use indicators",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! In 100 fair 50/50 trials, a 6-loss streak occurs roughly 81% of the time. That is why every trader sizes for streaks, not just single t"
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "label": "Final Decision",
+      "aira_caption": "Final check: Apply The 1%–2% Survival Shield: Why Position Size Beats Prediction with discipline and clear rules.",
+      "aira_caption_gl": "Final check: Apply The 1%–2% Survival Shield: Why Position Size Beats Prediction with discipline and clear rules.",
+      "audio_script_in": "Ab ek final real-life decision check! Yaad rakho, Apply The 1%–2% Survival Shield: Why Position Size Beats Prediction with discipline and clear rules. Neeche Answer tap karke apna score lock karo.",
+      "audio_script_gl": "Time for a final real-life decision check! Remember, Apply The 1%–2% Survival Shield: Why Position Size Beats Prediction with discipline and clear rules. Tap Answer below to lock your score.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: sleek emerald glass shield protecting golden coins and clean geometric balance scale representing disciplined investing in The 4-Step Shield Protocol Before Every Buy Click",
+      "audio_url_in": "audio/m4_1_b3_in.mp3",
+      "audio_url_gl": "audio/m4_1_b3_gl.mp3",
+      "visual_url": "img/m4_1_b3.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "FINAL DISCIPLINE CHECK",
+        "headline_in": "The 4-Step Shield Protocol Before Every Buy Click",
+        "headline_gl": "The 4-Step Shield Protocol Before Every Buy Click",
+        "cards": [
+          {
+            "k": "Rule",
+            "v": "Process First"
+          },
+          {
+            "k": "Risk",
+            "v": "Controlled"
+          },
+          {
+            "k": "Next",
+            "v": "Deep Read"
+          }
+        ]
+      },
+      "prompt": "What should you do the instant you hit your -2R Daily Circuit Breaker (two full Stop-Losses in one day)?",
+      "prompt_gl": "What should you do the instant you hit your -2R Daily Circuit Breaker (two full Stop-Losses in one day)?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Double your risk to 4% on the third trade to recover fast",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! A -2R daily lockout stops emotional revenge trading before one frustrating afternoon turns into a monthly disaster."
+        },
+        {
+          "id": "o2",
+          "label": "Close your trading app and stop taking new trades until tomorrow",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "A -2R daily lockout stops emotional revenge trading before one frustrating afternoon turns into a monthly disaster."
+        },
+        {
+          "id": "o3",
+          "label": "Widen your next Stop-Loss so it cannot get hit",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! A -2R daily lockout stops emotional revenge trading before one frustrating afternoon turns into a monthly disaster."
+        },
+        {
+          "id": "o4",
+          "label": "Switch to a random stock you have never analyzed",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! A -2R daily lockout stops emotional revenge trading before one frustrating afternoon turns into a monthly disaster."
+        }
+      ]
+    }
+  ]
+}

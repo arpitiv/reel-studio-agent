@@ -1,0 +1,217 @@
+{
+  "chapter_id": "m7_7",
+  "mod_id": "m7",
+  "title": "IT & Pharma Sectors: Deal Pipeline, Currency Tailwinds & USFDA Checks",
+  "title_hi": "आईटी और फ़ार्मा सेक्टर: डील पाइपलाइन, मुद्रा लाभ और यूएसएफ़डीए जाँच",
+  "engine": "statement_xray",
+  "last_verified": "2026-12",
+  "country_pack": false,
+  "disclaimer": "Educational simulation only — not investment advice.",
+  "beats": [
+    {
+      "id": "b1",
+      "label": "Why Bengaluru Code & Hyder",
+      "aira_caption": "India's IT and Pharma giants sit in Bengaluru and Hyderabad — yet most of their paychecks arrive from overseas clients! Learn ho",
+      "aira_caption_gl": "India's IT and Pharma giants sit in Bengaluru and Hyderabad — yet most of their paychecks arrive from overseas clients! Learn ho",
+      "audio_script_in": "Hi, main AIRA hoon! Aaj hum seekhenge IT & Pharma Sectors: Deal Pipeline, Currency Tailwinds & USFDA Checks. India's IT and Pharma giants sit in Bengaluru and Hyderabad — yet most of their paychecks arrive from overseas clients! Learn how Deal Pipel Neeche Answer tap karke apna instinct check karo.",
+      "audio_script_gl": "Hi, I am AIRA! Today we explore IT & Pharma Sectors: Deal Pipeline, Currency Tailwinds & USFDA Checks. India's IT and Pharma giants sit in Bengaluru and Hyderabad — yet most of their paychecks arrive from overseas clients! Learn how Deal Pipel Tap Answer below to test your instinct.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean visual metaphor representing Why Bengaluru Code & Hyderabad Labs Move to Global Rhythms in personal finance and markets, sleek glass and matte-slate 3D objects",
+      "audio_url_in": "audio/m7_7_b1_in.mp3",
+      "audio_url_gl": "audio/m7_7_b1_gl.mp3",
+      "visual_url": "img/m7_7_b1.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "M7 · INSTINCT HOOK",
+        "headline_in": "Why Bengaluru Code & Hyderabad Labs Move to Global Rhythms",
+        "headline_gl": "Why Bengaluru Code & Hyderabad Labs Move to Global Rhythms",
+        "cards": [
+          {
+            "k": "Topic",
+            "v": "Beat 1/3"
+          },
+          {
+            "k": "Mode",
+            "v": "Easy"
+          },
+          {
+            "k": "Focus",
+            "v": "Intuition"
+          }
+        ]
+      },
+      "prompt": "Why does a 5% depreciation in the Indian Rupee typically boost the profit margins of Indian IT exporters?",
+      "prompt_gl": "Why does a 5% depreciation in the Indian Rupee typically boost the profit margins of Indian IT exporters?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Because IT companies stop paying employee salaries when the Rupee falls",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! When export revenue is earned in stronger foreign currencies and local costs are paid in Rupees, a weaker Rupee lifts rupee revenue dir"
+        },
+        {
+          "id": "o2",
+          "label": "Because IT companies borrow exclusively in gold",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! When export revenue is earned in stronger foreign currencies and local costs are paid in Rupees, a weaker Rupee lifts rupee revenue dir"
+        },
+        {
+          "id": "o3",
+          "label": "Because software clients automatically double their order sizes whenever currencies move",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! When export revenue is earned in stronger foreign currencies and local costs are paid in Rupees, a weaker Rupee lifts rupee revenue dir"
+        },
+        {
+          "id": "o4",
+          "label": "Because overseas export revenue converts into MORE Rupees while most local Indian salary and of",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "When export revenue is earned in stronger foreign currencies and local costs are paid in Rupees, a weaker Rupee lifts rupee revenue directly without raisin"
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "label": "Utilization & Attrition: W",
+      "aira_caption": "Ab khud interactive board par try karo: Utilization & Attrition: Why Engineers Control IT Profit Margins",
+      "aira_caption_gl": "Now try the interactive board yourself: Utilization & Attrition: Why Engineers Control IT Profit Margins",
+      "audio_script_in": "Ab khud try karo! Is interactive board par Utilization & Attrition: Why Engineers Control IT Profit Margins ka concept haath se test karo, aur phir neeche Answer tap karo.",
+      "audio_script_gl": "Now try it yourself! Interact with the live board for Utilization & Attrition: Why Engineers Control IT Profit Margins, then tap Answer below to check your understanding.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean 3D glowing translucent charts and geometric financial blocks representing Utilization & Attrition: Why Engineers Control IT Profit Margins",
+      "audio_url_in": "audio/m7_7_b2_in.mp3",
+      "audio_url_gl": "audio/m7_7_b2_gl.mp3",
+      "visual_url": "img/m7_7_b2.webp",
+      "engine": "statement_xray",
+      "diagram": {
+        "badge": "TAP ROWS TO SPOT RED FLAGS · IT & PHARMA SECTORS: DEA",
+        "rows": [
+          {
+            "k": "Core Metric Check",
+            "v": "Verified Healthy",
+            "flag": false
+          },
+          {
+            "k": "Hidden Leak / Trap",
+            "v": "Red Flag Detected",
+            "flag": true
+          },
+          {
+            "k": "Long-Term Sustainability",
+            "v": "Inspect Cash & Risk",
+            "flag": false
+          }
+        ]
+      },
+      "prompt": "A pharmaceutical factory receives an OAI (Official Action Indicated) or Warning Letter from the USFDA. What is the immediate busin",
+      "prompt_gl": "A pharmaceutical factory receives an OAI (Official Action Indicated) or Warning Letter from the USFDA. What is the immediate busin",
+      "options": [
+        {
+          "id": "o1",
+          "label": "New drug approvals from that factory are frozen until serious quality issues are fixed and clea",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "OAI and Warning Letters are RED-light inspection outcomes that freeze new drug approvals from that plant — often delaying launches for 12–24 months."
+        },
+        {
+          "id": "o2",
+          "label": "The factory immediately gets a bonus tax refund and faster drug launches",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! OAI and Warning Letters are RED-light inspection outcomes that freeze new drug approvals from that plant — often delaying launches for "
+        },
+        {
+          "id": "o3",
+          "label": "All rival pharma companies are forced to shut down",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! OAI and Warning Letters are RED-light inspection outcomes that freeze new drug approvals from that plant — often delaying launches for "
+        },
+        {
+          "id": "o4",
+          "label": "It is the cleanest possible inspection rating with zero issues",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! OAI and Warning Letters are RED-light inspection outcomes that freeze new drug approvals from that plant — often delaying launches for "
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "label": "Final Decision",
+      "aira_caption": "Final check: Apply IT & Pharma Sectors: Deal Pipeline, Currency Tailwinds & USFDA Checks with discipline and clear rules.",
+      "aira_caption_gl": "Final check: Apply IT & Pharma Sectors: Deal Pipeline, Currency Tailwinds & USFDA Checks with discipline and clear rules.",
+      "audio_script_in": "Ab ek final real-life decision check! Yaad rakho, Apply IT & Pharma Sectors: Deal Pipeline, Currency Tailwinds & USFDA Checks with discipline and clear rules. Neeche Answer tap karke apna score lock karo.",
+      "audio_script_gl": "Time for a final real-life decision check! Remember, Apply IT & Pharma Sectors: Deal Pipeline, Currency Tailwinds & USFDA Checks with discipline and clear rules. Tap Answer below to lock your score.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: sleek emerald glass shield protecting golden coins and clean geometric balance scale representing disciplined investing in Your 5-Minute IT & Pharma Quick-Check Playbook",
+      "audio_url_in": "audio/m7_7_b3_in.mp3",
+      "audio_url_gl": "audio/m7_7_b3_gl.mp3",
+      "visual_url": "img/m7_7_b3.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "FINAL DISCIPLINE CHECK",
+        "headline_in": "Your 5-Minute IT & Pharma Quick-Check Playbook",
+        "headline_gl": "Your 5-Minute IT & Pharma Quick-Check Playbook",
+        "cards": [
+          {
+            "k": "Rule",
+            "v": "Process First"
+          },
+          {
+            "k": "Risk",
+            "v": "Controlled"
+          },
+          {
+            "k": "Next",
+            "v": "Deep Read"
+          }
+        ]
+      },
+      "prompt": "In an IT services company, what does a sharp jump in Attrition Rate from 12% to 24% usually do to profit margins?",
+      "prompt_gl": "In an IT services company, what does a sharp jump in Attrition Rate from 12% to 24% usually do to profit margins?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "It doubles profit margins automatically because fewer people work there",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Salaries make up 55%–65% of IT costs, so high attrition forces expensive retention raises and lateral hiring that compress operating ma"
+        },
+        {
+          "id": "o2",
+          "label": "It squeezes profit margins because replacing departing engineers requires costly salary hikes, ",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Salaries make up 55%–65% of IT costs, so high attrition forces expensive retention raises and lateral hiring that compress operating margins."
+        },
+        {
+          "id": "o3",
+          "label": "It has zero effect because salaries are less than 5% of IT costs",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Salaries make up 55%–65% of IT costs, so high attrition forces expensive retention raises and lateral hiring that compress operating ma"
+        },
+        {
+          "id": "o4",
+          "label": "It automatically increases the company's Book-to-Bill ratio to 3.0x",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Salaries make up 55%–65% of IT costs, so high attrition forces expensive retention raises and lateral hiring that compress operating ma"
+        }
+      ]
+    }
+  ]
+}

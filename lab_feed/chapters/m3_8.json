@@ -1,0 +1,262 @@
+{
+  "chapter_id": "m3_8",
+  "mod_id": "m3",
+  "title": "Indicator Overload Trap (Why 2 Clean Tools Beat 10 Messy Ones)",
+  "title_hi": "इंडिकेटर ओवरलोड जाल: 10 उलझे टूल से बेहतर 2 साफ टूल क्यों हैं",
+  "engine": "candle_trade_sim",
+  "last_verified": "2026-12",
+  "country_pack": false,
+  "disclaimer": "Educational simulation only — not investment advice.",
+  "beats": [
+    {
+      "id": "b1",
+      "label": "Why More Indicators Actual",
+      "aira_caption": "Adding 7 glowing indicators to one chart does NOT make you 7x smarter — it usually gives you 7 tangled copies of the exact same ",
+      "aira_caption_gl": "Adding 7 glowing indicators to one chart does NOT make you 7x smarter — it usually gives you 7 tangled copies of the exact same ",
+      "audio_script_in": "Hi, main AIRA hoon! Aaj hum seekhenge Indicator Overload Trap (Why 2 Clean Tools Beat 10 Messy Ones). Adding 7 glowing indicators to one chart does NOT make you 7x smarter — it usually gives you 7 tangled copies of the exact same price line.  Neeche Answer tap karke apna instinct check karo.",
+      "audio_script_gl": "Hi, I am AIRA! Today we explore Indicator Overload Trap (Why 2 Clean Tools Beat 10 Messy Ones). Adding 7 glowing indicators to one chart does NOT make you 7x smarter — it usually gives you 7 tangled copies of the exact same price line.  Tap Answer below to test your instinct.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean visual metaphor representing Why More Indicators Actually LOWER Your Decision Quality in personal finance and markets, sleek glass and matte-slate 3D objects",
+      "audio_url_in": "audio/m3_8_b1_in.mp3",
+      "audio_url_gl": "audio/m3_8_b1_gl.mp3",
+      "visual_url": "img/m3_8_b1.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "M3 · INSTINCT HOOK",
+        "headline_in": "Why More Indicators Actually LOWER Your Decision Quality",
+        "headline_gl": "Why More Indicators Actually LOWER Your Decision Quality",
+        "cards": [
+          {
+            "k": "Topic",
+            "v": "Beat 1/3"
+          },
+          {
+            "k": "Mode",
+            "v": "Easy"
+          },
+          {
+            "k": "Focus",
+            "v": "Intuition"
+          }
+        ]
+      },
+      "prompt": "Which combination gives 3 genuinely INDEPENDENT pieces of market information (avoiding collinearity)?",
+      "prompt_gl": "Which combination gives 3 genuinely INDEPENDENT pieces of market information (avoiding collinearity)?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "RSI + MACD + Stochastic",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Combining Trend (EMA), Fuel (Volume), and Volatility (ATR) avoids triple-counting the exact same momentum input."
+        },
+        {
+          "id": "o2",
+          "label": "20 EMA + Volume (RVOL) + ATR (Trend + Fuel + Volatility)",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Combining Trend (EMA), Fuel (Volume), and Volatility (ATR) avoids triple-counting the exact same momentum input."
+        },
+        {
+          "id": "o3",
+          "label": "5 SMA + 10 SMA + 20 SMA",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Combining Trend (EMA), Fuel (Volume), and Volatility (ATR) avoids triple-counting the exact same momentum input."
+        },
+        {
+          "id": "o4",
+          "label": "Three different colors of RSI",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Combining Trend (EMA), Fuel (Volume), and Volatility (ATR) avoids triple-counting the exact same momentum input."
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "label": "MACD (12 / 26 / 9): Trend ",
+      "aira_caption": "Ab khud interactive board par try karo: MACD (12 / 26 / 9): Trend Momentum in One Clean Curve",
+      "aira_caption_gl": "Now try the interactive board yourself: MACD (12 / 26 / 9): Trend Momentum in One Clean Curve",
+      "audio_script_in": "Ab khud try karo! Is interactive board par MACD (12 / 26 / 9): Trend Momentum in One Clean Curve ka concept haath se test karo, aur phir neeche Answer tap karo.",
+      "audio_script_gl": "Now try it yourself! Interact with the live board for MACD (12 / 26 / 9): Trend Momentum in One Clean Curve, then tap Answer below to check your understanding.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean 3D glowing translucent charts and geometric financial blocks representing MACD (12 / 26 / 9): Trend Momentum in One Clean Curve",
+      "audio_url_in": "audio/m3_8_b2_in.mp3",
+      "audio_url_gl": "audio/m3_8_b2_gl.mp3",
+      "visual_url": "img/m3_8_b2.webp",
+      "engine": "candle_trade_sim",
+      "diagram": {
+        "candles": [
+          [
+            100,
+            105,
+            99,
+            104
+          ],
+          [
+            104,
+            109,
+            103,
+            108
+          ],
+          [
+            108,
+            112,
+            107,
+            109
+          ],
+          [
+            109,
+            115,
+            108,
+            110
+          ],
+          [
+            110,
+            111,
+            104,
+            105
+          ],
+          [
+            105,
+            107,
+            100,
+            101
+          ],
+          [
+            101,
+            104,
+            98,
+            103
+          ],
+          [
+            103,
+            108,
+            102,
+            107
+          ],
+          [
+            107,
+            113,
+            106,
+            112
+          ],
+          [
+            112,
+            118,
+            111,
+            117
+          ]
+        ],
+        "badge": "HISTORICAL REGIME · INDICATOR OVERLOAD TRAP (WHY"
+      },
+      "prompt": "What does an ADX reading BELOW 20 warn you about?",
+      "prompt_gl": "What does an ADX reading BELOW 20 warn you about?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "A guaranteed vertical bull market starting right now",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! ADX measures trend strength (not direction); below 20 warns that trend tools lack a real directional current."
+        },
+        {
+          "id": "o2",
+          "label": "Volume has dropped to literal zero forever",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! ADX measures trend strength (not direction); below 20 warns that trend tools lack a real directional current."
+        },
+        {
+          "id": "o3",
+          "label": "Time to double your leverage immediately",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! ADX measures trend strength (not direction); below 20 warns that trend tools lack a real directional current."
+        },
+        {
+          "id": "o4",
+          "label": "A weak, choppy sideways market where trend-following indicators tend to whipsaw repeatedly",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "ADX measures trend strength (not direction); below 20 warns that trend tools lack a real directional current."
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "label": "Final Decision",
+      "aira_caption": "Final check: Apply Indicator Overload Trap (Why 2 Clean Tools Beat 10 Messy Ones) with discipline and clear rules.",
+      "aira_caption_gl": "Final check: Apply Indicator Overload Trap (Why 2 Clean Tools Beat 10 Messy Ones) with discipline and clear rules.",
+      "audio_script_in": "Ab ek final real-life decision check! Yaad rakho, Apply Indicator Overload Trap (Why 2 Clean Tools Beat 10 Messy Ones) with discipline and clear rules. Neeche Answer tap karke apna score lock karo.",
+      "audio_script_gl": "Time for a final real-life decision check! Remember, Apply Indicator Overload Trap (Why 2 Clean Tools Beat 10 Messy Ones) with discipline and clear rules. Tap Answer below to lock your score.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: sleek emerald glass shield protecting golden coins and clean geometric balance scale representing disciplined investing in Zero-Clutter Reference: Match Every Question to One Tool",
+      "audio_url_in": "audio/m3_8_b3_in.mp3",
+      "audio_url_gl": "audio/m3_8_b3_gl.mp3",
+      "visual_url": "img/m3_8_b3.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "FINAL DISCIPLINE CHECK",
+        "headline_in": "Zero-Clutter Reference: Match Every Question to One Tool",
+        "headline_gl": "Zero-Clutter Reference: Match Every Question to One Tool",
+        "cards": [
+          {
+            "k": "Rule",
+            "v": "Process First"
+          },
+          {
+            "k": "Risk",
+            "v": "Controlled"
+          },
+          {
+            "k": "Next",
+            "v": "Deep Read"
+          }
+        ]
+      },
+      "prompt": "What common beginner trap happens when price touches the upper Bollinger Band?",
+      "prompt_gl": "What common beginner trap happens when price touches the upper Bollinger Band?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Assuming every upper-band touch is an instant sell — forgetting strong winners happily 'walk th",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Strong breakouts out of a Bollinger Squeeze routinely hug the upper band for weeks; shorting touches loses badly."
+        },
+        {
+          "id": "o2",
+          "label": "Waiting for a tight squeeze before analyzing volume",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Strong breakouts out of a Bollinger Squeeze routinely hug the upper band for weeks; shorting touches loses badly."
+        },
+        {
+          "id": "o3",
+          "label": "Checking whether ADX confirms trend strength",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Strong breakouts out of a Bollinger Squeeze routinely hug the upper band for weeks; shorting touches loses badly."
+        },
+        {
+          "id": "o4",
+          "label": "Setting stops safely using ATR",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Strong breakouts out of a Bollinger Squeeze routinely hug the upper band for weeks; shorting touches loses badly."
+        }
+      ]
+    }
+  ]
+}

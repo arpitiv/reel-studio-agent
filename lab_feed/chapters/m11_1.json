@@ -1,0 +1,200 @@
+{
+  "chapter_id": "m11_1",
+  "mod_id": "m11",
+  "title": "Gold Investing in India: Physical vs Gold ETFs vs Sovereign Gold Bonds",
+  "title_hi": "भारत में गोल्ड निवेश: फिज़िकल सोना बनाम गोल्ड ETF बनाम सॉवरेन गोल्ड बॉन्ड (SGB)",
+  "engine": "allocation_buckets",
+  "last_verified": "2026-12",
+  "country_pack": false,
+  "disclaimer": "Educational simulation only — not investment advice.",
+  "beats": [
+    {
+      "id": "b1",
+      "label": "Why Gold Is Portfolio Insu",
+      "aira_caption": "Buying a ₹1,00,000 gold necklace loses ₹15,000 to ₹25,000 in making charges and GST the second you walk out of the showroom — wh",
+      "aira_caption_gl": "Buying a ₹1,00,000 gold necklace loses ₹15,000 to ₹25,000 in making charges and GST the second you walk out of the showroom — wh",
+      "audio_script_in": "Hi, main AIRA hoon! Aaj hum seekhenge Gold Investing in India: Physical vs Gold ETFs vs Sovereign Gold Bonds. Buying a ₹1,00,000 gold necklace loses ₹15,000 to ₹25,000 in making charges and GST the second you walk out of the showroom — while a low-co Neeche Answer tap karke apna instinct check karo.",
+      "audio_script_gl": "Hi, I am AIRA! Today we explore Gold Investing in India: Physical vs Gold ETFs vs Sovereign Gold Bonds. Buying a ₹1,00,000 gold necklace loses ₹15,000 to ₹25,000 in making charges and GST the second you walk out of the showroom — while a low-co Tap Answer below to test your instinct.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean visual metaphor representing Why Gold Is Portfolio Insurance — Not a Get-Rich-Quick Engine in personal finance and markets, sleek glass and matte-slate 3D objects",
+      "audio_url_in": "audio/m11_1_b1_in.mp3",
+      "audio_url_gl": "audio/m11_1_b1_gl.mp3",
+      "visual_url": "img/m11_1_b1.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "M11 · INSTINCT HOOK",
+        "headline_in": "Why Gold Is Portfolio Insurance — Not a Get-Rich-Quick Engine",
+        "headline_gl": "Why Gold Is Portfolio Insurance — Not a Get-Rich-Quick Engine",
+        "cards": [
+          {
+            "k": "Topic",
+            "v": "Beat 1/3"
+          },
+          {
+            "k": "Mode",
+            "v": "Easy"
+          },
+          {
+            "k": "Focus",
+            "v": "Intuition"
+          }
+        ]
+      },
+      "prompt": "Which combination BEST explains why gold priced in rupees has historically risen faster than gold priced in international markets ",
+      "prompt_gl": "Which combination BEST explains why gold priced in rupees has historically risen faster than gold priced in international markets ",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Indian jewelers manufacture gold from raw iron every Diwali",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Because India imports gold, ~3%–4% annual rupee weakness automatically lifts the domestic gold price even if global bullion stays flat,"
+        },
+        {
+          "id": "o2",
+          "label": "Rupee depreciation (~3%–4%/yr) plus local import duty and GST policy shifts stack on top of glo",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Because India imports gold, ~3%–4% annual rupee weakness automatically lifts the domestic gold price even if global bullion stays flat, alongside customs d"
+        },
+        {
+          "id": "o3",
+          "label": "Gold held inside Indian bank lockers pays a 5% annual RBI interest coupon",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Because India imports gold, ~3%–4% annual rupee weakness automatically lifts the domestic gold price even if global bullion stays flat,"
+        },
+        {
+          "id": "o4",
+          "label": "International gold exchanges ban Indian buyers every alternate year",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Because India imports gold, ~3%–4% annual rupee weakness automatically lifts the domestic gold price even if global bullion stays flat,"
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "label": "Physical Jewelry vs Coins ",
+      "aira_caption": "Ab khud interactive board par try karo: Physical Jewelry vs Coins vs Gold ETFs: The Leakage Math",
+      "aira_caption_gl": "Now try the interactive board yourself: Physical Jewelry vs Coins vs Gold ETFs: The Leakage Math",
+      "audio_script_in": "Ab khud try karo! Is interactive board par Physical Jewelry vs Coins vs Gold ETFs: The Leakage Math ka concept haath se test karo, aur phir neeche Answer tap karo.",
+      "audio_script_gl": "Now try it yourself! Interact with the live board for Physical Jewelry vs Coins vs Gold ETFs: The Leakage Math, then tap Answer below to check your understanding.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean 3D glowing translucent charts and geometric financial blocks representing Physical Jewelry vs Coins vs Gold ETFs: The Leakage Math",
+      "audio_url_in": "audio/m11_1_b2_in.mp3",
+      "audio_url_gl": "audio/m11_1_b2_gl.mp3",
+      "visual_url": "img/m11_1_b2.webp",
+      "engine": "allocation_buckets",
+      "diagram": {
+        "default_eq": 60
+      },
+      "prompt": "Under post-Budget 2024 Indian tax rules, when do listed Gold ETFs qualify for the 12.5% Long-Term Capital Gains (LTCG) tax rate?",
+      "prompt_gl": "Under post-Budget 2024 Indian tax rules, when do listed Gold ETFs qualify for the 12.5% Long-Term Capital Gains (LTCG) tax rate?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Only after holding for more than 8 full years",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Budget 2024 shortened the LTCG holding period for listed Gold ETFs to >12 months (12.5% without indexation), beating Gold FoFs and phys"
+        },
+        {
+          "id": "o2",
+          "label": "Immediately after holding for 1 single day",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Budget 2024 shortened the LTCG holding period for listed Gold ETFs to >12 months (12.5% without indexation), beating Gold FoFs and phys"
+        },
+        {
+          "id": "o3",
+          "label": "After holding for more than 12 months (vs >24 months for Gold FoFs and physical gold)",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Budget 2024 shortened the LTCG holding period for listed Gold ETFs to >12 months (12.5% without indexation), beating Gold FoFs and physical gold (>24 month"
+        },
+        {
+          "id": "o4",
+          "label": "Listed Gold ETFs are taxed at 30% flat regardless of holding period",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Budget 2024 shortened the LTCG holding period for listed Gold ETFs to >12 months (12.5% without indexation), beating Gold FoFs and phys"
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "label": "Final Decision",
+      "aira_caption": "Final check: Apply Gold Investing in India: Physical vs Gold ETFs vs Sovereign Gold Bonds with discipline and clear rules.",
+      "aira_caption_gl": "Final check: Apply Gold Investing in India: Physical vs Gold ETFs vs Sovereign Gold Bonds with discipline and clear rules.",
+      "audio_script_in": "Ab ek final real-life decision check! Yaad rakho, Apply Gold Investing in India: Physical vs Gold ETFs vs Sovereign Gold Bonds with discipline and clear rules. Neeche Answer tap karke apna score lock karo.",
+      "audio_script_gl": "Time for a final real-life decision check! Remember, Apply Gold Investing in India: Physical vs Gold ETFs vs Sovereign Gold Bonds with discipline and clear rules. Tap Answer below to lock your score.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: sleek emerald glass shield protecting golden coins and clean geometric balance scale representing disciplined investing in Your Complete 4-Step Gold Investing Blueprint",
+      "audio_url_in": "audio/m11_1_b3_in.mp3",
+      "audio_url_gl": "audio/m11_1_b3_gl.mp3",
+      "visual_url": "img/m11_1_b3.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "FINAL DISCIPLINE CHECK",
+        "headline_in": "Your Complete 4-Step Gold Investing Blueprint",
+        "headline_gl": "Your Complete 4-Step Gold Investing Blueprint",
+        "cards": [
+          {
+            "k": "Rule",
+            "v": "Process First"
+          },
+          {
+            "k": "Risk",
+            "v": "Controlled"
+          },
+          {
+            "k": "Next",
+            "v": "Deep Read"
+          }
+        ]
+      },
+      "prompt": "Why should you ALWAYS check a Gold ETF's live iNAV and place a Limit order instead of a blind Market order on busy days like Dhant",
+      "prompt_gl": "Why should you ALWAYS check a Gold ETF's live iNAV and place a Limit order instead of a blind Market order on busy days like Dhant",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Market orders legally disable your demat account on festival days",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Emotional surges on festival days or war headlines can temporarily push a Gold ETF price 1%–3% above its true iNAV. A Limit order near "
+        },
+        {
+          "id": "o2",
+          "label": "Because iNAV unlocks an extra 2.5% government bonus coupon",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Emotional surges on festival days or war headlines can temporarily push a Gold ETF price 1%–3% above its true iNAV. A Limit order near "
+        },
+        {
+          "id": "o3",
+          "label": "To double your gold weight through intraday leverage",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Emotional surges on festival days or war headlines can temporarily push a Gold ETF price 1%–3% above its true iNAV. A Limit order near "
+        },
+        {
+          "id": "o4",
+          "label": "To avoid overpaying 1%–3% above the ETF's true underlying bullion value when retail demand spik",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Emotional surges on festival days or war headlines can temporarily push a Gold ETF price 1%–3% above its true iNAV. A Limit order near iNAV protects your e"
+        }
+      ]
+    }
+  ]
+}

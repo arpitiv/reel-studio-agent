@@ -1,0 +1,262 @@
+{
+  "chapter_id": "m3_5",
+  "mod_id": "m3",
+  "title": "VWAP: The Institutional Execution Benchmark",
+  "title_hi": "VWAP: संस्थागत निष्पादन का असली बेंचमार्क",
+  "engine": "candle_trade_sim",
+  "last_verified": "2026-12",
+  "country_pack": false,
+  "disclaimer": "Educational simulation only — not investment advice.",
+  "beats": [
+    {
+      "id": "b1",
+      "label": "What VWAP Really Is: Fair ",
+      "aira_caption": "Want to know the single line billion-dollar funds actually judge their traders on every single afternoon? Meet VWAP — the magnet",
+      "aira_caption_gl": "Want to know the single line billion-dollar funds actually judge their traders on every single afternoon? Meet VWAP — the magnet",
+      "audio_script_in": "Hi, main AIRA hoon! Aaj hum seekhenge VWAP: The Institutional Execution Benchmark. Want to know the single line billion-dollar funds actually judge their traders on every single afternoon? Meet VWAP — the magnetic fair-valu Neeche Answer tap karke apna instinct check karo.",
+      "audio_script_gl": "Hi, I am AIRA! Today we explore VWAP: The Institutional Execution Benchmark. Want to know the single line billion-dollar funds actually judge their traders on every single afternoon? Meet VWAP — the magnetic fair-valu Tap Answer below to test your instinct.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean visual metaphor representing What VWAP Really Is: Fair Value Weighted by Real Volume in personal finance and markets, sleek glass and matte-slate 3D objects",
+      "audio_url_in": "audio/m3_5_b1_in.mp3",
+      "audio_url_gl": "audio/m3_5_b1_gl.mp3",
+      "visual_url": "img/m3_5_b1.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "M3 · INSTINCT HOOK",
+        "headline_in": "What VWAP Really Is: Fair Value Weighted by Real Volume",
+        "headline_gl": "What VWAP Really Is: Fair Value Weighted by Real Volume",
+        "cards": [
+          {
+            "k": "Topic",
+            "v": "Beat 1/3"
+          },
+          {
+            "k": "Mode",
+            "v": "Easy"
+          },
+          {
+            "k": "Focus",
+            "v": "Intuition"
+          }
+        ]
+      },
+      "prompt": "Why do institutional execution desks treat VWAP as their primary intraday benchmark?",
+      "prompt_gl": "Why do institutional execution desks treat VWAP as their primary intraday benchmark?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Because VWAP guarantees zero commission on every trade",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! VWAP weights every trade by its actual share size, grading whether a large fund bought cheaper or costlier than the session norm."
+        },
+        {
+          "id": "o2",
+          "label": "Because VWAP calculates the true volume-weighted average price of all shares traded since the o",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "VWAP weights every trade by its actual share size, grading whether a large fund bought cheaper or costlier than the session norm."
+        },
+        {
+          "id": "o3",
+          "label": "Because VWAP ignores large orders completely",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! VWAP weights every trade by its actual share size, grading whether a large fund bought cheaper or costlier than the session norm."
+        },
+        {
+          "id": "o4",
+          "label": "Because VWAP predicts next year's revenue",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! VWAP weights every trade by its actual share size, grading whether a large fund bought cheaper or costlier than the session norm."
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "label": "Standard Deviation Bands: ",
+      "aira_caption": "Ab khud interactive board par try karo: Standard Deviation Bands: Avoiding +2σ Over-Extension",
+      "aira_caption_gl": "Now try the interactive board yourself: Standard Deviation Bands: Avoiding +2σ Over-Extension",
+      "audio_script_in": "Ab khud try karo! Is interactive board par Standard Deviation Bands: Avoiding +2σ Over-Extension ka concept haath se test karo, aur phir neeche Answer tap karo.",
+      "audio_script_gl": "Now try it yourself! Interact with the live board for Standard Deviation Bands: Avoiding +2σ Over-Extension, then tap Answer below to check your understanding.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean 3D glowing translucent charts and geometric financial blocks representing Standard Deviation Bands: Avoiding +2σ Over-Extension",
+      "audio_url_in": "audio/m3_5_b2_in.mp3",
+      "audio_url_gl": "audio/m3_5_b2_gl.mp3",
+      "visual_url": "img/m3_5_b2.webp",
+      "engine": "candle_trade_sim",
+      "diagram": {
+        "candles": [
+          [
+            100,
+            105,
+            99,
+            104
+          ],
+          [
+            104,
+            109,
+            103,
+            108
+          ],
+          [
+            108,
+            112,
+            107,
+            109
+          ],
+          [
+            109,
+            115,
+            108,
+            110
+          ],
+          [
+            110,
+            111,
+            104,
+            105
+          ],
+          [
+            105,
+            107,
+            100,
+            101
+          ],
+          [
+            101,
+            104,
+            98,
+            103
+          ],
+          [
+            103,
+            108,
+            102,
+            107
+          ],
+          [
+            107,
+            113,
+            106,
+            112
+          ],
+          [
+            112,
+            118,
+            111,
+            117
+          ]
+        ],
+        "badge": "HISTORICAL REGIME · VWAP: THE INSTITUTIONAL EXEC"
+      },
+      "prompt": "What should you do when intraday VWAP sits completely flat and price slices back and forth across it repeatedly?",
+      "prompt_gl": "What should you do when intraday VWAP sits completely flat and price slices back and forth across it repeatedly?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Triple your trade size to catch the sudden bounce",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Flat VWAP causes endless whipsaw crosses that bleed capital via stops and trading fees."
+        },
+        {
+          "id": "o2",
+          "label": "Turn off your Stop-Loss so you never get stopped out",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Flat VWAP causes endless whipsaw crosses that bleed capital via stops and trading fees."
+        },
+        {
+          "id": "o3",
+          "label": "Stand aside — a flat horizontal VWAP signals directionless midday chop with poor trend edge",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Flat VWAP causes endless whipsaw crosses that bleed capital via stops and trading fees."
+        },
+        {
+          "id": "o4",
+          "label": "Buy and sell every single candle automatically",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Flat VWAP causes endless whipsaw crosses that bleed capital via stops and trading fees."
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "label": "Final Decision",
+      "aira_caption": "Final check: Apply VWAP: The Institutional Execution Benchmark with discipline and clear rules.",
+      "aira_caption_gl": "Final check: Apply VWAP: The Institutional Execution Benchmark with discipline and clear rules.",
+      "audio_script_in": "Ab ek final real-life decision check! Yaad rakho, Apply VWAP: The Institutional Execution Benchmark with discipline and clear rules. Neeche Answer tap karke apna score lock karo.",
+      "audio_script_gl": "Time for a final real-life decision check! Remember, Apply VWAP: The Institutional Execution Benchmark with discipline and clear rules. Tap Answer below to lock your score.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: sleek emerald glass shield protecting golden coins and clean geometric balance scale representing disciplined investing in Intraday VWAP vs Anchored VWAP (For Swing Traders)",
+      "audio_url_in": "audio/m3_5_b3_in.mp3",
+      "audio_url_gl": "audio/m3_5_b3_gl.mp3",
+      "visual_url": "img/m3_5_b3.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "FINAL DISCIPLINE CHECK",
+        "headline_in": "Intraday VWAP vs Anchored VWAP (For Swing Traders)",
+        "headline_gl": "Intraday VWAP vs Anchored VWAP (For Swing Traders)",
+        "cards": [
+          {
+            "k": "Rule",
+            "v": "Process First"
+          },
+          {
+            "k": "Risk",
+            "v": "Controlled"
+          },
+          {
+            "k": "Next",
+            "v": "Deep Read"
+          }
+        ]
+      },
+      "prompt": "Which VWAP tool works cleanly for a multi-week swing trader holding a stock after an earnings gap?",
+      "prompt_gl": "Which VWAP tool works cleanly for a multi-week swing trader holding a stock after an earnings gap?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "1-minute intraday VWAP",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Intraday VWAP resets every morning, whereas Anchored VWAP tracks cumulative cost basis from the catalyst day onward."
+        },
+        {
+          "id": "o2",
+          "label": "Monthly dividend VWAP",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Intraday VWAP resets every morning, whereas Anchored VWAP tracks cumulative cost basis from the catalyst day onward."
+        },
+        {
+          "id": "o3",
+          "label": "Flat zero-volume VWAP",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Intraday VWAP resets every morning, whereas Anchored VWAP tracks cumulative cost basis from the catalyst day onward."
+        },
+        {
+          "id": "o4",
+          "label": "Anchored VWAP (AVWAP) pinned directly to the earnings-gap candle",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Intraday VWAP resets every morning, whereas Anchored VWAP tracks cumulative cost basis from the catalyst day onward."
+        }
+      ]
+    }
+  ]
+}

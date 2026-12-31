@@ -1,0 +1,262 @@
+{
+  "chapter_id": "m2_4",
+  "mod_id": "m2",
+  "title": "Single-Candle Patterns Part 1 (Marubozu, Doji & Spinning Top)",
+  "title_hi": "सिंगल-कैंडल पैटर्न भाग 1 (मारूबोज़ू, डोजी और स्पिनिंग टॉप)",
+  "engine": "candle_trade_sim",
+  "last_verified": "2026-12",
+  "country_pack": false,
+  "disclaimer": "Educational simulation only — not investment advice.",
+  "beats": [
+    {
+      "id": "b1",
+      "label": "Marubozu: Pure Dominance W",
+      "aira_caption": "Forget memorizing 40 Japanese names. Start with the 3 purest single-candle moods in the market: Total Dominance, Total Tie, and ",
+      "aira_caption_gl": "Forget memorizing 40 Japanese names. Start with the 3 purest single-candle moods in the market: Total Dominance, Total Tie, and ",
+      "audio_script_in": "Hi, main AIRA hoon! Aaj hum seekhenge Single-Candle Patterns Part 1 (Marubozu, Doji & Spinning Top). Forget memorizing 40 Japanese names. Start with the 3 purest single-candle moods in the market: Total Dominance, Total Tie, and Shaky Hesita Neeche Answer tap karke apna instinct check karo.",
+      "audio_script_gl": "Hi, I am AIRA! Today we explore Single-Candle Patterns Part 1 (Marubozu, Doji & Spinning Top). Forget memorizing 40 Japanese names. Start with the 3 purest single-candle moods in the market: Total Dominance, Total Tie, and Shaky Hesita Tap Answer below to test your instinct.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean visual metaphor representing Marubozu: Pure Dominance With Zero Wicks in personal finance and markets, sleek glass and matte-slate 3D objects",
+      "audio_url_in": "audio/m2_4_b1_in.mp3",
+      "audio_url_gl": "audio/m2_4_b1_gl.mp3",
+      "visual_url": "img/m2_4_b1.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "M2 · INSTINCT HOOK",
+        "headline_in": "Marubozu: Pure Dominance With Zero Wicks",
+        "headline_gl": "Marubozu: Pure Dominance With Zero Wicks",
+        "cards": [
+          {
+            "k": "Topic",
+            "v": "Beat 1/3"
+          },
+          {
+            "k": "Mode",
+            "v": "Easy"
+          },
+          {
+            "k": "Focus",
+            "v": "Intuition"
+          }
+        ]
+      },
+      "prompt": "Why is jumping straight into a buy trade the second you spot a Classic Doji usually a beginner mistake?",
+      "prompt_gl": "Why is jumping straight into a buy trade the second you spot a Classic Doji usually a beginner mistake?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Because Dojis only happen on weekends",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! A Doji marks indecision; the following candle reveals whether price actually reverses or continues."
+        },
+        {
+          "id": "o2",
+          "label": "Because a Doji only signals a tie/pause — you must wait for the NEXT candle to prove which side",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "A Doji marks indecision; the following candle reveals whether price actually reverses or continues."
+        },
+        {
+          "id": "o3",
+          "label": "Because Dojis always crash to zero",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! A Doji marks indecision; the following candle reveals whether price actually reverses or continues."
+        },
+        {
+          "id": "o4",
+          "label": "Because Dojis have giant bodies",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! A Doji marks indecision; the following candle reveals whether price actually reverses or continues."
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "label": "Classic Doji (+ Shape): Th",
+      "aira_caption": "Ab khud interactive board par try karo: Classic Doji (+ Shape): The Referee Blew a Tie",
+      "aira_caption_gl": "Now try the interactive board yourself: Classic Doji (+ Shape): The Referee Blew a Tie",
+      "audio_script_in": "Ab khud try karo! Is interactive board par Classic Doji (+ Shape): The Referee Blew a Tie ka concept haath se test karo, aur phir neeche Answer tap karo.",
+      "audio_script_gl": "Now try it yourself! Interact with the live board for Classic Doji (+ Shape): The Referee Blew a Tie, then tap Answer below to check your understanding.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean 3D glowing translucent charts and geometric financial blocks representing Classic Doji (+ Shape): The Referee Blew a Tie",
+      "audio_url_in": "audio/m2_4_b2_in.mp3",
+      "audio_url_gl": "audio/m2_4_b2_gl.mp3",
+      "visual_url": "img/m2_4_b2.webp",
+      "engine": "candle_trade_sim",
+      "diagram": {
+        "candles": [
+          [
+            100,
+            103,
+            99,
+            102
+          ],
+          [
+            102,
+            105,
+            101,
+            104
+          ],
+          [
+            104,
+            106,
+            102,
+            103
+          ],
+          [
+            103,
+            107,
+            102,
+            106
+          ],
+          [
+            106,
+            110,
+            105,
+            109
+          ],
+          [
+            109,
+            112,
+            107,
+            108
+          ],
+          [
+            108,
+            114,
+            107,
+            113
+          ],
+          [
+            113,
+            117,
+            111,
+            116
+          ],
+          [
+            116,
+            119,
+            114,
+            115
+          ],
+          [
+            115,
+            122,
+            114,
+            121
+          ]
+        ],
+        "badge": "HISTORICAL REGIME · SINGLE-CANDLE PATTERNS PART "
+      },
+      "prompt": "What is the key visual difference between a Dragonfly Doji and a Gravestone Doji?",
+      "prompt_gl": "What is the key visual difference between a Dragonfly Doji and a Gravestone Doji?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Dragonfly has zero wicks",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Dragonfly shows lower buyer rescue ('T'), while Gravestone shows upper seller rejection (inverted T)."
+        },
+        {
+          "id": "o2",
+          "label": "Gravestone is always bright green",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Dragonfly shows lower buyer rescue ('T'), while Gravestone shows upper seller rejection (inverted T)."
+        },
+        {
+          "id": "o3",
+          "label": "Dragonfly has a long LOWER tail ('T' shape), while Gravestone has a long UPPER tail (upside-dow",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Dragonfly shows lower buyer rescue ('T'), while Gravestone shows upper seller rejection (inverted T)."
+        },
+        {
+          "id": "o4",
+          "label": "They look completely identical",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Dragonfly shows lower buyer rescue ('T'), while Gravestone shows upper seller rejection (inverted T)."
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "label": "Final Decision",
+      "aira_caption": "Final check: Apply Single-Candle Patterns Part 1 (Marubozu, Doji & Spinning Top) with discipline and clear rules.",
+      "aira_caption_gl": "Final check: Apply Single-Candle Patterns Part 1 (Marubozu, Doji & Spinning Top) with discipline and clear rules.",
+      "audio_script_in": "Ab ek final real-life decision check! Yaad rakho, Apply Single-Candle Patterns Part 1 (Marubozu, Doji & Spinning Top) with discipline and clear rules. Neeche Answer tap karke apna score lock karo.",
+      "audio_script_gl": "Time for a final real-life decision check! Remember, Apply Single-Candle Patterns Part 1 (Marubozu, Doji & Spinning Top) with discipline and clear rules. Tap Answer below to lock your score.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: sleek emerald glass shield protecting golden coins and clean geometric balance scale representing disciplined investing in Part 1 Mastery Lock: 3 Rules Before Part 2",
+      "audio_url_in": "audio/m2_4_b3_in.mp3",
+      "audio_url_gl": "audio/m2_4_b3_gl.mp3",
+      "visual_url": "img/m2_4_b3.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "FINAL DISCIPLINE CHECK",
+        "headline_in": "Part 1 Mastery Lock: 3 Rules Before Part 2",
+        "headline_gl": "Part 1 Mastery Lock: 3 Rules Before Part 2",
+        "cards": [
+          {
+            "k": "Rule",
+            "v": "Process First"
+          },
+          {
+            "k": "Risk",
+            "v": "Controlled"
+          },
+          {
+            "k": "Next",
+            "v": "Deep Read"
+          }
+        ]
+      },
+      "prompt": "A stock already rallied 54% straight for 8 days and prints a giant Green Marubozu on Day 9. Why should a smart learner be cautious",
+      "prompt_gl": "A stock already rallied 54% straight for 8 days and prints a giant Green Marubozu on Day 9. Why should a smart learner be cautious",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Because Marubozu bars are illegal after Day 5",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Early breakout Marubozus show fresh energy, whereas stretched late Marubozus often trap late FOMO chasers."
+        },
+        {
+          "id": "o2",
+          "label": "Because giant bodies always disappear overnight",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Early breakout Marubozus show fresh energy, whereas stretched late Marubozus often trap late FOMO chasers."
+        },
+        {
+          "id": "o3",
+          "label": "Because early buyers rarely take profits",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Early breakout Marubozus show fresh energy, whereas stretched late Marubozus often trap late FOMO chasers."
+        },
+        {
+          "id": "o4",
+          "label": "Because a giant late-rally Marubozu often signals tired exhaustion right before early buyers ta",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Early breakout Marubozus show fresh energy, whereas stretched late Marubozus often trap late FOMO chasers."
+        }
+      ]
+    }
+  ]
+}

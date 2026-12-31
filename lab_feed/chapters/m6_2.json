@@ -1,0 +1,217 @@
+{
+  "chapter_id": "m6_2",
+  "mod_id": "m6",
+  "title": "Reading an Annual Report in 15 Minutes (Without Falling Asleep)",
+  "title_hi": "पंद्रह मिनट में एनुअल रिपोर्ट कैसे पढ़ें (बिना नींद आए)",
+  "engine": "statement_xray",
+  "last_verified": "2026-12",
+  "country_pack": false,
+  "disclaimer": "Educational simulation only — not investment advice.",
+  "beats": [
+    {
+      "id": "b1",
+      "label": "Why You Never Need to Read",
+      "aira_caption": "When Diya, a twenty-year-old engineering student in Jaipur, downloaded her first company Annual Report from the NSE website, she",
+      "aira_caption_gl": "When Diya, a twenty-year-old engineering student in Jaipur, downloaded her first company Annual Report from the NSE website, she",
+      "audio_script_in": "Hi, main AIRA hoon! Aaj hum seekhenge Reading an Annual Report in 15 Minutes (Without Falling Asleep). When Diya, a twenty-year-old engineering student in Jaipur, downloaded her first company Annual Report from the NSE website, she froze in sh Neeche Answer tap karke apna instinct check karo.",
+      "audio_script_gl": "Hi, I am AIRA! Today we explore Reading an Annual Report in 15 Minutes (Without Falling Asleep). When Diya, a twenty-year-old engineering student in Jaipur, downloaded her first company Annual Report from the NSE website, she froze in sh Tap Answer below to test your instinct.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean visual metaphor representing Why You Never Need to Read an Annual Report Cover to Cover in personal finance and markets, sleek glass and matte-slate 3D objects",
+      "audio_url_in": "audio/m6_2_b1_in.mp3",
+      "audio_url_gl": "audio/m6_2_b1_gl.mp3",
+      "visual_url": "img/m6_2_b1.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "M6 · INSTINCT HOOK",
+        "headline_in": "Why You Never Need to Read an Annual Report Cover to Cover",
+        "headline_gl": "Why You Never Need to Read an Annual Report Cover to Cover",
+        "cards": [
+          {
+            "k": "Topic",
+            "v": "Beat 1/3"
+          },
+          {
+            "k": "Mode",
+            "v": "Easy"
+          },
+          {
+            "k": "Focus",
+            "v": "Intuition"
+          }
+        ]
+      },
+      "prompt": "When an NSE company publishes both Standalone and Consolidated financial statements, which one should you always analyze?",
+      "prompt_gl": "When an NSE company publishes both Standalone and Consolidated financial statements, which one should you always analyze?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Whichever table shows the higher net profit number",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Correct! Consolidated statements show the entire business group together so subsidiary debt or losses cannot hide from shareholders."
+        },
+        {
+          "id": "o2",
+          "label": "Standalone only, because subsidiaries never matter",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Correct! Consolidated statements show the entire business group together so subsidiary debt or losses cannot hide from shareholders."
+        },
+        {
+          "id": "o3",
+          "label": "Neither — only read the glossy front cover summary",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Correct! Consolidated statements show the entire business group together so subsidiary debt or losses cannot hide from shareholders."
+        },
+        {
+          "id": "o4",
+          "label": "Consolidated, because it combines the parent and all subsidiaries so hidden losses or debts can",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Correct! Consolidated statements show the entire business group together so subsidiary debt or losses cannot hide from shareholders."
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "label": "Your 15-Minute Speed-Readi",
+      "aira_caption": "Ab khud interactive board par try karo: Your 15-Minute Speed-Reading Routine",
+      "aira_caption_gl": "Now try the interactive board yourself: Your 15-Minute Speed-Reading Routine",
+      "audio_script_in": "Ab khud try karo! Is interactive board par Your 15-Minute Speed-Reading Routine ka concept haath se test karo, aur phir neeche Answer tap karo.",
+      "audio_script_gl": "Now try it yourself! Interact with the live board for Your 15-Minute Speed-Reading Routine, then tap Answer below to check your understanding.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean 3D glowing translucent charts and geometric financial blocks representing Your 15-Minute Speed-Reading Routine",
+      "audio_url_in": "audio/m6_2_b2_in.mp3",
+      "audio_url_gl": "audio/m6_2_b2_gl.mp3",
+      "visual_url": "img/m6_2_b2.webp",
+      "engine": "statement_xray",
+      "diagram": {
+        "badge": "TAP ROWS TO SPOT RED FLAGS · READING AN ANNUAL REPORT",
+        "rows": [
+          {
+            "k": "Core Metric Check",
+            "v": "Verified Healthy",
+            "flag": false
+          },
+          {
+            "k": "Hidden Leak / Trap",
+            "v": "Red Flag Detected",
+            "flag": true
+          },
+          {
+            "k": "Long-Term Sustainability",
+            "v": "Inspect Cash & Risk",
+            "flag": false
+          }
+        ]
+      },
+      "prompt": "In an Independent Auditor's Report, what does a 'Qualified Opinion' actually mean?",
+      "prompt_gl": "In an Independent Auditor's Report, what does a 'Qualified Opinion' actually mean?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "A warning flag that the auditor found specific exceptions, missing proof, or areas of concern i",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Spot on! You want an Unqualified (Clean) opinion; a Qualified opinion or abrupt auditor resignation is a serious red flag."
+        },
+        {
+          "id": "o2",
+          "label": "A gold-medal award proving the company has the best accounting in India",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Spot on! You want an Unqualified (Clean) opinion; a Qualified opinion or abrupt auditor resignation is a serious red flag."
+        },
+        {
+          "id": "o3",
+          "label": "A routine confirmation that the company paid its listing fee on time",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Spot on! You want an Unqualified (Clean) opinion; a Qualified opinion or abrupt auditor resignation is a serious red flag."
+        },
+        {
+          "id": "o4",
+          "label": "A guarantee that the stock price will rise next quarter",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Spot on! You want an Unqualified (Clean) opinion; a Qualified opinion or abrupt auditor resignation is a serious red flag."
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "label": "Final Decision",
+      "aira_caption": "Final check: Apply Reading an Annual Report in 15 Minutes (Without Falling Asleep) with discipline and clear rules.",
+      "aira_caption_gl": "Final check: Apply Reading an Annual Report in 15 Minutes (Without Falling Asleep) with discipline and clear rules.",
+      "audio_script_in": "Ab ek final real-life decision check! Yaad rakho, Apply Reading an Annual Report in 15 Minutes (Without Falling Asleep) with discipline and clear rules. Neeche Answer tap karke apna score lock karo.",
+      "audio_script_gl": "Time for a final real-life decision check! Remember, Apply Reading an Annual Report in 15 Minutes (Without Falling Asleep) with discipline and clear rules. Tap Answer below to lock your score.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: sleek emerald glass shield protecting golden coins and clean geometric balance scale representing disciplined investing in Your 15-Minute Checklist Beats 95% of Investors",
+      "audio_url_in": "audio/m6_2_b3_in.mp3",
+      "audio_url_gl": "audio/m6_2_b3_gl.mp3",
+      "visual_url": "img/m6_2_b3.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "FINAL DISCIPLINE CHECK",
+        "headline_in": "Your 15-Minute Checklist Beats 95% of Investors",
+        "headline_gl": "Your 15-Minute Checklist Beats 95% of Investors",
+        "cards": [
+          {
+            "k": "Rule",
+            "v": "Process First"
+          },
+          {
+            "k": "Risk",
+            "v": "Controlled"
+          },
+          {
+            "k": "Next",
+            "v": "Deep Read"
+          }
+        ]
+      },
+      "prompt": "Why should you search the Footnotes for 'Related Party Transactions'?",
+      "prompt_gl": "Why should you search the Footnotes for 'Related Party Transactions'?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "To find out which celebrity attended the company's annual party",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Exactly right! Scanning Related Party disclosures helps catch governance leaks where shareholder money enriches insider-owned private e"
+        },
+        {
+          "id": "o2",
+          "label": "To check whether company cash is quietly leaking into private firms owned by founders or their ",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Exactly right! Scanning Related Party disclosures helps catch governance leaks where shareholder money enriches insider-owned private entities."
+        },
+        {
+          "id": "o3",
+          "label": "To calculate the exact daily moving average of the stock",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Exactly right! Scanning Related Party disclosures helps catch governance leaks where shareholder money enriches insider-owned private e"
+        },
+        {
+          "id": "o4",
+          "label": "To check how many retail shareholders live in your city",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Exactly right! Scanning Related Party disclosures helps catch governance leaks where shareholder money enriches insider-owned private e"
+        }
+      ]
+    }
+  ]
+}

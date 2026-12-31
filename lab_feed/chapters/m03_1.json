@@ -1,0 +1,217 @@
+{
+  "chapter_id": "m03_1",
+  "mod_id": "m03",
+  "title": "What Is a Share & How IPOs Work (From Local Shop to Listed Company)",
+  "title_hi": "शेयर क्या है और IPO कैसे काम करता है (लोकल दुकान से एक्सचेंज तक)",
+  "engine": "statement_xray",
+  "last_verified": "2026-12",
+  "country_pack": true,
+  "disclaimer": "Educational simulation only — not investment advice.",
+  "beats": [
+    {
+      "id": "b1",
+      "label": "Why a Profitable Business ",
+      "aira_caption": "Buying a share is not buying a lottery ticket on a screen — you are legally buying a slice of a real business. Learn how compani",
+      "aira_caption_gl": "Buying a share is not buying a lottery ticket on a screen — you are legally buying a slice of a real business. Learn how compani",
+      "audio_script_in": "Hi, main AIRA hoon! Aaj hum seekhenge What Is a Share & How IPOs Work (From Local Shop to Listed Company). Buying a share is not buying a lottery ticket on a screen — you are legally buying a slice of a real business. Learn how companies go public Neeche Answer tap karke apna instinct check karo.",
+      "audio_script_gl": "Hi, I am AIRA! Today we explore What Is a Share & How IPOs Work (From Local Shop to Listed Company). Buying a share is not buying a lottery ticket on a screen — you are legally buying a slice of a real business. Learn how companies go public Tap Answer below to test your instinct.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean visual metaphor representing Why a Profitable Business Would Ever Share Ownership With You in personal finance and markets, sleek glass and matte-slate 3D objects",
+      "audio_url_in": "audio/m03_1_b1_in.mp3",
+      "audio_url_gl": "audio/m03_1_b1_gl.mp3",
+      "visual_url": "img/m03_1_b1.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "M03 · INSTINCT HOOK",
+        "headline_in": "Why a Profitable Business Would Ever Share Ownership With You",
+        "headline_gl": "Why a Profitable Business Would Ever Share Ownership With You",
+        "cards": [
+          {
+            "k": "Topic",
+            "v": "Beat 1/3"
+          },
+          {
+            "k": "Mode",
+            "v": "Easy"
+          },
+          {
+            "k": "Focus",
+            "v": "Intuition"
+          }
+        ]
+      },
+      "prompt": "Company X trades at ₹40/share with 500 crore shares. Company Y trades at ₹4,000/share with 1 crore shares. Which company is actual",
+      "prompt_gl": "Company X trades at ₹40/share with 500 crore shares. Company Y trades at ₹4,000/share with 1 crore shares. Which company is actual",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Company Y because ₹4,000 is 100× higher than ₹40",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Market Cap = Share Price × Total Shares (₹40 × 500 Cr = ₹20,000 Cr vs ₹4,000 × 1 Cr = ₹4,000 Cr) — sticker price alone is meaningless."
+        },
+        {
+          "id": "o2",
+          "label": "They are identical in size",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Market Cap = Share Price × Total Shares (₹40 × 500 Cr = ₹20,000 Cr vs ₹4,000 × 1 Cr = ₹4,000 Cr) — sticker price alone is meaningless."
+        },
+        {
+          "id": "o3",
+          "label": "Company Y is larger only because its ticker symbol is shorter",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Market Cap = Share Price × Total Shares (₹40 × 500 Cr = ₹20,000 Cr vs ₹4,000 × 1 Cr = ₹4,000 Cr) — sticker price alone is meaningless."
+        },
+        {
+          "id": "o4",
+          "label": "Company X (₹20,000 Cr Market Cap) is 5× larger than Company Y (₹4,000 Cr)",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Market Cap = Share Price × Total Shares (₹40 × 500 Cr = ₹20,000 Cr vs ₹4,000 × 1 Cr = ₹4,000 Cr) — sticker price alone is meaningless."
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "label": "DRHP, Price Band, Lot Size",
+      "aira_caption": "Ab khud interactive board par try karo: DRHP, Price Band, Lot Size & ASBA — How Your IPO Bid Actually Works",
+      "aira_caption_gl": "Now try the interactive board yourself: DRHP, Price Band, Lot Size & ASBA — How Your IPO Bid Actually Works",
+      "audio_script_in": "Ab khud try karo! Is interactive board par DRHP, Price Band, Lot Size & ASBA — How Your IPO Bid Actually Works ka concept haath se test karo, aur phir neeche Answer tap karo.",
+      "audio_script_gl": "Now try it yourself! Interact with the live board for DRHP, Price Band, Lot Size & ASBA — How Your IPO Bid Actually Works, then tap Answer below to check your understanding.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean 3D glowing translucent charts and geometric financial blocks representing DRHP, Price Band, Lot Size & ASBA — How Your IPO Bid Actually Works",
+      "audio_url_in": "audio/m03_1_b2_in.mp3",
+      "audio_url_gl": "audio/m03_1_b2_gl.mp3",
+      "visual_url": "img/m03_1_b2.webp",
+      "engine": "statement_xray",
+      "diagram": {
+        "badge": "TAP ROWS TO SPOT RED FLAGS · WHAT IS A SHARE & HOW IP",
+        "rows": [
+          {
+            "k": "Core Metric Check",
+            "v": "Verified Healthy",
+            "flag": false
+          },
+          {
+            "k": "Hidden Leak / Trap",
+            "v": "Red Flag Detected",
+            "flag": true
+          },
+          {
+            "k": "Long-Term Sustainability",
+            "v": "Inspect Cash & Risk",
+            "flag": false
+          }
+        ]
+      },
+      "prompt": "When you buy ₹25,000 worth of TCS shares on NSE via your broker app today, who receives your ₹25,000?",
+      "prompt_gl": "When you buy ₹25,000 worth of TCS shares on NSE via your broker app today, who receives your ₹25,000?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Another investor who sold those existing shares in the Secondary Market",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Companies receive cash only during a Primary IPO — everyday exchange trades happen investor-to-investor in the Secondary Market."
+        },
+        {
+          "id": "o2",
+          "label": "TCS directly into its corporate bank account",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Companies receive cash only during a Primary IPO — everyday exchange trades happen investor-to-investor in the Secondary Market."
+        },
+        {
+          "id": "o3",
+          "label": "SEBI as an investment deposit",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Companies receive cash only during a Primary IPO — everyday exchange trades happen investor-to-investor in the Secondary Market."
+        },
+        {
+          "id": "o4",
+          "label": "The Reserve Bank of India as a reserve deposit",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Companies receive cash only during a Primary IPO — everyday exchange trades happen investor-to-investor in the Secondary Market."
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "label": "Final Decision",
+      "aira_caption": "Final check: A share is fractional business ownership; companies raise money only in Primary IPOs (check Fresh Issue vs OFS, bid 1 lo",
+      "aira_caption_gl": "Final check: A share is fractional business ownership; companies raise money only in Primary IPOs (check Fresh Issue vs OFS, bid 1 lo",
+      "audio_script_in": "Ab ek final real-life decision check! Yaad rakho, A share is fractional business ownership; companies raise money only in Primary IPOs (check Fresh Issue vs OFS, bid 1 lot per PAN  Neeche Answer tap karke apna score lock karo.",
+      "audio_script_gl": "Time for a final real-life decision check! Remember, A share is fractional business ownership; companies raise money only in Primary IPOs (check Fresh Issue vs OFS, bid 1 lot per PAN  Tap Answer below to lock your score.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: sleek emerald glass shield protecting golden coins and clean geometric balance scale representing disciplined investing in 3 Rules Before Applying to Any IPO or Buying Any Share",
+      "audio_url_in": "audio/m03_1_b3_in.mp3",
+      "audio_url_gl": "audio/m03_1_b3_gl.mp3",
+      "visual_url": "img/m03_1_b3.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "FINAL DISCIPLINE CHECK",
+        "headline_in": "3 Rules Before Applying to Any IPO or Buying Any Share",
+        "headline_gl": "3 Rules Before Applying to Any IPO or Buying Any Share",
+        "cards": [
+          {
+            "k": "Rule",
+            "v": "Process First"
+          },
+          {
+            "k": "Risk",
+            "v": "Controlled"
+          },
+          {
+            "k": "Next",
+            "v": "Deep Read"
+          }
+        ]
+      },
+      "prompt": "Under SEBI's ASBA rule, what happens to your ₹15,000 while you wait for IPO allotment results?",
+      "prompt_gl": "Under SEBI's ASBA rule, what happens to your ₹15,000 while you wait for IPO allotment results?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "It is immediately transferred to the broker's personal bank account",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! ASBA keeps your cash safely inside your own bank account earning savings interest until allotment is confirmed."
+        },
+        {
+          "id": "o2",
+          "label": "It stays blocked inside YOUR bank account (earning interest) and is debited ONLY if shares are ",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "ASBA keeps your cash safely inside your own bank account earning savings interest until allotment is confirmed."
+        },
+        {
+          "id": "o3",
+          "label": "It is permanently locked for 3 years",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! ASBA keeps your cash safely inside your own bank account earning savings interest until allotment is confirmed."
+        },
+        {
+          "id": "o4",
+          "label": "It is automatically converted into fixed deposits for 5 years",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! ASBA keeps your cash safely inside your own bank account earning savings interest until allotment is confirmed."
+        }
+      ]
+    }
+  ]
+}

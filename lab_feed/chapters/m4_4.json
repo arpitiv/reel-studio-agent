@@ -1,0 +1,262 @@
+{
+  "chapter_id": "m4_4",
+  "mod_id": "m4",
+  "title": "Risk-to-Reward (1:2 & 1:3): Winning Only 40% and Still Growing",
+  "title_hi": "रिस्क-टू-रिवॉर्ड (1:2 और 1:3): सिर्फ 40% जीतकर भी लगातार कमाई",
+  "engine": "candle_trade_sim",
+  "last_verified": "2026-12",
+  "country_pack": false,
+  "disclaimer": "Educational simulation only — not investment advice.",
+  "beats": [
+    {
+      "id": "b1",
+      "label": "Would You Play a Coin Toss",
+      "aira_caption": "Imagine a friendly coin-toss game: every time Heads comes up, your friend pays you ₹200. Every time Tails comes up, you pay only",
+      "aira_caption_gl": "Imagine a friendly coin-toss game: every time Heads comes up, your friend pays you ₹200. Every time Tails comes up, you pay only",
+      "audio_script_in": "Hi, main AIRA hoon! Aaj hum seekhenge Risk-to-Reward (1:2 & 1:3): Winning Only 40% and Still Growing. Imagine a friendly coin-toss game: every time Heads comes up, your friend pays you ₹200. Every time Tails comes up, you pay only ₹100. Would Neeche Answer tap karke apna instinct check karo.",
+      "audio_script_gl": "Hi, I am AIRA! Today we explore Risk-to-Reward (1:2 & 1:3): Winning Only 40% and Still Growing. Imagine a friendly coin-toss game: every time Heads comes up, your friend pays you ₹200. Every time Tails comes up, you pay only ₹100. Would Tap Answer below to test your instinct.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean visual metaphor representing Would You Play a Coin Toss Where You Lose 50% and Get Rich? in personal finance and markets, sleek glass and matte-slate 3D objects",
+      "audio_url_in": "audio/m4_4_b1_in.mp3",
+      "audio_url_gl": "audio/m4_4_b1_gl.mp3",
+      "visual_url": "img/m4_4_b1.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "M4 · INSTINCT HOOK",
+        "headline_in": "Would You Play a Coin Toss Where You Lose 50% and Get Rich?",
+        "headline_gl": "Would You Play a Coin Toss Where You Lose 50% and Get Rich?",
+        "cards": [
+          {
+            "k": "Topic",
+            "v": "Beat 1/3"
+          },
+          {
+            "k": "Mode",
+            "v": "Easy"
+          },
+          {
+            "k": "Focus",
+            "v": "Intuition"
+          }
+        ]
+      },
+      "prompt": "Diya risks ₹1,000 per trade (1R) with a 1:2 R:R target (+₹2,000 per win). Over 10 trades, she wins only 4 and loses 6. What is her",
+      "prompt_gl": "Diya risks ₹1,000 per trade (1R) with a 1:2 R:R target (+₹2,000 per win). Over 10 trades, she wins only 4 and loses 6. What is her",
+      "options": [
+        {
+          "id": "o1",
+          "label": "-₹2,000 loss because she lost 60% of her trades",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! 4 wins × ₹2,000 = +₹8,000; 6 losses × ₹1,000 = -₹6,000; Net = +₹2,000 (+2R). At 1:2 R:R, 40% win rate grows your account cleanly!"
+        },
+        {
+          "id": "o2",
+          "label": "+₹2,000 net profit (+₹8,000 from 4 wins minus ₹6,000 from 6 losses)",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "4 wins × ₹2,000 = +₹8,000; 6 losses × ₹1,000 = -₹6,000; Net = +₹2,000 (+2R). At 1:2 R:R, 40% win rate grows your account cleanly!"
+        },
+        {
+          "id": "o3",
+          "label": "₹0 break-even",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! 4 wins × ₹2,000 = +₹8,000; 6 losses × ₹1,000 = -₹6,000; Net = +₹2,000 (+2R). At 1:2 R:R, 40% win rate grows your account cleanly!"
+        },
+        {
+          "id": "o4",
+          "label": "+₹8,000 net profit",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! 4 wins × ₹2,000 = +₹8,000; 6 losses × ₹1,000 = -₹6,000; Net = +₹2,000 (+2R). At 1:2 R:R, 40% win rate grows your account cleanly!"
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "label": "At 1:2 You Only Need 34% W",
+      "aira_caption": "Ab khud interactive board par try karo: At 1:2 You Only Need 34% Wins; At 1:3 Only 26%!",
+      "aira_caption_gl": "Now try the interactive board yourself: At 1:2 You Only Need 34% Wins; At 1:3 Only 26%!",
+      "audio_script_in": "Ab khud try karo! Is interactive board par At 1:2 You Only Need 34% Wins; At 1:3 Only 26%! ka concept haath se test karo, aur phir neeche Answer tap karo.",
+      "audio_script_gl": "Now try it yourself! Interact with the live board for At 1:2 You Only Need 34% Wins; At 1:3 Only 26%!, then tap Answer below to check your understanding.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean 3D glowing translucent charts and geometric financial blocks representing At 1:2 You Only Need 34% Wins; At 1:3 Only 26%!",
+      "audio_url_in": "audio/m4_4_b2_in.mp3",
+      "audio_url_gl": "audio/m4_4_b2_gl.mp3",
+      "visual_url": "img/m4_4_b2.webp",
+      "engine": "candle_trade_sim",
+      "diagram": {
+        "candles": [
+          [
+            100,
+            103,
+            99,
+            102
+          ],
+          [
+            102,
+            105,
+            101,
+            104
+          ],
+          [
+            104,
+            106,
+            102,
+            103
+          ],
+          [
+            103,
+            107,
+            102,
+            106
+          ],
+          [
+            106,
+            110,
+            105,
+            109
+          ],
+          [
+            109,
+            112,
+            107,
+            108
+          ],
+          [
+            108,
+            114,
+            107,
+            113
+          ],
+          [
+            113,
+            117,
+            111,
+            116
+          ],
+          [
+            116,
+            119,
+            114,
+            115
+          ],
+          [
+            115,
+            122,
+            114,
+            121
+          ]
+        ],
+        "badge": "HISTORICAL REGIME · RISK-TO-REWARD (1:2 & 1:3): "
+      },
+      "prompt": "You spot a stock at ₹200 with logical support (Red SL) at ₹180 (₹20 risk), but a heavy resistance ceiling sits right overhead at ₹",
+      "prompt_gl": "You spot a stock at ₹200 with logical support (Red SL) at ₹180 (₹20 risk), but a heavy resistance ceiling sits right overhead at ₹",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Buy anyway and hope it blasts through resistance",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Never buy directly under a brick resistance ceiling or fake a tight stop. If realistic chart room is under 1:2 R:R, pass and wait for c"
+        },
+        {
+          "id": "o2",
+          "label": "Move your Stop-Loss up to ₹195 just to fake a 1:3 ratio",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Never buy directly under a brick resistance ceiling or fake a tight stop. If realistic chart room is under 1:2 R:R, pass and wait for c"
+        },
+        {
+          "id": "o3",
+          "label": "Double your share count to make more money from the ₹16 move",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Never buy directly under a brick resistance ceiling or fake a tight stop. If realistic chart room is under 1:2 R:R, pass and wait for c"
+        },
+        {
+          "id": "o4",
+          "label": "Skip the trade — ₹16 ÷ ₹20 is only 0.8R, far below the 1:2 minimum",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Never buy directly under a brick resistance ceiling or fake a tight stop. If realistic chart room is under 1:2 R:R, pass and wait for clean room."
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "label": "Final Decision",
+      "aira_caption": "Final check: Apply Risk-to-Reward (1:2 & 1:3): Winning Only 40% and Still Growing with discipline and clear rules.",
+      "aira_caption_gl": "Final check: Apply Risk-to-Reward (1:2 & 1:3): Winning Only 40% and Still Growing with discipline and clear rules.",
+      "audio_script_in": "Ab ek final real-life decision check! Yaad rakho, Apply Risk-to-Reward (1:2 & 1:3): Winning Only 40% and Still Growing with discipline and clear rules. Neeche Answer tap karke apna score lock karo.",
+      "audio_script_gl": "Time for a final real-life decision check! Remember, Apply Risk-to-Reward (1:2 & 1:3): Winning Only 40% and Still Growing with discipline and clear rules. Tap Answer below to lock your score.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: sleek emerald glass shield protecting golden coins and clean geometric balance scale representing disciplined investing in Demand 1:2+ Before Entry, Protect Runners After +2R",
+      "audio_url_in": "audio/m4_4_b3_in.mp3",
+      "audio_url_gl": "audio/m4_4_b3_gl.mp3",
+      "visual_url": "img/m4_4_b3.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "FINAL DISCIPLINE CHECK",
+        "headline_in": "Demand 1:2+ Before Entry, Protect Runners After +2R",
+        "headline_gl": "Demand 1:2+ Before Entry, Protect Runners After +2R",
+        "cards": [
+          {
+            "k": "Rule",
+            "v": "Process First"
+          },
+          {
+            "k": "Risk",
+            "v": "Controlled"
+          },
+          {
+            "k": "Next",
+            "v": "Deep Read"
+          }
+        ]
+      },
+      "prompt": "In the 50/50 Scale-Out Blueprint, when is the right time to bank half your shares and move your remaining Stop-Loss up to Entry?",
+      "prompt_gl": "In the 50/50 Scale-Out Blueprint, when is the right time to bank half your shares and move your remaining Stop-Loss up to Entry?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "The instant price moves +0.2R green",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Waiting for +2R avoids premature break-even shakeouts, locks in a guaranteed +1R win, and lets your second half capture +3R or +4R tren"
+        },
+        {
+          "id": "o2",
+          "label": "Only after price drops below your Red Stop-Loss",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Waiting for +2R avoids premature break-even shakeouts, locks in a guaranteed +1R win, and lets your second half capture +3R or +4R tren"
+        },
+        {
+          "id": "o3",
+          "label": "Once price reaches +2R (locking +1R profit while letting the runner breathe)",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Waiting for +2R avoids premature break-even shakeouts, locks in a guaranteed +1R win, and lets your second half capture +3R or +4R trends stress-free."
+        },
+        {
+          "id": "o4",
+          "label": "Never — always exit 100% at +0.5R",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Waiting for +2R avoids premature break-even shakeouts, locks in a guaranteed +1R win, and lets your second half capture +3R or +4R tren"
+        }
+      ]
+    }
+  ]
+}

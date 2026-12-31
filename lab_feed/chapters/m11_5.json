@@ -1,0 +1,200 @@
+{
+  "chapter_id": "m11_5",
+  "mod_id": "m11",
+  "title": "Government Securities (G-Secs), T-Bills & RBI Retail Direct",
+  "title_hi": "सरकारी सिक्योरिटीज़ (G-Secs), T-Bills और RBI रिटेल डायरेक्ट की पूरी जानकारी",
+  "engine": "allocation_buckets",
+  "last_verified": "2026-12",
+  "country_pack": false,
+  "disclaimer": "Educational simulation only — not investment advice.",
+  "beats": [
+    {
+      "id": "b1",
+      "label": "What Are Government Securi",
+      "aira_caption": "Bank FDs are insured only up to ₹5 lakh per bank — yet Indian students can lend directly to the Government of India with 100% so",
+      "aira_caption_gl": "Bank FDs are insured only up to ₹5 lakh per bank — yet Indian students can lend directly to the Government of India with 100% so",
+      "audio_script_in": "Hi, main AIRA hoon! Aaj hum seekhenge Government Securities (G-Secs), T-Bills & RBI Retail Direct. Bank FDs are insured only up to ₹5 lakh per bank — yet Indian students can lend directly to the Government of India with 100% sovereign back Neeche Answer tap karke apna instinct check karo.",
+      "audio_script_gl": "Hi, I am AIRA! Today we explore Government Securities (G-Secs), T-Bills & RBI Retail Direct. Bank FDs are insured only up to ₹5 lakh per bank — yet Indian students can lend directly to the Government of India with 100% sovereign back Tap Answer below to test your instinct.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean visual metaphor representing What Are Government Securities (G-Secs) — And Why Zero Default Risk Matters in personal finance and markets, sleek glass and matte-slate 3D objects",
+      "audio_url_in": "audio/m11_5_b1_in.mp3",
+      "audio_url_gl": "audio/m11_5_b1_gl.mp3",
+      "visual_url": "img/m11_5_b1.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "M11 · INSTINCT HOOK",
+        "headline_in": "What Are Government Securities (G-Secs) — And Why Zero Default R",
+        "headline_gl": "What Are Government Securities (G-Secs) — And Why Zero Default R",
+        "cards": [
+          {
+            "k": "Topic",
+            "v": "Beat 1/3"
+          },
+          {
+            "k": "Mode",
+            "v": "Easy"
+          },
+          {
+            "k": "Focus",
+            "v": "Intuition"
+          }
+        ]
+      },
+      "prompt": "Why does a 3-rung 91-Day T-Bill Ladder (buying ₹10,000 in Month 1, Month 2, and Month 3) solve the biggest practical drawback of i",
+      "prompt_gl": "Why does a 3-rung 91-Day T-Bill Ladder (buying ₹10,000 in Month 1, Month 2, and Month 3) solve the biggest practical drawback of i",
+      "options": [
+        {
+          "id": "o1",
+          "label": "It doubles the official RBI interest rate automatically",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Staggered maturities deliver regular monthly cash directly from RBI at maturity, avoiding thin retail secondary-market spreads while re"
+        },
+        {
+          "id": "o2",
+          "label": "It makes T-Bill profits 100% exempt from Indian income tax forever",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Staggered maturities deliver regular monthly cash directly from RBI at maturity, avoiding thin retail secondary-market spreads while re"
+        },
+        {
+          "id": "o3",
+          "label": "From Month 4 onward, ₹10,000 matures automatically every single month — giving regular penalty-",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Staggered maturities deliver regular monthly cash directly from RBI at maturity, avoiding thin retail secondary-market spreads while resetting smoothly wit"
+        },
+        {
+          "id": "o4",
+          "label": "It converts government debt into small-cap equity shares",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Staggered maturities deliver regular monthly cash directly from RBI at maturity, avoiding thin retail secondary-market spreads while re"
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "label": "Zero-Coupon Discount Math:",
+      "aira_caption": "Ab khud interactive board par try karo: Zero-Coupon Discount Math: How a ₹1,00,000 T-Bill Works Step-by-Step",
+      "aira_caption_gl": "Now try the interactive board yourself: Zero-Coupon Discount Math: How a ₹1,00,000 T-Bill Works Step-by-Step",
+      "audio_script_in": "Ab khud try karo! Is interactive board par Zero-Coupon Discount Math: How a ₹1,00,000 T-Bill Works Step-by-Step ka concept haath se test karo, aur phir neeche Answer tap karo.",
+      "audio_script_gl": "Now try it yourself! Interact with the live board for Zero-Coupon Discount Math: How a ₹1,00,000 T-Bill Works Step-by-Step, then tap Answer below to check your understanding.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean 3D glowing translucent charts and geometric financial blocks representing Zero-Coupon Discount Math: How a ₹1,00,000 T-Bill Works Step-by-Step",
+      "audio_url_in": "audio/m11_5_b2_in.mp3",
+      "audio_url_gl": "audio/m11_5_b2_gl.mp3",
+      "visual_url": "img/m11_5_b2.webp",
+      "engine": "allocation_buckets",
+      "diagram": {
+        "default_eq": 60
+      },
+      "prompt": "An Indian investor wants to invest ₹2,000 every month via SIP into pure Government Securities/SDLs for a 5-year goal AND wants tax",
+      "prompt_gl": "An Indian investor wants to invest ₹2,000 every month via SIP into pure Government Securities/SDLs for a 5-year goal AND wants tax",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Buying individual 30-year G-Secs directly (min ₹10,000, semi-annual taxable coupons)",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Target Maturity Index Funds accept ₹500+ monthly SIPs, reinvest coupons inside the fund cleanly without semi-annual tax bills, and allo"
+        },
+        {
+          "id": "o2",
+          "label": "Leaving cash in a 2.5% checking account",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Target Maturity Index Funds accept ₹500+ monthly SIPs, reinvest coupons inside the fund cleanly without semi-annual tax bills, and allo"
+        },
+        {
+          "id": "o3",
+          "label": "Buying unregulated corporate chit funds",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Target Maturity Index Funds accept ₹500+ monthly SIPs, reinvest coupons inside the fund cleanly without semi-annual tax bills, and allo"
+        },
+        {
+          "id": "o4",
+          "label": "A Direct Target Maturity G-Sec/SDL Index Mutual Fund (supports ₹500+ SIPs, T+1 liquidity, and d",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Target Maturity Index Funds accept ₹500+ monthly SIPs, reinvest coupons inside the fund cleanly without semi-annual tax bills, and allow T+1 redemption."
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "label": "Final Decision",
+      "aira_caption": "Final check: Apply Government Securities (G-Secs), T-Bills & RBI Retail Direct with discipline and clear rules.",
+      "aira_caption_gl": "Final check: Apply Government Securities (G-Secs), T-Bills & RBI Retail Direct with discipline and clear rules.",
+      "audio_script_in": "Ab ek final real-life decision check! Yaad rakho, Apply Government Securities (G-Secs), T-Bills & RBI Retail Direct with discipline and clear rules. Neeche Answer tap karke apna score lock karo.",
+      "audio_script_gl": "Time for a final real-life decision check! Remember, Apply Government Securities (G-Secs), T-Bills & RBI Retail Direct with discipline and clear rules. Tap Answer below to lock your score.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: sleek emerald glass shield protecting golden coins and clean geometric balance scale representing disciplined investing in Your 4-Step Sovereign Securities Mastery Sheet",
+      "audio_url_in": "audio/m11_5_b3_in.mp3",
+      "audio_url_gl": "audio/m11_5_b3_gl.mp3",
+      "visual_url": "img/m11_5_b3.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "FINAL DISCIPLINE CHECK",
+        "headline_in": "Your 4-Step Sovereign Securities Mastery Sheet",
+        "headline_gl": "Your 4-Step Sovereign Securities Mastery Sheet",
+        "cards": [
+          {
+            "k": "Rule",
+            "v": "Process First"
+          },
+          {
+            "k": "Risk",
+            "v": "Controlled"
+          },
+          {
+            "k": "Next",
+            "v": "Deep Read"
+          }
+        ]
+      },
+      "prompt": "Which statement about T-Bill and G-Sec taxation in India is 100% ACCURATE?",
+      "prompt_gl": "Which statement about T-Bill and G-Sec taxation in India is 100% ACCURATE?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "RBI deducts 0% TDS, YET T-Bill gains and G-Sec coupons are still taxable at your income-tax sla",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Zero TDS simply means RBI does not withhold tax upfront — you still declare interest/discount gains at your slab rate in ITR (₹0 tax if below exemption lim"
+        },
+        {
+          "id": "o2",
+          "label": "Because RBI deducts 0% TDS, T-Bills and G-Secs are completely tax-free for billionaires",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Zero TDS simply means RBI does not withhold tax upfront — you still declare interest/discount gains at your slab rate in ITR (₹0 tax if"
+        },
+        {
+          "id": "o3",
+          "label": "RBI automatically deducts 30% flat tax on every ₹10,000 T-Bill even for 0%-slab students",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Zero TDS simply means RBI does not withhold tax upfront — you still declare interest/discount gains at your slab rate in ITR (₹0 tax if"
+        },
+        {
+          "id": "o4",
+          "label": "T-Bills are taxed only if you sell them at a loss",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Zero TDS simply means RBI does not withhold tax upfront — you still declare interest/discount gains at your slab rate in ITR (₹0 tax if"
+        }
+      ]
+    }
+  ]
+}

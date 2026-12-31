@@ -1,0 +1,217 @@
+{
+  "chapter_id": "m6_7",
+  "mod_id": "m6",
+  "title": "Cash Flow Statement: Why Cash From Operations (CFO) Never Lies",
+  "title_hi": "कैश फ़्लो विवरण: संचालन से आने वाली नकदी कभी झूठ क्यों नहीं बोलती?",
+  "engine": "statement_xray",
+  "last_verified": "2026-12",
+  "country_pack": false,
+  "disclaimer": "Educational simulation only — not investment advice.",
+  "beats": [
+    {
+      "id": "b1",
+      "label": "Revenue Is Vanity, Profit ",
+      "aira_caption": "Accounting profit can be dressed up with optimistic credit sales, yet actual cash entering a company's bank account cannot be fa",
+      "aira_caption_gl": "Accounting profit can be dressed up with optimistic credit sales, yet actual cash entering a company's bank account cannot be fa",
+      "audio_script_in": "Hi, main AIRA hoon! Aaj hum seekhenge Cash Flow Statement: Why Cash From Operations (CFO) Never Lies. Accounting profit can be dressed up with optimistic credit sales, yet actual cash entering a company's bank account cannot be faked — which  Neeche Answer tap karke apna instinct check karo.",
+      "audio_script_gl": "Hi, I am AIRA! Today we explore Cash Flow Statement: Why Cash From Operations (CFO) Never Lies. Accounting profit can be dressed up with optimistic credit sales, yet actual cash entering a company's bank account cannot be faked — which  Tap Answer below to test your instinct.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean visual metaphor representing Revenue Is Vanity, Profit Is Sanity, Cash Is Reality in personal finance and markets, sleek glass and matte-slate 3D objects",
+      "audio_url_in": "audio/m6_7_b1_in.mp3",
+      "audio_url_gl": "audio/m6_7_b1_gl.mp3",
+      "visual_url": "img/m6_7_b1.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "M6 · INSTINCT HOOK",
+        "headline_in": "Revenue Is Vanity, Profit Is Sanity, Cash Is Reality",
+        "headline_gl": "Revenue Is Vanity, Profit Is Sanity, Cash Is Reality",
+        "cards": [
+          {
+            "k": "Topic",
+            "v": "Beat 1/3"
+          },
+          {
+            "k": "Mode",
+            "v": "Easy"
+          },
+          {
+            "k": "Focus",
+            "v": "Intuition"
+          }
+        ]
+      },
+      "prompt": "How is Free Cash Flow (FCF) calculated, and why do legendary investors value it so highly?",
+      "prompt_gl": "How is Free Cash Flow (FCF) calculated, and why do legendary investors value it so highly?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Total Sales minus Income Tax — showing maximum possible revenue",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Correct! FCF = CFO minus CapEx measures the genuine spendable cash left over after maintaining and upgrading the company's physical ass"
+        },
+        {
+          "id": "o2",
+          "label": "Bank Loans plus New Shares — showing total borrowed money",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Correct! FCF = CFO minus CapEx measures the genuine spendable cash left over after maintaining and upgrading the company's physical ass"
+        },
+        {
+          "id": "o3",
+          "label": "Cash From Operations (CFO) minus CapEx — showing true leftover cash available for debt payoff, ",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Correct! FCF = CFO minus CapEx measures the genuine spendable cash left over after maintaining and upgrading the company's physical assets."
+        },
+        {
+          "id": "o4",
+          "label": "Inventory plus Goodwill — showing total non-cash assets",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Correct! FCF = CFO minus CapEx measures the genuine spendable cash left over after maintaining and upgrading the company's physical ass"
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "label": "CFO, CFI & CFF: The Three ",
+      "aira_caption": "Ab khud interactive board par try karo: CFO, CFI & CFF: The Three Cash Pipelines",
+      "aira_caption_gl": "Now try the interactive board yourself: CFO, CFI & CFF: The Three Cash Pipelines",
+      "audio_script_in": "Ab khud try karo! Is interactive board par CFO, CFI & CFF: The Three Cash Pipelines ka concept haath se test karo, aur phir neeche Answer tap karo.",
+      "audio_script_gl": "Now try it yourself! Interact with the live board for CFO, CFI & CFF: The Three Cash Pipelines, then tap Answer below to check your understanding.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean 3D glowing translucent charts and geometric financial blocks representing CFO, CFI & CFF: The Three Cash Pipelines",
+      "audio_url_in": "audio/m6_7_b2_in.mp3",
+      "audio_url_gl": "audio/m6_7_b2_gl.mp3",
+      "visual_url": "img/m6_7_b2.webp",
+      "engine": "statement_xray",
+      "diagram": {
+        "badge": "TAP ROWS TO SPOT RED FLAGS · CASH FLOW STATEMENT: WHY",
+        "rows": [
+          {
+            "k": "Core Metric Check",
+            "v": "Verified Healthy",
+            "flag": false
+          },
+          {
+            "k": "Hidden Leak / Trap",
+            "v": "Red Flag Detected",
+            "flag": true
+          },
+          {
+            "k": "Long-Term Sustainability",
+            "v": "Inspect Cash & Risk",
+            "flag": false
+          }
+        ]
+      },
+      "prompt": "A company shows the Cash Flow fingerprint (- CFO / + CFI / - CFF). What is happening inside this business?",
+      "prompt_gl": "A company shows the Cash Flow fingerprint (- CFO / + CFI / - CFF). What is happening inside this business?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "It is a super-safe Cash Cow compounding effortlessly",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Spot on! (- / + / -) is the classic distress fingerprint where a business bleeds operating cash and sells off land or plants just to pa"
+        },
+        {
+          "id": "o2",
+          "label": "It is building brand-new factories using abundant operating profits",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Spot on! (- / + / -) is the classic distress fingerprint where a business bleeds operating cash and sells off land or plants just to pa"
+        },
+        {
+          "id": "o3",
+          "label": "It has zero bank loans and rising Free Cash Flow",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Spot on! (- / + / -) is the classic distress fingerprint where a business bleeds operating cash and sells off land or plants just to pa"
+        },
+        {
+          "id": "o4",
+          "label": "Distress siren — core operations are losing cash, forcing the firm to sell off assets (+CFI) to",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Spot on! (- / + / -) is the classic distress fingerprint where a business bleeds operating cash and sells off land or plants just to pay debt."
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "label": "Final Decision",
+      "aira_caption": "Final check: Apply Cash Flow Statement: Why Cash From Operations (CFO) Never Lies with discipline and clear rules.",
+      "aira_caption_gl": "Final check: Apply Cash Flow Statement: Why Cash From Operations (CFO) Never Lies with discipline and clear rules.",
+      "audio_script_in": "Ab ek final real-life decision check! Yaad rakho, Apply Cash Flow Statement: Why Cash From Operations (CFO) Never Lies with discipline and clear rules. Neeche Answer tap karke apna score lock karo.",
+      "audio_script_gl": "Time for a final real-life decision check! Remember, Apply Cash Flow Statement: Why Cash From Operations (CFO) Never Lies with discipline and clear rules. Tap Answer below to lock your score.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: sleek emerald glass shield protecting golden coins and clean geometric balance scale representing disciplined investing in Your 3-Step Cash Flow Verification Routine",
+      "audio_url_in": "audio/m6_7_b3_in.mp3",
+      "audio_url_gl": "audio/m6_7_b3_gl.mp3",
+      "visual_url": "img/m6_7_b3.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "FINAL DISCIPLINE CHECK",
+        "headline_in": "Your 3-Step Cash Flow Verification Routine",
+        "headline_gl": "Your 3-Step Cash Flow Verification Routine",
+        "cards": [
+          {
+            "k": "Rule",
+            "v": "Process First"
+          },
+          {
+            "k": "Risk",
+            "v": "Controlled"
+          },
+          {
+            "k": "Next",
+            "v": "Deep Read"
+          }
+        ]
+      },
+      "prompt": "Why is a negative Cash Flow from Financing (CFF) often a POSITIVE sign for a mature profitable company?",
+      "prompt_gl": "Why is a negative Cash Flow from Financing (CFF) often a POSITIVE sign for a mature profitable company?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Because it means the company is using its own cash profits to pay off bank debt, pay dividends,",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Exactly right! Paying down loans and rewarding shareholders sends cash out of the treasury (negative CFF), proving self-funded financial strength."
+        },
+        {
+          "id": "o2",
+          "label": "Because banks refused to let the company open a checking account",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Exactly right! Paying down loans and rewarding shareholders sends cash out of the treasury (negative CFF), proving self-funded financia"
+        },
+        {
+          "id": "o3",
+          "label": "Because customers stopped paying their bills",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Exactly right! Paying down loans and rewarding shareholders sends cash out of the treasury (negative CFF), proving self-funded financia"
+        },
+        {
+          "id": "o4",
+          "label": "Because the company is hiding its operating revenue",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Exactly right! Paying down loans and rewarding shareholders sends cash out of the treasury (negative CFF), proving self-funded financia"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,216 @@
+{
+  "chapter_id": "m03b_5",
+  "mod_id": "m03b",
+  "title": "FOMO, News-Spike Traps & Your Pre-Trade Scam Checklist",
+  "title_hi": "FOMO, न्यूज़-स्पाइक ट्रैप और आपका प्री-ट्रेड सेफ्टी चेकलिस्ट",
+  "engine": "scenario_visual_card",
+  "last_verified": "2026-12",
+  "country_pack": true,
+  "disclaimer": "Educational simulation only — not investment advice.",
+  "beats": [
+    {
+      "id": "b1",
+      "label": "Why Chasing a Vertical Gre",
+      "aira_caption": "The most dangerous moment in the stock market is not when a stock crashes — it is when a bright green candle jumps 12% in ten mi",
+      "aira_caption_gl": "The most dangerous moment in the stock market is not when a stock crashes — it is when a bright green candle jumps 12% in ten mi",
+      "audio_script_in": "Hi, main AIRA hoon! Aaj hum seekhenge FOMO, News-Spike Traps & Your Pre-Trade Scam Checklist. The most dangerous moment in the stock market is not when a stock crashes — it is when a bright green candle jumps 12% in ten minutes and yo Neeche Answer tap karke apna instinct check karo.",
+      "audio_script_gl": "Hi, I am AIRA! Today we explore FOMO, News-Spike Traps & Your Pre-Trade Scam Checklist. The most dangerous moment in the stock market is not when a stock crashes — it is when a bright green candle jumps 12% in ten minutes and yo Tap Answer below to test your instinct.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean visual metaphor representing Why Chasing a Vertical Green Candle Almost Always Hurts in personal finance and markets, sleek glass and matte-slate 3D objects",
+      "audio_url_in": "audio/m03b_5_b1_in.mp3",
+      "audio_url_gl": "audio/m03b_5_b1_gl.mp3",
+      "visual_url": "img/m03b_5_b1.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "M03B · INSTINCT HOOK",
+        "headline_in": "Why Chasing a Vertical Green Candle Almost Always Hurts",
+        "headline_gl": "Why Chasing a Vertical Green Candle Almost Always Hurts",
+        "cards": [
+          {
+            "k": "Topic",
+            "v": "Beat 1/3"
+          },
+          {
+            "k": "Mode",
+            "v": "Easy"
+          },
+          {
+            "k": "Focus",
+            "v": "Intuition"
+          }
+        ]
+      },
+      "prompt": "What is the best immediate step when you feel intense FOMO watching a stock jump +12% in ten minutes?",
+      "prompt_gl": "What is the best immediate step when you feel intense FOMO watching a stock jump +12% in ten minutes?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Place a Market Buy order immediately before it rises another 5%",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! The 5-Minute Cooldown breaks the adrenaline rush so logic returns — genuine investments never vanish in five minutes."
+        },
+        {
+          "id": "o2",
+          "label": "Double your usual position size to make up for missing the start",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! The 5-Minute Cooldown breaks the adrenaline rush so logic returns — genuine investments never vanish in five minutes."
+        },
+        {
+          "id": "o3",
+          "label": "Lock your phone for the 5-Minute Cooldown and run your 6-Switch Checklist calmly",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "The 5-Minute Cooldown breaks the adrenaline rush so logic returns — genuine investments never vanish in five minutes."
+        },
+        {
+          "id": "o4",
+          "label": "Search YouTube for videos promising it will double next week",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! The 5-Minute Cooldown breaks the adrenaline rush so logic returns — genuine investments never vanish in five minutes."
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "label": "Why Running With the Socia",
+      "aira_caption": "Ab khud interactive board par try karo: Why Running With the Social Media Crowd Ends in Regret",
+      "aira_caption_gl": "Now try the interactive board yourself: Why Running With the Social Media Crowd Ends in Regret",
+      "audio_script_in": "Ab khud try karo! Is interactive board par Why Running With the Social Media Crowd Ends in Regret ka concept haath se test karo, aur phir neeche Answer tap karo.",
+      "audio_script_gl": "Now try it yourself! Interact with the live board for Why Running With the Social Media Crowd Ends in Regret, then tap Answer below to check your understanding.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean 3D glowing translucent charts and geometric financial blocks representing Why Running With the Social Media Crowd Ends in Regret",
+      "audio_url_in": "audio/m03b_5_b2_in.mp3",
+      "audio_url_gl": "audio/m03b_5_b2_gl.mp3",
+      "visual_url": "img/m03b_5_b2.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "FOMO, NEWS-SPIKE TRAPS & YOUR PRE-TR",
+        "headline_in": "Why Running With the Social Media Crowd Ends in Regret",
+        "headline_gl": "Why Running With the Social Media Crowd Ends in Regret",
+        "cards": [
+          {
+            "k": "Focus",
+            "v": "Easy Mode"
+          },
+          {
+            "k": "Step",
+            "v": "Beat 2/3"
+          },
+          {
+            "k": "Goal",
+            "v": "Clarity"
+          }
+        ]
+      },
+      "prompt": "How do experienced investors actively fight Confirmation Bias before buying a stock they love?",
+      "prompt_gl": "How do experienced investors actively fight Confirmation Bias before buying a stock they love?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "They only watch bullish videos from fans of that company",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Actively studying the bearish case and risks forces you to see red flags that tinted Confirmation Bias glasses hide."
+        },
+        {
+          "id": "o2",
+          "label": "They deliberately research and write down at least two serious reasons NOT to buy it",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Actively studying the bearish case and risks forces you to see red flags that tinted Confirmation Bias glasses hide."
+        },
+        {
+          "id": "o3",
+          "label": "They check the 1-minute chart every five minutes all day",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Actively studying the bearish case and risks forces you to see red flags that tinted Confirmation Bias glasses hide."
+        },
+        {
+          "id": "o4",
+          "label": "They ask friends in a group chat to agree with their pick",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Actively studying the bearish case and risks forces you to see red flags that tinted Confirmation Bias glasses hide."
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "label": "Final Decision",
+      "aira_caption": "Final check: ['Never chase vertical green candles or breaking news — fast algorithms already priced headlines in.', 'Use the 5-Minute",
+      "aira_caption_gl": "Final check: ['Never chase vertical green candles or breaking news — fast algorithms already priced headlines in.', 'Use the 5-Minute",
+      "audio_script_in": "Ab ek final real-life decision check! Yaad rakho, ['Never chase vertical green candles or breaking news — fast algorithms already priced headlines in.', 'Use the 5-Minute FOMO Cool Neeche Answer tap karke apna score lock karo.",
+      "audio_script_gl": "Time for a final real-life decision check! Remember, ['Never chase vertical green candles or breaking news — fast algorithms already priced headlines in.', 'Use the 5-Minute FOMO Cool Tap Answer below to lock your score.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: sleek emerald glass shield protecting golden coins and clean geometric balance scale representing disciplined investing in Your Permanent Market Reality Shield: Ahead of 90% Already",
+      "audio_url_in": "audio/m03b_5_b3_in.mp3",
+      "audio_url_gl": "audio/m03b_5_b3_gl.mp3",
+      "visual_url": "img/m03b_5_b3.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "FINAL DISCIPLINE CHECK",
+        "headline_in": "Your Permanent Market Reality Shield: Ahead of 90% Already",
+        "headline_gl": "Your Permanent Market Reality Shield: Ahead of 90% Already",
+        "cards": [
+          {
+            "k": "Rule",
+            "v": "Process First"
+          },
+          {
+            "k": "Risk",
+            "v": "Controlled"
+          },
+          {
+            "k": "Next",
+            "v": "Deep Read"
+          }
+        ]
+      },
+      "prompt": "According to your 6-Switch Pre-Trade Safety Checklist, what should you do if 5 switches are ON but 1 switch (like Liquidity or Emo",
+      "prompt_gl": "According to your 6-Switch Pre-Trade Safety Checklist, what should you do if 5 switches are ON but 1 switch (like Liquidity or Emo",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Buy anyway because 5 out of 6 is an 83% score",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Just like an aircraft cockpit checklist, one failed safety switch (such as an illiquid exit trap or FOMO) is enough to ruin the whole t"
+        },
+        {
+          "id": "o2",
+          "label": "Skip the trade — if even one safety switch is OFF, do not take off",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Just like an aircraft cockpit checklist, one failed safety switch (such as an illiquid exit trap or FOMO) is enough to ruin the whole trade."
+        },
+        {
+          "id": "o3",
+          "label": "Invest double the amount to overcome the weak switch",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Just like an aircraft cockpit checklist, one failed safety switch (such as an illiquid exit trap or FOMO) is enough to ruin the whole t"
+        },
+        {
+          "id": "o4",
+          "label": "Ignore the checklist on busy news days",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Just like an aircraft cockpit checklist, one failed safety switch (such as an illiquid exit trap or FOMO) is enough to ruin the whole t"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,262 @@
+{
+  "chapter_id": "m2_6",
+  "mod_id": "m2",
+  "title": "Multi-Candle Patterns Part 1 (Engulfing & Harami — 3 Examples Each)",
+  "title_hi": "मल्टी-कैंडल पैटर्न भाग 1 (एंगल्फिंग और हरामी — प्रत्येक के 3 उदाहरण)",
+  "engine": "candle_trade_sim",
+  "last_verified": "2026-12",
+  "country_pack": false,
+  "disclaimer": "Educational simulation only — not investment advice.",
+  "beats": [
+    {
+      "id": "b1",
+      "label": "Bullish Engulfing: Big Gre",
+      "aira_caption": "One candle is a hint; two candles working together are a clear shift in power — learn Engulfing and Harami with 3 real worked ex",
+      "aira_caption_gl": "One candle is a hint; two candles working together are a clear shift in power — learn Engulfing and Harami with 3 real worked ex",
+      "audio_script_in": "Hi, main AIRA hoon! Aaj hum seekhenge Multi-Candle Patterns Part 1 (Engulfing & Harami — 3 Examples Each). One candle is a hint; two candles working together are a clear shift in power — learn Engulfing and Harami with 3 real worked examples each. Neeche Answer tap karke apna instinct check karo.",
+      "audio_script_gl": "Hi, I am AIRA! Today we explore Multi-Candle Patterns Part 1 (Engulfing & Harami — 3 Examples Each). One candle is a hint; two candles working together are a clear shift in power — learn Engulfing and Harami with 3 real worked examples each. Tap Answer below to test your instinct.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean visual metaphor representing Bullish Engulfing: Big Green Swallows Small Red in personal finance and markets, sleek glass and matte-slate 3D objects",
+      "audio_url_in": "audio/m2_6_b1_in.mp3",
+      "audio_url_gl": "audio/m2_6_b1_gl.mp3",
+      "visual_url": "img/m2_6_b1.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "M2 · INSTINCT HOOK",
+        "headline_in": "Bullish Engulfing: Big Green Swallows Small Red",
+        "headline_gl": "Bullish Engulfing: Big Green Swallows Small Red",
+        "cards": [
+          {
+            "k": "Topic",
+            "v": "Beat 1/3"
+          },
+          {
+            "k": "Mode",
+            "v": "Easy"
+          },
+          {
+            "k": "Focus",
+            "v": "Intuition"
+          }
+        ]
+      },
+      "prompt": "A stock falls from ₹520 to ₹460. Day 1 closes red (Open ₹466, Close ₹458). Which Day 2 candle creates a valid Bullish Engulfing?",
+      "prompt_gl": "A stock falls from ₹520 to ₹460. Day 1 closes red (Open ₹466, Close ₹458). Which Day 2 candle creates a valid Bullish Engulfing?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Open ₹460, Close ₹464 (stays inside Day 1)",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! A Bullish Engulfing requires Day 2 to open at or below Day 1's close and close clearly above Day 1's open so the green body swallows th"
+        },
+        {
+          "id": "o2",
+          "label": "Open ₹458, Close ₹452 (another red drop)",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! A Bullish Engulfing requires Day 2 to open at or below Day 1's close and close clearly above Day 1's open so the green body swallows th"
+        },
+        {
+          "id": "o3",
+          "label": "Open ₹456, Close ₹474 (green body completely wraps ₹458–₹466)",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "A Bullish Engulfing requires Day 2 to open at or below Day 1's close and close clearly above Day 1's open so the green body swallows the red body."
+        },
+        {
+          "id": "o4",
+          "label": "Open ₹462, Close ₹462 (a flat Doji)",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! A Bullish Engulfing requires Day 2 to open at or below Day 1's close and close clearly above Day 1's open so the green body swallows th"
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "label": "Bearish Engulfing: Big Red",
+      "aira_caption": "Ab khud interactive board par try karo: Bearish Engulfing: Big Red Swallows Small Green",
+      "aira_caption_gl": "Now try the interactive board yourself: Bearish Engulfing: Big Red Swallows Small Green",
+      "audio_script_in": "Ab khud try karo! Is interactive board par Bearish Engulfing: Big Red Swallows Small Green ka concept haath se test karo, aur phir neeche Answer tap karo.",
+      "audio_script_gl": "Now try it yourself! Interact with the live board for Bearish Engulfing: Big Red Swallows Small Green, then tap Answer below to check your understanding.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean 3D glowing translucent charts and geometric financial blocks representing Bearish Engulfing: Big Red Swallows Small Green",
+      "audio_url_in": "audio/m2_6_b2_in.mp3",
+      "audio_url_gl": "audio/m2_6_b2_gl.mp3",
+      "visual_url": "img/m2_6_b2.webp",
+      "engine": "candle_trade_sim",
+      "diagram": {
+        "candles": [
+          [
+            100,
+            105,
+            99,
+            104
+          ],
+          [
+            104,
+            109,
+            103,
+            108
+          ],
+          [
+            108,
+            112,
+            107,
+            109
+          ],
+          [
+            109,
+            115,
+            108,
+            110
+          ],
+          [
+            110,
+            111,
+            104,
+            105
+          ],
+          [
+            105,
+            107,
+            100,
+            101
+          ],
+          [
+            101,
+            104,
+            98,
+            103
+          ],
+          [
+            103,
+            108,
+            102,
+            107
+          ],
+          [
+            107,
+            113,
+            106,
+            112
+          ],
+          [
+            112,
+            118,
+            111,
+            117
+          ]
+        ],
+        "badge": "HISTORICAL REGIME · MULTI-CANDLE PATTERNS PART 1"
+      },
+      "prompt": "Why should you skip a Bullish Engulfing that forms right in the middle of a flat 3-week sideways range?",
+      "prompt_gl": "Why should you skip a Bullish Engulfing that forms right in the middle of a flat 3-week sideways range?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Without a clear prior drop, there is no real downtrend to reverse — it is just random chop",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Reversal patterns need a trend to reverse; inside flat sideways noise, Engulfing shapes fail constantly."
+        },
+        {
+          "id": "o2",
+          "label": "Because Engulfing candles only work on Fridays",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Reversal patterns need a trend to reverse; inside flat sideways noise, Engulfing shapes fail constantly."
+        },
+        {
+          "id": "o3",
+          "label": "Because sideways ranges never have green candles",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Reversal patterns need a trend to reverse; inside flat sideways noise, Engulfing shapes fail constantly."
+        },
+        {
+          "id": "o4",
+          "label": "Because Bullish Engulfing is actually a bearish pattern",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Reversal patterns need a trend to reverse; inside flat sideways noise, Engulfing shapes fail constantly."
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "label": "Final Decision",
+      "aira_caption": "Final check: Apply Multi-Candle Patterns Part 1 (Engulfing & Harami — 3 Examples Each) with discipline and clear rules.",
+      "aira_caption_gl": "Final check: Apply Multi-Candle Patterns Part 1 (Engulfing & Harami — 3 Examples Each) with discipline and clear rules.",
+      "audio_script_in": "Ab ek final real-life decision check! Yaad rakho, Apply Multi-Candle Patterns Part 1 (Engulfing & Harami — 3 Examples Each) with discipline and clear rules. Neeche Answer tap karke apna score lock karo.",
+      "audio_script_gl": "Time for a final real-life decision check! Remember, Apply Multi-Candle Patterns Part 1 (Engulfing & Harami — 3 Examples Each) with discipline and clear rules. Tap Answer below to lock your score.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: sleek emerald glass shield protecting golden coins and clean geometric balance scale representing disciplined investing in Two-Candle Teams Mastered — Next: 3-Candle Stories!",
+      "audio_url_in": "audio/m2_6_b3_in.mp3",
+      "audio_url_gl": "audio/m2_6_b3_gl.mp3",
+      "visual_url": "img/m2_6_b3.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "FINAL DISCIPLINE CHECK",
+        "headline_in": "Two-Candle Teams Mastered — Next: 3-Candle Stories!",
+        "headline_gl": "Two-Candle Teams Mastered — Next: 3-Candle Stories!",
+        "cards": [
+          {
+            "k": "Rule",
+            "v": "Process First"
+          },
+          {
+            "k": "Risk",
+            "v": "Controlled"
+          },
+          {
+            "k": "Next",
+            "v": "Deep Read"
+          }
+        ]
+      },
+      "prompt": "You spot a textbook Bearish Harami after a strong rally. What is the smartest immediate action?",
+      "prompt_gl": "You spot a textbook Bearish Harami after a strong rally. What is the smartest immediate action?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Bet your entire account that the stock will crash tomorrow",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! A Bearish Harami signals buying momentum just paused, not a guaranteed top — tightening your exit and waiting for Day 3 protects gains "
+        },
+        {
+          "id": "o2",
+          "label": "Ignore it forever because Harami patterns never matter",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! A Bearish Harami signals buying momentum just paused, not a guaranteed top — tightening your exit and waiting for Day 3 protects gains "
+        },
+        {
+          "id": "o3",
+          "label": "Double your position size immediately",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! A Bearish Harami signals buying momentum just paused, not a guaranteed top — tightening your exit and waiting for Day 3 protects gains "
+        },
+        {
+          "id": "o4",
+          "label": "Treat it as an early pause warning, tighten your safety exit, and let Day 3 confirm the directi",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "A Bearish Harami signals buying momentum just paused, not a guaranteed top — tightening your exit and waiting for Day 3 protects gains without overreacting"
+        }
+      ]
+    }
+  ]
+}

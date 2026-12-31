@@ -1,0 +1,262 @@
+{
+  "chapter_id": "m13_3b",
+  "mod_id": "m13",
+  "title": "Crypto Market Cycles: Bitcoin Halving, Dominance & On-Chain Signals",
+  "title_hi": "क्रिप्टो मार्केट साइकिल: बिटकॉइन हाल्विंग, डॉमिनेंस और ऑन-चेन सिग्नल",
+  "engine": "candle_trade_sim",
+  "last_verified": "2026-12",
+  "country_pack": false,
+  "disclaimer": "Educational simulation only — not investment advice.",
+  "beats": [
+    {
+      "id": "b1",
+      "label": "Why Crypto Moves in Violen",
+      "aira_caption": "Why does crypto surge 500% and then crash 80% like clockwork every 4 years? Decode the Halving clock, BTC Dominance waterfall, M",
+      "aira_caption_gl": "Why does crypto surge 500% and then crash 80% like clockwork every 4 years? Decode the Halving clock, BTC Dominance waterfall, M",
+      "audio_script_in": "Hi, main AIRA hoon! Aaj hum seekhenge Crypto Market Cycles: Bitcoin Halving, Dominance & On-Chain Signals. Why does crypto surge 500% and then crash 80% like clockwork every 4 years? Decode the Halving clock, BTC Dominance waterfall, MVRV Z-Score, Neeche Answer tap karke apna instinct check karo.",
+      "audio_script_gl": "Hi, I am AIRA! Today we explore Crypto Market Cycles: Bitcoin Halving, Dominance & On-Chain Signals. Why does crypto surge 500% and then crash 80% like clockwork every 4 years? Decode the Halving clock, BTC Dominance waterfall, MVRV Z-Score, Tap Answer below to test your instinct.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean visual metaphor representing Why Crypto Moves in Violent 4-Year Waves Instead of Straight Lines in personal finance and markets, sleek glass and matte-slate 3D objects",
+      "audio_url_in": "audio/m13_3b_b1_in.mp3",
+      "audio_url_gl": "audio/m13_3b_b1_gl.mp3",
+      "visual_url": "img/m13_3b_b1.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "M13 · INSTINCT HOOK",
+        "headline_in": "Why Crypto Moves in Violent 4-Year Waves Instead of Straight Lin",
+        "headline_gl": "Why Crypto Moves in Violent 4-Year Waves Instead of Straight Lin",
+        "cards": [
+          {
+            "k": "Topic",
+            "v": "Beat 1/3"
+          },
+          {
+            "k": "Mode",
+            "v": "Easy"
+          },
+          {
+            "k": "Focus",
+            "v": "Intuition"
+          }
+        ]
+      },
+      "prompt": "Why did Bitcoin plunge 77% in 2022 even though there was no bug in Bitcoin's code and its 21-million supply cap never changed?",
+      "prompt_gl": "Why did Bitcoin plunge 77% in 2022 even though there was no bug in Bitcoin's code and its 21-million supply cap never changed?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Because the Bitcoin halving was permanently canceled in 2022",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Halving controls supply, but Global M2 Liquidity and interest rates govern demand. Rapid 2022 tightening drained liquidity across tech "
+        },
+        {
+          "id": "o2",
+          "label": "Because rapid global central-bank rate hikes drained Global M2 Liquidity, hitting 24/7 high-bet",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Halving controls supply, but Global M2 Liquidity and interest rates govern demand. Rapid 2022 tightening drained liquidity across tech stocks and crypto al"
+        },
+        {
+          "id": "o3",
+          "label": "Because hardware wallets stopped working worldwide",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Halving controls supply, but Global M2 Liquidity and interest rates govern demand. Rapid 2022 tightening drained liquidity across tech "
+        },
+        {
+          "id": "o4",
+          "label": "Because Bitcoin Dominance reached 100%",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Halving controls supply, but Global M2 Liquidity and interest rates govern demand. Rapid 2022 tightening drained liquidity across tech "
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "label": "Bitcoin Dominance (BTC.D) ",
+      "aira_caption": "Ab khud interactive board par try karo: Bitcoin Dominance (BTC.D) & The 4-Stage Altcoin Rotation Waterfall",
+      "aira_caption_gl": "Now try the interactive board yourself: Bitcoin Dominance (BTC.D) & The 4-Stage Altcoin Rotation Waterfall",
+      "audio_script_in": "Ab khud try karo! Is interactive board par Bitcoin Dominance (BTC.D) & The 4-Stage Altcoin Rotation Waterfall ka concept haath se test karo, aur phir neeche Answer tap karo.",
+      "audio_script_gl": "Now try it yourself! Interact with the live board for Bitcoin Dominance (BTC.D) & The 4-Stage Altcoin Rotation Waterfall, then tap Answer below to check your understanding.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean 3D glowing translucent charts and geometric financial blocks representing Bitcoin Dominance (BTC.D) & The 4-Stage Altcoin Rotation Waterfall",
+      "audio_url_in": "audio/m13_3b_b2_in.mp3",
+      "audio_url_gl": "audio/m13_3b_b2_gl.mp3",
+      "visual_url": "img/m13_3b_b2.webp",
+      "engine": "candle_trade_sim",
+      "diagram": {
+        "candles": [
+          [
+            100,
+            105,
+            99,
+            104
+          ],
+          [
+            104,
+            109,
+            103,
+            108
+          ],
+          [
+            108,
+            112,
+            107,
+            109
+          ],
+          [
+            109,
+            115,
+            108,
+            110
+          ],
+          [
+            110,
+            111,
+            104,
+            105
+          ],
+          [
+            105,
+            107,
+            100,
+            101
+          ],
+          [
+            101,
+            104,
+            98,
+            103
+          ],
+          [
+            103,
+            108,
+            102,
+            107
+          ],
+          [
+            107,
+            113,
+            106,
+            112
+          ],
+          [
+            112,
+            118,
+            111,
+            117
+          ]
+        ],
+        "badge": "HISTORICAL REGIME · CRYPTO MARKET CYCLES: BITCOI"
+      },
+      "prompt": "A new altcoin trades at ₹100 with 10 crore circulating coins (₹1,000 crore Market Cap), but 90 crore more insider coins unlock ove",
+      "prompt_gl": "A new altcoin trades at ₹100 with 10 crore circulating coins (₹1,000 crore Market Cap), but 90 crore more insider coins unlock ove",
+      "options": [
+        {
+          "id": "o1",
+          "label": "The coin's price is guaranteed to 10x because ₹100 looks cheap",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Low-Float, High-FDV tokens create relentless supply overhang as early insiders sell unlocked tokens into retail demand, often crushing "
+        },
+        {
+          "id": "o2",
+          "label": "Unlocking insider coins automatically reduces total supply",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Low-Float, High-FDV tokens create relentless supply overhang as early insiders sell unlocked tokens into retail demand, often crushing "
+        },
+        {
+          "id": "o3",
+          "label": "Continuous insider token unlocks flood the market with heavy sell supply, diluting retail buyer",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Low-Float, High-FDV tokens create relentless supply overhang as early insiders sell unlocked tokens into retail demand, often crushing coin prices by 80%+."
+        },
+        {
+          "id": "o4",
+          "label": "FDV only matters for government bonds, never for crypto tokens",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Low-Float, High-FDV tokens create relentless supply overhang as early insiders sell unlocked tokens into retail demand, often crushing "
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "label": "Final Decision",
+      "aira_caption": "Final check: Apply Crypto Market Cycles: Bitcoin Halving, Dominance & On-Chain Signals with discipline and clear rules.",
+      "aira_caption_gl": "Final check: Apply Crypto Market Cycles: Bitcoin Halving, Dominance & On-Chain Signals with discipline and clear rules.",
+      "audio_script_in": "Ab ek final real-life decision check! Yaad rakho, Apply Crypto Market Cycles: Bitcoin Halving, Dominance & On-Chain Signals with discipline and clear rules. Neeche Answer tap karke apna score lock karo.",
+      "audio_script_gl": "Time for a final real-life decision check! Remember, Apply Crypto Market Cycles: Bitcoin Halving, Dominance & On-Chain Signals with discipline and clear rules. Tap Answer below to lock your score.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: sleek emerald glass shield protecting golden coins and clean geometric balance scale representing disciplined investing in Your 1-Minute Crypto Cycle Radar & Next Step: Building a Trading Edge",
+      "audio_url_in": "audio/m13_3b_b3_in.mp3",
+      "audio_url_gl": "audio/m13_3b_b3_gl.mp3",
+      "visual_url": "img/m13_3b_b3.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "FINAL DISCIPLINE CHECK",
+        "headline_in": "Your 1-Minute Crypto Cycle Radar & Next Step: Building a Trading",
+        "headline_gl": "Your 1-Minute Crypto Cycle Radar & Next Step: Building a Trading",
+        "cards": [
+          {
+            "k": "Rule",
+            "v": "Process First"
+          },
+          {
+            "k": "Risk",
+            "v": "Controlled"
+          },
+          {
+            "k": "Next",
+            "v": "Deep Read"
+          }
+        ]
+      },
+      "prompt": "In India, if you swap Coin A for a ₹1,00,000 profit and lose ₹1,00,000 on Coin B in the same financial year while chasing altcoin ",
+      "prompt_gl": "In India, if you swap Coin A for a ₹1,00,000 profit and lose ₹1,00,000 on Coin B in the same financial year while chasing altcoin ",
+      "options": [
+        {
+          "id": "o1",
+          "label": "₹0 tax because Coin B's loss offsets Coin A's gain completely",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Under Section 115BBH, VDA losses cannot be set off against other VDA gains or any other income—so frequent altcoin swapping creates bru"
+        },
+        {
+          "id": "o2",
+          "label": "Only 10% tax on the average of both trades",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Under Section 115BBH, VDA losses cannot be set off against other VDA gains or any other income—so frequent altcoin swapping creates bru"
+        },
+        {
+          "id": "o3",
+          "label": "You get a ₹30,000 tax refund from the government",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Under Section 115BBH, VDA losses cannot be set off against other VDA gains or any other income—so frequent altcoin swapping creates bru"
+        },
+        {
+          "id": "o4",
+          "label": "You still owe flat 30% (+4% cess = ₹31,200) on Coin A's gain because VDA rules allow ZERO loss ",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Under Section 115BBH, VDA losses cannot be set off against other VDA gains or any other income—so frequent altcoin swapping creates brutal tax bills even o"
+        }
+      ]
+    }
+  ]
+}

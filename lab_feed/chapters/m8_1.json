@@ -1,0 +1,201 @@
+{
+  "chapter_id": "m8_1",
+  "mod_id": "m8",
+  "title": "Derivatives Explained Simply: Why Futures & Options Exist",
+  "title_hi": "डेरिवेटिव्स की सरल समझ: फ़्यूचर्स और ऑप्शंस आखिर क्यों बनाए गए?",
+  "engine": "options_payoff_lab",
+  "last_verified": "2026-12",
+  "country_pack": true,
+  "disclaimer": "Educational simulation only — not investment advice.",
+  "beats": [
+    {
+      "id": "b1",
+      "label": "Derivatives Were Invented ",
+      "aira_caption": "Social media treats Futures & Options like a 15-minute casino, yet farmers and airlines invented them centuries ago to sleep pea",
+      "aira_caption_gl": "Social media treats Futures & Options like a 15-minute casino, yet farmers and airlines invented them centuries ago to sleep pea",
+      "audio_script_in": "Hi, main AIRA hoon! Aaj hum seekhenge Derivatives Explained Simply: Why Futures & Options Exist. Social media treats Futures & Options like a 15-minute casino, yet farmers and airlines invented them centuries ago to sleep peacefully! Dis Neeche Answer tap karke apna instinct check karo.",
+      "audio_script_gl": "Hi, I am AIRA! Today we explore Derivatives Explained Simply: Why Futures & Options Exist. Social media treats Futures & Options like a 15-minute casino, yet farmers and airlines invented them centuries ago to sleep peacefully! Dis Tap Answer below to test your instinct.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean visual metaphor representing Derivatives Were Invented as Insurance — Not a Casino! in personal finance and markets, sleek glass and matte-slate 3D objects",
+      "audio_url_in": "audio/m8_1_b1_in.mp3",
+      "audio_url_gl": "audio/m8_1_b1_gl.mp3",
+      "visual_url": "img/m8_1_b1.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "M8 · INSTINCT HOOK",
+        "headline_in": "Derivatives Were Invented as Insurance — Not a Casino!",
+        "headline_gl": "Derivatives Were Invented as Insurance — Not a Casino!",
+        "cards": [
+          {
+            "k": "Topic",
+            "v": "Beat 1/3"
+          },
+          {
+            "k": "Mode",
+            "v": "Easy"
+          },
+          {
+            "k": "Focus",
+            "v": "Intuition"
+          }
+        ]
+      },
+      "prompt": "What is the single most fundamental legal difference between buying a Futures contract and buying an Options contract?",
+      "prompt_gl": "What is the single most fundamental legal difference between buying a Futures contract and buying an Options contract?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Futures pay quarterly dividends whereas Options do not",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! A Futures contract obligates both parties to settle at the agreed price, while an Option buyer pays a premium for the flexible choice t"
+        },
+        {
+          "id": "o2",
+          "label": "Futures create a binding Obligation for both sides, whereas Options give the buyer a Right with",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "A Futures contract obligates both parties to settle at the agreed price, while an Option buyer pays a premium for the flexible choice to walk away if the m"
+        },
+        {
+          "id": "o3",
+          "label": "Options never have an expiry date whereas Futures expire daily",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! A Futures contract obligates both parties to settle at the agreed price, while an Option buyer pays a premium for the flexible choice t"
+        },
+        {
+          "id": "o4",
+          "label": "Futures can be bought for 1 single share whereas Options require 100 lots",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! A Futures contract obligates both parties to settle at the agreed price, while an Option buyer pays a premium for the flexible choice t"
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "label": "The Farmer & The Biscuit B",
+      "aira_caption": "Ab khud interactive board par try karo: The Farmer & The Biscuit Bakery: How Hedging Was Born",
+      "aira_caption_gl": "Now try the interactive board yourself: The Farmer & The Biscuit Bakery: How Hedging Was Born",
+      "audio_script_in": "Ab khud try karo! Is interactive board par The Farmer & The Biscuit Bakery: How Hedging Was Born ka concept haath se test karo, aur phir neeche Answer tap karo.",
+      "audio_script_gl": "Now try it yourself! Interact with the live board for The Farmer & The Biscuit Bakery: How Hedging Was Born, then tap Answer below to check your understanding.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean 3D glowing translucent charts and geometric financial blocks representing The Farmer & The Biscuit Bakery: How Hedging Was Born",
+      "audio_url_in": "audio/m8_1_b2_in.mp3",
+      "audio_url_gl": "audio/m8_1_b2_gl.mp3",
+      "visual_url": "img/m8_1_b2.webp",
+      "engine": "options_payoff_lab",
+      "diagram": {
+        "strike": 100,
+        "premium": 5
+      },
+      "prompt": "How does a regulated exchange like NSE prevent the losing trader on a Futures contract from refusing to pay the winner?",
+      "prompt_gl": "How does a regulated exchange like NSE prevent the losing trader on a Futures contract from refusing to pay the winner?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "By sending police officers to every trader's home before expiry",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! The Clearing Corporation acts as the official counterparty to both buyer and seller and enforces upfront margins plus daily settlement,"
+        },
+        {
+          "id": "o2",
+          "label": "By banning all traders from ever taking a loss",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! The Clearing Corporation acts as the official counterparty to both buyer and seller and enforces upfront margins plus daily settlement,"
+        },
+        {
+          "id": "o3",
+          "label": "Through a central Clearing Corporation that stands between buyer and seller and collects upfron",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "The Clearing Corporation acts as the official counterparty to both buyer and seller and enforces upfront margins plus daily settlement, eliminating default"
+        },
+        {
+          "id": "o4",
+          "label": "By letting traders negotiate privately on phone calls",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! The Clearing Corporation acts as the official counterparty to both buyer and seller and enforces upfront margins plus daily settlement,"
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "label": "Final Decision",
+      "aira_caption": "Final check: Apply Derivatives Explained Simply: Why Futures & Options Exist with discipline and clear rules.",
+      "aira_caption_gl": "Final check: Apply Derivatives Explained Simply: Why Futures & Options Exist with discipline and clear rules.",
+      "audio_script_in": "Ab ek final real-life decision check! Yaad rakho, Apply Derivatives Explained Simply: Why Futures & Options Exist with discipline and clear rules. Neeche Answer tap karke apna score lock karo.",
+      "audio_script_gl": "Time for a final real-life decision check! Remember, Apply Derivatives Explained Simply: Why Futures & Options Exist with discipline and clear rules. Tap Answer below to lock your score.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: sleek emerald glass shield protecting golden coins and clean geometric balance scale representing disciplined investing in From Zero to Institutional F&O Literacy in 10 Crisp Chapters",
+      "audio_url_in": "audio/m8_1_b3_in.mp3",
+      "audio_url_gl": "audio/m8_1_b3_gl.mp3",
+      "visual_url": "img/m8_1_b3.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "FINAL DISCIPLINE CHECK",
+        "headline_in": "From Zero to Institutional F&O Literacy in 10 Crisp Chapters",
+        "headline_gl": "From Zero to Institutional F&O Literacy in 10 Crisp Chapters",
+        "cards": [
+          {
+            "k": "Rule",
+            "v": "Process First"
+          },
+          {
+            "k": "Risk",
+            "v": "Controlled"
+          },
+          {
+            "k": "Next",
+            "v": "Deep Read"
+          }
+        ]
+      },
+      "prompt": "Why is frequent F&O trading mathematically called a 'Negative-Sum Game' for retail participants as a group?",
+      "prompt_gl": "Why is frequent F&O trading mathematically called a 'Negative-Sum Game' for retail participants as a group?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Because stock markets always go down every year",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Derivatives create no new business profits — gains and losses cancel to ₹0 before costs, so brokerage, exchange charges, and taxes make"
+        },
+        {
+          "id": "o2",
+          "label": "Because F&O contracts automatically subtract 50% from profits",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Derivatives create no new business profits — gains and losses cancel to ₹0 before costs, so brokerage, exchange charges, and taxes make"
+        },
+        {
+          "id": "o3",
+          "label": "Because dividends are taxed at 90% inside F&O",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Derivatives create no new business profits — gains and losses cancel to ₹0 before costs, so brokerage, exchange charges, and taxes make"
+        },
+        {
+          "id": "o4",
+          "label": "Because every ₹1 gained equals ₹1 lost by the counterparty (Zero-Sum), and brokerage, GST, and ",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Derivatives create no new business profits — gains and losses cancel to ₹0 before costs, so brokerage, exchange charges, and taxes make the combined net re"
+        }
+      ]
+    }
+  ]
+}

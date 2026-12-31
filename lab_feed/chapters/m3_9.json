@@ -1,0 +1,262 @@
+{
+  "chapter_id": "m3_9",
+  "mod_id": "m3",
+  "title": "Intraday Execution Playbook: ORB & VWAP Pullbacks",
+  "title_hi": "इंट्राडे निष्पादन प्लेबुक: ओआरबी और वीवैप पुलबैक",
+  "engine": "candle_trade_sim",
+  "last_verified": "2026-12",
+  "country_pack": false,
+  "disclaimer": "Educational simulation only — not investment advice.",
+  "beats": [
+    {
+      "id": "b1",
+      "label": "Opening Range Breakout (OR",
+      "aira_caption": "Knowing indicators means zero if you freeze when the opening bell rings. Here is the exact step-by-step Part B playbook — clean ",
+      "aira_caption_gl": "Knowing indicators means zero if you freeze when the opening bell rings. Here is the exact step-by-step Part B playbook — clean ",
+      "audio_script_in": "Hi, main AIRA hoon! Aaj hum seekhenge Intraday Execution Playbook: ORB & VWAP Pullbacks. Knowing indicators means zero if you freeze when the opening bell rings. Here is the exact step-by-step Part B playbook — clean win, messy c Neeche Answer tap karke apna instinct check karo.",
+      "audio_script_gl": "Hi, I am AIRA! Today we explore Intraday Execution Playbook: ORB & VWAP Pullbacks. Knowing indicators means zero if you freeze when the opening bell rings. Here is the exact step-by-step Part B playbook — clean win, messy c Tap Answer below to test your instinct.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean visual metaphor representing Opening Range Breakout (ORB): The Morning Battleground in personal finance and markets, sleek glass and matte-slate 3D objects",
+      "audio_url_in": "audio/m3_9_b1_in.mp3",
+      "audio_url_gl": "audio/m3_9_b1_gl.mp3",
+      "visual_url": "img/m3_9_b1.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "M3 · INSTINCT HOOK",
+        "headline_in": "Opening Range Breakout (ORB): The Morning Battleground",
+        "headline_gl": "Opening Range Breakout (ORB): The Morning Battleground",
+        "cards": [
+          {
+            "k": "Topic",
+            "v": "Beat 1/3"
+          },
+          {
+            "k": "Mode",
+            "v": "Easy"
+          },
+          {
+            "k": "Focus",
+            "v": "Intuition"
+          }
+        ]
+      },
+      "prompt": "What is the safest standard Stop-Loss placement on a clean 15-minute Opening Range Breakout (ORB) trade?",
+      "prompt_gl": "What is the safest standard Stop-Loss placement on a clean 15-minute Opening Range Breakout (ORB) trade?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Two full rupees away regardless of ATR",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Placing the stop at the OR midpoint or retest low keeps risk crisp and invalidates the setup logically if price re-enters the box."
+        },
+        {
+          "id": "o2",
+          "label": "Zero Stop-Loss until closing bell",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Placing the stop at the OR midpoint or retest low keeps risk crisp and invalidates the setup logically if price re-enters the box."
+        },
+        {
+          "id": "o3",
+          "label": "Midpoint of the Opening Range box (or cleanly beneath the breakout retest candle low)",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Placing the stop at the OR midpoint or retest low keeps risk crisp and invalidates the setup logically if price re-enters the box."
+        },
+        {
+          "id": "o4",
+          "label": "Far below the previous year's lowest price",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Placing the stop at the OR midpoint or retest low keeps risk crisp and invalidates the setup logically if price re-enters the box."
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "label": "Clean Win Case: Asymmetric",
+      "aira_caption": "Ab khud interactive board par try karo: Clean Win Case: Asymmetric 1:2 to 1:3.2 Exit Scaling",
+      "aira_caption_gl": "Now try the interactive board yourself: Clean Win Case: Asymmetric 1:2 to 1:3.2 Exit Scaling",
+      "audio_script_in": "Ab khud try karo! Is interactive board par Clean Win Case: Asymmetric 1:2 to 1:3.2 Exit Scaling ka concept haath se test karo, aur phir neeche Answer tap karo.",
+      "audio_script_gl": "Now try it yourself! Interact with the live board for Clean Win Case: Asymmetric 1:2 to 1:3.2 Exit Scaling, then tap Answer below to check your understanding.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean 3D glowing translucent charts and geometric financial blocks representing Clean Win Case: Asymmetric 1:2 to 1:3.2 Exit Scaling",
+      "audio_url_in": "audio/m3_9_b2_in.mp3",
+      "audio_url_gl": "audio/m3_9_b2_gl.mp3",
+      "visual_url": "img/m3_9_b2.webp",
+      "engine": "candle_trade_sim",
+      "diagram": {
+        "candles": [
+          [
+            100,
+            103,
+            99,
+            102
+          ],
+          [
+            102,
+            105,
+            101,
+            104
+          ],
+          [
+            104,
+            106,
+            102,
+            103
+          ],
+          [
+            103,
+            107,
+            102,
+            106
+          ],
+          [
+            106,
+            110,
+            105,
+            109
+          ],
+          [
+            109,
+            112,
+            107,
+            108
+          ],
+          [
+            108,
+            114,
+            107,
+            113
+          ],
+          [
+            113,
+            117,
+            111,
+            116
+          ],
+          [
+            116,
+            119,
+            114,
+            115
+          ],
+          [
+            115,
+            122,
+            114,
+            121
+          ]
+        ],
+        "badge": "HISTORICAL REGIME · INTRADAY EXECUTION PLAYBOOK:"
+      },
+      "prompt": "How much annual account equity can chronic overtrading (12 random trades/day) silently bleed away purely in fees, STT/spreads, and",
+      "prompt_gl": "How much annual account equity can chronic overtrading (12 random trades/day) silently bleed away purely in fees, STT/spreads, and",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Zero percent",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! High trade frequency multiplies transaction drag hundreds of times yearly — restricting execution to 1–2 A+ setups preserves capital."
+        },
+        {
+          "id": "o2",
+          "label": "0.05% total per decade",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! High trade frequency multiplies transaction drag hundreds of times yearly — restricting execution to 1–2 A+ setups preserves capital."
+        },
+        {
+          "id": "o3",
+          "label": "Roughly 500% guaranteed refund",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! High trade frequency multiplies transaction drag hundreds of times yearly — restricting execution to 1–2 A+ setups preserves capital."
+        },
+        {
+          "id": "o4",
+          "label": "Roughly 20% to 28%+ of account equity per year",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "High trade frequency multiplies transaction drag hundreds of times yearly — restricting execution to 1–2 A+ setups preserves capital."
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "label": "Final Decision",
+      "aira_caption": "Final check: Apply Intraday Execution Playbook: ORB & VWAP Pullbacks with discipline and clear rules.",
+      "aira_caption_gl": "Final check: Apply Intraday Execution Playbook: ORB & VWAP Pullbacks with discipline and clear rules.",
+      "audio_script_in": "Ab ek final real-life decision check! Yaad rakho, Apply Intraday Execution Playbook: ORB & VWAP Pullbacks with discipline and clear rules. Neeche Answer tap karke apna score lock karo.",
+      "audio_script_gl": "Time for a final real-life decision check! Remember, Apply Intraday Execution Playbook: ORB & VWAP Pullbacks with discipline and clear rules. Tap Answer below to lock your score.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: sleek emerald glass shield protecting golden coins and clean geometric balance scale representing disciplined investing in No-Exception Execution Checklist Before Every Click",
+      "audio_url_in": "audio/m3_9_b3_in.mp3",
+      "audio_url_gl": "audio/m3_9_b3_gl.mp3",
+      "visual_url": "img/m3_9_b3.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "FINAL DISCIPLINE CHECK",
+        "headline_in": "No-Exception Execution Checklist Before Every Click",
+        "headline_gl": "No-Exception Execution Checklist Before Every Click",
+        "cards": [
+          {
+            "k": "Rule",
+            "v": "Process First"
+          },
+          {
+            "k": "Risk",
+            "v": "Controlled"
+          },
+          {
+            "k": "Next",
+            "v": "Deep Read"
+          }
+        ]
+      },
+      "prompt": "After taking two consecutive -1R losses in one morning (-2R total), what is the disciplined Daily Circuit Breaker action?",
+      "prompt_gl": "After taking two consecutive -1R losses in one morning (-2R total), what is the disciplined Daily Circuit Breaker action?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Close the trading platform immediately until tomorrow morning — zero revenge trades",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "A hard -2R daily stop stops emotional tilt dead in its tracks, keeping small cold streaks from becoming devastating wipeouts."
+        },
+        {
+          "id": "o2",
+          "label": "Triple your position size to recover losses before lunch",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! A hard -2R daily stop stops emotional tilt dead in its tracks, keeping small cold streaks from becoming devastating wipeouts."
+        },
+        {
+          "id": "o3",
+          "label": "Switch to random penny stocks for quick excitement",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! A hard -2R daily stop stops emotional tilt dead in its tracks, keeping small cold streaks from becoming devastating wipeouts."
+        },
+        {
+          "id": "o4",
+          "label": "Remove Stop-Losses for the rest of the afternoon",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! A hard -2R daily stop stops emotional tilt dead in its tracks, keeping small cold streaks from becoming devastating wipeouts."
+        }
+      ]
+    }
+  ]
+}

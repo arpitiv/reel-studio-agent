@@ -1,0 +1,262 @@
+{
+  "chapter_id": "m13_2",
+  "mod_id": "m13",
+  "title": "Investing in Global Stocks From India: RBI LRS, TCS & FINRA/SIPC 2026 Rules",
+  "title_hi": "भारत से ग्लोबल शेयरों में निवेश: RBI LRS, TCS और FINRA/SIPC 2026 नियम",
+  "engine": "candle_trade_sim",
+  "last_verified": "2026-12",
+  "country_pack": false,
+  "disclaimer": "Educational simulation only — not investment advice.",
+  "beats": [
+    {
+      "id": "b1",
+      "label": "What Is RBI's Liberalised ",
+      "aira_caption": "Think 20% TCS on foreign remittances is a permanent tax? WRONG — and think your US broker app lets you trade F&O from India? ILL",
+      "aira_caption_gl": "Think 20% TCS on foreign remittances is a permanent tax? WRONG — and think your US broker app lets you trade F&O from India? ILL",
+      "audio_script_in": "Hi, main AIRA hoon! Aaj hum seekhenge Investing in Global Stocks From India: RBI LRS, TCS & FINRA/SIPC 2026 Rules. Think 20% TCS on foreign remittances is a permanent tax? WRONG — and think your US broker app lets you trade F&O from India? ILLEGAL under R Neeche Answer tap karke apna instinct check karo.",
+      "audio_script_gl": "Hi, I am AIRA! Today we explore Investing in Global Stocks From India: RBI LRS, TCS & FINRA/SIPC 2026 Rules. Think 20% TCS on foreign remittances is a permanent tax? WRONG — and think your US broker app lets you trade F&O from India? ILLEGAL under R Tap Answer below to test your instinct.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean visual metaphor representing What Is RBI's Liberalised Remittance Scheme (LRS) — And What Is Strictly Banned? in personal finance and markets, sleek glass and matte-slate 3D objects",
+      "audio_url_in": "audio/m13_2_b1_in.mp3",
+      "audio_url_gl": "audio/m13_2_b1_gl.mp3",
+      "visual_url": "img/m13_2_b1.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "M13 · INSTINCT HOOK",
+        "headline_in": "What Is RBI's Liberalised Remittance Scheme (LRS) — And What Is ",
+        "headline_gl": "What Is RBI's Liberalised Remittance Scheme (LRS) — And What Is ",
+        "cards": [
+          {
+            "k": "Topic",
+            "v": "Beat 1/3"
+          },
+          {
+            "k": "Mode",
+            "v": "Easy"
+          },
+          {
+            "k": "Focus",
+            "v": "Intuition"
+          }
+        ]
+      },
+      "prompt": "Which of the following activities is STRICTLY ILLEGAL for an Indian resident using RBI LRS funds in an overseas brokerage account?",
+      "prompt_gl": "Which of the following activities is STRICTLY ILLEGAL for an Indian resident using RBI LRS funds in an overseas brokerage account?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Buying 100% cash-delivery US Top-500 Index ETFs",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Under FEMA and RBI LRS Master Directions, overseas remittances are permitted ONLY for unleveraged cash-delivery investments — overseas "
+        },
+        {
+          "id": "o2",
+          "label": "Buying fractional shares of global tech companies with cash",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Under FEMA and RBI LRS Master Directions, overseas remittances are permitted ONLY for unleveraged cash-delivery investments — overseas "
+        },
+        {
+          "id": "o3",
+          "label": "Holding Irish-domiciled UCITS equity ETFs for long-term wealth",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Under FEMA and RBI LRS Master Directions, overseas remittances are permitted ONLY for unleveraged cash-delivery investments — overseas "
+        },
+        {
+          "id": "o4",
+          "label": "Trading overseas Margin, Leveraged Futures/Options (F&O), or Speculative Forex!",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Under FEMA and RBI LRS Master Directions, overseas remittances are permitted ONLY for unleveraged cash-delivery investments — overseas margin trading, leve"
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "label": "Why Wiring ₹10,000 Costs 1",
+      "aira_caption": "Ab khud interactive board par try karo: Why Wiring ₹10,000 Costs 12% — While Batching ₹2,00,000 Costs Under 1%!",
+      "aira_caption_gl": "Now try the interactive board yourself: Why Wiring ₹10,000 Costs 12% — While Batching ₹2,00,000 Costs Under 1%!",
+      "audio_script_in": "Ab khud try karo! Is interactive board par Why Wiring ₹10,000 Costs 12% — While Batching ₹2,00,000 Costs Under 1%! ka concept haath se test karo, aur phir neeche Answer tap karo.",
+      "audio_script_gl": "Now try it yourself! Interact with the live board for Why Wiring ₹10,000 Costs 12% — While Batching ₹2,00,000 Costs Under 1%!, then tap Answer below to check your understanding.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean 3D glowing translucent charts and geometric financial blocks representing Why Wiring ₹10,000 Costs 12% — While Batching ₹2,00,000 Costs Under 1%!",
+      "audio_url_in": "audio/m13_2_b2_in.mp3",
+      "audio_url_gl": "audio/m13_2_b2_gl.mp3",
+      "visual_url": "img/m13_2_b2.webp",
+      "engine": "candle_trade_sim",
+      "diagram": {
+        "candles": [
+          [
+            100,
+            103,
+            99,
+            102
+          ],
+          [
+            102,
+            105,
+            101,
+            104
+          ],
+          [
+            104,
+            106,
+            102,
+            103
+          ],
+          [
+            103,
+            107,
+            102,
+            106
+          ],
+          [
+            106,
+            110,
+            105,
+            109
+          ],
+          [
+            109,
+            112,
+            107,
+            108
+          ],
+          [
+            108,
+            114,
+            107,
+            113
+          ],
+          [
+            113,
+            117,
+            111,
+            116
+          ],
+          [
+            116,
+            119,
+            114,
+            115
+          ],
+          [
+            115,
+            122,
+            114,
+            121
+          ]
+        ],
+        "badge": "HISTORICAL REGIME · INVESTING IN GLOBAL STOCKS F"
+      },
+      "prompt": "Why does an Indian investor who wires ₹10,000 every month to a US broker lose much more money to friction than someone who accumul",
+      "prompt_gl": "Why does an Indian investor who wires ₹10,000 every month to a US broker lose much more money to friction than someone who accumul",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Because fixed SWIFT wire fees (₹500–₹1,500 + GST) + FX markup eat ~10%–12% of a ₹10,000 wire, v",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Fixed per-wire SWIFT charges (₹500–₹1,500 + GST) plus retail bank FX markups devastate tiny ₹10,000 transfers (~12% instant Day-1 loss!). Batching ₹1.5–₹2 "
+        },
+        {
+          "id": "o2",
+          "label": "Because RBI charges 50% TCS on wires under ₹50,000",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Fixed per-wire SWIFT charges (₹500–₹1,500 + GST) plus retail bank FX markups devastate tiny ₹10,000 transfers (~12% instant Day-1 loss!"
+        },
+        {
+          "id": "o3",
+          "label": "Because US brokers ban wires below ₹1,00,000",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Fixed per-wire SWIFT charges (₹500–₹1,500 + GST) plus retail bank FX markups devastate tiny ₹10,000 transfers (~12% instant Day-1 loss!"
+        },
+        {
+          "id": "o4",
+          "label": "Because Liquid Funds convert rupees into dollars for free",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Fixed per-wire SWIFT charges (₹500–₹1,500 + GST) plus retail bank FX markups devastate tiny ₹10,000 transfers (~12% instant Day-1 loss!"
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "label": "Final Decision",
+      "aira_caption": "Final check: Apply Investing in Global Stocks From India: RBI LRS, TCS & FINRA/SIPC 2026 Rules with discipline and clear rules.",
+      "aira_caption_gl": "Final check: Apply Investing in Global Stocks From India: RBI LRS, TCS & FINRA/SIPC 2026 Rules with discipline and clear rules.",
+      "audio_script_in": "Ab ek final real-life decision check! Yaad rakho, Apply Investing in Global Stocks From India: RBI LRS, TCS & FINRA/SIPC 2026 Rules with discipline and clear rules. Neeche Answer tap karke apna score lock karo.",
+      "audio_script_gl": "Time for a final real-life decision check! Remember, Apply Investing in Global Stocks From India: RBI LRS, TCS & FINRA/SIPC 2026 Rules with discipline and clear rules. Tap Answer below to lock your score.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: sleek emerald glass shield protecting golden coins and clean geometric balance scale representing disciplined investing in Your 5-Step Legal & Low-Cost Global Investing Playbook",
+      "audio_url_in": "audio/m13_2_b3_in.mp3",
+      "audio_url_gl": "audio/m13_2_b3_gl.mp3",
+      "visual_url": "img/m13_2_b3.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "FINAL DISCIPLINE CHECK",
+        "headline_in": "Your 5-Step Legal & Low-Cost Global Investing Playbook",
+        "headline_gl": "Your 5-Step Legal & Low-Cost Global Investing Playbook",
+        "cards": [
+          {
+            "k": "Rule",
+            "v": "Process First"
+          },
+          {
+            "k": "Risk",
+            "v": "Controlled"
+          },
+          {
+            "k": "Next",
+            "v": "Deep Read"
+          }
+        ]
+      },
+      "prompt": "What is the key benefit of e-signing Form W-8BEN with your regulated US broker as an Indian resident?",
+      "prompt_gl": "What is the key benefit of e-signing Form W-8BEN with your regulated US broker as an Indian resident?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "It makes your foreign capital gains 100% tax-free in India too",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Form W-8BEN certifies that you are a foreign (Indian) resident under the India-US DTAA — ensuring 0% US capital gains tax (you pay only"
+        },
+        {
+          "id": "o2",
+          "label": "It certifies your Indian non-US residency — cutting US capital gains withholding to 0% and US d",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Form W-8BEN certifies that you are a foreign (Indian) resident under the India-US DTAA — ensuring 0% US capital gains tax (you pay only India) and reducing"
+        },
+        {
+          "id": "o3",
+          "label": "It eliminates the need to file Schedule FA in your Indian ITR",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Form W-8BEN certifies that you are a foreign (Indian) resident under the India-US DTAA — ensuring 0% US capital gains tax (you pay only"
+        },
+        {
+          "id": "o4",
+          "label": "It raises your RBI LRS limit to ₹10 crore per year",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Form W-8BEN certifies that you are a foreign (Indian) resident under the India-US DTAA — ensuring 0% US capital gains tax (you pay only"
+        }
+      ]
+    }
+  ]
+}

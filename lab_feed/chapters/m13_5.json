@@ -1,0 +1,262 @@
+{
+  "chapter_id": "m13_5",
+  "mod_id": "m13",
+  "title": "Manual Backtesting Without Curve-Fitting (Using Past-Data Replays)",
+  "title_hi": "बिना कर्व-फ़िटिंग के मैनुअल बैकटेस्टिंग (पास्ट-डेटा रीप्ले का उपयोग)",
+  "engine": "candle_trade_sim",
+  "last_verified": "2026-12",
+  "country_pack": false,
+  "disclaimer": "Educational simulation only — not investment advice.",
+  "beats": [
+    {
+      "id": "b1",
+      "label": "Why You Never Fly a Real P",
+      "aira_caption": "Never risk real money on an untested rulebook! Learn the 5-step Bar-by-Bar Replay protocol, defeat Curve-Fitting with 70/30 In-S",
+      "aira_caption_gl": "Never risk real money on an untested rulebook! Learn the 5-step Bar-by-Bar Replay protocol, defeat Curve-Fitting with 70/30 In-S",
+      "audio_script_in": "Hi, main AIRA hoon! Aaj hum seekhenge Manual Backtesting Without Curve-Fitting (Using Past-Data Replays). Never risk real money on an untested rulebook! Learn the 5-step Bar-by-Bar Replay protocol, defeat Curve-Fitting with 70/30 In-Sample vs Out Neeche Answer tap karke apna instinct check karo.",
+      "audio_script_gl": "Hi, I am AIRA! Today we explore Manual Backtesting Without Curve-Fitting (Using Past-Data Replays). Never risk real money on an untested rulebook! Learn the 5-step Bar-by-Bar Replay protocol, defeat Curve-Fitting with 70/30 In-Sample vs Out Tap Answer below to test your instinct.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean visual metaphor representing Why You Never Fly a Real Plane Without 100 Hours in the Simulator in personal finance and markets, sleek glass and matte-slate 3D objects",
+      "audio_url_in": "audio/m13_5_b1_in.mp3",
+      "audio_url_gl": "audio/m13_5_b1_gl.mp3",
+      "visual_url": "img/m13_5_b1.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "M13 · INSTINCT HOOK",
+        "headline_in": "Why You Never Fly a Real Plane Without 100 Hours in the Simulato",
+        "headline_gl": "Why You Never Fly a Real Plane Without 100 Hours in the Simulato",
+        "cards": [
+          {
+            "k": "Topic",
+            "v": "Beat 1/3"
+          },
+          {
+            "k": "Mode",
+            "v": "Easy"
+          },
+          {
+            "k": "Focus",
+            "v": "Intuition"
+          }
+        ]
+      },
+      "prompt": "Why does manual bar-by-bar replay (hiding the right side of the chart) beat scrolling backward across an already-visible historica",
+      "prompt_gl": "Why does manual bar-by-bar replay (hiding the right side of the chart) beat scrolling backward across an already-visible historica",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Because bar-replay automatically guarantees 100% winning trades",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! When future candles are visible, Hindsight Bias tricks your brain into cherry-picking winners and ignoring losing signals. Stepping one"
+        },
+        {
+          "id": "o2",
+          "label": "Because hidden charts remove all brokerage fees and taxes",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! When future candles are visible, Hindsight Bias tricks your brain into cherry-picking winners and ignoring losing signals. Stepping one"
+        },
+        {
+          "id": "o3",
+          "label": "Because bar-replay only works on cryptocurrency charts",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! When future candles are visible, Hindsight Bias tricks your brain into cherry-picking winners and ignoring losing signals. Stepping one"
+        },
+        {
+          "id": "o4",
+          "label": "Because hiding future candles eliminates Hindsight Bias, preventing your brain from pretending ",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "When future candles are visible, Hindsight Bias tricks your brain into cherry-picking winners and ignoring losing signals. Stepping one candle at a time si"
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "label": "Curve-Fitting: Why a 92% B",
+      "aira_caption": "Ab khud interactive board par try karo: Curve-Fitting: Why a 92% Backtest Often Crashes on Day 1 Live",
+      "aira_caption_gl": "Now try the interactive board yourself: Curve-Fitting: Why a 92% Backtest Often Crashes on Day 1 Live",
+      "audio_script_in": "Ab khud try karo! Is interactive board par Curve-Fitting: Why a 92% Backtest Often Crashes on Day 1 Live ka concept haath se test karo, aur phir neeche Answer tap karo.",
+      "audio_script_gl": "Now try it yourself! Interact with the live board for Curve-Fitting: Why a 92% Backtest Often Crashes on Day 1 Live, then tap Answer below to check your understanding.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean 3D glowing translucent charts and geometric financial blocks representing Curve-Fitting: Why a 92% Backtest Often Crashes on Day 1 Live",
+      "audio_url_in": "audio/m13_5_b2_in.mp3",
+      "audio_url_gl": "audio/m13_5_b2_gl.mp3",
+      "visual_url": "img/m13_5_b2.webp",
+      "engine": "candle_trade_sim",
+      "diagram": {
+        "candles": [
+          [
+            120,
+            122,
+            117,
+            118
+          ],
+          [
+            118,
+            120,
+            114,
+            115
+          ],
+          [
+            115,
+            117,
+            111,
+            112
+          ],
+          [
+            112,
+            115,
+            109,
+            114
+          ],
+          [
+            114,
+            116,
+            108,
+            109
+          ],
+          [
+            109,
+            111,
+            103,
+            104
+          ],
+          [
+            104,
+            107,
+            101,
+            106
+          ],
+          [
+            106,
+            112,
+            105,
+            111
+          ],
+          [
+            111,
+            116,
+            110,
+            115
+          ],
+          [
+            115,
+            121,
+            114,
+            120
+          ]
+        ],
+        "badge": "HISTORICAL REGIME · MANUAL BACKTESTING WITHOUT C"
+      },
+      "prompt": "A student tests a new breakout rulebook exclusively on today's 5 biggest multi-bagger stocks from 2021–2025 and concludes the stra",
+      "prompt_gl": "A student tests a new breakout rulebook exclusively on today's 5 biggest multi-bagger stocks from 2021–2025 and concludes the stra",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Survivorship Bias — testing only known mega-winners makes almost any buy rule look artificially",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Survivorship Bias inflates backtests when you test only today's surviving winners. Honest replays must include flat, choppy, and declining stocks across mu"
+        },
+        {
+          "id": "o2",
+          "label": "Inflation Bias — because CPI rose over those years",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Survivorship Bias inflates backtests when you test only today's surviving winners. Honest replays must include flat, choppy, and declin"
+        },
+        {
+          "id": "o3",
+          "label": "Currency Conversion Bias — because exchange rates moved",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Survivorship Bias inflates backtests when you test only today's surviving winners. Honest replays must include flat, choppy, and declin"
+        },
+        {
+          "id": "o4",
+          "label": "Divisibility Bias — because shares cannot be split",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Survivorship Bias inflates backtests when you test only today's surviving winners. Honest replays must include flat, choppy, and declin"
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "label": "Final Decision",
+      "aira_caption": "Final check: Apply Manual Backtesting Without Curve-Fitting (Using Past-Data Replays) with discipline and clear rules.",
+      "aira_caption_gl": "Final check: Apply Manual Backtesting Without Curve-Fitting (Using Past-Data Replays) with discipline and clear rules.",
+      "audio_script_in": "Ab ek final real-life decision check! Yaad rakho, Apply Manual Backtesting Without Curve-Fitting (Using Past-Data Replays) with discipline and clear rules. Neeche Answer tap karke apna score lock karo.",
+      "audio_script_gl": "Time for a final real-life decision check! Remember, Apply Manual Backtesting Without Curve-Fitting (Using Past-Data Replays) with discipline and clear rules. Tap Answer below to lock your score.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: sleek emerald glass shield protecting golden coins and clean geometric balance scale representing disciplined investing in Proof Before Capital: Ready for Pro-Grade Journaling (Chapter 16.7)",
+      "audio_url_in": "audio/m13_5_b3_in.mp3",
+      "audio_url_gl": "audio/m13_5_b3_gl.mp3",
+      "visual_url": "img/m13_5_b3.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "FINAL DISCIPLINE CHECK",
+        "headline_in": "Proof Before Capital: Ready for Pro-Grade Journaling (Chapter 16",
+        "headline_gl": "Proof Before Capital: Ready for Pro-Grade Journaling (Chapter 16",
+        "cards": [
+          {
+            "k": "Rule",
+            "v": "Process First"
+          },
+          {
+            "k": "Risk",
+            "v": "Controlled"
+          },
+          {
+            "k": "Next",
+            "v": "Deep Read"
+          }
+        ]
+      },
+      "prompt": "Your honest 100-trade replay shows +0.40R net Expectancy, Profit Factor 1.7, and a historical Max Drawdown of -10R with a 7-trade ",
+      "prompt_gl": "Your honest 100-trade replay shows +0.40R net Expectancy, Profit Factor 1.7, and a historical Max Drawdown of -10R with a 7-trade ",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Throw the strategy away because a winning strategy can never have 7 losses in a row",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Even strong +0.40R strategies experience 6–8 trade losing streaks. Sizing at 0.5% risk keeps a -10R drawdown to a calm -5% account dip "
+        },
+        {
+          "id": "o2",
+          "label": "The edge is statistically healthy; sizing at 0.5% risk/trade caps a -10R drawdown to a calm -5%",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Even strong +0.40R strategies experience 6–8 trade losing streaks. Sizing at 0.5% risk keeps a -10R drawdown to a calm -5% account dip so you stick with yo"
+        },
+        {
+          "id": "o3",
+          "label": "Increase risk to 10% per trade so you recover faster",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Even strong +0.40R strategies experience 6–8 trade losing streaks. Sizing at 0.5% risk keeps a -10R drawdown to a calm -5% account dip "
+        },
+        {
+          "id": "o4",
+          "label": "Delete the 7 losing trades from the spreadsheet so the curve looks prettier",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Even strong +0.40R strategies experience 6–8 trade losing streaks. Sizing at 0.5% risk keeps a -10R drawdown to a calm -5% account dip "
+        }
+      ]
+    }
+  ]
+}

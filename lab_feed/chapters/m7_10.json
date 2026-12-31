@@ -1,0 +1,217 @@
+{
+  "chapter_id": "m7_10",
+  "mod_id": "m7",
+  "title": "Your 10-Point Fundamental Checklist: Rejecting Bad Stocks in 5 Minutes",
+  "title_hi": "आपकी 10-पॉइंट फ़ंडामेंटल चेकलिस्ट: 5 मिनट में ख़राब शेयरों की छँटाई",
+  "engine": "statement_xray",
+  "last_verified": "2026-12",
+  "country_pack": false,
+  "disclaimer": "Educational simulation only — not investment advice.",
+  "beats": [
+    {
+      "id": "b1",
+      "label": "Why Even Expert Pilots Nev",
+      "aira_caption": "Even a pilot with 20,000 flight hours never takes off without a checklist! Unite every valuation tool and sector rule from Modul",
+      "aira_caption_gl": "Even a pilot with 20,000 flight hours never takes off without a checklist! Unite every valuation tool and sector rule from Modul",
+      "audio_script_in": "Hi, main AIRA hoon! Aaj hum seekhenge Your 10-Point Fundamental Checklist: Rejecting Bad Stocks in 5 Minutes. Even a pilot with 20,000 flight hours never takes off without a checklist! Unite every valuation tool and sector rule from Module 10 into on Neeche Answer tap karke apna instinct check karo.",
+      "audio_script_gl": "Hi, I am AIRA! Today we explore Your 10-Point Fundamental Checklist: Rejecting Bad Stocks in 5 Minutes. Even a pilot with 20,000 flight hours never takes off without a checklist! Unite every valuation tool and sector rule from Module 10 into on Tap Answer below to test your instinct.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean visual metaphor representing Why Even Expert Pilots Never Fly Without a Checklist in personal finance and markets, sleek glass and matte-slate 3D objects",
+      "audio_url_in": "audio/m7_10_b1_in.mp3",
+      "audio_url_gl": "audio/m7_10_b1_gl.mp3",
+      "visual_url": "img/m7_10_b1.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "M7 · INSTINCT HOOK",
+        "headline_in": "Why Even Expert Pilots Never Fly Without a Checklist",
+        "headline_gl": "Why Even Expert Pilots Never Fly Without a Checklist",
+        "cards": [
+          {
+            "k": "Topic",
+            "v": "Beat 1/3"
+          },
+          {
+            "k": "Mode",
+            "v": "Easy"
+          },
+          {
+            "k": "Focus",
+            "v": "Intuition"
+          }
+        ]
+      },
+      "prompt": "Why is high Promoter Pledging (such as 60% of promoter shares mortgaged to banks) a serious risk in Check 8?",
+      "prompt_gl": "Why is high Promoter Pledging (such as 60% of promoter shares mortgaged to banks) a serious risk in Check 8?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Because pledged shares pay double dividends to retail investors",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! When promoters mortgage shares for loans, any routine market drop triggers margin calls; lenders dump the shares rapidly, causing a vio"
+        },
+        {
+          "id": "o2",
+          "label": "Because pledging automatically makes a company debt-free",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! When promoters mortgage shares for loans, any routine market drop triggers margin calls; lenders dump the shares rapidly, causing a vio"
+        },
+        {
+          "id": "o3",
+          "label": "Because SEBI bans pledged stocks from ever rising",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! When promoters mortgage shares for loans, any routine market drop triggers margin calls; lenders dump the shares rapidly, causing a vio"
+        },
+        {
+          "id": "o4",
+          "label": "Because if the stock price dips, lenders can force-sell pledged shares on the open market and t",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "When promoters mortgage shares for loans, any routine market drop triggers margin calls; lenders dump the shares rapidly, causing a violent downward spiral"
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "label": "Check 1 (Circle of Compete",
+      "aira_caption": "Ab khud interactive board par try karo: Check 1 (Circle of Competence) & Check 2 (Economic Moat)",
+      "aira_caption_gl": "Now try the interactive board yourself: Check 1 (Circle of Competence) & Check 2 (Economic Moat)",
+      "audio_script_in": "Ab khud try karo! Is interactive board par Check 1 (Circle of Competence) & Check 2 (Economic Moat) ka concept haath se test karo, aur phir neeche Answer tap karo.",
+      "audio_script_gl": "Now try it yourself! Interact with the live board for Check 1 (Circle of Competence) & Check 2 (Economic Moat), then tap Answer below to check your understanding.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean 3D glowing translucent charts and geometric financial blocks representing Check 1 (Circle of Competence) & Check 2 (Economic Moat)",
+      "audio_url_in": "audio/m7_10_b2_in.mp3",
+      "audio_url_gl": "audio/m7_10_b2_gl.mp3",
+      "visual_url": "img/m7_10_b2.webp",
+      "engine": "statement_xray",
+      "diagram": {
+        "badge": "TAP ROWS TO SPOT RED FLAGS · YOUR 10-POINT FUNDAMENTA",
+        "rows": [
+          {
+            "k": "Core Metric Check",
+            "v": "Verified Healthy",
+            "flag": false
+          },
+          {
+            "k": "Hidden Leak / Trap",
+            "v": "Red Flag Detected",
+            "flag": true
+          },
+          {
+            "k": "Long-Term Sustainability",
+            "v": "Inspect Cash & Risk",
+            "flag": false
+          }
+        ]
+      },
+      "prompt": "A company scores 9/9 on Checks 1 through 9 (great moat, 18% growth, 25% ROCE, zero debt, zero red flags), but fails Check 10 becau",
+      "prompt_gl": "A company scores 9/9 on Checks 1 through 9 (great moat, 18% growth, 25% ROCE, zero debt, zero red flags), but fails Check 10 becau",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Add it to your Golden Watchlist and wait patiently for a market correction or fair valuation",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Quality businesses rarely stay expensive forever. Keeping a 9/9 business on your Golden Watchlist prepares you to buy with a real Margin of Safety when mar"
+        },
+        {
+          "id": "o2",
+          "label": "Delete it permanently and never look at the company again",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Quality businesses rarely stay expensive forever. Keeping a 9/9 business on your Golden Watchlist prepares you to buy with a real Margi"
+        },
+        {
+          "id": "o3",
+          "label": "Invest 100% of your savings today because great companies never fall",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Quality businesses rarely stay expensive forever. Keeping a 9/9 business on your Golden Watchlist prepares you to buy with a real Margi"
+        },
+        {
+          "id": "o4",
+          "label": "Switch to a low-quality stock with an auditor resignation just because its P/E is 6x",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Quality businesses rarely stay expensive forever. Keeping a 9/9 business on your Golden Watchlist prepares you to buy with a real Margi"
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "label": "Final Decision",
+      "aira_caption": "Final check: Apply Your 10-Point Fundamental Checklist: Rejecting Bad Stocks in 5 Minutes with discipline and clear rules.",
+      "aira_caption_gl": "Final check: Apply Your 10-Point Fundamental Checklist: Rejecting Bad Stocks in 5 Minutes with discipline and clear rules.",
+      "audio_script_in": "Ab ek final real-life decision check! Yaad rakho, Apply Your 10-Point Fundamental Checklist: Rejecting Bad Stocks in 5 Minutes with discipline and clear rules. Neeche Answer tap karke apna score lock karo.",
+      "audio_script_gl": "Time for a final real-life decision check! Remember, Apply Your 10-Point Fundamental Checklist: Rejecting Bad Stocks in 5 Minutes with discipline and clear rules. Tap Answer below to lock your score.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: sleek emerald glass shield protecting golden coins and clean geometric balance scale representing disciplined investing in Live 5-Minute Scorecard & Your Module 10 Mastery Badge",
+      "audio_url_in": "audio/m7_10_b3_in.mp3",
+      "audio_url_gl": "audio/m7_10_b3_gl.mp3",
+      "visual_url": "img/m7_10_b3.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "FINAL DISCIPLINE CHECK",
+        "headline_in": "Live 5-Minute Scorecard & Your Module 10 Mastery Badge",
+        "headline_gl": "Live 5-Minute Scorecard & Your Module 10 Mastery Badge",
+        "cards": [
+          {
+            "k": "Rule",
+            "v": "Process First"
+          },
+          {
+            "k": "Risk",
+            "v": "Controlled"
+          },
+          {
+            "k": "Next",
+            "v": "Deep Read"
+          }
+        ]
+      },
+      "prompt": "Which of the following is an Instant-Reject Governance Red Flag under Check 9?",
+      "prompt_gl": "Which of the following is an Instant-Reject Governance Red Flag under Check 9?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "A consumer company maintaining 0% debt and 95% cash conversion",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! A sudden mid-year auditor resignation is one of the clearest warnings of accounting or governance trouble — always walk away immediatel"
+        },
+        {
+          "id": "o2",
+          "label": "An independent auditor abruptly resigning mid-year citing lack of financial information",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "A sudden mid-year auditor resignation is one of the clearest warnings of accounting or governance trouble — always walk away immediately."
+        },
+        {
+          "id": "o3",
+          "label": "A promoter holding 55% of shares with 0% pledging",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! A sudden mid-year auditor resignation is one of the clearest warnings of accounting or governance trouble — always walk away immediatel"
+        },
+        {
+          "id": "o4",
+          "label": "A business compounding sales and profits steadily at 15% for 5 years",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! A sudden mid-year auditor resignation is one of the clearest warnings of accounting or governance trouble — always walk away immediatel"
+        }
+      ]
+    }
+  ]
+}

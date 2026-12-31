@@ -1,0 +1,217 @@
+{
+  "chapter_id": "m03_3",
+  "mod_id": "m03",
+  "title": "Inside the Order Book: Bid, Ask, Slippage & Every Order Type Explained",
+  "title_hi": "ऑर्डर बुक के अंदर: बिड, आस्क, स्लिपेज और हर ऑर्डर टाइप की पूरी समझ",
+  "engine": "statement_xray",
+  "last_verified": "2026-12",
+  "country_pack": true,
+  "disclaimer": "Educational simulation only — not investment advice.",
+  "beats": [
+    {
+      "id": "b1",
+      "label": "Bid, Ask & Spread — Just L",
+      "aira_caption": "The price flashing on your app is NOT a fixed MRP sticker — it is a live auction. One careless Market Order click on a thinly tr",
+      "aira_caption_gl": "The price flashing on your app is NOT a fixed MRP sticker — it is a live auction. One careless Market Order click on a thinly tr",
+      "audio_script_in": "Hi, main AIRA hoon! Aaj hum seekhenge Inside the Order Book: Bid, Ask, Slippage & Every Order Type Explained. The price flashing on your app is NOT a fixed MRP sticker — it is a live auction. One careless Market Order click on a thinly traded stock c Neeche Answer tap karke apna instinct check karo.",
+      "audio_script_gl": "Hi, I am AIRA! Today we explore Inside the Order Book: Bid, Ask, Slippage & Every Order Type Explained. The price flashing on your app is NOT a fixed MRP sticker — it is a live auction. One careless Market Order click on a thinly traded stock c Tap Answer below to test your instinct.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean visual metaphor representing Bid, Ask & Spread — Just Like Negotiating at a Vegetable Market in personal finance and markets, sleek glass and matte-slate 3D objects",
+      "audio_url_in": "audio/m03_3_b1_in.mp3",
+      "audio_url_gl": "audio/m03_3_b1_gl.mp3",
+      "visual_url": "img/m03_3_b1.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "M03 · INSTINCT HOOK",
+        "headline_in": "Bid, Ask & Spread — Just Like Negotiating at a Vegetable Market",
+        "headline_gl": "Bid, Ask & Spread — Just Like Negotiating at a Vegetable Market",
+        "cards": [
+          {
+            "k": "Topic",
+            "v": "Beat 1/3"
+          },
+          {
+            "k": "Mode",
+            "v": "Easy"
+          },
+          {
+            "k": "Focus",
+            "v": "Intuition"
+          }
+        ]
+      },
+      "prompt": "You set a Stop-Loss Limit (SL-L) sell order with Trigger ₹460 and Limit ₹458. Bad news hits overnight and the stock opens straight",
+      "prompt_gl": "You set a Stop-Loss Limit (SL-L) sell order with Trigger ₹460 and Limit ₹458. Bad news hits overnight and the stock opens straight",
+      "options": [
+        {
+          "id": "o1",
+          "label": "The exchange pays you ₹458 out of its own pocket",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! A Limit order strictly refuses to sell below ₹458 — so on a sudden gap-down to ₹430, an SL-L stays unfilled until price recovers or you"
+        },
+        {
+          "id": "o2",
+          "label": "Your broker automatically converts it to a profit",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! A Limit order strictly refuses to sell below ₹458 — so on a sudden gap-down to ₹430, an SL-L stays unfilled until price recovers or you"
+        },
+        {
+          "id": "o3",
+          "label": "It triggers at ₹430 but stays UNFILLED as an open limit sell at ₹458 because the market is alre",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "A Limit order strictly refuses to sell below ₹458 — so on a sudden gap-down to ₹430, an SL-L stays unfilled until price recovers or you exit manually."
+        },
+        {
+          "id": "o4",
+          "label": "SEBI cancels the gap-down and reopens the stock at ₹460",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! A Limit order strictly refuses to sell below ₹458 — so on a sudden gap-down to ₹430, an SL-L stays unfilled until price recovers or you"
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "label": "Liquidity vs Slippage: The",
+      "aira_caption": "Ab khud interactive board par try karo: Liquidity vs Slippage: The Invisible Tax Inside Thinly Traded Stocks",
+      "aira_caption_gl": "Now try the interactive board yourself: Liquidity vs Slippage: The Invisible Tax Inside Thinly Traded Stocks",
+      "audio_script_in": "Ab khud try karo! Is interactive board par Liquidity vs Slippage: The Invisible Tax Inside Thinly Traded Stocks ka concept haath se test karo, aur phir neeche Answer tap karo.",
+      "audio_script_gl": "Now try it yourself! Interact with the live board for Liquidity vs Slippage: The Invisible Tax Inside Thinly Traded Stocks, then tap Answer below to check your understanding.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean 3D glowing translucent charts and geometric financial blocks representing Liquidity vs Slippage: The Invisible Tax Inside Thinly Traded Stocks",
+      "audio_url_in": "audio/m03_3_b2_in.mp3",
+      "audio_url_gl": "audio/m03_3_b2_gl.mp3",
+      "visual_url": "img/m03_3_b2.webp",
+      "engine": "statement_xray",
+      "diagram": {
+        "badge": "TAP ROWS TO SPOT RED FLAGS · INSIDE THE ORDER BOOK: B",
+        "rows": [
+          {
+            "k": "Core Metric Check",
+            "v": "Verified Healthy",
+            "flag": false
+          },
+          {
+            "k": "Hidden Leak / Trap",
+            "v": "Red Flag Detected",
+            "flag": true
+          },
+          {
+            "k": "Long-Term Sustainability",
+            "v": "Inspect Cash & Risk",
+            "flag": false
+          }
+        ]
+      },
+      "prompt": "What happens if you accidentally buy ₹50,000 of shares using 'MIS' instead of 'CNC' on ₹10,000 cash and forget to close it?",
+      "prompt_gl": "What happens if you accidentally buy ₹50,000 of shares using 'MIS' instead of 'CNC' on ₹10,000 cash and forget to close it?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Your broker force-squares off the position around 3:20 PM (even at a loss) plus charges an auto",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "MIS is leveraged intraday trading — brokers auto-close all open MIS positions before 3:30 PM with a penalty fee."
+        },
+        {
+          "id": "o2",
+          "label": "The shares automatically move into your Demat for 10 years at ₹0 cost",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! MIS is leveraged intraday trading — brokers auto-close all open MIS positions before 3:30 PM with a penalty fee."
+        },
+        {
+          "id": "o3",
+          "label": "The broker waives any losses for first-time investors",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! MIS is leveraged intraday trading — brokers auto-close all open MIS positions before 3:30 PM with a penalty fee."
+        },
+        {
+          "id": "o4",
+          "label": "The exchange pays the remaining ₹40,000 as a welcome bonus",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! MIS is leveraged intraday trading — brokers auto-close all open MIS positions before 3:30 PM with a penalty fee."
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "label": "Final Decision",
+      "aira_caption": "Final check: LTP is history; always check the Bid-Ask Spread & Market Depth, default to Limit Orders (zero slippage), use CNC Deliver",
+      "aira_caption_gl": "Final check: LTP is history; always check the Bid-Ask Spread & Market Depth, default to Limit Orders (zero slippage), use CNC Deliver",
+      "audio_script_in": "Ab ek final real-life decision check! Yaad rakho, LTP is history; always check the Bid-Ask Spread & Market Depth, default to Limit Orders (zero slippage), use CNC Delivery (never a Neeche Answer tap karke apna score lock karo.",
+      "audio_script_gl": "Time for a final real-life decision check! Remember, LTP is history; always check the Bid-Ask Spread & Market Depth, default to Limit Orders (zero slippage), use CNC Delivery (never a Tap Answer below to lock your score.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: sleek emerald glass shield protecting golden coins and clean geometric balance scale representing disciplined investing in 3 Rules for Clean, Zero-Slippage Orders Every Single Time",
+      "audio_url_in": "audio/m03_3_b3_in.mp3",
+      "audio_url_gl": "audio/m03_3_b3_gl.mp3",
+      "visual_url": "img/m03_3_b3.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "FINAL DISCIPLINE CHECK",
+        "headline_in": "3 Rules for Clean, Zero-Slippage Orders Every Single Time",
+        "headline_gl": "3 Rules for Clean, Zero-Slippage Orders Every Single Time",
+        "cards": [
+          {
+            "k": "Rule",
+            "v": "Process First"
+          },
+          {
+            "k": "Risk",
+            "v": "Controlled"
+          },
+          {
+            "k": "Next",
+            "v": "Deep Read"
+          }
+        ]
+      },
+      "prompt": "You want to buy a stock ONLY if it dips from ₹1,000 down to ₹920 sometime over the next 6 months, without checking your app daily.",
+      "prompt_gl": "You want to buy a stock ONLY if it dips from ₹1,000 down to ₹920 sometime over the next 6 months, without checking your app daily.",
+      "options": [
+        {
+          "id": "o1",
+          "label": "A Market Order at 9:15 AM tomorrow",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! A GTT Limit Order stays active for up to 1 full year and fires automatically only when your exact ₹920 price arrives."
+        },
+        {
+          "id": "o2",
+          "label": "A 3:25 PM Intraday Market Sell Order",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! A GTT Limit Order stays active for up to 1 full year and fires automatically only when your exact ₹920 price arrives."
+        },
+        {
+          "id": "o3",
+          "label": "An MIS Intraday Order",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! A GTT Limit Order stays active for up to 1 full year and fires automatically only when your exact ₹920 price arrives."
+        },
+        {
+          "id": "o4",
+          "label": "A GTT (Good Till Triggered) Limit Buy Order at ₹920",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "A GTT Limit Order stays active for up to 1 full year and fires automatically only when your exact ₹920 price arrives."
+        }
+      ]
+    }
+  ]
+}

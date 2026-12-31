@@ -1,0 +1,216 @@
+{
+  "chapter_id": "m03b_2",
+  "mod_id": "m03b",
+  "title": "Pump-and-Dump Schemes, Telegram Tips & Fake Finfluencer Traps",
+  "title_hi": "पंप-एंड-डंप, टेलीग्राम टिप्स और फेक फिनफ्लुएंसर के जाल",
+  "engine": "scenario_visual_card",
+  "last_verified": "2026-12",
+  "country_pack": true,
+  "disclaimer": "Educational simulation only — not investment advice.",
+  "beats": [
+    {
+      "id": "b1",
+      "label": "Why Nobody Gives Away Real",
+      "aira_caption": "Every week, thousands of Indian students lose their savings to a free Telegram jackpot tip or viral reel promising a 300% multib",
+      "aira_caption_gl": "Every week, thousands of Indian students lose their savings to a free Telegram jackpot tip or viral reel promising a 300% multib",
+      "audio_script_in": "Hi, main AIRA hoon! Aaj hum seekhenge Pump-and-Dump Schemes, Telegram Tips & Fake Finfluencer Traps. Every week, thousands of Indian students lose their savings to a free Telegram jackpot tip or viral reel promising a 300% multibagger — neve Neeche Answer tap karke apna instinct check karo.",
+      "audio_script_gl": "Hi, I am AIRA! Today we explore Pump-and-Dump Schemes, Telegram Tips & Fake Finfluencer Traps. Every week, thousands of Indian students lose their savings to a free Telegram jackpot tip or viral reel promising a 300% multibagger — neve Tap Answer below to test your instinct.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean visual metaphor representing Why Nobody Gives Away Real Multibaggers for Free on Telegram in personal finance and markets, sleek glass and matte-slate 3D objects",
+      "audio_url_in": "audio/m03b_2_b1_in.mp3",
+      "audio_url_gl": "audio/m03b_2_b1_gl.mp3",
+      "visual_url": "img/m03b_2_b1.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "M03B · INSTINCT HOOK",
+        "headline_in": "Why Nobody Gives Away Real Multibaggers for Free on Telegram",
+        "headline_gl": "Why Nobody Gives Away Real Multibaggers for Free on Telegram",
+        "cards": [
+          {
+            "k": "Topic",
+            "v": "Beat 1/3"
+          },
+          {
+            "k": "Mode",
+            "v": "Easy"
+          },
+          {
+            "k": "Focus",
+            "v": "Intuition"
+          }
+        ]
+      },
+      "prompt": "In the 4-stage Pump-and-Dump cycle, at which exact point do viral Telegram tips and WhatsApp forwards usually reach everyday retai",
+      "prompt_gl": "In the 4-stage Pump-and-Dump cycle, at which exact point do viral Telegram tips and WhatsApp forwards usually reach everyday retai",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Near the steep peak after the stock already rallied, when insiders need exit liquidity",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Promoters accumulate quietly first and blast viral alerts only after the price is inflated so retail buyers absorb their sell orders."
+        },
+        {
+          "id": "o2",
+          "label": "Months earlier during silent accumulation at the lowest price",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Promoters accumulate quietly first and blast viral alerts only after the price is inflated so retail buyers absorb their sell orders."
+        },
+        {
+          "id": "o3",
+          "label": "Only after the company publishes five years of audited dividend growth",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Promoters accumulate quietly first and blast viral alerts only after the price is inflated so retail buyers absorb their sell orders."
+        },
+        {
+          "id": "o4",
+          "label": "During an official exchange trading holiday",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Promoters accumulate quietly first and blast viral alerts only after the price is inflated so retail buyers absorb their sell orders."
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "label": "How Scammers Fake 5 Correc",
+      "aira_caption": "Ab khud interactive board par try karo: How Scammers Fake 5 Correct Predictions in a Row",
+      "aira_caption_gl": "Now try the interactive board yourself: How Scammers Fake 5 Correct Predictions in a Row",
+      "audio_script_in": "Ab khud try karo! Is interactive board par How Scammers Fake 5 Correct Predictions in a Row ka concept haath se test karo, aur phir neeche Answer tap karo.",
+      "audio_script_gl": "Now try it yourself! Interact with the live board for How Scammers Fake 5 Correct Predictions in a Row, then tap Answer below to check your understanding.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean 3D glowing translucent charts and geometric financial blocks representing How Scammers Fake 5 Correct Predictions in a Row",
+      "audio_url_in": "audio/m03b_2_b2_in.mp3",
+      "audio_url_gl": "audio/m03b_2_b2_gl.mp3",
+      "visual_url": "img/m03b_2_b2.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "PUMP-AND-DUMP SCHEMES, TELEGRAM TIPS",
+        "headline_in": "How Scammers Fake 5 Correct Predictions in a Row",
+        "headline_gl": "How Scammers Fake 5 Correct Predictions in a Row",
+        "cards": [
+          {
+            "k": "Focus",
+            "v": "Easy Mode"
+          },
+          {
+            "k": "Step",
+            "v": "Beat 2/3"
+          },
+          {
+            "k": "Goal",
+            "v": "Clarity"
+          }
+        ]
+      },
+      "prompt": "A WhatsApp group impersonating a famous fund manager invites you to install a special APK app promising 15% discounts on instituti",
+      "prompt_gl": "A WhatsApp group impersonating a famous fund manager invites you to install a special APK app promising 15% discounts on instituti",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Test it first with ₹10,000 to see if profits appear on screen",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Fake institutional apps display fabricated profit graphics and never buy real exchange shares; once you deposit, withdrawals are blocke"
+        },
+        {
+          "id": "o2",
+          "label": "Ask the group admin for a screenshot of their ID card",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Fake institutional apps display fabricated profit graphics and never buy real exchange shares; once you deposit, withdrawals are blocke"
+        },
+        {
+          "id": "o3",
+          "label": "Share the link with friends so everyone gets the discount",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Fake institutional apps display fabricated profit graphics and never buy real exchange shares; once you deposit, withdrawals are blocke"
+        },
+        {
+          "id": "o4",
+          "label": "Leave and report immediately — it is a classic fake-app financial fraud",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Fake institutional apps display fabricated profit graphics and never buy real exchange shares; once you deposit, withdrawals are blocked."
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "label": "Final Decision",
+      "aira_caption": "Final check: ['Pump-and-Dump scams run 4 stages: silent accumulation, artificial volume spark, viral hype blast, and dumping onto ret",
+      "aira_caption_gl": "Final check: ['Pump-and-Dump scams run 4 stages: silent accumulation, artificial volume spark, viral hype blast, and dumping onto ret",
+      "audio_script_in": "Ab ek final real-life decision check! Yaad rakho, ['Pump-and-Dump scams run 4 stages: silent accumulation, artificial volume spark, viral hype blast, and dumping onto retail.', 'Th Neeche Answer tap karke apna score lock karo.",
+      "audio_script_gl": "Time for a final real-life decision check! Remember, ['Pump-and-Dump scams run 4 stages: silent accumulation, artificial volume spark, viral hype blast, and dumping onto retail.', 'Th Tap Answer below to lock your score.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: sleek emerald glass shield protecting golden coins and clean geometric balance scale representing disciplined investing in The 5-Point Red Flag Checklist Before Every Rupee Leaves Your Account",
+      "audio_url_in": "audio/m03b_2_b3_in.mp3",
+      "audio_url_gl": "audio/m03b_2_b3_gl.mp3",
+      "visual_url": "img/m03b_2_b3.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "FINAL DISCIPLINE CHECK",
+        "headline_in": "The 5-Point Red Flag Checklist Before Every Rupee Leaves Your Ac",
+        "headline_gl": "The 5-Point Red Flag Checklist Before Every Rupee Leaves Your Ac",
+        "cards": [
+          {
+            "k": "Rule",
+            "v": "Process First"
+          },
+          {
+            "k": "Risk",
+            "v": "Controlled"
+          },
+          {
+            "k": "Next",
+            "v": "Deep Read"
+          }
+        ]
+      },
+      "prompt": "How does the Split-Group Trick allow a scammer with zero market skill to show 5 consecutive accurate market calls to 100 victims?",
+      "prompt_gl": "How does the Split-Group Trick allow a scammer with zero market skill to show 5 consecutive accurate market calls to 100 victims?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "By hacking exchange servers overnight",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Starting with 3,200 people and halving the winners five times mathematically guarantees 100 people see five straight right calls by pur"
+        },
+        {
+          "id": "o2",
+          "label": "By messaging opposite directions to half the list each day and dropping the losing half",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Starting with 3,200 people and halving the winners five times mathematically guarantees 100 people see five straight right calls by pure chance."
+        },
+        {
+          "id": "o3",
+          "label": "By hiring ten institutional economists",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Starting with 3,200 people and halving the winners five times mathematically guarantees 100 people see five straight right calls by pur"
+        },
+        {
+          "id": "o4",
+          "label": "By trading only during non-market weekends",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Starting with 3,200 people and halving the winners five times mathematically guarantees 100 people see five straight right calls by pur"
+        }
+      ]
+    }
+  ]
+}

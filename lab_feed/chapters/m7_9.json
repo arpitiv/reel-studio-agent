@@ -1,0 +1,217 @@
+{
+  "chapter_id": "m7_9",
+  "mod_id": "m7",
+  "title": "Cyclical Sectors (Metals, Cement, Real Estate): When Low P/E Is a Trap!",
+  "title_hi": "चक्रीय क्षेत्र (धातु, सीमेंट, रियल एस्टेट): जब कम पी/ई एक जाल होता है!",
+  "engine": "statement_xray",
+  "last_verified": "2026-12",
+  "country_pack": false,
+  "disclaimer": "Educational simulation only — not investment advice.",
+  "beats": [
+    {
+      "id": "b1",
+      "label": "Why a 5x P/E Steel Stock C",
+      "aira_caption": "Why did a steel stock trading at a mouth-watering 5x P/E crash 60% the very next year? Welcome to the upside-down world of Cycli",
+      "aira_caption_gl": "Why did a steel stock trading at a mouth-watering 5x P/E crash 60% the very next year? Welcome to the upside-down world of Cycli",
+      "audio_script_in": "Hi, main AIRA hoon! Aaj hum seekhenge Cyclical Sectors (Metals, Cement, Real Estate): When Low P/E Is a Trap!. Why did a steel stock trading at a mouth-watering 5x P/E crash 60% the very next year? Welcome to the upside-down world of Cyclical Sectors, Neeche Answer tap karke apna instinct check karo.",
+      "audio_script_gl": "Hi, I am AIRA! Today we explore Cyclical Sectors (Metals, Cement, Real Estate): When Low P/E Is a Trap!. Why did a steel stock trading at a mouth-watering 5x P/E crash 60% the very next year? Welcome to the upside-down world of Cyclical Sectors, Tap Answer below to test your instinct.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean visual metaphor representing Why a 5x P/E Steel Stock Can Drop 60% Next Year in personal finance and markets, sleek glass and matte-slate 3D objects",
+      "audio_url_in": "audio/m7_9_b1_in.mp3",
+      "audio_url_gl": "audio/m7_9_b1_gl.mp3",
+      "visual_url": "img/m7_9_b1.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "M7 · INSTINCT HOOK",
+        "headline_in": "Why a 5x P/E Steel Stock Can Drop 60% Next Year",
+        "headline_gl": "Why a 5x P/E Steel Stock Can Drop 60% Next Year",
+        "cards": [
+          {
+            "k": "Topic",
+            "v": "Beat 1/3"
+          },
+          {
+            "k": "Mode",
+            "v": "Easy"
+          },
+          {
+            "k": "Focus",
+            "v": "Intuition"
+          }
+        ]
+      },
+      "prompt": "In the Indian cement sector, which metric best signals that regional producers are about to regain strong pricing power and higher",
+      "prompt_gl": "In the Indian cement sector, which metric best signals that regional producers are about to regain strong pricing power and higher",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Regional Capacity Utilization falling below 55%",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Because cement is heavy and regional, utilization above 85% removes idle capacity, ends price wars, and lets producers raise prices and"
+        },
+        {
+          "id": "o2",
+          "label": "Regional Capacity Utilization climbing above 85% with limited spare supply",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Because cement is heavy and regional, utilization above 85% removes idle capacity, ends price wars, and lets producers raise prices and expand EBITDA per t"
+        },
+        {
+          "id": "o3",
+          "label": "Shipping heavy cement bags over 2,000 km to distant states",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Because cement is heavy and regional, utilization above 85% removes idle capacity, ends price wars, and lets producers raise prices and"
+        },
+        {
+          "id": "o4",
+          "label": "Doubling factory debt while demand is shrinking",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Because cement is heavy and regional, utilization above 85% removes idle capacity, ends price wars, and lets producers raise prices and"
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "label": "Why Low P/E Means Danger a",
+      "aira_caption": "Ab khud interactive board par try karo: Why Low P/E Means Danger and High P/E Means Opportunity",
+      "aira_caption_gl": "Now try the interactive board yourself: Why Low P/E Means Danger and High P/E Means Opportunity",
+      "audio_script_in": "Ab khud try karo! Is interactive board par Why Low P/E Means Danger and High P/E Means Opportunity ka concept haath se test karo, aur phir neeche Answer tap karo.",
+      "audio_script_gl": "Now try it yourself! Interact with the live board for Why Low P/E Means Danger and High P/E Means Opportunity, then tap Answer below to check your understanding.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean 3D glowing translucent charts and geometric financial blocks representing Why Low P/E Means Danger and High P/E Means Opportunity",
+      "audio_url_in": "audio/m7_9_b2_in.mp3",
+      "audio_url_gl": "audio/m7_9_b2_gl.mp3",
+      "visual_url": "img/m7_9_b2.webp",
+      "engine": "statement_xray",
+      "diagram": {
+        "badge": "TAP ROWS TO SPOT RED FLAGS · CYCLICAL SECTORS (METALS",
+        "rows": [
+          {
+            "k": "Core Metric Check",
+            "v": "Verified Healthy",
+            "flag": false
+          },
+          {
+            "k": "Hidden Leak / Trap",
+            "v": "Red Flag Detected",
+            "flag": true
+          },
+          {
+            "k": "Long-Term Sustainability",
+            "v": "Inspect Cash & Risk",
+            "flag": false
+          }
+        ]
+      },
+      "prompt": "Why should an investor look at Pre-Sales and Cash Collections instead of only today's P&L Revenue when analyzing a real estate dev",
+      "prompt_gl": "Why should an investor look at Pre-Sales and Cash Collections instead of only today's P&L Revenue when analyzing a real estate dev",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Because real estate developers do not publish P&L statements",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Real estate accounting records revenue only when completed flats are handed over years later. Pre-Sales and Cash Collections reveal rea"
+        },
+        {
+          "id": "o2",
+          "label": "Because Pre-Sales ignore whether customers actually book apartments",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Real estate accounting records revenue only when completed flats are handed over years later. Pre-Sales and Cash Collections reveal rea"
+        },
+        {
+          "id": "o3",
+          "label": "Because accounting revenue is recognized 3–4 years later at handover, so Pre-Sales show current",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Real estate accounting records revenue only when completed flats are handed over years later. Pre-Sales and Cash Collections reveal real-time demand and ca"
+        },
+        {
+          "id": "o4",
+          "label": "Because higher debt automatically increases P&L Revenue",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Real estate accounting records revenue only when completed flats are handed over years later. Pre-Sales and Cash Collections reveal rea"
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "label": "Final Decision",
+      "aira_caption": "Final check: Apply Cyclical Sectors (Metals, Cement, Real Estate): When Low P/E Is a Trap! with discipline and clear rules.",
+      "aira_caption_gl": "Final check: Apply Cyclical Sectors (Metals, Cement, Real Estate): When Low P/E Is a Trap! with discipline and clear rules.",
+      "audio_script_in": "Ab ek final real-life decision check! Yaad rakho, Apply Cyclical Sectors (Metals, Cement, Real Estate): When Low P/E Is a Trap! with discipline and clear rules. Neeche Answer tap karke apna score lock karo.",
+      "audio_script_gl": "Time for a final real-life decision check! Remember, Apply Cyclical Sectors (Metals, Cement, Real Estate): When Low P/E Is a Trap! with discipline and clear rules. Tap Answer below to lock your score.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: sleek emerald glass shield protecting golden coins and clean geometric balance scale representing disciplined investing in Buy When Sentiment Is Frozen, Trim When Everyone Cheers",
+      "audio_url_in": "audio/m7_9_b3_in.mp3",
+      "audio_url_gl": "audio/m7_9_b3_gl.mp3",
+      "visual_url": "img/m7_9_b3.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "FINAL DISCIPLINE CHECK",
+        "headline_in": "Buy When Sentiment Is Frozen, Trim When Everyone Cheers",
+        "headline_gl": "Buy When Sentiment Is Frozen, Trim When Everyone Cheers",
+        "cards": [
+          {
+            "k": "Rule",
+            "v": "Process First"
+          },
+          {
+            "k": "Risk",
+            "v": "Controlled"
+          },
+          {
+            "k": "Next",
+            "v": "Deep Read"
+          }
+        ]
+      },
+      "prompt": "Two steel companies enter a 2-year industry downturn. Which one is far more likely to survive and emerge stronger in the next upcy",
+      "prompt_gl": "Two steel companies enter a 2-year industry downturn. Which one is far more likely to survive and emerge stronger in the next upcy",
+      "options": [
+        {
+          "id": "o1",
+          "label": "The firm with 3.0x Debt-to-Equity that borrowed heavily at the cycle peak",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Low unit cost keeps operating profits positive during a price crash, and low debt ensures fixed interest bills never push the company i"
+        },
+        {
+          "id": "o2",
+          "label": "The firm that buys expensive raw materials on credit and has the highest unit cost",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Low unit cost keeps operating profits positive during a price crash, and low debt ensures fixed interest bills never push the company i"
+        },
+        {
+          "id": "o3",
+          "label": "The firm trading at 3.5x P/B with record media hype",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Low unit cost keeps operating profits positive during a price crash, and low debt ensures fixed interest bills never push the company i"
+        },
+        {
+          "id": "o4",
+          "label": "The low-cost producer with captive raw materials and low Debt-to-Equity (0.2x)",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Low unit cost keeps operating profits positive during a price crash, and low debt ensures fixed interest bills never push the company into insolvency."
+        }
+      ]
+    }
+  ]
+}

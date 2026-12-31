@@ -1,0 +1,262 @@
+{
+  "chapter_id": "m2_1",
+  "mod_id": "m2",
+  "title": "What Is a Stock Chart? (From Zero + 5 Universal Laws)",
+  "title_hi": "स्टॉक चार्ट क्या होता है? (बिल्कुल ज़ीरो से + 5 सार्वभौमिक नियम)",
+  "engine": "candle_trade_sim",
+  "last_verified": "2026-12",
+  "country_pack": false,
+  "disclaimer": "Educational simulation only — not investment advice.",
+  "beats": [
+    {
+      "id": "b1",
+      "label": "Your School Score Graph Is",
+      "aira_caption": "Never opened a stock chart before? Think of your monthly test score graph — a chart is just a simple picture of price moving acr",
+      "aira_caption_gl": "Never opened a stock chart before? Think of your monthly test score graph — a chart is just a simple picture of price moving acr",
+      "audio_script_in": "Hi, main AIRA hoon! Aaj hum seekhenge What Is a Stock Chart? (From Zero + 5 Universal Laws). Never opened a stock chart before? Think of your monthly test score graph — a chart is just a simple picture of price moving across time. Neeche Answer tap karke apna instinct check karo.",
+      "audio_script_gl": "Hi, I am AIRA! Today we explore What Is a Stock Chart? (From Zero + 5 Universal Laws). Never opened a stock chart before? Think of your monthly test score graph — a chart is just a simple picture of price moving across time. Tap Answer below to test your instinct.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean visual metaphor representing Your School Score Graph Is Already a Chart in personal finance and markets, sleek glass and matte-slate 3D objects",
+      "audio_url_in": "audio/m2_1_b1_in.mp3",
+      "audio_url_gl": "audio/m2_1_b1_gl.mp3",
+      "visual_url": "img/m2_1_b1.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "M2 · INSTINCT HOOK",
+        "headline_in": "Your School Score Graph Is Already a Chart",
+        "headline_gl": "Your School Score Graph Is Already a Chart",
+        "cards": [
+          {
+            "k": "Topic",
+            "v": "Beat 1/3"
+          },
+          {
+            "k": "Mode",
+            "v": "Easy"
+          },
+          {
+            "k": "Focus",
+            "v": "Intuition"
+          }
+        ]
+      },
+      "prompt": "Why do most experienced chart readers prefer Candlestick charts over simple Line charts?",
+      "prompt_gl": "Why do most experienced chart readers prefer Candlestick charts over simple Line charts?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Line charts cannot show time along the bottom",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! A Line chart plots only the closing price, whereas each Candlestick reveals all four key prices instantly."
+        },
+        {
+          "id": "o2",
+          "label": "Candlesticks automatically remove market risk",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! A Line chart plots only the closing price, whereas each Candlestick reveals all four key prices instantly."
+        },
+        {
+          "id": "o3",
+          "label": "Line charts hide losing companies",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! A Line chart plots only the closing price, whereas each Candlestick reveals all four key prices instantly."
+        },
+        {
+          "id": "o4",
+          "label": "Candlesticks reveal Open, High, Low, and Close clearly at a single glance",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "A Line chart plots only the closing price, whereas each Candlestick reveals all four key prices instantly."
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "label": "Line vs Bar vs Candlestick",
+      "aira_caption": "Ab khud interactive board par try karo: Line vs Bar vs Candlestick: Which One Wins?",
+      "aira_caption_gl": "Now try the interactive board yourself: Line vs Bar vs Candlestick: Which One Wins?",
+      "audio_script_in": "Ab khud try karo! Is interactive board par Line vs Bar vs Candlestick: Which One Wins? ka concept haath se test karo, aur phir neeche Answer tap karo.",
+      "audio_script_gl": "Now try it yourself! Interact with the live board for Line vs Bar vs Candlestick: Which One Wins?, then tap Answer below to check your understanding.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean 3D glowing translucent charts and geometric financial blocks representing Line vs Bar vs Candlestick: Which One Wins?",
+      "audio_url_in": "audio/m2_1_b2_in.mp3",
+      "audio_url_gl": "audio/m2_1_b2_gl.mp3",
+      "visual_url": "img/m2_1_b2.webp",
+      "engine": "candle_trade_sim",
+      "diagram": {
+        "candles": [
+          [
+            100,
+            103,
+            99,
+            102
+          ],
+          [
+            102,
+            105,
+            101,
+            104
+          ],
+          [
+            104,
+            106,
+            102,
+            103
+          ],
+          [
+            103,
+            107,
+            102,
+            106
+          ],
+          [
+            106,
+            110,
+            105,
+            109
+          ],
+          [
+            109,
+            112,
+            107,
+            108
+          ],
+          [
+            108,
+            114,
+            107,
+            113
+          ],
+          [
+            113,
+            117,
+            111,
+            116
+          ],
+          [
+            116,
+            119,
+            114,
+            115
+          ],
+          [
+            115,
+            122,
+            114,
+            121
+          ]
+        ],
+        "badge": "HISTORICAL REGIME · WHAT IS A STOCK CHART? (FROM"
+      },
+      "prompt": "You invest ₹1,000 in Stock A (₹100/share) and ₹1,000 in Stock B (₹1,000/share). Both stocks jump by ₹10. Which statement is TRUE?",
+      "prompt_gl": "You invest ₹1,000 in Stock A (₹100/share) and ₹1,000 in Stock B (₹1,000/share). Both stocks jump by ₹10. Which statement is TRUE?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Stock A earned ₹100 (+10%) while Stock B earned ₹10 (+1%)",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Percentage return matters: 10 shares × ₹10 = ₹100 (+10%), whereas 1 share × ₹10 = ₹10 (+1%)."
+        },
+        {
+          "id": "o2",
+          "label": "Both earned the exact same ₹100 profit",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Percentage return matters: 10 shares × ₹10 = ₹100 (+10%), whereas 1 share × ₹10 = ₹10 (+1%)."
+        },
+        {
+          "id": "o3",
+          "label": "Stock B earned ten times more profit",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Percentage return matters: 10 shares × ₹10 = ₹100 (+10%), whereas 1 share × ₹10 = ₹10 (+1%)."
+        },
+        {
+          "id": "o4",
+          "label": "Neither stock made any profit",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Percentage return matters: 10 shares × ₹10 = ₹100 (+10%), whereas 1 share × ₹10 = ₹10 (+1%)."
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "label": "Final Decision",
+      "aira_caption": "Final check: Apply What Is a Stock Chart? (From Zero + 5 Universal Laws) with discipline and clear rules.",
+      "aira_caption_gl": "Final check: Apply What Is a Stock Chart? (From Zero + 5 Universal Laws) with discipline and clear rules.",
+      "audio_script_in": "Ab ek final real-life decision check! Yaad rakho, Apply What Is a Stock Chart? (From Zero + 5 Universal Laws) with discipline and clear rules. Neeche Answer tap karke apna score lock karo.",
+      "audio_script_gl": "Time for a final real-life decision check! Remember, Apply What Is a Stock Chart? (From Zero + 5 Universal Laws) with discipline and clear rules. Tap Answer below to lock your score.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: sleek emerald glass shield protecting golden coins and clean geometric balance scale representing disciplined investing in Your First 60-Second Chart Practice Habit",
+      "audio_url_in": "audio/m2_1_b3_in.mp3",
+      "audio_url_gl": "audio/m2_1_b3_gl.mp3",
+      "visual_url": "img/m2_1_b3.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "FINAL DISCIPLINE CHECK",
+        "headline_in": "Your First 60-Second Chart Practice Habit",
+        "headline_gl": "Your First 60-Second Chart Practice Habit",
+        "cards": [
+          {
+            "k": "Rule",
+            "v": "Process First"
+          },
+          {
+            "k": "Risk",
+            "v": "Controlled"
+          },
+          {
+            "k": "Next",
+            "v": "Deep Read"
+          }
+        ]
+      },
+      "prompt": "According to the 5 Universal Laws of every chart, why is 'Context' more important than a candle's shape alone?",
+      "prompt_gl": "According to the 5 Universal Laws of every chart, why is 'Context' more important than a candle's shape alone?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Because shapes disappear after noon",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Context reveals whether buyers or sellers are exhausted at a floor or ceiling rather than drifting mid-range."
+        },
+        {
+          "id": "o2",
+          "label": "Because the exact same candle shape means totally different things after a big crash versus aft",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Context reveals whether buyers or sellers are exhausted at a floor or ceiling rather than drifting mid-range."
+        },
+        {
+          "id": "o3",
+          "label": "Because brokers rename shapes every month",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Context reveals whether buyers or sellers are exhausted at a floor or ceiling rather than drifting mid-range."
+        },
+        {
+          "id": "o4",
+          "label": "Because volume turns off at the top",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Context reveals whether buyers or sellers are exhausted at a floor or ceiling rather than drifting mid-range."
+        }
+      ]
+    }
+  ]
+}

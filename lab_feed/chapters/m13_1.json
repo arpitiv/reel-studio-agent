@@ -1,0 +1,262 @@
+{
+  "chapter_id": "m13_1",
+  "mod_id": "m13",
+  "title": "Global & US Markets Explained: Top-500 Index, Tech-100, Fed Rates & Fractional Shares",
+  "title_hi": "ग्लोबल और अमेरिकी बाज़ार: टॉप-500 इंडेक्स, टेक-100, फ़ेड दरें और फ़्रैक्शनल शेयर",
+  "engine": "candle_trade_sim",
+  "last_verified": "2026-12",
+  "country_pack": false,
+  "disclaimer": "Educational simulation only — not investment advice.",
+  "beats": [
+    {
+      "id": "b1",
+      "label": "The Everyday Tech Test: Wh",
+      "aira_caption": "You use Google, YouTube, Apple, Microsoft, and Nvidia chips every single day — yet 98% of Indian portfolios own 0% of those glob",
+      "aira_caption_gl": "You use Google, YouTube, Apple, Microsoft, and Nvidia chips every single day — yet 98% of Indian portfolios own 0% of those glob",
+      "audio_script_in": "Hi, main AIRA hoon! Aaj hum seekhenge Global & US Markets Explained: Top-500 Index, Tech-100, Fed Rates & Fractional Shares. You use Google, YouTube, Apple, Microsoft, and Nvidia chips every single day — yet 98% of Indian portfolios own 0% of those global giants! L Neeche Answer tap karke apna instinct check karo.",
+      "audio_script_gl": "Hi, I am AIRA! Today we explore Global & US Markets Explained: Top-500 Index, Tech-100, Fed Rates & Fractional Shares. You use Google, YouTube, Apple, Microsoft, and Nvidia chips every single day — yet 98% of Indian portfolios own 0% of those global giants! L Tap Answer below to test your instinct.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean visual metaphor representing The Everyday Tech Test: Why 100% Domestic Portfolios Miss Half the World in personal finance and markets, sleek glass and matte-slate 3D objects",
+      "audio_url_in": "audio/m13_1_b1_in.mp3",
+      "audio_url_gl": "audio/m13_1_b1_gl.mp3",
+      "visual_url": "img/m13_1_b1.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "M13 · INSTINCT HOOK",
+        "headline_in": "The Everyday Tech Test: Why 100% Domestic Portfolios Miss Half t",
+        "headline_gl": "The Everyday Tech Test: Why 100% Domestic Portfolios Miss Half t",
+        "cards": [
+          {
+            "k": "Topic",
+            "v": "Beat 1/3"
+          },
+          {
+            "k": "Mode",
+            "v": "Easy"
+          },
+          {
+            "k": "Focus",
+            "v": "Intuition"
+          }
+        ]
+      },
+      "prompt": "An Indian student buys an Indian-listed US Tech ETF on NSE for ₹188 when the AMC website shows its live iNAV (true underlying valu",
+      "prompt_gl": "An Indian student buys an Indian-listed US Tech ETF on NSE for ₹188 when the AMC website shows its live iNAV (true underlying valu",
+      "options": [
+        {
+          "id": "o1",
+          "label": "They got a ₹26 discount below fair value",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! When RBI/SEBI overseas mutual fund caps pause fresh unit creation, Indian international ETFs can trade far above their true iNAV. Payin"
+        },
+        {
+          "id": "o2",
+          "label": "They avoided Schedule FA forever at zero extra cost",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! When RBI/SEBI overseas mutual fund caps pause fresh unit creation, Indian international ETFs can trade far above their true iNAV. Payin"
+        },
+        {
+          "id": "o3",
+          "label": "They overpaid an artificial ~16% premium above true value — risking an instant -14% drop if ove",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "When RBI/SEBI overseas mutual fund caps pause fresh unit creation, Indian international ETFs can trade far above their true iNAV. Paying ₹188 for ₹162 of u"
+        },
+        {
+          "id": "o4",
+          "label": "The rupee automatically doubled their return",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! When RBI/SEBI overseas mutual fund caps pause fresh unit creation, Indian international ETFs can trade far above their true iNAV. Payin"
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "label": "How US Fed Interest Rates ",
+      "aira_caption": "Ab khud interactive board par try karo: How US Fed Interest Rates Move Global Stocks & Foreign Flows Into India!",
+      "aira_caption_gl": "Now try the interactive board yourself: How US Fed Interest Rates Move Global Stocks & Foreign Flows Into India!",
+      "audio_script_in": "Ab khud try karo! Is interactive board par How US Fed Interest Rates Move Global Stocks & Foreign Flows Into India! ka concept haath se test karo, aur phir neeche Answer tap karo.",
+      "audio_script_gl": "Now try it yourself! Interact with the live board for How US Fed Interest Rates Move Global Stocks & Foreign Flows Into India!, then tap Answer below to check your understanding.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean 3D glowing translucent charts and geometric financial blocks representing How US Fed Interest Rates Move Global Stocks & Foreign Flows Into India!",
+      "audio_url_in": "audio/m13_1_b2_in.mp3",
+      "audio_url_gl": "audio/m13_1_b2_gl.mp3",
+      "visual_url": "img/m13_1_b2.webp",
+      "engine": "candle_trade_sim",
+      "diagram": {
+        "candles": [
+          [
+            100,
+            105,
+            99,
+            104
+          ],
+          [
+            104,
+            109,
+            103,
+            108
+          ],
+          [
+            108,
+            112,
+            107,
+            109
+          ],
+          [
+            109,
+            115,
+            108,
+            110
+          ],
+          [
+            110,
+            111,
+            104,
+            105
+          ],
+          [
+            105,
+            107,
+            100,
+            101
+          ],
+          [
+            101,
+            104,
+            98,
+            103
+          ],
+          [
+            103,
+            108,
+            102,
+            107
+          ],
+          [
+            107,
+            113,
+            106,
+            112
+          ],
+          [
+            112,
+            118,
+            111,
+            117
+          ]
+        ],
+        "badge": "HISTORICAL REGIME · GLOBAL & US MARKETS EXPLAINE"
+      },
+      "prompt": "If the US Top-500 Index earns 10% per year in American dollars while the Indian rupee weakens by ~3.5% per year against the dollar",
+      "prompt_gl": "If the US Top-500 Index earns 10% per year in American dollars while the Indian rupee weakens by ~3.5% per year against the dollar",
+      "options": [
+        {
+          "id": "o1",
+          "label": "6.5% (10% minus 3.5%)",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! A weaker rupee boosts the rupee value of overseas assets: (1.10 × 1.035) - 1 = 13.85% per year in INR — giving Indian investors a natur"
+        },
+        {
+          "id": "o2",
+          "label": "Exactly 10.0% — currency has zero effect on Indian returns",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! A weaker rupee boosts the rupee value of overseas assets: (1.10 × 1.035) - 1 = 13.85% per year in INR — giving Indian investors a natur"
+        },
+        {
+          "id": "o3",
+          "label": "3.5% — only the currency gain counts",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! A weaker rupee boosts the rupee value of overseas assets: (1.10 × 1.035) - 1 = 13.85% per year in INR — giving Indian investors a natur"
+        },
+        {
+          "id": "o4",
+          "label": "~13.85% — because global equity growth AND rupee depreciation compound together!",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "A weaker rupee boosts the rupee value of overseas assets: (1.10 × 1.035) - 1 = 13.85% per year in INR — giving Indian investors a natural currency hedge on"
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "label": "Final Decision",
+      "aira_caption": "Final check: Apply Global & US Markets Explained: Top-500 Index, Tech-100, Fed Rates & Fractional Shares with discipline and clear ru",
+      "aira_caption_gl": "Final check: Apply Global & US Markets Explained: Top-500 Index, Tech-100, Fed Rates & Fractional Shares with discipline and clear ru",
+      "audio_script_in": "Ab ek final real-life decision check! Yaad rakho, Apply Global & US Markets Explained: Top-500 Index, Tech-100, Fed Rates & Fractional Shares with discipline and clear rules. Neeche Answer tap karke apna score lock karo.",
+      "audio_script_gl": "Time for a final real-life decision check! Remember, Apply Global & US Markets Explained: Top-500 Index, Tech-100, Fed Rates & Fractional Shares with discipline and clear rules. Tap Answer below to lock your score.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: sleek emerald glass shield protecting golden coins and clean geometric balance scale representing disciplined investing in Your 5-Step Blueprint for Smart Global Equity Exposure",
+      "audio_url_in": "audio/m13_1_b3_in.mp3",
+      "audio_url_gl": "audio/m13_1_b3_gl.mp3",
+      "visual_url": "img/m13_1_b3.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "FINAL DISCIPLINE CHECK",
+        "headline_in": "Your 5-Step Blueprint for Smart Global Equity Exposure",
+        "headline_gl": "Your 5-Step Blueprint for Smart Global Equity Exposure",
+        "cards": [
+          {
+            "k": "Rule",
+            "v": "Process First"
+          },
+          {
+            "k": "Risk",
+            "v": "Controlled"
+          },
+          {
+            "k": "Next",
+            "v": "Deep Read"
+          }
+        ]
+      },
+      "prompt": "How do Fractional Shares work when you invest ₹2,000 into a ₹40,000 US stock (buying 0.05 shares)?",
+      "prompt_gl": "How do Fractional Shares work when you invest ₹2,000 into a ₹40,000 US stock (buying 0.05 shares)?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "You earn the exact same % price return AND your exact proportional 0.05 share of any dividends ",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Fractional shares give you exact proportional ownership: if the stock rises 15%, your ₹2,000 rises 15% (to ₹2,300), and you receive 0.05 of every per-share"
+        },
+        {
+          "id": "o2",
+          "label": "You earn 0% dividends until you own at least 1 full share",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Fractional shares give you exact proportional ownership: if the stock rises 15%, your ₹2,000 rises 15% (to ₹2,300), and you receive 0.0"
+        },
+        {
+          "id": "o3",
+          "label": "Your price gain is capped at 5% per year",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Fractional shares give you exact proportional ownership: if the stock rises 15%, your ₹2,000 rises 15% (to ₹2,300), and you receive 0.0"
+        },
+        {
+          "id": "o4",
+          "label": "Fractional shares automatically expire after 30 days",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Fractional shares give you exact proportional ownership: if the stock rises 15%, your ₹2,000 rises 15% (to ₹2,300), and you receive 0.0"
+        }
+      ]
+    }
+  ]
+}

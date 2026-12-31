@@ -1,0 +1,217 @@
+{
+  "chapter_id": "m7_4",
+  "mod_id": "m7",
+  "title": "Intrinsic Value & DCF Basics (Without Scary Excel Formulas)",
+  "title_hi": "आंतरिक मूल्य और डीसीएफ़: बिना डरावने एक्सेल के असली कीमत जानें",
+  "engine": "statement_xray",
+  "last_verified": "2026-12",
+  "country_pack": false,
+  "disclaimer": "Educational simulation only — not investment advice.",
+  "beats": [
+    {
+      "id": "b1",
+      "label": "Intrinsic Value & DCF: Val",
+      "aira_caption": "Warren Buffett calculates Intrinsic Value in his head, never on Excel — master DCF, Discount Rates, and Reverse DCF in 5 plain-E",
+      "aira_caption_gl": "Warren Buffett calculates Intrinsic Value in his head, never on Excel — master DCF, Discount Rates, and Reverse DCF in 5 plain-E",
+      "audio_script_in": "Hi, main AIRA hoon! Aaj hum seekhenge Intrinsic Value & DCF Basics (Without Scary Excel Formulas). Warren Buffett calculates Intrinsic Value in his head, never on Excel — master DCF, Discount Rates, and Reverse DCF in 5 plain-English minut Neeche Answer tap karke apna instinct check karo.",
+      "audio_script_gl": "Hi, I am AIRA! Today we explore Intrinsic Value & DCF Basics (Without Scary Excel Formulas). Warren Buffett calculates Intrinsic Value in his head, never on Excel — master DCF, Discount Rates, and Reverse DCF in 5 plain-English minut Tap Answer below to test your instinct.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean visual metaphor representing Intrinsic Value & DCF: Valuing a Business Without Scary Spreadsheets in personal finance and markets, sleek glass and matte-slate 3D objects",
+      "audio_url_in": "audio/m7_4_b1_in.mp3",
+      "audio_url_gl": "audio/m7_4_b1_gl.mp3",
+      "visual_url": "img/m7_4_b1.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "M7 · INSTINCT HOOK",
+        "headline_in": "Intrinsic Value & DCF: Valuing a Business Without Scary Spreadsh",
+        "headline_gl": "Intrinsic Value & DCF: Valuing a Business Without Scary Spreadsh",
+        "cards": [
+          {
+            "k": "Topic",
+            "v": "Beat 1/3"
+          },
+          {
+            "k": "Mode",
+            "v": "Easy"
+          },
+          {
+            "k": "Focus",
+            "v": "Intuition"
+          }
+        ]
+      },
+      "prompt": "At a 10% annual Discount Rate, why is ₹100 promised 5 years from now worth only about ₹62 today?",
+      "prompt_gl": "At a 10% annual Discount Rate, why is ₹100 promised 5 years from now worth only about ₹62 today?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Because the stock exchange charges a 38% brokerage fee",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Time Value of Money means cash today can compound immediately; ₹62 growing at 10% for 5 years reaches ₹100, so ₹100 five years out is w"
+        },
+        {
+          "id": "o2",
+          "label": "Because ₹62 invested today at 10% compounded for 5 years grows to ₹100 (Time Value of Money)",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Time Value of Money means cash today can compound immediately; ₹62 growing at 10% for 5 years reaches ₹100, so ₹100 five years out is worth ₹62 today."
+        },
+        {
+          "id": "o3",
+          "label": "Because companies lose 38% of their revenue every 5 years",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Time Value of Money means cash today can compound immediately; ₹62 growing at 10% for 5 years reaches ₹100, so ₹100 five years out is w"
+        },
+        {
+          "id": "o4",
+          "label": "Because inflation is always 38% per year",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Time Value of Money means cash today can compound immediately; ₹62 growing at 10% for 5 years reaches ₹100, so ₹100 five years out is w"
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "label": "Why ₹100 Today Beats ₹100 ",
+      "aira_caption": "Ab khud interactive board par try karo: Why ₹100 Today Beats ₹100 Five Years From Now",
+      "aira_caption_gl": "Now try the interactive board yourself: Why ₹100 Today Beats ₹100 Five Years From Now",
+      "audio_script_in": "Ab khud try karo! Is interactive board par Why ₹100 Today Beats ₹100 Five Years From Now ka concept haath se test karo, aur phir neeche Answer tap karo.",
+      "audio_script_gl": "Now try it yourself! Interact with the live board for Why ₹100 Today Beats ₹100 Five Years From Now, then tap Answer below to check your understanding.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean 3D glowing translucent charts and geometric financial blocks representing Why ₹100 Today Beats ₹100 Five Years From Now",
+      "audio_url_in": "audio/m7_4_b2_in.mp3",
+      "audio_url_gl": "audio/m7_4_b2_gl.mp3",
+      "visual_url": "img/m7_4_b2.webp",
+      "engine": "statement_xray",
+      "diagram": {
+        "badge": "TAP ROWS TO SPOT RED FLAGS · INTRINSIC VALUE & DCF BA",
+        "rows": [
+          {
+            "k": "Core Metric Check",
+            "v": "Verified Healthy",
+            "flag": false
+          },
+          {
+            "k": "Hidden Leak / Trap",
+            "v": "Red Flag Detected",
+            "flag": true
+          },
+          {
+            "k": "Long-Term Sustainability",
+            "v": "Inspect Cash & Risk",
+            "flag": false
+          }
+        ]
+      },
+      "prompt": "What is the main advantage of running a Reverse DCF instead of a traditional forward DCF?",
+      "prompt_gl": "What is the main advantage of running a Reverse DCF instead of a traditional forward DCF?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "It guarantees a stock will double in 12 months",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Reverse DCF avoids guessing exact 10-year profits by showing what growth rate today's price already demands, making absurd expectations"
+        },
+        {
+          "id": "o2",
+          "label": "It ignores Free Cash Flow completely",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Reverse DCF avoids guessing exact 10-year profits by showing what growth rate today's price already demands, making absurd expectations"
+        },
+        {
+          "id": "o3",
+          "label": "It starts from today's actual price to reveal what growth rate is already priced in, exposing u",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Reverse DCF avoids guessing exact 10-year profits by showing what growth rate today's price already demands, making absurd expectations easy to spot."
+        },
+        {
+          "id": "o4",
+          "label": "It replaces the need to check debt or corporate governance",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Reverse DCF avoids guessing exact 10-year profits by showing what growth rate today's price already demands, making absurd expectations"
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "label": "Final Decision",
+      "aira_caption": "Final check: Apply Intrinsic Value & DCF Basics (Without Scary Excel Formulas) with discipline and clear rules.",
+      "aira_caption_gl": "Final check: Apply Intrinsic Value & DCF Basics (Without Scary Excel Formulas) with discipline and clear rules.",
+      "audio_script_in": "Ab ek final real-life decision check! Yaad rakho, Apply Intrinsic Value & DCF Basics (Without Scary Excel Formulas) with discipline and clear rules. Neeche Answer tap karke apna score lock karo.",
+      "audio_script_gl": "Time for a final real-life decision check! Remember, Apply Intrinsic Value & DCF Basics (Without Scary Excel Formulas) with discipline and clear rules. Tap Answer below to lock your score.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: sleek emerald glass shield protecting golden coins and clean geometric balance scale representing disciplined investing in Your 3-Point Intrinsic Value Playbook (Ready for Margin of Safety!)",
+      "audio_url_in": "audio/m7_4_b3_in.mp3",
+      "audio_url_gl": "audio/m7_4_b3_gl.mp3",
+      "visual_url": "img/m7_4_b3.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "FINAL DISCIPLINE CHECK",
+        "headline_in": "Your 3-Point Intrinsic Value Playbook (Ready for Margin of Safet",
+        "headline_gl": "Your 3-Point Intrinsic Value Playbook (Ready for Margin of Safet",
+        "cards": [
+          {
+            "k": "Rule",
+            "v": "Process First"
+          },
+          {
+            "k": "Risk",
+            "v": "Controlled"
+          },
+          {
+            "k": "Next",
+            "v": "Deep Read"
+          }
+        ]
+      },
+      "prompt": "In a 5-year DCF model, what does Terminal Value represent?",
+      "prompt_gl": "In a 5-year DCF model, what does Terminal Value represent?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "The company's total debt on Day 1",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! A healthy business keeps earning cash beyond Year 5; Terminal Value captures its continuing resale value at Year 5 before discounting i"
+        },
+        {
+          "id": "o2",
+          "label": "The brokerage commission paid to buy the stock",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! A healthy business keeps earning cash beyond Year 5; Terminal Value captures its continuing resale value at Year 5 before discounting i"
+        },
+        {
+          "id": "o3",
+          "label": "The company's total advertising budget in Year 1",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! A healthy business keeps earning cash beyond Year 5; Terminal Value captures its continuing resale value at Year 5 before discounting i"
+        },
+        {
+          "id": "o4",
+          "label": "The estimated remaining value of the ongoing business at the end of Year 5",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "A healthy business keeps earning cash beyond Year 5; Terminal Value captures its continuing resale value at Year 5 before discounting it back to today."
+        }
+      ]
+    }
+  ]
+}

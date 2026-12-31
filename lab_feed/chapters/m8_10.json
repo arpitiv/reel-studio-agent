@@ -1,0 +1,201 @@
+{
+  "chapter_id": "m8_10",
+  "mod_id": "m8",
+  "title": "Implied Volatility (IV) & The Earnings 'IV Crush' Trap",
+  "title_hi": "इम्प्लाइड वोलैटिलिटी (IV), इंडिया VIX और अर्निंग्स 'IV क्रश' का जाल",
+  "engine": "options_payoff_lab",
+  "last_verified": "2026-12",
+  "country_pack": true,
+  "disclaimer": "Educational simulation only — not investment advice.",
+  "beats": [
+    {
+      "id": "b1",
+      "label": "Implied Volatility (IV): R",
+      "aira_caption": "Why options inflate like Diwali flight tickets before earnings — and pop in 60 seconds after! Master India VIX, the Rule of 16, ",
+      "aira_caption_gl": "Why options inflate like Diwali flight tickets before earnings — and pop in 60 seconds after! Master India VIX, the Rule of 16, ",
+      "audio_script_in": "Hi, main AIRA hoon! Aaj hum seekhenge Implied Volatility (IV) & The Earnings 'IV Crush' Trap. Why options inflate like Diwali flight tickets before earnings — and pop in 60 seconds after! Master India VIX, the Rule of 16, IV Percentil Neeche Answer tap karke apna instinct check karo.",
+      "audio_script_gl": "Hi, I am AIRA! Today we explore Implied Volatility (IV) & The Earnings 'IV Crush' Trap. Why options inflate like Diwali flight tickets before earnings — and pop in 60 seconds after! Master India VIX, the Rule of 16, IV Percentil Tap Answer below to test your instinct.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean visual metaphor representing Implied Volatility (IV): Reading the Market's Collective Mind! in personal finance and markets, sleek glass and matte-slate 3D objects",
+      "audio_url_in": "audio/m8_10_b1_in.mp3",
+      "audio_url_gl": "audio/m8_10_b1_gl.mp3",
+      "visual_url": "img/m8_10_b1.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "M8 · INSTINCT HOOK",
+        "headline_in": "Implied Volatility (IV): Reading the Market's Collective Mind!",
+        "headline_gl": "Implied Volatility (IV): Reading the Market's Collective Mind!",
+        "cards": [
+          {
+            "k": "Topic",
+            "v": "Beat 1/3"
+          },
+          {
+            "k": "Mode",
+            "v": "Easy"
+          },
+          {
+            "k": "Focus",
+            "v": "Intuition"
+          }
+        ]
+      },
+      "prompt": "What causes the sudden 'IV Crush' right after a company announces its quarterly earnings?",
+      "prompt_gl": "What causes the sudden 'IV Crush' right after a company announces its quarterly earnings?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "The stock exchange cuts option lot sizes in half overnight",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Options inflate ahead of earnings because of uncertainty; the instant the earnings report is public, that uncertainty vanishes and IV c"
+        },
+        {
+          "id": "o2",
+          "label": "Historical Volatility suddenly drops to zero",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Options inflate ahead of earnings because of uncertainty; the instant the earnings report is public, that uncertainty vanishes and IV c"
+        },
+        {
+          "id": "o3",
+          "label": "The major event uncertainty disappears the moment results go public, collapsing inflated Vega p",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Options inflate ahead of earnings because of uncertainty; the instant the earnings report is public, that uncertainty vanishes and IV collapses back to nor"
+        },
+        {
+          "id": "o4",
+          "label": "Put options are banned during earnings week",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Options inflate ahead of earnings because of uncertainty; the instant the earnings report is public, that uncertainty vanishes and IV c"
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "label": "India VIX Decoded: Reading",
+      "aira_caption": "Ab khud interactive board par try karo: India VIX Decoded: Reading Market Fear & Option Expensive-ness in 1 Number!",
+      "aira_caption_gl": "Now try the interactive board yourself: India VIX Decoded: Reading Market Fear & Option Expensive-ness in 1 Number!",
+      "audio_script_in": "Ab khud try karo! Is interactive board par India VIX Decoded: Reading Market Fear & Option Expensive-ness in 1 Number! ka concept haath se test karo, aur phir neeche Answer tap karo.",
+      "audio_script_gl": "Now try it yourself! Interact with the live board for India VIX Decoded: Reading Market Fear & Option Expensive-ness in 1 Number!, then tap Answer below to check your understanding.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean 3D glowing translucent charts and geometric financial blocks representing India VIX Decoded: Reading Market Fear & Option Expensive-ness in 1 Number!",
+      "audio_url_in": "audio/m8_10_b2_in.mp3",
+      "audio_url_gl": "audio/m8_10_b2_gl.mp3",
+      "visual_url": "img/m8_10_b2.webp",
+      "engine": "options_payoff_lab",
+      "diagram": {
+        "strike": 100,
+        "premium": 5
+      },
+      "prompt": "A stock's IV Percentile (IVP) is currently sitting at 92% right before earnings. What does that signal?",
+      "prompt_gl": "A stock's IV Percentile (IVP) is currently sitting at 92% right before earnings. What does that signal?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "The stock is guaranteed to rally +92% tomorrow",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! An IVP of 92% means today's IV is higher than 92% of the past year — premiums are stretched like an over-inflated balloon, making naked"
+        },
+        {
+          "id": "o2",
+          "label": "Options are historically dirt cheap — ideal for buying naked Far-OTM calls",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! An IVP of 92% means today's IV is higher than 92% of the past year — premiums are stretched like an over-inflated balloon, making naked"
+        },
+        {
+          "id": "o3",
+          "label": "The stock has zero volatility risk",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! An IVP of 92% means today's IV is higher than 92% of the past year — premiums are stretched like an over-inflated balloon, making naked"
+        },
+        {
+          "id": "o4",
+          "label": "Options are historically overpriced (higher IV than 92% of the past year) — avoid buying naked ",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "An IVP of 92% means today's IV is higher than 92% of the past year — premiums are stretched like an over-inflated balloon, making naked buying high-risk!"
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "label": "Final Decision",
+      "aira_caption": "Final check: Apply Implied Volatility (IV) & The Earnings 'IV Crush' Trap with discipline and clear rules.",
+      "aira_caption_gl": "Final check: Apply Implied Volatility (IV) & The Earnings 'IV Crush' Trap with discipline and clear rules.",
+      "audio_script_in": "Ab ek final real-life decision check! Yaad rakho, Apply Implied Volatility (IV) & The Earnings 'IV Crush' Trap with discipline and clear rules. Neeche Answer tap karke apna score lock karo.",
+      "audio_script_gl": "Time for a final real-life decision check! Remember, Apply Implied Volatility (IV) & The Earnings 'IV Crush' Trap with discipline and clear rules. Tap Answer below to lock your score.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: sleek emerald glass shield protecting golden coins and clean geometric balance scale representing disciplined investing in Module 11 Locked — Ready for Practical Option Strategies in Module 12!",
+      "audio_url_in": "audio/m8_10_b3_in.mp3",
+      "audio_url_gl": "audio/m8_10_b3_gl.mp3",
+      "visual_url": "img/m8_10_b3.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "FINAL DISCIPLINE CHECK",
+        "headline_in": "Module 11 Locked — Ready for Practical Option Strategies in Modu",
+        "headline_gl": "Module 11 Locked — Ready for Practical Option Strategies in Modu",
+        "cards": [
+          {
+            "k": "Rule",
+            "v": "Process First"
+          },
+          {
+            "k": "Risk",
+            "v": "Controlled"
+          },
+          {
+            "k": "Next",
+            "v": "Deep Read"
+          }
+        ]
+      },
+      "prompt": "Why do equidistant OTM Put Options on stock indices usually carry higher Implied Volatility than OTM Call Options (Volatility Skew",
+      "prompt_gl": "Why do equidistant OTM Put Options on stock indices usually carry higher Implied Volatility than OTM Call Options (Volatility Skew",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Market crashes happen faster and more violently than rallies, so institutions bid up OTM Puts f",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Markets take the stairs up and the elevator down — constant institutional demand for crash-protection Puts creates the downward-sloping Volatility Skew!"
+        },
+        {
+          "id": "o2",
+          "label": "Call options do not have Implied Volatility",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Markets take the stairs up and the elevator down — constant institutional demand for crash-protection Puts creates the downward-sloping"
+        },
+        {
+          "id": "o3",
+          "label": "Put options never expire worthless",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Markets take the stairs up and the elevator down — constant institutional demand for crash-protection Puts creates the downward-sloping"
+        },
+        {
+          "id": "o4",
+          "label": "Retail traders are not allowed to buy Call options",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Markets take the stairs up and the elevator down — constant institutional demand for crash-protection Puts creates the downward-sloping"
+        }
+      ]
+    }
+  ]
+}

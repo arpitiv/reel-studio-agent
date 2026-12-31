@@ -1,0 +1,262 @@
+{
+  "chapter_id": "m13_7",
+  "mod_id": "m13",
+  "title": "Scaling Capital Safely: From Paper Mode to ₹10k to ₹10 Lakh",
+  "title_hi": "सुरक्षित कैपिटल स्केलिंग: पेपर मोड से ₹10k और ₹10 लाख तक",
+  "engine": "candle_trade_sim",
+  "last_verified": "2026-12",
+  "country_pack": false,
+  "disclaimer": "Educational simulation only — not investment advice.",
+  "beats": [
+    {
+      "id": "b1",
+      "label": "Why a Trader Who Crushes P",
+      "aira_caption": "Why do traders who crush ₹10,000 freeze at ₹5 Lakh? Master the 4-Stage Scaling Ladder, the -5%/-10% Drawdown Throttle, Total Por",
+      "aira_caption_gl": "Why do traders who crush ₹10,000 freeze at ₹5 Lakh? Master the 4-Stage Scaling Ladder, the -5%/-10% Drawdown Throttle, Total Por",
+      "audio_script_in": "Hi, main AIRA hoon! Aaj hum seekhenge Scaling Capital Safely: From Paper Mode to ₹10k to ₹10 Lakh. Why do traders who crush ₹10,000 freeze at ₹5 Lakh? Master the 4-Stage Scaling Ladder, the -5%/-10% Drawdown Throttle, Total Portfolio Heat, Neeche Answer tap karke apna instinct check karo.",
+      "audio_script_gl": "Hi, I am AIRA! Today we explore Scaling Capital Safely: From Paper Mode to ₹10k to ₹10 Lakh. Why do traders who crush ₹10,000 freeze at ₹5 Lakh? Master the 4-Stage Scaling Ladder, the -5%/-10% Drawdown Throttle, Total Portfolio Heat, Tap Answer below to test your instinct.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean visual metaphor representing Why a Trader Who Crushes Paper Mode Often Freezes When Real Zeroes Appear in personal finance and markets, sleek glass and matte-slate 3D objects",
+      "audio_url_in": "audio/m13_7_b1_in.mp3",
+      "audio_url_gl": "audio/m13_7_b1_gl.mp3",
+      "visual_url": "img/m13_7_b1.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "M13 · INSTINCT HOOK",
+        "headline_in": "Why a Trader Who Crushes Paper Mode Often Freezes When Real Zero",
+        "headline_gl": "Why a Trader Who Crushes Paper Mode Often Freezes When Real Zero",
+        "cards": [
+          {
+            "k": "Topic",
+            "v": "Beat 1/3"
+          },
+          {
+            "k": "Mode",
+            "v": "Easy"
+          },
+          {
+            "k": "Focus",
+            "v": "Intuition"
+          }
+        ]
+      },
+      "prompt": "A trader risks 1% per trade and opens 6 simultaneous positions—all inside Indian IT stocks. What hidden risk did they accidentally",
+      "prompt_gl": "A trader risks 1% per trade and opens 6 simultaneous positions—all inside Indian IT stocks. What hidden risk did they accidentally",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Zero extra risk because each individual stop-loss is only 1%",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Correlated stocks in the same sector move together on sector news. Cap Total Open Portfolio Heat at 2%–3% and hold at most 2 positions "
+        },
+        {
+          "id": "o2",
+          "label": "High correlated Total Portfolio Heat (6%–8%+) — one sector shock can gap all 6 correlated stock",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Correlated stocks in the same sector move together on sector news. Cap Total Open Portfolio Heat at 2%–3% and hold at most 2 positions per sector."
+        },
+        {
+          "id": "o3",
+          "label": "Guaranteed diversification across the entire economy",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Correlated stocks in the same sector move together on sector news. Cap Total Open Portfolio Heat at 2%–3% and hold at most 2 positions "
+        },
+        {
+          "id": "o4",
+          "label": "Lower brokerage fees because all stocks are in one sector",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Correlated stocks in the same sector move together on sector news. Cap Total Open Portfolio Heat at 2%–3% and hold at most 2 positions "
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "label": "The Drawdown Throttle: Why",
+      "aira_caption": "Ab khud interactive board par try karo: The Drawdown Throttle: Why Pros Cut Risk in Half During Slumps (Never Double!)",
+      "aira_caption_gl": "Now try the interactive board yourself: The Drawdown Throttle: Why Pros Cut Risk in Half During Slumps (Never Double!)",
+      "audio_script_in": "Ab khud try karo! Is interactive board par The Drawdown Throttle: Why Pros Cut Risk in Half During Slumps (Never Double!) ka concept haath se test karo, aur phir neeche Answer tap karo.",
+      "audio_script_gl": "Now try it yourself! Interact with the live board for The Drawdown Throttle: Why Pros Cut Risk in Half During Slumps (Never Double!), then tap Answer below to check your understanding.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean 3D glowing translucent charts and geometric financial blocks representing The Drawdown Throttle: Why Pros Cut Risk in Half During Slumps (Never Double!)",
+      "audio_url_in": "audio/m13_7_b2_in.mp3",
+      "audio_url_gl": "audio/m13_7_b2_gl.mp3",
+      "visual_url": "img/m13_7_b2.webp",
+      "engine": "candle_trade_sim",
+      "diagram": {
+        "candles": [
+          [
+            100,
+            103,
+            99,
+            102
+          ],
+          [
+            102,
+            105,
+            101,
+            104
+          ],
+          [
+            104,
+            106,
+            102,
+            103
+          ],
+          [
+            103,
+            107,
+            102,
+            106
+          ],
+          [
+            106,
+            110,
+            105,
+            109
+          ],
+          [
+            109,
+            112,
+            107,
+            108
+          ],
+          [
+            108,
+            114,
+            107,
+            113
+          ],
+          [
+            113,
+            117,
+            111,
+            116
+          ],
+          [
+            116,
+            119,
+            114,
+            115
+          ],
+          [
+            115,
+            122,
+            114,
+            121
+          ]
+        ],
+        "badge": "HISTORICAL REGIME · SCALING CAPITAL SAFELY: FROM"
+      },
+      "prompt": "After a strong quarter, your active satellite account nets +₹1,00,000 in realized profits. Following the 50% Profit Sweep protocol",
+      "prompt_gl": "After a strong quarter, your active satellite account nets +₹1,00,000 in realized profits. Following the 50% Profit Sweep protocol",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Leave 100% in the trading account and immediately double your risk per trade",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! The Quarterly 50% Profit Sweep protects your tax obligation first, locks half of after-tax active wins into forever Core Wealth, and co"
+        },
+        {
+          "id": "o2",
+          "label": "Spend 100% on luxury gadgets before tax season arrives",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! The Quarterly 50% Profit Sweep protects your tax obligation first, locks half of after-tax active wins into forever Core Wealth, and co"
+        },
+        {
+          "id": "o3",
+          "label": "Set aside 25%–30% in a Tax Vault, sweep 50% of after-tax gains permanently into Core Index/Debt",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "The Quarterly 50% Profit Sweep protects your tax obligation first, locks half of after-tax active wins into forever Core Wealth, and compounds the other ha"
+        },
+        {
+          "id": "o4",
+          "label": "Use the profit as collateral for a 5x personal loan",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! The Quarterly 50% Profit Sweep protects your tax obligation first, locks half of after-tax active wins into forever Core Wealth, and co"
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "label": "Final Decision",
+      "aira_caption": "Final check: Apply Scaling Capital Safely: From Paper Mode to ₹10k to ₹10 Lakh with discipline and clear rules.",
+      "aira_caption_gl": "Final check: Apply Scaling Capital Safely: From Paper Mode to ₹10k to ₹10 Lakh with discipline and clear rules.",
+      "audio_script_in": "Ab ek final real-life decision check! Yaad rakho, Apply Scaling Capital Safely: From Paper Mode to ₹10k to ₹10 Lakh with discipline and clear rules. Neeche Answer tap karke apna score lock karo.",
+      "audio_script_gl": "Time for a final real-life decision check! Remember, Apply Scaling Capital Safely: From Paper Mode to ₹10k to ₹10 Lakh with discipline and clear rules. Tap Answer below to lock your score.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: sleek emerald glass shield protecting golden coins and clean geometric balance scale representing disciplined investing in From Tiny Seeds to Fortress Capital: Entering the Final 2 Chapters (16.9–16.10)",
+      "audio_url_in": "audio/m13_7_b3_in.mp3",
+      "audio_url_gl": "audio/m13_7_b3_gl.mp3",
+      "visual_url": "img/m13_7_b3.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "FINAL DISCIPLINE CHECK",
+        "headline_in": "From Tiny Seeds to Fortress Capital: Entering the Final 2 Chapte",
+        "headline_gl": "From Tiny Seeds to Fortress Capital: Entering the Final 2 Chapte",
+        "cards": [
+          {
+            "k": "Rule",
+            "v": "Process First"
+          },
+          {
+            "k": "Risk",
+            "v": "Controlled"
+          },
+          {
+            "k": "Next",
+            "v": "Deep Read"
+          }
+        ]
+      },
+      "prompt": "Which of the following is the ONLY healthy, sustainable way to scale an active satellite account from ₹10,000 toward ₹10,00,000 ov",
+      "prompt_gl": "Which of the following is the ONLY healthy, sustainable way to scale an active satellite account from ₹10,000 toward ₹10,00,000 ov",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Taking a 16% personal loan right after passing Paper Mode",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Career income supplies 80% of early capital safely without scared-money stress, while gradual 1.5x–2x promotions keep your nervous syst"
+        },
+        {
+          "id": "o2",
+          "label": "Pooling friends' and relatives' savings without SEBI registration",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Career income supplies 80% of early capital safely without scared-money stress, while gradual 1.5x–2x promotions keep your nervous syst"
+        },
+        {
+          "id": "o3",
+          "label": "Buying 10 consecutive offshore prop-firm evaluation challenges",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Career income supplies 80% of early capital safely without scared-money stress, while gradual 1.5x–2x promotions keep your nervous syst"
+        },
+        {
+          "id": "o4",
+          "label": "Funding from surplus career savings (after Emergency Fund + Core Index SIPs) plus proven profit",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Career income supplies 80% of early capital safely without scared-money stress, while gradual 1.5x–2x promotions keep your nervous system and Execution Sco"
+        }
+      ]
+    }
+  ]
+}

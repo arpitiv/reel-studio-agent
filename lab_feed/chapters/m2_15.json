@@ -1,0 +1,262 @@
+{
+  "chapter_id": "m2_15",
+  "mod_id": "m2",
+  "title": "Continuation Chart Patterns (Flags, Triangles & Cup and Handle)",
+  "title_hi": "कंटिन्यूएशन चार्ट पैटर्न (फ्लैग्स, ट्रायंगल्स और कप एंड हैंडल)",
+  "engine": "candle_trade_sim",
+  "last_verified": "2026-12",
+  "country_pack": false,
+  "disclaimer": "Educational simulation only — not investment advice.",
+  "beats": [
+    {
+      "id": "b1",
+      "label": "The Water Break: What Cont",
+      "aira_caption": "Not every pause means the trend is ending. Sometimes a runner simply stops for a sip of water before sprinting the next kilomete",
+      "aira_caption_gl": "Not every pause means the trend is ending. Sometimes a runner simply stops for a sip of water before sprinting the next kilomete",
+      "audio_script_in": "Hi, main AIRA hoon! Aaj hum seekhenge Continuation Chart Patterns (Flags, Triangles & Cup and Handle). Not every pause means the trend is ending. Sometimes a runner simply stops for a sip of water before sprinting the next kilometer. Neeche Answer tap karke apna instinct check karo.",
+      "audio_script_gl": "Hi, I am AIRA! Today we explore Continuation Chart Patterns (Flags, Triangles & Cup and Handle). Not every pause means the trend is ending. Sometimes a runner simply stops for a sip of water before sprinting the next kilometer. Tap Answer below to test your instinct.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean visual metaphor representing The Water Break: What Continuation Patterns Are in personal finance and markets, sleek glass and matte-slate 3D objects",
+      "audio_url_in": "audio/m2_15_b1_in.mp3",
+      "audio_url_gl": "audio/m2_15_b1_gl.mp3",
+      "visual_url": "img/m2_15_b1.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "M2 · INSTINCT HOOK",
+        "headline_in": "The Water Break: What Continuation Patterns Are",
+        "headline_gl": "The Water Break: What Continuation Patterns Are",
+        "cards": [
+          {
+            "k": "Topic",
+            "v": "Beat 1/3"
+          },
+          {
+            "k": "Mode",
+            "v": "Easy"
+          },
+          {
+            "k": "Focus",
+            "v": "Intuition"
+          }
+        ]
+      },
+      "prompt": "A stock surges from ₹300 to ₹360 on heavy volume, then drifts calmly between ₹360 and ₹344 for 8 days on shrinking volume before b",
+      "prompt_gl": "A stock surges from ₹300 to ₹360 on heavy volume, then drifts calmly between ₹360 and ₹344 for 8 days on shrinking volume before b",
+      "options": [
+        {
+          "id": "o1",
+          "label": "A textbook Bull Flag continuation pattern signaling the Uptrend is resuming",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "A sharp high-volume pole followed by a tight, low-volume slanted rest and a high-volume breakout is a classic Bull Flag."
+        },
+        {
+          "id": "o2",
+          "label": "A Head & Shoulders top signaling an immediate crash",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! A sharp high-volume pole followed by a tight, low-volume slanted rest and a high-volume breakout is a classic Bull Flag."
+        },
+        {
+          "id": "o3",
+          "label": "A Bear Flag inside a Downtrend",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! A sharp high-volume pole followed by a tight, low-volume slanted rest and a high-volume breakout is a classic Bull Flag."
+        },
+        {
+          "id": "o4",
+          "label": "An Exhaustion Gap",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! A sharp high-volume pole followed by a tight, low-volume slanted rest and a high-volume breakout is a classic Bull Flag."
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "label": "Ascending Triangle: Flat C",
+      "aira_caption": "Ab khud interactive board par try karo: Ascending Triangle: Flat Ceiling, Rising Floor",
+      "aira_caption_gl": "Now try the interactive board yourself: Ascending Triangle: Flat Ceiling, Rising Floor",
+      "audio_script_in": "Ab khud try karo! Is interactive board par Ascending Triangle: Flat Ceiling, Rising Floor ka concept haath se test karo, aur phir neeche Answer tap karo.",
+      "audio_script_gl": "Now try it yourself! Interact with the live board for Ascending Triangle: Flat Ceiling, Rising Floor, then tap Answer below to check your understanding.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean 3D glowing translucent charts and geometric financial blocks representing Ascending Triangle: Flat Ceiling, Rising Floor",
+      "audio_url_in": "audio/m2_15_b2_in.mp3",
+      "audio_url_gl": "audio/m2_15_b2_gl.mp3",
+      "visual_url": "img/m2_15_b2.webp",
+      "engine": "candle_trade_sim",
+      "diagram": {
+        "candles": [
+          [
+            100,
+            105,
+            99,
+            104
+          ],
+          [
+            104,
+            109,
+            103,
+            108
+          ],
+          [
+            108,
+            112,
+            107,
+            109
+          ],
+          [
+            109,
+            115,
+            108,
+            110
+          ],
+          [
+            110,
+            111,
+            104,
+            105
+          ],
+          [
+            105,
+            107,
+            100,
+            101
+          ],
+          [
+            101,
+            104,
+            98,
+            103
+          ],
+          [
+            103,
+            108,
+            102,
+            107
+          ],
+          [
+            107,
+            113,
+            106,
+            112
+          ],
+          [
+            112,
+            118,
+            111,
+            117
+          ]
+        ],
+        "badge": "HISTORICAL REGIME · CONTINUATION CHART PATTERNS "
+      },
+      "prompt": "You spot a clean Symmetrical Triangle where both highs and lows are squeezing tightly toward a tip. What is the smartest way to ha",
+      "prompt_gl": "You spot a clean Symmetrical Triangle where both highs and lows are squeezing tightly toward a tip. What is the smartest way to ha",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Guess upward and buy right in the middle of the triangle before anything breaks",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Symmetrical Triangles show balanced compression where neither side has won yet — waiting for the high-volume breakout lets the market r"
+        },
+        {
+          "id": "o2",
+          "label": "Guess downward and short-sell blindly",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Symmetrical Triangles show balanced compression where neither side has won yet — waiting for the high-volume breakout lets the market r"
+        },
+        {
+          "id": "o3",
+          "label": "Delete the chart because triangles never break out",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Symmetrical Triangles show balanced compression where neither side has won yet — waiting for the high-volume breakout lets the market r"
+        },
+        {
+          "id": "o4",
+          "label": "Wait patiently without guessing, and follow whichever side wins a decisive Daily close on surgi",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Symmetrical Triangles show balanced compression where neither side has won yet — waiting for the high-volume breakout lets the market reveal the winner."
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "label": "Final Decision",
+      "aira_caption": "Final check: Apply Continuation Chart Patterns (Flags, Triangles & Cup and Handle) with discipline and clear rules.",
+      "aira_caption_gl": "Final check: Apply Continuation Chart Patterns (Flags, Triangles & Cup and Handle) with discipline and clear rules.",
+      "audio_script_in": "Ab ek final real-life decision check! Yaad rakho, Apply Continuation Chart Patterns (Flags, Triangles & Cup and Handle) with discipline and clear rules. Neeche Answer tap karke apna score lock karo.",
+      "audio_script_gl": "Time for a final real-life decision check! Remember, Apply Continuation Chart Patterns (Flags, Triangles & Cup and Handle) with discipline and clear rules. Tap Answer below to lock your score.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: sleek emerald glass shield protecting golden coins and clean geometric balance scale representing disciplined investing in The 4-Point Continuation Pattern Lock",
+      "audio_url_in": "audio/m2_15_b3_in.mp3",
+      "audio_url_gl": "audio/m2_15_b3_gl.mp3",
+      "visual_url": "img/m2_15_b3.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "FINAL DISCIPLINE CHECK",
+        "headline_in": "The 4-Point Continuation Pattern Lock",
+        "headline_gl": "The 4-Point Continuation Pattern Lock",
+        "cards": [
+          {
+            "k": "Rule",
+            "v": "Process First"
+          },
+          {
+            "k": "Risk",
+            "v": "Controlled"
+          },
+          {
+            "k": "Next",
+            "v": "Deep Read"
+          }
+        ]
+      },
+      "prompt": "Why does an Ascending Triangle (flat ₹600 ceiling + Higher Lows at ₹540, ₹562, ₹582) signal strong bullish pressure?",
+      "prompt_gl": "Why does an Ascending Triangle (flat ₹600 ceiling + Higher Lows at ₹540, ₹562, ₹582) signal strong bullish pressure?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Because buyers are giving up and stepping lower every week",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Rising Higher Lows against a flat ceiling prove buyers are growing bolder while absorbing the remaining supply at Resistance."
+        },
+        {
+          "id": "o2",
+          "label": "Because flat ceilings can never be broken",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Rising Higher Lows against a flat ceiling prove buyers are growing bolder while absorbing the remaining supply at Resistance."
+        },
+        {
+          "id": "o3",
+          "label": "Because buyers are stepping in higher and more eagerly on every dip while squeezing the fixed s",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Rising Higher Lows against a flat ceiling prove buyers are growing bolder while absorbing the remaining supply at Resistance."
+        },
+        {
+          "id": "o4",
+          "label": "Because Ascending Triangles only happen in Downtrends",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Rising Higher Lows against a flat ceiling prove buyers are growing bolder while absorbing the remaining supply at Resistance."
+        }
+      ]
+    }
+  ]
+}

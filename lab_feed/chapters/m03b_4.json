@@ -1,0 +1,216 @@
+{
+  "chapter_id": "m03b_4",
+  "mod_id": "m03b",
+  "title": "IPO Hype, Grey Market Euphoria & Post-Listing Hangovers",
+  "title_hi": "IPO हाइप, ग्रे मार्केट का भ्रम और लिस्टिंग के बाद की सच्चाई",
+  "engine": "scenario_visual_card",
+  "last_verified": "2026-12",
+  "country_pack": true,
+  "disclaimer": "Educational simulation only — not investment advice.",
+  "beats": [
+    {
+      "id": "b1",
+      "label": "Why IPOs Are Sold at the L",
+      "aira_caption": "Everyone celebrates when a famous startup rings the exchange bell on listing day — yet more than half of hyped IPOs trade below ",
+      "aira_caption_gl": "Everyone celebrates when a famous startup rings the exchange bell on listing day — yet more than half of hyped IPOs trade below ",
+      "audio_script_in": "Hi, main AIRA hoon! Aaj hum seekhenge IPO Hype, Grey Market Euphoria & Post-Listing Hangovers. Everyone celebrates when a famous startup rings the exchange bell on listing day — yet more than half of hyped IPOs trade below their listin Neeche Answer tap karke apna instinct check karo.",
+      "audio_script_gl": "Hi, I am AIRA! Today we explore IPO Hype, Grey Market Euphoria & Post-Listing Hangovers. Everyone celebrates when a famous startup rings the exchange bell on listing day — yet more than half of hyped IPOs trade below their listin Tap Answer below to test your instinct.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean visual metaphor representing Why IPOs Are Sold at the Loudest Possible Moment in personal finance and markets, sleek glass and matte-slate 3D objects",
+      "audio_url_in": "audio/m03b_4_b1_in.mp3",
+      "audio_url_gl": "audio/m03b_4_b1_gl.mp3",
+      "visual_url": "img/m03b_4_b1.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "M03B · INSTINCT HOOK",
+        "headline_in": "Why IPOs Are Sold at the Loudest Possible Moment",
+        "headline_gl": "Why IPOs Are Sold at the Loudest Possible Moment",
+        "cards": [
+          {
+            "k": "Topic",
+            "v": "Beat 1/3"
+          },
+          {
+            "k": "Mode",
+            "v": "Easy"
+          },
+          {
+            "k": "Focus",
+            "v": "Intuition"
+          }
+        ]
+      },
+      "prompt": "Why can a freshly listed stock suddenly fall 10% to 15% roughly one to three months after listing even without bad company news?",
+      "prompt_gl": "Why can a freshly listed stock suddenly fall 10% to 15% roughly one to three months after listing even without bad company news?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Because the stock exchange automatically cuts IPO prices after 30 days",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! When 30-day, 90-day, or 180-day lock-in periods end, early investors who bought much cheaper can finally sell, creating sudden supply p"
+        },
+        {
+          "id": "o2",
+          "label": "Because anchor and insider lock-in periods expire, unlocking a wave of shares for sale",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "When 30-day, 90-day, or 180-day lock-in periods end, early investors who bought much cheaper can finally sell, creating sudden supply pressure."
+        },
+        {
+          "id": "o3",
+          "label": "Because retail investors are legally forced to sell after 90 days",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! When 30-day, 90-day, or 180-day lock-in periods end, early investors who bought much cheaper can finally sell, creating sudden supply p"
+        },
+        {
+          "id": "o4",
+          "label": "Because companies always cancel dividends after three months",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! When 30-day, 90-day, or 180-day lock-in periods end, early investors who bought much cheaper can finally sell, creating sudden supply p"
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "label": "Fresh Issue vs. Offer for ",
+      "aira_caption": "Ab khud interactive board par try karo: Fresh Issue vs. Offer for Sale (OFS): Who Pockets Your Money?",
+      "aira_caption_gl": "Now try the interactive board yourself: Fresh Issue vs. Offer for Sale (OFS): Who Pockets Your Money?",
+      "audio_script_in": "Ab khud try karo! Is interactive board par Fresh Issue vs. Offer for Sale (OFS): Who Pockets Your Money? ka concept haath se test karo, aur phir neeche Answer tap karo.",
+      "audio_script_gl": "Now try it yourself! Interact with the live board for Fresh Issue vs. Offer for Sale (OFS): Who Pockets Your Money?, then tap Answer below to check your understanding.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean 3D glowing translucent charts and geometric financial blocks representing Fresh Issue vs. Offer for Sale (OFS): Who Pockets Your Money?",
+      "audio_url_in": "audio/m03b_4_b2_in.mp3",
+      "audio_url_gl": "audio/m03b_4_b2_gl.mp3",
+      "visual_url": "img/m03b_4_b2.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "IPO HYPE, GREY MARKET EUPHORIA & POS",
+        "headline_in": "Fresh Issue vs. Offer for Sale (OFS): Who Pockets Your Money?",
+        "headline_gl": "Fresh Issue vs. Offer for Sale (OFS): Who Pockets Your Money?",
+        "cards": [
+          {
+            "k": "Focus",
+            "v": "Easy Mode"
+          },
+          {
+            "k": "Step",
+            "v": "Beat 2/3"
+          },
+          {
+            "k": "Goal",
+            "v": "Clarity"
+          }
+        ]
+      },
+      "prompt": "Which statement about Grey Market Premium (GMP) is accurate?",
+      "prompt_gl": "Which statement about Grey Market Premium (GMP) is accurate?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "It is officially guaranteed by SEBI before listing day",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! GMP operates completely outside regulated exchanges with no verified order book and zero guarantee of listing-day performance."
+        },
+        {
+          "id": "o2",
+          "label": "It guarantees at least a 20% listing profit on NSE and BSE",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! GMP operates completely outside regulated exchanges with no verified order book and zero guarantee of listing-day performance."
+        },
+        {
+          "id": "o3",
+          "label": "It is an unregulated, unofficial estimate that can flip or vanish before listing morning",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "GMP operates completely outside regulated exchanges with no verified order book and zero guarantee of listing-day performance."
+        },
+        {
+          "id": "o4",
+          "label": "It measures the company's audited 5-year net profit",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! GMP operates completely outside regulated exchanges with no verified order book and zero guarantee of listing-day performance."
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "label": "Final Decision",
+      "aira_caption": "Final check: ['Sellers launch IPOs during peak market optimism — always check fundamentals behind the confetti.', 'Grey Market Premiu",
+      "aira_caption_gl": "Final check: ['Sellers launch IPOs during peak market optimism — always check fundamentals behind the confetti.', 'Grey Market Premiu",
+      "audio_script_in": "Ab ek final real-life decision check! Yaad rakho, ['Sellers launch IPOs during peak market optimism — always check fundamentals behind the confetti.', 'Grey Market Premium (GMP) is Neeche Answer tap karke apna score lock karo.",
+      "audio_script_gl": "Time for a final real-life decision check! Remember, ['Sellers launch IPOs during peak market optimism — always check fundamentals behind the confetti.', 'Grey Market Premium (GMP) is Tap Answer below to lock your score.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: sleek emerald glass shield protecting golden coins and clean geometric balance scale representing disciplined investing in Five Calm Questions Before You Touch Any New Listing",
+      "audio_url_in": "audio/m03b_4_b3_in.mp3",
+      "audio_url_gl": "audio/m03b_4_b3_gl.mp3",
+      "visual_url": "img/m03b_4_b3.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "FINAL DISCIPLINE CHECK",
+        "headline_in": "Five Calm Questions Before You Touch Any New Listing",
+        "headline_gl": "Five Calm Questions Before You Touch Any New Listing",
+        "cards": [
+          {
+            "k": "Rule",
+            "v": "Process First"
+          },
+          {
+            "k": "Risk",
+            "v": "Controlled"
+          },
+          {
+            "k": "Next",
+            "v": "Deep Read"
+          }
+        ]
+      },
+      "prompt": "What is the biggest advantage of using the 6-Month Patience Rule before investing in a hyped new listing?",
+      "prompt_gl": "What is the biggest advantage of using the 6-Month Patience Rule before investing in a hyped new listing?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Lock-in selling clears out and two real public quarterly results verify the business",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Waiting six months lets opening-day hype cool down, lock-in supply settle, and real quarterly earnings show whether management delivers."
+        },
+        {
+          "id": "o2",
+          "label": "Stock prices are legally required to be 50% cheaper after six months",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Waiting six months lets opening-day hype cool down, lock-in supply settle, and real quarterly earnings show whether management delivers"
+        },
+        {
+          "id": "o3",
+          "label": "Brokerage fees drop to zero after a stock turns six months old",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Waiting six months lets opening-day hype cool down, lock-in supply settle, and real quarterly earnings show whether management delivers"
+        },
+        {
+          "id": "o4",
+          "label": "You receive free bonus shares automatically after six months",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Waiting six months lets opening-day hype cool down, lock-in supply settle, and real quarterly earnings show whether management delivers"
+        }
+      ]
+    }
+  ]
+}

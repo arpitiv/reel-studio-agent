@@ -1,0 +1,262 @@
+{
+  "chapter_id": "m2_3",
+  "mod_id": "m2",
+  "title": "Anatomy of ONE Candlestick (The 4-Number Buyer-Seller Story)",
+  "title_hi": "एक कैंडल की पूरी बनावट (4 भावों की खरीदार-विक्रेता कहानी)",
+  "engine": "candle_trade_sim",
+  "last_verified": "2026-12",
+  "country_pack": false,
+  "disclaimer": "Educational simulation only — not investment advice.",
+  "beats": [
+    {
+      "id": "b1",
+      "label": "4 Numbers Tell the Entire ",
+      "aira_caption": "Every single candlestick on your screen hides a complete 6-hour tug-of-war inside just 4 numbers. Learn to read one candle like ",
+      "aira_caption_gl": "Every single candlestick on your screen hides a complete 6-hour tug-of-war inside just 4 numbers. Learn to read one candle like ",
+      "audio_script_in": "Hi, main AIRA hoon! Aaj hum seekhenge Anatomy of ONE Candlestick (The 4-Number Buyer-Seller Story). Every single candlestick on your screen hides a complete 6-hour tug-of-war inside just 4 numbers. Learn to read one candle like a short movi Neeche Answer tap karke apna instinct check karo.",
+      "audio_script_gl": "Hi, I am AIRA! Today we explore Anatomy of ONE Candlestick (The 4-Number Buyer-Seller Story). Every single candlestick on your screen hides a complete 6-hour tug-of-war inside just 4 numbers. Learn to read one candle like a short movi Tap Answer below to test your instinct.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean visual metaphor representing 4 Numbers Tell the Entire Day's Story (OHLC) in personal finance and markets, sleek glass and matte-slate 3D objects",
+      "audio_url_in": "audio/m2_3_b1_in.mp3",
+      "audio_url_gl": "audio/m2_3_b1_gl.mp3",
+      "visual_url": "img/m2_3_b1.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "M2 · INSTINCT HOOK",
+        "headline_in": "4 Numbers Tell the Entire Day's Story (OHLC)",
+        "headline_gl": "4 Numbers Tell the Entire Day's Story (OHLC)",
+        "cards": [
+          {
+            "k": "Topic",
+            "v": "Beat 1/3"
+          },
+          {
+            "k": "Mode",
+            "v": "Easy"
+          },
+          {
+            "k": "Focus",
+            "v": "Intuition"
+          }
+        ]
+      },
+      "prompt": "On a RED (down) candlestick, where are the Open and Close prices located?",
+      "prompt_gl": "On a RED (down) candlestick, where are the Open and Close prices located?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Open is at the top of the body, and Close is at the bottom of the body",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "A red candle means price fell during the session, so it opened higher (top of body) and closed lower (bottom of body)."
+        },
+        {
+          "id": "o2",
+          "label": "Open is at the bottom of the body, and Close is at the top",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! A red candle means price fell during the session, so it opened higher (top of body) and closed lower (bottom of body)."
+        },
+        {
+          "id": "o3",
+          "label": "Open is at the tip of the lower wick",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! A red candle means price fell during the session, so it opened higher (top of body) and closed lower (bottom of body)."
+        },
+        {
+          "id": "o4",
+          "label": "Open and Close are always equal",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! A red candle means price fell during the session, so it opened higher (top of body) and closed lower (bottom of body)."
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "label": "What Real Body Size Reveal",
+      "aira_caption": "Ab khud interactive board par try karo: What Real Body Size Reveals About Conviction",
+      "aira_caption_gl": "Now try the interactive board yourself: What Real Body Size Reveals About Conviction",
+      "audio_script_in": "Ab khud try karo! Is interactive board par What Real Body Size Reveals About Conviction ka concept haath se test karo, aur phir neeche Answer tap karo.",
+      "audio_script_gl": "Now try it yourself! Interact with the live board for What Real Body Size Reveals About Conviction, then tap Answer below to check your understanding.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean 3D glowing translucent charts and geometric financial blocks representing What Real Body Size Reveals About Conviction",
+      "audio_url_in": "audio/m2_3_b2_in.mp3",
+      "audio_url_gl": "audio/m2_3_b2_gl.mp3",
+      "visual_url": "img/m2_3_b2.webp",
+      "engine": "candle_trade_sim",
+      "diagram": {
+        "candles": [
+          [
+            100,
+            105,
+            99,
+            104
+          ],
+          [
+            104,
+            109,
+            103,
+            108
+          ],
+          [
+            108,
+            112,
+            107,
+            109
+          ],
+          [
+            109,
+            115,
+            108,
+            110
+          ],
+          [
+            110,
+            111,
+            104,
+            105
+          ],
+          [
+            105,
+            107,
+            100,
+            101
+          ],
+          [
+            101,
+            104,
+            98,
+            103
+          ],
+          [
+            103,
+            108,
+            102,
+            107
+          ],
+          [
+            107,
+            113,
+            106,
+            112
+          ],
+          [
+            112,
+            118,
+            111,
+            117
+          ]
+        ],
+        "badge": "HISTORICAL REGIME · ANATOMY OF ONE CANDLESTICK ("
+      },
+      "prompt": "A candle spans from Low ₹100 to High ₹130 and closes at ₹127. Using the 3-Zone Close Test, who finished in control?",
+      "prompt_gl": "A candle spans from Low ₹100 to High ₹130 and closes at ₹127. Using the 3-Zone Close Test, who finished in control?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Sellers crushed the candle completely",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! ₹127 sits well inside the Top Third (₹120–₹130), showing buyers held control right up to the closing bell."
+        },
+        {
+          "id": "o2",
+          "label": "Total tie with zero winner",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! ₹127 sits well inside the Top Third (₹120–₹130), showing buyers held control right up to the closing bell."
+        },
+        {
+          "id": "o3",
+          "label": "Buyers finished firmly in control in the Top Third of the range",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "₹127 sits well inside the Top Third (₹120–₹130), showing buyers held control right up to the closing bell."
+        },
+        {
+          "id": "o4",
+          "label": "Volume vanished automatically",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! ₹127 sits well inside the Top Third (₹120–₹130), showing buyers held control right up to the closing bell."
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "label": "Final Decision",
+      "aira_caption": "Final check: Apply Anatomy of ONE Candlestick (The 4-Number Buyer-Seller Story) with discipline and clear rules.",
+      "aira_caption_gl": "Final check: Apply Anatomy of ONE Candlestick (The 4-Number Buyer-Seller Story) with discipline and clear rules.",
+      "audio_script_in": "Ab ek final real-life decision check! Yaad rakho, Apply Anatomy of ONE Candlestick (The 4-Number Buyer-Seller Story) with discipline and clear rules. Neeche Answer tap karke apna score lock karo.",
+      "audio_script_gl": "Time for a final real-life decision check! Remember, Apply Anatomy of ONE Candlestick (The 4-Number Buyer-Seller Story) with discipline and clear rules. Tap Answer below to lock your score.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: sleek emerald glass shield protecting golden coins and clean geometric balance scale representing disciplined investing in Your 4-Question 5-Second Candle Decoder",
+      "audio_url_in": "audio/m2_3_b3_in.mp3",
+      "audio_url_gl": "audio/m2_3_b3_gl.mp3",
+      "visual_url": "img/m2_3_b3.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "FINAL DISCIPLINE CHECK",
+        "headline_in": "Your 4-Question 5-Second Candle Decoder",
+        "headline_gl": "Your 4-Question 5-Second Candle Decoder",
+        "cards": [
+          {
+            "k": "Rule",
+            "v": "Process First"
+          },
+          {
+            "k": "Risk",
+            "v": "Controlled"
+          },
+          {
+            "k": "Next",
+            "v": "Deep Read"
+          }
+        ]
+      },
+      "prompt": "Why can two candles with the EXACT SAME green color (+₹2 gain) tell completely opposite stories?",
+      "prompt_gl": "Why can two candles with the EXACT SAME green color (+₹2 gain) tell completely opposite stories?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Because apps randomly flip colors on Tuesdays",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Wick direction and close position reveal who won the final battle far more honestly than color alone."
+        },
+        {
+          "id": "o2",
+          "label": "Because one might have a huge lower buyer-rescue wick while the other has a huge upper seller-r",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Wick direction and close position reveal who won the final battle far more honestly than color alone."
+        },
+        {
+          "id": "o3",
+          "label": "Because green candles ignore closing prices",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Wick direction and close position reveal who won the final battle far more honestly than color alone."
+        },
+        {
+          "id": "o4",
+          "label": "Because wicks only appear on red candles",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Wick direction and close position reveal who won the final battle far more honestly than color alone."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,216 @@
+{
+  "chapter_id": "m5_5",
+  "mod_id": "m5",
+  "title": "Disposition Effect: Cutting Winners Early & Holding Losers Forever",
+  "title_hi": "डिस्पोजिशन इफेक्ट: मुनाफे वाले शेयर जल्दी बेचना और घाटे वाले पकड़कर बैठना",
+  "engine": "scenario_visual_card",
+  "last_verified": "2026-12",
+  "country_pack": false,
+  "disclaimer": "Educational simulation only — not investment advice.",
+  "beats": [
+    {
+      "id": "b1",
+      "label": "Pulling Up Your Flowers an",
+      "aira_caption": "Imagine a gardener named Kavya who plants ten saplings in her backyard.",
+      "aira_caption_gl": "Imagine a gardener named Kavya who plants ten saplings in her backyard.",
+      "audio_script_in": "Hi, main AIRA hoon! Aaj hum seekhenge Disposition Effect: Cutting Winners Early & Holding Losers Forever. Imagine a gardener named Kavya who plants ten saplings in her backyard. Neeche Answer tap karke apna instinct check karo.",
+      "audio_script_gl": "Hi, I am AIRA! Today we explore Disposition Effect: Cutting Winners Early & Holding Losers Forever. Imagine a gardener named Kavya who plants ten saplings in her backyard. Tap Answer below to test your instinct.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean visual metaphor representing Pulling Up Your Flowers and Watering Your Weeds in personal finance and markets, sleek glass and matte-slate 3D objects",
+      "audio_url_in": "audio/m5_5_b1_in.mp3",
+      "audio_url_gl": "audio/m5_5_b1_gl.mp3",
+      "visual_url": "img/m5_5_b1.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "M5 · INSTINCT HOOK",
+        "headline_in": "Pulling Up Your Flowers and Watering Your Weeds",
+        "headline_gl": "Pulling Up Your Flowers and Watering Your Weeds",
+        "cards": [
+          {
+            "k": "Topic",
+            "v": "Beat 1/3"
+          },
+          {
+            "k": "Mode",
+            "v": "Easy"
+          },
+          {
+            "k": "Focus",
+            "v": "Intuition"
+          }
+        ]
+      },
+      "prompt": "What is the Disposition Effect in stock investing?",
+      "prompt_gl": "What is the Disposition Effect in stock investing?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "The tendency to sell winning stocks too early for small gains while holding losing stocks too l",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Spot on! Shefrin & Statman (1985) defined the Disposition Effect as cutting winners too early and riding losers too long — cutting flowers and watering wee"
+        },
+        {
+          "id": "o2",
+          "label": "The habit of buying stocks only on Mondays",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Spot on! Shefrin & Statman (1985) defined the Disposition Effect as cutting winners too early and riding losers too long — cutting flow"
+        },
+        {
+          "id": "o3",
+          "label": "The practice of investing only in government bonds",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Spot on! Shefrin & Statman (1985) defined the Disposition Effect as cutting winners too early and riding losers too long — cutting flow"
+        },
+        {
+          "id": "o4",
+          "label": "The rule of risking 1% of capital per trade",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Spot on! Shefrin & Statman (1985) defined the Disposition Effect as cutting winners too early and riding losers too long — cutting flow"
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "label": "Risk-Averse in Gains, Risk",
+      "aira_caption": "Ab khud interactive board par try karo: Risk-Averse in Gains, Risk-Seeking in Losses",
+      "aira_caption_gl": "Now try the interactive board yourself: Risk-Averse in Gains, Risk-Seeking in Losses",
+      "audio_script_in": "Ab khud try karo! Is interactive board par Risk-Averse in Gains, Risk-Seeking in Losses ka concept haath se test karo, aur phir neeche Answer tap karo.",
+      "audio_script_gl": "Now try it yourself! Interact with the live board for Risk-Averse in Gains, Risk-Seeking in Losses, then tap Answer below to check your understanding.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean 3D glowing translucent charts and geometric financial blocks representing Risk-Averse in Gains, Risk-Seeking in Losses",
+      "audio_url_in": "audio/m5_5_b2_in.mp3",
+      "audio_url_gl": "audio/m5_5_b2_gl.mp3",
+      "visual_url": "img/m5_5_b2.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "DISPOSITION EFFECT: CUTTING WINNERS ",
+        "headline_in": "Risk-Averse in Gains, Risk-Seeking in Losses",
+        "headline_gl": "Risk-Averse in Gains, Risk-Seeking in Losses",
+        "cards": [
+          {
+            "k": "Focus",
+            "v": "Easy Mode"
+          },
+          {
+            "k": "Step",
+            "v": "Beat 2/3"
+          },
+          {
+            "k": "Goal",
+            "v": "Clarity"
+          }
+        ]
+      },
+      "prompt": "How does the 50/50 Scale-Out at +2R help defeat the urge to panic-sell a strong winner?",
+      "prompt_gl": "How does the 50/50 Scale-Out at +2R help defeat the urge to panic-sell a strong winner?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "It forces you to double your position size on a losing stock",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Correct! Banking half calms your nervous brain, while moving the remaining 50% to breakeven lets you ride +4R or +6R trends without str"
+        },
+        {
+          "id": "o2",
+          "label": "You bank +1R cash by selling half and move the stop on the remaining 50% to breakeven so the ru",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Correct! Banking half calms your nervous brain, while moving the remaining 50% to breakeven lets you ride +4R or +6R trends without stress."
+        },
+        {
+          "id": "o3",
+          "label": "It deletes your Stop-Loss completely so you never get stopped out",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Correct! Banking half calms your nervous brain, while moving the remaining 50% to breakeven lets you ride +4R or +6R trends without str"
+        },
+        {
+          "id": "o4",
+          "label": "It guarantees the stock will rise +100% the next morning",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Correct! Banking half calms your nervous brain, while moving the remaining 50% to breakeven lets you ride +4R or +6R trends without str"
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "label": "Final Decision",
+      "aira_caption": "Final check: Apply Disposition Effect: Cutting Winners Early & Holding Losers Forever with discipline and clear rules.",
+      "aira_caption_gl": "Final check: Apply Disposition Effect: Cutting Winners Early & Holding Losers Forever with discipline and clear rules.",
+      "audio_script_in": "Ab ek final real-life decision check! Yaad rakho, Apply Disposition Effect: Cutting Winners Early & Holding Losers Forever with discipline and clear rules. Neeche Answer tap karke apna score lock karo.",
+      "audio_script_gl": "Time for a final real-life decision check! Remember, Apply Disposition Effect: Cutting Winners Early & Holding Losers Forever with discipline and clear rules. Tap Answer below to lock your score.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: sleek emerald glass shield protecting golden coins and clean geometric balance scale representing disciplined investing in Your 4-Rule Disposition Shield: Water Flowers, Pull Weeds",
+      "audio_url_in": "audio/m5_5_b3_in.mp3",
+      "audio_url_gl": "audio/m5_5_b3_gl.mp3",
+      "visual_url": "img/m5_5_b3.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "FINAL DISCIPLINE CHECK",
+        "headline_in": "Your 4-Rule Disposition Shield: Water Flowers, Pull Weeds",
+        "headline_gl": "Your 4-Rule Disposition Shield: Water Flowers, Pull Weeds",
+        "cards": [
+          {
+            "k": "Rule",
+            "v": "Process First"
+          },
+          {
+            "k": "Risk",
+            "v": "Controlled"
+          },
+          {
+            "k": "Next",
+            "v": "Deep Read"
+          }
+        ]
+      },
+      "prompt": "During your monthly Cash-Reset Audit, you hold a stock down -35% worth ₹32,000 today. You realize you would NEVER buy it fresh wit",
+      "prompt_gl": "During your monthly Cash-Reset Audit, you hold a stock down -35% worth ₹32,000 today. You realize you would NEVER buy it fresh wit",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Hold it for 5 more years until it returns to your original buy price",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Spot on! Holding a stock you would not buy today is identical to buying it fresh every day. Free your capital from dead weeds."
+        },
+        {
+          "id": "o2",
+          "label": "Buy twice as many shares to hide the percentage loss",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Spot on! Holding a stock you would not buy today is identical to buying it fresh every day. Free your capital from dead weeds."
+        },
+        {
+          "id": "o3",
+          "label": "Sell it cleanly and redeploy the cash into a stronger opportunity instead of paying ongoing Opp",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Spot on! Holding a stock you would not buy today is identical to buying it fresh every day. Free your capital from dead weeds."
+        },
+        {
+          "id": "o4",
+          "label": "Uninstall your broker app so you do not see the red number",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Spot on! Holding a stock you would not buy today is identical to buying it fresh every day. Free your capital from dead weeds."
+        }
+      ]
+    }
+  ]
+}

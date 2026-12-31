@@ -1,0 +1,262 @@
+{
+  "chapter_id": "m2_8",
+  "mod_id": "m2",
+  "title": "Market Trends From Scratch (Uptrend, Downtrend & Sideways)",
+  "title_hi": "बिल्कुल ज़ीरो से मार्केट ट्रेंड (अपट्रेंड, डाउनट्रेंड और साइडवेज़)",
+  "engine": "candle_trade_sim",
+  "last_verified": "2026-12",
+  "country_pack": false,
+  "disclaimer": "Educational simulation only — not investment advice.",
+  "beats": [
+    {
+      "id": "b1",
+      "label": "Every Chart Is Either Up, ",
+      "aira_caption": "Every stock chart in history moves in only 3 directions — learn how to read the staircase in 3 seconds so you stop fighting the ",
+      "aira_caption_gl": "Every stock chart in history moves in only 3 directions — learn how to read the staircase in 3 seconds so you stop fighting the ",
+      "audio_script_in": "Hi, main AIRA hoon! Aaj hum seekhenge Market Trends From Scratch (Uptrend, Downtrend & Sideways). Every stock chart in history moves in only 3 directions — learn how to read the staircase in 3 seconds so you stop fighting the river. Neeche Answer tap karke apna instinct check karo.",
+      "audio_script_gl": "Hi, I am AIRA! Today we explore Market Trends From Scratch (Uptrend, Downtrend & Sideways). Every stock chart in history moves in only 3 directions — learn how to read the staircase in 3 seconds so you stop fighting the river. Tap Answer below to test your instinct.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean visual metaphor representing Every Chart Is Either Up, Down, or Sideways in personal finance and markets, sleek glass and matte-slate 3D objects",
+      "audio_url_in": "audio/m2_8_b1_in.mp3",
+      "audio_url_gl": "audio/m2_8_b1_gl.mp3",
+      "visual_url": "img/m2_8_b1.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "M2 · INSTINCT HOOK",
+        "headline_in": "Every Chart Is Either Up, Down, or Sideways",
+        "headline_gl": "Every Chart Is Either Up, Down, or Sideways",
+        "cards": [
+          {
+            "k": "Topic",
+            "v": "Beat 1/3"
+          },
+          {
+            "k": "Mode",
+            "v": "Easy"
+          },
+          {
+            "k": "Focus",
+            "v": "Intuition"
+          }
+        ]
+      },
+      "prompt": "A stock in an Uptrend peaked at ₹500 and formed a Higher Low at ₹460. It rallies to ₹485, then drops and closes at ₹448. What just",
+      "prompt_gl": "A stock in an Uptrend peaked at ₹500 and formed a Higher Low at ₹460. It rallies to ₹485, then drops and closes at ₹448. What just",
+      "options": [
+        {
+          "id": "o1",
+          "label": "It is still a normal healthy pullback because ₹448 is close to ₹460",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Failing to beat the prior peak (Lower High) and then closing below the last Higher Low officially breaks the upward staircase structure"
+        },
+        {
+          "id": "o2",
+          "label": "It is a guaranteed Sideways market for the next year",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Failing to beat the prior peak (Lower High) and then closing below the last Higher Low officially breaks the upward staircase structure"
+        },
+        {
+          "id": "o3",
+          "label": "It is the safest possible place to double your money",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Failing to beat the prior peak (Lower High) and then closing below the last Higher Low officially breaks the upward staircase structure"
+        },
+        {
+          "id": "o4",
+          "label": "The Uptrend officially broke — it printed a Lower High (₹485) and cracked below the last Higher",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Failing to beat the prior peak (Lower High) and then closing below the last Higher Low officially breaks the upward staircase structure."
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "label": "Lower Highs & Lower Lows: ",
+      "aira_caption": "Ab khud interactive board par try karo: Lower Highs & Lower Lows: Why Cheap Gets Cheaper",
+      "aira_caption_gl": "Now try the interactive board yourself: Lower Highs & Lower Lows: Why Cheap Gets Cheaper",
+      "audio_script_in": "Ab khud try karo! Is interactive board par Lower Highs & Lower Lows: Why Cheap Gets Cheaper ka concept haath se test karo, aur phir neeche Answer tap karo.",
+      "audio_script_gl": "Now try it yourself! Interact with the live board for Lower Highs & Lower Lows: Why Cheap Gets Cheaper, then tap Answer below to check your understanding.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean 3D glowing translucent charts and geometric financial blocks representing Lower Highs & Lower Lows: Why Cheap Gets Cheaper",
+      "audio_url_in": "audio/m2_8_b2_in.mp3",
+      "audio_url_gl": "audio/m2_8_b2_gl.mp3",
+      "visual_url": "img/m2_8_b2.webp",
+      "engine": "candle_trade_sim",
+      "diagram": {
+        "candles": [
+          [
+            120,
+            122,
+            117,
+            118
+          ],
+          [
+            118,
+            120,
+            114,
+            115
+          ],
+          [
+            115,
+            117,
+            111,
+            112
+          ],
+          [
+            112,
+            115,
+            109,
+            114
+          ],
+          [
+            114,
+            116,
+            108,
+            109
+          ],
+          [
+            109,
+            111,
+            103,
+            104
+          ],
+          [
+            104,
+            107,
+            101,
+            106
+          ],
+          [
+            106,
+            112,
+            105,
+            111
+          ],
+          [
+            111,
+            116,
+            110,
+            115
+          ],
+          [
+            115,
+            121,
+            114,
+            120
+          ]
+        ],
+        "badge": "HISTORICAL REGIME · MARKET TRENDS FROM SCRATCH ("
+      },
+      "prompt": "If a stock falls 50% (from ₹400 down to ₹200), how much percentage gain does it need just to get back to ₹400?",
+      "prompt_gl": "If a stock falls 50% (from ₹400 down to ₹200), how much percentage gain does it need just to get back to ₹400?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "50% gain",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! From ₹200, a 50% gain only adds ₹100 (reaching ₹300). You need a full +100% double (+₹200) to recover a 50% loss — which is why avoidin"
+        },
+        {
+          "id": "o2",
+          "label": "100% gain (it has to double from ₹200 to ₹400)",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "From ₹200, a 50% gain only adds ₹100 (reaching ₹300). You need a full +100% double (+₹200) to recover a 50% loss — which is why avoiding Downtrends matters"
+        },
+        {
+          "id": "o3",
+          "label": "25% gain",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! From ₹200, a 50% gain only adds ₹100 (reaching ₹300). You need a full +100% double (+₹200) to recover a 50% loss — which is why avoidin"
+        },
+        {
+          "id": "o4",
+          "label": "75% gain",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! From ₹200, a 50% gain only adds ₹100 (reaching ₹300). You need a full +100% double (+₹200) to recover a 50% loss — which is why avoidin"
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "label": "Final Decision",
+      "aira_caption": "Final check: Apply Market Trends From Scratch (Uptrend, Downtrend & Sideways) with discipline and clear rules.",
+      "aira_caption_gl": "Final check: Apply Market Trends From Scratch (Uptrend, Downtrend & Sideways) with discipline and clear rules.",
+      "audio_script_in": "Ab ek final real-life decision check! Yaad rakho, Apply Market Trends From Scratch (Uptrend, Downtrend & Sideways) with discipline and clear rules. Neeche Answer tap karke apna score lock karo.",
+      "audio_script_gl": "Time for a final real-life decision check! Remember, Apply Market Trends From Scratch (Uptrend, Downtrend & Sideways) with discipline and clear rules. Tap Answer below to lock your score.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: sleek emerald glass shield protecting golden coins and clean geometric balance scale representing disciplined investing in Halfway Through Module 5 — Strong Zero-to-Pro Base!",
+      "audio_url_in": "audio/m2_8_b3_in.mp3",
+      "audio_url_gl": "audio/m2_8_b3_gl.mp3",
+      "visual_url": "img/m2_8_b3.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "FINAL DISCIPLINE CHECK",
+        "headline_in": "Halfway Through Module 5 — Strong Zero-to-Pro Base!",
+        "headline_gl": "Halfway Through Module 5 — Strong Zero-to-Pro Base!",
+        "cards": [
+          {
+            "k": "Rule",
+            "v": "Process First"
+          },
+          {
+            "k": "Risk",
+            "v": "Controlled"
+          },
+          {
+            "k": "Next",
+            "v": "Deep Read"
+          }
+        ]
+      },
+      "prompt": "Which setup puts the market's current firmly on a beginner's side?",
+      "prompt_gl": "Which setup puts the market's current firmly on a beginner's side?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "A clean Hammer or Bullish Engulfing forming at a calm Higher Low pullback INSIDE an Uptrend",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Combining an Uptrend's tailwind with a calm Higher Low pullback and a confirmed bullish candle aligns both the big current and the immediate spark."
+        },
+        {
+          "id": "o2",
+          "label": "Buying a stock down 70% purely because 'it used to be expensive!'",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Combining an Uptrend's tailwind with a calm Higher Low pullback and a confirmed bullish candle aligns both the big current and the imme"
+        },
+        {
+          "id": "o3",
+          "label": "Buying near the ceiling of a flat Sideways range",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Combining an Uptrend's tailwind with a calm Higher Low pullback and a confirmed bullish candle aligns both the big current and the imme"
+        },
+        {
+          "id": "o4",
+          "label": "Buying every small green candle inside a steep Downtrend",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Combining an Uptrend's tailwind with a calm Higher Low pullback and a confirmed bullish candle aligns both the big current and the imme"
+        }
+      ]
+    }
+  ]
+}

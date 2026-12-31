@@ -1,0 +1,262 @@
+{
+  "chapter_id": "m2_12",
+  "mod_id": "m2",
+  "title": "Volume Basics (The Lie Detector Under Every Candle)",
+  "title_hi": "वॉल्यूम की बुनियाद (हर कैंडल के नीचे छिपा झूठ पकड़ने वाला यंत्र)",
+  "engine": "candle_trade_sim",
+  "last_verified": "2026-12",
+  "country_pack": false,
+  "disclaimer": "Educational simulation only — not investment advice.",
+  "beats": [
+    {
+      "id": "b1",
+      "label": "Shop Customers: What Volum",
+      "aira_caption": "Price tells you WHAT moved; Volume tells you HOW MANY serious people backed it — learn to read the bars beneath every chart.",
+      "aira_caption_gl": "Price tells you WHAT moved; Volume tells you HOW MANY serious people backed it — learn to read the bars beneath every chart.",
+      "audio_script_in": "Hi, main AIRA hoon! Aaj hum seekhenge Volume Basics (The Lie Detector Under Every Candle). Price tells you WHAT moved; Volume tells you HOW MANY serious people backed it — learn to read the bars beneath every chart. Neeche Answer tap karke apna instinct check karo.",
+      "audio_script_gl": "Hi, I am AIRA! Today we explore Volume Basics (The Lie Detector Under Every Candle). Price tells you WHAT moved; Volume tells you HOW MANY serious people backed it — learn to read the bars beneath every chart. Tap Answer below to test your instinct.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean visual metaphor representing Shop Customers: What Volume Actually Counts in personal finance and markets, sleek glass and matte-slate 3D objects",
+      "audio_url_in": "audio/m2_12_b1_in.mp3",
+      "audio_url_gl": "audio/m2_12_b1_gl.mp3",
+      "visual_url": "img/m2_12_b1.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "M2 · INSTINCT HOOK",
+        "headline_in": "Shop Customers: What Volume Actually Counts",
+        "headline_gl": "Shop Customers: What Volume Actually Counts",
+        "cards": [
+          {
+            "k": "Topic",
+            "v": "Beat 1/3"
+          },
+          {
+            "k": "Mode",
+            "v": "Easy"
+          },
+          {
+            "k": "Focus",
+            "v": "Intuition"
+          }
+        ]
+      },
+      "prompt": "What does a tall BRIGHT-GREEN volume bar actually mean?",
+      "prompt_gl": "What does a tall BRIGHT-GREEN volume bar actually mean?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Heavy trading occurred AND buyers were more aggressive, closing price higher than it opened (ev",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Every trade always has both a buyer and a seller; the green bar copies the candle's upward close and shows aggressive buying demand."
+        },
+        {
+          "id": "o2",
+          "label": "100% of people were buying and zero people were selling that day",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Every trade always has both a buyer and a seller; the green bar copies the candle's upward close and shows aggressive buying demand."
+        },
+        {
+          "id": "o3",
+          "label": "The stock is guaranteed to go up for the next 30 days",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Every trade always has both a buyer and a seller; the green bar copies the candle's upward close and shows aggressive buying demand."
+        },
+        {
+          "id": "o4",
+          "label": "Only retail students traded the stock that day",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Every trade always has both a buyer and a seller; the green bar copies the candle's upward close and shows aggressive buying demand."
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "label": "Price + Volume: The 4 Hone",
+      "aira_caption": "Ab khud interactive board par try karo: Price + Volume: The 4 Honest Signals",
+      "aira_caption_gl": "Now try the interactive board yourself: Price + Volume: The 4 Honest Signals",
+      "audio_script_in": "Ab khud try karo! Is interactive board par Price + Volume: The 4 Honest Signals ka concept haath se test karo, aur phir neeche Answer tap karo.",
+      "audio_script_gl": "Now try it yourself! Interact with the live board for Price + Volume: The 4 Honest Signals, then tap Answer below to check your understanding.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean 3D glowing translucent charts and geometric financial blocks representing Price + Volume: The 4 Honest Signals",
+      "audio_url_in": "audio/m2_12_b2_in.mp3",
+      "audio_url_gl": "audio/m2_12_b2_gl.mp3",
+      "visual_url": "img/m2_12_b2.webp",
+      "engine": "candle_trade_sim",
+      "diagram": {
+        "candles": [
+          [
+            100,
+            105,
+            99,
+            104
+          ],
+          [
+            104,
+            109,
+            103,
+            108
+          ],
+          [
+            108,
+            112,
+            107,
+            109
+          ],
+          [
+            109,
+            115,
+            108,
+            110
+          ],
+          [
+            110,
+            111,
+            104,
+            105
+          ],
+          [
+            105,
+            107,
+            100,
+            101
+          ],
+          [
+            101,
+            104,
+            98,
+            103
+          ],
+          [
+            103,
+            108,
+            102,
+            107
+          ],
+          [
+            107,
+            113,
+            106,
+            112
+          ],
+          [
+            112,
+            118,
+            111,
+            117
+          ]
+        ],
+        "badge": "HISTORICAL REGIME · VOLUME BASICS (THE LIE DETEC"
+      },
+      "prompt": "Stock A (₹10/share) trades 1,00,000 shares today. Stock B (₹1,000/share) trades 50,000 shares today. Which stock had MORE real mon",
+      "prompt_gl": "Stock A (₹10/share) trades 1,00,000 shares today. Stock B (₹1,000/share) trades 50,000 shares today. Which stock had MORE real mon",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Stock A because 1,00,000 is bigger than 50,000",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Always multiply Shares x Price: Stock B traded ₹5 crore (50,000 x ₹1,000), which is 50 times more real money than Stock A's ₹10 lakh (1"
+        },
+        {
+          "id": "o2",
+          "label": "Both are exactly equal",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Always multiply Shares x Price: Stock B traded ₹5 crore (50,000 x ₹1,000), which is 50 times more real money than Stock A's ₹10 lakh (1"
+        },
+        {
+          "id": "o3",
+          "label": "Neither — share price never affects traded value",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Always multiply Shares x Price: Stock B traded ₹5 crore (50,000 x ₹1,000), which is 50 times more real money than Stock A's ₹10 lakh (1"
+        },
+        {
+          "id": "o4",
+          "label": "Stock B by 50x (₹5 crore turnover vs only ₹10 lakh for Stock A)",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Always multiply Shares x Price: Stock B traded ₹5 crore (50,000 x ₹1,000), which is 50 times more real money than Stock A's ₹10 lakh (1,00,000 x ₹10)."
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "label": "Final Decision",
+      "aira_caption": "Final check: Apply Volume Basics (The Lie Detector Under Every Candle) with discipline and clear rules.",
+      "aira_caption_gl": "Final check: Apply Volume Basics (The Lie Detector Under Every Candle) with discipline and clear rules.",
+      "audio_script_in": "Ab ek final real-life decision check! Yaad rakho, Apply Volume Basics (The Lie Detector Under Every Candle) with discipline and clear rules. Neeche Answer tap karke apna score lock karo.",
+      "audio_script_gl": "Time for a final real-life decision check! Remember, Apply Volume Basics (The Lie Detector Under Every Candle) with discipline and clear rules. Tap Answer below to lock your score.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: sleek emerald glass shield protecting golden coins and clean geometric balance scale representing disciplined investing in The 3-Line Volume Master Summary",
+      "audio_url_in": "audio/m2_12_b3_in.mp3",
+      "audio_url_gl": "audio/m2_12_b3_gl.mp3",
+      "visual_url": "img/m2_12_b3.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "FINAL DISCIPLINE CHECK",
+        "headline_in": "The 3-Line Volume Master Summary",
+        "headline_gl": "The 3-Line Volume Master Summary",
+        "cards": [
+          {
+            "k": "Rule",
+            "v": "Process First"
+          },
+          {
+            "k": "Risk",
+            "v": "Controlled"
+          },
+          {
+            "k": "Next",
+            "v": "Deep Read"
+          }
+        ]
+      },
+      "prompt": "After a hype stock doubles in three weeks, it suddenly prints its tallest 5x volume bar of the year alongside a long upper wick (S",
+      "prompt_gl": "After a hype stock doubles in three weeks, it suddenly prints its tallest 5x volume bar of the year alongside a long upper wick (S",
+      "options": [
+        {
+          "id": "o1",
+          "label": "A fresh low-risk starting base",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Monster 5x volume after a vertical double with upper rejection is classic Buying Climax exhaustion — the opposite of a fresh base break"
+        },
+        {
+          "id": "o2",
+          "label": "A possible Buying Climax / exhaustion top where late FOMO crowds bought while early smart money",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Monster 5x volume after a vertical double with upper rejection is classic Buying Climax exhaustion — the opposite of a fresh base breakout."
+        },
+        {
+          "id": "o3",
+          "label": "A quiet healthy pullback with zero selling",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Monster 5x volume after a vertical double with upper rejection is classic Buying Climax exhaustion — the opposite of a fresh base break"
+        },
+        {
+          "id": "o4",
+          "label": "A guaranteed 10x rally starting tomorrow morning",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Monster 5x volume after a vertical double with upper rejection is classic Buying Climax exhaustion — the opposite of a fresh base break"
+        }
+      ]
+    }
+  ]
+}

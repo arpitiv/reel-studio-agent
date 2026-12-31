@@ -1,0 +1,200 @@
+{
+  "chapter_id": "m10_8",
+  "mod_id": "m10",
+  "title": "Protecting Generational Wealth: Nominations, Wills, Estate Basics & Scam-Proofing",
+  "title_hi": "पीढ़ियों की संपत्ति की रक्षा: नॉमिनेशन, वसीयत, एस्टेट के मूल नियम और घोटालों से बचाव",
+  "engine": "allocation_buckets",
+  "last_verified": "2026-12",
+  "country_pack": false,
+  "disclaimer": "Educational simulation only — not investment advice.",
+  "beats": [
+    {
+      "id": "b1",
+      "label": "Why Building Wealth Is Onl",
+      "aira_caption": "Over ₹1,00,000 crore of Indian families' hard-earned bank deposits, shares, and mutual funds sit UNCLAIMED simply because famili",
+      "aira_caption_gl": "Over ₹1,00,000 crore of Indian families' hard-earned bank deposits, shares, and mutual funds sit UNCLAIMED simply because famili",
+      "audio_script_in": "Hi, main AIRA hoon! Aaj hum seekhenge Protecting Generational Wealth: Nominations, Wills, Estate Basics & Scam-Proofing. Over ₹1,00,000 crore of Indian families' hard-earned bank deposits, shares, and mutual funds sit UNCLAIMED simply because families never kne Neeche Answer tap karke apna instinct check karo.",
+      "audio_script_gl": "Hi, I am AIRA! Today we explore Protecting Generational Wealth: Nominations, Wills, Estate Basics & Scam-Proofing. Over ₹1,00,000 crore of Indian families' hard-earned bank deposits, shares, and mutual funds sit UNCLAIMED simply because families never kne Tap Answer below to test your instinct.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean visual metaphor representing Why Building Wealth Is Only Half the Job — Protecting & Transferring It Is the Other Half in personal finance and markets, sleek glass and matte-slate 3D objects",
+      "audio_url_in": "audio/m10_8_b1_in.mp3",
+      "audio_url_gl": "audio/m10_8_b1_gl.mp3",
+      "visual_url": "img/m10_8_b1.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "M10 · INSTINCT HOOK",
+        "headline_in": "Why Building Wealth Is Only Half the Job — Protecting & Transfer",
+        "headline_gl": "Why Building Wealth Is Only Half the Job — Protecting & Transfer",
+        "cards": [
+          {
+            "k": "Topic",
+            "v": "Beat 1/3"
+          },
+          {
+            "k": "Mode",
+            "v": "Easy"
+          },
+          {
+            "k": "Focus",
+            "v": "Intuition"
+          }
+        ]
+      },
+      "prompt": "Your uncle receives a panicked WhatsApp video call from someone in a police uniform claiming he is under 'Digital Arrest' and must",
+      "prompt_gl": "Your uncle receives a panicked WhatsApp video call from someone in a police uniform claiming he is under 'Digital Arrest' and must",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Hang up immediately — there is NO 'Digital Arrest' in Indian law; block the number and report o",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Urgency + Secrecy + Money Transfer is ALWAYS a 100% scam. 'Digital Arrest' does not exist in Indian law, and real authorities never ask citizens to transfe"
+        },
+        {
+          "id": "o2",
+          "label": "Transfer ₹3 lakh right away so the verification finishes quickly",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Urgency + Secrecy + Money Transfer is ALWAYS a 100% scam. 'Digital Arrest' does not exist in Indian law, and real authorities never ask"
+        },
+        {
+          "id": "o3",
+          "label": "Install AnyDesk screen-sharing so the officer can inspect his bank app",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Urgency + Secrecy + Money Transfer is ALWAYS a 100% scam. 'Digital Arrest' does not exist in Indian law, and real authorities never ask"
+        },
+        {
+          "id": "o4",
+          "label": "Read out his bank OTP and Aadhaar number on the video call",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Urgency + Secrecy + Money Transfer is ALWAYS a 100% scam. 'Digital Arrest' does not exist in Indian law, and real authorities never ask"
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "label": "Writing a Valid Will Is Fa",
+      "aira_caption": "Ab khud interactive board par try karo: Writing a Valid Will Is Far Simpler Than Movies Make It Look",
+      "aira_caption_gl": "Now try the interactive board yourself: Writing a Valid Will Is Far Simpler Than Movies Make It Look",
+      "audio_script_in": "Ab khud try karo! Is interactive board par Writing a Valid Will Is Far Simpler Than Movies Make It Look ka concept haath se test karo, aur phir neeche Answer tap karo.",
+      "audio_script_gl": "Now try it yourself! Interact with the live board for Writing a Valid Will Is Far Simpler Than Movies Make It Look, then tap Answer below to check your understanding.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean 3D glowing translucent charts and geometric financial blocks representing Writing a Valid Will Is Far Simpler Than Movies Make It Look",
+      "audio_url_in": "audio/m10_8_b2_in.mp3",
+      "audio_url_gl": "audio/m10_8_b2_gl.mp3",
+      "visual_url": "img/m10_8_b2.webp",
+      "engine": "allocation_buckets",
+      "diagram": {
+        "default_eq": 60
+      },
+      "prompt": "What should NEVER be written in plain text inside your printed 1-Page Family Emergency Binder?",
+      "prompt_gl": "What should NEVER be written in plain text inside your printed 1-Page Family Emergency Binder?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "The names of your banks and insurance companies",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Your Emergency Binder maps WHERE accounts and policies live so loved ones can claim them legally — never expose raw PINs or passwords i"
+        },
+        {
+          "id": "o2",
+          "label": "Your raw ATM PINs, UPI PINs, or net-banking passwords",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Your Emergency Binder maps WHERE accounts and policies live so loved ones can claim them legally — never expose raw PINs or passwords in plain text where t"
+        },
+        {
+          "id": "o3",
+          "label": "Your Term Life and Health Insurance policy numbers",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Your Emergency Binder maps WHERE accounts and policies live so loved ones can claim them legally — never expose raw PINs or passwords i"
+        },
+        {
+          "id": "o4",
+          "label": "The phone number of your family Chartered Accountant or trusted emergency contact",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Your Emergency Binder maps WHERE accounts and policies live so loved ones can claim them legally — never expose raw PINs or passwords i"
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "label": "Final Decision",
+      "aira_caption": "Final check: Apply Protecting Generational Wealth: Nominations, Wills, Estate Basics & Scam-Proofing with discipline and clear rules.",
+      "aira_caption_gl": "Final check: Apply Protecting Generational Wealth: Nominations, Wills, Estate Basics & Scam-Proofing with discipline and clear rules.",
+      "audio_script_in": "Ab ek final real-life decision check! Yaad rakho, Apply Protecting Generational Wealth: Nominations, Wills, Estate Basics & Scam-Proofing with discipline and clear rules. Neeche Answer tap karke apna score lock karo.",
+      "audio_script_gl": "Time for a final real-life decision check! Remember, Apply Protecting Generational Wealth: Nominations, Wills, Estate Basics & Scam-Proofing with discipline and clear rules. Tap Answer below to lock your score.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: sleek emerald glass shield protecting golden coins and clean geometric balance scale representing disciplined investing in You Are Now a Certified Wealth Architect: Your 8-Pillar Master Blueprint",
+      "audio_url_in": "audio/m10_8_b3_in.mp3",
+      "audio_url_gl": "audio/m10_8_b3_gl.mp3",
+      "visual_url": "img/m10_8_b3.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "FINAL DISCIPLINE CHECK",
+        "headline_in": "You Are Now a Certified Wealth Architect: Your 8-Pillar Master B",
+        "headline_gl": "You Are Now a Certified Wealth Architect: Your 8-Pillar Master B",
+        "cards": [
+          {
+            "k": "Rule",
+            "v": "Process First"
+          },
+          {
+            "k": "Risk",
+            "v": "Controlled"
+          },
+          {
+            "k": "Next",
+            "v": "Deep Read"
+          }
+        ]
+      },
+      "prompt": "Why should you keep a separate low-balance 'Daily Spending Bank Account' for QR-code UPI apps rather than linking your main ₹10 la",
+      "prompt_gl": "Why should you keep a separate low-balance 'Daily Spending Bank Account' for QR-code UPI apps rather than linking your main ₹10 la",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Because UPI apps refuse to work on accounts with more than ₹5,000",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Just like watertight submarine bulkheads, isolating daily spending (₹5k–₹15k) from your main wealth vault caps worst-case fraud exposur"
+        },
+        {
+          "id": "o2",
+          "label": "Because banks pay 20% extra interest on spending accounts",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Just like watertight submarine bulkheads, isolating daily spending (₹5k–₹15k) from your main wealth vault caps worst-case fraud exposur"
+        },
+        {
+          "id": "o3",
+          "label": "Watertight compartmentalization — even if your daily phone or card is compromised, your core we",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Just like watertight submarine bulkheads, isolating daily spending (₹5k–₹15k) from your main wealth vault caps worst-case fraud exposure dramatically."
+        },
+        {
+          "id": "o4",
+          "label": "Because SEBI bans having only one bank account",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Just like watertight submarine bulkheads, isolating daily spending (₹5k–₹15k) from your main wealth vault caps worst-case fraud exposur"
+        }
+      ]
+    }
+  ]
+}

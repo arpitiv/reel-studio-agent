@@ -1,0 +1,201 @@
+{
+  "chapter_id": "m8_3",
+  "mod_id": "m8",
+  "title": "Futures Pricing, Contango, Backwardation & Hedging a Portfolio",
+  "title_hi": "फ़्यूचर्स कीमत, कॉन्टैंगो, बैकवर्डेशन और पोर्टफ़ोलियो हेजिंग की कला",
+  "engine": "options_payoff_lab",
+  "last_verified": "2026-12",
+  "country_pack": true,
+  "disclaimer": "Educational simulation only — not investment advice.",
+  "beats": [
+    {
+      "id": "b1",
+      "label": "Why Is Nifty Futures at 24",
+      "aira_caption": "Why does Nifty Futures trade 120 points above Spot — and how do Arbitrage Funds earn steady 7%–8% returns with zero market direc",
+      "aira_caption_gl": "Why does Nifty Futures trade 120 points above Spot — and how do Arbitrage Funds earn steady 7%–8% returns with zero market direc",
+      "audio_script_in": "Hi, main AIRA hoon! Aaj hum seekhenge Futures Pricing, Contango, Backwardation & Hedging a Portfolio. Why does Nifty Futures trade 120 points above Spot — and how do Arbitrage Funds earn steady 7%–8% returns with zero market direction? Master Neeche Answer tap karke apna instinct check karo.",
+      "audio_script_gl": "Hi, I am AIRA! Today we explore Futures Pricing, Contango, Backwardation & Hedging a Portfolio. Why does Nifty Futures trade 120 points above Spot — and how do Arbitrage Funds earn steady 7%–8% returns with zero market direction? Master Tap Answer below to test your instinct.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean visual metaphor representing Why Is Nifty Futures at 24,120 When Nifty Spot Is 24,000? in personal finance and markets, sleek glass and matte-slate 3D objects",
+      "audio_url_in": "audio/m8_3_b1_in.mp3",
+      "audio_url_gl": "audio/m8_3_b1_gl.mp3",
+      "visual_url": "img/m8_3_b1.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "M8 · INSTINCT HOOK",
+        "headline_in": "Why Is Nifty Futures at 24,120 When Nifty Spot Is 24,000?",
+        "headline_gl": "Why Is Nifty Futures at 24,120 When Nifty Spot Is 24,000?",
+        "cards": [
+          {
+            "k": "Topic",
+            "v": "Beat 1/3"
+          },
+          {
+            "k": "Mode",
+            "v": "Easy"
+          },
+          {
+            "k": "Focus",
+            "v": "Intuition"
+          }
+        ]
+      },
+      "prompt": "You hold a ₹20,00,000 mid-cap stock portfolio with a Portfolio Beta of 1.3. How much Nifty 50 Futures value should you short for a",
+      "prompt_gl": "You hold a ₹20,00,000 mid-cap stock portfolio with a Portfolio Beta of 1.3. How much Nifty 50 Futures value should you short for a",
+      "options": [
+        {
+          "id": "o1",
+          "label": "₹10,00,000",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Required Futures Hedge = Portfolio Value × Beta = ₹20,00,000 × 1.3 = ₹26,00,000, because a 1.3-Beta portfolio moves 1.3x faster than th"
+        },
+        {
+          "id": "o2",
+          "label": "₹13,00,000",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Required Futures Hedge = Portfolio Value × Beta = ₹20,00,000 × 1.3 = ₹26,00,000, because a 1.3-Beta portfolio moves 1.3x faster than th"
+        },
+        {
+          "id": "o3",
+          "label": "₹20,00,000",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Required Futures Hedge = Portfolio Value × Beta = ₹20,00,000 × 1.3 = ₹26,00,000, because a 1.3-Beta portfolio moves 1.3x faster than th"
+        },
+        {
+          "id": "o4",
+          "label": "₹26,00,000 (Portfolio Value ₹20L × Beta 1.3)",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Required Futures Hedge = Portfolio Value × Beta = ₹20,00,000 × 1.3 = ₹26,00,000, because a 1.3-Beta portfolio moves 1.3x faster than the index."
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "label": "Contango: When Future Mont",
+      "aira_caption": "Ab khud interactive board par try karo: Contango: When Future Months Cost More Than Today",
+      "aira_caption_gl": "Now try the interactive board yourself: Contango: When Future Months Cost More Than Today",
+      "audio_script_in": "Ab khud try karo! Is interactive board par Contango: When Future Months Cost More Than Today ka concept haath se test karo, aur phir neeche Answer tap karo.",
+      "audio_script_gl": "Now try it yourself! Interact with the live board for Contango: When Future Months Cost More Than Today, then tap Answer below to check your understanding.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean 3D glowing translucent charts and geometric financial blocks representing Contango: When Future Months Cost More Than Today",
+      "audio_url_in": "audio/m8_3_b2_in.mp3",
+      "audio_url_gl": "audio/m8_3_b2_gl.mp3",
+      "visual_url": "img/m8_3_b2.webp",
+      "engine": "options_payoff_lab",
+      "diagram": {
+        "strike": 100,
+        "premium": 5
+      },
+      "prompt": "What ALWAYS happens to the Basis (the price gap between Futures and Spot) by 3:30 PM on Expiry Day?",
+      "prompt_gl": "What ALWAYS happens to the Basis (the price gap between Futures and Spot) by 3:30 PM on Expiry Day?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "It shrinks to exactly ₹0 as Futures and Spot converge to the exact same price",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "With zero financing days left at expiry, arbitrage forces Futures and Spot to converge to the exact same price (Basis = ₹0)."
+        },
+        {
+          "id": "o2",
+          "label": "It doubles to reward long Futures holders",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! With zero financing days left at expiry, arbitrage forces Futures and Spot to converge to the exact same price (Basis = ₹0)."
+        },
+        {
+          "id": "o3",
+          "label": "It stays locked permanently at +120 points",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! With zero financing days left at expiry, arbitrage forces Futures and Spot to converge to the exact same price (Basis = ₹0)."
+        },
+        {
+          "id": "o4",
+          "label": "It turns into a 10% dividend bonus",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! With zero financing days left at expiry, arbitrage forces Futures and Spot to converge to the exact same price (Basis = ₹0)."
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "label": "Final Decision",
+      "aira_caption": "Final check: Apply Futures Pricing, Contango, Backwardation & Hedging a Portfolio with discipline and clear rules.",
+      "aira_caption_gl": "Final check: Apply Futures Pricing, Contango, Backwardation & Hedging a Portfolio with discipline and clear rules.",
+      "audio_script_in": "Ab ek final real-life decision check! Yaad rakho, Apply Futures Pricing, Contango, Backwardation & Hedging a Portfolio with discipline and clear rules. Neeche Answer tap karke apna score lock karo.",
+      "audio_script_gl": "Time for a final real-life decision check! Remember, Apply Futures Pricing, Contango, Backwardation & Hedging a Portfolio with discipline and clear rules. Tap Answer below to lock your score.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: sleek emerald glass shield protecting golden coins and clean geometric balance scale representing disciplined investing in Futures Mastery Complete — Welcome to the World of Options!",
+      "audio_url_in": "audio/m8_3_b3_in.mp3",
+      "audio_url_gl": "audio/m8_3_b3_gl.mp3",
+      "visual_url": "img/m8_3_b3.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "FINAL DISCIPLINE CHECK",
+        "headline_in": "Futures Mastery Complete — Welcome to the World of Options!",
+        "headline_gl": "Futures Mastery Complete — Welcome to the World of Options!",
+        "cards": [
+          {
+            "k": "Rule",
+            "v": "Process First"
+          },
+          {
+            "k": "Risk",
+            "v": "Controlled"
+          },
+          {
+            "k": "Next",
+            "v": "Deep Read"
+          }
+        ]
+      },
+      "prompt": "What is the main drawback of hedging 100% of your stock portfolio using Short Index Futures?",
+      "prompt_gl": "What is the main drawback of hedging 100% of your stock portfolio using Short Index Futures?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "You must sell all your physical shares and pay immediate capital gains tax",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Because Futures are a two-way obligation, a full Short Futures hedge freezes your portfolio — neutralizing crashes, but also neutralizi"
+        },
+        {
+          "id": "o2",
+          "label": "If the market rallies sharply instead of crashing, losses on your Short Futures cancel out your",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Because Futures are a two-way obligation, a full Short Futures hedge freezes your portfolio — neutralizing crashes, but also neutralizing rallies."
+        },
+        {
+          "id": "o3",
+          "label": "Short Futures cannot protect against a market drop",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Because Futures are a two-way obligation, a full Short Futures hedge freezes your portfolio — neutralizing crashes, but also neutralizi"
+        },
+        {
+          "id": "o4",
+          "label": "Index Futures expire every single hour",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Because Futures are a two-way obligation, a full Short Futures hedge freezes your portfolio — neutralizing crashes, but also neutralizi"
+        }
+      ]
+    }
+  ]
+}

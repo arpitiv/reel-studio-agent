@@ -1,0 +1,217 @@
+{
+  "chapter_id": "m12_2",
+  "mod_id": "m12",
+  "title": "Intraday vs F&O Income: Speculative vs Non-Speculative Business Income",
+  "title_hi": "इंट्राडे बनाम F&O आय: सट्टा (Speculative) बनाम गैर-सट्टा व्यावसायिक आय",
+  "engine": "statement_xray",
+  "last_verified": "2026-12",
+  "country_pack": true,
+  "disclaimer": "Educational simulation only — not investment advice.",
+  "beats": [
+    {
+      "id": "b1",
+      "label": "Why Intraday & F&O Are Tax",
+      "aira_caption": "Shocked that F&O trading is NOT 'Capital Gains' AND NOT 'Speculative' — while same-day equity Intraday IS Speculative? One wrong",
+      "aira_caption_gl": "Shocked that F&O trading is NOT 'Capital Gains' AND NOT 'Speculative' — while same-day equity Intraday IS Speculative? One wrong",
+      "audio_script_in": "Hi, main AIRA hoon! Aaj hum seekhenge Intraday vs F&O Income: Speculative vs Non-Speculative Business Income. Shocked that F&O trading is NOT 'Capital Gains' AND NOT 'Speculative' — while same-day equity Intraday IS Speculative? One wrong ITR box can Neeche Answer tap karke apna instinct check karo.",
+      "audio_script_gl": "Hi, I am AIRA! Today we explore Intraday vs F&O Income: Speculative vs Non-Speculative Business Income. Shocked that F&O trading is NOT 'Capital Gains' AND NOT 'Speculative' — while same-day equity Intraday IS Speculative? One wrong ITR box can Tap Answer below to test your instinct.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean visual metaphor representing Why Intraday & F&O Are Taxed as BUSINESS INCOME — Never Capital Gains! in personal finance and markets, sleek glass and matte-slate 3D objects",
+      "audio_url_in": "audio/m12_2_b1_in.mp3",
+      "audio_url_gl": "audio/m12_2_b1_gl.mp3",
+      "visual_url": "img/m12_2_b1.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "M12 · INSTINCT HOOK",
+        "headline_in": "Why Intraday & F&O Are Taxed as BUSINESS INCOME — Never Capital ",
+        "headline_gl": "Why Intraday & F&O Are Taxed as BUSINESS INCOME — Never Capital ",
+        "cards": [
+          {
+            "k": "Topic",
+            "v": "Beat 1/3"
+          },
+          {
+            "k": "Mode",
+            "v": "Easy"
+          },
+          {
+            "k": "Focus",
+            "v": "Intuition"
+          }
+        ]
+      },
+      "prompt": "Under Section 43(5) of the Income Tax Act, how are Futures & Options (F&O) profits and losses on NSE/BSE classified for tax purpos",
+      "prompt_gl": "Under Section 43(5) of the Income Tax Act, how are Futures & Options (F&O) profits and losses on NSE/BSE classified for tax purpos",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Long-Term Capital Gains eligible for ₹1.25 lakh exemption",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Section 43(5) explicitly excludes derivatives traded on recognized Indian exchanges from speculative transactions — making F&O Non-Spec"
+        },
+        {
+          "id": "o2",
+          "label": "Speculative Business Income with a 4-year carry-forward limit",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Section 43(5) explicitly excludes derivatives traded on recognized Indian exchanges from speculative transactions — making F&O Non-Spec"
+        },
+        {
+          "id": "o3",
+          "label": "Lottery / Crypto income taxed at a flat 30% with zero deductions",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Section 43(5) explicitly excludes derivatives traded on recognized Indian exchanges from speculative transactions — making F&O Non-Spec"
+        },
+        {
+          "id": "o4",
+          "label": "Non-Speculative Business Income taxed at your slab rate, with up to 8 years loss carry-forward",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Section 43(5) explicitly excludes derivatives traded on recognized Indian exchanges from speculative transactions — making F&O Non-Speculative Business Inc"
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "label": "BTST, Swing Trading & Curr",
+      "aira_caption": "Ab khud interactive board par try karo: BTST, Swing Trading & Currency/Commodity F&O: Know Your Exact Tax Lane!",
+      "aira_caption_gl": "Now try the interactive board yourself: BTST, Swing Trading & Currency/Commodity F&O: Know Your Exact Tax Lane!",
+      "audio_script_in": "Ab khud try karo! Is interactive board par BTST, Swing Trading & Currency/Commodity F&O: Know Your Exact Tax Lane! ka concept haath se test karo, aur phir neeche Answer tap karo.",
+      "audio_script_gl": "Now try it yourself! Interact with the live board for BTST, Swing Trading & Currency/Commodity F&O: Know Your Exact Tax Lane!, then tap Answer below to check your understanding.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean 3D glowing translucent charts and geometric financial blocks representing BTST, Swing Trading & Currency/Commodity F&O: Know Your Exact Tax Lane!",
+      "audio_url_in": "audio/m12_2_b2_in.mp3",
+      "audio_url_gl": "audio/m12_2_b2_gl.mp3",
+      "visual_url": "img/m12_2_b2.webp",
+      "engine": "statement_xray",
+      "diagram": {
+        "badge": "TAP ROWS TO SPOT RED FLAGS · INTRADAY VS F&O INCOME: ",
+        "rows": [
+          {
+            "k": "Core Metric Check",
+            "v": "Verified Healthy",
+            "flag": false
+          },
+          {
+            "k": "Hidden Leak / Trap",
+            "v": "Red Flag Detected",
+            "flag": true
+          },
+          {
+            "k": "Long-Term Sustainability",
+            "v": "Inspect Cash & Risk",
+            "flag": false
+          }
+        ]
+      },
+      "prompt": "Vikram earns ₹9,00,000 Salary, ₹50,000 Bank FD interest, and suffers a -₹70,000 F&O (Non-Speculative) loss in the same year. Which",
+      "prompt_gl": "Vikram earns ₹9,00,000 Salary, ₹50,000 Bank FD interest, and suffers a -₹70,000 F&O (Non-Speculative) loss in the same year. Which",
+      "options": [
+        {
+          "id": "o1",
+          "label": "He can set off -₹50,000 against his ₹50,000 Bank FD interest (never Salary!) and carry forward ",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Current-year Non-Speculative (F&O) business losses can offset any other income head EXCEPT Salary (so FD interest = YES, Salary = NO), with the unabsorbed "
+        },
+        {
+          "id": "o2",
+          "label": "He can set off all -₹70,000 directly against his ₹9,00,000 Salary",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Current-year Non-Speculative (F&O) business losses can offset any other income head EXCEPT Salary (so FD interest = YES, Salary = NO), "
+        },
+        {
+          "id": "o3",
+          "label": "He cannot set off F&O loss against FD interest — only against Intraday profits",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Current-year Non-Speculative (F&O) business losses can offset any other income head EXCEPT Salary (so FD interest = YES, Salary = NO), "
+        },
+        {
+          "id": "o4",
+          "label": "F&O losses can never be set off or carried forward under any rule",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Current-year Non-Speculative (F&O) business losses can offset any other income head EXCEPT Salary (so FD interest = YES, Salary = NO), "
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "label": "Final Decision",
+      "aira_caption": "Final check: Apply Intraday vs F&O Income: Speculative vs Non-Speculative Business Income with discipline and clear rules.",
+      "aira_caption_gl": "Final check: Apply Intraday vs F&O Income: Speculative vs Non-Speculative Business Income with discipline and clear rules.",
+      "audio_script_in": "Ab ek final real-life decision check! Yaad rakho, Apply Intraday vs F&O Income: Speculative vs Non-Speculative Business Income with discipline and clear rules. Neeche Answer tap karke apna score lock karo.",
+      "audio_script_gl": "Time for a final real-life decision check! Remember, Apply Intraday vs F&O Income: Speculative vs Non-Speculative Business Income with discipline and clear rules. Tap Answer below to lock your score.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: sleek emerald glass shield protecting golden coins and clean geometric balance scale representing disciplined investing in Your 4-Rule Intraday & F&O Business Income Playbook",
+      "audio_url_in": "audio/m12_2_b3_in.mp3",
+      "audio_url_gl": "audio/m12_2_b3_gl.mp3",
+      "visual_url": "img/m12_2_b3.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "FINAL DISCIPLINE CHECK",
+        "headline_in": "Your 4-Rule Intraday & F&O Business Income Playbook",
+        "headline_gl": "Your 4-Rule Intraday & F&O Business Income Playbook",
+        "cards": [
+          {
+            "k": "Rule",
+            "v": "Process First"
+          },
+          {
+            "k": "Risk",
+            "v": "Controlled"
+          },
+          {
+            "k": "Next",
+            "v": "Deep Read"
+          }
+        ]
+      },
+      "prompt": "A salaried employee earns ₹1,20,000 profit in F&O trading during FY 2025–26, leaves the entire ₹1,20,000 inside their broker ledge",
+      "prompt_gl": "A salaried employee earns ₹1,20,000 profit in F&O trading during FY 2025–26, leaves the entire ₹1,20,000 inside their broker ledge",
+      "options": [
+        {
+          "id": "o1",
+          "label": "No mistake — money inside a broker wallet is tax-free and ITR-1 covers F&O under ₹2 lakh",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Tax applies the moment trades close before March 31 regardless of bank withdrawal, and even ₹1 of F&O or Intraday business income requi"
+        },
+        {
+          "id": "o2",
+          "label": "Realized F&O profit IS taxable even if kept in the broker ledger, AND having F&O business incom",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Tax applies the moment trades close before March 31 regardless of bank withdrawal, and even ₹1 of F&O or Intraday business income requires ITR-3 (filing IT"
+        },
+        {
+          "id": "o3",
+          "label": "They should have paid 30% flat crypto tax instead of slab tax",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Tax applies the moment trades close before March 31 regardless of bank withdrawal, and even ₹1 of F&O or Intraday business income requi"
+        },
+        {
+          "id": "o4",
+          "label": "They can only pay tax after withdrawing money to a savings bank account",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Tax applies the moment trades close before March 31 regardless of bank withdrawal, and even ₹1 of F&O or Intraday business income requi"
+        }
+      ]
+    }
+  ]
+}

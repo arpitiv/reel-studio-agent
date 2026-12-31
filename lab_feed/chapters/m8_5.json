@@ -1,0 +1,201 @@
+{
+  "chapter_id": "m8_5",
+  "mod_id": "m8",
+  "title": "Put Options Explained Like Car Insurance (Protecting Against Crashes)",
+  "title_hi": "पुट ऑप्शंस (Put Options): कार बीमा की तरह क्रैश से सुरक्षा समझें",
+  "engine": "options_payoff_lab",
+  "last_verified": "2026-12",
+  "country_pack": true,
+  "disclaimer": "Educational simulation only — not investment advice.",
+  "beats": [
+    {
+      "id": "b1",
+      "label": "Why You Already Understand",
+      "aira_caption": "Why paying ₹20,000 for car insurance is the exact mental model that unlocks Put Options, Protective Puts, and all 4 option roles",
+      "aira_caption_gl": "Why paying ₹20,000 for car insurance is the exact mental model that unlocks Put Options, Protective Puts, and all 4 option roles",
+      "audio_script_in": "Hi, main AIRA hoon! Aaj hum seekhenge Put Options Explained Like Car Insurance (Protecting Against Crashes). Why paying ₹20,000 for car insurance is the exact mental model that unlocks Put Options, Protective Puts, and all 4 option roles in 10 minut Neeche Answer tap karke apna instinct check karo.",
+      "audio_script_gl": "Hi, I am AIRA! Today we explore Put Options Explained Like Car Insurance (Protecting Against Crashes). Why paying ₹20,000 for car insurance is the exact mental model that unlocks Put Options, Protective Puts, and all 4 option roles in 10 minut Tap Answer below to test your instinct.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean visual metaphor representing Why You Already Understand Put Options Without Knowing It! in personal finance and markets, sleek glass and matte-slate 3D objects",
+      "audio_url_in": "audio/m8_5_b1_in.mp3",
+      "audio_url_gl": "audio/m8_5_b1_gl.mp3",
+      "visual_url": "img/m8_5_b1.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "M8 · INSTINCT HOOK",
+        "headline_in": "Why You Already Understand Put Options Without Knowing It!",
+        "headline_gl": "Why You Already Understand Put Options Without Knowing It!",
+        "cards": [
+          {
+            "k": "Topic",
+            "v": "Beat 1/3"
+          },
+          {
+            "k": "Mode",
+            "v": "Easy"
+          },
+          {
+            "k": "Focus",
+            "v": "Intuition"
+          }
+        ]
+      },
+      "prompt": "A trader SELLS (writes) a Nifty 24,000 PE (Put Option) and collects ₹150 premium. What is their market view?",
+      "prompt_gl": "A trader SELLS (writes) a Nifty 24,000 PE (Put Option) and collects ₹150 premium. What is their market view?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Strongly Bearish — expecting a steep market crash",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Buying a Put is Bearish, so Selling a Put is Bullish or Neutral: the seller keeps the full premium if the market stays above the Strike"
+        },
+        {
+          "id": "o2",
+          "label": "Bullish or Neutral — expecting the index to stay at or above the Strike Price",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Buying a Put is Bearish, so Selling a Put is Bullish or Neutral: the seller keeps the full premium if the market stays above the Strike Price, but faces st"
+        },
+        {
+          "id": "o3",
+          "label": "Expecting extreme volatility in either direction",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Buying a Put is Bearish, so Selling a Put is Bullish or Neutral: the seller keeps the full premium if the market stays above the Strike"
+        },
+        {
+          "id": "o4",
+          "label": "Zero risk — they cannot lose money if the market crashes",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Buying a Put is Bearish, so Selling a Put is Bullish or Neutral: the seller keeps the full premium if the market stays above the Strike"
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "label": "The Put Buyer's Hockey Sti",
+      "aira_caption": "Ab khud interactive board par try karo: The Put Buyer's Hockey Stick: Capped Risk, Massive Crash Gains",
+      "aira_caption_gl": "Now try the interactive board yourself: The Put Buyer's Hockey Stick: Capped Risk, Massive Crash Gains",
+      "audio_script_in": "Ab khud try karo! Is interactive board par The Put Buyer's Hockey Stick: Capped Risk, Massive Crash Gains ka concept haath se test karo, aur phir neeche Answer tap karo.",
+      "audio_script_gl": "Now try it yourself! Interact with the live board for The Put Buyer's Hockey Stick: Capped Risk, Massive Crash Gains, then tap Answer below to check your understanding.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean 3D glowing translucent charts and geometric financial blocks representing The Put Buyer's Hockey Stick: Capped Risk, Massive Crash Gains",
+      "audio_url_in": "audio/m8_5_b2_in.mp3",
+      "audio_url_gl": "audio/m8_5_b2_gl.mp3",
+      "visual_url": "img/m8_5_b2.webp",
+      "engine": "options_payoff_lab",
+      "diagram": {
+        "strike": 100,
+        "premium": 5
+      },
+      "prompt": "What is the biggest advantage of hedging a stock portfolio with a Protective Put instead of Short Index Futures?",
+      "prompt_gl": "What is the biggest advantage of hedging a stock portfolio with a Protective Put instead of Short Index Futures?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Protective Puts cost ₹0 upfront premium forever",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Unlike Short Futures (which freeze your upside in a rally), a Protective Put installs a hard crash floor while letting your stocks part"
+        },
+        {
+          "id": "o2",
+          "label": "Protective Puts guarantee 30% annual profit even in flat markets",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Unlike Short Futures (which freeze your upside in a rally), a Protective Put installs a hard crash floor while letting your stocks part"
+        },
+        {
+          "id": "o3",
+          "label": "Protective Puts cap crash losses while keeping 100% of upside rally gains open",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Unlike Short Futures (which freeze your upside in a rally), a Protective Put installs a hard crash floor while letting your stocks participate fully in ups"
+        },
+        {
+          "id": "o4",
+          "label": "Protective Puts never expire and have no expiry date",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Unlike Short Futures (which freeze your upside in a rally), a Protective Put installs a hard crash floor while letting your stocks part"
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "label": "Final Decision",
+      "aira_caption": "Final check: Apply Put Options Explained Like Car Insurance (Protecting Against Crashes) with discipline and clear rules.",
+      "aira_caption_gl": "Final check: Apply Put Options Explained Like Car Insurance (Protecting Against Crashes) with discipline and clear rules.",
+      "audio_script_in": "Ab ek final real-life decision check! Yaad rakho, Apply Put Options Explained Like Car Insurance (Protecting Against Crashes) with discipline and clear rules. Neeche Answer tap karke apna score lock karo.",
+      "audio_script_gl": "Time for a final real-life decision check! Remember, Apply Put Options Explained Like Car Insurance (Protecting Against Crashes) with discipline and clear rules. Tap Answer below to lock your score.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: sleek emerald glass shield protecting golden coins and clean geometric balance scale representing disciplined investing in 5 Golden Rules of Put Options — Ready for the Option Chain!",
+      "audio_url_in": "audio/m8_5_b3_in.mp3",
+      "audio_url_gl": "audio/m8_5_b3_gl.mp3",
+      "visual_url": "img/m8_5_b3.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "FINAL DISCIPLINE CHECK",
+        "headline_in": "5 Golden Rules of Put Options — Ready for the Option Chain!",
+        "headline_gl": "5 Golden Rules of Put Options — Ready for the Option Chain!",
+        "cards": [
+          {
+            "k": "Rule",
+            "v": "Process First"
+          },
+          {
+            "k": "Risk",
+            "v": "Controlled"
+          },
+          {
+            "k": "Next",
+            "v": "Deep Read"
+          }
+        ]
+      },
+      "prompt": "Why do institutional investors avoid buying expensive monthly At-The-Money Puts non-stop all year long?",
+      "prompt_gl": "Why do institutional investors avoid buying expensive monthly At-The-Money Puts non-stop all year long?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Exchanges legally ban buying Puts more than twice a year",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Paying ~1.5% every month equals ~18% per year in insurance costs — exceeding average long-term stock returns. Pros hedge selectively ra"
+        },
+        {
+          "id": "o2",
+          "label": "Put Options lose value when the stock market crashes",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Paying ~1.5% every month equals ~18% per year in insurance costs — exceeding average long-term stock returns. Pros hedge selectively ra"
+        },
+        {
+          "id": "o3",
+          "label": "Put buyers have unlimited risk if the stock market rallies",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Paying ~1.5% every month equals ~18% per year in insurance costs — exceeding average long-term stock returns. Pros hedge selectively ra"
+        },
+        {
+          "id": "o4",
+          "label": "Cumulative monthly premiums (~15%–18%/yr) eat away long-term equity compounding",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Paying ~1.5% every month equals ~18% per year in insurance costs — exceeding average long-term stock returns. Pros hedge selectively rather than paying per"
+        }
+      ]
+    }
+  ]
+}

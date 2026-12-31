@@ -1,0 +1,262 @@
+{
+  "chapter_id": "m2_9",
+  "mod_id": "m2",
+  "title": "Support & Resistance Zones (Why Floors Beat Thin Lines)",
+  "title_hi": "सपोर्ट और रेज़िस्टेंस ज़ोन (क्यों चौड़े फर्श पतली लकीरों से बेहतर हैं)",
+  "engine": "candle_trade_sim",
+  "last_verified": "2026-12",
+  "country_pack": false,
+  "disclaimer": "Educational simulation only — not investment advice.",
+  "beats": [
+    {
+      "id": "b1",
+      "label": "Floor & Ceiling: Support a",
+      "aira_caption": "Discover the invisible floors where buyers rush in and ceilings where rallies stall — and why pros draw soft cushions, never raz",
+      "aira_caption_gl": "Discover the invisible floors where buyers rush in and ceilings where rallies stall — and why pros draw soft cushions, never raz",
+      "audio_script_in": "Hi, main AIRA hoon! Aaj hum seekhenge Support & Resistance Zones (Why Floors Beat Thin Lines). Discover the invisible floors where buyers rush in and ceilings where rallies stall — and why pros draw soft cushions, never razor-thin line Neeche Answer tap karke apna instinct check karo.",
+      "audio_script_gl": "Hi, I am AIRA! Today we explore Support & Resistance Zones (Why Floors Beat Thin Lines). Discover the invisible floors where buyers rush in and ceilings where rallies stall — and why pros draw soft cushions, never razor-thin line Tap Answer below to test your instinct.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean visual metaphor representing Floor & Ceiling: Support and Resistance Made Simple in personal finance and markets, sleek glass and matte-slate 3D objects",
+      "audio_url_in": "audio/m2_9_b1_in.mp3",
+      "audio_url_gl": "audio/m2_9_b1_gl.mp3",
+      "visual_url": "img/m2_9_b1.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "M2 · INSTINCT HOOK",
+        "headline_in": "Floor & Ceiling: Support and Resistance Made Simple",
+        "headline_gl": "Floor & Ceiling: Support and Resistance Made Simple",
+        "cards": [
+          {
+            "k": "Topic",
+            "v": "Beat 1/3"
+          },
+          {
+            "k": "Mode",
+            "v": "Easy"
+          },
+          {
+            "k": "Focus",
+            "v": "Intuition"
+          }
+        ]
+      },
+      "prompt": "Why do professionals draw Support and Resistance as thick shaded zones instead of razor-thin lines?",
+      "prompt_gl": "Why do professionals draw Support and Resistance as thick shaded zones instead of razor-thin lines?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Because charting apps do not allow thin lines",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Crowd orders cluster across a cushion of prices (wrapping closes and wick tips); shading a zone prevents missing early bounces or panic"
+        },
+        {
+          "id": "o2",
+          "label": "Because shaded boxes guarantee price can never drop below them",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Crowd orders cluster across a cushion of prices (wrapping closes and wick tips); shading a zone prevents missing early bounces or panic"
+        },
+        {
+          "id": "o3",
+          "label": "Because real market buyers and sellers place orders across a small price range, not one exact p",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Crowd orders cluster across a cushion of prices (wrapping closes and wick tips); shading a zone prevents missing early bounces or panicking on tiny wicks."
+        },
+        {
+          "id": "o4",
+          "label": "Because thick zones hide all the red candles on the screen",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Crowd orders cluster across a cushion of prices (wrapping closes and wick tips); shading a zone prevents missing early bounces or panic"
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "label": "Why Thick Zones Beat Razor",
+      "aira_caption": "Ab khud interactive board par try karo: Why Thick Zones Beat Razor-Thin Lines",
+      "aira_caption_gl": "Now try the interactive board yourself: Why Thick Zones Beat Razor-Thin Lines",
+      "audio_script_in": "Ab khud try karo! Is interactive board par Why Thick Zones Beat Razor-Thin Lines ka concept haath se test karo, aur phir neeche Answer tap karo.",
+      "audio_script_gl": "Now try it yourself! Interact with the live board for Why Thick Zones Beat Razor-Thin Lines, then tap Answer below to check your understanding.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean 3D glowing translucent charts and geometric financial blocks representing Why Thick Zones Beat Razor-Thin Lines",
+      "audio_url_in": "audio/m2_9_b2_in.mp3",
+      "audio_url_gl": "audio/m2_9_b2_gl.mp3",
+      "visual_url": "img/m2_9_b2.webp",
+      "engine": "candle_trade_sim",
+      "diagram": {
+        "candles": [
+          [
+            100,
+            105,
+            99,
+            104
+          ],
+          [
+            104,
+            109,
+            103,
+            108
+          ],
+          [
+            108,
+            112,
+            107,
+            109
+          ],
+          [
+            109,
+            115,
+            108,
+            110
+          ],
+          [
+            110,
+            111,
+            104,
+            105
+          ],
+          [
+            105,
+            107,
+            100,
+            101
+          ],
+          [
+            101,
+            104,
+            98,
+            103
+          ],
+          [
+            103,
+            108,
+            102,
+            107
+          ],
+          [
+            107,
+            113,
+            106,
+            112
+          ],
+          [
+            112,
+            118,
+            111,
+            117
+          ]
+        ],
+        "badge": "HISTORICAL REGIME · SUPPORT & RESISTANCE ZONES ("
+      },
+      "prompt": "A stock has slammed down into the ₹400 Support floor FIVE times in six weeks, with smaller bounces each time. What is actually hap",
+      "prompt_gl": "A stock has slammed down into the ₹400 Support floor FIVE times in six weeks, with smaller bounces each time. What is actually hap",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Each test is eating up the remaining buy orders, weakening the floor and raising the risk of a ",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Every hit absorbs resting buy orders at that floor; repeated weak bounces by Touch 4 or 5 usually signal the floor is running out of defenders."
+        },
+        {
+          "id": "o2",
+          "label": "The floor is getting 5x stronger and cannot possibly break",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Every hit absorbs resting buy orders at that floor; repeated weak bounces by Touch 4 or 5 usually signal the floor is running out of de"
+        },
+        {
+          "id": "o3",
+          "label": "Buyers are secretly tripling their orders every time it falls",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Every hit absorbs resting buy orders at that floor; repeated weak bounces by Touch 4 or 5 usually signal the floor is running out of de"
+        },
+        {
+          "id": "o4",
+          "label": "The stock is automatically guaranteed to double next week",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Every hit absorbs resting buy orders at that floor; repeated weak bounces by Touch 4 or 5 usually signal the floor is running out of de"
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "label": "Final Decision",
+      "aira_caption": "Final check: Apply Support & Resistance Zones (Why Floors Beat Thin Lines) with discipline and clear rules.",
+      "aira_caption_gl": "Final check: Apply Support & Resistance Zones (Why Floors Beat Thin Lines) with discipline and clear rules.",
+      "audio_script_in": "Ab ek final real-life decision check! Yaad rakho, Apply Support & Resistance Zones (Why Floors Beat Thin Lines) with discipline and clear rules. Neeche Answer tap karke apna score lock karo.",
+      "audio_script_gl": "Time for a final real-life decision check! Remember, Apply Support & Resistance Zones (Why Floors Beat Thin Lines) with discipline and clear rules. Tap Answer below to lock your score.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: sleek emerald glass shield protecting golden coins and clean geometric balance scale representing disciplined investing in The 4-Point Support & Resistance Lock",
+      "audio_url_in": "audio/m2_9_b3_in.mp3",
+      "audio_url_gl": "audio/m2_9_b3_gl.mp3",
+      "visual_url": "img/m2_9_b3.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "FINAL DISCIPLINE CHECK",
+        "headline_in": "The 4-Point Support & Resistance Lock",
+        "headline_gl": "The 4-Point Support & Resistance Lock",
+        "cards": [
+          {
+            "k": "Rule",
+            "v": "Process First"
+          },
+          {
+            "k": "Risk",
+            "v": "Controlled"
+          },
+          {
+            "k": "Next",
+            "v": "Deep Read"
+          }
+        ]
+      },
+      "prompt": "A stock is plunging vertically on giant red candles straight toward an old ₹500 Support cushion. What is the safest way to handle ",
+      "prompt_gl": "A stock is plunging vertically on giant red candles straight toward an old ₹500 Support cushion. What is the safest way to handle ",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Put 100% of your money on a blind buy order at exactly ₹500.00",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Never catch a falling knife blindly at Support; waiting for a bullish reaction candle confirms real buyers are defending that zone toda"
+        },
+        {
+          "id": "o2",
+          "label": "Buy immediately at ₹515 before it even reaches Support",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Never catch a falling knife blindly at Support; waiting for a bullish reaction candle confirms real buyers are defending that zone toda"
+        },
+        {
+          "id": "o3",
+          "label": "Draw 12 extra horizontal lines to feel more confident",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Never catch a falling knife blindly at Support; waiting for a bullish reaction candle confirms real buyers are defending that zone toda"
+        },
+        {
+          "id": "o4",
+          "label": "Wait calmly until price slows down at the cushion and prints a bullish reaction candle proving ",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Never catch a falling knife blindly at Support; waiting for a bullish reaction candle confirms real buyers are defending that zone today."
+        }
+      ]
+    }
+  ]
+}

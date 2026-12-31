@@ -1,0 +1,200 @@
+{
+  "chapter_id": "m10_6",
+  "mod_id": "m10",
+  "title": "Financial Independence (FIRE) Math: The 25x Corpus & Safe Withdrawal Rate (SWP)",
+  "title_hi": "वित्तीय आज़ादी (FIRE) का गणित: 25x कॉर्पस और सुरक्षित निकासी दर (SWP)",
+  "engine": "allocation_buckets",
+  "last_verified": "2026-12",
+  "country_pack": false,
+  "disclaimer": "Educational simulation only — not investment advice.",
+  "beats": [
+    {
+      "id": "b1",
+      "label": "What Is Financial Independ",
+      "aira_caption": "How much money do you actually need so your investments pay 100% of your monthly bills forever — even if you never work another ",
+      "aira_caption_gl": "How much money do you actually need so your investments pay 100% of your monthly bills forever — even if you never work another ",
+      "audio_script_in": "Hi, main AIRA hoon! Aaj hum seekhenge Financial Independence (FIRE) Math: The 25x Corpus & Safe Withdrawal Rate (SWP). How much money do you actually need so your investments pay 100% of your monthly bills forever — even if you never work another forced day i Neeche Answer tap karke apna instinct check karo.",
+      "audio_script_gl": "Hi, I am AIRA! Today we explore Financial Independence (FIRE) Math: The 25x Corpus & Safe Withdrawal Rate (SWP). How much money do you actually need so your investments pay 100% of your monthly bills forever — even if you never work another forced day i Tap Answer below to test your instinct.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean visual metaphor representing What Is Financial Independence (FIRE) — And Why It's About Freedom, Not Laziness in personal finance and markets, sleek glass and matte-slate 3D objects",
+      "audio_url_in": "audio/m10_6_b1_in.mp3",
+      "audio_url_gl": "audio/m10_6_b1_gl.mp3",
+      "visual_url": "img/m10_6_b1.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "M10 · INSTINCT HOOK",
+        "headline_in": "What Is Financial Independence (FIRE) — And Why It's About Freed",
+        "headline_gl": "What Is Financial Independence (FIRE) — And Why It's About Freed",
+        "cards": [
+          {
+            "k": "Topic",
+            "v": "Beat 1/3"
+          },
+          {
+            "k": "Mode",
+            "v": "Easy"
+          },
+          {
+            "k": "Focus",
+            "v": "Intuition"
+          }
+        ]
+      },
+      "prompt": "Why should an Indian investor aiming to retire early at age 42 typically target 30x–33x annual expenses (3%–3.3% SWP) instead of t",
+      "prompt_gl": "Why should an Indian investor aiming to retire early at age 42 typically target 30x–33x annual expenses (3%–3.3% SWP) instead of t",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Because 4% withdrawals are illegal in India",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! The Trinity Study's 4% rule modeled a 30-year retirement under ~3% inflation. Higher ~6% Indian inflation plus a 45-to-50-year early re"
+        },
+        {
+          "id": "o2",
+          "label": "Because Indian equity funds only return 2% per year",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! The Trinity Study's 4% rule modeled a 30-year retirement under ~3% inflation. Higher ~6% Indian inflation plus a 45-to-50-year early re"
+        },
+        {
+          "id": "o3",
+          "label": "Because higher Indian inflation (~6%) AND a longer 45-to-50-year retirement horizon demand a lo",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "The Trinity Study's 4% rule modeled a 30-year retirement under ~3% inflation. Higher ~6% Indian inflation plus a 45-to-50-year early retirement horizon mak"
+        },
+        {
+          "id": "o4",
+          "label": "Because banks require 33x corpus to open a savings account",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! The Trinity Study's 4% rule modeled a 30-year retirement under ~3% inflation. Higher ~6% Indian inflation plus a 45-to-50-year early re"
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "label": "How Systematic Withdrawal ",
+      "aira_caption": "Ab khud interactive board par try karo: How Systematic Withdrawal Plans (SWP) Pay You a Tax-Smart Monthly Salary",
+      "aira_caption_gl": "Now try the interactive board yourself: How Systematic Withdrawal Plans (SWP) Pay You a Tax-Smart Monthly Salary",
+      "audio_script_in": "Ab khud try karo! Is interactive board par How Systematic Withdrawal Plans (SWP) Pay You a Tax-Smart Monthly Salary ka concept haath se test karo, aur phir neeche Answer tap karo.",
+      "audio_script_gl": "Now try it yourself! Interact with the live board for How Systematic Withdrawal Plans (SWP) Pay You a Tax-Smart Monthly Salary, then tap Answer below to check your understanding.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean 3D glowing translucent charts and geometric financial blocks representing How Systematic Withdrawal Plans (SWP) Pay You a Tax-Smart Monthly Salary",
+      "audio_url_in": "audio/m10_6_b2_in.mp3",
+      "audio_url_gl": "audio/m10_6_b2_gl.mp3",
+      "visual_url": "img/m10_6_b2.webp",
+      "engine": "allocation_buckets",
+      "diagram": {
+        "default_eq": 60
+      },
+      "prompt": "What does reaching 'Coast FIRE' by age 28 actually mean?",
+      "prompt_gl": "What does reaching 'Coast FIRE' by age 28 actually mean?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "You must quit all work immediately and move to a beach with ₹0 income",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Coast FIRE front-loads compounding in your 20s so time alone funds your age-60 retirement, letting you work purely to cover current liv"
+        },
+        {
+          "id": "o2",
+          "label": "You have zero money invested and plan to start saving at age 50",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Coast FIRE front-loads compounding in your 20s so time alone funds your age-60 retirement, letting you work purely to cover current liv"
+        },
+        {
+          "id": "o3",
+          "label": "You stop paying all taxes forever",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Coast FIRE front-loads compounding in your 20s so time alone funds your age-60 retirement, letting you work purely to cover current liv"
+        },
+        {
+          "id": "o4",
+          "label": "You have invested enough early that pure compounding alone will reach your full retirement corp",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Coast FIRE front-loads compounding in your 20s so time alone funds your age-60 retirement, letting you work purely to cover current living costs or pursue "
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "label": "Final Decision",
+      "aira_caption": "Final check: Apply Financial Independence (FIRE) Math: The 25x Corpus & Safe Withdrawal Rate (SWP) with discipline and clear rules.",
+      "aira_caption_gl": "Final check: Apply Financial Independence (FIRE) Math: The 25x Corpus & Safe Withdrawal Rate (SWP) with discipline and clear rules.",
+      "audio_script_in": "Ab ek final real-life decision check! Yaad rakho, Apply Financial Independence (FIRE) Math: The 25x Corpus & Safe Withdrawal Rate (SWP) with discipline and clear rules. Neeche Answer tap karke apna score lock karo.",
+      "audio_script_gl": "Time for a final real-life decision check! Remember, Apply Financial Independence (FIRE) Math: The 25x Corpus & Safe Withdrawal Rate (SWP) with discipline and clear rules. Tap Answer below to lock your score.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: sleek emerald glass shield protecting golden coins and clean geometric balance scale representing disciplined investing in Calculate Your Personal 5-Stage Freedom Map in 5 Minutes",
+      "audio_url_in": "audio/m10_6_b3_in.mp3",
+      "audio_url_gl": "audio/m10_6_b3_gl.mp3",
+      "visual_url": "img/m10_6_b3.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "FINAL DISCIPLINE CHECK",
+        "headline_in": "Calculate Your Personal 5-Stage Freedom Map in 5 Minutes",
+        "headline_gl": "Calculate Your Personal 5-Stage Freedom Map in 5 Minutes",
+        "cards": [
+          {
+            "k": "Rule",
+            "v": "Process First"
+          },
+          {
+            "k": "Risk",
+            "v": "Controlled"
+          },
+          {
+            "k": "Next",
+            "v": "Deep Read"
+          }
+        ]
+      },
+      "prompt": "Why does raising your Savings Rate from 10% to 50% slash your years to Financial Independence from ~51 years down to ~17 years?",
+      "prompt_gl": "Why does raising your Savings Rate from 10% to 50% slash your years to Financial Independence from ~51 years down to ~17 years?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "It works double magic: you invest 5x more every month AND permanently shrink the annual lifesty",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "A higher savings rate attacks FIRE from both ends: it accelerates money flowing IN while shrinking the lifestyle denominator your corpus needs to support."
+        },
+        {
+          "id": "o2",
+          "label": "Because mutual funds double your return percentage if you save 50%",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! A higher savings rate attacks FIRE from both ends: it accelerates money flowing IN while shrinking the lifestyle denominator your corpu"
+        },
+        {
+          "id": "o3",
+          "label": "Because inflation drops to 0% whenever your savings rate crosses 50%",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! A higher savings rate attacks FIRE from both ends: it accelerates money flowing IN while shrinking the lifestyle denominator your corpu"
+        },
+        {
+          "id": "o4",
+          "label": "Because 50% savers receive free bonus money from stock exchanges",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! A higher savings rate attacks FIRE from both ends: it accelerates money flowing IN while shrinking the lifestyle denominator your corpu"
+        }
+      ]
+    }
+  ]
+}

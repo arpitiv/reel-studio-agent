@@ -1,0 +1,262 @@
+{
+  "chapter_id": "m13_8",
+  "mod_id": "m13",
+  "title": "Core + Satellite Architecture: Combining Boring Wealth With Active Skill",
+  "title_hi": "कोर + सैटेलाइट आर्किटेक्चर: शांत संपत्ति को सक्रिय कौशल के साथ जोड़ना",
+  "engine": "candle_trade_sim",
+  "last_verified": "2026-12",
+  "country_pack": false,
+  "disclaimer": "Educational simulation only — not investment advice.",
+  "beats": [
+    {
+      "id": "b1",
+      "label": "Why You Never Have to Choo",
+      "aira_caption": "Never choose between boring wealth and active skill! Anchor 80%–95% in a low-cost Core Engine, cap optional active skill at 0%–2",
+      "aira_caption_gl": "Never choose between boring wealth and active skill! Anchor 80%–95% in a low-cost Core Engine, cap optional active skill at 0%–2",
+      "audio_script_in": "Hi, main AIRA hoon! Aaj hum seekhenge Core + Satellite Architecture: Combining Boring Wealth With Active Skill. Never choose between boring wealth and active skill! Anchor 80%–95% in a low-cost Core Engine, cap optional active skill at 0%–20% behind a  Neeche Answer tap karke apna instinct check karo.",
+      "audio_script_gl": "Hi, I am AIRA! Today we explore Core + Satellite Architecture: Combining Boring Wealth With Active Skill. Never choose between boring wealth and active skill! Anchor 80%–95% in a low-cost Core Engine, cap optional active skill at 0%–20% behind a  Tap Answer below to test your instinct.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean visual metaphor representing Why You Never Have to Choose Between Boring Wealth and Active Skill in personal finance and markets, sleek glass and matte-slate 3D objects",
+      "audio_url_in": "audio/m13_8_b1_in.mp3",
+      "audio_url_gl": "audio/m13_8_b1_gl.mp3",
+      "visual_url": "img/m13_8_b1.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "M13 · INSTINCT HOOK",
+        "headline_in": "Why You Never Have to Choose Between Boring Wealth and Active Sk",
+        "headline_gl": "Why You Never Have to Choose Between Boring Wealth and Active Sk",
+        "cards": [
+          {
+            "k": "Topic",
+            "v": "Beat 1/3"
+          },
+          {
+            "k": "Mode",
+            "v": "Easy"
+          },
+          {
+            "k": "Focus",
+            "v": "Intuition"
+          }
+        ]
+      },
+      "prompt": "Why should an Indian Core + Satellite investor keep their 10-year Core Index ETFs and their active Satellite swing trades in TWO S",
+      "prompt_gl": "Why should an Indian Core + Satellite investor keep their 10-year Core Index ETFs and their active Satellite swing trades in TWO S",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Because Indian law bans holding more than 3 stocks in one Demat account",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Separate accounts maintain both behavioral discipline (no impulsive raids) and clean FIFO/tax-lot isolation so short-term Satellite exi"
+        },
+        {
+          "id": "o2",
+          "label": "Because separate Demat accounts waive all STCG and LTCG taxes completely",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Separate accounts maintain both behavioral discipline (no impulsive raids) and clean FIFO/tax-lot isolation so short-term Satellite exi"
+        },
+        {
+          "id": "o3",
+          "label": "To enforce a psychological firewall AND prevent FIFO (First-In, First-Out) tax rules from accid",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Separate accounts maintain both behavioral discipline (no impulsive raids) and clean FIFO/tax-lot isolation so short-term Satellite exits never disturb lon"
+        },
+        {
+          "id": "o4",
+          "label": "Because you cannot buy index funds and individual stocks from the same country",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Separate accounts maintain both behavioral discipline (no impulsive raids) and clean FIFO/tax-lot isolation so short-term Satellite exi"
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "label": "The Steel Firewall: Why Ca",
+      "aira_caption": "Ab khud interactive board par try karo: The Steel Firewall: Why Cash Flows Satellite -> Core, NEVER Core -> Satellite",
+      "aira_caption_gl": "Now try the interactive board yourself: The Steel Firewall: Why Cash Flows Satellite -> Core, NEVER Core -> Satellite",
+      "audio_script_in": "Ab khud try karo! Is interactive board par The Steel Firewall: Why Cash Flows Satellite -> Core, NEVER Core -> Satellite ka concept haath se test karo, aur phir neeche Answer tap karo.",
+      "audio_script_gl": "Now try it yourself! Interact with the live board for The Steel Firewall: Why Cash Flows Satellite -> Core, NEVER Core -> Satellite, then tap Answer below to check your understanding.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean 3D glowing translucent charts and geometric financial blocks representing The Steel Firewall: Why Cash Flows Satellite -> Core, NEVER Core -> Satellite",
+      "audio_url_in": "audio/m13_8_b2_in.mp3",
+      "audio_url_gl": "audio/m13_8_b2_gl.mp3",
+      "visual_url": "img/m13_8_b2.webp",
+      "engine": "candle_trade_sim",
+      "diagram": {
+        "candles": [
+          [
+            120,
+            122,
+            117,
+            118
+          ],
+          [
+            118,
+            120,
+            114,
+            115
+          ],
+          [
+            115,
+            117,
+            111,
+            112
+          ],
+          [
+            112,
+            115,
+            109,
+            114
+          ],
+          [
+            114,
+            116,
+            108,
+            109
+          ],
+          [
+            109,
+            111,
+            103,
+            104
+          ],
+          [
+            104,
+            107,
+            101,
+            106
+          ],
+          [
+            106,
+            112,
+            105,
+            111
+          ],
+          [
+            111,
+            116,
+            110,
+            115
+          ],
+          [
+            115,
+            121,
+            114,
+            120
+          ]
+        ],
+        "badge": "HISTORICAL REGIME · CORE + SATELLITE ARCHITECTUR"
+      },
+      "prompt": "In Year 3 and Year 4, your Annual Honesty Audit shows your 15% Active Satellite trailed your effortless Nifty 50 Core Index Fund a",
+      "prompt_gl": "In Year 3 and Year 4, your Annual Honesty Audit shows your 15% Active Satellite trailed your effortless Nifty 50 Core Index Fund a",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Double the Satellite allocation from 15% to 50% to try harder",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Personal finance optimizes for wealth and freedom, not ego. If active trading trails a passive index after tax for 2 straight years, re"
+        },
+        {
+          "id": "o2",
+          "label": "Hide your brokerage statement and stop comparing against the index",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Personal finance optimizes for wealth and freedom, not ego. If active trading trails a passive index after tax for 2 straight years, re"
+        },
+        {
+          "id": "o3",
+          "label": "Borrow money on margin to boost Satellite returns",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Personal finance optimizes for wealth and freedom, not ego. If active trading trails a passive index after tax for 2 straight years, re"
+        },
+        {
+          "id": "o4",
+          "label": "Shrink Satellite to 0%–5%, let 95%–100% Core compound effortlessly, and reinvest those 150 hour",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Personal finance optimizes for wealth and freedom, not ego. If active trading trails a passive index after tax for 2 straight years, reclaiming 150 hours/y"
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "label": "Final Decision",
+      "aira_caption": "Final check: Apply Core + Satellite Architecture: Combining Boring Wealth With Active Skill with discipline and clear rules.",
+      "aira_caption_gl": "Final check: Apply Core + Satellite Architecture: Combining Boring Wealth With Active Skill with discipline and clear rules.",
+      "audio_script_in": "Ab ek final real-life decision check! Yaad rakho, Apply Core + Satellite Architecture: Combining Boring Wealth With Active Skill with discipline and clear rules. Neeche Answer tap karke apna score lock karo.",
+      "audio_script_gl": "Time for a final real-life decision check! Remember, Apply Core + Satellite Architecture: Combining Boring Wealth With Active Skill with discipline and clear rules. Tap Answer below to lock your score.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: sleek emerald glass shield protecting golden coins and clean geometric balance scale representing disciplined investing in Calm Gravity Meets Controlled Skill: Ready for Chapter 16.10 (131/131 Finale!)",
+      "audio_url_in": "audio/m13_8_b3_in.mp3",
+      "audio_url_gl": "audio/m13_8_b3_gl.mp3",
+      "visual_url": "img/m13_8_b3.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "FINAL DISCIPLINE CHECK",
+        "headline_in": "Calm Gravity Meets Controlled Skill: Ready for Chapter 16.10 (13",
+        "headline_gl": "Calm Gravity Meets Controlled Skill: Ready for Chapter 16.10 (13",
+        "cards": [
+          {
+            "k": "Rule",
+            "v": "Process First"
+          },
+          {
+            "k": "Risk",
+            "v": "Controlled"
+          },
+          {
+            "k": "Next",
+            "v": "Deep Read"
+          }
+        ]
+      },
+      "prompt": "In the 4-Tier Financial Fortress, when is a young earner finally allowed to fund Tier 4 (an optional 0%–20% Active Satellite)?",
+      "prompt_gl": "In the 4-Tier Financial Fortress, when is a young earner finally allowed to fund Tier 4 (an optional 0%–20% Active Satellite)?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "ONLY after Tier 1 (zero bad debt, 6m Emergency Fund, insurance), Tier 2 (1–5 yr safe goal bucke",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Never build the roof before the foundation! Tiers 1–3 guarantee survival, near-term goals, and lifelong compounding so Tier 4 stays 100% stress-free."
+        },
+        {
+          "id": "o2",
+          "label": "On Day 1 of their first internship before building an Emergency Fund",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Never build the roof before the foundation! Tiers 1–3 guarantee survival, near-term goals, and lifelong compounding so Tier 4 stays 100"
+        },
+        {
+          "id": "o3",
+          "label": "Immediately after borrowing a personal loan to speed up compounding",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Never build the roof before the foundation! Tiers 1–3 guarantee survival, near-term goals, and lifelong compounding so Tier 4 stays 100"
+        },
+        {
+          "id": "o4",
+          "label": "Whenever a social-media influencer predicts a 10x breakout stock",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Never build the roof before the foundation! Tiers 1–3 guarantee survival, near-term goals, and lifelong compounding so Tier 4 stays 100"
+        }
+      ]
+    }
+  ]
+}

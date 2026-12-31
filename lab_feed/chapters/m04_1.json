@@ -1,0 +1,200 @@
+{
+  "chapter_id": "m04_1",
+  "mod_id": "m04",
+  "title": "Investing vs Trading vs Gambling — Choosing Your First Path",
+  "title_hi": "इन्वेस्टिंग बनाम ट्रेडिंग बनाम जुआ — अपना पहला सही रास्ता चुनें",
+  "engine": "allocation_buckets",
+  "last_verified": "2026-12",
+  "country_pack": true,
+  "disclaimer": "Educational simulation only — not investment advice.",
+  "beats": [
+    {
+      "id": "b1",
+      "label": "Why 90% of Beginners Lose ",
+      "aira_caption": "Most beginners do not lose because the stock market is broken — they lose because they walk into a 10-year wealth stadium playin",
+      "aira_caption_gl": "Most beginners do not lose because the stock market is broken — they lose because they walk into a 10-year wealth stadium playin",
+      "audio_script_in": "Hi, main AIRA hoon! Aaj hum seekhenge Investing vs Trading vs Gambling — Choosing Your First Path. Most beginners do not lose because the stock market is broken — they lose because they walk into a 10-year wealth stadium playing a 10-minut Neeche Answer tap karke apna instinct check karo.",
+      "audio_script_gl": "Hi, I am AIRA! Today we explore Investing vs Trading vs Gambling — Choosing Your First Path. Most beginners do not lose because the stock market is broken — they lose because they walk into a 10-year wealth stadium playing a 10-minut Tap Answer below to test your instinct.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean visual metaphor representing Why 90% of Beginners Lose Before Buying Their First Share in personal finance and markets, sleek glass and matte-slate 3D objects",
+      "audio_url_in": "audio/m04_1_b1_in.mp3",
+      "audio_url_gl": "audio/m04_1_b1_gl.mp3",
+      "visual_url": "img/m04_1_b1.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "M04 · INSTINCT HOOK",
+        "headline_in": "Why 90% of Beginners Lose Before Buying Their First Share",
+        "headline_gl": "Why 90% of Beginners Lose Before Buying Their First Share",
+        "cards": [
+          {
+            "k": "Topic",
+            "v": "Beat 1/3"
+          },
+          {
+            "k": "Mode",
+            "v": "Easy"
+          },
+          {
+            "k": "Focus",
+            "v": "Intuition"
+          }
+        ]
+      },
+      "prompt": "A student puts ₹15,000 into a hyped stock hoping to double it in 5 days, it falls 20%, and they suddenly say 'I am a long-term inv",
+      "prompt_gl": "A student puts ₹15,000 into a hyped stock hoping to double it in 5 days, it falls 20%, and they suddenly say 'I am a long-term inv",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Using a Direct Plan instead of a Regular Plan",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! A trade that goes wrong does not magically become a good investment — mixing trading impulses with investing money causes the biggest b"
+        },
+        {
+          "id": "o2",
+          "label": "Diversifying across too many index funds at once",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! A trade that goes wrong does not magically become a good investment — mixing trading impulses with investing money causes the biggest b"
+        },
+        {
+          "id": "o3",
+          "label": "Holding too much emergency cash in a savings account",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! A trade that goes wrong does not magically become a good investment — mixing trading impulses with investing money causes the biggest b"
+        },
+        {
+          "id": "o4",
+          "label": "Turning a failed short-term gamble into an accidental 'investment' with no business thesis",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "A trade that goes wrong does not magically become a good investment — mixing trading impulses with investing money causes the biggest beginner losses."
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "label": "What Buying a Share Really",
+      "aira_caption": "Ab khud interactive board par try karo: What Buying a Share Really Means: Owner vs Ticker Watcher",
+      "aira_caption_gl": "Now try the interactive board yourself: What Buying a Share Really Means: Owner vs Ticker Watcher",
+      "audio_script_in": "Ab khud try karo! Is interactive board par What Buying a Share Really Means: Owner vs Ticker Watcher ka concept haath se test karo, aur phir neeche Answer tap karo.",
+      "audio_script_gl": "Now try it yourself! Interact with the live board for What Buying a Share Really Means: Owner vs Ticker Watcher, then tap Answer below to check your understanding.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean 3D glowing translucent charts and geometric financial blocks representing What Buying a Share Really Means: Owner vs Ticker Watcher",
+      "audio_url_in": "audio/m04_1_b2_in.mp3",
+      "audio_url_gl": "audio/m04_1_b2_gl.mp3",
+      "visual_url": "img/m04_1_b2.webp",
+      "engine": "allocation_buckets",
+      "diagram": {
+        "default_eq": 60
+      },
+      "prompt": "According to the Behavior Gap concept, why do average fund investors often earn 3%–4% less per year than the very fund they own?",
+      "prompt_gl": "According to the Behavior Gap concept, why do average fund investors often earn 3%–4% less per year than the very fund they own?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "They buy enthusiastically after big rallies and panic-sell or pause during market crashes",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Emotional timing — chasing green headlines and fleeing red crashes — destroys compounding even inside a winning fund."
+        },
+        {
+          "id": "o2",
+          "label": "Mutual funds legally keep 4% of every retail investor's profit as a bonus",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Emotional timing — chasing green headlines and fleeing red crashes — destroys compounding even inside a winning fund."
+        },
+        {
+          "id": "o3",
+          "label": "Stock exchanges charge a 3% penalty whenever you hold a fund past 5 years",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Emotional timing — chasing green headlines and fleeing red crashes — destroys compounding even inside a winning fund."
+        },
+        {
+          "id": "o4",
+          "label": "Index funds automatically erase gains every March",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Emotional timing — chasing green headlines and fleeing red crashes — destroys compounding even inside a winning fund."
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "label": "Final Decision",
+      "aira_caption": "Final check: ['Decide your game first: Investing is positive-sum business ownership; unsystematic short-term betting is a negative-su",
+      "aira_caption_gl": "Final check: ['Decide your game first: Investing is positive-sum business ownership; unsystematic short-term betting is a negative-su",
+      "audio_script_in": "Ab ek final real-life decision check! Yaad rakho, ['Decide your game first: Investing is positive-sum business ownership; unsystematic short-term betting is a negative-sum fee trap Neeche Answer tap karke apna score lock karo.",
+      "audio_script_gl": "Time for a final real-life decision check! Remember, ['Decide your game first: Investing is positive-sum business ownership; unsystematic short-term betting is a negative-sum fee trap Tap Answer below to lock your score.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: sleek emerald glass shield protecting golden coins and clean geometric balance scale representing disciplined investing in 3 Non-Negotiable Rules Before Your First ₹1,000",
+      "audio_url_in": "audio/m04_1_b3_in.mp3",
+      "audio_url_gl": "audio/m04_1_b3_gl.mp3",
+      "visual_url": "img/m04_1_b3.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "FINAL DISCIPLINE CHECK",
+        "headline_in": "3 Non-Negotiable Rules Before Your First ₹1,000",
+        "headline_gl": "3 Non-Negotiable Rules Before Your First ₹1,000",
+        "cards": [
+          {
+            "k": "Rule",
+            "v": "Process First"
+          },
+          {
+            "k": "Risk",
+            "v": "Controlled"
+          },
+          {
+            "k": "Next",
+            "v": "Deep Read"
+          }
+        ]
+      },
+      "prompt": "In the 3-Layer Beginner Wealth Pyramid, what MUST be completed before allocating money to individual stocks or active trading?",
+      "prompt_gl": "In the 3-Layer Beginner Wealth Pyramid, what MUST be completed before allocating money to individual stocks or active trading?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Opening at least five different brokerage accounts for leverage",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! A rock-solid safety base and automated index core ensure that a learning mistake in Layer 3 can never wipe out your financial life."
+        },
+        {
+          "id": "o2",
+          "label": "Layer 1 (Emergency Fund, essential insurance, zero toxic debt) and Layer 2 (80% automated Index",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "A rock-solid safety base and automated index core ensure that a learning mistake in Layer 3 can never wipe out your financial life."
+        },
+        {
+          "id": "o3",
+          "label": "Memorizing 50 candlestick patterns on 1-minute charts",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! A rock-solid safety base and automated index core ensure that a learning mistake in Layer 3 can never wipe out your financial life."
+        },
+        {
+          "id": "o4",
+          "label": "Taking a personal loan to start with a larger trading capital",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! A rock-solid safety base and automated index core ensure that a learning mistake in Layer 3 can never wipe out your financial life."
+        }
+      ]
+    }
+  ]
+}

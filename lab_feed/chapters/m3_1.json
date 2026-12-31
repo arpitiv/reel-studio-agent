@@ -1,0 +1,262 @@
+{
+  "chapter_id": "m3_1",
+  "mod_id": "m3",
+  "title": "First Principles & Volume: The Lie Detector Behind Every Move",
+  "title_hi": "मूल सिद्धांत और वॉल्यूम: हर प्राइस मूव का लाई डिटेक्टर",
+  "engine": "candle_trade_sim",
+  "last_verified": "2026-12",
+  "country_pack": false,
+  "disclaimer": "Educational simulation only — not investment advice.",
+  "beats": [
+    {
+      "id": "b1",
+      "label": "The 5 Universal Laws of Ev",
+      "aira_caption": "Before memorizing a single indicator name, learn the math law behind ALL of them — then meet Volume, the only signal that tells ",
+      "aira_caption_gl": "Before memorizing a single indicator name, learn the math law behind ALL of them — then meet Volume, the only signal that tells ",
+      "audio_script_in": "Hi, main AIRA hoon! Aaj hum seekhenge First Principles & Volume: The Lie Detector Behind Every Move. Before memorizing a single indicator name, learn the math law behind ALL of them — then meet Volume, the only signal that tells you whether  Neeche Answer tap karke apna instinct check karo.",
+      "audio_script_gl": "Hi, I am AIRA! Today we explore First Principles & Volume: The Lie Detector Behind Every Move. Before memorizing a single indicator name, learn the math law behind ALL of them — then meet Volume, the only signal that tells you whether  Tap Answer below to test your instinct.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean visual metaphor representing The 5 Universal Laws of Every Trading Indicator in personal finance and markets, sleek glass and matte-slate 3D objects",
+      "audio_url_in": "audio/m3_1_b1_in.mp3",
+      "audio_url_gl": "audio/m3_1_b1_gl.mp3",
+      "visual_url": "img/m3_1_b1.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "M3 · INSTINCT HOOK",
+        "headline_in": "The 5 Universal Laws of Every Trading Indicator",
+        "headline_gl": "The 5 Universal Laws of Every Trading Indicator",
+        "cards": [
+          {
+            "k": "Topic",
+            "v": "Beat 1/3"
+          },
+          {
+            "k": "Mode",
+            "v": "Easy"
+          },
+          {
+            "k": "Focus",
+            "v": "Intuition"
+          }
+        ]
+      },
+      "prompt": "Why does every technical indicator mathematically have lag behind live price?",
+      "prompt_gl": "Why does every technical indicator mathematically have lag behind live price?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Because every indicator calculates its value from past completed prices and volume, never futur",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "All indicators transform historical price/volume bars, so smoothing inevitably trails real-time price turns."
+        },
+        {
+          "id": "o2",
+          "label": "Because stock exchanges intentionally delay free charts by two days",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! All indicators transform historical price/volume bars, so smoothing inevitably trails real-time price turns."
+        },
+        {
+          "id": "o3",
+          "label": "Because indicators only update once every Friday afternoon",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! All indicators transform historical price/volume bars, so smoothing inevitably trails real-time price turns."
+        },
+        {
+          "id": "o4",
+          "label": "Because computers cannot calculate averages faster than humans",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! All indicators transform historical price/volume bars, so smoothing inevitably trails real-time price turns."
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "label": "Relative Volume (RVOL): Me",
+      "aira_caption": "Ab khud interactive board par try karo: Relative Volume (RVOL): Measuring Today Against Normal",
+      "aira_caption_gl": "Now try the interactive board yourself: Relative Volume (RVOL): Measuring Today Against Normal",
+      "audio_script_in": "Ab khud try karo! Is interactive board par Relative Volume (RVOL): Measuring Today Against Normal ka concept haath se test karo, aur phir neeche Answer tap karo.",
+      "audio_script_gl": "Now try it yourself! Interact with the live board for Relative Volume (RVOL): Measuring Today Against Normal, then tap Answer below to check your understanding.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean 3D glowing translucent charts and geometric financial blocks representing Relative Volume (RVOL): Measuring Today Against Normal",
+      "audio_url_in": "audio/m3_1_b2_in.mp3",
+      "audio_url_gl": "audio/m3_1_b2_gl.mp3",
+      "visual_url": "img/m3_1_b2.webp",
+      "engine": "candle_trade_sim",
+      "diagram": {
+        "candles": [
+          [
+            120,
+            122,
+            117,
+            118
+          ],
+          [
+            118,
+            120,
+            114,
+            115
+          ],
+          [
+            115,
+            117,
+            111,
+            112
+          ],
+          [
+            112,
+            115,
+            109,
+            114
+          ],
+          [
+            114,
+            116,
+            108,
+            109
+          ],
+          [
+            109,
+            111,
+            103,
+            104
+          ],
+          [
+            104,
+            107,
+            101,
+            106
+          ],
+          [
+            106,
+            112,
+            105,
+            111
+          ],
+          [
+            111,
+            116,
+            110,
+            115
+          ],
+          [
+            115,
+            121,
+            114,
+            120
+          ]
+        ],
+        "badge": "HISTORICAL REGIME · FIRST PRINCIPLES & VOLUME: T"
+      },
+      "prompt": "A stock prints a massive 3.0x RVOL volume spike inside a tiny, completely flat candle right at major Support after a long fall. Wh",
+      "prompt_gl": "A stock prints a massive 3.0x RVOL volume spike inside a tiny, completely flat candle right at major Support after a long fall. Wh",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Zero buyers exist anywhere in the market",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Huge volume (effort) failing to push price lower (result) reveals strong hands absorbing the sell orders quietly."
+        },
+        {
+          "id": "o2",
+          "label": "Hidden institutional absorption — heavy selling is being quietly soaked up by large buyers",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Huge volume (effort) failing to push price lower (result) reveals strong hands absorbing the sell orders quietly."
+        },
+        {
+          "id": "o3",
+          "label": "The stock exchange paused trading for the entire month",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Huge volume (effort) failing to push price lower (result) reveals strong hands absorbing the sell orders quietly."
+        },
+        {
+          "id": "o4",
+          "label": "Volume bars always turn meaningless inside small candles",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Huge volume (effort) failing to push price lower (result) reveals strong hands absorbing the sell orders quietly."
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "label": "Final Decision",
+      "aira_caption": "Final check: Apply First Principles & Volume: The Lie Detector Behind Every Move with discipline and clear rules.",
+      "aira_caption_gl": "Final check: Apply First Principles & Volume: The Lie Detector Behind Every Move with discipline and clear rules.",
+      "audio_script_in": "Ab ek final real-life decision check! Yaad rakho, Apply First Principles & Volume: The Lie Detector Behind Every Move with discipline and clear rules. Neeche Answer tap karke apna score lock karo.",
+      "audio_script_gl": "Time for a final real-life decision check! Remember, Apply First Principles & Volume: The Lie Detector Behind Every Move with discipline and clear rules. Tap Answer below to lock your score.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: sleek emerald glass shield protecting golden coins and clean geometric balance scale representing disciplined investing in Your 3-Second Volume Check Before Every Single Trade",
+      "audio_url_in": "audio/m3_1_b3_in.mp3",
+      "audio_url_gl": "audio/m3_1_b3_gl.mp3",
+      "visual_url": "img/m3_1_b3.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "FINAL DISCIPLINE CHECK",
+        "headline_in": "Your 3-Second Volume Check Before Every Single Trade",
+        "headline_gl": "Your 3-Second Volume Check Before Every Single Trade",
+        "cards": [
+          {
+            "k": "Rule",
+            "v": "Process First"
+          },
+          {
+            "k": "Risk",
+            "v": "Controlled"
+          },
+          {
+            "k": "Next",
+            "v": "Deep Read"
+          }
+        ]
+      },
+      "prompt": "Which volume pattern is MOST bullish for an existing uptrend?",
+      "prompt_gl": "Which volume pattern is MOST bullish for an existing uptrend?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Thin 0.5x volume rallies followed by violent 3.0x red sell-offs",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Heavy volume on advances plus shrinking volume on pullbacks proves buyers hold conviction while sellers lack urgency."
+        },
+        {
+          "id": "o2",
+          "label": "A sudden 6.0x climax upper wick after a vertical 70% rally",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Heavy volume on advances plus shrinking volume on pullbacks proves buyers hold conviction while sellers lack urgency."
+        },
+        {
+          "id": "o3",
+          "label": "Strong 2.0x+ volume on up-legs followed by quiet 0.5x–0.7x volume pullbacks",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Heavy volume on advances plus shrinking volume on pullbacks proves buyers hold conviction while sellers lack urgency."
+        },
+        {
+          "id": "o4",
+          "label": "Identical flat volume every single day for a full year",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Heavy volume on advances plus shrinking volume on pullbacks proves buyers hold conviction while sellers lack urgency."
+        }
+      ]
+    }
+  ]
+}

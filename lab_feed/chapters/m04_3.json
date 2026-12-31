@@ -1,0 +1,200 @@
+{
+  "chapter_id": "m04_3",
+  "mod_id": "m04",
+  "title": "SIP Math, CAGR vs XIRR & The Magic of Back-Loaded Compounding",
+  "title_hi": "SIP का गणित, CAGR बनाम XIRR और बैक-लोडेड कंपाउंडिंग का जादू",
+  "engine": "allocation_buckets",
+  "last_verified": "2026-12",
+  "country_pack": true,
+  "disclaimer": "Educational simulation only — not investment advice.",
+  "beats": [
+    {
+      "id": "b1",
+      "label": "What a SIP Actually Is (An",
+      "aira_caption": "In a 25-year ₹10,000/month SIP, the first 15 years build ₹50.46 lakh — and the final 10 years alone add ₹1.39 crore. Almost ever",
+      "aira_caption_gl": "In a 25-year ₹10,000/month SIP, the first 15 years build ₹50.46 lakh — and the final 10 years alone add ₹1.39 crore. Almost ever",
+      "audio_script_in": "Hi, main AIRA hoon! Aaj hum seekhenge SIP Math, CAGR vs XIRR & The Magic of Back-Loaded Compounding. In a 25-year ₹10,000/month SIP, the first 15 years build ₹50.46 lakh — and the final 10 years alone add ₹1.39 crore. Almost everyone quits r Neeche Answer tap karke apna instinct check karo.",
+      "audio_script_gl": "Hi, I am AIRA! Today we explore SIP Math, CAGR vs XIRR & The Magic of Back-Loaded Compounding. In a 25-year ₹10,000/month SIP, the first 15 years build ₹50.46 lakh — and the final 10 years alone add ₹1.39 crore. Almost everyone quits r Tap Answer below to test your instinct.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean visual metaphor representing What a SIP Actually Is (And Why It Isn't a Product) in personal finance and markets, sleek glass and matte-slate 3D objects",
+      "audio_url_in": "audio/m04_3_b1_in.mp3",
+      "audio_url_gl": "audio/m04_3_b1_gl.mp3",
+      "visual_url": "img/m04_3_b1.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "M04 · INSTINCT HOOK",
+        "headline_in": "What a SIP Actually Is (And Why It Isn't a Product)",
+        "headline_gl": "What a SIP Actually Is (And Why It Isn't a Product)",
+        "cards": [
+          {
+            "k": "Topic",
+            "v": "Beat 1/3"
+          },
+          {
+            "k": "Mode",
+            "v": "Easy"
+          },
+          {
+            "k": "Focus",
+            "v": "Intuition"
+          }
+        ]
+      },
+      "prompt": "The stock market suddenly crashes 25% two years into your 20-year Nifty 50 Index SIP. What is the smartest move?",
+      "prompt_gl": "The stock market suddenly crashes 25% two years into your 20-year Nifty 50 Index SIP. What is the smartest move?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Keep the SIP running uninterrupted so Rupee Cost Averaging buys 33% more units at discounted pr",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "A 25% crash early in a 20-year horizon is a gift — your fixed monthly deposit buys significantly more units at sale prices."
+        },
+        {
+          "id": "o2",
+          "label": "Pause the SIP immediately and restart only after the market hits a brand-new all-time high",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! A 25% crash early in a 20-year horizon is a gift — your fixed monthly deposit buys significantly more units at sale prices."
+        },
+        {
+          "id": "o3",
+          "label": "Redeem everything into cash and wait for TV anchors to declare the crash over",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! A 25% crash early in a 20-year horizon is a gift — your fixed monthly deposit buys significantly more units at sale prices."
+        },
+        {
+          "id": "o4",
+          "label": "Switch the entire balance into weekly options to recover the 25% drop by Friday",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! A 25% crash early in a 20-year horizon is a gift — your fixed monthly deposit buys significantly more units at sale prices."
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "label": "Absolute Return vs CAGR vs",
+      "aira_caption": "Ab khud interactive board par try karo: Absolute Return vs CAGR vs XIRR (Never Confuse Them)",
+      "aira_caption_gl": "Now try the interactive board yourself: Absolute Return vs CAGR vs XIRR (Never Confuse Them)",
+      "audio_script_in": "Ab khud try karo! Is interactive board par Absolute Return vs CAGR vs XIRR (Never Confuse Them) ka concept haath se test karo, aur phir neeche Answer tap karo.",
+      "audio_script_gl": "Now try it yourself! Interact with the live board for Absolute Return vs CAGR vs XIRR (Never Confuse Them), then tap Answer below to check your understanding.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: clean 3D glowing translucent charts and geometric financial blocks representing Absolute Return vs CAGR vs XIRR (Never Confuse Them)",
+      "audio_url_in": "audio/m04_3_b2_in.mp3",
+      "audio_url_gl": "audio/m04_3_b2_gl.mp3",
+      "visual_url": "img/m04_3_b2.webp",
+      "engine": "allocation_buckets",
+      "diagram": {
+        "default_eq": 60
+      },
+      "prompt": "Investor A invests ₹5,000/month from age 22 to 52 (₹18L total). Investor B waits 5 years and invests ₹5,000/month from age 27 to 5",
+      "prompt_gl": "Investor A invests ₹5,000/month from age 22 to 52 (₹18L total). Investor B waits 5 years and invests ₹5,000/month from age 27 to 5",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Only ₹3 lakh less, matching the skipped contributions",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Compounding is massively back-loaded — delaying ₹3 lakh early removes your 5 largest final compounding years worth ~₹81.6 lakh."
+        },
+        {
+          "id": "o2",
+          "label": "About ₹12 lakh less",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Compounding is massively back-loaded — delaying ₹3 lakh early removes your 5 largest final compounding years worth ~₹81.6 lakh."
+        },
+        {
+          "id": "o3",
+          "label": "Over ₹81 lakh less (₹94.9L vs ₹1.76 Cr), because waiting amputates the 5 biggest compounding ye",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Compounding is massively back-loaded — delaying ₹3 lakh early removes your 5 largest final compounding years worth ~₹81.6 lakh."
+        },
+        {
+          "id": "o4",
+          "label": "Zero difference, because both invest the exact same ₹5,000 per month",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Compounding is massively back-loaded — delaying ₹3 lakh early removes your 5 largest final compounding years worth ~₹81.6 lakh."
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "label": "Final Decision",
+      "aira_caption": "Final check: ['SIP is an automated habit, not a product — during market crashes, Rupee Cost Averaging buys extra cheap units so you p",
+      "aira_caption_gl": "Final check: ['SIP is an automated habit, not a product — during market crashes, Rupee Cost Averaging buys extra cheap units so you p",
+      "audio_script_in": "Ab ek final real-life decision check! Yaad rakho, ['SIP is an automated habit, not a product — during market crashes, Rupee Cost Averaging buys extra cheap units so you profit fast Neeche Answer tap karke apna score lock karo.",
+      "audio_script_gl": "Time for a final real-life decision check! Remember, ['SIP is an automated habit, not a product — during market crashes, Rupee Cost Averaging buys extra cheap units so you profit fast Tap Answer below to lock your score.",
+      "art_prompt": "Minimalist 3D editorial illustration in Apple Keynote and Pixar style on a clean soft off-white studio surface, warm daylight shadows, clean composition, text-free, no watermarks, no letters or numbers: sleek emerald glass shield protecting golden coins and clean geometric balance scale representing disciplined investing in The 15-Minute SIP Autopilot Ritual That Runs for 20 Years",
+      "audio_url_in": "audio/m04_3_b3_in.mp3",
+      "audio_url_gl": "audio/m04_3_b3_gl.mp3",
+      "visual_url": "img/m04_3_b3.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "FINAL DISCIPLINE CHECK",
+        "headline_in": "The 15-Minute SIP Autopilot Ritual That Runs for 20 Years",
+        "headline_gl": "The 15-Minute SIP Autopilot Ritual That Runs for 20 Years",
+        "cards": [
+          {
+            "k": "Rule",
+            "v": "Process First"
+          },
+          {
+            "k": "Risk",
+            "v": "Controlled"
+          },
+          {
+            "k": "Next",
+            "v": "Deep Read"
+          }
+        ]
+      },
+      "prompt": "You receive a sudden ₹5,00,000 windfall bonus and feel nervous about investing it all on a single day near market highs. What is t",
+      "prompt_gl": "You receive a sudden ₹5,00,000 windfall bonus and feel nervous about investing it all on a single day near market highs. What is t",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Keep all ₹5,00,000 sitting idle in a 2.7% savings account for the next 5 years",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! A 6-month STP earns safe liquid interest while deploying your windfall smoothly without losing years to cash drag."
+        },
+        {
+          "id": "o2",
+          "label": "Wait for a guaranteed 40% market crash before investing a single rupee",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! A 6-month STP earns safe liquid interest while deploying your windfall smoothly without losing years to cash drag."
+        },
+        {
+          "id": "o3",
+          "label": "Stretch a tiny ₹5,000/month transfer over the next 8 years",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! A 6-month STP earns safe liquid interest while deploying your windfall smoothly without losing years to cash drag."
+        },
+        {
+          "id": "o4",
+          "label": "Park the ₹5,00,000 in a Liquid Fund and run a 6-month STP (~₹83k/month) into your Core Index Fu",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "A 6-month STP earns safe liquid interest while deploying your windfall smoothly without losing years to cash drag."
+        }
+      ]
+    }
+  ]
+}
