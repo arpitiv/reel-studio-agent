@@ -1578,10 +1578,11 @@ def produce_and_publish(brand: dict, config: dict, plan: dict, skip_jitter: bool
         if platforms.get("instagram") or platforms.get("facebook"):
             try:
                 make_webhook = os.environ.get("MAKE_IG_WEBHOOK_URL", "").strip()
-                ig_uid = os.environ.get(f"{prefix}_IG_USER_ID", "").strip()
-                fb_pid = os.environ.get(f"{prefix}_FB_PAGE_ID", "").strip()
+                ig_prefix = brand.get("ig_secret_prefix") or prefix
+                ig_uid = os.environ.get(f"{ig_prefix}_IG_USER_ID", "").strip()
+                fb_pid = os.environ.get(f"{ig_prefix}_FB_PAGE_ID", "").strip()
                 meta_token = os.environ.get(f"{prefix}_META_TOKEN", "").strip() or os.environ.get("META_SYSTEM_USER_TOKEN", "").strip()
-                ig_tok = os.environ.get(f"{prefix}_IG_ACCESS_TOKEN", "").strip() or meta_token
+                ig_tok = os.environ.get(f"{ig_prefix}_IG_ACCESS_TOKEN", "").strip() or meta_token
 
                 need_ig_make = bool(platforms.get("instagram") and make_webhook and ig_uid)
                 need_ig_direct = bool(platforms.get("instagram") and not need_ig_make and ig_uid and ig_tok)
@@ -1687,10 +1688,11 @@ def produce_and_publish_anime(brand: dict, config: dict, custom_topic: str = "",
         if platforms.get("instagram") or platforms.get("facebook"):
             try:
                 make_webhook = os.environ.get("MAKE_IG_WEBHOOK_URL", "").strip()
-                ig_uid = os.environ.get(f"{prefix}_IG_USER_ID", "").strip()
-                fb_pid = os.environ.get(f"{prefix}_FB_PAGE_ID", "").strip()
+                ig_prefix = brand.get("ig_secret_prefix") or prefix
+                ig_uid = os.environ.get(f"{ig_prefix}_IG_USER_ID", "").strip()
+                fb_pid = os.environ.get(f"{ig_prefix}_FB_PAGE_ID", "").strip()
                 meta_token = os.environ.get(f"{prefix}_META_TOKEN", "").strip() or os.environ.get("META_SYSTEM_USER_TOKEN", "").strip()
-                ig_tok = os.environ.get(f"{prefix}_IG_ACCESS_TOKEN", "").strip() or meta_token
+                ig_tok = os.environ.get(f"{ig_prefix}_IG_ACCESS_TOKEN", "").strip() or meta_token
 
                 need_ig_make = bool(platforms.get("instagram") and make_webhook and ig_uid)
                 need_ig_direct = bool(platforms.get("instagram") and not need_ig_make and ig_uid and ig_tok)
@@ -1743,9 +1745,13 @@ def produce_and_publish_anime(brand: dict, config: dict, custom_topic: str = "",
 
 
 def produce_and_publish_kage_mascot(brand: dict, config: dict, custom_topic: str = "", skip_jitter: bool = False) -> tuple[dict, dict]:
-    """v36.0 Kage Rise Auto-Rotating 21-Day Original Mascot Kinetic Shorts Pipeline."""
-    from agents.challenge_engine import generate_daily_challenge_plan, advance_challenge_state
-    from agents.kage_mascot_engine import render_kage_mascot_video
+    """v36.2 Kage Rise Auto-Rotating 21-Day Original Mascot Kinetic Shorts Pipeline."""
+    try:
+        from agents.challenge_engine import generate_daily_challenge_plan, advance_challenge_state
+        from agents.kage_mascot_engine import render_kage_mascot_video
+    except ImportError:
+        from challenge_engine import generate_daily_challenge_plan, advance_challenge_state
+        from kage_mascot_engine import render_kage_mascot_video
 
     plan = generate_daily_challenge_plan(brand, config, custom_topic=custom_topic)
     work_dir = Path("tmp") / f"{brand['id']}_day{plan['day_num']:02d}"
@@ -1759,13 +1765,16 @@ def produce_and_publish_kage_mascot(brand: dict, config: dict, custom_topic: str
     base_title = f"{brand['id']}_day{plan['day_num']:02d}"
     pub_results["vault"] = upload_to_github_vault(str(out_mp4), caption, base_title)
 
-    if shield.get("approved", True):
+    prefix = brand.get("secret_prefix", "BRAND_5")
+    yt_tok = os.environ.get(f"{prefix}_YT_REFRESH_TOKEN", "").strip()
+    yt_cid = os.environ.get("YT_CLIENT_ID", "").strip()
+    yt_csec = os.environ.get("YT_CLIENT_SECRET", "").strip()
+    if shield.get("approved", True) and yt_tok and yt_cid and yt_csec:
         try:
-            yt_res = publish_youtube_short(
+            pub_results["youtube"] = publish_youtube_short(
                 str(out_mp4), plan["title"], caption, seo_tags,
-                brand=brand, category_id=yt_cat_id,
+                yt_cid, yt_csec, yt_tok, category_id=yt_cat_id,
             )
-            pub_results["youtube"] = yt_res
         except Exception as exc:
             pub_results["youtube"] = {"ok": False, "error": str(exc)[:180]}
     advance_challenge_state()

@@ -11,7 +11,7 @@ sys.path.insert(0, str(ROOT / "agents"))
 from agent3_watchdog import format_ceo_dispatch, send_email_alert, send_telegram
 from story_room import advance_series_state, call_gemini_json, create_approved_script, load_json, log_mistake, sanitize_err, save_json
 from song_reel_v23 import mark_song_posted, pick_scheduled_song_for_brand
-from video_producer import produce_and_publish, produce_and_publish_anime
+from video_producer import produce_and_publish, produce_and_publish_anime, produce_and_publish_kage_mascot
 
 
 
@@ -58,8 +58,15 @@ Return ONLY valid JSON:
         return ""
 
 def run_brand(brand: dict, config: dict, history: dict, insights: dict, custom_topic: str = "", skip_jitter: bool = False, force_song: bool = False, story_ad_mode: bool = False) -> dict:
-    if story_ad_mode and not config.get("global", {}).get("butterfly_production_enabled", False):
-        print(f"[PAUSED v36.0] Butterfly production disabled by user — skipping {brand['id']} story-ad.")
+    if brand.get("story_ad_only"):
+        ist_now = datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=5, minutes=30)
+        allowed_days = brand.get("story_ad_days") or [0, 1, 2, 3, 4, 5, 6]
+        if (not custom_topic) and (ist_now.weekday() not in allowed_days):
+            print(f"[ALTERNATE SLOT v36.3] {brand['id']} rests on IST weekday {ist_now.weekday()} (runs on {allowed_days}).")
+            return {"brand_id": brand["id"], "brand_name": brand["name"], "status": "skipped_alternate_day"}
+        story_ad_mode = True
+    elif story_ad_mode and not config.get("global", {}).get("butterfly_production_enabled", False):
+        print(f"[PAUSED v36.3] Legacy Sunday Butterfly Story-Ad paused — skipping {brand['id']}.")
         return {"brand_id": brand["id"], "brand_name": brand["name"], "status": "paused_butterfly"}
     is_kage = (brand.get("content_engine") == "kage_mascot_21day" or brand.get("engine_mode") == "kage_mascot_21day") and not story_ad_mode and not force_song
     is_anime = (brand.get("content_engine") == "anime_series") and not story_ad_mode and not force_song

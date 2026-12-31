@@ -1,0 +1,39 @@
+name: AIRA 6-Hourly Autonomous Agent Council (Echo + Soren + Zed + AIRA)
+
+on:
+  schedule:
+    - cron: '30 0,6,12,18 * * *' # 6:00 AM, 12:00 PM, 6:00 PM, 12:00 AM IST (4x/day, ₹0/month)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  agent-council:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install lightweight deps
+        run: pip install requests
+      - name: Run Echo -> Soren -> Zed (0.5-Gap) -> AIRA Council
+        env:
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GROQ_API_KEY_2: ${{ secrets.GROQ_API_KEY_2 }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TELEGRAM_HQ_CHAT_ID: ${{ secrets.TELEGRAM_HQ_CHAT_ID }}
+        run: python3 agents/council_boardroom.py
+      - name: Commit Updated Council Directives
+        run: |
+          git config user.name "AIRA Council Bot"
+          git config user.email "aira-council@users.noreply.github.com"
+          git add data/council_directives.json
+          git diff --cached --quiet || (git commit -m "council: AIRA 6-hourly directives update" && git pull --rebase origin main && git push origin main)

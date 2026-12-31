@@ -10,7 +10,7 @@
 <link rel="manifest" href="./manifest.json" />
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
 <link rel="apple-touch-icon" href="./icon-192.png" />
-<title>AIRA Studio OS v36.1</title>
+<title>AIRA Studio OS v36.3</title>
 <script src="https://cdn.jsdelivr.net/npm/tweetnacl@1.0.3/nacl-fast.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/tweetnacl-sealedbox-js@1.2.0/sealedbox.web.min.js" defer></script>
 <style>
@@ -304,7 +304,7 @@ a { color: var(--accent); text-decoration: none; }
     </div>
     <div>
       <div class="brand-title" id="headerTitle">AIRA Studio</div>
-      <div class="brand-sub" id="headerSub">v36.1 · 16-Agent Live 1-Tap HQ</div>
+      <div class="brand-sub" id="headerSub">v36.3 · 16-Agent Live 1-Tap HQ</div>
     </div>
   </div>
   <div class="top-actions">
@@ -1807,7 +1807,7 @@ function submitDeepDiveCustom() {
 }
 
 
-/* ---------------- v36.1 MASTER CONTROL CENTER (1-TAP SWITCHES + TRIAL MODE) ---------------- */
+/* ---------------- v36.3 MASTER CONTROL CENTER (1-TAP SWITCHES + TRIAL MODE) ---------------- */
 async function ghWriteJson(path, obj, commitMsg) {
   const pat = getPat();
   if (!pat) { toast('Connect GitHub PAT in Settings first'); return false; }
@@ -1821,7 +1821,7 @@ async function ghWriteJson(path, obj, commitMsg) {
     let bin = '';
     bytes.forEach((b) => { bin += String.fromCharCode(b); });
     const content = btoa(bin);
-    const putBody = { message: commitMsg || `Update ${path} via AIRA Studio v36.1`, content, branch: getBranch() };
+    const putBody = { message: commitMsg || `Update ${path} via AIRA Studio v36.3`, content, branch: getBranch() };
     if (sha) putBody.sha = sha;
     const pr = await fetch(`https://api.github.com/repos/${getRepo()}/contents/${path}`, {
       method: 'PUT',
@@ -1895,14 +1895,14 @@ function triggerTrialBrand(brandId) {
 }
 
 
-/* ---------------- v36.1 16-AGENT INTERACTIVE VISUAL WORKFLOW CANVAS ---------------- */
+/* ---------------- v36.3 16-AGENT INTERACTIVE VISUAL WORKFLOW CANVAS ---------------- */
 const EMPIRE_AGENTS_V34 = [
   { id: 'soren', stage: 1, name: 'Soren', icon: '📡', role: 'YT Retention & Scout', status: 'live', cron: '2:30 AM & 4:00 AM IST + 3x Views Sync', engine: 'agent2_analyst.py + morning_scout.py', detail: 'Tracks YouTube retention, views velocity, and feeds winning angles into Kael every morning.' },
   { id: 'sensei', stage: 1, name: 'Sensei', icon: '🥷', role: 'GitHub Upgrade Scout', status: 'live', cron: '7:00 AM IST Daily', engine: 'sensei_repo_scout.py', detail: 'Scans verified open-source video/AI repos daily and sends 1-tap safe upgrade drafts to Telegram HQ.' },
   { id: 'kael', stage: 2, name: 'Kael', icon: '✍️', role: 'Story & 21-Day Writer', status: 'live', cron: '3:45 AM – 7:30 AM IST (6 Channels)', engine: 'story_room.py + challenge_engine.py', detail: 'Writes standalone anime scripts (Kuro Chaal, Aka Vow, Rewind X) and auto-rotating 21-Day Kage Rise scripts.' },
-  { id: 'zed', stage: 2, name: 'Zed', icon: '⚖️', role: 'Quality Critic (/10)', status: 'live', cron: 'Inline Pre-Production Gate', engine: 'quality_council.py', detail: 'Audits every script for cold-viewer 3s hook, pacing, and zero-cliche quality before rendering.' },
+  { id: 'zed', stage: 2, name: 'Zed', icon: '⚖️', role: 'Quality Critic (/10)', status: 'live', cron: '6-Hourly Council + Pre-Prod Gate', engine: 'quality_council.py', detail: 'Audits every script for cold-viewer 3s hook, pacing, and zero-cliche quality before rendering.' },
   { id: 'lyra', stage: 3, name: 'Lyra', icon: '🎬', role: 'TTS + Path-1 VFX + Kage', status: 'live', cron: '3:45 AM – 7:30 AM IST (6 Channels)', engine: 'video_producer.py + kage_mascot_engine.py + vfx_engine.py', detail: 'Renders 30 FPS CPU Shorts: Gemini/Edge Hindi VO, Path-1 Sakuga VFX (B&W impact, slashes, rain), and Kage 8-Pose Mascot kinetics.' },
-  { id: 'echo', stage: 3, name: 'Echo', icon: '🧠', role: 'SQLite Run Memory', status: 'live', cron: 'Inline Persistent Memory', engine: 'rinnsal_sqlite_memory.py', detail: 'Logs every produced topic, hook, and performance metric to guarantee 0% topic repetition.' },
+  { id: 'echo', stage: 3, name: 'Echo', icon: '🧠', role: 'SQLite Run Memory', status: 'live', cron: '6-Hourly Council + SQLite Memory', engine: 'rinnsal_sqlite_memory.py', detail: 'Logs every produced topic, hook, and performance metric to guarantee 0% topic repetition.' },
   { id: 'vex', stage: 4, name: 'Vex', icon: '👁️', role: '3x3 Visual QA Gate', status: 'live', cron: 'Pre-Upload Automatic Audit', engine: 'vex_contact_sheet_qa.py', detail: 'Generates a 3x3 contact sheet of the rendered MP4 and blocks glitched frames before upload.' },
   { id: 'vault', stage: 4, name: 'Vault', icon: '🛡️', role: 'YT Monetization Shield', status: 'live', cron: 'Pre-Upload Safety Gate', engine: 'monetization_shield.py', detail: 'Verifies YMYL safety, original visuals, and clean metadata before publishing to YouTube & GitHub Vault.' },
   { id: 'aira', stage: 5, name: 'AIRA', icon: '⚡', role: 'Telegram HQ & 15m Poll', status: 'live', cron: '7:30 AM Brief + Every 15m Listener', engine: 'telegram_hq_boardroom.py + telegram_hq_listener.py', detail: 'Runs the 4-Topic Telegram HQ Boardroom, Monday CEO Brief, and 1-tap Approve/Vault/Pause commands.' },
@@ -1911,8 +1911,8 @@ const EMPIRE_AGENTS_V34 = [
   { id: 'ryu', stage: 6, name: 'Ryu', icon: '✨', role: '2.5D Motion Helper', status: 'standby', cron: 'Standby (VFX in vfx_engine)', engine: 'patch_motion_renderer.py', detail: 'Motion helper module on standby; live VFX now handled directly by Path-1 vfx_engine and kage_mascot_engine.' },
   { id: 'dispatcher', stage: 6, name: 'Dispatcher', icon: '🔀', role: 'Multi-GCP YT Rotator', status: 'standby', cron: 'Standby (Single OAuth Active)', engine: 'dispatcher_yt_rotator.py', detail: 'Multi-project quota rotator ready when daily volume scales beyond single YouTube OAuth quota.' },
   { id: 'pulse', stage: 6, name: 'Pulse', icon: '𝕏', role: 'X/Twitter Autoposter', status: 'paused', cron: 'Off (No X_BEARER_TOKEN)', engine: 'pulse_x_autoposter.py', detail: 'Disabled: no X API key configured and no cron trigger active. Sends 0 posts until you enable it.' },
-  { id: 'hunter', stage: 6, name: 'Hunter', icon: '🎯', role: 'Butterfly Leads Scout', status: 'paused', cron: 'Paused by User (v36.1)', engine: 'hunter_butterfly_leads.py', detail: 'Paused along with all Butterfly production workflows.' },
-  { id: 'monetizer', stage: 6, name: 'Monetizer', icon: '💎', role: 'Butterfly UTM Funnel', status: 'paused', cron: 'Paused by User (v36.1)', engine: 'monetizer_funnel.py', detail: 'Paused along with all Butterfly production workflows.' }
+  { id: 'hunter', stage: 6, name: 'Hunter', icon: '🎯', role: 'Butterfly Leads Scout', status: 'paused', cron: 'Paused by User (v36.3)', engine: 'hunter_butterfly_leads.py', detail: 'Paused along with all Butterfly production workflows.' },
+  { id: 'monetizer', stage: 6, name: 'Monetizer', icon: '💎', role: 'Butterfly UTM Funnel', status: 'paused', cron: 'Paused by User (v36.3)', engine: 'monetizer_funnel.py', detail: 'Paused along with all Butterfly production workflows.' }
 ];
 
 const WF_STAGES_V36 = [
@@ -2048,7 +2048,7 @@ function mountEmpireAgentMapV34() {
 
   box.innerHTML =
     '<div class="wf-head">' +
-      '<div class="wf-title"><span class="wf-live-dot"></span>AIRA Agent Workflow · v36.1</div>' +
+      '<div class="wf-title"><span class="wf-live-dot"></span>AIRA Agent Workflow · v36.3</div>' +
       '<button type="button" class="wf-sim-btn" id="wfSimBtnV36">▶ Run Pulse</button>' +
     '</div>' +
     '<div class="wf-pills">' +

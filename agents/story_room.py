@@ -1097,6 +1097,28 @@ def _pick_butterfly_story_angle(brand_id: str, history: dict) -> str:
         return ""
 
 
+
+def _load_council_directives_v36(brand_id: str) -> str:
+    """v36.3 Reads data/council_directives.json (Echo banned repeats + Zed 0.5-gap + AIRA rules)."""
+    p = ROOT / "data" / "council_directives.json"
+    if not p.exists():
+        return ""
+    try:
+        d = json.loads(p.read_text(encoding="utf-8"))
+        rules = d.get("global_rules") or []
+        banned = (d.get("brand_banned_keywords") or {}).get(brand_id, [])
+        parts = []
+        if d.get("aira_verdict"):
+            parts.append(f"AIRA COUNCIL VERDICT: {d['aira_verdict']}")
+        if rules:
+            parts.append("MANDATORY 0.5-GAP RULES: " + " | ".join(rules[:3]))
+        if banned:
+            parts.append("ECHO BANNED REPEAT KEYWORDS (DO NOT USE THESE THEMES): " + ", ".join(banned[:8]))
+        return "\n".join(parts)
+    except Exception:
+        return ""
+
+
 def create_approved_script(brand: dict, config: dict, history: dict, insights: dict, custom_topic: str = "", story_ad_mode: bool = False) -> dict:
     """
     v12.0 5-Agent Skilled Studio Brain (Soren + Kael + AIRA QA Gate):
@@ -1203,19 +1225,23 @@ def create_approved_script(brand: dict, config: dict, history: dict, insights: d
         pass
     v_eng = str(brand.get("visual_engine") or "storybook_v18").strip().lower()
     story_ad_directive = ""
+    _council_block = _load_council_directives_v36(brand_id)
+    if _council_block:
+        insights = dict(insights or {})
+        insights["council_directives"] = _council_block
     if story_ad_mode:
         ad_angle = custom_topic or _pick_butterfly_story_angle(brand_id, history)
         topic_directive = f"MANDATORY SUNDAY EMOTIONAL STORY-AD ANGLE (UNIQUE TO {brand['name']}): {ad_angle}\nNICHE: {brand.get('niche')}"
         if is_en:
             story_ad_directive = (
-                "SUNDAY EMOTIONAL STORY-AD LAW (85% PURE STORY / 15% NATURAL BUTTERFLY MENTION — ZERO SALESY CRINGE):\n"
+                "APPLE-STYLE CINEMATIC EMOTIONAL STORY-AD LAW (50-60s · 85% PURE HUMAN FILM STORY / 15% CLASSY BUTTERFLY REVEAL — STRICTLY ZERO CODING GRAPHS, ZERO BORING 2D CHARTS, WARM CINEMATIC FILM LIGHTING):\n"
                 "- Beats 1-10 (85% of video): Tell a gripping, authentic, high-retention human story matching this channel's calm psychology voice. Do NOT mention any app in the first 85%!\n"
                 "- Final 1-2 beats (last 5-7 seconds ONLY): Transition naturally to the practical solution: 'That is why I study real market history and practice chart logic free on the Butterfly app (link in pinned comment) — zero tips, pure education.'\n"
                 "- Final Comment Keyword CTA: End with 'Comment BUTTERFLY if you want to learn markets calmly without losing real money.' and set cta_keyword to 'COMMENT BUTTERFLY'."
             )
         else:
             story_ad_directive = (
-                "SUNDAY EMOTIONAL STORY-AD LAW (85% PURE INDIAN STORY / 15% NATURAL BUTTERFLY MENTION — ZERO SALESY CRINGE):\n"
+                "APPLE-STYLE CINEMATIC INDIAN STORY-AD LAW (50-60s · 85% PURE HUMAN FILM STORY / 15% CLASSY BUTTERFLY REVEAL — STRICTLY ZERO CODING GRAPHS, ZERO BORING 2D CHARTS, WARM CINEMATIC FILM LIGHTING):\n"
                 "- Beats 1-10 (85% of video): Ek real, dil ko chhoone wali Indian story ya psychology truth sunao jo is channel ke exact vibe se match kare. Pehle 85% mein kisi app ka naam BILKUL mat lo!\n"
                 "- Final 1-2 beats (sirf last 5-7 seconds): Naturally solution connect karo: 'Isiliye bina kisi ki tip liye, main free Butterfly app par real crash history aur chart logic practice karta hoon — link bio aur pinned comment mein hai.' (Strictly educational, ZERO buy/sell tips, ZERO guaranteed profit claims!)\n"
                 "- Final Comment Keyword CTA: 'Comment karo BUTTERFLY agar tum bhi bina paisa duboye real market seekhna chahte ho!' aur cta_keyword ko 'COMMENT BUTTERFLY' set karo."

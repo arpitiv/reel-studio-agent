@@ -1,5 +1,5 @@
 {
-  "version": "36.1",
+  "version": "36.3",
   "team": {
     "founder_name": "Arpit",
     "aira": {
@@ -88,7 +88,9 @@
     "visual_qa_min_score": 8.0,
     "butterfly_production_enabled": false,
     "anime_standalone_mode": true,
-    "anime_vfx_path": "path1_pro_hybrid"
+    "anime_vfx_path": "path1_pro_hybrid",
+    "council_enabled": true,
+    "active_daily_slots": 4
   },
   "brands": [
     {
@@ -156,7 +158,8 @@
       "target_duration_sec": "55-75",
       "visual_engine": "storybook_v18",
       "content_engine": "normal",
-      "legacy_name": "Kahaani & Books IN"
+      "legacy_name": "Kahaani & Books IN",
+      "story_ad_only": false
     },
     {
       "id": "brand_2_whatif",
@@ -226,12 +229,14 @@
       "anime_flavor": "dark_gritty",
       "legacy_name": "Kya Hota Agar IN",
       "standalone_mode": true,
-      "vfx_path": "path1_pro_hybrid"
+      "vfx_path": "path1_pro_hybrid",
+      "ig_secret_prefix": "BRAND_3",
+      "story_ad_only": false
     },
     {
       "id": "brand_3_thriller",
       "name": "Aka Vow",
-      "enabled": true,
+      "enabled": false,
       "render_engine": "cinema_v15",
       "motion_style": "interactive_thriller",
       "language": "hinglish",
@@ -265,9 +270,9 @@
       "secret_prefix": "BRAND_3",
       "platforms": {
         "drive": true,
-        "instagram": true,
+        "instagram": false,
         "facebook": false,
-        "youtube": true
+        "youtube": false
       },
       "publish_slot_ist": "05:15 IST",
       "short_name": "GHAR & SAMAAJ",
@@ -312,7 +317,7 @@
       "narrator_mode": "single",
       "ai_label": false,
       "art_style": "Classic Indian Panchatantra hand-drawn 2D storybook illustration, thick black ink outlines, warm ochre terracotta watercolor, expressive Indian characters, zero anime",
-      "niche": "Indian Middle-Class Money Psychology, EMI & Show-Off Traps, Salary Reality & Smart Financial Mindset in raw relatable Hinglish.",
+      "niche": "Apple-Style 50-60s Cinematic Hindi Butterfly Story-Ad (85% Human Story + 15% Soft App Reveal)",
       "voices": {
         "speaker_a": "hi-IN-MadhurNeural",
         "speaker_b": "hi-IN-MadhurNeural"
@@ -362,12 +367,19 @@
       "target_duration_sec": "55-75",
       "visual_engine": "storybook_v18",
       "character_bible": "Relatable young salaried Indian professional in crisp casual office shirt, modern urban apartment/cafe scenes, clean teal-and-gold 2D editorial illustration",
-      "content_engine": "anime_series",
+      "content_engine": "apple_story_ad",
       "anime_category": "revenge_regression",
       "anime_flavor": "savage_fast",
       "legacy_name": "Paisa & Dimag IN",
       "standalone_mode": true,
-      "vfx_path": "path1_pro_hybrid"
+      "vfx_path": "path1_pro_hybrid",
+      "story_ad_only": true,
+      "story_ad_days": [
+        0,
+        2,
+        4,
+        6
+      ]
     },
     {
       "id": "brand_5_cinedecode",
@@ -435,7 +447,8 @@
       "anime_category": "underdog_action",
       "anime_flavor": "savage_fast",
       "legacy_name": "CineDecode 2D",
-      "engine_mode": "kage_mascot_21day"
+      "engine_mode": "kage_mascot_21day",
+      "story_ad_only": false
     },
     {
       "id": "brand_6_world_en",
@@ -450,7 +463,7 @@
       "narrator_mode": "single",
       "ai_label": false,
       "art_style": "Classic Indian Panchatantra hand-drawn 2D storybook illustration, thick black ink outlines, warm ochre terracotta watercolor, expressive Indian characters, zero anime",
-      "niche": "Global Human Psychology, Stoic Wisdom, Quiet Confidence, Overthinking & Social Intelligence in crisp, calm, high-retention English.",
+      "niche": "Apple-Style 50-60s Cinematic English Butterfly Story-Ad (85% Human Story + 15% Soft App Reveal)",
       "voices": {
         "speaker_a": "en-US-AndrewNeural",
         "speaker_b": "en-US-AndrewNeural"
@@ -499,8 +512,14 @@
       "target_duration_sec": "55-75",
       "visual_engine": "storybook_v18",
       "character_bible": "Calm, observant modern person in minimalist dark coat or sweater in quiet urban rain, library, or evening cafe scenes, soulful 2D ink-and-wash storybook art",
-      "content_engine": "normal",
-      "legacy_name": "How The World Works EN"
+      "content_engine": "apple_story_ad",
+      "legacy_name": "How The World Works EN",
+      "story_ad_only": true,
+      "story_ad_days": [
+        1,
+        3,
+        5
+      ]
     }
   ]
 }

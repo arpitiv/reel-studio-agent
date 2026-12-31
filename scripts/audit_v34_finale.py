@@ -86,12 +86,12 @@ def main() -> int:
     idx_txt = (ROOT / "studio" / "index.html").read_text(encoding="utf-8")
     sw_txt = (ROOT / "studio" / "sw.js").read_text(encoding="utf-8")
     pwa_ok = (
-        "<title>AIRA Studio OS v36.1</title>" in idx_txt
-        and "v36.1 · 16-Agent Live 1-Tap HQ" in idx_txt
+        "<title>AIRA Studio OS v36.3</title>" in idx_txt
+        and "v36.3 · 16-Agent Live 1-Tap HQ" in idx_txt
         and "mountEmpireAgentMapV34" in idx_txt
-        and "aira-studio-os-v36-1-0" in sw_txt
+        and "aira-studio-os-v36-3-0" in sw_txt
     )
-    record("3. PWA v36.1 Parity + 16-Agent Map", pwa_ok, "index.html & sw.js locked to v36.1")
+    record("3. PWA v36.3 Parity + 16-Agent Map", pwa_ok, "index.html & sw.js locked to v36.3")
 
     # 4. JS Syntax Check (node --check)
     js_errs = []
@@ -342,7 +342,7 @@ def main() -> int:
         )
         record("24. [v35.1] Telegram 1-Tap Listener", ok_lis, f"processed={r_lis['processed_count']}, offset={r_lis['last_update_id']}")
 
-    print(f"\n=== FINALE v36.1 AUDIT SUMMARY: {passed} PASS / {failed} FAIL ===")
+    print(f"\n=== FINALE v36.3 AUDIT SUMMARY: {passed} PASS / {failed} FAIL ===")
     return 0 if failed == 0 else 1
 
 

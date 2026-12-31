@@ -1,0 +1,57 @@
+{
+  "version": "36.3",
+  "updated_at": "2026-12-31T09:26:33.841280+00:00",
+  "participants": [
+    "Echo (Memory)",
+    "Soren (Data)",
+    "Zed (0.5-Gap)",
+    "AIRA (Judgement)"
+  ],
+  "aira_verdict": "All active channels healthy (9.5/10 baseline) — 0.5-gap target: sharpen first 1.5s visual pattern interrupt & end-question comment trigger.",
+  "global_rules": [
+    "Open frame 0:00-0:02 with an immediate tension/curiosity visual + spoken hook (zero slow intro).",
+    "Keep Shorts tightly paced inside 30-45s with hard visual cuts every 2.5-3.5s.",
+    "Never reuse any Echo-banned keyword or theme from the last 12 uploads."
+  ],
+  "findings": [
+    "All active channels healthy (9.5/10 baseline) — 0.5-gap target: sharpen first 1.5s visual pattern interrupt & end-question comment trigger."
+  ],
+  "brand_banned_keywords": {},
+  "soren_snapshot": {
+    "brand_1_suspense": {
+      "name": "Asli Sach Stories",
+      "count": 0,
+      "avg_script": 0.0,
+      "avg_dur": 0.0,
+      "low_script_count": 0
+    },
+    "brand_2_whatif": {
+      "name": "Kuro Chaal",
+      "count": 0,
+      "avg_script": 0.0,
+      "avg_dur": 0.0,
+      "low_script_count": 0
+    },
+    "brand_4_paisa": {
+      "name": "Rewind X",
+      "count": 0,
+      "avg_script": 0.0,
+      "avg_dur": 0.0,
+      "low_script_count": 0
+    },
+    "brand_5_cinedecode": {
+      "name": "Kage Rise",
+      "count": 0,
+      "avg_script": 0.0,
+      "avg_dur": 0.0,
+      "low_script_count": 0
+    },
+    "brand_6_world_en": {
+      "name": "The Quiet Mind",
+      "count": 0,
+      "avg_script": 0.0,
+      "avg_dur": 0.0,
+      "low_script_count": 0
+    }
+  }
+}
