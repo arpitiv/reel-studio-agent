@@ -1,21 +1,6 @@
 {
   "scripts": [
     {
-      "timestamp": "2026-12-13T17:26",
-      "brand_id": "brand_2_whatif",
-      "title": "365 Din Sirf Golgappe: Day 1 Se ICU Tak",
-      "beats_count": 15,
-      "overall_score": 9,
-      "scores": {
-        "hook": 9,
-        "logic": 9,
-        "pacing_visual": 9,
-        "interaction": 9,
-        "rewatch": 8
-      },
-      "aira_verdict": "Pitch 1 wins unanimously: extreme Indian food obsession combined with shocking, verifiable human biology creates an unbeatable 0-2s hook and massive relatable comment debates."
-    },
-    {
       "timestamp": "2026-12-13T17:34",
       "brand_id": "brand_3_thriller",
       "title": "Watchtower 11: Battery Room Secret",
@@ -1181,6 +1166,15 @@
       "beats_count": 12,
       "overall_score": 4,
       "aira_verdict": "Relatable Indian corporate conflict paired with deep philosophical twist captures maximum watch-time and fierce comment debate."
+    },
+    {
+      "timestamp": "2026-12-31T22:50",
+      "brand_id": "brand_1_suspense",
+      "format_id": "myth_vs_reality",
+      "title": "Zindagi Ka Kadwa Sach: Asli Guru",
+      "beats_count": 12,
+      "overall_score": 4,
+      "aira_verdict": "Opens with a 90% Indian belief myth-buster, proves dependency through exam and 5-year career math, and lands an emotional debate CTA."
     }
   ]
 }
