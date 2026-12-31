@@ -1,0 +1,35 @@
+name: Hunter Daily Butterfly Leads Radar
+
+on:
+  schedule:
+    - cron: '0 4 * * *' # 9:30 AM IST daily (zero clash with 8:00 AM IST Butterfly Lab renderer)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  hunter-leads:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install lightweight deps
+        run: pip install -q requests
+      - name: Run Hunter Daily Butterfly Leads Radar (0% Repeat Lock)
+        env:
+          YT_API_KEY: ${{ secrets.YT_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TELEGRAM_HQ_CHAT_ID: ${{ secrets.TELEGRAM_HQ_CHAT_ID }}
+          TG_TOPIC_DAILY_BRIEF: ${{ secrets.TG_TOPIC_DAILY_BRIEF }}
+        run: python3 agents/hunter_butterfly_leads.py
+      - name: Commit SQLite Seen-Leads Lock (0% Duplicate Guarantee)
+        run: |
+          git config user.name "AIRA Hunter Bot"
+          git config user.email "aira-hunter@users.noreply.github.com"
+          git add data/*.db data/*.sqlite* 2>/dev/null || true
+          git diff --cached --quiet || (git commit -m "chore(hunter): update 0%-repeat seen_leads memory" && git pull --rebase origin main && git push origin main)

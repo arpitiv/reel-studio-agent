@@ -16,12 +16,12 @@ from agents.monetization_shield import sanitize_ymyl_finance
 
 BRAND_DNA: Dict[str, Dict[str, str]] = {
     "butterfly_academy": {
-        "base_url": "https://butterflyacademy.in",
+        "base_url": "https://butterfly-markets.pages.dev",
         "tone": "calm_educational",
         "disclaimer": "Educational market breakdown only — not financial advice.",
     },
     "butterfly_crashes": {
-        "base_url": "https://butterflyacademy.in/crashes",
+        "base_url": "https://butterfly-markets.pages.dev",
         "tone": "documentary_analytical",
         "disclaimer": "Historical market case study for educational purposes only.",
     },

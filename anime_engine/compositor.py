@@ -1096,7 +1096,8 @@ def render_episode_dual(storyboard: dict, panel_paths: dict, act1_wav: str, act2
                     speedlines_alpha=speed_a, flash_alpha=flash_a, flare_alpha=flare_a,
                     impact_flash_frame=imp_flash,
                 )
-                # v36.0 Path 1 Pro Hybrid Code-VFX Layer
+                # v36.4 Fixed: materialize clean_im BEFORE Path 1 Pro Hybrid Code-VFX Layer
+                clean_im = Image.fromarray(arr)
                 if imp_flash == 1:
                     clean_im = apply_bw_manga_impact_frame(clean_im, invert=(ci % 2 == 1))
                 elif tr in ('slash', 'sakuga') and lf <= 5:
@@ -1105,7 +1106,6 @@ def render_episode_dual(storyboard: dict, panel_paths: dict, act1_wav: str, act2
                     clean_im = overlay_lightning_bolt(clean_im, seed=ci * 17 + lf, accent_rgb=tuple(accent[:3]))
                 elif str(c.get('fx', '')).lower() in ('rain', 'dark', 'moody') or ci % 3 == 0:
                     clean_im = overlay_cinematic_rain(clean_im, fi, intensity=0.35)
-                clean_im = Image.fromarray(arr)
                 if int((fi + 1) / fpc) != ci:
                     prev_clean_frame = clean_im.copy()
                 # v29.0 KALIYUGA FULL-BLEED CINEMA: zero white outer border frame, zero cartoon text SFX stickers

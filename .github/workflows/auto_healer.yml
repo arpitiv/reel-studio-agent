@@ -1,0 +1,59 @@
+name: AIRA 24/7 Zero-Touch Auto-Healer
+
+on:
+  workflow_run:
+    workflows:
+      - "Agent 1 - Daily Creator & Publisher"
+      - "AIRA 6-Hourly Autonomous Agent Council (Echo + Soren + Zed + AIRA)"
+      - "Hunter Daily Butterfly Leads Radar"
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      failed_run_id:
+        description: 'Optional GitHub Actions Run ID to inspect and heal'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  auto-heal:
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'failure' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install lightweight deps
+        run: pip install -q requests Pillow numpy
+
+      - name: Run AIRA Auto-Healer (Traceback -> Surgical Fix -> 24/24 Audit)
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          FAILED_RUN_ID: ${{ github.event.workflow_run.id || github.event.inputs.failed_run_id }}
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GROQ_API_KEY_2: ${{ secrets.GROQ_API_KEY_2 }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TELEGRAM_HQ_CHAT_ID: ${{ secrets.TELEGRAM_HQ_CHAT_ID }}
+          TG_TOPIC_ALERTS_MAJOR: ${{ secrets.TG_TOPIC_ALERTS_MAJOR }}
+        run: python3 agents/auto_healer.py
+
+      - name: Auto-Commit & Push Verified Fix (Zero-Touch)
+        run: |
+          git config user.name "AIRA Auto-Healer"
+          git config user.email "aira-healer@users.noreply.github.com"
+          git add agents/ anime_engine/ data/auto_healer_state.json 2>/dev/null || true
+          git diff --cached --quiet || (git commit -m "fix(auto-healer): verified surgical self-heal" && git pull --rebase origin main && git push origin main)

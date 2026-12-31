@@ -30,7 +30,7 @@ def build_x_thread(
     video_title: str,
     key_insight: str,
     youtube_url: str,
-    academy_url: str = "https://butterflyacademy.in",
+    academy_url: str = "https://butterfly-markets.pages.dev",
 ) -> List[str]:
     """Generate a clean 3-tweet educational micro-thread (each <=280 chars)."""
     safe_title, _ = sanitize_ymyl_finance(video_title)

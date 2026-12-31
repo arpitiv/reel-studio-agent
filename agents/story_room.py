@@ -1236,14 +1236,14 @@ def create_approved_script(brand: dict, config: dict, history: dict, insights: d
             story_ad_directive = (
                 "APPLE-STYLE CINEMATIC EMOTIONAL STORY-AD LAW (50-60s · 85% PURE HUMAN FILM STORY / 15% CLASSY BUTTERFLY REVEAL — STRICTLY ZERO CODING GRAPHS, ZERO BORING 2D CHARTS, WARM CINEMATIC FILM LIGHTING):\n"
                 "- Beats 1-10 (85% of video): Tell a gripping, authentic, high-retention human story matching this channel's calm psychology voice. Do NOT mention any app in the first 85%!\n"
-                "- Final 1-2 beats (last 5-7 seconds ONLY): Transition naturally to the practical solution: 'That is why I study real market history and practice chart logic free on the Butterfly app (link in pinned comment) — zero tips, pure education.'\n"
+                "- Final 1-2 beats (last 5-7 seconds ONLY): Transition naturally to the practical solution: 'That is why I study real market history and practice chart logic free inside Butterfly's 3D AIRA Interactive Lab (136 free visual chapters at butterfly-markets.pages.dev, link in pinned comment) — zero tips, pure education.'\n"
                 "- Final Comment Keyword CTA: End with 'Comment BUTTERFLY if you want to learn markets calmly without losing real money.' and set cta_keyword to 'COMMENT BUTTERFLY'."
             )
         else:
             story_ad_directive = (
                 "APPLE-STYLE CINEMATIC INDIAN STORY-AD LAW (50-60s · 85% PURE HUMAN FILM STORY / 15% CLASSY BUTTERFLY REVEAL — STRICTLY ZERO CODING GRAPHS, ZERO BORING 2D CHARTS, WARM CINEMATIC FILM LIGHTING):\n"
                 "- Beats 1-10 (85% of video): Ek real, dil ko chhoone wali Indian story ya psychology truth sunao jo is channel ke exact vibe se match kare. Pehle 85% mein kisi app ka naam BILKUL mat lo!\n"
-                "- Final 1-2 beats (sirf last 5-7 seconds): Naturally solution connect karo: 'Isiliye bina kisi ki tip liye, main free Butterfly app par real crash history aur chart logic practice karta hoon — link bio aur pinned comment mein hai.' (Strictly educational, ZERO buy/sell tips, ZERO guaranteed profit claims!)\n"
+                "- Final 1-2 beats (sirf last 5-7 seconds): Naturally solution connect karo: 'Isiliye bina kisi ki tip liye, main free Butterfly app ke 3D AIRA Interactive Lab par 136 visual chapters aur real crash history practice karta hoon (butterfly-markets.pages.dev — link bio aur pinned comment mein hai).' (Strictly educational, ZERO buy/sell tips, ZERO guaranteed profit claims!)\n"
                 "- Final Comment Keyword CTA: 'Comment karo BUTTERFLY agar tum bhi bina paisa duboye real market seekhna chahte ho!' aur cta_keyword ko 'COMMENT BUTTERFLY' set karo."
             )
     elif custom_topic:

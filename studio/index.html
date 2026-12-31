@@ -10,7 +10,7 @@
 <link rel="manifest" href="./manifest.json" />
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
 <link rel="apple-touch-icon" href="./icon-192.png" />
-<title>AIRA Studio OS v36.3</title>
+<title>AIRA Studio OS v36.4</title>
 <script src="https://cdn.jsdelivr.net/npm/tweetnacl@1.0.3/nacl-fast.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/tweetnacl-sealedbox-js@1.2.0/sealedbox.web.min.js" defer></script>
 <style>
@@ -304,7 +304,7 @@ a { color: var(--accent); text-decoration: none; }
     </div>
     <div>
       <div class="brand-title" id="headerTitle">AIRA Studio</div>
-      <div class="brand-sub" id="headerSub">v36.3 · 16-Agent Live 1-Tap HQ</div>
+      <div class="brand-sub" id="headerSub">v36.4 · 16-Agent Live 1-Tap HQ</div>
     </div>
   </div>
   <div class="top-actions">
@@ -1807,7 +1807,7 @@ function submitDeepDiveCustom() {
 }
 
 
-/* ---------------- v36.3 MASTER CONTROL CENTER (1-TAP SWITCHES + TRIAL MODE) ---------------- */
+/* ---------------- v36.4 MASTER CONTROL CENTER (1-TAP SWITCHES + TRIAL MODE) ---------------- */
 async function ghWriteJson(path, obj, commitMsg) {
   const pat = getPat();
   if (!pat) { toast('Connect GitHub PAT in Settings first'); return false; }
@@ -1821,7 +1821,7 @@ async function ghWriteJson(path, obj, commitMsg) {
     let bin = '';
     bytes.forEach((b) => { bin += String.fromCharCode(b); });
     const content = btoa(bin);
-    const putBody = { message: commitMsg || `Update ${path} via AIRA Studio v36.3`, content, branch: getBranch() };
+    const putBody = { message: commitMsg || `Update ${path} via AIRA Studio v36.4`, content, branch: getBranch() };
     if (sha) putBody.sha = sha;
     const pr = await fetch(`https://api.github.com/repos/${getRepo()}/contents/${path}`, {
       method: 'PUT',
@@ -1895,7 +1895,7 @@ function triggerTrialBrand(brandId) {
 }
 
 
-/* ---------------- v36.3 16-AGENT INTERACTIVE VISUAL WORKFLOW CANVAS ---------------- */
+/* ---------------- v36.4 16-AGENT INTERACTIVE VISUAL WORKFLOW CANVAS ---------------- */
 const EMPIRE_AGENTS_V34 = [
   { id: 'soren', stage: 1, name: 'Soren', icon: '📡', role: 'YT Retention & Scout', status: 'live', cron: '2:30 AM & 4:00 AM IST + 3x Views Sync', engine: 'agent2_analyst.py + morning_scout.py', detail: 'Tracks YouTube retention, views velocity, and feeds winning angles into Kael every morning.' },
   { id: 'sensei', stage: 1, name: 'Sensei', icon: '🥷', role: 'GitHub Upgrade Scout', status: 'live', cron: '7:00 AM IST Daily', engine: 'sensei_repo_scout.py', detail: 'Scans verified open-source video/AI repos daily and sends 1-tap safe upgrade drafts to Telegram HQ.' },
@@ -1911,8 +1911,8 @@ const EMPIRE_AGENTS_V34 = [
   { id: 'ryu', stage: 6, name: 'Ryu', icon: '✨', role: '2.5D Motion Helper', status: 'standby', cron: 'Standby (VFX in vfx_engine)', engine: 'patch_motion_renderer.py', detail: 'Motion helper module on standby; live VFX now handled directly by Path-1 vfx_engine and kage_mascot_engine.' },
   { id: 'dispatcher', stage: 6, name: 'Dispatcher', icon: '🔀', role: 'Multi-GCP YT Rotator', status: 'standby', cron: 'Standby (Single OAuth Active)', engine: 'dispatcher_yt_rotator.py', detail: 'Multi-project quota rotator ready when daily volume scales beyond single YouTube OAuth quota.' },
   { id: 'pulse', stage: 6, name: 'Pulse', icon: '𝕏', role: 'X/Twitter Autoposter', status: 'paused', cron: 'Off (No X_BEARER_TOKEN)', engine: 'pulse_x_autoposter.py', detail: 'Disabled: no X API key configured and no cron trigger active. Sends 0 posts until you enable it.' },
-  { id: 'hunter', stage: 6, name: 'Hunter', icon: '🎯', role: 'Butterfly Leads Scout', status: 'paused', cron: 'Paused by User (v36.3)', engine: 'hunter_butterfly_leads.py', detail: 'Paused along with all Butterfly production workflows.' },
-  { id: 'monetizer', stage: 6, name: 'Monetizer', icon: '💎', role: 'Butterfly UTM Funnel', status: 'paused', cron: 'Paused by User (v36.3)', engine: 'monetizer_funnel.py', detail: 'Paused along with all Butterfly production workflows.' }
+  { id: 'hunter', stage: 6, name: 'Hunter', icon: '🎯', role: 'Butterfly Leads Scout', status: 'paused', cron: 'Paused by User (v36.4)', engine: 'hunter_butterfly_leads.py', detail: 'Paused along with all Butterfly production workflows.' },
+  { id: 'monetizer', stage: 6, name: 'Monetizer', icon: '💎', role: 'Butterfly UTM Funnel', status: 'paused', cron: 'Paused by User (v36.4)', engine: 'monetizer_funnel.py', detail: 'Paused along with all Butterfly production workflows.' }
 ];
 
 const WF_STAGES_V36 = [
@@ -2048,7 +2048,7 @@ function mountEmpireAgentMapV34() {
 
   box.innerHTML =
     '<div class="wf-head">' +
-      '<div class="wf-title"><span class="wf-live-dot"></span>AIRA Agent Workflow · v36.3</div>' +
+      '<div class="wf-title"><span class="wf-live-dot"></span>AIRA Agent Workflow · v36.4</div>' +
       '<button type="button" class="wf-sim-btn" id="wfSimBtnV36">▶ Run Pulse</button>' +
     '</div>' +
     '<div class="wf-pills">' +
