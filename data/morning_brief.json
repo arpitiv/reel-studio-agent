@@ -1,6 +1,6 @@
 {
-  "date_ist": "2026-12-31",
-  "generated_at": "2026-12-31T22:46:19.334861+05:30",
+  "date_ist": "2027-01-01",
+  "generated_at": "2027-01-01T03:46:53.980246+05:30",
   "brands": {
     "brand_1_suspense": {
       "brand_id": "brand_1_suspense",
@@ -15,60 +15,60 @@
         "tum saala zindagi ka kadwa sach",
         "life related shorts",
         "life reality shorts",
-        "life sad reality",
-        "life reality quotes"
+        "life reality story",
+        "reality of life short video"
       ],
       "top3": [
         {
           "rank": 1,
-          "topic": "Murge Ka Ghamand Aur Suraj Ka Sach",
-          "hook": "Ek murge ko laga uski aawaz se hi roz subah hoti hai...",
-          "twist": "Ek din wo ghamand mein chup raha, par gaon mein suraj bina uske bhi uga — tab samjha wo maalik nahi, sirf waqt ka ek hissa tha.",
-          "choice_a": "Ego",
-          "choice_b": "Value",
+          "topic": "Meetha Bolne Wale Log Asli Dushman Kyun Hote Hain?",
+          "hook": "Jo har waqt aapki tareef kare, samajh lo wo aapki barbadi ka rasta likh raha hai.",
+          "twist": "Jab samne wale ka matlab nikla, tab pata chala wo meethi zubaan sirf matlab ke liye thi.",
+          "choice_a": "Dhokha",
+          "choice_b": "Matlab",
           "seo_tags": [
             "zindagi ka kadwa sach",
             "life reality shorts",
-            "life reality quotes",
-            "zindagi ka kadwa sach status"
+            "life reality story",
+            "reality of life short video"
           ],
-          "fact_notes": "Inspired by the weekly rooster-and-sun ego theme alongside The Indian Express feature on Gooday Nagar finding extraordinary truths in ordinary Indian lives. Illustrates how people overestimate their indispensability until life moves on without them.",
-          "source_note": "Weekly Theme #1 (Murga aur Suraj) + The Indian Express (Gooday Nagar)",
-          "predicted_score": 9.5
+          "fact_notes": "Psychology shows that shocking or outrage-inducing content feeds directly on human anger and is harder to ignore in daily interactions.",
+          "source_note": "google_news (The Times of India - Psychology of outrageous content)",
+          "predicted_score": 9.6
         },
         {
           "rank": 2,
-          "topic": "Sab Chhod Dein Tab Kaun Saath Deta Hai?",
-          "hook": "Japan ke ek nanhe bandar ne jab apno ko khoya, toh ek khilone ko gale lagaya...",
-          "twist": "Duniya ki bheed aur shor ke beech bhi usne asli duniya se zyada ek khilone par bharosa kiya — kyunki jab apna koi na ho, toh chhota sahara bhi sab kuch hota hai.",
-          "choice_a": "Akelapan",
-          "choice_b": "Bheed",
+          "topic": "Apne Hi Log Peeth Peeche Vaar Kyun Karte Hain?",
+          "hook": "Gairon se kya gila karein, jab apne hi anjaan ban kar khanjar gopte hain.",
+          "twist": "Jis par sabse zyada bharosa tha, wahi sabse bada khiladi nikla.",
+          "choice_a": "Bharosa",
+          "choice_b": "Dhokha",
           "seo_tags": [
-            "life sad reality",
+            "zindagi ka kadwa sach status",
             "life related shorts",
-            "zindagi ka kadwa sach",
-            "life reality shorts"
+            "life reality shorts",
+            "reality of life short video"
           ],
-          "fact_notes": "Based on the Indiablooms report about Punch-kun, the viral baby macaque in Japan whose emotional story prompted a planned farewell ceremony. Shows how deep emotional attachment forms when someone finds quiet safety over noisy crowds.",
-          "source_note": "Google News Indiablooms (Punch-kun viral baby macaque story)",
-          "predicted_score": 9.3
+          "fact_notes": "Ordinary lives in small Indian towns often uncover extraordinary betrayal stories hidden behind smiling faces.",
+          "source_note": "google_news (The Indian Express - Gooday Nagar ordinary human stories)",
+          "predicted_score": 9.4
         },
         {
           "rank": 3,
-          "topic": "Tumhara Gussa Aur Doosron Ka Remote",
-          "hook": "Psychology kehti hai log aapki achayi nahi, aapka gussa use karte hain...",
-          "twist": "Jis din aapne bhadakne ke bajay shaant hokar muskurana seekh liya, usi din saamne wale ke haath se aapki zindagi ka remote gir jata hai.",
-          "choice_a": "Chuppi",
-          "choice_b": "Jawab",
+          "topic": "Ache Waqt Me Apne Asli Rang Kyun Dikhate Hain?",
+          "hook": "Bura waqt apno ko pehchanta hai, aur achha waqt nakli chehro ko benaqab karta hai.",
+          "twist": "Jaise hi jeb khali hui, saare ' apne' pal bhar me hawa ho gaye.",
+          "choice_a": "Paisa",
+          "choice_b": "Rishta",
           "seo_tags": [
             "zindagi ka kadwa sach",
-            "life reality quotes",
+            "tum saala zindagi ka kadwa sach",
             "life related shorts",
-            "zindagi ka kadwa sach status"
+            "life reality story"
           ],
-          "fact_notes": "Grounded in The Times of India psychology report showing that shocking, outrageous triggers are harder to ignore because they feed directly on human anger. Translates this real behavioral insight into a relatable relationship truth about emotional control.",
-          "source_note": "Google News The Times of India (Psychology of anger and outrage)",
-          "predicted_score": 9.1
+          "fact_notes": "AI and modern filmmaking focus on core raw human emotions rather than superficial visual effects to drive deep engagement.",
+          "source_note": "google_news (India Today - AI filmmaking and human emotions)",
+          "predicted_score": 9.3
         }
       ]
     },
@@ -89,51 +89,51 @@
       "top3": [
         {
           "rank": 1,
-          "topic": "Fake dost ko dur karne ki ninja technique",
-          "hook": "Jab koi apna dost tumhari hi success par khush na ho, toh samajh lo wo dosti nahi casting couch hai.",
-          "twist": "Asli gaddar wo nahi jo peeth peeche war kare, wo hai jo muh par tareef karke tumhara confidence dheere-dheere maar de.",
-          "choice_a": "Block",
-          "choice_b": "Confront",
+          "topic": "Fake Friend Kaise Pehchane: Secret Leak Test",
+          "hook": "Tum apna sabse bada raaz apne 'best friend' ko batate ho, aur do din baad wohi baat pure group ke saamne mazaak ban jaati hai.",
+          "twist": "Asli gaddar kabhi samne se vaar nahi karta, woh tumhari har kamzori ko 'care' ka naam dekar dusron ke aage bechta hai.",
+          "choice_a": "Dost",
+          "choice_b": "Saamp",
           "seo_tags": [
             "fake friend kaise pahchane",
             "dark psychology hindi",
             "human psychology behavior hindi"
           ],
-          "fact_notes": "Based on peer behavior and social psychology studies on toxic friendships and competitive peer behavior.",
-          "source_note": "google_news (Science of fitting in: Do best friends shape teen behavior?)",
+          "fact_notes": "Social psychology and peer pressure studies show how popular peers and supposed best friends secretly shape or sabotage teen and adult behavior through subtle manipulation.",
+          "source_note": "Science of fitting in: Do best friends or popular peers shape teen behavior? - EurekAlert!",
           "predicted_score": 9.6
         },
         {
           "rank": 2,
-          "topic": "Gaslighting ko 1 minute mein pakdo",
-          "hook": "Agar koi tumhein ye yakeen dila de ki tum hi paagal ho, toh samajh lo wo dark psychology khel raha hai.",
-          "twist": "Tumhari memory par shak karwana kisi ka sabse bada psychological weapon hota hai.",
-          "choice_a": "Trust",
-          "choice_b": "Doubt",
+          "topic": "The Boiling Frog Effect: Dheere Barbaadi Ka Jaal",
+          "hook": "Kuch log achanak tumhari zindagi kharab nahi karte, woh dheere-dheere tumhara confidence khatam karke tumhe apna gulam bana lete hain.",
+          "twist": "Jab tak tumhe samajh aata hai ki tum trap ho chuke ho, tab tak tumhara dimag aadat se majboor ho chuka hota hai.",
+          "choice_a": "Suno",
+          "choice_b": "Bhago",
           "seo_tags": [
             "dark psychology hindi",
-            "dark psychology hindi me",
+            "dark psychology hindi video",
             "human psychology behavior hindi"
           ],
-          "fact_notes": "Derived from psychological behavior patterns of manipulation and gaslighting in modern relationships.",
-          "source_note": "google_news (8 Famous Social Experiments in Psychology - Verywell Mind)",
-          "predicted_score": 9.4
+          "fact_notes": "Psychological research highlights how toxic relationships and environments progressively rewire human stress responses without triggering immediate alarm.",
+          "source_note": "8 Famous Social Experiments in Psychology - Verywell Mind",
+          "predicted_score": 9.3
         },
         {
           "rank": 3,
-          "topic": "3 second rule se jeeto har bahas",
-          "hook": "Bahas mein jeetna hai? Agli baar samne wale ke bolne ke baad 3 second chup raho.",
-          "twist": "Tumhari khamoshi samne wale ke dimaag mein aisi aag lagayegi ki wo khud apni galti maan lega.",
-          "choice_a": "Bolna",
-          "choice_b": "Chup",
+          "topic": "Gaslighting Kaise Pakde: Jab Yaadदाश्त Par Ho Shak",
+          "hook": "Samne wala saaf jhooth bolta hai aur aisi safai deta hai ki tum khud ko hi pagal samajhne lagte ho.",
+          "twist": "Yeh dark psychology ka sabse khatarnak weapon hai jisse log tumhara control apne haath mein le lete hain.",
+          "choice_a": "Sach",
+          "choice_b": "Jhooth",
           "seo_tags": [
-            "dark psychology hindi video",
-            "human psychology behavior hindi",
-            "dark psychology hindi audiobook"
+            "dark psychology hindi",
+            "dark psychology hindi audiobook",
+            "fake friend kaise pahchane"
           ],
-          "fact_notes": "Rooted in classic social intelligence and behavioral control strategies used in high-stakes communication.",
-          "source_note": "google_news (How AI and human skills are reshaping thinking - APA)",
-          "predicted_score": 9.2
+          "fact_notes": "Modern psychological findings emphasize how relational manipulation and cognitive distortion tactics systematically reshape a person's thinking and perception.",
+          "source_note": "How AI and social structures are reshaping human skills and thinking - APA",
+          "predicted_score": 9.1
         }
       ]
     },
@@ -148,54 +148,51 @@
       "top3": [
         {
           "rank": 1,
-          "topic": "Sasta Joota Har Baar Mehenga Kyon Pada",
-          "hook": "Papa ne hamesha sasta option chuna, par hisaab mein woh sabse mehenga nikla.",
-          "twist": "Jo aadmi 600 ka joota saal mein chaar baar badalta hai, woh 2000 ke ek majboot joote se zyada kharch kar chuka hota hai—sasta kharidne ki aadat hi humein gareeb rakhti hai.",
-          "choice_a": "Sasta",
-          "choice_b": "Majboot",
+          "topic": "Chhoti Kisht Badi Neend Chheen Leti Hai",
+          "hook": "Zero down payment sunne mein aazadi lagti hai, par asliyat mein wo ek chhota sa pinjra hai.",
+          "twist": "Bina security wale instant loans aur chhoti EMIs agle mahine ki salary ko aane se pehle hi khatam kar deti hain—hum cheezein nahi, apna kal girvi rakh rahe hote hain, jise Rewind X ki clarity time rehte dikha deti hai.",
+          "choice_a": "Kisht",
+          "choice_b": "Sukoon",
           "seo_tags": [
             "middle class money mistakes",
             "middle class financial mistakes",
-            "boots theory hindi",
-            "indian middle class saving"
+            "emi trap india"
           ],
-          "fact_notes": "Inspired by Value Research and NDTV reports showing Indian middle-class households struggle to build wealth as recurring replacement and everyday bills eat into disposable income before savings can compound.",
-          "source_note": "Google News: Salary Comes, Bills Take Over (NDTV) + EMI Trap in India (Value Research) + Weekly Theme: Boots Theory",
+          "fact_notes": "Ideas for India and Value Research reports highlight how unsecured personal credit and easy EMI culture are silently eroding young Indian middle-class wealth and trapping salaries in recurring debt cycles.",
+          "source_note": "Google News: Ideas for India (Unsecured credit reshaping young India) + Value Research (EMI Trap in India)",
           "predicted_score": 9.5
         },
         {
           "rank": 2,
-          "topic": "100 Bachane Mein 4 Ghante Gawaye",
-          "hook": "Ameer log paisa kharch karke waqt kharidte hain, aur hum waqt bechkar 100 rupaye bachate hain.",
-          "twist": "Sirf 150 rupaye bachane ke liye do ghante dhoop mein line lagane wale Rahul ka poora Sunday thakan mein nikal gaya, jabki usi waqt mein uska dost apni skill bechkar 3000 kama chuka tha.",
+          "topic": "Sasta Saman Hamesha Mehanga Padta Hai",
+          "hook": "500 rupaye bachane ke chakar mein usne poore saal mein 5,000 rupaye gawa diye.",
+          "twist": "Gareebi aur middle class soch ki sabse badi keemat sasti cheezon ki baar-baar repair aur badalne mein jaati hai—asli bachat saste mein nahi, tikau faisle aur sahi hisab rakhne mein hoti hai.",
+          "choice_a": "Sasta",
+          "choice_b": "Tikau",
+          "seo_tags": [
+            "middle class money mistakes",
+            "middle class financial mistakes",
+            "middle class saving tips"
+          ],
+          "fact_notes": "Reflects the economic Boots Theory featured in weekly themes alongside NDTV reporting on how middle-class salaries get drained by recurring unplanned expenses and bills before savings can build.",
+          "source_note": "Weekly Theme (Boots Theory: Sasta saman mehenga padta hai) + Google News: NDTV (Bills take over salary)",
+          "predicted_score": 9.2
+        },
+        {
+          "rank": 3,
+          "topic": "Paise Bachane Mein Waqt Bik Jata Hai",
+          "hook": "200 rupaye bachane ke liye usne apna poora Sunday dhoop aur bheed mein jala diya.",
+          "twist": "Sabse bada khatra mehangai nahi, wo soch hai jahan ameer paisa dekar waqt kharidta hai aur middle class apna qeemti waqt bechkar sirf chhote bills bachane mein zindagi nikal deta hai.",
           "choice_a": "Waqt",
           "choice_b": "Paisa",
           "seo_tags": [
             "middle class money mistakes",
             "middle class financial mistakes",
-            "time vs money mindset",
-            "middle class mindset"
+            "time vs money mindset"
           ],
-          "fact_notes": "Economic Times and NDTV analyses highlight that middle-class wealth stagnation isn't just inflation or layoffs, but daily financial habits and low-leverage time trade-offs that prevent upward mobility.",
-          "source_note": "Google News: Biggest threat to middle-class (The Economic Times) + Weekly Theme: Buying Time vs Saving Money",
-          "predicted_score": 9.2
-        },
-        {
-          "rank": 3,
-          "topic": "Bina Dard Ke Jeb Khali Kaise Hui",
-          "hook": "Jab haath se 2000 ka note jaata hai toh dil dukhta hai, par phone tap karne mein kuch mehsoos nahi hota.",
-          "twist": "Unsecured credit aur one-tap UPI ne kharch karne ka dard khatam kar diya hai—mahine ke aakhir mein pata chalta hai ki chote-chote bina dard wale swipe ne poori salary nigal li.",
-          "choice_a": "Cash",
-          "choice_b": "Digital",
-          "seo_tags": [
-            "middle class money mistakes",
-            "middle class financial mistakes",
-            "unsecured credit india",
-            "spending psychology hindi"
-          ],
-          "fact_notes": "Ideas for India reports that unsecured personal credit and frictionless digital borrowing are silently reshaping young India's financial future, driving silent debt accumulation among salaried earners.",
-          "source_note": "Google News: The debt trap: How unsecured credit is silently reshaping young India's financial future (Ideas for India) + Weekly Theme: Credit Card Psychology",
-          "predicted_score": 9.0
+          "fact_notes": "Combines The Economic Times insight that the biggest threat to middle-class wealth is silent behavioural habits rather than layoffs or crashes, paired with the weekly theme on buying vs selling time.",
+          "source_note": "Google News: The Economic Times (Biggest silent threat to middle-class) + Weekly Theme (Time vs Money)",
+          "predicted_score": 9.1
         }
       ]
     },
@@ -207,51 +204,54 @@
       "top3": [
         {
           "rank": 1,
-          "topic": "Rat Race Ki Asli Sachai Aur IIT Stress",
-          "hook": "99% marks laane ke baad bhi andar se khali kyun ho?",
-          "twist": "Degree mil gayi, par bachpan aur mental peace hamesha ke liye haar gaye.",
+          "topic": "Ratta Maar Ke Top Kiya, Phir Kya?",
+          "hook": "Kage ne 98% laane wale topper ko raat 3 baje chhat par akele rote dekha...",
+          "twist": "Former IIT director bhi maante hain ki sirf marks ki race students ka dimag tod rahi hai — asli glow-up 21-day mental discipline aur real skill build karne se aata hai.",
           "choice_a": "Marks",
-          "choice_b": "Peace",
+          "choice_b": "Mindset",
           "seo_tags": [
             "student mental health",
-            "IIT director blueprint",
-            "youth mental health"
+            "IIT mental health",
+            "self improvement",
+            "monk mode"
           ],
-          "fact_notes": "Forbes India reported on former IIT director's blueprint tackling student mental health crisis and extreme academic pressure.",
-          "source_note": "Google News - Forbes India IIT student mental health crisis",
-          "predicted_score": 9.6
+          "fact_notes": "Forbes India featured a blueprint by a former IIT director addressing the urgent student mental health crisis in India, emphasizing systemic support beyond pure academic pressure.",
+          "source_note": "Google News - Forbes India: A former IIT director's blueprint: Tackling the student mental health crisis",
+          "predicted_score": 9.5
         },
         {
           "rank": 2,
-          "topic": "Social Anxiety Ke Hidden Habits Jo Tumhe Roke Hain",
-          "hook": "Logo ke saamne baat karte waqt tera haath kyun kaanpta hai?",
-          "twist": "Tujhe lagta hai sab tujhe dekh rahe hain, par sach yeh hai ki koi nahi dekh raha.",
-          "choice_a": "Overthink",
-          "choice_b": "Action",
+          "topic": "Scroll Karte Karte Jawani Nikal Gayi",
+          "hook": "Subah aankh khulte hi reel chalayi, aur bina kuch kiye raat ke 11 baj gaye.",
+          "twist": "Frontiers ki latest review batati hai ki social media college students ki mental health andar se kha raha hai — is trap ko sirf 21-Day Monk Mode tod sakta hai.",
+          "choice_a": "Scroll",
+          "choice_b": "Focus",
           "seo_tags": [
-            "social anxiety",
-            "hidden habits",
-            "mental health tools"
+            "social media mental health",
+            "college students",
+            "dopamine detox",
+            "kage rise"
           ],
-          "fact_notes": "BBC report on hidden habits that make social anxiety worse and effective ways to break them.",
-          "source_note": "Google News - BBC Hidden habits that make your social anxiety worse",
+          "fact_notes": "A narrative review published in Frontiers examines the direct impact of social media use on college students' mental health, linking heavy consumption to psychological strain.",
+          "source_note": "Google News - Frontiers: The impact of social media use on college students' mental health: a narrative review",
           "predicted_score": 9.4
         },
         {
           "rank": 3,
-          "topic": "Raat Bhar Jaagna Aur Dopamine Trap Ki Kahani",
-          "hook": "Subah 8 baje uth kar 2 minute phone check karne ki lat",
-          "twist": "Neend puri na hone ki wajah se tera pura din autopilot pe nikal jata hai.",
-          "choice_a": "Scroll",
-          "choice_b": "Sleep",
+          "topic": "Bachpan Ki Cycle Aur Aaj Ka Stress",
+          "hook": "2005 ki garmi mein bina phone ke bhi hum khush the, aaj sab hokar bhi thake hue hain.",
+          "twist": "Strong future aur empowered youth tabhi banega jab hum free tools aur 21-day offline discipline se apne dimag ko wapas reset karenge.",
+          "choice_a": "Comfort",
+          "choice_b": "Discipline",
           "seo_tags": [
-            "Youth Risk Behavior",
-            "CDC Sleep report",
-            "Dopamine Trap"
+            "empowered youth",
+            "youth mental health",
+            "21 day protocol",
+            "viksit bharat 2047"
           ],
-          "fact_notes": "CDC Youth Risk Behavior Surveillance System highlights severe sleep deprivation and youth health risks.",
-          "source_note": "Google News - CDC Sleep Youth Risk Behavior Surveillance System",
-          "predicted_score": 9.2
+          "fact_notes": "Press Information Bureau highlights India's Viksit Bharat @ 2047 vision centered on empowered youth, while The Times of India reports growing demand for accessible youth mental health tools.",
+          "source_note": "Google News - PIB (Empowered Youth @ 2047) & The Times of India (Youth Mental Health Foundation)",
+          "predicted_score": 9.1
         }
       ]
     },
@@ -273,54 +273,51 @@
       "top3": [
         {
           "rank": 1,
-          "topic": "The Stoic Cure For Silent Burnout",
-          "hook": "You worked twelve hours, yet felt completely empty inside.",
-          "twist": "Psychologists confirm burnout rarely comes from hard work—it comes from fighting outcomes you never controlled.",
-          "choice_a": "Rest",
-          "choice_b": "Hustle",
+          "topic": "The Stoic Secret to Surviving Burnout",
+          "hook": "You are not actually exhausted, you are just carrying everyone else's noise.",
+          "twist": "Marcus Aurelius wrote those words inside a military tent while facing a plague, proving your mind is your only true sanctuary.",
+          "choice_a": "Silence",
+          "choice_b": "Explaining",
           "seo_tags": [
             "stoic mindset",
             "stoic mindset motivation",
-            "stoic mindset quotes",
             "how to stop thinking about anxiety"
           ],
-          "fact_notes": "Yahoo Health and Psychology Today highlight that modern psychologists validate the ancient Stoic dichotomy of control—separating controllable effort from uncontrollable outcomes reduces chronic anxiety and burnout.",
-          "source_note": "Google News: Yahoo Health (Stoics Had Surprisingly Modern Advice for Avoiding Burnout) & Psychology Today (The Science Behind Stoicism)",
-          "predicted_score": 9.5
+          "fact_notes": "Recent Psychology Today and Yahoo Health articles highlight that ancient Stoic advice remains the premier framework for avoiding modern professional burnout.",
+          "source_note": "google_news: The Stoics Had Surprisingly Modern Advice for Avoiding Burnout",
+          "predicted_score": 9.6
         },
         {
           "rank": 2,
-          "topic": "The Secret Leak Exposes Fake Friends",
-          "hook": "Drop one harmless secret, and watch who smiles too fast.",
-          "twist": "The friend cheering loudest at your table was the exact person quietly leaking your struggle to everyone else.",
-          "choice_a": "Confront",
-          "choice_b": "Distance",
+          "topic": "How to Train Your Brain Daily",
+          "hook": "The heaviest weight you lift all day is the unspoken thought you refuse to let go of.",
+          "twist": "Happiness isn't a miraculous event; it is just twelve tiny mental habits practiced when nobody is watching.",
+          "choice_a": "Release",
+          "choice_b": "Resist",
           "seo_tags": [
-            "dark psychology defense",
-            "dark psychology summary",
             "stoic mindset shorts",
-            "stoic mindset"
+            "how to stop overthinking psychology",
+            "stoic mindset quotes"
           ],
-          "fact_notes": "Based on the Secret Leak Psychology Test used in social trust awareness, paired with Psychology Today's insight that Stoic emotional distance helps people respond to betrayal without spiraling.",
-          "source_note": "Weekly Theme (Secret Leak Psychology Test) + Google News: Psychology Today (The Science Behind Stoicism)",
+          "fact_notes": "Real Simple study compilation proves that neural pathways for contentment are reinforced through micro-habits rather than massive life changes.",
+          "source_note": "google_news: 12 Habits That Can Help Train Your Brain to Feel Happier Every Day",
           "predicted_score": 9.3
         },
         {
           "rank": 3,
-          "topic": "Three Seconds Of Silence Wins Arguments",
-          "hook": "He raised his voice, waiting for her to snap back.",
-          "twist": "She held three quiet seconds of eye contact—and his anger collapsed under the weight of his own echo.",
-          "choice_a": "Speak",
-          "choice_b": "Pause",
+          "topic": "Escape Loneliness Through Open Worlds",
+          "hook": "Sometimes the safest place to find yourself is inside a digital horizon where nobody expects a thing from you.",
+          "twist": "A brand new scientific study links open-world interactive exploration directly to lower loneliness and unexpected mental resilience.",
+          "choice_a": "Escape",
+          "choice_b": "Confront",
           "seo_tags": [
-            "stoic mindset shorts",
             "dark psychology defense",
-            "stoic mindset",
-            "how to stop overthinking psychology"
+            "dark psychology summary",
+            "stoic mindset"
           ],
-          "fact_notes": "Combines the 3-Second Silence Rule with Stoic cognitive reframing discussed in Psychology Today—pausing before reacting interrupts emotional escalation and restores clarity.",
-          "source_note": "Weekly Theme (3-Second Silence Rule) + Google News: Psychology Today (The Science Behind Stoicism)",
-          "predicted_score": 9.1
+          "fact_notes": "EurekAlert research study links open-world video game exploration to measurable boosts in psychological resilience and decreased isolation.",
+          "source_note": "google_news: Gaming for well-being: New study links open-world games to lower loneliness",
+          "predicted_score": 9.2
         }
       ]
     }
@@ -384,6 +381,6 @@
     "render_engine": "Zero-Browser 2D (Pillow+FFmpeg)",
     "voice_engine": "Edge Podcast Master (hi-IN/en-US)",
     "seo_sources": "YT Outliers + YT Autocomplete + Reddit + Google Trends/News",
-    "checked_at": "2026-12-31T23:00:22.223164+05:30"
+    "checked_at": "2027-01-01T03:55:51.041587+05:30"
   }
 }
