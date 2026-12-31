@@ -1,328 +1,300 @@
 {
   "ep": 4,
   "episode_title": "Scanner Echo",
-  "youtube_title": "Scanner Ka Khaufnak Raaz! #Shorts",
-  "caption_hashtags": "Lina ke scanner ne khola RIV ka sabse kaala sach! Project Phoenix ka anjaam kya hoga?\n#AnimeHindi #TheChronoParasite #SoloLevelingDub #JJKHindi #AnimeShorts #DarkAnime #ThrillerAnime #MangaEdits",
-  "comment_cta": "Kya Project Phoenix RIV ko zinda chhodega?",
-  "closing_line": "File MITTE hi bunker ke darwaze band hue!",
+  "youtube_title": "Lina's Scanner Locks Onto Riv! | #Shorts #AnimeHindi",
+  "caption_hashtags": "Chrono Syndicate ka raaz khul gaya!\n#AnimeHindi #SoloLeveling #JJK #Shorts #AnimeEdits #DarkThriller #Animelover #HindiDub",
+  "comment_cta": "Kya Project Phoenix ka delete hona RIV ka ant tha?",
+  "closing_line": "Poora secret file khud-b-khud delete hone laga tha!",
   "act1_dialogue": [
     {
       "speaker": "NARRATOR",
-      "line": "Lina ka scanner CHEEKHA, target X-NINE saamne tha!"
+      "line": "Chrono scanner ki shrill tone ne sannata CHIR diya!"
     },
     {
       "speaker": "NARRATOR",
-      "line": "RIV ke seene ka reactor achanak DAHAK utha!"
+      "line": "X-9 signal seedhe RIV ke seene tak pahunch gaya!"
     },
     {
       "speaker": "NARRATOR",
-      "line": "Zehreeli anomaly hawa mein tezi se PHAIL gayi!"
+      "line": "Lina ki ungliyon ne system ko hack kar dala!"
     },
     {
       "speaker": "NARRATOR",
-      "line": "RIV ne scalpel nikaala, dhaar KHAUFDAAK chamki!"
+      "line": "RIV ne apna stainless steel scalpel kas kar pakad liya!"
     },
     {
       "speaker": "NARRATOR",
-      "line": "Lina ne system toda, sach samne AAN khada hua!"
+      "line": "Syndicate ka woh jaal bichha — par RIV nahi ruka!"
     },
     {
       "speaker": "NARRATOR",
-      "line": "RIV ki aankhein bhadki, wo peeche NAHI hata!"
+      "line": "Uski steel gray aankhon mein dark energy chamak uthi!"
     },
     {
       "speaker": "NARRATOR",
-      "line": "Screen par PROJECT PHOENIX ka kaala sach phoota!"
+      "line": "Screen par Project Phoenix ka naam flash kar gaya!"
     }
   ],
   "act2_dialogue": [
     {
       "speaker": "NARRATOR",
-      "line": "Lina ki ungliyan kaampi, par wo aage BADHI!"
+      "line": "Lina ka scanner data copy karte hi aasmaan KAAMP utha!"
     },
     {
       "speaker": "NARRATOR",
-      "line": "RIV toofan ki taraf jhapat kar aage LAPKA!"
+      "line": "RIV khatre ki seedhi ore bina dare daud pada!"
     },
     {
       "speaker": "NARRATOR",
-      "line": "Dono ki takkar se poori lab DAHAL gayi!"
+      "line": "Digital code aur blood-red trim ka explosive sakuga clash!"
     },
     {
       "speaker": "NARRATOR",
-      "line": "RIV ke scalpel ne roshni ko CHEER daala!"
+      "line": "Ek hi waar mein purana server CHINNA-BHINNA ho gaya!"
     },
     {
       "speaker": "NARRATOR",
-      "line": "Ek hi jhatke mein sensor ka jaal TOOTA!"
+      "line": "Dhuan chhatne ke baad system ghutnon par aa gira!"
     },
     {
       "speaker": "NARRATOR",
-      "line": "Lina zameen par giri aur display BUJH gaya!"
+      "line": "Par asli khel abhi KHATAM nahi hua tha..."
     },
     {
       "speaker": "NARRATOR",
-      "line": "File MITTE hi bunker ke darwaze band hue!"
+      "line": "Poora secret file khud-b-khud delete hone laga tha!"
     }
   ],
   "panels": [
     {
       "id": "p1",
       "shot_type": "macro_prop_insert",
-      "angle": "ots_tension",
-      "mood": "danger",
       "focus_char": "B",
-      "prompt": "2D ink-lined flat cel-shaded dark psychological thriller anime key visual, Lina (female 34, wavy dark teal hair, amber eyes, gold hoop earring right ear, white surgical coat over charcoal jumpsuit) gripping her handheld chrono scanner as it shrieks with blinding emerald-cyan light locking straight onto Riv's chest, high-tension atmosphere, volumetric rim lighting, centered composition, zero text"
+      "prompt": "MAPPA dark cel-shaded anime keyframe of Lina holding handheld chrono scanner emitting emerald cyan pulse, zero text"
     },
     {
       "id": "p2",
       "shot_type": "dramatic_closeup",
-      "angle": "dutch_tilt",
-      "mood": "danger",
       "focus_char": "A",
-      "prompt": "2D ink-lined flat cel-shaded anime key visual, Riv (male 38, short cropped black hair with silver undercut, steel gray eyes, jagged scar on left cheek, navy scrubs with blood-red trim under black leather coat), his chest clock device pulsing violently with blinding crimson light through his coat, intense eye reflection, Dutch angle, zero text"
+      "prompt": "MAPPA dark cel-shaded anime keyframe of Riv with short cropped black hair and silver undercut, steel gray eyes looking down at chest clock, zero text"
     },
     {
       "id": "p3",
-      "shot_type": "wide_action",
-      "angle": "wide_silhouette",
-      "mood": "mind_game",
-      "focus_char": "BOTH",
-      "prompt": "2D ink-lined dark cel-shaded anime style, wide view of an eerie medical chamber where temporal distortion ripples through the air like toxic emerald mist, Riv and Lina standing on opposite sides locked in suspense, deep obsidian shadows, sharp black ink lines, zero text"
+      "shot_type": "ots_tension",
+      "focus_char": "B",
+      "prompt": "MAPPA dark cel-shaded anime keyframe of Lina with long wavy dark teal hair typing furiously on encrypted terminal, emerald glow reflecting on amber eyes, zero text"
     },
     {
       "id": "p4",
-      "shot_type": "macro_prop_insert",
-      "angle": "dutch_tilt",
-      "mood": "danger",
+      "shot_type": "medium_shot",
       "focus_char": "A",
-      "prompt": "2D ink-lined flat cel-shaded anime keyframe, Riv's gloved hand drawing his signature stainless steel scalpel engraved with 0:00, the blade gleaming with cold lethal silver light, razor-sharp ink linework, dark moody green backlight, zero text"
+      "prompt": "MAPPA dark cel-shaded anime keyframe of Riv gripping stainless steel scalpel engraved 0:00 under black leather medical coat, jagged scar on left cheek, zero text"
     },
     {
       "id": "p5",
-      "shot_type": "dramatic_closeup",
-      "angle": "ots_tension",
-      "mood": "mind_game",
-      "focus_char": "B",
-      "prompt": "2D ink-lined anime key visual, Lina with wavy dark teal hair and amber eyes rapidly typing on the hacking interface of her handheld scanner, neon green glitch codes reflecting across her face, clock tattoo visible on her left wrist, deep shadow, zero text"
+      "shot_type": "dutch_tilt",
+      "focus_char": "BOTH",
+      "prompt": "MAPPA dark cel-shaded anime keyframe of Lina and Riv in tense standoff inside obsidian medical lab, cyan spotlight cutting through shadows, zero text"
     },
     {
       "id": "p6",
-      "shot_type": "dramatic_closeup",
-      "angle": "ecu_eyes",
-      "mood": "rage",
+      "shot_type": "ecu_eyes",
       "focus_char": "A",
-      "prompt": "2D ink-lined dark cel-shaded anime frame, extreme close-up of Riv's steel gray eyes burning with cold rage, jagged scar across left cheek prominent under harsh cyan rim lighting, refusing to step back, razor-sharp lineart, zero text"
+      "prompt": "MAPPA dark cel-shaded extreme close-up of Riv's steel gray eyes glowing with intense dark energy, razor-sharp black ink linework, zero text"
     },
     {
       "id": "p7",
-      "shot_type": "macro_prop_insert",
-      "angle": "dutch_tilt",
-      "mood": "danger",
+      "shot_type": "wide_clash",
       "focus_char": "B",
-      "prompt": "2D ink-lined flat cel-shaded anime insert shot, Lina's scanner screen flashing a classified crimson file heading with glowing text glitched out, surrounded by crackling cyan sparks, Dutch angle, heavy noir shadows, zero text"
+      "prompt": "MAPPA dark cel-shaded anime keyframe of a holographic monitor flashing Project Phoenix in bright amber code across a dark room, zero text"
     },
     {
       "id": "p8",
-      "shot_type": "full_body_action",
-      "angle": "low_angle_looming",
-      "mood": "emotional",
+      "shot_type": "low_angle_looming",
       "focus_char": "B",
-      "prompt": "2D ink-lined dark cel-shaded anime key visual, Lina lunging forward in her white surgical coat and charcoal jumpsuit, hands trembling as she clenches a scrap of paper, amber eyes wide with dread under flickering emerald ceiling lights, zero text"
+      "prompt": "MAPPA dark cel-shaded anime keyframe of Lina transferring digital data on her handheld chrono scanner as emergency cyan alarms flash, zero text"
     },
     {
       "id": "p9",
       "shot_type": "full_body_action",
-      "angle": "wide_clash",
-      "mood": "rage",
       "focus_char": "A",
-      "prompt": "2D ink-lined anime keyframe, Riv sprinting forward dynamically, black leather medical coat billowing behind him, short black hair with silver undercut catching volumetric amber light as temporal shockwaves tear through the floor, zero text"
+      "prompt": "MAPPA dark cel-shaded dynamic low-angle wide shot of Riv sprinting forward into flickering emerald-cyan corridor, navy scrubs with blood-red trim, zero text"
     },
     {
       "id": "p10",
       "shot_type": "wide_clash",
-      "angle": "dutch_tilt",
-      "mood": "danger",
       "focus_char": "BOTH",
-      "prompt": "2D ink-lined anime sakuga clash visual, Riv and Lina colliding in mid-room, Riv swinging his scalpel while Lina holds her glowing scanner as a temporal forcefield, explosive shockwave erupting between them, jagged ink lines, Dutch angle, zero text"
+      "prompt": "MAPPA dark cel-shaded anime keyframe of high-impact digital data clash between terminal screen and chrono scanner, obsidian shadows and sharp ink lines, zero text"
     },
     {
       "id": "p11",
-      "shot_type": "wide_clash",
-      "angle": "low_angle_looming",
-      "mood": "climax",
+      "shot_type": "impact",
       "focus_char": "A",
-      "prompt": "2D ink-lined anime impact key visual, low-angle dynamic shot of Riv's stainless steel scalpel slicing cleanly through the glowing emerald scanner beam, brilliant cyan sparks bursting across the dark frame, intense momentum, zero text"
+      "prompt": "MAPPA dark cel-shaded anime keyframe of Riv slicing a server rack with stainless steel scalpel, sparks of cyan energy flying everywhere, zero text"
     },
     {
       "id": "p12",
-      "shot_type": "wide_action",
-      "angle": "wide_silhouette",
-      "mood": "climax",
+      "shot_type": "medium_shot",
       "focus_char": "BOTH",
-      "prompt": "2D ink-lined dark cel-shaded anime visual, the shattered emerald scanner wave disintegrating into thousands of floating glass-like particles across the chamber floor, Riv looming standing tall with scalpel lowered, deep shadows, zero text"
+      "prompt": "MAPPA dark cel-shaded anime keyframe of smoke clearing around broken server console as Lina and Riv stand amidst debris, zero text"
     },
     {
       "id": "p13",
-      "shot_type": "full_body_threat",
-      "angle": "ots_tension",
-      "mood": "emotional",
+      "shot_type": "dutch_tilt",
       "focus_char": "B",
-      "prompt": "2D ink-lined anime keyframe, Lina falling to her knees on the cold metal floor, wavy dark teal hair falling over her face, the handheld scanner lying beside her with its screen fading to complete pitch black, subtle red rim light, zero text"
+      "prompt": "MAPPA dark cel-shaded anime keyframe of Lina watching her handheld scanner screen with wide amber eyes, thin gold hoop earring catching the green light, zero text"
     },
     {
       "id": "p14",
-      "shot_type": "boss_reveal",
-      "angle": "dutch_tilt",
-      "mood": "danger",
-      "focus_char": "BOTH",
-      "prompt": "2D ink-lined flat cel-shaded anime cliffhanger visual, massive blast security doors slamming down with furious sparks and flashing crimson warning sirens, Riv and Lina trapped together inside the dark isolated chamber, ominous atmospheric haze, zero text"
+      "shot_type": "dramatic_closeup",
+      "focus_char": "B",
+      "prompt": "MAPPA dark cel-shaded anime keyframe of a glowing file window on a terminal screen rapidly fading into static and erasing itself completely, zero text"
     }
   ],
   "cuts": [
     {
       "panel": "p1",
       "action_level": "normal",
-      "mode": "crash_zoom",
+      "mode": "zoom_in",
       "fx": "normal",
       "trans": "cut",
       "sfx_word": "",
       "speaker": "NARRATOR",
-      "subtitle": "Lina ka scanner CHEEKHA, target X-NINE saamne tha!"
+      "subtitle": "Chrono scanner ki shrill tone ne sannata CHIR diya!"
     },
     {
       "panel": "p2",
       "action_level": "normal",
-      "mode": "zoom_in",
-      "fx": "shake",
-      "trans": "cut",
+      "mode": "pan_lr",
+      "fx": "normal",
+      "trans": "whip",
       "sfx_word": "",
       "speaker": "NARRATOR",
-      "subtitle": "RIV ke seene ka reactor achanak DAHAK utha!"
+      "subtitle": "X-9 signal seedhe RIV ke seene tak pahunch gaya!"
     },
     {
       "panel": "p3",
       "action_level": "normal",
-      "mode": "pan_lr",
+      "mode": "zoom_out",
       "fx": "normal",
       "trans": "cut",
       "sfx_word": "",
       "speaker": "NARRATOR",
-      "subtitle": "Zehreeli anomaly hawa mein tezi se PHAIL gayi!"
+      "subtitle": "Lina ki ungliyon ne system ko hack kar dala!"
     },
     {
       "panel": "p4",
       "action_level": "normal",
-      "mode": "zoom_in",
+      "mode": "pan_rl",
       "fx": "normal",
-      "trans": "cut",
+      "trans": "slash",
       "sfx_word": "",
       "speaker": "NARRATOR",
-      "subtitle": "RIV ne scalpel nikaala, dhaar KHAUFDAAK chamki!"
+      "subtitle": "RIV ne apna stainless steel scalpel kas kar pakad liya!"
     },
     {
       "panel": "p5",
       "action_level": "normal",
       "mode": "crash_zoom",
       "fx": "normal",
-      "trans": "cut",
+      "trans": "impact",
       "sfx_word": "",
       "speaker": "NARRATOR",
-      "subtitle": "Lina ne system toda, sach samne AAN khada hua!"
+      "subtitle": "Syndicate ka woh jaal bichha — par RIV nahi ruka!"
     },
     {
       "panel": "p6",
-      "action_level": "impact",
-      "mode": "zoom_in",
-      "fx": "shake",
-      "trans": "slash",
-      "sfx_word": "",
-      "speaker": "NARRATOR",
-      "subtitle": "RIV ki aankhein bhadki, wo peeche NAHI hata!"
-    },
-    {
-      "panel": "p7",
-      "action_level": "normal",
-      "mode": "crash_zoom",
-      "fx": "chroma",
-      "trans": "cut",
-      "sfx_word": "",
-      "speaker": "NARRATOR",
-      "subtitle": "Screen par PROJECT PHOENIX ka kaala sach phoota!"
-    },
-    {
-      "panel": "p8",
-      "action_level": "normal",
-      "mode": "pan_rl",
-      "fx": "normal",
-      "trans": "cut",
-      "sfx_word": "",
-      "speaker": "NARRATOR",
-      "subtitle": "Lina ki ungliyan kaampi, par wo aage BADHI!"
-    },
-    {
-      "panel": "p9",
-      "action_level": "impact",
-      "mode": "whip_pan",
-      "fx": "shake",
-      "trans": "impact",
-      "sfx_word": "",
-      "speaker": "NARRATOR",
-      "subtitle": "RIV toofan ki taraf jhapat kar aage LAPKA!"
-    },
-    {
-      "panel": "p10",
-      "action_level": "impact",
-      "mode": "crash_zoom",
-      "fx": "shake",
-      "trans": "impact",
-      "sfx_word": "",
-      "speaker": "NARRATOR",
-      "subtitle": "Dono ki takkar se poori lab DAHAL gayi!"
-    },
-    {
-      "panel": "p11",
       "action_level": "impact",
       "mode": "zoom_in",
       "fx": "chroma",
       "trans": "sakuga",
       "sfx_word": "",
       "speaker": "NARRATOR",
-      "subtitle": "RIV ke scalpel ne roshni ko CHEER daala!"
+      "subtitle": "Uski steel gray aankhon mein dark energy chamak uthi!"
     },
     {
-      "panel": "p12",
+      "panel": "p7",
+      "action_level": "normal",
+      "mode": "whip_pan",
+      "fx": "normal",
+      "trans": "cut",
+      "sfx_word": "",
+      "speaker": "NARRATOR",
+      "subtitle": "Screen par Project Phoenix ka naam flash kar gaya!"
+    },
+    {
+      "panel": "p8",
+      "action_level": "normal",
+      "mode": "zoom_in",
+      "fx": "normal",
+      "trans": "cut",
+      "sfx_word": "",
+      "speaker": "NARRATOR",
+      "subtitle": "Lina ka scanner data copy karte hi aasmaan KAAMP utha!"
+    },
+    {
+      "panel": "p9",
+      "action_level": "impact",
+      "mode": "crash_zoom",
+      "fx": "shake",
+      "trans": "sakuga",
+      "sfx_word": "",
+      "speaker": "NARRATOR",
+      "subtitle": "RIV khatre ki seedhi ore bina dare daud pada!"
+    },
+    {
+      "panel": "p10",
+      "action_level": "impact",
+      "mode": "whip_pan",
+      "fx": "chroma",
+      "trans": "impact",
+      "sfx_word": "",
+      "speaker": "NARRATOR",
+      "subtitle": "Digital code aur blood-red trim ka explosive sakuga clash!"
+    },
+    {
+      "panel": "p11",
       "action_level": "impact",
       "mode": "zoom_out",
-      "fx": "twist_shock",
+      "fx": "shake",
       "trans": "slash",
       "sfx_word": "",
       "speaker": "NARRATOR",
-      "subtitle": "Ek hi jhatke mein sensor ka jaal TOOTA!"
+      "subtitle": "Ek hi waar mein purana server CHINNA-BHINNA ho gaya!"
     },
     {
-      "panel": "p13",
+      "panel": "p12",
       "action_level": "normal",
       "mode": "pan_lr",
       "fx": "normal",
       "trans": "cut",
       "sfx_word": "",
       "speaker": "NARRATOR",
-      "subtitle": "Lina zameen par giri aur display BUJH gaya!"
+      "subtitle": "Dhuan chhatne ke baad system ghutnon par aa gira!"
+    },
+    {
+      "panel": "p13",
+      "action_level": "normal",
+      "mode": "zoom_in",
+      "fx": "normal",
+      "trans": "cut",
+      "sfx_word": "",
+      "speaker": "NARRATOR",
+      "subtitle": "Par asli khel abhi KHATAM nahi hua tha..."
     },
     {
       "panel": "p14",
       "action_level": "climax",
       "mode": "crash_zoom",
       "fx": "twist_shock",
-      "trans": "impact",
+      "trans": "sakuga",
       "sfx_word": "",
       "speaker": "NARRATOR",
-      "subtitle": "File MITTE hi bunker ke darwaze band hue!"
+      "subtitle": "Poora secret file khud-b-khud delete hone laga tha!"
     }
   ],
-  "critic_score": 3.8,
-  "critic_rewrites": 1,
+  "critic_score": 6.0,
+  "critic_rewrites": 0,
   "season_id": "brand_2_whatif_s1_20261226_2329",
   "season_title": "THE CHRONO PARASITE",
   "category": "mind_game",
@@ -348,5 +320,5 @@
     "secret_motive": "She is an undercover operative for the Chrono Syndicate, tasked with capturing RIV's gauge, but secretly seeks to free herself from the syndicate's control by destroying the Chrono Transfer system",
     "seed": 821686
   },
-  "created_at": "2026-12-29T23:40:02.184567+00:00"
+  "created_at": "2026-12-31T23:35:38.615589+00:00"
 }

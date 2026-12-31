@@ -7070,6 +7070,68 @@
         "likes": null,
         "comments": null
       }
+    },
+    {
+      "timestamp": "2026-12-31T23:42:49.536229+00:00",
+      "brand_id": "brand_2_whatif",
+      "blueprint_id": "anime_mind_game",
+      "song_mode": false,
+      "story_ad_mode": false,
+      "song_id": "",
+      "title": "Lina's Scanner Locks Onto Riv! | #Shorts #AnimeHindi",
+      "hook": "THE CHRONO PARASITE Scanner Echo",
+      "caption": "Chrono Syndicate ka raaz khul gaya!\n#AnimeHindi #SoloLeveling #JJK #Shorts #AnimeEdits #DarkThriller #Animelover #HindiDub",
+      "tags": [
+        "anime shorts",
+        "hindi anime",
+        "manhwa",
+        "mind game",
+        "THE CHRONO PARASITE"
+      ],
+      "topic": "Scanner Echo",
+      "summary": "Scanner Echo",
+      "template": "mohalla_paradox",
+      "recovery_mode": false,
+      "duration": 48.18,
+      "beats_count": 14,
+      "quality_score": 9,
+      "visual_score": 9,
+      "visual_fixes": 0,
+      "aira_verdict": "Ultra-Max Anime Cinema v31.0 (14/14 Real 2D Panels · EP 04/10)",
+      "image_providers": [
+        "cf_flux_s4"
+      ],
+      "tts_engine": "gemini_ultramax_v31",
+      "publish": {
+        "vault": {
+          "status": "ok",
+          "asset_id": 980788902,
+          "blob_sha": "928066784ee0e14c5f86f6b57f8bae9ebf48dabb",
+          "filename": "brand_2_whatif_20261231_2333_Lina_s_Scanner_Locks_Onto_Riv_Shorts.mp4",
+          "asset_api_url": "https://api.github.com/repos/arpitiv/reel-studio-agent/releases/assets/980788902",
+          "download_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/reels-vault/brand_2_whatif_20261231_2333_Lina_s_Scanner_Locks_Onto_Riv_Shorts.mp4",
+          "size_bytes": 22728063
+        },
+        "drive": {
+          "status": "skipped",
+          "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy."
+        },
+        "instagram": {
+          "status": "ok",
+          "provider": "make_webhook",
+          "ig_user_id": "17841460487644024",
+          "response": "Accepted"
+        },
+        "youtube": {
+          "status": "ok",
+          "video_id": "jntZMe0Z-hA"
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
     }
   ]
 }
