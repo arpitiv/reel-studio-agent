@@ -1,33 +1,45 @@
 {
   "version": "36.3",
-  "updated_at": "2027-01-01T01:43:34.826139+00:00",
+  "updated_at": "2027-01-01T07:44:09.655322+00:00",
   "participants": [
     "Echo (Memory)",
     "Soren (Data)",
     "Zed (0.5-Gap)",
     "AIRA (Judgement)"
   ],
-  "aira_verdict": "Asli Sach Stories: 6 weak scripts (<7/10) detected — enforce punchy 2s cold-viewer hook & zero generic filler.",
+  "aira_verdict": "Asli Sach Stories: 7 weak scripts (<7/10) detected — enforce punchy 2s cold-viewer hook & zero generic filler.",
   "global_rules": [
     "Open frame 0:00-0:02 with an immediate tension/curiosity visual + spoken hook (zero slow intro).",
     "Keep Shorts tightly paced inside 30-45s with hard visual cuts every 2.5-3.5s.",
     "Never reuse any Echo-banned keyword or theme from the last 12 uploads."
   ],
   "findings": [
-    "Asli Sach Stories: 6 weak scripts (<7/10) detected — enforce punchy 2s cold-viewer hook & zero generic filler.",
-    "Asli Sach Stories: Repeat theme risk (sach, kadwa, zindagi, destroys) — ban these keywords on next 3 uploads.",
+    "Asli Sach Stories: 7 weak scripts (<7/10) detected — enforce punchy 2s cold-viewer hook & zero generic filler.",
+    "Asli Sach Stories: Repeat theme risk (sach, kadwa, destroys, self) — ban these keywords on next 3 uploads.",
     "Kuro Chaal: 3 weak scripts (<7/10) detected — enforce punchy 2s cold-viewer hook & zero generic filler.",
-    "Kuro Chaal: Repeat theme risk (psychology, dark, parasite, chrono) — ban these keywords on next 3 uploads.",
-    "Kuro Chaal: Avg duration 63.3s outside 30-45s Shorts retention sweet spot — tighten pacing.",
+    "Kuro Chaal: Repeat theme risk (chrono, parasite, lina, dark) — ban these keywords on next 3 uploads.",
+    "Kuro Chaal: Avg duration 62.1s outside 30-45s Shorts retention sweet spot — tighten pacing.",
     "Rewind X: 4 weak scripts (<7/10) detected — enforce punchy 2s cold-viewer hook & zero generic filler."
   ],
   "brand_banned_keywords": {
+    "brand_5_cinedecode": [
+      "failed",
+      "heirs",
+      "silent",
+      "chess",
+      "kaven",
+      "look",
+      "days",
+      "better",
+      "cold",
+      "water"
+    ],
     "brand_6_world_en": [
       "trap",
       "psychological",
+      "instantly",
       "effect",
       "psychology",
-      "instantly",
       "brain",
       "falls",
       "contrasts",
@@ -37,26 +49,30 @@
     "brand_1_suspense": [
       "sach",
       "kadwa",
-      "zindagi",
       "destroys",
+      "self",
+      "when",
       "someone",
       "respect",
       "real",
-      "when"
+      "zindagi",
+      "akele"
     ],
     "brand_2_whatif": [
-      "psychology",
-      "dark",
-      "parasite",
       "chrono",
+      "parasite",
       "lina",
-      "failed",
+      "dark",
+      "psychology",
+      "time",
       "scanner",
-      "locks"
+      "locks",
+      "deadly",
+      "dhokha"
     ],
     "brand_3_thriller": [
-      "usury",
       "neon",
+      "usury",
       "shadow",
       "middle",
       "class",
@@ -66,54 +82,46 @@
       "chalaye"
     ],
     "brand_4_paisa": [
-      "kairo",
       "zero",
+      "kairo",
       "debt",
       "asli",
+      "middle",
       "sach",
+      "money",
+      "class",
       "nyra",
-      "vault",
-      "echoes",
       "khaufnak"
-    ],
-    "brand_5_cinedecode": [
-      "failed",
-      "chess",
-      "silent",
-      "heirs",
-      "kaven",
-      "zuri",
-      "ledger"
     ]
   },
   "soren_snapshot": {
     "brand_1_suspense": {
       "name": "Asli Sach Stories",
       "count": 10,
-      "avg_script": 5.6,
-      "avg_dur": 52.0,
-      "low_script_count": 6
+      "avg_script": 5.3,
+      "avg_dur": 49.6,
+      "low_script_count": 7
     },
     "brand_2_whatif": {
       "name": "Kuro Chaal",
       "count": 10,
-      "avg_script": 7.1,
-      "avg_dur": 63.3,
+      "avg_script": 7.2,
+      "avg_dur": 62.1,
       "low_script_count": 3
     },
     "brand_4_paisa": {
       "name": "Rewind X",
       "count": 10,
       "avg_script": 6.55,
-      "avg_dur": 78.5,
+      "avg_dur": 77.4,
       "low_script_count": 4
     },
     "brand_5_cinedecode": {
       "name": "Kage Rise",
       "count": 10,
-      "avg_script": 3.9,
-      "avg_dur": 99.8,
-      "low_script_count": 6
+      "avg_script": 5.74,
+      "avg_dur": 80.7,
+      "low_script_count": 4
     },
     "brand_6_world_en": {
       "name": "The Quiet Mind",
