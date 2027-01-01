@@ -1,21 +1,6 @@
 {
   "scripts": [
     {
-      "timestamp": "2026-12-13T18:36",
-      "brand_id": "brand_4_paisa",
-      "title": "How 1 Fake UPI QR Empties Bank in 40s",
-      "beats_count": 14,
-      "overall_score": 9,
-      "scores": {
-        "hook": 9,
-        "logic": 9,
-        "pacing_visual": 9,
-        "interaction": 9,
-        "rewatch": 9
-      },
-      "aira_verdict": "Pitch 1 wins because UPI scam awareness triggers massive shareability and comment debates across Indian audiences vulnerable to digital fraud."
-    },
-    {
       "timestamp": "2026-12-13T19:00",
       "brand_id": "brand_5_cinedecode",
       "title": "Money Heist: The 1 Hidden Mistake Professor Made",
@@ -1163,6 +1148,15 @@
       "beats_count": 8,
       "overall_score": 4,
       "aira_verdict": "A poignant emotional story-ad bridging human struggle with a soft butterfly app solution for maximum retention and trust."
+    },
+    {
+      "timestamp": "2027-01-01T22:57",
+      "brand_id": "brand_1_suspense",
+      "format_id": "two_side_debate",
+      "title": "Kadwa Sach Bolne Wala Dost",
+      "beats_count": 7,
+      "overall_score": 4,
+      "aira_verdict": "This script uses a powerful emotional contrast between fake flattery and brutal honesty, maximizing viewer retention."
     }
   ]
 }

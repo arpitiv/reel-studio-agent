@@ -7444,6 +7444,69 @@
         "likes": null,
         "comments": null
       }
+    },
+    {
+      "timestamp": "2027-01-01T22:59:56.921472+00:00",
+      "brand_id": "brand_1_suspense",
+      "blueprint_id": "original",
+      "song_mode": false,
+      "story_ad_mode": false,
+      "song_id": "",
+      "title": "Kadwa Sach Bolne Wala Dost",
+      "hook": "Jo insan munh par meethi baatein karta hai, wahi peeth peeche vaar karta hai!",
+      "caption": "Asli dost wahi hai jo munh par sach bole, peeth peeche taarif nahi! Zindagi ka sabse bada sach.\n\n#kadwasach #dosti #lifequotes #thoughtsoverlife",
+      "tags": [
+        "zindagi ka kadwa sach",
+        "dosti ki sachchai",
+        "real friendship",
+        "harsh reality",
+        "thoughtsoverlife"
+      ],
+      "topic": "Why someone who speaks bitter truth is a truer friend than someone who gives sweet lies.",
+      "summary": "Exploring the real psychology of friendships, contrasting sweet flatterers with harsh truth-tellers who save you from disaster.",
+      "template": "psychology_mental_model",
+      "recovery_mode": false,
+      "duration": 35.63,
+      "beats_count": 7,
+      "quality_score": 4,
+      "visual_score": 9.9,
+      "visual_fixes": 0,
+      "aira_verdict": "This script uses a powerful emotional contrast between fake flattery and brutal honesty, maximizing viewer retention.",
+      "image_providers": [
+        "panchatantra_stock_v22",
+        "gemini_photo_director_v22_1"
+      ],
+      "tts_engine": "gemini_1call",
+      "publish": {
+        "vault": {
+          "status": "ok",
+          "asset_id": 986351696,
+          "blob_sha": "b53b0cf722b41c005b209b3adba79af7b7b12be6",
+          "filename": "brand_1_suspense_20270101_2257_Kadwa_Sach_Bolne_Wala_Dost.mp4",
+          "asset_api_url": "https://api.github.com/repos/arpitiv/reel-studio-agent/releases/assets/986351696",
+          "download_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/reels-vault/brand_1_suspense_20270101_2257_Kadwa_Sach_Bolne_Wala_Dost.mp4",
+          "size_bytes": 9425676
+        },
+        "drive": {
+          "status": "skipped",
+          "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy."
+        },
+        "instagram": {
+          "status": "ok",
+          "provider": "make_webhook",
+          "ig_user_id": "17841435994968607",
+          "response": "Accepted"
+        },
+        "youtube": {
+          "status": "ok",
+          "video_id": "DKTRYk_it6M"
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
     }
   ]
 }
