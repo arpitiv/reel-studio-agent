@@ -1,26 +1,24 @@
 {
-  "last_check": "2026-12-31T15:13:17.538170+00:00",
+  "last_check": "2027-01-01T04:23:27.168200+00:00",
   "overall_status": "ALERT",
-  "auto_retried_date": "2026-12-31",
+  "auto_retried_date": "2027-01-01",
   "crawl_attempts_today": {
-    "brand_1_suspense": 2,
-    "brand_3_thriller": 1,
-    "brand_4_paisa": 2,
-    "brand_5_cinedecode": 2,
-    "brand_6_world_en": 2
+    "brand_6_world_en": 1
   },
-  "auto_retried_brands": [],
+  "auto_retried_brands": [
+    "brand_6_world_en"
+  ],
   "alerts": [
-    "[Rewind X] Missed today's (2026-12-31 IST) scheduled publish (last run 37.5h ago).",
-    "[Kage Rise] Missed today's (2026-12-31 IST) scheduled publish (last run 34.7h ago).",
-    "[The Quiet Mind] Missed today's (2026-12-31 IST) scheduled publish (last run 36.4h ago)."
+    "[Kage Rise] Publish error on: vault",
+    "[The Quiet Mind] Missed today's (2027-01-01 IST) scheduled publish (last run 49.6h ago).",
+    "[ORION CRAWL CATCH-UP #1] Auto-dispatched daily_creator.yml for The Quiet Mind (brand_6_world_en)."
   ],
   "brand_status": {
     "brand_1_suspense": {
       "status": "HEALTHY",
       "succeeded_today_ist": true,
-      "last_run_hours_ago": 5.1,
-      "last_title": "Zindagi Ka Kadwa Sach: 10 Second Gussa",
+      "last_run_hours_ago": 2.6,
+      "last_title": "Akele Chalne Ka Kadwa Sach",
       "recovery_mode": false,
       "publish_errors": []
     },
@@ -31,25 +29,27 @@
       "status": "PAUSED"
     },
     "brand_4_paisa": {
-      "status": "MISSED_TODAY",
-      "succeeded_today_ist": false,
-      "last_run_hours_ago": 37.5,
-      "last_title": "Nyra ka Khaufnak Sach! Kairo ki Behen Khatre Mein? #Shorts",
+      "status": "HEALTHY",
+      "succeeded_today_ist": true,
+      "last_run_hours_ago": 2.3,
+      "last_title": "Middle Class Money Mistakes",
       "recovery_mode": false,
       "publish_errors": []
     },
     "brand_5_cinedecode": {
-      "status": "MISSED_TODAY",
-      "succeeded_today_ist": false,
-      "last_run_hours_ago": 34.7,
-      "last_title": "KAVEN vs ZURI: Ledger Reveal Shocks! #Shorts",
+      "status": "PARTIAL_ERROR",
+      "succeeded_today_ist": true,
+      "last_run_hours_ago": 2.1,
+      "last_title": "Day 1/21: Cold Water Morning Reset | 21 Days Look Better #shorts",
       "recovery_mode": false,
-      "publish_errors": []
+      "publish_errors": [
+        "vault"
+      ]
     },
     "brand_6_world_en": {
       "status": "MISSED_TODAY",
       "succeeded_today_ist": false,
-      "last_run_hours_ago": 36.4,
+      "last_run_hours_ago": 49.6,
       "last_title": "Why Incompetent People Always Sound So Confident",
       "recovery_mode": false,
       "publish_errors": []
