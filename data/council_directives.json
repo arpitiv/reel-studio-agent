@@ -1,6 +1,6 @@
 {
   "version": "36.3",
-  "updated_at": "2027-01-01T07:44:09.655322+00:00",
+  "updated_at": "2027-01-01T13:29:38.984431+00:00",
   "participants": [
     "Echo (Memory)",
     "Soren (Data)",
@@ -17,22 +17,22 @@
     "Asli Sach Stories: 7 weak scripts (<7/10) detected — enforce punchy 2s cold-viewer hook & zero generic filler.",
     "Asli Sach Stories: Repeat theme risk (sach, kadwa, destroys, self) — ban these keywords on next 3 uploads.",
     "Kuro Chaal: 3 weak scripts (<7/10) detected — enforce punchy 2s cold-viewer hook & zero generic filler.",
-    "Kuro Chaal: Repeat theme risk (chrono, parasite, lina, dark) — ban these keywords on next 3 uploads.",
+    "Kuro Chaal: Repeat theme risk (parasite, chrono, lina, psychology) — ban these keywords on next 3 uploads.",
     "Kuro Chaal: Avg duration 62.1s outside 30-45s Shorts retention sweet spot — tighten pacing.",
     "Rewind X: 4 weak scripts (<7/10) detected — enforce punchy 2s cold-viewer hook & zero generic filler."
   ],
   "brand_banned_keywords": {
     "brand_5_cinedecode": [
       "failed",
-      "heirs",
       "silent",
+      "heirs",
       "chess",
       "kaven",
-      "look",
-      "days",
-      "better",
+      "reset",
       "cold",
-      "water"
+      "look",
+      "water",
+      "morning"
     ],
     "brand_6_world_en": [
       "trap",
@@ -59,11 +59,11 @@
       "akele"
     ],
     "brand_2_whatif": [
-      "chrono",
       "parasite",
+      "chrono",
       "lina",
-      "dark",
       "psychology",
+      "dark",
       "time",
       "scanner",
       "locks",
@@ -71,25 +71,25 @@
       "dhokha"
     ],
     "brand_3_thriller": [
-      "neon",
       "usury",
+      "neon",
       "shadow",
-      "middle",
       "class",
+      "middle",
       "failed",
       "bina",
       "hathiyaar",
       "chalaye"
     ],
     "brand_4_paisa": [
+      "debt",
       "zero",
       "kairo",
-      "debt",
       "asli",
-      "middle",
-      "sach",
-      "money",
       "class",
+      "sach",
+      "middle",
+      "money",
       "nyra",
       "khaufnak"
     ]
