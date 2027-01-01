@@ -34,6 +34,7 @@ if str(ROOT) not in sys.path:
 
 STATE_FILE = ROOT / "data/auto_healer_state.json"
 ALLOWED_DIRS = ("agents/", "anime_engine/")
+ALLOWED_ROOT_FILES = ("butterfly_lab_renderer.py",)
 FORBIDDEN_PREFIXES = ("butterfly_lab", ".github/", "studio-config.json")
 MAX_HEALS_PER_DAY = 2
 
@@ -97,13 +98,13 @@ def fetch_failed_run_logs(repo: str, run_id: str, gh_token: str) -> str:
 def extract_traceback_target(log_text: str) -> Tuple[Optional[str], int, str]:
     """Return (relative_path, line_no, error_summary) for the deepest allowed repo file."""
     matches = re.findall(
-        r'File "[^"]*?((?:agents|anime_engine)/[A-Za-z0-9_/-]+\.py)", line (\d+)',
+        r'File "[^"]*?((?:(?:agents|anime_engine)/[A-Za-z0-9_/-]+|butterfly_lab_renderer)\.py)", line (\d+)',
         log_text or "",
     )
     target_rel = None
     line_no = 0
     for rel, ln in matches:
-        if any(rel.startswith(d) for d in ALLOWED_DIRS) and not any(
+        if (any(rel.startswith(d) for d in ALLOWED_DIRS) or rel in ALLOWED_ROOT_FILES) and not any(
             Path(rel).name.startswith(fp) for fp in FORBIDDEN_PREFIXES
         ):
             if (ROOT / rel).exists():
@@ -194,6 +195,30 @@ def attempt_llm_patch(rel_path: str, line_no: int, err_summary: str, log_tail: s
         return None
     return str(patch.get("reason") or "Surgical runtime fix applied")
 
+
+
+def _try_transient_rerun(repo: str, run_id: str, gh_token: str, log_text: str, state: Dict[str, Any]) -> bool:
+    """Safely re-runs failed jobs once per day if failure looks like a transient API/network blip."""
+    transient_markers = ("429", "502", "503", "504", "ReadTimeout", "ConnectTimeout", "ConnectionResetError", "NoAudioReceived", "ClientConnectorError")
+    if not any(m in (log_text or "") for m in transient_markers):
+        return False
+    key = f"rerun_{_today_ist()}_{run_id}"
+    if state.get(key):
+        return False
+    try:
+        r = requests.post(
+            f"https://api.github.com/repos/{repo}/actions/runs/{run_id}/rerun-failed-jobs",
+            headers={"Authorization": f"Bearer {gh_token}", "Accept": "application/vnd.github+json"},
+            timeout=20,
+        )
+        if r.status_code in (201, 202, 204):
+            state[key] = True
+            _save_state(state)
+            _notify_telegram(f"♻️ AIRA Auto-Healer detected a transient network/API blip on run {run_id} and triggered a safe 1x auto-rerun.")
+            return True
+    except Exception:
+        pass
+    return False
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="AIRA Studio OS v36.4 Auto-Healer")
