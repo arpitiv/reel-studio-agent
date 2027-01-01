@@ -10,7 +10,7 @@
 <link rel="manifest" href="./manifest.json" />
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
 <link rel="apple-touch-icon" href="./icon-192.png" />
-<title>AIRA Studio OS v37.1</title>
+<title>AIRA Studio OS v37.2</title>
 <script src="https://cdn.jsdelivr.net/npm/tweetnacl@1.0.3/nacl-fast.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/tweetnacl-sealedbox-js@1.2.0/sealedbox.web.min.js" defer></script>
 <style>
@@ -211,7 +211,7 @@ a { color: var(--accent); text-decoration: none; }
 /* Clean 2-Tab Bottom Bar (Channels + Studio) */
 .bottom-nav {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
-  display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: center;
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; align-items: center;
   padding: 8px 16px calc(10px + var(--safe-b));
   background: rgba(255, 255, 255, 0.96);
   backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
@@ -219,7 +219,7 @@ a { color: var(--accent); text-decoration: none; }
 }
 .nav-btn {
   display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 7px;
-  padding: 10px 14px; border-radius: 14px;
+  padding: 10px 8px; border-radius: 14px;
   color: var(--ink-2); background: var(--surface-2); border: 1px solid var(--border);
   font-size: 13px; font-weight: 700;
 }
@@ -420,7 +420,7 @@ a { color: var(--accent); text-decoration: none; }
     </div>
     <div>
       <div class="brand-title" id="headerTitle">AIRA Studio</div>
-      <div class="brand-sub" id="headerSub">v37.1 · 16-Agent + Ad Studio HQ</div>
+      <div class="brand-sub" id="headerSub">v37.2 · 16-Agent + Ad Studio HQ</div>
     </div>
   </div>
   <div class="top-actions">
@@ -561,7 +561,7 @@ a { color: var(--accent); text-decoration: none; }
   <div class="card">
     <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;">
       <div>
-        <div class="card-h">Butterfly Ad Studio · v37.1</div>
+        <div class="card-h">Butterfly Ad Studio · v37.2</div>
         <div class="card-p" style="margin:0;">Pure White RVM AI + Remotion 3D + Live App UI (₹0)</div>
       </div>
       <a class="btn btn-soft btn-sm" style="width:auto;padding:5px 10px;font-size:11px;" href="https://drive.google.com/drive/folders/1hsYW19JN3gpx7WOZHVjJ5L04xjFXZeB0" target="_blank">Drive Folder ↗</a>
@@ -626,7 +626,7 @@ a { color: var(--accent); text-decoration: none; }
     <div id="adStudioStatusMsg" class="hidden" style="padding:10px 12px;border-radius:12px;border:1px solid #a7f3d0;background:#ecfdf5;color:#065f46;font-size:12px;font-weight:700;margin-bottom:10px;"></div>
 
     <div class="btn-row">
-      <button type="button" class="btn btn-primary" id="adRenderBtn" onclick="dispatchAdStudio()">🎬 Render Full-HD Ad Now</button>
+      <button type="button" class="btn btn-primary" id="adRenderBtn" style="width:100%;" onclick="dispatchAdStudio()">🎬 Render Full-HD Ad Now</button>
     </div>
   </div>
 
@@ -2259,7 +2259,7 @@ function mountEmpireAgentMapV34() {
 
   box.innerHTML =
     '<div class="wf-head">' +
-      '<div class="wf-title"><span class="wf-live-dot"></span>AIRA Agent Workflow · v37.1</div>' +
+      '<div class="wf-title"><span class="wf-live-dot"></span>AIRA Agent Workflow · v37.2</div>' +
       '<button type="button" class="wf-sim-btn" id="wfSimBtnV36">▶ Run Pulse</button>' +
     '</div>' +
     '<div class="wf-pills">' +

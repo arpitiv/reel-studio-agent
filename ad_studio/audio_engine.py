@@ -143,45 +143,50 @@ def enhance_podcast_audio(input_mp4: Path, output_wav: Path, work_dir: Path) -> 
 
 
 def transcribe_word_timestamps(audio_wav: Path, model_size: str = "base") -> list[dict[str, Any]]:
-    """Run faster-whisper on CPU (int8) to extract word-level timestamps."""
+    """Run faster-whisper on CPU (int8) to extract word-level timestamps without brittle VAD crash."""
     try:
         from faster_whisper import WhisperModel
     except ImportError:
-        print("[AD_STUDIO AUDIO] faster-whisper not installed; returning empty transcript.")
+        print("[AD_STUDIO AUDIO] faster-whisper not installed; continuing without captions.", flush=True)
         return []
 
-    model = WhisperModel(model_size, device="cpu", compute_type="int8")
-    segments, _info = model.transcribe(
-        str(audio_wav),
-        word_timestamps=True,
-        vad_filter=True,
-        vad_parameters={"min_silence_duration_ms": 350},
-    )
-    words: list[dict[str, Any]] = []
-    for seg in segments:
-        if getattr(seg, "words", None):
-            for w in seg.words:
-                txt = (w.word or "").strip()
+    try:
+        print(f"[AD_STUDIO AUDIO] Loading faster-whisper ({model_size}, int8 CPU)...", flush=True)
+        model = WhisperModel(model_size, device="cpu", compute_type="int8")
+        segments, _info = model.transcribe(
+            str(audio_wav),
+            word_timestamps=True,
+            vad_filter=False,
+            beam_size=1,
+        )
+        words: list[dict[str, Any]] = []
+        for seg in segments:
+            if getattr(seg, "words", None):
+                for w in seg.words:
+                    txt = (w.word or "").strip()
+                    if txt:
+                        words.append(
+                            {
+                                "word": txt,
+                                "start": round(float(w.start), 3),
+                                "end": round(float(w.end), 3),
+                            }
+                        )
+            else:
+                txt = (seg.text or "").strip()
                 if txt:
                     words.append(
                         {
                             "word": txt,
-                            "start": round(float(w.start), 3),
-                            "end": round(float(w.end), 3),
+                            "start": round(float(seg.start), 3),
+                            "end": round(float(seg.end), 3),
                         }
                     )
-        else:
-            txt = (seg.text or "").strip()
-            if txt:
-                words.append(
-                    {
-                        "word": txt,
-                        "start": round(float(seg.start), 3),
-                        "end": round(float(seg.end), 3),
-                    }
-                )
-    print(f"[AD_STUDIO AUDIO] Transcribed {len(words)} words with timestamps.")
-    return words
+        print(f"[AD_STUDIO AUDIO] Transcribed {len(words)} words with timestamps.", flush=True)
+        return words
+    except Exception as exc:
+        print(f"[AD_STUDIO AUDIO] Whisper warning (continuing render without captions): {exc}", flush=True)
+        return []
 
 
 def build_caption_chunks(words: list[dict[str, Any]], max_words: int = 4) -> list[dict[str, Any]]:
