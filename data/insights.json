@@ -1,28 +1,28 @@
 {
-  "last_daily_pulse": "2026-12-31T21:25:44.899322+00:00",
+  "last_daily_pulse": "2027-01-01T21:23:32.847429+00:00",
   "last_weekly_analysis": "2026-12-27T05:15:39.570866+00:00",
   "trending_seeds": [
     {
       "source": "GoogleNews-IN",
-      "title": "J&K avalanche updates on December 31, 2026: 31 people dead, 25 missing; rescue efforts continue in Gurez - The Hindu"
+      "title": "J&K avalanche LIVE updates: Death toll rises to 72; J&K CM says inquiry ordered into delay in mitigation works - The Hindu"
     },
     {
       "source": "GoogleNews-IN",
-      "title": "Centre Appoints Ex-SC Judge Satish Chandra Sharma As Chairperson Of Delimitation Commission - Live Law"
+      "title": "Ties with India will be reset this year, says Bangladesh PM in New Year wish to PM Modi - The Hindu"
     },
     {
       "source": "GoogleNews-IN",
-      "title": "Iran ‘loaded, locked’ as Trump reportedly mulls new strikes - The Hindu"
+      "title": "How Iran survived Khamenei’s killing: Inside secret Plan 110 and Strait of Hormuz order - The Indian Express"
     },
     {
       "source": "GoogleNews-IN",
-      "title": "Trade deals bring New Year cheer! Swiss chocolates, Scotch whisky, beer, British cars, wines & more to ge - The Times of India"
+      "title": "Rahul Gandhi’s tough line on allies raises Ekla Chalo question but the party’s poll performance calls for caution - The Hindu"
     }
   ],
   "brand_insights": {
     "brand_1_suspense": {
       "recovery_mode": false,
-      "reels_count": 25,
+      "reels_count": 27,
       "total_views": 0,
       "ig_views": 0,
       "fb_views": 0,
@@ -59,7 +59,7 @@
     },
     "brand_2_whatif": {
       "recovery_mode": false,
-      "reels_count": 21,
+      "reels_count": 23,
       "total_views": 0,
       "ig_views": 0,
       "fb_views": 0,
@@ -131,7 +131,7 @@
     },
     "brand_4_paisa": {
       "recovery_mode": false,
-      "reels_count": 19,
+      "reels_count": 20,
       "total_views": 0,
       "ig_views": 0,
       "fb_views": 0,
@@ -168,7 +168,7 @@
     },
     "brand_5_cinedecode": {
       "recovery_mode": false,
-      "reels_count": 17,
+      "reels_count": 19,
       "total_views": 0,
       "ig_views": 0,
       "fb_views": 0,
@@ -242,7 +242,7 @@
     }
   },
   "network_summary": {
-    "total_reels_rendered": 117,
+    "total_reels_rendered": 124,
     "total_views": 0,
     "total_likes": 0,
     "total_comments": 0,
