@@ -7507,6 +7507,68 @@
         "likes": null,
         "comments": null
       }
+    },
+    {
+      "timestamp": "2027-01-01T23:42:40.788839+00:00",
+      "brand_id": "brand_2_whatif",
+      "blueprint_id": "anime_mind_game",
+      "song_mode": false,
+      "story_ad_mode": false,
+      "song_id": "",
+      "title": "Chrono gauge zero par fatne ko taiyar! #Shorts",
+      "hook": "THE CHRONO PARASITE Power Fade",
+      "caption": "Facility mein andhera chaaya aur gauge ne speed pakad li! #AnimeHindi #ChronoParasite #ActionAnime #DarkThriller #AnimeEdits #JJKDub #EpicClash #AnimeReels",
+      "tags": [
+        "anime shorts",
+        "hindi anime",
+        "manhwa",
+        "mind game",
+        "THE CHRONO PARASITE"
+      ],
+      "topic": "Power Fade",
+      "summary": "Power Fade",
+      "template": "mohalla_paradox",
+      "recovery_mode": false,
+      "duration": 54.89,
+      "beats_count": 14,
+      "quality_score": 9,
+      "visual_score": 9,
+      "visual_fixes": 0,
+      "aira_verdict": "Ultra-Max Anime Cinema v31.0 (14/14 Real 2D Panels · EP 06/10)",
+      "image_providers": [
+        "cf_flux_s4"
+      ],
+      "tts_engine": "gemini_ultramax_v31",
+      "publish": {
+        "vault": {
+          "status": "ok",
+          "asset_id": 986517388,
+          "blob_sha": "2ae7f2b89e0a428de4c1315ed1b02455f3b15a11",
+          "filename": "brand_2_whatif_20270101_2332_Chrono_gauge_zero_par_fatne_ko_taiya.mp4",
+          "asset_api_url": "https://api.github.com/repos/arpitiv/reel-studio-agent/releases/assets/986517388",
+          "download_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/reels-vault/brand_2_whatif_20270101_2332_Chrono_gauge_zero_par_fatne_ko_taiya.mp4",
+          "size_bytes": 24092885
+        },
+        "drive": {
+          "status": "skipped",
+          "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy."
+        },
+        "instagram": {
+          "status": "ok",
+          "provider": "make_webhook",
+          "ig_user_id": "17841460487644024",
+          "response": "Accepted"
+        },
+        "youtube": {
+          "status": "ok",
+          "video_id": "3enkDM1GPJ8"
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
     }
   ]
 }

@@ -1,0 +1,324 @@
+{
+  "ep": 6,
+  "episode_title": "Power Fade",
+  "youtube_title": "Chrono gauge zero par fatne ko taiyar! #Shorts",
+  "caption_hashtags": "Facility mein andhera chaaya aur gauge ne speed pakad li! #AnimeHindi #ChronoParasite #ActionAnime #DarkThriller #AnimeEdits #JJKDub #EpicClash #AnimeReels",
+  "comment_cta": "Kya Riv bina generator ke khud ko bacha payega?",
+  "closing_line": "Andhere se ek rahasyamayi haath ne seedha seene ko jakad liya!",
+  "act1_dialogue": [
+    {
+      "speaker": "NARRATOR",
+      "line": "Emergency lights gul hote hi poora ICU KAAMP utha!"
+    },
+    {
+      "speaker": "NARRATOR",
+      "line": "Seene ka chrono gauge zero point zero one par atka!"
+    },
+    {
+      "speaker": "NARRATOR",
+      "line": "Bina power ke saans leti machines ek-ek karke band hui!"
+    },
+    {
+      "speaker": "NARRATOR",
+      "line": "Riv ne apan scalpel nikala aur aage kadam badhaya!"
+    },
+    {
+      "speaker": "NARRATOR",
+      "line": "Lina ne rasta roka — par Riv ek pal nahi ruka!"
+    },
+    {
+      "speaker": "NARRATOR",
+      "line": "Uski steel gray aankhen chamki aur hawa bhari ho gayi!"
+    },
+    {
+      "speaker": "NARRATOR",
+      "line": "Facility ki deewaron se ek ajeeb sa low frequency shor goonja!"
+    }
+  ],
+  "act2_dialogue": [
+    {
+      "speaker": "NARRATOR",
+      "line": "Chrono scanner ki red light ne poori lab ko roshan kiya!"
+    },
+    {
+      "speaker": "NARRATOR",
+      "line": "Riv us khatarnak toofan ki ore seedha daud pada!"
+    },
+    {
+      "speaker": "NARRATOR",
+      "line": "Surgical coat ki sargoshi mein hidden override switch khul gaya!"
+    },
+    {
+      "speaker": "NARRATOR",
+      "line": "Ek hi jhatke mein saare monitor screen par spark chhoot gaya!"
+    },
+    {
+      "speaker": "NARRATOR",
+      "line": "Emergency generator ki dhuan uthi aur shant ho gayi!"
+    },
+    {
+      "speaker": "NARRATOR",
+      "line": "Par asli katar abhi peeche se aane wali thi..."
+    },
+    {
+      "speaker": "NARRATOR",
+      "line": "Andhere se ek rahasyamayi haath ne seedha seene ko jakad liya!"
+    }
+  ],
+  "panels": [
+    {
+      "id": "p1",
+      "shot_type": "dramatic_closeup",
+      "focus_char": "BOTH",
+      "prompt": "MAPPA dark cel-shaded anime keyframe, emergency lights snapping out in a futuristic sterile ICU, deep obsidian shadows, eerie emerald-cyan spotlight, zero text"
+    },
+    {
+      "id": "p2",
+      "shot_type": "macro_prop_insert",
+      "focus_char": "A",
+      "prompt": "MAPPA dark cel-shaded anime keyframe, Riv with short cropped black hair and silver undercut, steel gray eyes, jagged scar on left cheek, looking at a digital chrono gauge flashing 00:01, obsidian shadows, zero text"
+    },
+    {
+      "id": "p3",
+      "shot_type": "wide_action",
+      "focus_char": "BOTH",
+      "prompt": "MAPPA dark cel-shaded anime keyframe, ICU monitors flatlining in background, emergency red beacons spinning, patients gasping in shadows, Dutch angle, zero text"
+    },
+    {
+      "id": "p4",
+      "shot_type": "full_body_action",
+      "focus_char": "A",
+      "prompt": "MAPPA dark cel-shaded anime keyframe, Riv in navy-blue scrubs with blood-red trim under a black leather medical coat, holding an engraved stainless steel scalpel, sharp ink linework, zero text"
+    },
+    {
+      "id": "p5",
+      "shot_type": "ots_tension",
+      "focus_char": "BOTH",
+      "prompt": "MAPPA dark cel-shaded anime keyframe, Lina with long wavy dark teal hair, amber eyes, thin gold hoop earring, holding a handheld chrono scanner device, blocking Riv in a tense corridor, zero text"
+    },
+    {
+      "id": "p6",
+      "shot_type": "ecu_eyes",
+      "focus_char": "A",
+      "prompt": "MAPPA dark cel-shaded anime keyframe, extreme close-up of Riv's glowing steel gray eyes, intense eye reflections, razor-sharp black ink lineart, cyan rim lighting, zero text"
+    },
+    {
+      "id": "p7",
+      "shot_type": "low_angle_looming",
+      "focus_char": "A",
+      "prompt": "MAPPA dark cel-shaded anime keyframe, low angle shot of a concealed wall panel vibrating with electric waves, architectural ruins in background, dramatic cyan spotlight, zero text"
+    },
+    {
+      "id": "p8",
+      "shot_type": "wide_clash",
+      "focus_char": "B",
+      "prompt": "MAPPA dark cel-shaded anime keyframe, Lina's chrono scanner flashing intense red light across her face, amber eyes wide with shock, dark laboratory background, zero text"
+    },
+    {
+      "id": "p9",
+      "shot_type": "full_body_action",
+      "focus_char": "A",
+      "prompt": "MAPPA dark cel-shaded anime keyframe, Riv sprinting dynamically forward through swirling paper and sparks, black leather medical coat billowing, razor-sharp ink linework, zero text"
+    },
+    {
+      "id": "p10",
+      "shot_type": "boss_reveal",
+      "focus_char": "A",
+      "prompt": "MAPPA dark cel-shaded anime keyframe, close-up of a generator wall panel with a scrawled schematic note 'Self-Extraction Override', glowing sparks flying, dramatic rim lighting, zero text"
+    },
+    {
+      "id": "p11",
+      "shot_type": "wide_action",
+      "focus_char": "BOTH",
+      "prompt": "MAPPA dark cel-shaded anime keyframe, massive electric surge exploding from a central control console, shattering glass and monitors, dynamic impact frame, zero text"
+    },
+    {
+      "id": "p12",
+      "shot_type": "dramatic_closeup",
+      "focus_char": "A",
+      "prompt": "MAPPA dark cel-shaded anime keyframe, smoke clearing over the backup generator, dark obsidian shadows, Riv standing firm amidst settling dust, zero text"
+    },
+    {
+      "id": "p13",
+      "shot_type": "dutch_tilt",
+      "focus_char": "A",
+      "prompt": "MAPPA dark cel-shaded anime keyframe, Dutch angle shot of Riv looking sideways with narrowed steel gray eyes, tension mounting in the dim medical bay, zero text"
+    },
+    {
+      "id": "p14",
+      "shot_type": "wide_silhouette",
+      "focus_char": "A",
+      "prompt": "MAPPA dark cel-shaded anime keyframe, a shadowy faceless figure lunging forward from deep obsidian darkness, hand outstretched toward Riv's chest, dramatic amber rim light, zero text"
+    }
+  ],
+  "cuts": [
+    {
+      "panel": "p1",
+      "action_level": "normal",
+      "mode": "zoom_in",
+      "fx": "normal",
+      "trans": "cut",
+      "sfx_word": "",
+      "speaker": "NARRATOR",
+      "subtitle": "Emergency lights gul hote hi poora ICU KAAMP utha!"
+    },
+    {
+      "panel": "p2",
+      "action_level": "normal",
+      "mode": "pan_lr",
+      "fx": "normal",
+      "trans": "cut",
+      "sfx_word": "",
+      "speaker": "NARRATOR",
+      "subtitle": "Seene ka chrono gauge zero point zero one par atka!"
+    },
+    {
+      "panel": "p3",
+      "action_level": "normal",
+      "mode": "zoom_out",
+      "fx": "normal",
+      "trans": "cut",
+      "sfx_word": "",
+      "speaker": "NARRATOR",
+      "subtitle": "Bina power ke saans leti machines ek-ek karke band hui!"
+    },
+    {
+      "panel": "p4",
+      "action_level": "normal",
+      "mode": "pan_rl",
+      "fx": "normal",
+      "trans": "cut",
+      "sfx_word": "",
+      "speaker": "NARRATOR",
+      "subtitle": "Riv ne apan scalpel nikala aur aage kadam badhaya!"
+    },
+    {
+      "panel": "p5",
+      "action_level": "normal",
+      "mode": "whip_pan",
+      "fx": "normal",
+      "trans": "whip",
+      "sfx_word": "",
+      "speaker": "NARRATOR",
+      "subtitle": "Lina ne rasta roka — par Riv ek pal nahi ruka!"
+    },
+    {
+      "panel": "p6",
+      "action_level": "impact",
+      "mode": "crash_zoom",
+      "fx": "chroma",
+      "trans": "impact",
+      "sfx_word": "",
+      "speaker": "NARRATOR",
+      "subtitle": "Uski steel gray aankhen chamki aur hawa bhari ho gayi!"
+    },
+    {
+      "panel": "p7",
+      "action_level": "normal",
+      "mode": "zoom_in",
+      "fx": "normal",
+      "trans": "cut",
+      "sfx_word": "",
+      "speaker": "NARRATOR",
+      "subtitle": "Facility ki deewaron se ek ajeeb sa low frequency shor goonja!"
+    },
+    {
+      "panel": "p8",
+      "action_level": "impact",
+      "mode": "zoom_out",
+      "fx": "shake",
+      "trans": "slash",
+      "sfx_word": "",
+      "speaker": "NARRATOR",
+      "subtitle": "Chrono scanner ki red light ne poori lab ko roshan kiya!"
+    },
+    {
+      "panel": "p9",
+      "action_level": "impact",
+      "mode": "crash_zoom",
+      "fx": "shake",
+      "trans": "sakuga",
+      "sfx_word": "",
+      "speaker": "NARRATOR",
+      "subtitle": "Riv us khatarnak toofan ki ore seedha daud pada!"
+    },
+    {
+      "panel": "p10",
+      "action_level": "impact",
+      "mode": "pan_lr",
+      "fx": "chroma",
+      "trans": "impact",
+      "sfx_word": "",
+      "speaker": "NARRATOR",
+      "subtitle": "Surgical coat ki sargoshi mein hidden override switch khul gaya!"
+    },
+    {
+      "panel": "p11",
+      "action_level": "climax",
+      "mode": "crash_zoom",
+      "fx": "twist_shock",
+      "trans": "sakuga",
+      "sfx_word": "",
+      "speaker": "NARRATOR",
+      "subtitle": "Ek hi jhatke mein saare monitor screen par spark chhoot gaya!"
+    },
+    {
+      "panel": "p12",
+      "action_level": "normal",
+      "mode": "zoom_out",
+      "fx": "normal",
+      "trans": "cut",
+      "sfx_word": "",
+      "speaker": "NARRATOR",
+      "subtitle": "Emergency generator ki dhuan uthi aur shant ho gayi!"
+    },
+    {
+      "panel": "p13",
+      "action_level": "impact",
+      "mode": "pan_rl",
+      "fx": "normal",
+      "trans": "slash",
+      "sfx_word": "",
+      "speaker": "NARRATOR",
+      "subtitle": "Par asli katar abhi peeche se aane wali thi..."
+    },
+    {
+      "panel": "p14",
+      "action_level": "climax",
+      "mode": "crash_zoom",
+      "fx": "twist_shock",
+      "trans": "sakuga",
+      "sfx_word": "",
+      "speaker": "NARRATOR",
+      "subtitle": "Andhere se ek rahasyamayi haath ne seedha seene ko jakad liya!"
+    }
+  ],
+  "critic_score": 8.2,
+  "critic_rewrites": 0,
+  "season_id": "brand_2_whatif_s1_20261226_2329",
+  "season_title": "THE CHRONO PARASITE",
+  "category": "mind_game",
+  "char_a": {
+    "slot": "A",
+    "name": "RIV",
+    "role": "Protagonist",
+    "gender": "male",
+    "visual_dna": "Age 38; hair short cropped black with a silver undercut; eyes steel gray; jagged scar across left cheek; navy‑blue scrubs with blood‑red trim under a black leather medical coat; stainless steel scalpel engraved \"0:00\" as signature prop",
+    "speech_style": "Cold clipped Hinglish, e.g., \"Abhi time kam hai, bhai. Kaam karo, ya mar jao.\"",
+    "fatal_flaw": "Compulsive need to save every patient, causing him to overuse Chrono Transfer and risk overload",
+    "secret_motive": "He believes accumulating enough chrono will let him trade the excess time to resurrect his sister, whose death he blames on his own past failure",
+    "seed": 438050
+  },
+  "char_b": {
+    "slot": "B",
+    "name": "LINA",
+    "role": "Deuteragonist / Rival / Love Interest",
+    "gender": "female",
+    "visual_dna": "Age 34; hair long wavy dark teal; eyes amber; thin gold hoop earring on right ear and a small clock tattoo on left wrist; white surgical coat over charcoal‑gray jumpsuit with red stethoscope; handheld chrono scanner device as signature prop",
+    "speech_style": "Sarcastic Hinglish, e.g., \"Tumhara clock toh hamesha late hi rehta hai, doctor.\"",
+    "fatal_flaw": "Deep distrust of authority, leading her to act alone and ignore help",
+    "secret_motive": "She is an undercover operative for the Chrono Syndicate, tasked with capturing RIV's gauge, but secretly seeks to free herself from the syndicate's control by destroying the Chrono Transfer system",
+    "seed": 821686
+  },
+  "created_at": "2027-01-01T23:34:52.453489+00:00"
+}
