@@ -1,8 +1,8 @@
 {
-  "updated_at": "2027-01-01T03:55:50.082165+05:30",
-  "total_views": 3505,
+  "updated_at": "2027-01-01T10:57:47.575781+05:30",
+  "total_views": 3502,
   "total_subscribers": 12,
-  "total_videos": 28,
+  "total_videos": 32,
   "channels_synced": 2,
   "brands": {
     "brand_1_suspense": {
@@ -10,14 +10,14 @@
       "channel_title": "Kahaani & Books",
       "views": 3502,
       "subscribers": 7,
-      "video_count": 28
+      "video_count": 30
     },
     "brand_2_whatif": {
       "channel_id": "UC_Nw4fFe9BrVMzlU4adhMpA",
       "channel_title": "Kuro Chaal",
-      "views": 3,
+      "views": 0,
       "subscribers": 5,
-      "video_count": 0
+      "video_count": 2
     }
   }
 }
