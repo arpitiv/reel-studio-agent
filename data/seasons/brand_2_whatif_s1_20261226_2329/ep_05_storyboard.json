@@ -1,0 +1,352 @@
+{
+  "ep": 5,
+  "episode_title": "Crossed Wires",
+  "youtube_title": "Lina Ka Deadly Dhokha! 00:01 Par Ruka Time? #Shorts",
+  "caption_hashtags": "Lina ne taani bandook par khul gaya Syndicate ka sabse bada raaz! Ab kya hoga jab core ka timer ruk gaya?\n#AnimeHindi #TheChronoParasite #SoloLevelingDub #JujutsuKaisenHindi #AnimeShorts #DarkAnime #ThrillerAnime #HindiAnimeDub",
+  "comment_cta": "Kya Riv zero second par rok payega core?",
+  "closing_line": "Countdown theek zero par jakar THAM gaya!",
+  "act1_dialogue": [
+    {
+      "speaker": "NARRATOR",
+      "line": "Lina ki kaapti gun RIV ke SEENE par!"
+    },
+    {
+      "speaker": "NARRATOR",
+      "line": "Ek goli aur shehar ka sach KHATAM!"
+    },
+    {
+      "speaker": "NARRATOR",
+      "line": "Syndicate ka hukum tha... RIV zinda chahiye!"
+    },
+    {
+      "speaker": "NARRATOR",
+      "line": "Par RIV ne scalpel se di CHUNAUTI!"
+    },
+    {
+      "speaker": "NARRATOR",
+      "line": "Lina ne apna secret badge tod diya!"
+    },
+    {
+      "speaker": "NARRATOR",
+      "line": "Wo gaddar nahi poora NETWORK jalane aayi!"
+    },
+    {
+      "speaker": "NARRATOR",
+      "line": "Dushman ek aur waqt bahut hi KAM!"
+    }
+  ],
+  "act2_dialogue": [
+    {
+      "speaker": "NARRATOR",
+      "line": "Andheri deewar tod kar nikli KHAUFNAK bijli!"
+    },
+    {
+      "speaker": "NARRATOR",
+      "line": "RIV ne aage badhkar rasta CHEER diya!"
+    },
+    {
+      "speaker": "NARRATOR",
+      "line": "Samne ek vishal chrono core dhadak raha!"
+    },
+    {
+      "speaker": "NARRATOR",
+      "line": "RIV ka chehra us core se JAL utha!"
+    },
+    {
+      "speaker": "NARRATOR",
+      "line": "Shehar ki saansein usi machine par TIKI!"
+    },
+    {
+      "speaker": "NARRATOR",
+      "line": "Tabhi display par shuru hua asli TUPHOAN!"
+    },
+    {
+      "speaker": "NARRATOR",
+      "line": "Countdown theek zero par jakar THAM gaya!"
+    }
+  ],
+  "panels": [
+    {
+      "id": "p1",
+      "shot_type": "dramatic_closeup",
+      "angle": "dutch_tilt",
+      "mood": "danger",
+      "focus_char": "BOTH",
+      "prompt": "MAPPA dark cel-shaded anime keyframe, 2D ink lines, eerie emerald-cyan lighting, Lina (age 34, wavy dark teal hair, amber eyes, gold hoop earring, white surgical coat over charcoal jumpsuit) holding a trembling handgun directly at the chest of RIV (age 38, black hair with silver undercut, jagged scar on left cheek, navy scrubs under black leather coat), high tension face-off."
+    },
+    {
+      "id": "p2",
+      "shot_type": "macro_prop_insert",
+      "angle": "ots_tension",
+      "mood": "danger",
+      "focus_char": "A",
+      "prompt": "Ufotable dark cel-shaded anime key visual, tight over-the-shoulder angle past gun barrel aimed at RIV's chest, navy-blue scrubs with red trim visible, sharp ink shadows, lethal confrontation atmosphere, cyan rim lighting."
+    },
+    {
+      "id": "p3",
+      "shot_type": "dramatic_closeup",
+      "angle": "ecu_eyes",
+      "mood": "mind_game",
+      "focus_char": "B",
+      "prompt": "MAPPA style dramatic extreme close-up on Lina's amber eyes filled with conflict and tears, thin black ink lineart, dark teal bangs falling across forehead, volumetric obsidian shadows."
+    },
+    {
+      "id": "p4",
+      "shot_type": "full_body_threat",
+      "angle": "low_angle_looming",
+      "mood": "rage",
+      "focus_char": "A",
+      "prompt": "Ufotable cel-shaded anime frame, low angle of RIV standing resolute, steel gray eyes blazing, lifting his stainless steel scalpel, jagged scar across left cheek lit by cold green light, utterly fearless stance."
+    },
+    {
+      "id": "p5",
+      "shot_type": "macro_prop_insert",
+      "angle": "dutch_tilt",
+      "mood": "emotional",
+      "focus_char": "B",
+      "prompt": "MAPPA dark anime insert shot, Lina's hands snapping a metallic Syndicate emblem badge in half, clock tattoo visible on her left wrist, sparks and fractured metal pieces falling into darkness."
+    },
+    {
+      "id": "p6",
+      "shot_type": "full_body_action",
+      "angle": "ots_tension",
+      "mood": "danger",
+      "focus_char": "B",
+      "prompt": "Ufotable dynamic anime key art, Lina discarding her weapon, clutching her handheld chrono scanner emitting bright cyan diagnostic grid, white surgical coat flowing, determined gaze locked on RIV."
+    },
+    {
+      "id": "p7",
+      "shot_type": "wide_action",
+      "angle": "wide_silhouette",
+      "mood": "mind_game",
+      "focus_char": "BOTH",
+      "prompt": "MAPPA dark psychological anime framing, wide silhouette shot of RIV and Lina standing side by side facing a massive reinforced obsidian steel wall inside the underground medical facility, emerald light leaking through seams."
+    },
+    {
+      "id": "p8",
+      "shot_type": "wide_clash",
+      "angle": "low_angle_looming",
+      "mood": "danger",
+      "focus_char": "BOTH",
+      "prompt": "Ufotable dynamic cel-shaded keyframe, sudden black-and-cyan lightning arcing from the seams of the hidden medical wall, violent shockwaves cracking the floor tile beneath RIV and Lina."
+    },
+    {
+      "id": "p9",
+      "shot_type": "full_body_action",
+      "angle": "dutch_tilt",
+      "mood": "rage",
+      "focus_char": "A",
+      "prompt": "MAPPA high-octane sakuga anime cut, RIV lunging forward with explosive speed, thrusting his stainless steel scalpel into the reinforced wall seam, shattering the hidden magnetic lock in a shower of sparks."
+    },
+    {
+      "id": "p10",
+      "shot_type": "boss_reveal",
+      "angle": "low_angle_looming",
+      "mood": "danger",
+      "focus_char": "BOTH",
+      "prompt": "Ufotable grand anime reveal shot, the wall slides apart to uncover a massive humming chrono core, glowing intense emerald-cyan with pulsing fluid conduits and intricate mechanical gears suspended in shadows."
+    },
+    {
+      "id": "p11",
+      "shot_type": "dramatic_closeup",
+      "angle": "ecu_eyes",
+      "mood": "shock",
+      "focus_char": "A",
+      "prompt": "MAPPA extreme close-up on RIV's left cheek, the jagged scar glowing with violent neon cyan light, steel gray eyes dilated in shock, biological resonance lines spreading along his jawline."
+    },
+    {
+      "id": "p12",
+      "shot_type": "scale_backview",
+      "angle": "wide_silhouette",
+      "mood": "danger",
+      "focus_char": "BOTH",
+      "prompt": "Ufotable cinematic scale shot, silhouettes of RIV and Lina dwarfed by the towering pulsating chrono core mechanism, dense power cables sprawling through obsidian darkness like industrial roots."
+    },
+    {
+      "id": "p13",
+      "shot_type": "macro_prop_insert",
+      "angle": "dutch_tilt",
+      "mood": "danger",
+      "focus_char": "B",
+      "prompt": "MAPPA dark anime close-up, Lina's chrono scanner screen violently spiking off the charts with warning lines, red digital glitch artifacts reflecting in her amber eyes."
+    },
+    {
+      "id": "p14",
+      "shot_type": "dramatic_closeup",
+      "angle": "low_angle_looming",
+      "mood": "danger",
+      "focus_char": "BOTH",
+      "prompt": "Ufotable climactic cliffhanger keyframe, close view of the chrono core's central digital timer frozen abruptly at crimson digits, deep shadow casting over RIV and Lina's horrified faces, razor-sharp ink linework."
+    }
+  ],
+  "cuts": [
+    {
+      "panel": "p1",
+      "action_level": "normal",
+      "mode": "crash_zoom",
+      "fx": "normal",
+      "trans": "cut",
+      "sfx_word": "",
+      "speaker": "NARRATOR",
+      "subtitle": "Lina ki kaapti gun RIV ke SEENE par!"
+    },
+    {
+      "panel": "p2",
+      "action_level": "normal",
+      "mode": "zoom_in",
+      "fx": "normal",
+      "trans": "cut",
+      "sfx_word": "",
+      "speaker": "NARRATOR",
+      "subtitle": "Ek goli aur shehar ka sach KHATAM!"
+    },
+    {
+      "panel": "p3",
+      "action_level": "normal",
+      "mode": "pan_lr",
+      "fx": "normal",
+      "trans": "cut",
+      "sfx_word": "",
+      "speaker": "NARRATOR",
+      "subtitle": "Syndicate ka hukum tha... RIV zinda chahiye!"
+    },
+    {
+      "panel": "p4",
+      "action_level": "normal",
+      "mode": "zoom_in",
+      "fx": "normal",
+      "trans": "cut",
+      "sfx_word": "",
+      "speaker": "NARRATOR",
+      "subtitle": "Par RIV ne scalpel se di CHUNAUTI!"
+    },
+    {
+      "panel": "p5",
+      "action_level": "normal",
+      "mode": "whip_pan",
+      "fx": "shake",
+      "trans": "slash",
+      "sfx_word": "",
+      "speaker": "NARRATOR",
+      "subtitle": "Lina ne apna secret badge tod diya!"
+    },
+    {
+      "panel": "p6",
+      "action_level": "impact",
+      "mode": "crash_zoom",
+      "fx": "chroma",
+      "trans": "impact",
+      "sfx_word": "",
+      "speaker": "NARRATOR",
+      "subtitle": "Wo gaddar nahi poora NETWORK jalane aayi!"
+    },
+    {
+      "panel": "p7",
+      "action_level": "normal",
+      "mode": "zoom_out",
+      "fx": "normal",
+      "trans": "cut",
+      "sfx_word": "",
+      "speaker": "NARRATOR",
+      "subtitle": "Dushman ek aur waqt bahut hi KAM!"
+    },
+    {
+      "panel": "p8",
+      "action_level": "normal",
+      "mode": "pan_rl",
+      "fx": "shake",
+      "trans": "impact",
+      "sfx_word": "",
+      "speaker": "NARRATOR",
+      "subtitle": "Andheri deewar tod kar nikli KHAUFNAK bijli!"
+    },
+    {
+      "panel": "p9",
+      "action_level": "impact",
+      "mode": "crash_zoom",
+      "fx": "shake",
+      "trans": "sakuga",
+      "sfx_word": "",
+      "speaker": "NARRATOR",
+      "subtitle": "RIV ne aage badhkar rasta CHEER diya!"
+    },
+    {
+      "panel": "p10",
+      "action_level": "impact",
+      "mode": "zoom_in",
+      "fx": "chroma",
+      "trans": "impact",
+      "sfx_word": "",
+      "speaker": "NARRATOR",
+      "subtitle": "Samne ek vishal chrono core dhadak raha!"
+    },
+    {
+      "panel": "p11",
+      "action_level": "impact",
+      "mode": "crash_zoom",
+      "fx": "twist_shock",
+      "trans": "cut",
+      "sfx_word": "",
+      "speaker": "NARRATOR",
+      "subtitle": "RIV ka chehra us core se JAL utha!"
+    },
+    {
+      "panel": "p12",
+      "action_level": "impact",
+      "mode": "zoom_out",
+      "fx": "normal",
+      "trans": "whip",
+      "sfx_word": "",
+      "speaker": "NARRATOR",
+      "subtitle": "Shehar ki saansein usi machine par TIKI!"
+    },
+    {
+      "panel": "p13",
+      "action_level": "normal",
+      "mode": "pan_lr",
+      "fx": "shake",
+      "trans": "cut",
+      "sfx_word": "",
+      "speaker": "NARRATOR",
+      "subtitle": "Tabhi display par shuru hua asli TUPHOAN!"
+    },
+    {
+      "panel": "p14",
+      "action_level": "climax",
+      "mode": "crash_zoom",
+      "fx": "twist_shock",
+      "trans": "cut",
+      "sfx_word": "",
+      "speaker": "NARRATOR",
+      "subtitle": "Countdown theek zero par jakar THAM gaya!"
+    }
+  ],
+  "critic_score": 5.2,
+  "critic_rewrites": 0,
+  "season_id": "brand_2_whatif_s1_20261226_2329",
+  "season_title": "THE CHRONO PARASITE",
+  "category": "mind_game",
+  "char_a": {
+    "slot": "A",
+    "name": "RIV",
+    "role": "Protagonist",
+    "gender": "male",
+    "visual_dna": "Age 38; hair short cropped black with a silver undercut; eyes steel gray; jagged scar across left cheek; navy‑blue scrubs with blood‑red trim under a black leather medical coat; stainless steel scalpel engraved \"0:00\" as signature prop",
+    "speech_style": "Cold clipped Hinglish, e.g., \"Abhi time kam hai, bhai. Kaam karo, ya mar jao.\"",
+    "fatal_flaw": "Compulsive need to save every patient, causing him to overuse Chrono Transfer and risk overload",
+    "secret_motive": "He believes accumulating enough chrono will let him trade the excess time to resurrect his sister, whose death he blames on his own past failure",
+    "seed": 438050
+  },
+  "char_b": {
+    "slot": "B",
+    "name": "LINA",
+    "role": "Deuteragonist / Rival / Love Interest",
+    "gender": "female",
+    "visual_dna": "Age 34; hair long wavy dark teal; eyes amber; thin gold hoop earring on right ear and a small clock tattoo on left wrist; white surgical coat over charcoal‑gray jumpsuit with red stethoscope; handheld chrono scanner device as signature prop",
+    "speech_style": "Sarcastic Hinglish, e.g., \"Tumhara clock toh hamesha late hi rehta hai, doctor.\"",
+    "fatal_flaw": "Deep distrust of authority, leading her to act alone and ignore help",
+    "secret_motive": "She is an undercover operative for the Chrono Syndicate, tasked with capturing RIV's gauge, but secretly seeks to free herself from the syndicate's control by destroying the Chrono Transfer system",
+    "seed": 821686
+  },
+  "created_at": "2027-01-01T01:53:37.023034+00:00"
+}

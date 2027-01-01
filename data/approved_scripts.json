@@ -1,36 +1,6 @@
 {
   "scripts": [
     {
-      "timestamp": "2026-12-13T17:34",
-      "brand_id": "brand_3_thriller",
-      "title": "Watchtower 11: Battery Room Secret",
-      "beats_count": 14,
-      "overall_score": 9,
-      "scores": {
-        "hook": 9,
-        "logic": 9,
-        "pacing_visual": 9,
-        "interaction": 9,
-        "rewatch": 8
-      },
-      "aira_verdict": "P1 is approved as the clear winner because the charging burner phone and inside-cut padlock immediately ground the cliffhanger in grounded real-world procedural intrigue with a fierce 50/50 audience dilemma."
-    },
-    {
-      "timestamp": "2026-12-13T17:43",
-      "brand_id": "brand_4_paisa",
-      "title": "The Peeling QR Code Scam",
-      "beats_count": 15,
-      "overall_score": 9,
-      "scores": {
-        "hook": 9,
-        "logic": 10,
-        "pacing_visual": 9,
-        "interaction": 9,
-        "rewatch": 9
-      },
-      "aira_verdict": "Approved Pitch 1 unanimously because physical visual cues (the misaligned peeling sticker and mismatched VPA handle) provide immediate visceral shock value, driving massive WhatsApp sharing and everyday street vigilance comments."
-    },
-    {
       "timestamp": "2026-12-13T18:36",
       "brand_id": "brand_4_paisa",
       "title": "How 1 Fake UPI QR Empties Bank in 40s",
@@ -1175,6 +1145,24 @@
       "beats_count": 12,
       "overall_score": 4,
       "aira_verdict": "Opens with a 90% Indian belief myth-buster, proves dependency through exam and 5-year career math, and lands an emotional debate CTA."
+    },
+    {
+      "timestamp": "2027-01-01T01:44",
+      "brand_id": "brand_1_suspense",
+      "format_id": "chain_reaction",
+      "title": "Akele Chalne Ka Kadwa Sach",
+      "beats_count": 7,
+      "overall_score": 5,
+      "aira_verdict": "Deep emotional contrast combined with slow pacing creates high emotional resonance and maximum watch time."
+    },
+    {
+      "timestamp": "2027-01-01T02:04",
+      "brand_id": "brand_4_paisa",
+      "format_id": "myth_vs_reality",
+      "title": "Middle Class Money Mistakes",
+      "beats_count": 8,
+      "overall_score": 4,
+      "aira_verdict": "A poignant emotional story-ad bridging human struggle with a soft butterfly app solution for maximum retention and trust."
     }
   ]
 }

@@ -7132,6 +7132,255 @@
         "likes": null,
         "comments": null
       }
+    },
+    {
+      "timestamp": "2027-01-01T01:48:10.343356+00:00",
+      "brand_id": "brand_1_suspense",
+      "blueprint_id": "original",
+      "song_mode": false,
+      "story_ad_mode": false,
+      "song_id": "",
+      "title": "Akele Chalne Ka Kadwa Sach",
+      "hook": "Bheed ke sath chalna bahut aasan hota hai, kyunki wahan rasta koi aur tay karta ",
+      "caption": "Akele chalne wale hi apni alag pehchan banate hain. Bheed toh sirf rasta dikhati hai, manzil khud tai karni padti hai. #ZindagiKaSach #Motivation #AkelepanKaSach #DeepThoughts",
+      "tags": [
+        "zindagi ka kadwa sach",
+        "deep thoughts",
+        "alone motivation",
+        "self growth",
+        "hindi story"
+      ],
+      "topic": "True growth and self-discovery happen only when you walk alone away from the crowd.",
+      "summary": "Walking with the crowd offers comfort, but true identity is forged only when you have the courage to walk alone.",
+      "template": "psychology_mental_model",
+      "recovery_mode": false,
+      "duration": 37.57,
+      "beats_count": 7,
+      "quality_score": 5,
+      "visual_score": 9.9,
+      "visual_fixes": 0,
+      "aira_verdict": "Deep emotional contrast combined with slow pacing creates high emotional resonance and maximum watch time.",
+      "image_providers": [
+        "panchatantra_stock_v22"
+      ],
+      "tts_engine": "gemini_1call",
+      "publish": {
+        "vault": {
+          "status": "ok",
+          "asset_id": 981241547,
+          "blob_sha": "0ca4463766984a9ce4f6aa0b5fedbf465f10583d",
+          "filename": "brand_1_suspense_20270101_0144_Akele_Chalne_Ka_Kadwa_Sach.mp4",
+          "asset_api_url": "https://api.github.com/repos/arpitiv/reel-studio-agent/releases/assets/981241547",
+          "download_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/reels-vault/brand_1_suspense_20270101_0144_Akele_Chalne_Ka_Kadwa_Sach.mp4",
+          "size_bytes": 9591039
+        },
+        "drive": {
+          "status": "skipped",
+          "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy."
+        },
+        "instagram": {
+          "status": "ok",
+          "provider": "make_webhook",
+          "ig_user_id": "17841435994968607",
+          "response": "Accepted"
+        },
+        "youtube": {
+          "status": "ok",
+          "video_id": "08N_986Hl9E"
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
+    },
+    {
+      "timestamp": "2027-01-01T02:00:19.236439+00:00",
+      "brand_id": "brand_2_whatif",
+      "blueprint_id": "anime_mind_game",
+      "song_mode": false,
+      "story_ad_mode": false,
+      "song_id": "",
+      "title": "Lina Ka Deadly Dhokha! 00:01 Par Ruka Time? #Shorts",
+      "hook": "THE CHRONO PARASITE Crossed Wires",
+      "caption": "Lina ne taani bandook par khul gaya Syndicate ka sabse bada raaz! Ab kya hoga jab core ka timer ruk gaya?\n#AnimeHindi #TheChronoParasite #SoloLevelingDub #JujutsuKaisenHindi #AnimeShorts #DarkAnime #ThrillerAnime #HindiAnimeDub",
+      "tags": [
+        "anime shorts",
+        "hindi anime",
+        "manhwa",
+        "mind game",
+        "THE CHRONO PARASITE"
+      ],
+      "topic": "Crossed Wires",
+      "summary": "Crossed Wires",
+      "template": "mohalla_paradox",
+      "recovery_mode": false,
+      "duration": 45.42,
+      "beats_count": 14,
+      "quality_score": 9,
+      "visual_score": 9,
+      "visual_fixes": 0,
+      "aira_verdict": "Ultra-Max Anime Cinema v31.0 (14/14 Real 2D Panels · EP 05/10)",
+      "image_providers": [
+        "cf_flux_s4"
+      ],
+      "tts_engine": "gemini_ultramax_v31",
+      "publish": {
+        "vault": {
+          "status": "ok",
+          "asset_id": 981281288,
+          "blob_sha": "aa146074a61e463858d4f3e46bc926eed0d37770",
+          "filename": "brand_2_whatif_20270101_0148_Lina_Ka_Deadly_Dhokha_00_01_Par_Ruka.mp4",
+          "asset_api_url": "https://api.github.com/repos/arpitiv/reel-studio-agent/releases/assets/981281288",
+          "download_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/reels-vault/brand_2_whatif_20270101_0148_Lina_Ka_Deadly_Dhokha_00_01_Par_Ruka.mp4",
+          "size_bytes": 21915825
+        },
+        "drive": {
+          "status": "skipped",
+          "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy."
+        },
+        "instagram": {
+          "status": "ok",
+          "provider": "make_webhook",
+          "ig_user_id": "17841460487644024",
+          "response": "Accepted"
+        },
+        "youtube": {
+          "status": "ok",
+          "video_id": "EuYcf5rRr64"
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
+    },
+    {
+      "timestamp": "2027-01-01T02:07:33.665073+00:00",
+      "brand_id": "brand_4_paisa",
+      "blueprint_id": "original",
+      "song_mode": false,
+      "story_ad_mode": true,
+      "song_id": "",
+      "title": "Middle Class Money Mistakes",
+      "hook": "India mein 90% log maante hain ki market jua hai, jabki asli sach kuch aur hai!",
+      "caption": "Market kabhi bura nahi hota, bas bina practice utarna khatarnak hota hai! Learn smart investing today.\n\n#middleclass #moneytips #stockmarket #investing",
+      "tags": [
+        "middle class money mistakes",
+        "middle class financial mistakes",
+        "stock market india",
+        "trading mindset",
+        "finance tips"
+      ],
+      "topic": "Why middle-class investors lose money in the stock market without proper practice and risk control.",
+      "summary": "Most middle-class investors lose money not because the market is bad, but because they enter without proper practice. Discover how to build real skills safely.",
+      "template": "mohalla_paradox",
+      "recovery_mode": false,
+      "duration": 49.23,
+      "beats_count": 8,
+      "quality_score": 4,
+      "visual_score": 9.9,
+      "visual_fixes": 0,
+      "aira_verdict": "A poignant emotional story-ad bridging human struggle with a soft butterfly app solution for maximum retention and trust.",
+      "image_providers": [
+        "panchatantra_stock_v22"
+      ],
+      "tts_engine": "gemini_1call",
+      "publish": {
+        "vault": {
+          "status": "ok",
+          "asset_id": 981308404,
+          "blob_sha": "d923ef64f5abe418beeb706f9448bf908e324751",
+          "filename": "brand_4_paisa_20270101_0204_Middle_Class_Money_Mistakes.mp4",
+          "asset_api_url": "https://api.github.com/repos/arpitiv/reel-studio-agent/releases/assets/981308404",
+          "download_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/reels-vault/brand_4_paisa_20270101_0204_Middle_Class_Money_Mistakes.mp4",
+          "size_bytes": 13075604
+        },
+        "drive": {
+          "status": "skipped",
+          "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy."
+        },
+        "instagram": {
+          "status": "ok",
+          "provider": "make_webhook",
+          "ig_user_id": "17841427547834387",
+          "response": "Accepted"
+        },
+        "youtube": {
+          "status": "ok",
+          "video_id": "n-TYPsFgXrw"
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
+    },
+    {
+      "timestamp": "2027-01-01T02:09:10.098614+00:00",
+      "brand_id": "brand_5_cinedecode",
+      "blueprint_id": "original",
+      "song_mode": false,
+      "story_ad_mode": false,
+      "song_id": "",
+      "title": "Day 1/21: Cold Water Morning Reset | 21 Days Look Better #shorts",
+      "hook": "DAY 01 / 21 Cold Water Morning Reset",
+      "caption": "Day 1/21 — Cold Water Morning Reset\n21 Days Look Better Series by Kage Rise.\nFollow karo kal ke Day 2 ke liye!\n#kagerise #21dayschallenge #glowup #selfimprovement #shorts",
+      "tags": [
+        "kagerise",
+        "21dayschallenge",
+        "glowup",
+        "selfimprovement",
+        "habits",
+        "shorts"
+      ],
+      "topic": "Cold Water Morning Reset",
+      "summary": "Subah uthte hi 30 second thande paani se face wash — instant morning puffiness down aur sharp fresh look.",
+      "template": "zack_rapid",
+      "recovery_mode": false,
+      "duration": 33.07,
+      "beats_count": 7,
+      "quality_score": 9.2,
+      "visual_score": 9.4,
+      "visual_fixes": 0,
+      "aira_verdict": "Kage Rise v36.0 Mascot Kinetic Engine (Day 01/21 · 21 DAYS LOOK BETTER)",
+      "image_providers": [
+        "kage_mascot_pack_v36"
+      ],
+      "tts_engine": "edge_tts_madhur_v36",
+      "publish": {
+        "shield": {
+          "approved": true,
+          "shield": null,
+          "vex_3x3": {
+            "approved": true,
+            "score": 9.4,
+            "frames_checked": 9,
+            "frozen_pairs": 0,
+            "issues": [],
+            "contact_sheet": null,
+            "vision_api_calls_needed": 1,
+            "agent": "Vex (Contact-Sheet QA)"
+          },
+          "reasons": []
+        },
+        "vault": {
+          "status": "error",
+          "reason": "Vault upload failed: {\"message\":\"Validation Failed\",\"request_id\":\"1CC0:24C224:7F3FC:2336CD:6B370AC3\",\"documentation_url\":\"https://docs.github.com/rest\",\"errors\":[{\"resource\":\"ReleaseAsset\",\"code\":\"alre"
+        },
+        "youtube": {
+          "status": "ok",
+          "video_id": "Aopo1PYGrwY"
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
     }
   ]
 }
