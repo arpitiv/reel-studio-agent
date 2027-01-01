@@ -10,7 +10,7 @@
 <link rel="manifest" href="./manifest.json" />
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
 <link rel="apple-touch-icon" href="./icon-192.png" />
-<title>AIRA Studio OS v36.4</title>
+<title>AIRA Studio OS v37.1</title>
 <script src="https://cdn.jsdelivr.net/npm/tweetnacl@1.0.3/nacl-fast.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/tweetnacl-sealedbox-js@1.2.0/sealedbox.web.min.js" defer></script>
 <style>
@@ -292,6 +292,122 @@ a { color: var(--accent); text-decoration: none; }
 .bf-dl-a.hi { background:#ECFDF5; color:#047857; border-color:#A7F3D0; }
 .bf-dl-a.yt { background:#FEF2F2; color:#DC2626; border-color:#FECACA; }
 .bf-dl-a.del { background:#FFF1F2; color:#BE123C; border-color:#FECDD3; cursor:pointer; }
+
+/* ---------------- v37.1 MASTER CONTROL CENTER CSS FIX ---------------- */
+.mc-panel {
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--line, #e2e8f0);
+  border-radius: 18px;
+  padding: 14px;
+  margin-bottom: 14px;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+}
+.mc-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.mc-title {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--ink, #0f172a);
+  letter-spacing: -0.01em;
+}
+.mc-badge {
+  font-size: 10px;
+  font-weight: 800;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: #ecfdf5;
+  color: #059669;
+  border: 1px solid #a7f3d0;
+  white-space: nowrap;
+}
+.mc-badge.trial { background: #fffbeb; color: #b45309; border-color: #fde68a; }
+.mc-badge.paused { background: #fef2f2; color: #dc2626; border-color: #fecaca; }
+.mc-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.mc-pill {
+  appearance: none;
+  border: 1px solid var(--line, #e2e8f0);
+  background: var(--surface-2, #f8fafc);
+  color: var(--ink-2, #334155);
+  border-radius: 999px;
+  padding: 6px 10px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  line-height: 1.2;
+}
+.mc-pill.on { background: #ecfdf5; color: #047857; border-color: #6ee7b7; }
+.mc-pill.warn { background: #fffbeb; color: #b45309; border-color: #fde68a; }
+.mc-pill.warn.on { background: #f59e0b; color: #ffffff; border-color: #d97706; }
+.mc-pill.danger { background: #fef2f2; color: #b91c1c; border-color: #fecaca; }
+.mc-pill.danger.on { background: #dc2626; color: #ffffff; border-color: #b91c1c; }
+.mc-sub {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line, #e2e8f0);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted, #64748b);
+}
+.mc-chip {
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: #f1f5f9;
+  color: #334155;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+/* ---------------- v37.1 BUTTERFLY AD STUDIO TAB ---------------- */
+.ad-mode-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0 12px; }
+.ad-mode-btn {
+  border: 1.5px solid var(--line, #e2e8f0); background: var(--surface, #ffffff); color: var(--ink, #0f172a);
+  border-radius: 14px; padding: 10px 8px; text-align: left; cursor: pointer; transition: all .15s ease;
+  display: flex; flex-direction: column; gap: 3px;
+}
+.ad-mode-btn .am-ico { font-size: 18px; line-height: 1; }
+.ad-mode-btn .am-title { font-size: 12px; font-weight: 800; line-height: 1.2; }
+.ad-mode-btn .am-sub { font-size: 10px; color: var(--muted, #64748b); line-height: 1.25; }
+.ad-mode-btn.active { border-color: #10b981; background: #ecfdf5; box-shadow: 0 4px 14px rgba(16,185,129,0.14); }
+.ad-chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 10px; }
+.ad-chip {
+  border: 1px solid var(--line, #e2e8f0); background: var(--surface-2, #f8fafc); color: var(--ink-2, #334155);
+  border-radius: 999px; padding: 5px 10px; font-size: 11px; font-weight: 700; cursor: pointer;
+}
+.ad-field { margin-bottom: 10px; }
+.ad-label { display: block; font-size: 11px; font-weight: 800; color: var(--ink-2, #334155); margin-bottom: 4px; text-transform: uppercase; letter-spacing: .04em; }
+.ad-input {
+  width: 100%; box-sizing: border-box; padding: 10px 12px; border-radius: 12px;
+  border: 1.5px solid var(--line, #e2e8f0); background: var(--surface, #fff); color: var(--ink, #0f172a);
+  font-size: 13px; font-weight: 600; outline: none;
+}
+.ad-input:focus { border-color: #10b981; }
+.ad-toggle-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line, #e2e8f0);
+  background: var(--surface-2, #f8fafc); margin-bottom: 8px;
+}
+.ad-toggle-title { font-size: 13px; font-weight: 700; color: var(--ink, #0f172a); }
+.ad-toggle-sub { font-size: 11px; color: var(--muted, #64748b); }
+.ad-switch { width: 20px; height: 20px; accent-color: #10b981; flex-shrink: 0; }
+.ad-run-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 9px 11px; border-radius: 12px; border: 1px solid var(--line, #e2e8f0);
+  background: var(--surface-2, #f8fafc); margin-top: 7px; font-size: 12px;
+}
+
 </style>
 </head>
 <body>
@@ -304,7 +420,7 @@ a { color: var(--accent); text-decoration: none; }
     </div>
     <div>
       <div class="brand-title" id="headerTitle">AIRA Studio</div>
-      <div class="brand-sub" id="headerSub">v36.4 · 16-Agent Live 1-Tap HQ</div>
+      <div class="brand-sub" id="headerSub">v37.1 · 16-Agent + Ad Studio HQ</div>
     </div>
   </div>
   <div class="top-actions">
@@ -439,11 +555,103 @@ a { color: var(--accent); text-decoration: none; }
   </div>
 </main>
 
-<!-- CLEAN 2-TAB BOTTOM NAV BAR (CHANNELS + STUDIO) -->
+
+<!-- FULL-CONTROL BUTTERFLY & CREATOR AD STUDIO VIEW (v37.1) -->
+<main class="page hidden" id="viewAds">
+  <div class="card">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;">
+      <div>
+        <div class="card-h">Butterfly Ad Studio · v37.1</div>
+        <div class="card-p" style="margin:0;">Pure White RVM AI + Remotion 3D + Live App UI (₹0)</div>
+      </div>
+      <a class="btn btn-soft btn-sm" style="width:auto;padding:5px 10px;font-size:11px;" href="https://drive.google.com/drive/folders/1hsYW19JN3gpx7WOZHVjJ5L04xjFXZeB0" target="_blank">Drive Folder ↗</a>
+    </div>
+
+    <div class="ad-label" style="margin-top:8px;">1. Select Ad Mode</div>
+    <div class="ad-mode-grid" id="adModeGrid">
+      <button type="button" class="ad-mode-btn active" data-mode="founder_white" onclick="selectAdMode('founder_white')">
+        <span class="am-ico">🤍</span>
+        <span class="am-title">Founder White</span>
+        <span class="am-sub">10114 White Studio + 3D Phone</span>
+      </button>
+      <button type="button" class="ad-mode-btn" data-mode="sister_reel" onclick="selectAdMode('sister_reel')">
+        <span class="am-ico">✨</span>
+        <span class="am-title">Sister Reel</span>
+        <span class="am-sub">Creator Promo + Captions</span>
+      </button>
+      <button type="button" class="ad-mode-btn" data-mode="apple_faceless" onclick="selectAdMode('apple_faceless')">
+        <span class="am-ico">📱</span>
+        <span class="am-title">Apple Faceless</span>
+        <span class="am-sub">10110 Keynote (No Camera)</span>
+      </button>
+    </div>
+
+    <div class="ad-field">
+      <label class="ad-label" for="adDriveSource">2. Video Source (Drive Name, File ID, or Share Link)</label>
+      <input class="ad-input" id="adDriveSource" type="text" value="founder_hd.mp4" placeholder="founder_hd.mp4 or paste Drive link..." />
+      <div class="ad-chip-row">
+        <button type="button" class="ad-chip" onclick="setAdSource('founder_hd.mp4')">Arpit HD (founder_hd.mp4)</button>
+        <button type="button" class="ad-chip" onclick="setAdSource('founder_8mb.mp4')">Fast Test (founder_8mb.mp4)</button>
+        <button type="button" class="ad-chip" onclick="setAdSource('')">Clear (Faceless)</button>
+      </div>
+    </div>
+
+    <div class="ad-label">3. Studio Controls</div>
+    <label class="ad-toggle-row">
+      <div>
+        <div class="ad-toggle-title">Pure White Studio BG Removal (RVM AI)</div>
+        <div class="ad-toggle-sub">Removes room cleanly into white cyclorama</div>
+      </div>
+      <input class="ad-switch" id="adRemoveBg" type="checkbox" checked />
+    </label>
+
+    <label class="ad-toggle-row">
+      <div>
+        <div class="ad-toggle-title">Auto-Cut Dead Air &amp; Pauses</div>
+        <div class="ad-toggle-sub">Tightens pacing automatically via auto-editor</div>
+      </div>
+      <input class="ad-switch" id="adAutoCut" type="checkbox" checked />
+    </label>
+
+    <div class="ad-field" style="margin-top:10px;">
+      <label class="ad-label" for="adCtaKeyword">4. Comment CTA Keyword</label>
+      <input class="ad-input" id="adCtaKeyword" type="text" value="Butterfly" placeholder="e.g. Butterfly" />
+    </div>
+
+    <div class="ad-field">
+      <label class="ad-label" for="adHeadlineOverride">5. Custom Hook Headline (Optional — Blank = Auto)</label>
+      <input class="ad-input" id="adHeadlineOverride" type="text" value="" placeholder="Leave blank for automatic Whisper hook..." />
+    </div>
+
+    <div id="adStudioStatusMsg" class="hidden" style="padding:10px 12px;border-radius:12px;border:1px solid #a7f3d0;background:#ecfdf5;color:#065f46;font-size:12px;font-weight:700;margin-bottom:10px;"></div>
+
+    <div class="btn-row">
+      <button type="button" class="btn btn-primary" id="adRenderBtn" onclick="dispatchAdStudio()">🎬 Render Full-HD Ad Now</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+      <div>
+        <div class="card-h">Recent Ad Studio Renders</div>
+        <div class="card-p" style="margin:0;">1080×1920 MP4 · Auto-delivered to Drive &amp; Telegram</div>
+      </div>
+      <button type="button" class="btn btn-soft btn-sm" style="width:auto;padding:5px 10px;font-size:11px;" onclick="pollAdStudioRuns()">Refresh ↻</button>
+    </div>
+    <div id="adStudioRunsList"><div class="card-p">Tap Refresh to check latest Ad Studio renders.</div></div>
+  </div>
+</main>
+
+<!-- CLEAN 3-TAB BOTTOM NAV BAR (CHANNELS + AD STUDIO + STUDIO) -->
 <nav class="bottom-nav" id="bottomNav">
   <button class="nav-btn active" id="navChannels" onclick="switchTab('channels')">
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
     <span>Channels</span>
+  </button>
+
+  <button class="nav-btn" id="navAds" onclick="switchTab('ads')">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"/></svg>
+    <span>Ad Studio</span>
   </button>
 
   <button class="nav-btn" id="navStudio" onclick="switchTab('studio')">
@@ -1259,16 +1467,19 @@ function approveChatCard(id, idx) {
 
 /* ---------------- NAVIGATION ---------------- */
 function switchTab(tab) {
-  if (tab !== 'channels' && tab !== 'studio') tab = 'channels';
+  if (tab !== 'channels' && tab !== 'studio' && tab !== 'ads') tab = 'channels';
   state.tab = tab;
   state.activeChannelId = null;
   $('viewChannelDetail').classList.add('hidden');
   $('viewChannels').classList.toggle('hidden', tab !== 'channels');
   $('viewStudio').classList.toggle('hidden', tab !== 'studio');
+  if ($('viewAds')) $('viewAds').classList.toggle('hidden', tab !== 'ads');
   $('navChannels').classList.toggle('active', tab === 'channels');
   $('navStudio').classList.toggle('active', tab === 'studio');
+  if ($('navAds')) $('navAds').classList.toggle('active', tab === 'ads');
   if (tab === 'channels' && !$('channelGrid').children.length) renderChannels(); if (typeof renderMasterControls === 'function') renderMasterControls();
   if (tab === 'studio') pollActiveRuns();
+  if (tab === 'ads' && typeof pollAdStudioRuns === 'function') pollAdStudioRuns();
 }
 
 /* ---------------- SINGLE-CONTROLLER BOTTOM SHEETS ---------------- */
@@ -2048,7 +2259,7 @@ function mountEmpireAgentMapV34() {
 
   box.innerHTML =
     '<div class="wf-head">' +
-      '<div class="wf-title"><span class="wf-live-dot"></span>AIRA Agent Workflow · v36.4</div>' +
+      '<div class="wf-title"><span class="wf-live-dot"></span>AIRA Agent Workflow · v37.1</div>' +
       '<button type="button" class="wf-sim-btn" id="wfSimBtnV36">▶ Run Pulse</button>' +
     '</div>' +
     '<div class="wf-pills">' +
@@ -2099,6 +2310,123 @@ if (document.readyState === 'loading') {
   document.addEventListener('DOMContentLoaded', mountEmpireAgentMapV34);
 } else {
   mountEmpireAgentMapV34();
+}
+
+
+/* ---------------- v37.1 BUTTERFLY AD STUDIO CONTROLLER ---------------- */
+let _adStudioMode = 'founder_white';
+
+function selectAdMode(mode) {
+  _adStudioMode = mode;
+  document.querySelectorAll('#adModeGrid .ad-mode-btn').forEach((btn) => {
+    btn.classList.toggle('active', btn.getAttribute('data-mode') === mode);
+  });
+  const bgToggle = $('adRemoveBg');
+  if (bgToggle) {
+    if (mode === 'founder_white') bgToggle.checked = true;
+    else if (mode === 'sister_reel') bgToggle.checked = false;
+  }
+}
+
+function setAdSource(val) {
+  const el = $('adDriveSource');
+  if (el) el.value = val;
+}
+
+function showAdStudioStatus(msg, isErr = false) {
+  const box = $('adStudioStatusMsg');
+  if (box) {
+    box.classList.remove('hidden');
+    box.style.background = isErr ? '#fef2f2' : '#ecfdf5';
+    box.style.color = isErr ? '#991b1b' : '#065f46';
+    box.style.borderColor = isErr ? '#fecaca' : '#a7f3d0';
+    box.textContent = msg;
+  }
+  if (typeof toast === 'function') toast(msg);
+}
+
+async function dispatchAdStudio() {
+  if (!getPat()) { openSheet('settings'); toast('Connect GitHub PAT in Settings first'); return; }
+  const driveSource = ($('adDriveSource')?.value || '').trim();
+  const removeBg = $('adRemoveBg')?.checked ? 'true' : 'false';
+  const autoCut = $('adAutoCut')?.checked ? 'true' : 'false';
+  const ctaKeyword = ($('adCtaKeyword')?.value || 'Butterfly').trim() || 'Butterfly';
+  const headlineOverride = ($('adHeadlineOverride')?.value || '').trim();
+
+  if (_adStudioMode !== 'apple_faceless' && !driveSource) {
+    showAdStudioStatus('Enter a Drive filename, File ID, or share link first.', true);
+    return;
+  }
+
+  const inputs = {
+    drive_source: driveSource,
+    mode: _adStudioMode,
+    remove_background: removeBg,
+    auto_cut_pauses: autoCut,
+    cta_keyword: ctaKeyword,
+    headline_override: headlineOverride
+  };
+
+  showAdStudioStatus(`Starting ${_adStudioMode} Full-HD render on GitHub Actions...`, false);
+  try {
+    const repo = getRepo();
+    const ref = getBranch() || 'main';
+    const r = await fetch(`https://api.github.com/repos/${repo}/actions/workflows/butterfly_ad_studio.yml/dispatches`, {
+      method: 'POST',
+      headers: ghHeaders({ 'Content-Type': 'application/json' }),
+      body: JSON.stringify({ ref, inputs })
+    });
+    if (r.status === 204 || r.ok) {
+      showAdStudioStatus('Ad Studio render started ✓ — Delivery will arrive on Drive & Telegram!', false);
+      setTimeout(pollAdStudioRuns, 2000);
+      setTimeout(pollAdStudioRuns, 6000);
+    } else {
+      let detail = '';
+      try { const j = await r.json(); detail = j.message || ''; } catch (_) {}
+      showAdStudioStatus(`Dispatch failed (${r.status}): ${detail || 'Check PAT permissions'}`, true);
+    }
+  } catch (e) {
+    showAdStudioStatus(`Network error: ${e?.message || 'offline'}`, true);
+  }
+}
+
+async function pollAdStudioRuns() {
+  const listEl = $('adStudioRunsList');
+  if (!listEl) return;
+  if (!getPat()) {
+    listEl.innerHTML = '<div class="card-p">Connect GitHub PAT in Settings to view live Ad Studio runs.</div>';
+    return;
+  }
+  try {
+    const repo = getRepo();
+    const r = await fetch(`https://api.github.com/repos/${repo}/actions/workflows/butterfly_ad_studio.yml/runs?per_page=5`, {
+      headers: ghHeaders()
+    });
+    if (!r.ok) {
+      listEl.innerHTML = '<div class="card-p">No runs yet.</div>';
+      return;
+    }
+    const data = await r.json();
+    const runs = Array.isArray(data.workflow_runs) ? data.workflow_runs : [];
+    if (!runs.length) {
+      listEl.innerHTML = '<div class="card-p">No Ad Studio renders yet. Tap Render Full-HD Ad Now above!</div>';
+      return;
+    }
+    listEl.innerHTML = runs.map((run) => {
+      const st = run.status === 'completed' ? (run.conclusion || 'done') : run.status;
+      const badgeColor = st === 'success' ? '#059669' : (st === 'failure' ? '#dc2626' : '#d97706');
+      const when = (run.created_at || '').replace('T', ' ').slice(0, 16);
+      return `<div class="ad-run-row">
+        <div>
+          <div style="font-weight:800;color:var(--ink,#0f172a);">#${run.run_number} · <span style="color:${badgeColor};text-transform:uppercase;">${st}</span></div>
+          <div style="font-size:11px;color:var(--muted,#64748b);">${when} UTC</div>
+        </div>
+        <a class="btn btn-soft btn-sm" style="width:auto;padding:5px 10px;font-size:11px;" href="${run.html_url}" target="_blank">Open / Download ↗</a>
+      </div>`;
+    }).join('');
+  } catch (_) {
+    listEl.innerHTML = '<div class="card-p">Could not load runs (offline).</div>';
+  }
 }
 
 </script>

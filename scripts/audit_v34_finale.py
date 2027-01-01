@@ -86,12 +86,15 @@ def main() -> int:
     idx_txt = (ROOT / "studio" / "index.html").read_text(encoding="utf-8")
     sw_txt = (ROOT / "studio" / "sw.js").read_text(encoding="utf-8")
     pwa_ok = (
-        "<title>AIRA Studio OS v36.4</title>" in idx_txt
-        and "v36.4 · 16-Agent Live 1-Tap HQ" in idx_txt
+        "<title>AIRA Studio OS v37.1</title>" in idx_txt
+        and "v37.1 · 16-Agent + Ad Studio HQ" in idx_txt
         and "mountEmpireAgentMapV34" in idx_txt
-        and "aira-studio-os-v36-4-0" in sw_txt
+        and ".mc-panel" in idx_txt
+        and "dispatchAdStudio" in idx_txt
+        and "class=\"page hidden\" id=\"viewAds\"" in idx_txt
+        and "aira-studio-os-v37-1-0" in sw_txt
     )
-    record("3. PWA v36.4 Parity + 16-Agent Map", pwa_ok, "index.html & sw.js locked to v36.4")
+    record("3. PWA v37.1 Parity + Master Control CSS + Ad Studio", pwa_ok, "index.html & sw.js locked to v37.1")
 
     # 4. JS Syntax Check (node --check)
     js_errs = []
