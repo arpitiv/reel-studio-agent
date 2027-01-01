@@ -38,7 +38,7 @@ jobs:
         run: |
           git config user.name "AIRA Studio Bot"
           git config user.email "bot@reelstudio.local"
-          git add data/telegram_offset.json data/approved_upgrades.json data/aira_hq_memory.db studio-config.json 2>/dev/null || true
+          git add data/telegram_offset.json data/approved_upgrades.json data/hunter_leads_target.json data/aira_hq_memory.db studio-config.json 2>/dev/null || true
           if ! git diff --cached --quiet; then
             git commit -m "chore(hq): sync Telegram 1-Tap decisions & commands"
             git pull --rebase --autostash origin main || true

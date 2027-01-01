@@ -28,6 +28,7 @@ DEFAULT_OFFSET_PATH = ROOT_DIR / "data" / "telegram_offset.json"
 DEFAULT_CONFIG_PATH = ROOT_DIR / "studio-config.json"
 DEFAULT_HISTORY_PATH = ROOT_DIR / "data" / "history.json"
 DEFAULT_APPROVED_UPGRADES_PATH = ROOT_DIR / "data" / "approved_upgrades.json"
+DEFAULT_LEADS_TARGET_PATH = ROOT_DIR / "data" / "hunter_leads_target.json"
 
 if str(ROOT_DIR) not in sys.path:
     sys.path.insert(0, str(ROOT_DIR))
@@ -73,6 +74,7 @@ class TelegramHQListener:
         config_path: Path | str = DEFAULT_CONFIG_PATH,
         history_path: Path | str = DEFAULT_HISTORY_PATH,
         approved_upgrades_path: Path | str = DEFAULT_APPROVED_UPGRADES_PATH,
+        leads_target_path: Path | str = DEFAULT_LEADS_TARGET_PATH,
         memory: Optional[AiraSQLiteMemory] = None,
         api_call: Optional[Callable[[str, Optional[Dict[str, Any]]], Tuple[int, str]]] = None,
     ) -> None:
@@ -82,6 +84,7 @@ class TelegramHQListener:
         self.config_path = Path(config_path)
         self.history_path = Path(history_path)
         self.approved_upgrades_path = Path(approved_upgrades_path)
+        self.leads_target_path = Path(leads_target_path)
         self.memory = memory or AiraSQLiteMemory()
         self.api_call = api_call or _default_tg_call
         self.hq = TelegramHQBoardroom(
@@ -168,14 +171,32 @@ class TelegramHQListener:
         thread_id = msg.get("message_thread_id")
         text = str(msg.get("text") or "").strip()
 
-        if self.hq_chat_id and chat_id != self.hq_chat_id:
-            return {"ignored": True, "reason": "unauthorized_chat"}
         if not text.startswith("/"):
             return {"ignored": True, "reason": "not_a_command"}
 
         parts = text.split(maxsplit=1)
         cmd = parts[0].lower().split("@")[0]
         arg = parts[1].strip() if len(parts) > 1 else ""
+
+        # Safe read-only /id helper works in any group where the bot is added (zero secrets needed)
+        if cmd == "/id" and chat_id:
+            reply_payload: Dict[str, Any] = {
+                "chat_id": chat_id,
+                "text": (
+                    f"<b>Group Chat ID:</b> <code>{html.escape(chat_id)}</code>\n"
+                    f"To route daily 30 Butterfly leads here (without touching GitHub Secrets), "
+                    f"send this inside <b>AIRA Studio HQ</b>:\n"
+                    f"<code>/setleads {html.escape(chat_id)}</code>"
+                ),
+                "parse_mode": "HTML",
+            }
+            if thread_id is not None:
+                reply_payload["message_thread_id"] = int(thread_id)
+            self._tg("sendMessage", reply_payload)
+            return {"ok": True, "type": "command", "action": "CHAT_ID", "chat_id": chat_id}
+
+        if self.hq_chat_id and chat_id != self.hq_chat_id:
+            return {"ignored": True, "reason": "unauthorized_chat"}
 
         if cmd == "/pause":
             cfg = _load_json(self.config_path, {})
@@ -226,13 +247,53 @@ class TelegramHQListener:
             self._reply(f"🎬 <b>Custom Render Queued (#{jid})</b>\nTopic: {html.escape(arg)}", thread_id=thread_id)
             return {"ok": True, "type": "command", "action": "QUEUED_RENDER", "job_id": jid}
 
+        if cmd == "/setleads":
+            target_id = arg.split()[0].strip() if arg else ""
+            if not target_id or not target_id.lstrip("-").isdigit():
+                self._reply(
+                    "Usage: <code>/setleads -1001234567890</code>\n"
+                    "Tip: Add this bot to your friend's group, type <code>/id</code> there, then paste that ID here.",
+                    thread_id=thread_id,
+                )
+                return {"ok": False, "type": "command", "reason": "invalid_leads_chat_id"}
+            _save_json(
+                self.leads_target_path,
+                {
+                    "chat_id": target_id,
+                    "label": "Friend Outreach Group",
+                    "updated_utc": dt.datetime.now(dt.timezone.utc).isoformat(),
+                },
+            )
+            self._reply(
+                f"🎯 <b>Butterfly 30-Lead Group Linked!</b>\n"
+                f"Target Chat ID: <code>{html.escape(target_id)}</code>\n"
+                f"Daily 30 leads will now go directly to that group (zero GitHub Secret needed). "
+                f"Use <code>/clearleads</code> anytime to reset back to HQ.",
+                thread_id=thread_id,
+            )
+            return {"ok": True, "type": "command", "action": "SET_LEADS_TARGET", "target_chat_id": target_id}
+
+        if cmd == "/clearleads":
+            _save_json(
+                self.leads_target_path,
+                {
+                    "chat_id": "",
+                    "label": "Default HQ",
+                    "updated_utc": dt.datetime.now(dt.timezone.utc).isoformat(),
+                },
+            )
+            self._reply("🔄 <b>Butterfly Leads Target Reset</b>\nDaily leads will route back to AIRA Studio HQ.", thread_id=thread_id)
+            return {"ok": True, "type": "command", "action": "CLEAR_LEADS_TARGET"}
+
         if cmd == "/help":
             self._reply(
                 "<b>AIRA HQ Commands</b>\n"
                 "• <code>/status</code> — Live engine & today's count\n"
                 "• <code>/pause</code> — Pause all scheduled autopilot runs\n"
                 "• <code>/resume</code> — Resume scheduled autopilot\n"
-                "• <code>/render &lt;topic&gt;</code> — Queue a custom video topic",
+                "• <code>/render &lt;topic&gt;</code> — Queue a custom video topic\n"
+                "• <code>/setleads &lt;chat_id&gt;</code> — Route daily 30 Butterfly leads to friend's group (zero GitHub secret)\n"
+                "• <code>/clearleads</code> — Reset Butterfly leads back to HQ",
                 thread_id=thread_id,
             )
             return {"ok": True, "type": "command", "action": "HELP"}

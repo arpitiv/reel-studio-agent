@@ -26,7 +26,7 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           TELEGRAM_HQ_CHAT_ID: ${{ secrets.TELEGRAM_HQ_CHAT_ID }}
           TG_TOPIC_DAILY_BRIEF: ${{ secrets.TG_TOPIC_DAILY_BRIEF }}
-        run: python3 agents/hunter_butterfly_leads.py
+        run: python3 agents/hunter_butterfly_leads.py --limit 30
       - name: Commit SQLite Seen-Leads Lock (0% Duplicate Guarantee)
         run: |
           git config user.name "AIRA Hunter Bot"

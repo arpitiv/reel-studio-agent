@@ -97,10 +97,19 @@ def fetch_failed_run_logs(repo: str, run_id: str, gh_token: str) -> str:
 
 def extract_traceback_target(log_text: str) -> Tuple[Optional[str], int, str]:
     """Return (relative_path, line_no, error_summary) for the deepest allowed repo file."""
+    raw_log = log_text or ""
+    # Focus on the last traceback block when available so earlier noise cannot mis-set line_no
+    tb_parts = raw_log.split("Traceback (most recent call last):")
+    scan_text = tb_parts[-1] if len(tb_parts) > 1 else raw_log
     matches = re.findall(
         r'File "[^"]*?((?:(?:agents|anime_engine)/[A-Za-z0-9_/-]+|butterfly_lab_renderer)\.py)", line (\d+)',
-        log_text or "",
+        scan_text,
     )
+    if not matches and len(tb_parts) > 1:
+        matches = re.findall(
+            r'File "[^"]*?((?:(?:agents|anime_engine)/[A-Za-z0-9_/-]+|butterfly_lab_renderer)\.py)", line (\d+)',
+            raw_log,
+        )
     target_rel = None
     line_no = 0
     for rel, ln in matches:
@@ -112,8 +121,8 @@ def extract_traceback_target(log_text: str) -> Tuple[Optional[str], int, str]:
                 line_no = int(ln)
 
     err_lines = [
-        ln.strip()
-        for ln in (log_text or "").splitlines()
+        re.sub(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?Z\s*", "", ln.strip())
+        for ln in scan_text.splitlines()
         if re.search(r"(Error|Exception|BLOCKED/FAILED):", ln)
     ]
     err_summary = err_lines[-1][:260] if err_lines else "Unknown runtime error"

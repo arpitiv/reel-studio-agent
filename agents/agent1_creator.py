@@ -224,13 +224,16 @@ def main():
     for r in ok_runs:
         pub = r.get("publish") or {}
         live_ch = [k.upper() for k in ("vault", "drive", "instagram", "facebook", "youtube") if (pub.get(k) or {}).get("status") == "ok"]
-        fix_str = f" · {r['visual_fixes']} fix" if r.get("visual_fixes") else ""
+        fix_str = f" · {r.get('visual_fixes')} fix" if r.get("visual_fixes") else ""
+        bname = r.get("brand_name") or r.get("brand_id") or "Channel"
         items.append(
-            f"{r['brand_name']}: '{r['title']}' ({r['duration']}s · {r['beats_count']} cuts · Script {r['quality_score']}/10 · Visual {r['visual_score']}/10{fix_str} · {', '.join(live_ch) or 'Vault'})"
+            f"{bname}: '{r.get('title', 'Untitled')}' ({r.get('duration', 0)}s · {r.get('beats_count', 0)} cuts · Script {r.get('quality_score', '-')}/10 · Visual {r.get('visual_score', '-')}/10{fix_str} · {', '.join(live_ch) or 'Vault'})"
         )
     for r in err_runs:
-        h_str = f" | AIRA AUTO-HEALED: {r['heal_note']}" if r.get("heal_note") else ""
-        items.append(f"{r['brand_name']} BLOCKED/FAILED: {r['error']}{h_str}")
+        bname = r.get("brand_name") or r.get("brand_id") or "Channel"
+        err_detail = r.get("error") or r.get("reason") or r.get("message") or r.get("status") or "Unknown failure"
+        h_str = f" | AIRA AUTO-HEALED: {r.get('heal_note')}" if r.get("heal_note") else ""
+        items.append(f"{bname} BLOCKED/FAILED: {err_detail}{h_str}")
 
     if not err_runs:
         tg, plain = format_ceo_dispatch(
