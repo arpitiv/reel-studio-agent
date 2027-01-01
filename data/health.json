@@ -1,23 +1,23 @@
 {
-  "last_check": "2027-01-01T04:23:27.168200+00:00",
+  "last_check": "2027-01-01T09:40:01.829062+00:00",
   "overall_status": "ALERT",
   "auto_retried_date": "2027-01-01",
   "crawl_attempts_today": {
-    "brand_6_world_en": 1
+    "brand_6_world_en": 2
   },
   "auto_retried_brands": [
     "brand_6_world_en"
   ],
   "alerts": [
     "[Kage Rise] Publish error on: vault",
-    "[The Quiet Mind] Missed today's (2027-01-01 IST) scheduled publish (last run 49.6h ago).",
-    "[ORION CRAWL CATCH-UP #1] Auto-dispatched daily_creator.yml for The Quiet Mind (brand_6_world_en)."
+    "[The Quiet Mind] Missed today's (2027-01-01 IST) scheduled publish (last run 54.8h ago).",
+    "[ORION CRAWL CATCH-UP #2] Auto-dispatched daily_creator.yml for The Quiet Mind (brand_6_world_en)."
   ],
   "brand_status": {
     "brand_1_suspense": {
       "status": "HEALTHY",
       "succeeded_today_ist": true,
-      "last_run_hours_ago": 2.6,
+      "last_run_hours_ago": 7.9,
       "last_title": "Akele Chalne Ka Kadwa Sach",
       "recovery_mode": false,
       "publish_errors": []
@@ -31,7 +31,7 @@
     "brand_4_paisa": {
       "status": "HEALTHY",
       "succeeded_today_ist": true,
-      "last_run_hours_ago": 2.3,
+      "last_run_hours_ago": 7.5,
       "last_title": "Middle Class Money Mistakes",
       "recovery_mode": false,
       "publish_errors": []
@@ -39,7 +39,7 @@
     "brand_5_cinedecode": {
       "status": "PARTIAL_ERROR",
       "succeeded_today_ist": true,
-      "last_run_hours_ago": 2.1,
+      "last_run_hours_ago": 7.4,
       "last_title": "Day 1/21: Cold Water Morning Reset | 21 Days Look Better #shorts",
       "recovery_mode": false,
       "publish_errors": [
@@ -49,7 +49,7 @@
     "brand_6_world_en": {
       "status": "MISSED_TODAY",
       "succeeded_today_ist": false,
-      "last_run_hours_ago": 49.6,
+      "last_run_hours_ago": 54.8,
       "last_title": "Why Incompetent People Always Sound So Confident",
       "recovery_mode": false,
       "publish_errors": []
