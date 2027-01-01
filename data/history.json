@@ -7381,6 +7381,69 @@
         "likes": null,
         "comments": null
       }
+    },
+    {
+      "timestamp": "2027-01-01T02:16:56.657569+00:00",
+      "brand_id": "brand_5_cinedecode",
+      "blueprint_id": "original",
+      "song_mode": false,
+      "story_ad_mode": false,
+      "song_id": "",
+      "title": "Day 1/21: Cold Water Morning Reset | 21 Days Look Better #shorts",
+      "hook": "DAY 01 / 21 Cold Water Morning Reset",
+      "caption": "Day 1/21 — Cold Water Morning Reset\n21 Days Look Better Series by Kage Rise.\nFollow karo kal ke Day 2 ke liye!\n#kagerise #21dayschallenge #glowup #selfimprovement #shorts",
+      "tags": [
+        "kagerise",
+        "21dayschallenge",
+        "glowup",
+        "selfimprovement",
+        "habits",
+        "shorts"
+      ],
+      "topic": "Cold Water Morning Reset",
+      "summary": "Subah uthte hi 30 second thande paani se face wash — instant morning puffiness down aur sharp fresh look.",
+      "template": "zack_rapid",
+      "recovery_mode": false,
+      "duration": 33.07,
+      "beats_count": 7,
+      "quality_score": 9.2,
+      "visual_score": 9.4,
+      "visual_fixes": 0,
+      "aira_verdict": "Kage Rise v36.0 Mascot Kinetic Engine (Day 01/21 · 21 DAYS LOOK BETTER)",
+      "image_providers": [
+        "kage_mascot_pack_v36"
+      ],
+      "tts_engine": "edge_tts_madhur_v36",
+      "publish": {
+        "shield": {
+          "approved": true,
+          "shield": null,
+          "vex_3x3": {
+            "approved": true,
+            "score": 9.4,
+            "frames_checked": 9,
+            "frozen_pairs": 0,
+            "issues": [],
+            "contact_sheet": null,
+            "vision_api_calls_needed": 1,
+            "agent": "Vex (Contact-Sheet QA)"
+          },
+          "reasons": []
+        },
+        "vault": {
+          "status": "error",
+          "reason": "Vault upload failed: {\"message\":\"Validation Failed\",\"request_id\":\"1345:A4079:3BFCD:5363A:6B370C96\",\"documentation_url\":\"https://docs.github.com/rest\",\"errors\":[{\"resource\":\"ReleaseAsset\",\"code\":\"alread"
+        },
+        "youtube": {
+          "status": "ok",
+          "video_id": "exQgUi-QkP0"
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
     }
   ]
 }
