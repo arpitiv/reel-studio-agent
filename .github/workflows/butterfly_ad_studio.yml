@@ -1,0 +1,120 @@
+name: "Butterfly Ad Studio (Manual)"
+
+on:
+  workflow_dispatch:
+    inputs:
+      drive_source:
+        description: "Drive filename (e.g. founder_hd.mp4), Drive File ID, or Drive share URL (blank ok for apple_faceless)"
+        required: false
+        default: "founder_hd.mp4"
+        type: string
+      mode:
+        description: "Ad style template"
+        required: true
+        default: "founder_white"
+        type: choice
+        options:
+          - founder_white
+          - sister_reel
+          - apple_faceless
+      remove_background:
+        description: "Replace room with Pure White Studio via RobustVideoMatting AI"
+        required: true
+        default: true
+        type: boolean
+      auto_cut_pauses:
+        description: "Auto-slice dead air / pauses using auto-editor"
+        required: true
+        default: true
+        type: boolean
+      cta_keyword:
+        description: "Comment CTA keyword at end (e.g. Butterfly)"
+        required: true
+        default: "Butterfly"
+        type: string
+      headline_override:
+        description: "Optional custom top hook headline (leave blank for auto)"
+        required: false
+        default: ""
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  render-ad:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+          cache-dependency-path: "ad_studio/requirements.txt"
+
+      - name: Setup Node 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Cache npm packages for Remotion
+        uses: actions/cache@v4
+        with:
+          path: ~/.npm
+          key: ad-studio-npm-${{ runner.os }}-${{ hashFiles('ad_studio/remotion/package.json') }}
+          restore-keys: |
+            ad-studio-npm-${{ runner.os }}-
+
+      - name: Install FFmpeg & Chromium system libraries
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libasound2t64 || \
+          sudo apt-get install -y -qq ffmpeg libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libasound2
+
+      - name: Cache RobustVideoMatting ONNX model
+        uses: actions/cache@v4
+        with:
+          path: ad_studio/models
+          key: rvm-onnx-v1-${{ runner.os }}
+
+      - name: Install Ad Studio Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r ad_studio/requirements.txt
+          pip install deepfilternet || echo "DeepFilterNet3 optional install skipped; FFmpeg broadcast denoiser active."
+          python -m playwright install chromium
+
+      - name: Install Remotion dependencies
+        working-directory: ad_studio/remotion
+        run: npm install --no-audit --no-fund
+
+      - name: Run AIRA Butterfly Ad Studio Pipeline (v37.0)
+        env:
+          PYTHONPATH: "."
+          DRIVE_CLIENT_ID: ${{ secrets.DRIVE_CLIENT_ID }}
+          DRIVE_CLIENT_SECRET: ${{ secrets.DRIVE_CLIENT_SECRET }}
+          DRIVE_REFRESH_TOKEN: ${{ secrets.DRIVE_REFRESH_TOKEN }}
+          DRIVE_FOLDER_DEFAULT: ${{ secrets.DRIVE_FOLDER_DEFAULT }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TELEGRAM_HQ_CHAT_ID: ${{ secrets.TELEGRAM_HQ_CHAT_ID }}
+        run: |
+          python -m ad_studio.pipeline \
+            --drive-source "${{ github.event.inputs.drive_source }}" \
+            --mode "${{ github.event.inputs.mode }}" \
+            --remove-background "${{ github.event.inputs.remove_background }}" \
+            --auto-cut-pauses "${{ github.event.inputs.auto_cut_pauses }}" \
+            --cta-keyword "${{ github.event.inputs.cta_keyword }}" \
+            --headline-override "${{ github.event.inputs.headline_override }}"
+
+      - name: Upload Finished Full-HD Ad as Backup Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: butterfly-ad-${{ github.event.inputs.mode }}-${{ github.run_number }}
+          path: ad_studio/output/*.mp4
+          retention-days: 30
