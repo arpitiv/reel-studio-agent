@@ -1,6 +1,6 @@
 {
   "version": "36.3",
-  "updated_at": "2027-01-02T07:29:55.955234+00:00",
+  "updated_at": "2027-01-02T13:20:51.401591+00:00",
   "participants": [
     "Echo (Memory)",
     "Soren (Data)",
@@ -17,7 +17,7 @@
     "Asli Sach Stories: 8 weak scripts (<7/10) detected — enforce punchy 2s cold-viewer hook & zero generic filler.",
     "Asli Sach Stories: Repeat theme risk (sach, kadwa, when, self) — ban these keywords on next 3 uploads.",
     "Kuro Chaal: 2 weak scripts (<7/10) detected — enforce punchy 2s cold-viewer hook & zero generic filler.",
-    "Kuro Chaal: Repeat theme risk (chrono, parasite, lina, time) — ban these keywords on next 3 uploads.",
+    "Kuro Chaal: Repeat theme risk (chrono, parasite, time, lina) — ban these keywords on next 3 uploads.",
     "Kuro Chaal: Avg duration 64.4s outside 30-45s Shorts retention sweet spot — tighten pacing.",
     "Rewind X: 4 weak scripts (<7/10) detected — enforce punchy 2s cold-viewer hook & zero generic filler."
   ],
@@ -39,8 +39,8 @@
       "kadwa",
       "when",
       "self",
-      "someone",
       "real",
+      "someone",
       "hard",
       "people",
       "bolne",
@@ -49,29 +49,29 @@
     "brand_2_whatif": [
       "chrono",
       "parasite",
-      "lina",
       "time",
+      "lina",
       "gauge",
       "zero",
       "blade",
       "rakh"
     ],
     "brand_3_thriller": [
-      "usury",
-      "neon",
       "shadow",
+      "neon",
+      "usury",
       "failed",
       "bina",
       "hathiyaar",
       "chalaye"
     ],
     "brand_4_paisa": [
+      "kairo",
       "zero",
       "debt",
-      "kairo",
-      "middle",
-      "sach",
       "money",
+      "sach",
+      "middle",
       "class",
       "nyra",
       "khaufnak"
@@ -80,11 +80,13 @@
       "heirs",
       "chess",
       "silent",
-      "cold",
       "morning",
-      "water",
       "better",
-      "look"
+      "look",
+      "days",
+      "reset",
+      "cold",
+      "water"
     ]
   },
   "soren_snapshot": {
