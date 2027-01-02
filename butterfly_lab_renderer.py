@@ -61,8 +61,8 @@ def render_flux_webp(prompt: str, out_webp: Path) -> None:
 
     headers = {"Authorization": f"Bearer {tok}", "Content-Type": "application/json"}
     models = [
-        ("@cf/black-forest-labs/flux-1-schnell", {"prompt": prompt, "num_steps": 6}, True),
-        ("@cf/bytedance/stable-diffusion-xl-lightning", {"prompt": prompt}, False),
+        ("@cf/black-forest-labs/flux-1-schnell", {"prompt": prompt, "steps": 6}, True),
+        ("@cf/leonardo/lucid-origin", {"prompt": prompt, "num_steps": 15}, True),
     ]
     raw = None
     last_err = None
