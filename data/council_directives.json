@@ -1,6 +1,6 @@
 {
   "version": "36.3",
-  "updated_at": "2027-01-02T01:32:37.082162+00:00",
+  "updated_at": "2027-01-02T07:29:55.955234+00:00",
   "participants": [
     "Echo (Memory)",
     "Soren (Data)",
@@ -15,81 +15,76 @@
   ],
   "findings": [
     "Asli Sach Stories: 8 weak scripts (<7/10) detected — enforce punchy 2s cold-viewer hook & zero generic filler.",
-    "Asli Sach Stories: Repeat theme risk (sach, kadwa, someone, destroys) — ban these keywords on next 3 uploads.",
-    "Kuro Chaal: 3 weak scripts (<7/10) detected — enforce punchy 2s cold-viewer hook & zero generic filler.",
-    "Kuro Chaal: Repeat theme risk (chrono, parasite, lina, dark) — ban these keywords on next 3 uploads.",
-    "Kuro Chaal: Avg duration 61.8s outside 30-45s Shorts retention sweet spot — tighten pacing.",
+    "Asli Sach Stories: Repeat theme risk (sach, kadwa, when, self) — ban these keywords on next 3 uploads.",
+    "Kuro Chaal: 2 weak scripts (<7/10) detected — enforce punchy 2s cold-viewer hook & zero generic filler.",
+    "Kuro Chaal: Repeat theme risk (chrono, parasite, lina, time) — ban these keywords on next 3 uploads.",
+    "Kuro Chaal: Avg duration 64.4s outside 30-45s Shorts retention sweet spot — tighten pacing.",
     "Rewind X: 4 weak scripts (<7/10) detected — enforce punchy 2s cold-viewer hook & zero generic filler."
   ],
   "brand_banned_keywords": {
+    "brand_6_world_en": [
+      "psychological",
+      "trap",
+      "market",
+      "beginners",
+      "incompetent",
+      "people",
+      "always",
+      "tips",
+      "destroyed",
+      "investors"
+    ],
     "brand_1_suspense": [
       "sach",
       "kadwa",
-      "someone",
-      "destroys",
-      "self",
       "when",
-      "respect",
+      "self",
+      "someone",
       "real",
-      "akele",
-      "chalne"
+      "hard",
+      "people",
+      "bolne",
+      "parchi"
     ],
     "brand_2_whatif": [
       "chrono",
       "parasite",
       "lina",
-      "dark",
-      "psychology",
       "time",
-      "deadly",
-      "dhokha",
       "gauge",
-      "zero"
+      "zero",
+      "blade",
+      "rakh"
     ],
     "brand_3_thriller": [
       "usury",
-      "shadow",
       "neon",
-      "class",
-      "middle",
+      "shadow",
       "failed",
       "bina",
       "hathiyaar",
       "chalaye"
     ],
     "brand_4_paisa": [
-      "kairo",
-      "debt",
       "zero",
-      "asli",
-      "class",
-      "money",
+      "debt",
+      "kairo",
       "middle",
       "sach",
+      "money",
+      "class",
       "nyra",
       "khaufnak"
     ],
     "brand_5_cinedecode": [
-      "failed",
       "heirs",
       "chess",
       "silent",
-      "kaven",
-      "water",
-      "look",
-      "better",
       "cold",
-      "morning"
-    ],
-    "brand_6_world_en": [
-      "psychological",
-      "trap",
-      "brain",
-      "falls",
-      "contrasts",
-      "incompetent",
-      "people",
-      "always"
+      "morning",
+      "water",
+      "better",
+      "look"
     ]
   },
   "soren_snapshot": {
@@ -97,15 +92,15 @@
       "name": "Asli Sach Stories",
       "count": 10,
       "avg_script": 4.9,
-      "avg_dur": 47.9,
+      "avg_dur": 47.3,
       "low_script_count": 8
     },
     "brand_2_whatif": {
       "name": "Kuro Chaal",
       "count": 10,
-      "avg_script": 7.3,
-      "avg_dur": 61.8,
-      "low_script_count": 3
+      "avg_script": 7.8,
+      "avg_dur": 64.4,
+      "low_script_count": 2
     },
     "brand_4_paisa": {
       "name": "Rewind X",
@@ -117,15 +112,15 @@
     "brand_5_cinedecode": {
       "name": "Kage Rise",
       "count": 10,
-      "avg_script": 5.74,
-      "avg_dur": 80.7,
-      "low_script_count": 4
+      "avg_script": 6.38,
+      "avg_dur": 77.4,
+      "low_script_count": 3
     },
     "brand_6_world_en": {
       "name": "The Quiet Mind",
       "count": 10,
-      "avg_script": 4.6,
-      "avg_dur": 47.7,
+      "avg_script": 4.5,
+      "avg_dur": 52.6,
       "low_script_count": 10
     }
   }
