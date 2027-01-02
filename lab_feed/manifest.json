@@ -1,11 +1,51 @@
 {
   "version": "2.0",
-  "updated_at": "2026-12-31",
+  "updated_at": "2027-01-02",
   "remote_base": "https://raw.githubusercontent.com/arpitiv/reel-studio-agent/main/lab_feed/",
   "labs": {
     "m01_1": {
       "file": "m01_1.json",
       "title": "Why Money Silently Shrinks",
+      "engine": "curve_slider_lab",
+      "beats": 3,
+      "mins": 4,
+      "last_verified": "2026-12"
+    },
+    "m01_2": {
+      "file": "m01_2.json",
+      "title": "Budgeting & The 6-Month Emergency Fund (Your Financial Armor)",
+      "engine": "curve_slider_lab",
+      "beats": 3,
+      "mins": 4,
+      "last_verified": "2026-12"
+    },
+    "m01_3": {
+      "file": "m01_3.json",
+      "title": "Good Debt vs Bad Debt, Credit Cards & Credit Score (CIBIL / FICO)",
+      "engine": "curve_slider_lab",
+      "beats": 3,
+      "mins": 4,
+      "last_verified": "2026-12"
+    },
+    "m01_4": {
+      "file": "m01_4.json",
+      "title": "Insurance First: Term Life vs ULIP Trap & Health Insurance",
+      "engine": "curve_slider_lab",
+      "beats": 3,
+      "mins": 4,
+      "last_verified": "2026-12"
+    },
+    "m01_5": {
+      "file": "m01_5.json",
+      "title": "Module 1 Case Study: Rohan vs Kabir — Same Salary, ₹1.4 Crore Difference",
+      "engine": "curve_slider_lab",
+      "beats": 3,
+      "mins": 4,
+      "last_verified": "2026-12"
+    },
+    "m02_1": {
+      "file": "m02_1.json",
+      "title": "Fixed Deposits, T-Bills & How Bonds Actually Work (The Seesaw Rule)",
       "engine": "curve_slider_lab",
       "beats": 3,
       "mins": 4,

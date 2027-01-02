@@ -1,0 +1,199 @@
+{
+  "chapter_id": "m01_5",
+  "mod_id": "m01",
+  "title": "Module 1 Case Study: Rohan vs Kabir — Same Salary, ₹1.4 Crore Difference",
+  "title_hi": "मॉड्यूल 1 केस स्टडी: रोहन बनाम कबीर — एक ही सैलरी, ₹1.4 करोड़ का फर्क",
+  "engine": "curve_slider_lab",
+  "last_verified": "2026-12",
+  "country_pack": false,
+  "disclaimer": "Educational simulation only — not investment advice.",
+  "beats": [
+    {
+      "id": "b1",
+      "label": "Two Classmates, Same ₹50,0",
+      "aira_caption": "Two classmates start the exact same job on the exact same Monday. Twenty years later, one holds ₹1.55 Crore and the other holds ",
+      "aira_caption_gl": "Two classmates start the exact same job on the exact same Monday. Twenty years later, one holds ₹1.55 Crore and the other holds ",
+      "audio_url_in": "audio/m01_5_b1_in.mp3",
+      "audio_url_gl": "audio/m01_5_b1_gl.mp3",
+      "visual_url": "img/m01_5_b1.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "M01 · INSTINCT HOOK",
+        "headline_in": "Two Classmates, Same ₹50,000 Salary, Zero Inheritance",
+        "headline_gl": "Two Classmates, Same ₹50,000 Salary, Zero Inheritance",
+        "cards": [
+          {
+            "k": "Topic",
+            "v": "Beat 1/3"
+          },
+          {
+            "k": "Mode",
+            "v": "Easy"
+          },
+          {
+            "k": "Focus",
+            "v": "Intuition"
+          }
+        ]
+      },
+      "prompt": "During the age-28 market crash (−30%), why did Rohan end up buying more units cheaply while Kabir locked in a permanent loss?",
+      "prompt_gl": "During the age-28 market crash (−30%), why did Rohan end up buying more units cheaply while Kabir locked in a permanent loss?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Rohan's Emergency Fund and Health Insurance absorbed the ₹80,000 shock so his investments staye",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Cash + insurance prevented forced selling at −30%, letting Rohan keep his shares and buy extra units at crash prices."
+        },
+        {
+          "id": "o2",
+          "label": "Rohan predicted the crash on TV",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Cash + insurance prevented forced selling at −30%, letting Rohan keep his shares and buy extra units at crash prices."
+        },
+        {
+          "id": "o3",
+          "label": "Rohan borrowed from a 42% credit card",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Cash + insurance prevented forced selling at −30%, letting Rohan keep his shares and buy extra units at crash prices."
+        },
+        {
+          "id": "o4",
+          "label": "Kabir paid higher brokerage fees",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Cash + insurance prevented forced selling at −30%, letting Rohan keep his shares and buy extra units at crash prices."
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "label": "Market Down 30% + ₹80,000 ",
+      "aira_caption": "Ab khud interactive board par try karo: Market Down 30% + ₹80,000 Medical Bill in the Same Month",
+      "aira_caption_gl": "Now try the interactive board yourself: Market Down 30% + ₹80,000 Medical Bill in the Same Month",
+      "audio_url_in": "audio/m01_5_b2_in.mp3",
+      "audio_url_gl": "audio/m01_5_b2_gl.mp3",
+      "visual_url": "img/m01_5_b2.webp",
+      "engine": "curve_slider_lab",
+      "diagram": {
+        "mode": "interactive_4bucket",
+        "base_in": 100000,
+        "base_gl": 1000,
+        "inflation": 6,
+        "years": 15,
+        "fd_rate_in": 7.0,
+        "fd_rate_gl": 4.5,
+        "tax": 20,
+        "show_sliders": true
+      },
+      "prompt": "Someone starts at age 33 with ₹0 saved and wants to catch up fast. What is the ONLY safe, proven way?",
+      "prompt_gl": "Someone starts at age 33 with ₹0 saved and wants to catch up fast. What is the ONLY safe, proven way?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Trade high-leverage weekly F&O options",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Gambling with leverage usually destroys capital; raising savings rate + yearly Step-Ups + zero leaks reliably compounds crores over 20+"
+        },
+        {
+          "id": "o2",
+          "label": "Raise savings rate to 30%+, crush bad debt, and run an automated 12%–15% yearly Step-Up SIP in ",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Gambling with leverage usually destroys capital; raising savings rate + yearly Step-Ups + zero leaks reliably compounds crores over 20+ years."
+        },
+        {
+          "id": "o3",
+          "label": "Put everything into a 5% Endowment plan",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Gambling with leverage usually destroys capital; raising savings rate + yearly Step-Ups + zero leaks reliably compounds crores over 20+"
+        },
+        {
+          "id": "o4",
+          "label": "Borrow a personal loan to buy penny stocks",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Gambling with leverage usually destroys capital; raising savings rate + yearly Step-Ups + zero leaks reliably compounds crores over 20+"
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "label": "Final Decision",
+      "aira_caption": "Final check: Same salary over 20 years produced ₹1.55 Crore vs ₹14 Lakh (11× gap) with zero lucky tips — purely by building an Emerge",
+      "aira_caption_gl": "Final check: Same salary over 20 years produced ₹1.55 Crore vs ₹14 Lakh (11× gap) with zero lucky tips — purely by building an Emerge",
+      "audio_url_in": "audio/m01_5_b3_in.mp3",
+      "audio_url_gl": "audio/m01_5_b3_gl.mp3",
+      "visual_url": "img/m01_5_b3.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "FINAL DISCIPLINE CHECK",
+        "headline_in": "Your Financial Fortress Is Locked — Ready for Safe Growth",
+        "headline_gl": "Your Financial Fortress Is Locked — Ready for Safe Growth",
+        "cards": [
+          {
+            "k": "Rule",
+            "v": "Process First"
+          },
+          {
+            "k": "Risk",
+            "v": "Controlled"
+          },
+          {
+            "k": "Next",
+            "v": "Deep Read"
+          }
+        ]
+      },
+      "prompt": "In what exact order should a beginner build their Personal Finance foundation?",
+      "prompt_gl": "In what exact order should a beginner build their Personal Finance foundation?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Options trading → Credit card EMIs → Emergency Fund",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Defense always precedes offense: cash buffer, zero high-APR debt, and clean insurance ensure nothing ever interrupts your long-term Com"
+        },
+        {
+          "id": "o2",
+          "label": "ULIP → Penny stocks → Savings account",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Defense always precedes offense: cash buffer, zero high-APR debt, and clean insurance ensure nothing ever interrupts your long-term Com"
+        },
+        {
+          "id": "o3",
+          "label": "Budget & Auto-Save → 6-Month Emergency Shield + Zero Bad Debt + Clean Insurance → Long-Term Inv",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Defense always precedes offense: cash buffer, zero high-APR debt, and clean insurance ensure nothing ever interrupts your long-term Compounding."
+        },
+        {
+          "id": "o4",
+          "label": "Buy a luxury car on EMI first, then invest leftovers",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Defense always precedes offense: cash buffer, zero high-APR debt, and clean insurance ensure nothing ever interrupts your long-term Com"
+        }
+      ]
+    }
+  ]
+}

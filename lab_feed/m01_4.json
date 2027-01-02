@@ -1,0 +1,199 @@
+{
+  "chapter_id": "m01_4",
+  "mod_id": "m01",
+  "title": "Insurance First: Term Life vs ULIP Trap & Health Insurance",
+  "title_hi": "इंश्योरेंस पहले: टर्म लाइफ बनाम ULIP जाल और हेल्थ इंश्योरेंस",
+  "engine": "curve_slider_lab",
+  "last_verified": "2026-12",
+  "country_pack": false,
+  "disclaimer": "Educational simulation only — not investment advice.",
+  "beats": [
+    {
+      "id": "b1",
+      "label": "Why Insurance Comes Before",
+      "aira_caption": "One hospital stay or tragedy without insurance can erase 10 years of disciplined investing in 72 hours.",
+      "aira_caption_gl": "One hospital stay or tragedy without insurance can erase 10 years of disciplined investing in 72 hours.",
+      "audio_url_in": "audio/m01_4_b1_in.mp3",
+      "audio_url_gl": "audio/m01_4_b1_gl.mp3",
+      "visual_url": "img/m01_4_b1.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "M01 · INSTINCT HOOK",
+        "headline_in": "Why Insurance Comes Before Your First Stock Purchase",
+        "headline_gl": "Why Insurance Comes Before Your First Stock Purchase",
+        "cards": [
+          {
+            "k": "Topic",
+            "v": "Beat 1/3"
+          },
+          {
+            "k": "Mode",
+            "v": "Easy"
+          },
+          {
+            "k": "Focus",
+            "v": "Intuition"
+          }
+        ]
+      },
+      "prompt": "A bank relationship manager pitches a 'tax-free ULIP' offering ₹10 lakh life cover + ~6.5% return for ₹1,00,000/year. What is the ",
+      "prompt_gl": "A bank relationship manager pitches a 'tax-free ULIP' offering ₹10 lakh life cover + ~6.5% return for ₹1,00,000/year. What is the ",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Keep them separate: buy pure ₹1 Cr Term Insurance (~₹12k/yr) and invest ₹88k/yr in Index Funds",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Separating pure Term Life + Index Fund gives 10× higher family protection AND ~₹28.5 lakh more wealth over 20 years."
+        },
+        {
+          "id": "o2",
+          "label": "Skip insurance completely",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Separating pure Term Life + Index Fund gives 10× higher family protection AND ~₹28.5 lakh more wealth over 20 years."
+        },
+        {
+          "id": "o3",
+          "label": "Buy the ULIP immediately for convenience",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Separating pure Term Life + Index Fund gives 10× higher family protection AND ~₹28.5 lakh more wealth over 20 years."
+        },
+        {
+          "id": "o4",
+          "label": "Buy two ULIPs for double cover",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Separating pure Term Life + Index Fund gives 10× higher family protection AND ~₹28.5 lakh more wealth over 20 years."
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "label": "How to Calculate Your Exac",
+      "aira_caption": "Ab khud interactive board par try karo: How to Calculate Your Exact Cover & Ideal Policy Age",
+      "aira_caption_gl": "Now try the interactive board yourself: How to Calculate Your Exact Cover & Ideal Policy Age",
+      "audio_url_in": "audio/m01_4_b2_in.mp3",
+      "audio_url_gl": "audio/m01_4_b2_gl.mp3",
+      "visual_url": "img/m01_4_b2.webp",
+      "engine": "curve_slider_lab",
+      "diagram": {
+        "mode": "interactive_4bucket",
+        "base_in": 100000,
+        "base_gl": 1000,
+        "inflation": 6,
+        "years": 15,
+        "fd_rate_in": 7.0,
+        "fd_rate_gl": 4.5,
+        "tax": 20,
+        "show_sliders": true
+      },
+      "prompt": "Your health policy has a ₹5,000/day Room-Rent Cap, and you choose a ₹10,000/day private room during a ₹4,00,000 surgery. What happ",
+      "prompt_gl": "Your health policy has a ₹5,000/day Room-Rent Cap, and you choose a ₹10,000/day private room during a ₹4,00,000 surgery. What happ",
+      "options": [
+        {
+          "id": "o1",
+          "label": "You only pay the ₹5,000 extra room rent per day",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Exceeding a Room-Rent Cap triggers proportionate deductions across the entire hospital bill — always choose No Room-Rent Cap."
+        },
+        {
+          "id": "o2",
+          "label": "Proportionate Deduction can cut your ENTIRE surgery and doctor bill by ~50%",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Exceeding a Room-Rent Cap triggers proportionate deductions across the entire hospital bill — always choose No Room-Rent Cap."
+        },
+        {
+          "id": "o3",
+          "label": "The insurer pays 100% automatically",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Exceeding a Room-Rent Cap triggers proportionate deductions across the entire hospital bill — always choose No Room-Rent Cap."
+        },
+        {
+          "id": "o4",
+          "label": "Room rent has no link to surgery fees",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Exceeding a Room-Rent Cap triggers proportionate deductions across the entire hospital bill — always choose No Room-Rent Cap."
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "label": "Final Decision",
+      "aira_caption": "Final check: Insurance is protection, never an investment. Separate pure Term Insurance (15×–20× income if you have dependents) from ",
+      "aira_caption_gl": "Final check: Insurance is protection, never an investment. Separate pure Term Insurance (15×–20× income if you have dependents) from ",
+      "audio_url_in": "audio/m01_4_b3_in.mp3",
+      "audio_url_gl": "audio/m01_4_b3_gl.mp3",
+      "visual_url": "img/m01_4_b3.webp",
+      "engine": "scenario_visual_card",
+      "diagram": {
+        "badge": "FINAL DISCIPLINE CHECK",
+        "headline_in": "3 Unbreakable Insurance Rules Before Your First Equity Rupee",
+        "headline_gl": "3 Unbreakable Insurance Rules Before Your First Equity Rupee",
+        "cards": [
+          {
+            "k": "Rule",
+            "v": "Process First"
+          },
+          {
+            "k": "Risk",
+            "v": "Controlled"
+          },
+          {
+            "k": "Next",
+            "v": "Deep Read"
+          }
+        ]
+      },
+      "prompt": "Why should a 19-year-old college student with zero dependents and zero co-signed loans skip buying Term Life Insurance right now?",
+      "prompt_gl": "Why should a 19-year-old college student with zero dependents and zero co-signed loans skip buying Term Life Insurance right now?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Term insurance only starts at age 40",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Term Life protects people who rely on your paycheck; with zero dependents, put that cash into your Emergency Fund and early investing."
+        },
+        {
+          "id": "o2",
+          "label": "Students are banned from buying insurance",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Term Life protects people who rely on your paycheck; with zero dependents, put that cash into your Emergency Fund and early investing."
+        },
+        {
+          "id": "o3",
+          "label": "Life insurance exists to replace income for dependents — without dependents, prioritize health ",
+          "sub": "",
+          "points": 35,
+          "correct": true,
+          "feedback": "Term Life protects people who rely on your paycheck; with zero dependents, put that cash into your Emergency Fund and early investing."
+        },
+        {
+          "id": "o4",
+          "label": "Cash-value plans are better for students",
+          "sub": "",
+          "points": 10,
+          "correct": false,
+          "feedback": "Not quite! Term Life protects people who rely on your paycheck; with zero dependents, put that cash into your Emergency Fund and early investing."
+        }
+      ]
+    }
+  ]
+}
