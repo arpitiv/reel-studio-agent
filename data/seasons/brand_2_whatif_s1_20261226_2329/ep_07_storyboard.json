@@ -1,0 +1,352 @@
+{
+  "ep": 7,
+  "episode_title": "Exposed",
+  "youtube_title": "RIV ka Time Blade! ICU में RAKH? #Shorts",
+  "caption_hashtags": "RIV ki secret blade se ICU में chaos! क्या होगा अगला कदम?\n#Anime #Hinglish #ChronoParasite #Shorts #EpicBattle #Mystery #SciFi #Thriller",
+  "comment_cta": "Lina RIV?",
+  "closing_line": "Scanner red glows 71:58, distant ALARM whispers overload...",
+  "act1_dialogue": [
+    {
+      "speaker": "NARRATOR",
+      "line": "Teen second baad ICU RAKH, RIV muskurata hai!"
+    },
+    {
+      "speaker": "NARRATOR",
+      "line": "Kavach ka BLAST aane wala, oxygen tube tut raha!"
+    },
+    {
+      "speaker": "NARRATOR",
+      "line": "Syringe rockets se blood GEYSER, sab kuch udta!"
+    },
+    {
+      "speaker": "NARRATOR",
+      "line": "RIV apni chest mein chhupa CHRONO blade nikalta!"
+    },
+    {
+      "speaker": "NARRATOR",
+      "line": "LINA ne floor ELECTRIFIED trap set — RIV nahi hila!"
+    },
+    {
+      "speaker": "NARRATOR",
+      "line": "RIV ki silver aankhen chamki, time pulse RAKH!"
+    },
+    {
+      "speaker": "NARRATOR",
+      "line": "Ventilator ALARM ghurta, monitor 0:00 flash!"
+    }
+  ],
+  "act2_dialogue": [
+    {
+      "speaker": "NARRATOR",
+      "line": "LINA unleashes SHOCKWAVE — aasmaan KAAMP utha!"
+    },
+    {
+      "speaker": "NARRATOR",
+      "line": "RIV sprint karta STORM ke beech, blood heart roar!"
+    },
+    {
+      "speaker": "NARRATOR",
+      "line": "Chrono blade aur electrified net clash, impact CHIR!"
+    },
+    {
+      "speaker": "NARRATOR",
+      "line": "Ek MASSIVE strike, enemy skeletons dust mein KHATAM!"
+    },
+    {
+      "speaker": "NARRATOR",
+      "line": "Dhool uthi, LINA ki aankhen ab bhi RAKH!"
+    },
+    {
+      "speaker": "NARRATOR",
+      "line": "Par asli kismet abhi KHATAM nahi hui..."
+    },
+    {
+      "speaker": "NARRATOR",
+      "line": "Scanner red glows 71:58, distant ALARM whispers overload..."
+    }
+  ],
+  "panels": [
+    {
+      "id": "p1",
+      "shot_type": "wide_action",
+      "focus_char": "RIV",
+      "prompt": "RIV muskurata hua ICU में RAKH explosion ke beech",
+      "angle": "low_angle_looming",
+      "mood": "danger"
+    },
+    {
+      "id": "p2",
+      "shot_type": "close_up",
+      "focus_char": "BOTH",
+      "prompt": "Kavach blast aur oxygen tube tootte hue",
+      "angle": "dutch_tilt",
+      "mood": "danger"
+    },
+    {
+      "id": "p3",
+      "shot_type": "wide_silhouette",
+      "focus_char": "BOTH",
+      "prompt": "Syringe rockets se blood geyser sab kuch udta",
+      "angle": "wide_silhouette",
+      "mood": "danger"
+    },
+    {
+      "id": "p4",
+      "shot_type": "close_up",
+      "focus_char": "RIV",
+      "prompt": "RIV chest se chrono blade nikalta",
+      "angle": "close_up",
+      "mood": "mind_game"
+    },
+    {
+      "id": "p5",
+      "shot_type": "full_body_action",
+      "focus_char": "LINA",
+      "prompt": "LINA floor electrified trap set, RIV freeze",
+      "angle": "dutch_tilt",
+      "mood": "mind_game"
+    },
+    {
+      "id": "p6",
+      "shot_type": "dramatic_closeup",
+      "focus_char": "RIV",
+      "prompt": "RIV ki silver aankhen chamki, time pulse RAKH",
+      "angle": "ecu_eyes",
+      "mood": "danger"
+    },
+    {
+      "id": "p7",
+      "shot_type": "macro_prop_insert",
+      "focus_char": "BOTH",
+      "prompt": "Ventilator alarm ghurta, monitor 0:00 flash",
+      "angle": "ots_tension",
+      "mood": "mind_game"
+    },
+    {
+      "id": "p8",
+      "shot_type": "wide_action",
+      "focus_char": "LINA",
+      "prompt": "LINA thunderous shockwave aasmaan KAAMP utha",
+      "angle": "low_angle_looming",
+      "mood": "danger"
+    },
+    {
+      "id": "p9",
+      "shot_type": "full_body_action",
+      "focus_char": "RIV",
+      "prompt": "RIV storm ke beech sprint karta, heart roar",
+      "angle": "wide_silhouette",
+      "mood": "danger"
+    },
+    {
+      "id": "p10",
+      "shot_type": "full_body_clash",
+      "focus_char": "BOTH",
+      "prompt": "Chrono blade aur electrified net clash, impact CHIR",
+      "angle": "close_up",
+      "mood": "danger"
+    },
+    {
+      "id": "p11",
+      "shot_type": "wide_clash",
+      "focus_char": "BOTH",
+      "prompt": "Massive strike, enemy skeletons dust mein KHATAM",
+      "angle": "dutch_tilt",
+      "mood": "danger"
+    },
+    {
+      "id": "p12",
+      "shot_type": "dramatic_closeup",
+      "focus_char": "LINA",
+      "prompt": "Dhool uthi, LINA ki aankhen ab bhi RAKH",
+      "angle": "ecu_eyes",
+      "mood": "danger"
+    },
+    {
+      "id": "p13",
+      "shot_type": "medium_shot",
+      "focus_char": "BOTH",
+      "prompt": "Par asli kismet abhi KHATAM nahi hui…",
+      "angle": "ots_tension",
+      "mood": "mind_game"
+    },
+    {
+      "id": "p14",
+      "shot_type": "wide_action",
+      "focus_char": "BOTH",
+      "prompt": "Scanner red glows 71:58, alarm whispers overload…",
+      "angle": "low_angle_looming",
+      "mood": "danger"
+    }
+  ],
+  "cuts": [
+    {
+      "panel": "p1",
+      "action_level": "normal",
+      "mode": "crash_zoom",
+      "fx": "normal",
+      "trans": "cut",
+      "sfx_word": "",
+      "speaker": "NARRATOR",
+      "subtitle": "Teen second baad ICU RAKH, RIV muskurata hai!"
+    },
+    {
+      "panel": "p2",
+      "action_level": "normal",
+      "mode": "zoom_in",
+      "fx": "normal",
+      "trans": "cut",
+      "sfx_word": "",
+      "speaker": "NARRATOR",
+      "subtitle": "Kavach ka BLAST aane wala, oxygen tube tut raha!"
+    },
+    {
+      "panel": "p3",
+      "action_level": "normal",
+      "mode": "pan_rl",
+      "fx": "normal",
+      "trans": "cut",
+      "sfx_word": "",
+      "speaker": "NARRATOR",
+      "subtitle": "Syringe rockets se blood GEYSER, sab kuch udta!"
+    },
+    {
+      "panel": "p4",
+      "action_level": "normal",
+      "mode": "zoom_in",
+      "fx": "normal",
+      "trans": "cut",
+      "sfx_word": "",
+      "speaker": "NARRATOR",
+      "subtitle": "RIV apni chest mein chhupa CHRONO blade nikalta!"
+    },
+    {
+      "panel": "p5",
+      "action_level": "normal",
+      "mode": "pan_lr",
+      "fx": "normal",
+      "trans": "cut",
+      "sfx_word": "",
+      "speaker": "NARRATOR",
+      "subtitle": "LINA ne floor ELECTRIFIED trap set — RIV nahi hila!"
+    },
+    {
+      "panel": "p6",
+      "action_level": "impact",
+      "mode": "zoom_in",
+      "fx": "shake",
+      "trans": "impact",
+      "sfx_word": "",
+      "speaker": "NARRATOR",
+      "subtitle": "RIV ki silver aankhen chamki, time pulse RAKH!"
+    },
+    {
+      "panel": "p7",
+      "action_level": "normal",
+      "mode": "zoom_out",
+      "fx": "normal",
+      "trans": "cut",
+      "sfx_word": "",
+      "speaker": "NARRATOR",
+      "subtitle": "Ventilator ALARM ghurta, monitor 0:00 flash!"
+    },
+    {
+      "panel": "p8",
+      "action_level": "normal",
+      "mode": "crash_zoom",
+      "fx": "normal",
+      "trans": "cut",
+      "sfx_word": "",
+      "speaker": "NARRATOR",
+      "subtitle": "LINA unleashes SHOCKWAVE — aasmaan KAAMP utha!"
+    },
+    {
+      "panel": "p9",
+      "action_level": "impact",
+      "mode": "pan_rl",
+      "fx": "shake",
+      "trans": "impact",
+      "sfx_word": "",
+      "speaker": "NARRATOR",
+      "subtitle": "RIV sprint karta STORM ke beech, blood heart roar!"
+    },
+    {
+      "panel": "p10",
+      "action_level": "impact",
+      "mode": "crash_zoom",
+      "fx": "chroma",
+      "trans": "impact",
+      "sfx_word": "",
+      "speaker": "NARRATOR",
+      "subtitle": "Chrono blade aur electrified net clash, impact CHIR!"
+    },
+    {
+      "panel": "p11",
+      "action_level": "impact",
+      "mode": "zoom_in",
+      "fx": "shake",
+      "trans": "impact",
+      "sfx_word": "",
+      "speaker": "NARRATOR",
+      "subtitle": "Ek MASSIVE strike, enemy skeletons dust mein KHATAM!"
+    },
+    {
+      "panel": "p12",
+      "action_level": "impact",
+      "mode": "pan_lr",
+      "fx": "twist_shock",
+      "trans": "impact",
+      "sfx_word": "",
+      "speaker": "NARRATOR",
+      "subtitle": "Dhool uthi, LINA ki aankhen ab bhi RAKH!"
+    },
+    {
+      "panel": "p13",
+      "action_level": "normal",
+      "mode": "zoom_out",
+      "fx": "normal",
+      "trans": "cut",
+      "sfx_word": "",
+      "speaker": "NARRATOR",
+      "subtitle": "Par asli kismet abhi KHATAM nahi hui..."
+    },
+    {
+      "panel": "p14",
+      "action_level": "climax",
+      "mode": "whip_pan",
+      "fx": "twist_shock",
+      "trans": "whip",
+      "sfx_word": "",
+      "speaker": "NARRATOR",
+      "subtitle": "Scanner red glows 71:58, distant ALARM whispers overload..."
+    }
+  ],
+  "critic_score": 7.5,
+  "critic_rewrites": 1,
+  "season_id": "brand_2_whatif_s1_20261226_2329",
+  "season_title": "THE CHRONO PARASITE",
+  "category": "mind_game",
+  "char_a": {
+    "slot": "A",
+    "name": "RIV",
+    "role": "Protagonist",
+    "gender": "male",
+    "visual_dna": "Age 38; hair short cropped black with a silver undercut; eyes steel gray; jagged scar across left cheek; navy‑blue scrubs with blood‑red trim under a black leather medical coat; stainless steel scalpel engraved \"0:00\" as signature prop",
+    "speech_style": "Cold clipped Hinglish, e.g., \"Abhi time kam hai, bhai. Kaam karo, ya mar jao.\"",
+    "fatal_flaw": "Compulsive need to save every patient, causing him to overuse Chrono Transfer and risk overload",
+    "secret_motive": "He believes accumulating enough chrono will let him trade the excess time to resurrect his sister, whose death he blames on his own past failure",
+    "seed": 438050
+  },
+  "char_b": {
+    "slot": "B",
+    "name": "LINA",
+    "role": "Deuteragonist / Rival / Love Interest",
+    "gender": "female",
+    "visual_dna": "Age 34; hair long wavy dark teal; eyes amber; thin gold hoop earring on right ear and a small clock tattoo on left wrist; white surgical coat over charcoal‑gray jumpsuit with red stethoscope; handheld chrono scanner device as signature prop",
+    "speech_style": "Sarcastic Hinglish, e.g., \"Tumhara clock toh hamesha late hi rehta hai, doctor.\"",
+    "fatal_flaw": "Deep distrust of authority, leading her to act alone and ignore help",
+    "secret_motive": "She is an undercover operative for the Chrono Syndicate, tasked with capturing RIV's gauge, but secretly seeks to free herself from the syndicate's control by destroying the Chrono Transfer system",
+    "seed": 821686
+  },
+  "created_at": "2027-01-02T03:00:32.837445+00:00"
+}

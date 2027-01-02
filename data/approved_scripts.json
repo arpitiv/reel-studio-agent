@@ -1,36 +1,6 @@
 {
   "scripts": [
     {
-      "timestamp": "2026-12-13T19:00",
-      "brand_id": "brand_5_cinedecode",
-      "title": "Money Heist: The 1 Hidden Mistake Professor Made",
-      "beats_count": 14,
-      "overall_score": 9,
-      "scores": {
-        "hook": 9,
-        "logic": 9,
-        "pacing_visual": 9,
-        "interaction": 9,
-        "rewatch": 8
-      },
-      "aira_verdict": "P1 takes the win due to universal Money Heist appeal, an immediate forensic deduction clue (pharmacy barcode), and an explosive 50/50 comment trigger that drives high engagement without touching copyright dialogue."
-    },
-    {
-      "timestamp": "2026-12-13T19:36",
-      "brand_id": "brand_5_cinedecode",
-      "title": "Breaking Bad: The Exact Second Walt Died",
-      "beats_count": 15,
-      "overall_score": 9,
-      "scores": {
-        "hook": 9,
-        "logic": 9,
-        "pacing_visual": 10,
-        "interaction": 10,
-        "rewatch": 9
-      },
-      "aira_verdict": "P1 takes the win due to an irresistible ego-vs-family debate hook with universally recognized visual iconography, guaranteeing massive comment warfare and high completion rates."
-    },
-    {
       "timestamp": "2026-12-13T20:49",
       "brand_id": "brand_5_cinedecode",
       "title": "Dark: The Pocket Watch Error That Broke Time",
@@ -1157,6 +1127,24 @@
       "beats_count": 7,
       "overall_score": 4,
       "aira_verdict": "This script uses a powerful emotional contrast between fake flattery and brutal honesty, maximizing viewer retention."
+    },
+    {
+      "timestamp": "2027-01-02T02:54",
+      "brand_id": "brand_1_suspense",
+      "format_id": "forensic_clue",
+      "title": "3:40 PM Parchi Ka Kadwa Sach",
+      "beats_count": 12,
+      "overall_score": 8,
+      "aira_verdict": "Opens on an intriguing 3:40 PM physical receipt clue, builds genuine underdog empathy, and pays off with an earned kindness twist."
+    },
+    {
+      "timestamp": "2027-01-02T03:17",
+      "brand_id": "brand_6_world_en",
+      "format_id": "myth_vs_reality",
+      "title": "Why Hot Tips Destroyed 1929 Investors",
+      "beats_count": 13,
+      "overall_score": 5,
+      "aira_verdict": "Grounded in a relatable human family parallel across 1929 and 2008, this 13-beat arc builds curiosity with a genuine priced-in twist before a seamless educational reveal."
     }
   ]
 }

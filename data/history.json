@@ -7637,6 +7637,255 @@
         "likes": null,
         "comments": null
       }
+    },
+    {
+      "timestamp": "2027-01-02T02:57:38.719079+00:00",
+      "brand_id": "brand_1_suspense",
+      "blueprint_id": "original",
+      "song_mode": false,
+      "story_ad_mode": false,
+      "song_id": "",
+      "title": "3:40 PM Parchi Ka Kadwa Sach",
+      "hook": "Yaar, is purani chai parchi par 3:40 ka time tumne dhyan se dekha?",
+      "caption": "Jab kismat darwaza band kare, toh sabr nayi khidki kaise kholta hai? Ye 3:40 PM parchi ka raaz miss mat karna! #ZindagiKaKadwaSach #AsliSachStories #HindiStory #LifeLesson",
+      "tags": [
+        "zindagi ka kadwa sach",
+        "hindi motivational story",
+        "real life truth",
+        "asli sach stories",
+        "kismat aur mehnat"
+      ],
+      "topic": "When luck shuts a big door, calm patience and kindness reveal a hidden window right beside you.",
+      "summary": "Kabir misses his dream interview by ten minutes and gets mocked by everyone for his bad luck. A tiny 3:40 PM canteen receipt reveals how sharing his last twenty rupees with a stranger secretly opened his biggest career door.",
+      "template": "psychology_mental_model",
+      "recovery_mode": false,
+      "duration": 52.72,
+      "beats_count": 12,
+      "quality_score": 8,
+      "visual_score": 9.9,
+      "visual_fixes": 0,
+      "aira_verdict": "Opens on an intriguing 3:40 PM physical receipt clue, builds genuine underdog empathy, and pays off with an earned kindness twist.",
+      "image_providers": [
+        "panchatantra_stock_v22"
+      ],
+      "tts_engine": "gemini_1call",
+      "publish": {
+        "vault": {
+          "status": "ok",
+          "asset_id": 987277388,
+          "blob_sha": "7bf5df8db804f58d4d67d64ab06470b842859ffa",
+          "filename": "brand_1_suspense_20270102_0254_3_40_PM_Parchi_Ka_Kadwa_Sach.mp4",
+          "asset_api_url": "https://api.github.com/repos/arpitiv/reel-studio-agent/releases/assets/987277388",
+          "download_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/reels-vault/brand_1_suspense_20270102_0254_3_40_PM_Parchi_Ka_Kadwa_Sach.mp4",
+          "size_bytes": 14188603
+        },
+        "drive": {
+          "status": "skipped",
+          "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy."
+        },
+        "instagram": {
+          "status": "ok",
+          "provider": "make_webhook",
+          "ig_user_id": "17841435994968607",
+          "response": "Accepted"
+        },
+        "youtube": {
+          "status": "ok",
+          "video_id": "bnUH4F_ZVHY"
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
+    },
+    {
+      "timestamp": "2027-01-02T03:11:08.333018+00:00",
+      "brand_id": "brand_2_whatif",
+      "blueprint_id": "anime_mind_game",
+      "song_mode": false,
+      "story_ad_mode": false,
+      "song_id": "",
+      "title": "RIV ka Time Blade! ICU में RAKH? #Shorts",
+      "hook": "THE CHRONO PARASITE Exposed",
+      "caption": "RIV ki secret blade se ICU में chaos! क्या होगा अगला कदम?\n#Anime #Hinglish #ChronoParasite #Shorts #EpicBattle #Mystery #SciFi #Thriller",
+      "tags": [
+        "anime shorts",
+        "hindi anime",
+        "manhwa",
+        "mind game",
+        "THE CHRONO PARASITE"
+      ],
+      "topic": "Exposed",
+      "summary": "Exposed",
+      "template": "mohalla_paradox",
+      "recovery_mode": false,
+      "duration": 55.81,
+      "beats_count": 14,
+      "quality_score": 9,
+      "visual_score": 9,
+      "visual_fixes": 0,
+      "aira_verdict": "Ultra-Max Anime Cinema v31.0 (14/14 Real 2D Panels · EP 07/10)",
+      "image_providers": [
+        "cf_flux_s4"
+      ],
+      "tts_engine": "gemini_ultramax_v31",
+      "publish": {
+        "vault": {
+          "status": "ok",
+          "asset_id": 987328554,
+          "blob_sha": "f26524a152c5526508ab4281243c6a9cf7738e76",
+          "filename": "brand_2_whatif_20270102_0257_RIV_ka_Time_Blade_ICU_RAKH_Shorts.mp4",
+          "asset_api_url": "https://api.github.com/repos/arpitiv/reel-studio-agent/releases/assets/987328554",
+          "download_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/reels-vault/brand_2_whatif_20270102_0257_RIV_ka_Time_Blade_ICU_RAKH_Shorts.mp4",
+          "size_bytes": 25153315
+        },
+        "drive": {
+          "status": "skipped",
+          "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy."
+        },
+        "instagram": {
+          "status": "ok",
+          "provider": "make_webhook",
+          "ig_user_id": "17841460487644024",
+          "response": "Accepted"
+        },
+        "youtube": {
+          "status": "ok",
+          "video_id": "ID05RGjbZoA"
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
+    },
+    {
+      "timestamp": "2027-01-02T03:12:39.578873+00:00",
+      "brand_id": "brand_5_cinedecode",
+      "blueprint_id": "original",
+      "song_mode": false,
+      "story_ad_mode": false,
+      "song_id": "",
+      "title": "Day 1/21: Cold Water Morning Reset | 21 Days Look Better #shorts",
+      "hook": "DAY 01 / 21 Cold Water Morning Reset",
+      "caption": "Day 1/21 — Cold Water Morning Reset\n21 Days Look Better Series by Kage Rise.\nFollow karo kal ke Day 2 ke liye!\n#kagerise #21dayschallenge #glowup #selfimprovement #shorts",
+      "tags": [
+        "kagerise",
+        "21dayschallenge",
+        "glowup",
+        "selfimprovement",
+        "habits",
+        "shorts"
+      ],
+      "topic": "Cold Water Morning Reset",
+      "summary": "Subah uthte hi 30 second thande paani se face wash — instant morning puffiness down aur sharp fresh look.",
+      "template": "zack_rapid",
+      "recovery_mode": false,
+      "duration": 33.07,
+      "beats_count": 7,
+      "quality_score": 9.2,
+      "visual_score": 9.4,
+      "visual_fixes": 0,
+      "aira_verdict": "Kage Rise v36.0 Mascot Kinetic Engine (Day 01/21 · 21 DAYS LOOK BETTER)",
+      "image_providers": [
+        "kage_mascot_pack_v36"
+      ],
+      "tts_engine": "edge_tts_madhur_v36",
+      "publish": {
+        "shield": {
+          "approved": true,
+          "shield": null,
+          "vex_3x3": {
+            "approved": true,
+            "score": 9.4,
+            "frames_checked": 9,
+            "frozen_pairs": 0,
+            "issues": [],
+            "contact_sheet": null,
+            "vision_api_calls_needed": 1,
+            "agent": "Vex (Contact-Sheet QA)"
+          },
+          "reasons": []
+        },
+        "vault": {
+          "status": "error",
+          "reason": "Vault upload failed: {\"message\":\"Validation Failed\",\"request_id\":\"763A:62763:14AAB5:3F0D32:6B386B25\",\"documentation_url\":\"https://docs.github.com/rest\",\"errors\":[{\"resource\":\"ReleaseAsset\",\"code\":\"alre"
+        },
+        "youtube": {
+          "status": "ok",
+          "video_id": "4TggLyHB75Y"
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
+    },
+    {
+      "timestamp": "2027-01-02T03:20:31.121060+00:00",
+      "brand_id": "brand_6_world_en",
+      "blueprint_id": "original",
+      "song_mode": false,
+      "story_ad_mode": true,
+      "song_id": "",
+      "title": "Why Hot Tips Destroyed 1929 Investors",
+      "hook": "Everyone believes one lucky tip changes your life, while history proves the oppo",
+      "caption": "Schools teach formulas, never why crowds panic in 1929 and 2008. Here is the quiet mental shift that protects you before the next wave hits. #TheQuietMind #MarketPsychology #BehavioralFinance #CalmMindset",
+      "tags": [
+        "stoic mindset shorts",
+        "market psychology",
+        "how to stop overthinking",
+        "financial history",
+        "calm investing"
+      ],
+      "topic": "Why studying 1929 and 2008 market history protects calm thinkers while hot tips quietly destroy beginners.",
+      "summary": "A warm cinematic story comparing how everyday people lost savings in 1929 and 2008 by chasing confident tips instead of reading quiet historical cycles. It reveals why studying real market behavior calmly beats hype every single time.",
+      "template": "zack_rapid",
+      "recovery_mode": false,
+      "duration": 98.08,
+      "beats_count": 13,
+      "quality_score": 5,
+      "visual_score": 9.9,
+      "visual_fixes": 0,
+      "aira_verdict": "Grounded in a relatable human family parallel across 1929 and 2008, this 13-beat arc builds curiosity with a genuine priced-in twist before a seamless educational reveal.",
+      "image_providers": [
+        "panchatantra_stock_v22"
+      ],
+      "tts_engine": "gemini_1call",
+      "publish": {
+        "vault": {
+          "status": "ok",
+          "asset_id": 987365147,
+          "blob_sha": "d5356d3c84b1efdcc236694c2be6a7a83b4bcd2e",
+          "filename": "brand_6_world_en_20270102_0317_Why_Hot_Tips_Destroyed_1929_Investor.mp4",
+          "asset_api_url": "https://api.github.com/repos/arpitiv/reel-studio-agent/releases/assets/987365147",
+          "download_url": "https://github.com/arpitiv/reel-studio-agent/releases/download/reels-vault/brand_6_world_en_20270102_0317_Why_Hot_Tips_Destroyed_1929_Investor.mp4",
+          "size_bytes": 24103384
+        },
+        "drive": {
+          "status": "skipped",
+          "reason": "Personal Gmail Drive blocks Service Account uploads; video saved safely in Private Vault. Add DRIVE_REFRESH_TOKEN for Drive copy."
+        },
+        "instagram": {
+          "status": "ok",
+          "provider": "make_webhook",
+          "ig_user_id": "17841438646086027",
+          "response": "Accepted"
+        },
+        "youtube": {
+          "status": "ok",
+          "video_id": "9t2a7jYCvo8"
+        }
+      },
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null
+      }
     }
   ]
 }
