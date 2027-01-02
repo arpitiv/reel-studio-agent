@@ -1,23 +1,23 @@
 {
-  "last_check": "2027-01-02T04:13:53.798782+00:00",
+  "last_check": "2027-01-02T09:25:53.461501+00:00",
   "overall_status": "ALERT",
   "auto_retried_date": "2027-01-02",
   "crawl_attempts_today": {
-    "brand_4_paisa": 1
+    "brand_4_paisa": 2
   },
   "auto_retried_brands": [
     "brand_4_paisa"
   ],
   "alerts": [
-    "[Rewind X] Missed today's (2027-01-02 IST) scheduled publish (last run 26.1h ago).",
+    "[Rewind X] Missed today's (2027-01-02 IST) scheduled publish (last run 31.3h ago).",
     "[Kage Rise] Publish error on: vault",
-    "[ORION CRAWL CATCH-UP #1] Auto-dispatched daily_creator.yml for Rewind X (brand_4_paisa)."
+    "[ORION CRAWL CATCH-UP #2] Auto-dispatched daily_creator.yml for Rewind X (brand_4_paisa)."
   ],
   "brand_status": {
     "brand_1_suspense": {
       "status": "HEALTHY",
       "succeeded_today_ist": true,
-      "last_run_hours_ago": 1.3,
+      "last_run_hours_ago": 6.5,
       "last_title": "3:40 PM Parchi Ka Kadwa Sach",
       "recovery_mode": false,
       "publish_errors": []
@@ -31,7 +31,7 @@
     "brand_4_paisa": {
       "status": "MISSED_TODAY",
       "succeeded_today_ist": false,
-      "last_run_hours_ago": 26.1,
+      "last_run_hours_ago": 31.3,
       "last_title": "Middle Class Money Mistakes",
       "recovery_mode": false,
       "publish_errors": []
@@ -39,7 +39,7 @@
     "brand_5_cinedecode": {
       "status": "PARTIAL_ERROR",
       "succeeded_today_ist": true,
-      "last_run_hours_ago": 1.0,
+      "last_run_hours_ago": 6.2,
       "last_title": "Day 1/21: Cold Water Morning Reset | 21 Days Look Better #shorts",
       "recovery_mode": false,
       "publish_errors": [
@@ -49,7 +49,7 @@
     "brand_6_world_en": {
       "status": "HEALTHY",
       "succeeded_today_ist": true,
-      "last_run_hours_ago": 0.9,
+      "last_run_hours_ago": 6.1,
       "last_title": "Why Hot Tips Destroyed 1929 Investors",
       "recovery_mode": false,
       "publish_errors": []
